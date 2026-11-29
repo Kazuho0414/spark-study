@@ -54,7 +54,7 @@ function data(id,entry){
  const current=packaged.find(bank=>bank.id===id);
  if(!entry.data&&current)return current;
  // The published edition extends stable IDs; normalizing old local/cloud copies must load it.
- const raw=id===root.EXAM4_BANK.id&&current&&(current.edition||0)>=(entry.data?.edition||0)?current:entry.data;
+ const raw=(id===root.EXAM4_BANK.id||id===root.CE_BANK?.id)&&current&&(current.edition||0)>=(entry.data?.edition||0)?current:entry.data;
  return validateBank(raw);
 }
 function normalize(raw){
@@ -76,7 +76,7 @@ function normalize(raw){
   out.banks.spark.state=mergeStates(engine,engine.emptyState(),out.banks.spark.state,legacy.state,{count:0});
   delete out.banks[LEGACY_M5];
  }
- return out;
+ return root.CERebuild&&root.CE_PLAN?root.CERebuild.prepareLibrary(out,root.CE_PLAN,storage):out;
 }
 let library,error='',saveError='';
 try{const old=storage.getItem(KEY),raw=JSON.parse(old||storage.getItem('spark-study-v2')||storage.getItem('spark-study-v1')||JSON.stringify(LearningEngine.makeEngine(builtin).emptyState()));backupBeforeMigration(raw,'local');library=normalize(raw);}catch(e){error=e.message;library=normalize(LearningEngine.makeEngine(builtin).emptyState());}
