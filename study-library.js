@@ -31,7 +31,7 @@ function validateBank(raw){
  return {schema_version:1,id:raw.id,title,edition:Number.isInteger(raw.edition)?raw.edition:0,description:typeof raw.description==='string'?raw.description.slice(0,3000):'',exams,variants:[],additional:[],drills:[],generic:true};
 }
 const LEGACY_M5='spark-mock5-20261017',MIGRATION_BACKUP='study-mock1to5-backup:';
-const packaged=[...(root.STUDY_BUNDLED_BANKS||[]),root.EXAM4_BANK,root.DEPRO_BANK,root.CE_BANK].filter(Boolean).map(validateBank),mock5=packaged.find(b=>b.id===LEGACY_M5);
+const packaged=[...(root.STUDY_BUNDLED_BANKS||[]),root.EXAM4_BANK,root.DEPRO_BANK,root.CE_BANK,root.VOCAB_BANK].filter(Boolean).map(validateBank),mock5=packaged.find(b=>b.id===LEGACY_M5);
 const builtin={...root.SPARK_QUESTION_BANK,exams:[...root.SPARK_QUESTION_BANK.exams,...(mock5?mock5.exams.filter(e=>!root.SPARK_QUESTION_BANK.exams.some(x=>x.id===e.id)).map(e=>({...e,title:'本番形式模試 5'})):[]),...(root.SPARK_PRIORITY_EXAMS||[])],additional:root.SPARK_ADDITIONAL_QUESTIONS.questions};
 const bundled=packaged.filter(b=>b.id!==LEGACY_M5);
 function needsMigration(raw){return !!(mock5&&raw?.schema==='study-library-v1'&&raw.banks?.[LEGACY_M5]);}
@@ -127,7 +127,7 @@ function mergeStates(engine,bs,ls,rs,conflicts){
    const finished=s=>s&&merged.attempts.some(t=>(t.key===s.key||t.key==='conflict-'+s.id)&&t.started===s.started);
    if(!a||!z){const s=a||z;if(!finished(s))merged.sessions[k]=clone(s);continue;}
    const reviewClash=(a.review||z.review)&&!equal(a.review,z.review)&&!equal(a.review,old?.review)&&!equal(z.review,old?.review);
-   const clashes=reviewClash||Object.keys(a.answers).some(id=>z.answers[id]!==undefined&&!equal(a.answers[id],z.answers[id]));
+   const clashes=reviewClash||Object.keys(a.answers).some(id=>z.answers[id]!==undefined&&!equal(a.answers[id],z.answers[id])&&!equal(a.answers[id],old?.answers[id])&&!equal(z.answers[id],old?.answers[id]));
    if(a.id!==z.id||clashes){
     merged.sessions[k]=clone(a);
     const fork='conflict-'+z.id;
@@ -152,7 +152,15 @@ function merge(base,local,remote){
 root.StudyLibrary={KEY,LEGACY_M5,get error(){return error;},get saveError(){return saveError;},validateBank,normalize,merge,equal,needsMigration,backupBeforeMigration,migrationBackups,
  get active(){return active;},get current(){return data(active,library.banks[active]);},get state(){return clone(library.banks[active].state);},
  cloudSnapshot:value=>storageSnapshot(normalize(value)),snapshot:()=>clone(library),list:()=>Object.entries(library.banks).map(([id,e])=>({id,title:data(id,e).title})),
- capture(s){const normalized=LearningEngine.makeEngine(data(active,library.banks[active])).normalizeState(s);if(equal(normalized,library.banks[active].state)&&!saveError)return false;const next=clone(library);next.banks[active].state=normalized;persist(next);return true;},
+ capture(s){
+  const normalized=LearningEngine.makeEngine(data(active,library.banks[active])).normalizeState(s);
+  if(equal(normalized,library.banks[active].state)&&!saveError)return false;
+  const next=clone(library);next.banks[active].state=normalized;
+  // A vocabulary tab and an exam tab may both be open. Preserve the other tab's
+  // saved work with the same three-way merge used by cloud synchronization.
+  const disk=storage.getItem(KEY),latest=disk?normalize(JSON.parse(disk)):null;
+  persist(latest&&!equal(latest,library)?merge(library,next,latest).value:next);return true;
+ },
  accept(next){persist(next);},
  recover(){storage.setItem('study-recovery-'+Date.now(),storage.getItem(KEY)||storage.getItem('spark-study-v2')||storage.getItem('spark-study-v1')||'{}');error='';persist(library);},
  select(id){if(id===LEGACY_M5&&mock5)id='spark';if(!library.banks[id])throw Error('問題集がありません');storage.setItem('study-active-bank',id);active=id;},
