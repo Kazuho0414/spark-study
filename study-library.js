@@ -11,7 +11,9 @@ function validateBank(raw){
  const title=text(raw.title,'問題集名',200), list=raw.exams;
  if(!Array.isArray(list)||!list.length||list.length>100)throw Error('examsに1〜100個の問題グループが必要です');
  const seen=new Set(), examIds=new Set();let total=0;
- const exams=list.map(e=>{
+ const history=raw.id===root.VOCAB_BANK?.id&&Array.isArray(raw.additional)&&raw.additional.length?raw.additional:null;
+ const sourceExams=history?[...list,{id:raw.id+'-history',title:'履歴参照用の語彙',minutes:0,questions:history}]:list;
+ const exams=sourceExams.map(e=>{
   if(!safe(e.id)||examIds.has(e.id))throw Error('問題グループIDが不正または重複しています');examIds.add(e.id);
   if(!Array.isArray(e.questions)||!e.questions.length)throw Error('空の問題グループは追加できません');
   const minutes=e.minutes??0;if(!Number.isInteger(minutes)||minutes<0||minutes>1440)throw Error('minutesは0〜1440の整数です');
@@ -28,7 +30,8 @@ function validateBank(raw){
     explanation_ja:text(q.explanation_ja,'解説'),distractors_ja:array(q.distractors_ja,options.map((_,i)=>i===q.correct?'正解です。':'解説を参照してください。'),'選択肢ごとの理由'),source_url:source,validation:typeof q.validation==='string'?q.validation:'追加した教材'};
   })};
  });
- return {schema_version:1,id:raw.id,title,edition:Number.isInteger(raw.edition)?raw.edition:0,description:typeof raw.description==='string'?raw.description.slice(0,3000):'',exams,variants:[],additional:[],drills:[],generic:true};
+ const additional=history?exams.pop().questions:[];
+ return {schema_version:1,id:raw.id,title,edition:Number.isInteger(raw.edition)?raw.edition:0,description:typeof raw.description==='string'?raw.description.slice(0,3000):'',exams,variants:[],additional,drills:[],generic:true};
 }
 const LEGACY_M5='spark-mock5-20261017',MIGRATION_BACKUP='study-mock1to5-backup:';
 const packaged=[...(root.STUDY_BUNDLED_BANKS||[]),root.EXAM4_BANK,root.DEPRO_BANK,root.CE_BANK,root.VOCAB_BANK].filter(Boolean).map(validateBank),mock5=packaged.find(b=>b.id===LEGACY_M5);
@@ -54,7 +57,7 @@ function data(id,entry){
  const current=packaged.find(bank=>bank.id===id);
  if(!entry.data&&current)return current;
  // The published edition extends stable IDs; normalizing old local/cloud copies must load it.
- const raw=(id===root.EXAM4_BANK.id||id===root.CE_BANK?.id)&&current&&(current.edition||0)>=(entry.data?.edition||0)?current:entry.data;
+ const raw=(id===root.EXAM4_BANK.id||id===root.CE_BANK?.id||id===root.VOCAB_BANK?.id)&&current&&(current.edition||0)>=(entry.data?.edition||0)?current:entry.data;
  return validateBank(raw);
 }
 function normalize(raw){
