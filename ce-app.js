@@ -123,8 +123,9 @@ function bindAnswerSelection(s,q){
  field.onchange=()=>{
   if(state.sessions[activeKey]!==s||s.ids[s.pos]!==q.id||s.review?.pending||(!s.review&&s.immediateFeedback&&own(s.answers,q.id)))return;
   const selected=[...field.querySelectorAll('input:checked')].map(input=>Number(input.value));
-  const complete=recordSelection(s,q,selected);save();
+  const complete=recordSelection(s,q,selected);
   if(complete){renderQuestion();if(s.immediateFeedback)scrollToFeedback(s,q);return;}
+  save();
   field.querySelectorAll('.option').forEach(label=>label.classList.toggle('chosen',label.querySelector('input').checked));
   updateLimit();$('#selectionState').textContent=selectionMessage(q,selected,false,s.immediateFeedback);$('#selectionState').hidden=!multi;
   if(!s.review)syncQuestionProgress(s);

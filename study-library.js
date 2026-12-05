@@ -2,7 +2,7 @@
 (function(root){
 'use strict';
 const storage=root.StudyStorage||root.localStorage;
-const KEY='study-library-v1', clone=x=>JSON.parse(JSON.stringify(x)), equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+const KEY='study-library-v1', clone=x=>JSON.parse(JSON.stringify(x)), equal=(a,b)=>a===b||JSON.stringify(a)===JSON.stringify(b);
 const plain=x=>x&&typeof x==='object'&&!Array.isArray(x);
 const safe=x=>typeof x==='string'&&/^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,79}$/.test(x)&&!['constructor','prototype','__proto__'].includes(x);
 function text(x,name,max=30000){if(typeof x!=='string'||!x.trim()||x.length>max)throw Error(name+'を確認してください');return x;}
@@ -58,7 +58,11 @@ function data(id,entry){
  if(!entry.data&&current)return current;
  // The published edition extends stable IDs; normalizing old local/cloud copies must load it.
  const raw=(id===root.EXAM4_BANK.id||id===root.CE_BANK?.id||id===root.VOCAB_BANK?.id)&&current&&(current.edition||0)>=(entry.data?.edition||0)?current:entry.data;
- return validateBank(raw);
+ // Packaged material was already validated at startup. Reuse its immutable
+ // content instead of rebuilding thousands of question objects on every answer.
+ if(raw===current)return current;
+ const validated=validateBank(raw);
+ return current&&equal(current,validated)?current:validated;
 }
 function normalize(raw){
  if(raw?.schema==='study-bank-record-v1'){const id=raw.bankId,known=id==='spark'?null:packaged.find(b=>b.id===id);if(id!=='spark'&&!known)throw Error('この問題集の教材がありません：'+id);raw={schema:'study-library-v1',banks:{[id]:{data:known,state:raw.state}}};}
@@ -70,7 +74,7 @@ function normalize(raw){
   const bank=data(id,entry);if(id!=='spark'&&bank.id!==id)throw Error('問題集IDが一致しません');
   out.banks[id]={data:id==='spark'?null:bank,state:LearningEngine.makeEngine(bank).normalizeState(entry.state)};
  }
- for(const bank of bundled)if(!out.banks[bank.id])out.banks[bank.id]={data:clone(bank),state:LearningEngine.makeEngine(bank).emptyState()};
+ for(const bank of bundled)if(!out.banks[bank.id])out.banks[bank.id]={data:bank,state:LearningEngine.makeEngine(bank).emptyState()};
  const engine=LearningEngine.makeEngine(builtin);
  if(!out.banks.spark)out.banks.spark={data:null,state:engine.emptyState()};
  if(needsMigration(raw)){
@@ -81,8 +85,8 @@ function normalize(raw){
  }
  return root.CERebuild&&root.CE_PLAN?root.CERebuild.prepareLibrary(out,root.CE_PLAN,storage):out;
 }
-let library,error='',saveError='';
-try{const old=storage.getItem(KEY),raw=JSON.parse(old||storage.getItem('spark-study-v2')||storage.getItem('spark-study-v1')||JSON.stringify(LearningEngine.makeEngine(builtin).emptyState()));backupBeforeMigration(raw,'local');library=normalize(raw);}catch(e){error=e.message;library=normalize(LearningEngine.makeEngine(builtin).emptyState());}
+let library,error='',saveError='',committedText=null;
+try{const old=storage.getItem(KEY),raw=JSON.parse(old||storage.getItem('spark-study-v2')||storage.getItem('spark-study-v1')||JSON.stringify(LearningEngine.makeEngine(builtin).emptyState()));committedText=old;backupBeforeMigration(raw,'local');library=normalize(raw);}catch(e){error=e.message;library=normalize(LearningEngine.makeEngine(builtin).emptyState());}
 let active=storage.getItem('study-active-bank')||'spark';
 const newDefault=root.EXAM4_BANK.id;
 if(!storage.getItem('study-exam4-default-20261025')){try{const original=storage.getItem(KEY)||storage.getItem('spark-study-v2')||storage.getItem('spark-study-v1');if(original&&!storage.getItem('study-exam4-before-20261025'))storage.setItem('study-exam4-before-20261025',original);storage.setItem('study-active-bank',newDefault);storage.setItem('study-exam4-default-20261025','1');active=newDefault;}catch(e){error='移行前バックアップを保存できません: '+e.message;}}
@@ -96,7 +100,7 @@ function storageSnapshot(value){
 function persist(next){
  if(error)throw Error('元の保存記録を保護しています：'+error);
  const normalized=normalize(next);library=normalized;
- try{storage.setItem(KEY,JSON.stringify(storageSnapshot(normalized)));saveError='';}
+ try{const text=JSON.stringify(storageSnapshot(normalized));storage.setItem(KEY,text);committedText=text;saveError='';}
  catch(e){saveError=e.message;throw e;}
 }
 // Merge values changed on only one device. Concurrent edits prefer this device;
@@ -158,10 +162,12 @@ root.StudyLibrary={KEY,LEGACY_M5,get error(){return error;},get saveError(){retu
  capture(s){
   const normalized=LearningEngine.makeEngine(data(active,library.banks[active])).normalizeState(s);
   if(equal(normalized,library.banks[active].state)&&!saveError)return false;
-  const next=clone(library);next.banks[active].state=normalized;
+  // Saved states remain isolated by normalization. Unchanged static material
+  // and other banks need no deep copy to construct this transaction.
+  const next={...library,banks:{...library.banks,[active]:{...library.banks[active],state:normalized}}};
   // A vocabulary tab and an exam tab may both be open. Preserve the other tab's
   // saved work with the same three-way merge used by cloud synchronization.
-  const disk=storage.getItem(KEY),latest=disk?normalize(JSON.parse(disk)):null;
+  const disk=storage.getItem(KEY),latest=disk&&disk!==committedText?normalize(JSON.parse(disk)):null;
   persist(latest&&!equal(latest,library)?merge(library,next,latest).value:next);return true;
  },
  accept(next){persist(next);},
