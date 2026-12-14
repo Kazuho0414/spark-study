@@ -34,7 +34,7 @@ function validateBank(raw){
  return {schema_version:1,id:raw.id,title,edition:Number.isInteger(raw.edition)?raw.edition:0,description:typeof raw.description==='string'?raw.description.slice(0,3000):'',exams,variants:[],additional,drills:[],generic:true};
 }
 const LEGACY_M5='spark-mock5-20261017',MIGRATION_BACKUP='study-mock1to5-backup:';
-const packaged=[...(root.STUDY_BUNDLED_BANKS||[]),root.EXAM4_BANK,root.DEPRO_BANK,root.CE_BANK,root.VOCAB_BANK].filter(Boolean).map(validateBank),mock5=packaged.find(b=>b.id===LEGACY_M5);
+const packaged=[...(root.STUDY_BUNDLED_BANKS||[]),root.EXAM4_BANK,root.DEPRO_BANK,root.CE_BANK,root.DA_BANK,root.VOCAB_BANK].filter(Boolean).map(validateBank),mock5=packaged.find(b=>b.id===LEGACY_M5);
 const builtin={...root.SPARK_QUESTION_BANK,exams:[...root.SPARK_QUESTION_BANK.exams,...(mock5?mock5.exams.filter(e=>!root.SPARK_QUESTION_BANK.exams.some(x=>x.id===e.id)).map(e=>({...e,title:'本番形式模試 5'})):[]),...(root.SPARK_PRIORITY_EXAMS||[])],additional:root.SPARK_ADDITIONAL_QUESTIONS.questions};
 const bundled=packaged.filter(b=>b.id!==LEGACY_M5);
 function needsMigration(raw){return !!(mock5&&raw?.schema==='study-library-v1'&&raw.banks?.[LEGACY_M5]);}
@@ -57,7 +57,7 @@ function data(id,entry){
  const current=packaged.find(bank=>bank.id===id);
  if(!entry.data&&current)return current;
  // The published edition extends stable IDs; normalizing old local/cloud copies must load it.
- const raw=(id===root.EXAM4_BANK.id||id===root.CE_BANK?.id||id===root.VOCAB_BANK?.id)&&current&&(current.edition||0)>=(entry.data?.edition||0)?current:entry.data;
+ const raw=(id===root.EXAM4_BANK.id||id===root.CE_BANK?.id||id===root.DA_BANK?.id||id===root.VOCAB_BANK?.id)&&current&&(current.edition||0)>=(entry.data?.edition||0)?current:entry.data;
  // Packaged material was already validated at startup. Reuse its immutable
  // content instead of rebuilding thousands of question objects on every answer.
  if(raw===current)return current;
@@ -94,7 +94,7 @@ if(active==='spark')active=newDefault;if(active===LEGACY_M5&&mock5)active='spark
 function storageSnapshot(value){
  return {...value,banks:Object.fromEntries(Object.entries(value.banks).map(([id,entry])=>{
   const current=packaged.find(bank=>bank.id===id);
-  return [id,{...entry,data:id==='spark'||(current&&equal(current,entry.data))?null:entry.data}];
+  return [id,{...entry,data:id==='spark'||(current&&id!=='data-analyst-20261215'&&equal(current,entry.data))?null:entry.data}];
  }))};
 }
 function persist(next){
