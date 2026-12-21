@@ -17,7 +17,9 @@ async function open(context, version, page, errors) {
   const p = await context.newPage();
   p.on('pageerror', e => errors.push(`${version}/${page}: ${e.message}`));
   p.on('dialog', d => d.accept());
-  await p.goto(`${origin}/${version}/${page}`, {waitUntil: 'load'});
+  // This version serves every bank from index.html#<bank>; the old file names only redirect.
+  const path = version === 'new' ? 'index.html#' + page.replace(/\.html$/, '') : page;
+  await p.goto(`${origin}/${version}/${path}`, {waitUntil: 'load'});
   await p.waitForFunction(() => typeof activeKey !== 'undefined' && document.querySelector('#app')?.children.length > 0);
   await settle(p);
   return p;

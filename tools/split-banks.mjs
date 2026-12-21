@@ -25,14 +25,14 @@ const INDEX_FIELDS = ['id', 'number', 'mock', 'form', 'correct', 'correct_many',
 
 const BANKS = [
   {dir: 'spark', global: 'EXAM4_BANK', files: ['exam4-bank.js'], plan: ['exam4-plan.js', 'EXAM4_PLAN'],
-    feedback: ['feedback-ja.js', 'SPARK_FEEDBACK_JA'], page: 'spark.html', language: 'en+ja'},
+    feedback: ['feedback-ja.js', 'SPARK_FEEDBACK_JA'], page: 'index.html#spark', language: 'en+ja'},
   {dir: 'de-pro', global: 'DEPRO_BANK', files: ['depro-bank.js'], plan: ['depro-plan.js', 'DEPRO_PLAN'],
-    page: 'de-pro.html', language: 'ja+en'},
+    page: 'index.html#de-pro', language: 'ja+en'},
   {dir: 'context-engineer', global: 'CE_BANK', files: ['ce-bank.js'], plan: ['ce-plan.js', 'CE_PLAN'],
-    page: 'context-engineer.html', language: 'en+ja'},
+    page: 'index.html#context-engineer', language: 'en+ja'},
   {dir: 'data-analyst', global: 'DA_BANK', files: ['da-bank.js'], plan: ['da-plan.js', 'DA_PLAN'],
-    page: 'data-analyst.html', language: 'en'},
-  {dir: 'vocabulary', global: 'VOCAB_BANK', files: ['vocab-bank.js'], page: 'vocabulary.html', language: 'en+ja',
+    page: 'index.html#data-analyst', language: 'en'},
+  {dir: 'vocabulary', global: 'VOCAB_BANK', files: ['vocab-bank.js'], page: 'index.html#vocabulary', language: 'en+ja',
     details: ['vocab-bank.js', 'VOCAB_DETAILS'], summary: ['vocab-bank.js', 'VOCAB_SUMMARY']},
 ];
 
