@@ -152,7 +152,8 @@ if(STUDY_ROUTE){
  for(const t of document.querySelectorAll('template'))t.remove();
  document.body.prepend(shell);
  (function(){const button=document.querySelector('#themeToggle');function render(){const dark=document.documentElement.dataset.theme!=='light';button.textContent=dark?'表示：ダーク':'表示：ライト';button.setAttribute('aria-pressed',String(dark));}button.onclick=()=>{const next=document.documentElement.dataset.theme==='light'?'dark':'light';document.documentElement.dataset.theme=next;try{localStorage.setItem('study-theme',next);}catch{}render();};render();})();
- const list=[...page.before,page.app,'study-guards.js?v=20261221-lazy-r1',...(page.display?['study-display.js?v=20261221-one-page-r1']:[]),...page.after,'study-sync.js?v=20261221-one-page-r1'];
+ const exam=STUDY_ROUTE!=='vocabulary';
+ const list=[...page.before,'study-app-core.js?v=20261221-one-page-r1',...(exam?['study-exam-core.js?v=20261221-one-page-r1']:[]),page.app,'study-guards.js?v=20261221-lazy-r1',...(page.display?['study-display.js?v=20261221-one-page-r1']:[]),...page.after,'study-sync.js?v=20261221-one-page-r1'];
  for(const src of list){const s=document.createElement('script');s.src=src;s.async=false;document.body.append(s);}
 }else{
  document.querySelectorAll('template').forEach(t=>t.remove());

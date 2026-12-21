@@ -8,14 +8,9 @@ const $=s=>document.querySelector(s),app=$('#app'),own=(o,k)=>Object.prototype.h
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const date=v=>v?new Date(v).toLocaleString('ja-JP'):'—',pct=(n,d)=>d?Math.round(n/d*100)+'%':'—';
 const letters=xs=>xs.map(i=>String.fromCharCode(65+i)).join('・');
-function notice(t){$('#status').textContent=t;}
 function save(){if(storageBlocked){notice('元の記録を保護しています。記録画面からバックアップしてください。');return false;}try{if(StudyLibrary.capture(state))window.dispatchEvent(new Event('study-saved'));if($('#status').textContent.startsWith('保存できません：'))notice('');return true;}catch(e){notice('保存できません：'+e.message+'。記録を書き出してください。');return false;}}
-function refreshBankList(){}
 function prepareRebuildLibrary(value){return value;}
-function switchBank(id){leave();StudyLibrary.select(NEW_BANK);DATA=StudyLibrary.current;E=LearningEngine.makeEngine(DATA);Q=E.questionMap;state=StudyLibrary.state;home();}
 if(StudyLibrary.active!==NEW_BANK){StudyLibrary.select(NEW_BANK);DATA=StudyLibrary.current;E=LearningEngine.makeEngine(DATA);Q=E.questionMap;state=StudyLibrary.state;}
-function inline(s){return esc(s).replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\[([^\]]+)\]\((https:\/\/[^\s)]+)\)/g,'<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');}
-function md(text,q){const seen=new Set();return String(text||'').split(/(```[\s\S]*?```)/g).map(chunk=>{if(chunk.startsWith('```'))return '<pre><code>'+esc(chunk.replace(/^```[^\n]*\n?/, '').replace(/```$/,''))+'</code></pre>';return chunk.split(/(!\[[^\]]*\]\(https:\/\/[^)]+\))/g).map(part=>{const m=part.match(/^!\[([^\]]*)\]\((https:\/\/[^)]+)\)$/);if(m){if(seen.has(m[2]))return '';seen.add(m[2]);const image=q?.images?.find(i=>i.url===m[2]);return image?'<figure><img class="source-image" src="'+esc(image.local)+'" alt="'+esc(image.alt)+'"><figcaption class="small muted">設問のデータ表</figcaption></figure>':'<p>画像は原資料を参照してください。</p>';}return inline(part).replace(/\n/g,'<br>');}).join('');}).join('');}
 function readableStem(text,language='en'){
  const source=String(text||'');
  if(typeof Intl.Segmenter!=='function')return source;
@@ -34,24 +29,11 @@ function readableStem(text,language='en'){
  }).join('');
 }
 function stemMarkup(q,language='en'){const text=language==='ja'?q.stem_ja:q.stem;return md(PLAN.new_question_ids.includes(q.id)?readableStem(text,language):text,q);}
-function button(t,attrs='',primary=false){return '<button '+attrs+' class="'+(primary?'primary':'')+'">'+esc(t)+'</button>';}
-function tickTime(){if(!timing)return;const s=state.sessions[timing.key];if(!s){timing=null;return;}const now=Date.now();if(!document.hidden)s.timesMs[timing.id]=(s.timesMs[timing.id]||0)+Math.min(Math.max(0,now-timing.at),5000);timing.at=now;}
-function leave(){tickTime();timing=null;activeKey=null;save();}
-function navigate(v){leave();view=v;document.querySelectorAll('[data-nav]').forEach(b=>b.classList.toggle('selected',b.dataset.nav===v));({home,study,analytics,history,records,drills:study}[v]||home)();}
-function resultAnswer(a,id){return a.review?a.review.events.find(e=>e.questionId===id)?.answer:a.answers[id];}
-function score(a,map=Q){const ids=a.ids.filter(id=>map[id]&&!map[id].grading_hold);return {n:ids.length,c:ids.filter(id=>LearningEngine.isCorrect(resultAnswer(a,id),map[id])).length,held:a.ids.length-ids.length,answered:ids.filter(id=>own(a.answers,id)).length};}
-function exposure(a){const x={first:{n:0,c:0},repeat:{n:0,c:0},unknown:{n:0,c:0},unshown:{n:0,c:0}};for(const id of a.ids){if(!Q[id]||Q[id].grading_hold)continue;const shown=own(a.shown||{},id)||own(a.answers,id),key=!shown?'unshown':a.exposedBefore?.[id]===false?'first':a.exposedBefore?.[id]===true?'repeat':'unknown';x[key].n++;x[key].c+=LearningEngine.isCorrect(resultAnswer(a,id),Q[id]);}return x;}
-function archiveEntries(){return Object.entries(StudyLibrary.snapshot().banks).filter(([id])=>id!==NEW_BANK).map(([id,b])=>{const data=id==='spark'?{...SPARK_QUESTION_BANK,exams:[...SPARK_QUESTION_BANK.exams,...STUDY_BUNDLED_BANKS.filter(x=>x.id===StudyLibrary.LEGACY_M5).flatMap(x=>x.exams),...SPARK_PRIORITY_EXAMS],additional:SPARK_ADDITIONAL_QUESTIONS.questions}:b.data;const engine=LearningEngine.makeEngine(data);return {id,data,engine,state:b.state};});}
 function historicDomains(){return {};}
 
 function recommendations(){const old=historicDomains(),st=E.buildStats(state),rows=Object.keys(PLAN.quotas).map(d=>{const qs=E.allQuestions.filter(q=>q.domain===d&&PLAN.new_question_ids.includes(q.id)&&!q.grading_hold),answered=qs.map(q=>st.questions[q.id]).filter(s=>s.answered),n=answered.reduce((a,s)=>a+s.answered,0),w=answered.reduce((a,s)=>a+s.wrong,0),prior=old[d];return {domain:d,value:n?w/n*n/(n+5):prior?((prior.n-prior.c)/prior.n)*Math.min(1,prior.ids.size/10):(['Architecture','Tuning'].includes(d)?.3:.1),source:n?'Data Analystの解答履歴':prior?'以前の教材の履歴':'初期の学習順'};});return rows.sort((a,b)=>b.value-a.value);}
-function currentStats(scope='mock'){
- const stats=E.buildStats(state),allowed=new Set(scope==='all'?PLAN.new_question_ids:PLAN.mock_question_ids);
- return E.allQuestions.filter(q=>allowed.has(q.id)&&!q.grading_hold).map(q=>({q,s:stats.questions[q.id]}));
-}
 function questionLabel(q){return PLAN.source_labels[q.id]||q.id;}
 
-function orderedOptions(q,order){return Array.isArray(order)&&order.length===q.options.length?order:q.options.map((_,i)=>i);}
 function cleanChoiceLabel(value,index){
  const letter=String.fromCharCode(65+index);
  return String(value).replace(new RegExp('^\\s*'+letter+'[.．)）]\\s*'),'').replace(new RegExp('^(\\s*```[^\\n]*\\n\\s*)'+letter+'[.．)）]\\s*'),'$1');
@@ -62,8 +44,6 @@ function questionStem(q){return questionLanguage()==='ja'?q.stem_ja:q.stem;}
 
 function optionContent(q,i,position=i){return '<b class="option-letter">'+String.fromCharCode(65+position)+'.</b> '+md(questionLanguage()==='ja'?cleanChoiceLabel(q.options_ja[i],i):optionText(q,i),q);}
 
-function displayLetters(indexes,order){return letters(indexes.map(i=>order.indexOf(i)).filter(i=>i>=0).sort((a,b)=>a-b));}
-function selectionMessage(q,selected,answered){return !answered&&E.correctIndexes(q).length>1?selected.length+' / '+E.correctIndexes(q).length+' 選択':'';}
 function recordSelection(s,q,values){
  const count=E.correctIndexes(q).length,multi=count>1;
  const selected=[...new Set(values)].filter(i=>Number.isInteger(i)&&i>=0&&i<q.options.length).sort((a,b)=>a-b);
@@ -131,8 +111,6 @@ function bindAnswerSelection(s,q){
   if(!s.review)syncQuestionProgress(s);
  };
 }
-function originalIds(){return PLAN.retained_question_ids||PLAN.source_question_ids||E.allQuestions.filter(q=>q.number).map(q=>q.id);}
-function ensureSettings(){state.settings??={};const previous=StudyLibrary.snapshot().banks.spark?.state?.settings||{};if(StudyPlanner.restoreSettings(state.settings,previous))save();}
 function reviewStudyPanel(){
  const stats=E.buildStats(state),all=StudyPlanner.reviewAll(E,state,DATA,PLAN,Date.now(),stats),running=state.sessions[REVIEW_KEY];
  return `<section class="card"><h3>対象がなくなるまで復習</h3><p class="small muted">144問から、復習期限を迎えた問題と未克服の苦手問題だけを出題します。未見問題は含みません。</p><p>${running?'途中の復習：残り '+running.review.queue.length+'問':'現在の対象 '+all.ids.length+'問 · 期限復習 '+all.counts.due+' / 苦手 '+all.counts.wrong}</p>${button(running?'続きから':'まとめて復習を始める',`data-review-all ${all.ids.length||running?'':'disabled'}`,true)}<p class="small muted">誤答は同じセッションの後ろへ自動で戻ります。正解すると今回の復習を完了します。時間制限はなく、中断・再開できます。</p></section>`;
@@ -158,7 +136,6 @@ function rebuildArchivePanel(){return "";}
 function showRebuildArchive(){}
 
 function bindCommon(){app.querySelectorAll('[data-category]').forEach(b=>b.onclick=()=>beginCategory(b.dataset.category));app.querySelectorAll('[data-category-wrong]').forEach(b=>b.onclick=()=>beginCategory(b.dataset.categoryWrong,true));app.querySelectorAll('[data-rebuild-archive]').forEach(b=>b.onclick=()=>showRebuildArchive(b.dataset.rebuildArchive));app.querySelectorAll('[data-review-all]').forEach(b=>b.onclick=()=>{const p=StudyPlanner.reviewAll(E,state,DATA,PLAN);begin({key:REVIEW_KEY,title:'対象がなくなるまで復習',ids:p.ids,minutes:0,mode:'review-all',review:true});});app.querySelectorAll('[data-nav]').forEach(b=>b.onclick=()=>navigate(b.dataset.nav));app.querySelectorAll('[data-resume]').forEach(b=>b.onclick=()=>resume(b.dataset.resume));app.querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{const k=b.dataset.remove,s=state.sessions[k];state.settings['session-deleted:'+s.id]=true;state.sessionTrash[s.id]=s;delete state.sessions[k];save();home();});app.querySelectorAll('[data-restore]').forEach(b=>b.onclick=()=>{const id=b.dataset.restore,s=state.sessionTrash[id];if(!s||false)return;state.settings['session-deleted:'+id]=false;if(state.sessions[s.key])s.key='restored-'+Date.now();state.sessions[s.key]=s;delete state.sessionTrash[id];save();home();});app.querySelectorAll('[data-form]').forEach(b=>b.onclick=()=>{const f=PLAN.forms.find(f=>f.id===b.dataset.form);begin({key:f.id,title:f.title,ids:f.ids,minutes:f.minutes});});app.querySelectorAll('[data-source-set]').forEach(b=>b.onclick=()=>{const e=DATA.exams.find(e=>e.id===b.dataset.sourceSet);begin({key:e.id,title:e.title,ids:e.questions.map(q=>q.id).filter(id=>PLAN.new_question_ids.includes(id)),minutes:0,allowHeld:true});});app.querySelectorAll('[data-domain]').forEach(b=>b.onclick=()=>begin({key:'domain-'+Date.now(),title:b.dataset.domain+' · Data Analyst演習',ids:StudyPlanner.eligible(E,DATA,PLAN).filter(q=>q.domain===b.dataset.domain).map(q=>q.id),minutes:0}));}
-function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 function startRandom(){
  const ids=shuffle(StudyPlanner.eligible(E,DATA,PLAN)).slice(0,15).map(q=>q.id);
  begin({key:'da-random-'+Date.now(),title:'Data Analyst · 15問ランダム',ids,minutes:0});
@@ -193,7 +170,6 @@ function renderReviewQuestion(s){
  $('#reviewNext').onclick=()=>{tickTime();if(E.advanceReview(state,activeKey)){save();renderQuestion();document.querySelector('.question-card')?.scrollIntoView({block:'start'});}else submit(false,true);};
  if(!answered)timing={key:activeKey,id:q.id,at:Date.now()};save();clockTick();
 }
-function move(n){const s=state.sessions[activeKey];tickTime();s.pos+=n;renderQuestion();document.querySelector('.question-card')?.scrollIntoView({block:'start'});}
 function feedback(q,answer,rawOrder,instant=false){
  const chosen=Array.isArray(answer)?answer:answer===undefined?[]:[answer],correct=E.correctIndexes(q),order=orderedOptions(q,rawOrder);
  function labels(text){return String(text||'').split(/(```[\s\S]*?```)/g).map(part=>part.startsWith('```')?part:part.replace(/\b(Option\s+)([A-H])\b/g,(_,p,l)=>p+String.fromCharCode(65+order.indexOf(l.charCodeAt(0)-65))).replace(/(^|\n)([A-H])([.)]\s)/g,(_,p,l,s)=>p+String.fromCharCode(65+order.indexOf(l.charCodeAt(0)-65))+s)).join('');}
@@ -201,10 +177,8 @@ function feedback(q,answer,rawOrder,instant=false){
  return `<section class="explain answer-feedback" data-question-id="${esc(q.id)}" ${instant?'id="instantFeedback" tabindex="-1"':''} aria-label="回答解説"><h3 class="feedback-result ${q.grading_hold?'':E.isCorrect(answer,q)?'good':'bad'}">${q.grading_hold?'採点保留':answer===undefined?'未解答':E.isCorrect(answer,q)?'正解':'不正解'} · ${q.grading_hold?'原資料の想定正答':'正答'} ${displayLetters(correct,order)}</h3><p class="small muted">あなたの回答：${chosen.length?displayLetters(chosen,order):'未解答'}</p>${q.grading_hold?'<p class="notice">'+esc(q.grading_hold)+'</p>':''}<h4>問題文</h4><div class="original-stem" lang="en">${stemMarkup(q,'en')}</div><h4>解説（英語原文）</h4><div class="exam-reasoning" lang="en">${md(labels(q.source_explanation||q.explanation_ja),q)}</div><details><summary>選択肢ごとの確認</summary><div class="option-explanations">${order.map((i,position)=>`<section class="option-explanation"><h5>${String.fromCharCode(65+position)}. ${correct.includes(i)?'原資料の正答':'選択肢'}${chosen.includes(i)?' · あなたの選択':''}</h5><div lang="en">${md(optionText(q,i),q)}</div><div class="option-reason" lang="en">${md(labels(q.source_option_explanations?.[i]||''),q)}</div></section>`).join('')}</div></details><details class="answer-references"><summary>公式の確認先・原資料</summary><div class="toolbar">${refs.map((u,i)=>'<a href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">公式参照 '+(i+1)+'</a>').join('')}</div><p class="small muted">${esc(q.validation)}</p><details><summary>提供時の解説（選択肢記号は元の並び）</summary><div lang="en">${md(q.source_explanation,q)}</div></details></details></section>`;
 }
 
-function clockTick(){if(!activeKey)return;const s=state.sessions[activeKey];if(!s)return;if(s.deadline){const n=Math.max(0,Math.ceil((s.deadline-Date.now())/1000));if($('#clock'))$('#clock').textContent=Math.floor(n/60)+':'+String(n%60).padStart(2,'0');if(n===0)submit(true);}else if($('#clock'))$('#clock').textContent='時間制限なし';}
 setInterval(()=>{tickTime();clockTick();if(activeKey)save();},1000);
 document.addEventListener('visibilitychange',()=>{tickTime();if(timing)timing.at=Date.now();save();});
-function submit(auto,confirmed=false){const s=state.sessions[activeKey];if(!s)return;if(!auto&&!confirmed){if($('#submitDialog'))return;const k=activeKey,dialog=document.createElement('dialog');dialog.id='submitDialog';dialog.innerHTML=`<h2>提出して採点しますか？</h2><p>未解答 ${s.ids.length-Object.keys(s.answers).length}問。複数選択で指定数に足りない回答は、未解答として採点します。</p><div class="toolbar">${button('戻る','id="cancelSubmit"')}${button('提出を確定','id="confirmSubmit"',true)}</div>`;document.body.append(dialog);$('#cancelSubmit').onclick=()=>dialog.close();$('#confirmSubmit').onclick=()=>{dialog.close();if(activeKey===k)submit(false,true);};dialog.onclose=()=>dialog.remove();dialog.showModal();return;}$('#submitDialog')?.close();tickTime();timing=null;const a=E.finish(state,activeKey,auto);save();activeKey=null;view='result';showResult(a);if(auto)notice('制限時間になったため自動提出しました。');}
 function review(a,filter='needs'){
  return a.ids.filter(id=>Q[id]).filter(id=>filter==='all'||filter==='held'?filter==='all'||!!Q[id].grading_hold:!Q[id].grading_hold&&!E.isCorrect(resultAnswer(a,id),Q[id])).map(id=>{
   const q=Q[id],ans=resultAnswer(a,id);
@@ -228,8 +202,6 @@ function analytics(){
 }
 
 function history(){view='history';const old=archiveEntries();app.innerHTML=resumePanel()+rebuildArchivePanel()+`<section class="card"><h2>Data Analystの学習履歴</h2>${state.attempts.slice().reverse().map(a=>{const s=score(a);return `<div class="history-row"><span><b>${esc(attemptTitle(a))}</b><br><small>${date(a.date)}</small></span><span>${a.review?'初回 ':''}${s.c}/${s.n} · ${pct(s.c,s.n)}</span>${button('解説を見る',`data-result="${esc(a.id)}"`)}</div>`;}).join('')||'<p>提出済みの記録はありません。</p>'}</section><section class="card"><h2>以前の学習履歴</h2><p class="small muted">ほかの問題集の成績も保持しています。Sparkの演習は上の問題集リンクから開けます。</p>${old.map(b=>`<details><summary>${esc(b.data.title||b.id)} · 完了${b.state.attempts.length}件 / 途中${Object.keys(b.state.sessions).length}件 / 補強記録${Object.keys(b.state.drills||{}).length}件</summary>${b.state.attempts.slice().reverse().map(a=>`<details class="review"><summary>${date(a.date)} · ${esc(a.title||a.exam)} · ${a.correct}/${a.total}</summary><p>経過時間 ${Math.round(a.elapsedSeconds||0)}秒。問題ID・選択肢番号は当時の記録です。</p><div class="table-wrap"><table><thead><tr><th>問題ID</th><th>回答番号</th><th>時間</th></tr></thead><tbody>${a.ids.map(id=>`<tr><td>${esc(id)}</td><td>${a.answers[id]===undefined?'未解答':letters(Array.isArray(a.answers[id])?a.answers[id]:[a.answers[id]])}</td><td>${a.timesMs?.[id]===undefined?'—':Math.round(a.timesMs[id]/1000)+'秒'}</td></tr>`).join('')}</tbody></table></div></details>`).join('')||'<p>提出記録なし</p>'}${Object.values(b.state.sessions).map(s=>`<p>途中：${esc(attemptTitle(s))} · 回答${Object.keys(s.answers).length}/${s.ids.length}問（保存済み）</p>`).join('')}</details>`).join('')}</section>`;bindCommon();app.querySelectorAll('[data-result]').forEach(b=>b.onclick=()=>showResult(state.attempts.find(a=>a.id===b.dataset.result)));}
-function exportSnapshot(){const snapshot=StudyLibrary.snapshot();snapshot.banks[StudyLibrary.active].state=E.normalizeState(state);return snapshot;}
-function download(value,name){const a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(value,null,2)],{type:'application/json'}));a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 function records(){
  view='records';app.innerHTML=`<section class="card"><h2>記録の保存・復元</h2>${StudyLibrary.error?'<p class="notice">'+esc(StudyLibrary.error)+'</p>':''}<div class="toolbar">${button('全問題集・履歴を保存','id="exportAll"',true)}${button('Data Analyst 教材を保存','id="exportBank"')}</div><label class="file-button">バックアップJSONを統合<input type="file" id="importRecords" accept="application/json,.json"></label><p id="importStatus" role="status"></p><p class="small muted">各試験と英語読解の履歴を個別に保持します。Googleログインと自動同期は共通です。</p></section><section class="card"><h3>教材の参照</h3><p>受領した3模試を元の順序で9冊に分割しました。問題文・選択肢・解説は英語原文を保持し、コードの改行を整えています。全144問中4問は原資料の不整合を表示して採点保留です。</p><p><a href="${esc(PLAN.official_guide.url)}" target="_blank" rel="noopener noreferrer">公式試験ページ</a></p><p class="small muted">添付教材の正答は全問を実行検証したものではありません。原資料に旧UI・用語を含みます。</p></section>`;
  $('#exportAll').onclick=()=>{save();download(exportSnapshot(),'全問題集・学習履歴.json');};
@@ -237,7 +209,6 @@ function records(){
  $('#importRecords').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{if(f.size>20*1024*1024)throw Error('上限20MBです');const raw=JSON.parse(await f.text());let incoming=raw;if(raw.schema!=='study-library-v1'){const found=['local','cloud','import'].map(k=>raw[k]).filter(x=>x?.schema==='study-library-v1');if(found.length)incoming=found.reduce((a,b)=>StudyLibrary.merge(null,a,b).value);else incoming=raw.local||raw;}const local=StudyLibrary.snapshot(),merged=StudyLibrary.merge(null,local,incoming);StudyStorage.setItem('study-sync-backup',JSON.stringify({local,remote:incoming,at:new Date().toISOString()}));StudyLibrary.accept(merged.value);state=StudyLibrary.state;storageBlocked=!!StudyLibrary.error;window.dispatchEvent(new Event('study-saved'));$('#importStatus').textContent='履歴を統合しました。';}catch(err){$('#importStatus').textContent='復元できません：'+err.message;}e.target.value='';};
 }
 
-function drills(){study();}
 document.querySelectorAll('nav [data-nav]').forEach(b=>b.onclick=()=>navigate(b.dataset.nav));
 window.addEventListener('pagehide',()=>{tickTime();save();});
 save();home();if(StudyLibrary.error)notice('保存記録を保護しています。記録画面から元のデータを書き出してください。');
