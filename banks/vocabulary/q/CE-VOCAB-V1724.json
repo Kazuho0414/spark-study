@@ -1,0 +1,26 @@
+{
+ "stem": "この語彙は何か？\nvolume-level",
+ "stem_ja": "「volume-level」の意味として最も適切なものを選んでください。",
+ "options": [
+  "テーブル単位の",
+  "ページ単位の",
+  "ボリューム単位の",
+  "状態情報の単位での"
+ ],
+ "options_ja": [
+  "テーブル単位の",
+  "ページ単位の",
+  "ボリューム単位の",
+  "状態情報の単位での"
+ ],
+ "explanation_ja": "volume-level ＝ ボリューム単位の。\nvolumeは量またはUC Volumes、tableは表またはDBテーブル。",
+ "distractors_ja": [
+  "これは table-level の意味です。volume-level は「ボリューム単位の」です。",
+  "これは page-level の意味です。volume-level は「ボリューム単位の」です。",
+  "正解。volume-level は「ボリューム単位の」です。",
+  "これは state-level の意味です。volume-level は「ボリューム単位の」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "retired": true
+}

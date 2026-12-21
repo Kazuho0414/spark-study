@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\ndistraction",
+ "stem_ja": "「distraction」の意味として最も適切なものを選んでください。",
+ "options": [
+  "矛盾する・矛盾・相反する",
+  "補償・損害を補填する義務",
+  "注意散漫・無関係な情報に注意を奪われること",
+  "訓練する・学習させる・学習"
+ ],
+ "options_ja": [
+  "矛盾する・矛盾・相反する",
+  "補償・損害を補填する義務",
+  "注意散漫・無関係な情報に注意を奪われること",
+  "訓練する・学習させる・学習"
+ ],
+ "explanation_ja": "distraction ＝ 注意散漫・無関係な情報に注意を奪われること。",
+ "distractors_ja": [
+  "これは contradict の意味です。distraction は「注意散漫・無関係な情報に注意を奪われること」です。",
+  "これは indemnification の意味です。distraction は「注意散漫・無関係な情報に注意を奪われること」です。",
+  "正解。distraction は「注意散漫・無関係な情報に注意を奪われること」です。",
+  "これは training の意味です。distraction は「注意散漫・無関係な情報に注意を奪われること」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

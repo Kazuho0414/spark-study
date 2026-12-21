@@ -1,0 +1,32 @@
+{
+ "stem": "A data engineer uses Lakeflow Spark Declarative Pipelines to process customer changes from a cloud event stream with limited retention. The stream contains insert, update, and delete events, which an `AUTO CDC INTO` flow applies to the `customer_dim` streaming table using SCD Type 1 semantics.\n\nA downstream workload must incrementally consume only customer updates and deletions. How should the engineer implement this requirement?",
+ "options": [
+  "A. Stream directly from `customer_dim` with `ignoreChanges` enabled so that updates and deletions do not interrupt processing.",
+  "B. Stream from the Change Data Feed of `customer_dim` and filter the CDF metadata to retain only the required update and delete events.",
+  "C. Convert `customer_dim` to an SCD Type 2 table because downstream streaming is not supported for SCD Type 1 targets.",
+  "D. Avoid reading `customer_dim` because an SCD Type 1 target contains modifications that can terminate a direct streaming read; instead, create another consumer against the original event stream.d filter for the required change types to process updates and deletes incrementally."
+ ],
+ "stem_ja": "データエンジニアは、保持期間に限りがあるクラウドイベントストリームから、Lakeflow Spark Declarative Pipelinesで顧客の変更を処理します。挿入・更新・削除イベントは、AUTO CDC INTOフローによってSCD Type 1の`customer_dim`ストリーミングテーブルへ適用されます。\n\n下流では顧客の更新と削除だけを増分消費したいと考えています。実装方法はどれですか。",
+ "options_ja": [
+  "ignoreChangesを有効にしてcustomer_dimを直接ストリーム読取りし、更新・削除で停止しないようにする。",
+  "customer_dimの変更データフィードをストリーム読取りし、CDFメタデータで必要な更新・削除イベントだけに絞る。",
+  "SCD Type 1ターゲットから下流へストリーム配信できないため、Type 2へ変える。",
+  "変更で直接読取りが停止するcustomer_dimは読まず、元イベントストリームに別のコンシューマーを作り、必要な変更種別を絞って増分処理する。"
+ ],
+ "explanation_ja": "SCD Type 1の現在状態には更新・削除があるため、普通の追記型ストリーム読取りではなくCDFで変更を取得します。_change_typeを使い、削除と更新後イメージなど必要な種別だけを残します。元ストリームの保持が短い場合でも、Delta側の保持条件内で変更を利用できる点が重要です。",
+ "distractors_ja": [
+  "ignoreChangesは更新後の再出力などを起こし得ますが、削除を必要な変更イベントとして伝えません。",
+  "CDFの変更種別を使い、必要な更新・削除だけを下流で増分処理できます。",
+  "CDFによる下流消費が可能であり、そのためだけにSCD Type 2へ変更する必要はありません。",
+  "元ストリームへの別消費も設計次第で可能ですが、保持制限があり、既存ターゲットのCDFを使う方が直接的です。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/ldp/cdc-advanced",
+ "references": [
+  "https://docs.databricks.com/aws/en/ldp/cdc-advanced",
+  "https://docs.databricks.com/aws/en/tables/features/change-data-feed",
+  "https://docs.databricks.com/aws/en/structured-streaming/delta-lake",
+  "https://docs.databricks.com/aws/en/ldp/cdc"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

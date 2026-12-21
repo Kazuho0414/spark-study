@@ -1,0 +1,32 @@
+{
+ "stem": "A data engineer is creating a Lakeflow Spark Declarative Pipeline for streaming orders. Auto Loader writes the incoming data to `bronze_orders`. Before records are written to `silver_orders`, the pipeline must enforce these rules:\n\n- \n`customer_id` must not be null.\n\n- \n`amount` must be greater than zero.\n\n- \nRows that violate either rule must be dropped.\n\nAssume the current pipelines module is imported as follows:\n\n```\nfrom pyspark import pipelines as dp\n```\n\nWhich Python definition implements the requirements?",
+ "options": [
+  "A.\n\n```\n@dp.table\n@dp.expect_or_drop(\n    \"valid_customer\", \"customer_id IS NOT NULL\")\n@dp.expect_or_drop(\n    \"valid_amount\", \"amount > 0\")\ndef silver_orders():\n    return spark.readStream.table(\"bronze_orders\")\n```",
+  "B.\n\n```\n@dp.table\ndef silver_orders():\n    return (\n        spark.readStream.table(\"bronze_orders\")\n        .expect_or_drop(\n            \"valid_customer\", \"customer_id IS NOT NULL\")\n        .expect_or_drop(\"valid_amount\", \"amount > 0\")\n    )\n```",
+  "C.\n\n```\n@dp.table\n@dp.expect(\n    \"valid_customer\", \"customer_id IS NOT NULL\")\n@dp.expect(\n    \"valid_amount\", \"amount > 0\")\ndef silver_orders():\n    return spark.readStream.table(\"bronze_orders\")\n```",
+  "D.\n\n```\n@dp.table\ndef silver_orders():\n    return (\n        spark.readStream.table(\"bronze_orders\")\n        .expect(\n            \"valid_customer\", \"customer_id IS NOT NULL\")\n        .expect(\"valid_amount\", \"amount > 0\")\n    )\n```"
+ ],
+ "stem_ja": "データエンジニアは、注文をストリーム処理するLakeflow Spark Declarative Pipelineを作っています。Auto Loaderは入力をbronze_ordersへ書き込みます。silver_ordersへ書く前に、customer_idがNULLでないこと、amountが0より大きいことを検査し、どちらかに違反する行を削除する必要があります。\n\n現在のpipelinesモジュールを次のようにimportしたとします。\n\n```\nfrom pyspark import pipelines as dp\n```\n\n要件を満たすPython定義はどれですか。",
+ "options_ja": [
+  "```\n@dp.table\n@dp.expect_or_drop(\n    \"valid_customer\", \"customer_id IS NOT NULL\")\n@dp.expect_or_drop(\n    \"valid_amount\", \"amount > 0\")\ndef silver_orders():\n    return spark.readStream.table(\"bronze_orders\")\n```",
+  "```\n@dp.table\ndef silver_orders():\n    return (\n        spark.readStream.table(\"bronze_orders\")\n        .expect_or_drop(\n            \"valid_customer\", \"customer_id IS NOT NULL\")\n        .expect_or_drop(\"valid_amount\", \"amount > 0\")\n    )\n```",
+  "```\n@dp.table\n@dp.expect(\n    \"valid_customer\", \"customer_id IS NOT NULL\")\n@dp.expect(\n    \"valid_amount\", \"amount > 0\")\ndef silver_orders():\n    return spark.readStream.table(\"bronze_orders\")\n```",
+  "```\n@dp.table\ndef silver_orders():\n    return (\n        spark.readStream.table(\"bronze_orders\")\n        .expect(\n            \"valid_customer\", \"customer_id IS NOT NULL\")\n        .expect(\"valid_amount\", \"amount > 0\")\n    )\n```"
+ ],
+ "explanation_ja": "期待値はDataFrameのメソッドではなく、テーブル関数に付けるデコレーターです。不正行を落とすにはdp.expect_or_dropを使います。2条件を別々のデコレーターで付けても、いずれかに違反すれば除外できます。expectだけなら計測・警告であり、不正行も残ります。",
+ "distractors_ja": [
+  "正しいデコレーターを使い、顧客ID欠落または金額不正の行を出力から除外できます。",
+  "expect_or_dropをDataFrameのメソッドとして呼んでおり、対応するAPIの使い方ではありません。",
+  "expectは不正行を残すため、違反行を落とす条件を満たしません。",
+  "expectをDataFrameのメソッドとして呼ぶ構文が誤りで、行削除の動作にもなりません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/ldp/expectations",
+ "references": [
+  "https://docs.databricks.com/aws/en/ldp/expectations",
+  "https://docs.databricks.com/aws/en/ldp/developer/python-ref",
+  "https://docs.databricks.com/aws/en/ldp/developer/python-dev",
+  "https://docs.databricks.com/aws/en/ldp/best-practices"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

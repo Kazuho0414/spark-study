@@ -1,0 +1,31 @@
+{
+ "stem": "A Delta table named `orders` has deletion vectors enabled. A data engineer executes:\n\n```\nDELETE FROM orders\nWHERE status = 'cancelled';\n```\n\nWhat happens when Delta Lake uses deletion vectors to process this command?",
+ "options": [
+  "A.\n\nDelta Lake immediately rewrites every affected Parquet file without the cancelled rows.",
+  "B.\n\nDelta Lake modifies the affected rows inside the Parquet files and also records their deletion in table metadata.",
+  "C.\n\nDelta Lake records the deleted-row positions in deletion-vector metadata while leaving the existing Parquet files unchanged.",
+  "D.\n\nDelta Lake immediately and permanently removes all physical data associated with the cancelled orders."
+ ],
+ "stem_ja": "ordersというDeltaテーブルでは削除ベクトルが有効です。データエンジニアは次を実行します。\n\n```\nDELETE FROM orders\nWHERE status = 'cancelled';\n```\n\nDelta Lakeがこのコマンドを削除ベクトルで処理すると、どうなりますか。",
+ "options_ja": [
+  "影響するすべてのParquetファイルを、キャンセル行を除いて直ちに書き直す。",
+  "Parquet内の対象行を直接変更し、テーブルメタデータにも削除を記録する。",
+  "既存Parquetファイルを変更せず、削除対象の行位置を削除ベクトルのメタデータへ記録する。",
+  "キャンセル注文に関連する物理データを、すべて直ちに完全削除する。"
+ ],
+ "explanation_ja": "削除ベクトルは、元Parquetを直ちに書き直さず、読取り対象から除く行の位置を記録します。DELETEの後に通常のクエリで見えなくなることと、物理データが完全消去されたことは別です。物理的なパージや不要ファイル削除は、後続の保守手順と保持期間に従います。",
+ "distractors_ja": [
+  "従来のファイル書換えとは異なり、削除ベクトルでは行位置を記録して即時書換えを避けます。",
+  "Parquetの行をその場で変更するin-place更新ではありません。",
+  "元ファイルを保ったまま無効行の位置を記録する、削除ベクトルの動作です。",
+  "論理削除の完了だけで、過去版や元ファイルの全バイトが即時に消去されるわけではありません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/tables/features/deletion-vectors",
+ "references": [
+  "https://docs.databricks.com/aws/en/tables/features/deletion-vectors",
+  "https://docs.databricks.com/aws/en/optimizations/predictive-io",
+  "https://docs.databricks.com/aws/en/delta/vacuum"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

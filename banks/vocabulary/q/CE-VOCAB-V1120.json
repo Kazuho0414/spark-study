@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\naffects",
+ "stem_ja": "「affects」の意味として最も適切なものを選んでください。",
+ "options": [
+  "影響する",
+  "検出する・検知する",
+  "予測・予測する",
+  "収まる・適合する"
+ ],
+ "options_ja": [
+  "影響する",
+  "検出する・検知する",
+  "予測・予測する",
+  "収まる・適合する"
+ ],
+ "explanation_ja": "affects ＝ 影響する。\naffect＝影響する、effect＝影響・効果。綴りと品詞を区別する。",
+ "distractors_ja": [
+  "正解。affects は「影響する」です。",
+  "これは detected の意味です。affects は「影響する」です。",
+  "これは forecasts の意味です。affects は「影響する」です。",
+  "これは fit の意味です。affects は「影響する」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

@@ -1,0 +1,26 @@
+{
+ "stem": "この語彙は何か？\nsub-task",
+ "stem_ja": "「sub-task」の意味として最も適切なものを選んでください。",
+ "options": [
+  "分割した小さなタスク",
+  "ワークフロー・業務の流れ",
+  "パイプライン・一連の処理経路",
+  "ほかと依存しない独立したサブタスク"
+ ],
+ "options_ja": [
+  "分割した小さなタスク",
+  "ワークフロー・業務の流れ",
+  "パイプライン・一連の処理経路",
+  "ほかと依存しない独立したサブタスク"
+ ],
+ "explanation_ja": "sub-task ＝ 分割した小さなタスク。\ntaskは目的の仕事、workflow/pipelineは工程、jobは実行単位。",
+ "distractors_ja": [
+  "正解。sub-task は「分割した小さなタスク」です。",
+  "これは workflow の意味です。sub-task は「分割した小さなタスク」です。",
+  "これは pipeline の意味です。sub-task は「分割した小さなタスク」です。",
+  "これは independent-subtask の意味です。sub-task は「分割した小さなタスク」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "retired": true
+}

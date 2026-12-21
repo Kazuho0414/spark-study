@@ -1,0 +1,49 @@
+{
+ "stem": "A data analyst develops a Spark application to analyze financial data and performs the following transformations on a DataFrame: filter, select, groupBy, and coalesce.\n\nWhich of these operations causes a shuffle during execution?",
+ "options": [
+  "A.\ngroupBy",
+  "B.\nfilter",
+  "C.\nselect",
+  "D.\ncoalesce"
+ ],
+ "explanation_ja": "groupByの集計は通常shuffleする。select/filter/coalesceは同じ意味の再分配ではない。",
+ "distractors_ja": [
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/rdd-programming-guide.html#shuffle-operations",
+ "source_explanation": "Correct answer: A\n\nWhy this option is correct\n\nIn Spark, a shuffle occurs when data must be redistributed across partitions so that records with the same key are processed together. The `groupBy` operation requires Spark to reorganize data by the grouping key, which typically means moving records between partitions.\n\nExample:\n\n```\ndf.groupBy(\"account_id\").agg({\"amount\": \"sum\"})\n```\n\nIf records with the same `account_id` exist across multiple partitions, Spark must shuffle the data so that all rows with the same key end up in the same partition before performing the aggregation.\n\nBecause this involves network data movement between executors, Spark introduces a shuffle stage boundary.\n\nOfficial documentation:\n[https://spark.apache.org/docs/latest/rdd-programming-guide.html#shuffle-operations](https://spark.apache.org/docs/latest/rdd-programming-guide.html#shuffle-operations)\n\nThe Spark documentation explains that operations such as groupByKey, reduceByKey, and aggregations require a shuffle because data must be redistributed based on keys.\n\nWhy the other options are not the best choice\n\nOption B — `filter`\n\n`filter` is a narrow transformation. Each partition filters its own records independently without moving data between nodes, so no shuffle occurs.\n\nDocumentation:\n[https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.filter.html](https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.filter.html)\n\nOption C — `select`\n\n`select` only projects specific columns from each partition. It does not require data redistribution, so it also remains a narrow transformation with no shuffle.\n\nDocumentation:\n[https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.select.html](https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.select.html)\n\nOption D — `coalesce`\n\n`coalesce` reduces the number of partitions using a narrow dependency, typically avoiding a shuffle. Spark simply merges existing partitions where possible.\n\nDocumentation:\n[https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.coalesce.html](https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.coalesce.html)\n\nNeed-to-know foundational concept\n\nSpark transformations are categorized into two types:\n\nNarrow transformations\n\n- \nOperate within a single partition\n\n- \nNo data movement between nodes\n\n- \nExamples: `filter`, `select`, `map`, `coalesce`\n\nWide transformations\n\n- \nRequire data redistribution across partitions\n\n- \nTrigger a shuffle\n\n- \nExamples: `groupBy`, `join`, `distinct`, `repartition`\n\nShuffle operations are expensive because they involve disk I/O, network transfer, and serialization, making them one of the most important performance considerations in Spark workloads.",
+ "source_option_explanations": [
+  "Correct answer: A\n\nWhy this option is correct\n\nIn Spark, a shuffle occurs when data must be redistributed across partitions so that records with the same key are processed together. The `groupBy` operation requires Spark to reorganize data by the grouping key, which typically means moving records between partitions.\n\nExample:\n\n```\ndf.groupBy(\"account_id\").agg({\"amount\": \"sum\"})\n```\n\nIf records with the same `account_id` exist across multiple partitions, Spark must shuffle the data so that all rows with the same key end up in the same partition before performing the aggregation.\n\nBecause this involves network data movement between executors, Spark introduces a shuffle stage boundary.",
+  "Option B — `filter`\n\n`filter` is a narrow transformation. Each partition filters its own records independently without moving data between nodes, so no shuffle occurs.",
+  "Option C — `select`\n\n`select` only projects specific columns from each partition. It does not require data redistribution, so it also remains a narrow transformation with no shuffle.",
+  "Option D — `coalesce`\n\n`coalesce` reduces the number of partitions using a narrow dependency, typically avoiding a shuffle. Spark simply merges existing partitions where possible."
+ ],
+ "references": [
+  "https://spark.apache.org/docs/latest/rdd-programming-guide.html#shuffle-operations",
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.filter.html",
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.select.html",
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.coalesce.html"
+ ],
+ "images": [],
+ "revision": null,
+ "validation": "設問・全選択肢を静的確認。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "データアナリストは財務データを分析するSparkアプリケーションを開発し、DataFrameにfilter、select、groupBy、coalesceという変換を行います。\n\nこれらのうち、実行時にシャッフルを発生させる操作はどれですか？",
+  "options": [
+   "groupBy",
+   "filter",
+   "select",
+   "coalesce"
+  ],
+  "explanation": "groupByによる集約では、同じキーの行を同じ処理先へ集めます。ネットワーク越しの再分配が必要になる代表的な操作です。",
+  "reasons": [
+   "キーごとの集約で通常シャッフルが起こります。",
+   "各パーティション内で条件を判定できます。",
+   "通常の列選択だけなら再分配は不要です。",
+   "coalesceは既存パーティションをまとめ、通常はシャッフルしません。"
+  ]
+ }
+}

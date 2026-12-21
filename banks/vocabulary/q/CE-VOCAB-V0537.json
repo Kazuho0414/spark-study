@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nprogress",
+ "stem_ja": "「progress」の意味として最も適切なものを選んでください。",
+ "options": [
+  "〜に関係なく",
+  "〜全体で・〜をまたいで",
+  "進捗・進める",
+  "誤り・エラー"
+ ],
+ "options_ja": [
+  "〜に関係なく",
+  "〜全体で・〜をまたいで",
+  "進捗・進める",
+  "誤り・エラー"
+ ],
+ "explanation_ja": "progress ＝ 進捗・進める。",
+ "distractors_ja": [
+  "これは regardless の意味です。progress は「進捗・進める」です。",
+  "これは across の意味です。progress は「進捗・進める」です。",
+  "正解。progress は「進捗・進める」です。",
+  "これは error の意味です。progress は「進捗・進める」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

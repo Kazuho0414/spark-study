@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nrate",
+ "stem_ja": "「rate」の意味として最も適切なものを選んでください。",
+ "options": [
+  "職員の配置比率",
+  "タスクを成功した割合",
+  "率・レート",
+  "マスター・基準となる情報"
+ ],
+ "options_ja": [
+  "職員の配置比率",
+  "タスクを成功した割合",
+  "率・レート",
+  "マスター・基準となる情報"
+ ],
+ "explanation_ja": "rate ＝ 率・レート。\n数量・集計対象・費用や評価単位を確認する。\nnetは控除後、grossは控除前。割合・差額・合計も区別する。",
+ "distractors_ja": [
+  "これは staffing-ratio の意味です。rate は「率・レート」です。",
+  "これは task success rate の意味です。rate は「率・レート」です。",
+  "正解。rate は「率・レート」です。",
+  "これは master の意味です。rate は「率・レート」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

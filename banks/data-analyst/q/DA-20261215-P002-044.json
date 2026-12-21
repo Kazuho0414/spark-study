@@ -1,0 +1,30 @@
+{
+ "stem": "An analyst wants external datasets and analytics assets for lakehouse reporting. Their organization uses Unity Catalog and wants governed access without building complex ETL pipelines or copying provider data. What benefit does Databricks Marketplace provide?",
+ "options": [
+  "It sells compute resources and SQL warehouses outside Unity Catalog governance.",
+  "It schedules ETL jobs that first convert partner data into proprietary formats.",
+  "It permanently copies provider datasets into the workspace for offline use.",
+  "It helps users discover and access live external data and available analytics assets through governed sharing, without replicating the shared data."
+ ],
+ "source_explanation": "Correct Answer: D\n\nExam Reasoning Explanation\n\nDatabricks Marketplace lets users discover provider offerings and access shared data securely. Its sharing integration with Unity Catalog supports governance while allowing access to live data without maintaining a separate copy.\n\nKey Exam Clues\n\nThe requirements are third-party data, Unity Catalog governance, and no complex ETL or replication.\n\nWhy This Is Correct\n\nD describes Marketplace’s purpose. Listings can include datasets and assets such as notebooks and models; Databricks also describes dashboards among Marketplace analytics offerings. Current documentation calls the sharing foundation OpenSharing, while the question uses Delta Sharing.\n\nWhy the Other Options Are Not the Best Fit\n\n- A: Marketplace distributes data and analytics offerings, not SQL warehouse compute.\n\n- B: Access does not require an ETL job that converts shared data into a proprietary format.\n\n- C: Making a permanent offline copy defeats the live, shared-access benefit.\n\nExam Trap\n\n“Without replication” describes access to the shared data. Do not assume every type of Marketplace asset, including a dashboard, is itself a shareable data table or a live copy-free object.\n\nFoundation Concept\n\nMarketplace handles discovery of data products; the sharing protocol provides access; Unity Catalog supplies governance for a compatible Databricks workspace.\n\nReal-World Connection\n\nAn analyst can obtain access to a provider’s demographic dataset and use it alongside internal sales data for reporting, subject to the provider’s access terms and organizational permissions.\n\nMemory Hook\n\nMarketplace finds it; sharing opens it; Unity Catalog governs it.\n\n30-Second Exam Takeaway\n\nChoose D: Marketplace offers governed access to external data products without requiring a replicated data pipeline.\n\nOfficial References\n\n[Databricks — What is Databricks Marketplace?](https://docs.databricks.com/aws/en/marketplace) Describes provider listings and secure access through OpenSharing.\n\n[Databricks — Access data products in Databricks Marketplace](https://docs.databricks.com/aws/en/marketplace/get-started-consumer). Explains its integration with Unity Catalog for consumers.\n\n[Databricks — Best practices for interoperability and usability.](https://docs.databricks.com/aws/en/lakehouse-architecture/interoperability-and-usability/best-practices) Describes sharing live data without replication.\n\n[Databricks — Databricks Marketplace.](https://www.databricks.com/product/marketplace) Lists datasets, models, notebooks, applications, and dashboards among Marketplace offerings.\n\n[Databricks — Certified Data Analyst Associate Exam Guide.](https://www.databricks.com/sites/default/files/2025-10/databricks-certified-data-analyst-associate-oct-2025.pdf)Includes Marketplace features in this domain.",
+ "source_option_explanations": [
+  "A: Marketplace distributes data and analytics offerings, not SQL warehouse compute.",
+  "B: Access does not require an ETL job that converts shared data into a proprietary format.",
+  "C: Making a permanent offline copy defeats the live, shared-access benefit.",
+  "Correct Answer: D\n\nExam Reasoning Explanation\n\nDatabricks Marketplace lets users discover provider offerings and access shared data securely. Its sharing integration with Unity Catalog supports governance while allowing access to live data without maintaining a separate copy.\n\nKey Exam Clues\n\nThe requirements are third-party data, Unity Catalog governance, and no complex ETL or replication.\n\nWhy This Is Correct\n\nD describes Marketplace’s purpose. Listings can include datasets and assets such as notebooks and models; Databricks also describes dashboards among Marketplace analytics offerings. Current documentation calls the sharing foundation OpenSharing, while the question uses Delta Sharing."
+ ],
+ "references": [
+  "https://docs.databricks.com/aws/en/marketplace",
+  "https://docs.databricks.com/aws/en/marketplace/get-started-consumer",
+  "https://docs.databricks.com/aws/en/lakehouse-architecture/interoperability-and-usability/best-practices"
+ ],
+ "source_url": "https://www.udemy.com/course/databricks-certified-data-analyst-associate-practice-tests-z/",
+ "explanation_ja": "回答後の英語原文解説を参照してください。",
+ "distractors_ja": [
+  "原文解説を参照してください。",
+  "原文解説を参照してください。",
+  "原文解説を参照してください。",
+  "原文解説を参照してください。"
+ ],
+ "validation": "添付の英語原文と正答キーを保持。日本語の全文訳は未収録。原資料に由来する旧UI・用語を含みます。"
+}

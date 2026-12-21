@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\noff-topic",
+ "stem_ja": "「off-topic」の意味として最も適切なものを選んでください。",
+ "options": [
+  "古いものに優先して置き換わる",
+  "上位の・最上位",
+  "質問や議題の対象から外れた",
+  "症状から対応手順への対応付け"
+ ],
+ "options_ja": [
+  "古いものに優先して置き換わる",
+  "上位の・最上位",
+  "質問や議題の対象から外れた",
+  "症状から対応手順への対応付け"
+ ],
+ "explanation_ja": "off-topic ＝ 質問や議題の対象から外れた。",
+ "distractors_ja": [
+  "これは supersede の意味です。off-topic は「質問や議題の対象から外れた」です。",
+  "これは top の意味です。off-topic は「質問や議題の対象から外れた」です。",
+  "正解。off-topic は「質問や議題の対象から外れた」です。",
+  "これは symptom-to-procedure の意味です。off-topic は「質問や議題の対象から外れた」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

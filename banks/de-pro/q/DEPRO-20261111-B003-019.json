@@ -1,0 +1,33 @@
+{
+ "stem": "Within the same Unity Catalog environment, the marketing team wants to expose an aggregate dataset to the sales team. Sales should receive only approved columns, and several output columns must use sales-specific names. The solution should minimize storage duplication and operational maintenance.\n\nWhich approach best meets these requirements?",
+ "options": [
+  "A. Create a view that selects only the approved columns and aliases them according to the sales naming conventions.",
+  "B. Create a table with the sales schema and use `DEEP CLONE` to synchronize it with the marketing table.",
+  "C. Use CTAS to create a physical sales table and schedule a production job to propagate marketing changes.",
+  "D. Modify the existing production pipeline to perform an additional write to a separate sales table."
+ ],
+ "stem_ja": "同じUnity Catalog環境の中で、マーケティングチームが集計データセットを営業チームへ公開したいと考えています。営業には承認済みの列だけを提供し、いくつかの出力列は営業用の名前へ変更する必要があります。ストレージの複製と運用保守を最小限に抑えたいと考えています。\n\n要件を最もよく満たす方法はどれですか。",
+ "options_ja": [
+  "承認済みの列だけを選択し、営業の命名規約に合わせた別名を付けるビューを作成する。",
+  "営業用スキーマのテーブルを作り、DEEP CLONEを使ってマーケティングテーブルと同期する。",
+  "CTASで営業向けの物理テーブルを作り、マーケティング側の変更を伝える本番ジョブを定期実行する。",
+  "既存の本番パイプラインを変更し、別の営業用テーブルへ追加で書き込む。"
+ ],
+ "explanation_ja": "標準ビューなら、SELECTで列を限定しASで列名を変更できます。元データを複製せず、別テーブルへの同期ジョブも不要です。必要なビュー権限を営業チームへ付与して共有します。今回は独立したスナップショットや物理的な分離を求めていないため、クローンや追加書込みを作るほど運用が複雑になります。",
+ "distractors_ja": [
+  "列の選別と別名の付与をクエリ定義だけで実現し、物理コピーと同期処理を避けられます。",
+  "DEEP CLONEはデータを複製します。列の公開範囲や名前を変えるだけの要件には過剰です。",
+  "物理コピーと定期同期が必要になり、保守を最小化する要件に劣ります。",
+  "本番パイプラインの変更と追加の保存先を増やすため、単純な共有要件に対して負担が大きくなります。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/views?utm_source=chatgpt.com",
+ "references": [
+  "https://docs.databricks.com/aws/en/views?utm_source=chatgpt.com",
+  "https://docs.databricks.com/aws/en/views",
+  "https://docs.databricks.com/aws/en/views/create-views",
+  "https://docs.databricks.com/aws/en/data-governance/unity-catalog/securable-objects",
+  "https://docs.databricks.com/aws/en/tables/operations/clone"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

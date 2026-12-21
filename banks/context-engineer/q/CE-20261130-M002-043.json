@@ -1,0 +1,33 @@
+{
+ "stem": "A health insurer's benefits agent retrieves policy passages from a Databricks AI Search index built over a Delta table of plan documents. The table holds every plan year, with the columns plan_year and status ('current' or 'superseded').\n\nA member asks about the physiotherapy limit on their 2026 plan. The trace shows two retrieved chunks: the 2026 document, which allows 20 sessions, and the 2024 document, which allows 12. The answer says \"12 to 20 sessions, depending on your plan\".\n\nThe team wants answers grounded only in the policy that applies today, without losing recall on questions about the 2026 plans.\n\nWhich TWO changes most directly address this failure? Select TWO.",
+ "options": [
+  "Enable compaction on the conversation so the older retrieved chunks are summarized before the agent writes its answer for the member.",
+  "Raise num_results on the similarity search so the agent sees more passages and can weigh the majority view across the plan years.",
+  "Pass a filter on status = 'current' with the AI Search query so that superseded plan documents are not returned as context.",
+  "Turn on extended thinking so the model reasons for longer about which of the two conflicting passages is more likely to be right.",
+  "Prune any retrieved chunk whose plan_year differs from the member's plan year before it is injected into the agent's context."
+ ],
+ "source_explanation": "The trace shows context clash: two real but conflicting passages sit in the context and the model blends them.\n\nThe direct fixes stop the outdated passage from entering the context, either by filtering the AI Search query on a metadata column or by pruning chunks that do not match the member's plan before they are injected.\n\nSummarizing, retrieving more or thinking longer all leave the conflict in place.\n\nIn practice: keep a status or effective-date column next to your documents and filter on it at retrieval time.\n\nResources:\n• [Drew Breunig — How to Fix Your Context](https://www.dbreunig.com/2025/06/26/how-to-fix-your-context.html)\n• [Databricks Docs — Databricks AI Search](https://docs.databricks.com/aws/en/ai-search/ai-search)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://docs.databricks.com/aws/en/ai-search/ai-search"
+ ],
+ "stem_ja": "医療保険会社の福利厚生エージェントは、プラン文書のDeltaテーブルから作ったDatabricks AI Searchインデックスで保険規定を検索します。全年度を保存し、plan_yearと、currentまたはsupersededを取るstatus列があります。\n\n加入者が2026年プランの理学療法の回数上限を尋ねました。トレースでは、20回を認める2026年文書と、12回を認める2024年文書の2チャンクを取得し、「プランによって12～20回」と回答しています。\n\nチームは2026年プランに関する検索の再現率を損なわず、現在適用される規定だけを根拠に回答させたいと考えています。\n\nこの失敗に最も直接対処する変更はどれですか？2つ選んでください。",
+ "options_ja": [
+  "会話の圧縮を有効にし、回答を書く前に古い検索チャンクを要約する。",
+  "類似検索のnum_resultsを増やし、多くの年度の文章の多数意見をモデルに比較させる。",
+  "AI Searchのクエリにstatus='current'のフィルターを渡し、置き換え済みの文書をコンテキストとして返さない。",
+  "拡張思考を有効にし、矛盾する2文書のどちらが正しいかをより長く考えさせる。",
+  "入力へ挿入する前に、plan_yearが加入者の契約年度と異なるチャンクを除外する。"
+ ],
+ "explanation_ja": "異なる年度の規定は多数決で混ぜる情報ではありません。有効な状態と加入者の契約年度で対象を限定し、矛盾する旧規定を入力へ入れないようにします。「意味の近さに加え、適用条件で絞る」が重要です。文書が取得できていても、適用外の情報が混ざれば、根拠に忠実でも誤った回答になり得ます。",
+ "distractors_ja": [
+  "要約しても、適用外の規定を含める問題は解決しません。",
+  "多数派の年度ではなく、加入者に適用する年度の規定が必要です。",
+  "正解です。置き換え済みの規定を検索対象から除きます。",
+  "明確なメタデータで決まる適用関係を、長い推論に任せる必要はありません。",
+  "正解です。契約年度の一致を確認し、別年度の根拠との混同を防ぎます。"
+ ],
+ "validation": "提供されたMock Exam 2 問43。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

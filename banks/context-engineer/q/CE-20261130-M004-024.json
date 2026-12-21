@@ -1,0 +1,31 @@
+{
+ "stem": "A wealth manager is deploying an advisor-support agent as a Databricks App with user authorization, because client-level row filters must apply to each advisor.\n\nAdvisors hold SELECT on many derived tables in team sandbox schemas, built from the certified tables main.wealth.positions and main.wealth.research.\n\nIn testing, the agent writes its own SQL through an open query tool that runs as the caller and sometimes picks a stale sandbox copy. The team must limit the agent's retrieval to the certified tables before go-live, without removing the advisors' sandbox access for their own analysis.\n\nWhich governance strategy fits?",
+ "options": [
+  "Revoke the app service principal's SELECT on the sandbox schemas, so that the agent can no longer reach any of the derived tables.",
+  "Tag every sandbox copy as deprecated, and add a system prompt rule telling the agent to query certified tables only.",
+  "Swap the open SQL tool for Unity Catalog functions whose bodies name the certified tables, so the agent passes only parameters.",
+  "Switch the app to app authorization with its service principal, and grant that principal SELECT on the two certified tables and nothing else."
+ ],
+ "source_explanation": "Under user authorization the agent can read whatever the user can, so grants cannot narrow the agent without also narrowing the user.\n\nThe remaining lever is the tool surface: a Unity Catalog function hard-codes the tables it queries and exposes only parameters, the same way a retriever tool fixes its index in code. The advisor still calls the function as the session user, so current_user() in the row filters returns the advisor and the filters keep working.\n\nIn practice: when users have broader access than the agent should use, constrain retrieval through fixed-scope tools rather than an open SQL endpoint.\n\nResources:\n• [Databricks Docs — Authentication for agents](https://docs.databricks.com/aws/en/agents/custom-agents/agent-authentication)\n• [Databricks Docs — Create agent tools using Unity Catalog functions](https://docs.databricks.com/aws/en/agents/custom-agents/create-custom-tool)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://docs.databricks.com/aws/en/agents/custom-agents/agent-authentication",
+  "https://docs.databricks.com/aws/en/agents/custom-agents/create-custom-tool"
+ ],
+ "stem_ja": "ある資産管理会社は、顧客単位の行フィルターをアドバイザーごとに適用する必要があるため、ユーザー認可を使うDatabricks Appとしてアドバイザー支援エージェントを導入する。\n\nアドバイザーは、認定済みテーブル main.wealth.positions と main.wealth.research から作られた、チームのサンドボックススキーマ内の多数の派生テーブルにSELECT権限を持つ。\n\nテストでは、呼び出しユーザーとして動く自由なクエリツールでエージェントがSQLを作成し、時々古いサンドボックスのコピーを選んでしまう。本番前に、アドバイザー自身の分析用サンドボックス権限を取り消さず、エージェントの取得先を認定済みテーブルに制限しなければならない。\n\n適切なガバナンス戦略はどれか？",
+ "options_ja": [
+  "アプリのサービスプリンシパルからサンドボックススキーマへのSELECTを取り消し、エージェントがどの派生テーブルにもアクセスできないようにする。",
+  "すべてのサンドボックスのコピーに非推奨タグを付け、認定済みテーブルだけをクエリするようシステムプロンプトに規則を加える。",
+  "自由なSQLツールを、本文で認定済みテーブルを明記したUnity Catalog関数へ置き換え、エージェントにはパラメーターだけを渡させる。",
+  "アプリをサービスプリンシパルによるアプリ認可へ切り替え、そのプリンシパルには二つの認定済みテーブルだけのSELECTを付与する。"
+ ],
+ "explanation_ja": "ユーザー本人の分析権限は残しつつ、エージェントが使う取得経路を固定する。テーブル名を自由に選べるSQLツールを、認定テーブルを参照する関数に替えれば、モデルは値だけを渡す設計にできる。プロンプトやタグだけに取得先の制御を任せず、必要なユーザー単位の認可も維持する。",
+ "distractors_ja": [
+  "ツールはユーザーとして動くため、サービスプリンシパルの権限変更だけでは制限にならない。",
+  "モデルへの注意書きは、自由なSQLでサンドボックスを選ぶことを確実には防がない。",
+  "正解。取得ツール自体の参照先を固定して、利用者の分析権限と切り分ける。",
+  "サービスプリンシパルへ主体を変えると、ユーザーごとの行フィルターという要件を保てないおそれがある。"
+ ],
+ "validation": "提供されたMock Exam 4 問24。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。固定スコープの関数へ置き換える正解は維持。ただし実装では関数や呼出経路の実行主体を確認し、アドバイザー単位の行フィルターが維持されることを検証する必要がある。"
+}

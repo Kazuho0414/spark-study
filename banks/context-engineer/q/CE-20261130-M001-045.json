@@ -1,0 +1,31 @@
+{
+ "stem": "After the table main.support.warranty_terms_v2 is added to a support agent's SQL tool, MLflow evaluation shows warranty answers failing, and the traces show the tool span returning PERMISSION_DENIED. The agent runs as a service principal.\n\nWhich Unity Catalog action fixes this?",
+ "options": [
+  "Grant the service principal MODIFY on the table so the tool can read and refresh the warranty rows.",
+  "Grant the service principal SELECT on the table, plus USE CATALOG and USE SCHEMA on its parents.",
+  "Apply the system.certification_status tag with the value certified to the new warranty table.",
+  "Grant the service principal APPLY TAG on the schema so that it can label the warranty table."
+ ],
+ "source_explanation": "The evaluation shows a symptom, but the trace shows the cause: the tool never received any warranty rows, so the agent answered without the context it needed. That is an access gap, not a ranking or content problem.\n\nIn Unity Catalog, reading a table needs SELECT on the table and USE CATALOG and USE SCHEMA on the catalog and schema above it.\n\nIn practice: when you add a source to an agent, grant its identity read access in the same change and check the first trace for tool errors.\n\nResources:\n• [Databricks Docs — Unity Catalog privileges reference](https://docs.databricks.com/aws/en/data-governance/unity-catalog/manage-privileges/privileges)\n• [Databricks Docs — Create agent tools using Unity Catalog functions](https://docs.databricks.com/aws/en/generative-ai/agent-framework/create-custom-tool)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://docs.databricks.com/aws/en/data-governance/unity-catalog/manage-privileges/privileges",
+  "https://docs.databricks.com/aws/en/generative-ai/agent-framework/create-custom-tool"
+ ],
+ "stem_ja": "サポートエージェントのSQLツールへmain.support.warranty_terms_v2を追加した後、MLflow評価で保証に関する回答が失敗し、トレースのツールスパンはPERMISSION_DENIEDを返しています。エージェントはサービスプリンシパルとして動作します。\n\nこの問題を直すUnity Catalogの操作はどれですか。",
+ "options_ja": [
+  "保証の行を読み取り、更新できるように、サービスプリンシパルへテーブルのMODIFYを付与します。",
+  "サービスプリンシパルへテーブルのSELECTと、親のUSE CATALOGおよびUSE SCHEMAを付与します。",
+  "新しい保証テーブルへ、値がcertifiedのsystem.certification_statusタグを適用します。",
+  "保証テーブルへラベルを付けられるように、サービスプリンシパルへスキーマのAPPLY TAGを付与します。"
+ ],
+ "explanation_ja": "回答の失敗という評価結果に対し、トレースはデータを取得できなかった権限不足を示しています。テーブルを読むには、そのSELECTに加え、親カタログとスキーマのUSE権限が必要です。認証タグや更新権限は読み取り権限の代わりになりません。新しい検索元を追加したら、実行IDの権限も同時に確認します。",
+ "distractors_ja": [
+  "MODIFYはデータ変更の権限です。読み取りに必要なSELECTと親のUSEを付与します。",
+  "テーブルの読み取りと、親カタログ・スキーマへの利用権限をそろえる対策です。",
+  "certifiedは信頼状態のラベルで、SELECTなどのアクセス権を自動付与しません。",
+  "タグを付けるための権限であり、保証の行を読む権限ではありません。"
+ ],
+ "validation": "提供されたMock Exam 1 問45。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

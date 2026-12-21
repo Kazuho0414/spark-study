@@ -1,0 +1,46 @@
+{
+ "stem": "A data scientist is conducting a large-scale data analysis project using Apache Spark on Databricks. The task involves joining a large DataFrame of customer transactions (200 million rows) with a much smaller DataFrame containing product information (3,000 rows).\n\nWhat is the best approach to optimize the join operation for improved performance?",
+ "options": [
+  "A.\nPerform a broadcast join by broadcasting the larger DataFrame.",
+  "B.\nUse a Sort-Merge Join by sorting both DataFrames before performing the join.",
+  "C.\nUse a shuffle hash join by distributing both DataFrames evenly across the cluster.",
+  "D.\nPerform a broadcast join by broadcasting the smaller DataFrame."
+ ],
+ "explanation_ja": "十分小さい側をbroadcastし、大きい側のshuffleを減らす。",
+ "distractors_ja": [
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/sql-performance-tuning.html#broadcast-hint-for-sql-queries",
+ "source_explanation": "Correct Answer: D. Perform a broadcast join by broadcasting the smaller DataFrame.\n\nExplanation:\n\nThe scenario involves joining:\n\n- \nA large DataFrame (200 million rows of transactions)\n\n- \nA very small DataFrame (3,000 rows of product information)\n\nThe most efficient strategy in Spark for this pattern is a broadcast join where the small table is broadcast to all executors.\n\nIn a broadcast join:\n\n- \nSpark sends the entire small dataset to every executor node.\n\n- \nEach executor performs the join locally against its partition of the large dataset.\n\n- \nThis eliminates expensive shuffle operations.\n\nExample implementation:\n\n```\nfrom pyspark.sql.functions import broadcast\n \njoined_df = transactions_df.join(\n    broadcast(products_df),\n    \"product_id\"\n)\n```\n\nExecution benefits:\n\n- \nAvoids shuffle across the cluster\n\n- \nReduces network I/O\n\n- \nImproves join performance dramatically when one table is small\n\nSpark automatically chooses broadcast joins when the smaller dataset size is below the configuration threshold:\n\n`spark.sql.autoBroadcastJoinThreshold`\n\nDocumentation:\n[https://spark.apache.org/docs/latest/sql-performance-tuning.html#broadcast-hint-for-sql-queries](https://spark.apache.org/docs/latest/sql-performance-tuning.html#broadcast-hint-for-sql-queries)\n\nWhy the other options are not the best choice:\n\nA. Perform a broadcast join by broadcasting the larger DataFrame.\nBroadcasting the large dataset (200 million rows) would require sending massive data to every executor, which is extremely inefficient and could exceed memory limits.\n\nB. Use a Sort-Merge Join by sorting both DataFrames before performing the join.\nSort-Merge Join is used when both datasets are large. It requires shuffle and sorting, which is slower than a broadcast join when one dataset is small.\n\nC. Use a shuffle hash join by distributing both DataFrames evenly across the cluster.\nShuffle hash joins still require data shuffling across nodes, which introduces significant overhead compared to broadcasting the small table.\n\nNeed-to-know foundational concept:\n\nSpark supports several join strategies:\n\nBroadcast Hash Join\n\n- \nBest when one table is small\n\n- \nAvoids shuffle\n\nSort-Merge Join\n\n- \nUsed when both tables are large\n\nShuffle Hash Join\n\n- \nRequires data redistribution\n\nFor large-to-small joins, broadcasting the small table is typically the most efficient strategy.",
+ "source_option_explanations": [
+  "A. Perform a broadcast join by broadcasting the larger DataFrame.\nBroadcasting the large dataset (200 million rows) would require sending massive data to every executor, which is extremely inefficient and could exceed memory limits.",
+  "B. Use a Sort-Merge Join by sorting both DataFrames before performing the join.\nSort-Merge Join is used when both datasets are large. It requires shuffle and sorting, which is slower than a broadcast join when one dataset is small.",
+  "C. Use a shuffle hash join by distributing both DataFrames evenly across the cluster.\nShuffle hash joins still require data shuffling across nodes, which introduces significant overhead compared to broadcasting the small table.",
+  "Correct Answer: D. Perform a broadcast join by broadcasting the smaller DataFrame.\n\nExplanation:\n\nThe scenario involves joining:\n\n- \nA large DataFrame (200 million rows of transactions)\n\n- \nA very small DataFrame (3,000 rows of product information)\n\nThe most efficient strategy in Spark for this pattern is a broadcast join where the small table is broadcast to all executors.\n\nIn a broadcast join:\n\n- \nSpark sends the entire small dataset to every executor node.\n\n- \nEach executor performs the join locally against its partition of the large dataset.\n\n- \nThis eliminates expensive shuffle operations."
+ ],
+ "references": [
+  "https://spark.apache.org/docs/latest/sql-performance-tuning.html#broadcast-hint-for-sql-queries"
+ ],
+ "images": [],
+ "revision": null,
+ "validation": "設問・全選択肢を静的確認。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "データサイエンティストが、Databricks上のApache Sparkで大規模なデータ分析を行っています。2億行の顧客取引DataFrameと、3000行の商品情報を持つはるかに小さいDataFrameを結合する処理が必要です。\n\n結合の性能を改善するための最適な方法はどれですか。",
+  "options": [
+   "大きい側のDataFrameを配布して、ブロードキャスト結合を行う。",
+   "結合前に両方のDataFrameを並べ替えて、ソートマージ結合を行う。",
+   "両方のDataFrameをクラスター全体へ均等に分配して、シャッフルハッシュ結合を行う。",
+   "小さい側のDataFrameを配布して、ブロードキャスト結合を行う。"
+  ],
+  "explanation": "十分小さい表を各executorへ配ると、大きい表を結合のために動かすshuffleを避けられます。broadcastする側がメモリに収まるかも確認します。",
+  "reasons": [
+   "非常に大きい側の複製は、通信量とメモリ負荷を増やします。",
+   "可能な方式ですが、小さい表を配れる条件では余分なshuffleやsortが生じます。",
+   "両側を再分散するより、小さい側の複製が適しています。",
+   "小さい表を配り、大きい表をその場で結合できます。"
+  ]
+ }
+}

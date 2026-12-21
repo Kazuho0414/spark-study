@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nhigh-risk",
+ "stem_ja": "「high-risk」の意味として最も適切なものを選んでください。",
+ "options": [
+  "進捗・進める",
+  "影響・効果が最も大きい",
+  "失敗したときの危険や影響が大きい",
+  "最初の・まず"
+ ],
+ "options_ja": [
+  "進捗・進める",
+  "影響・効果が最も大きい",
+  "失敗したときの危険や影響が大きい",
+  "最初の・まず"
+ ],
+ "explanation_ja": "high-risk ＝ 失敗したときの危険や影響が大きい。\n比較・代替・対照のどちらを選ぶ記述か確認する。",
+ "distractors_ja": [
+  "これは progress の意味です。high-risk は「失敗したときの危険や影響が大きい」です。",
+  "これは highest-impact の意味です。high-risk は「失敗したときの危険や影響が大きい」です。",
+  "正解。high-risk は「失敗したときの危険や影響が大きい」です。",
+  "これは first の意味です。high-risk は「失敗したときの危険や影響が大きい」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

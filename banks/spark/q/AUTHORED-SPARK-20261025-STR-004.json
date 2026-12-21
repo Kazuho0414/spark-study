@@ -1,0 +1,46 @@
+{
+ "stem": "A streaming DataFrame events contains new purchases, and a static DataFrame products contains product descriptions. The application must emit every purchase, including purchases whose product ID is absent from the static DataFrame. It does not need to emit static products that have no purchases. For Spark 3.5.6 Structured Streaming, which statement about events.join(products, \"product_id\", \"left_outer\") is correct?",
+ "options": [
+  "It requires a watermark on products before any unmatched purchase can be emitted.",
+  "It emits unmatched static products as well as unmatched purchases, making it equivalent to a full outer join.",
+  "It is a supported, non-stateful stream-static join that preserves unmatched rows from events with NULL product fields.",
+  "It is unsupported because every outer join involving a stream requires both inputs to be streaming."
+ ],
+ "stem_ja": "A streaming DataFrame events contains new purchases, and a static DataFrame products contains product descriptions. The application must emit every purchase, including purchases whose product ID is absent from the static DataFrame. It does not need to emit static products that have no purchases. For Spark 3.5.6 Structured Streaming, which statement about events.join(products, \"product_id\", \"left_outer\") is correct?",
+ "options_ja": [
+  "It requires a watermark on products before any unmatched purchase can be emitted.",
+  "It emits unmatched static products as well as unmatched purchases, making it equivalent to a full outer join.",
+  "It is a supported, non-stateful stream-static join that preserves unmatched rows from events with NULL product fields.",
+  "It is unsupported because every outer join involving a stream requires both inputs to be streaming."
+ ],
+ "explanation_ja": "streamを左、staticを右にしたleft outerは対応し、stream-static結合自体はstatefulではない。左側purchaseを残しstaticに一致しない説明列をNULLにする。将来の右stream到着を待つstream-stream outerのwatermark要件とは異なる。",
+ "distractors_ja": [
+  "static DataFrameにstream watermarkを設定して待つ必要はない。",
+  "left outerは一致しない右側static行だけを出すことはない。",
+  "正答。対応する非stateful lookupで左側stream行を保持する。",
+  "stream-staticのleft outerは明示的に対応する。"
+ ],
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/structured-streaming-programming-guide.html#join-operations"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/structured-streaming-programming-guide.html#join-operations",
+ "validation": "公式文書と選択肢の整合性を確認。実行未検証。",
+ "revision": null,
+ "images": [],
+ "feedback_ja": {
+  "stem": "ストリーミングDataFrame eventsには新しい購入が含まれ、静的なDataFrame productsには商品説明が含まれます。静的DataFrameに商品IDが存在しない購入も含め、すべての購入を出力する必要があります。購入のない静的な商品を出力する必要はありません。Spark 3.5.6 Structured Streamingでのevents.join(products, \"product_id\", \"left_outer\")について、正しい説明はどれですか？",
+  "options": [
+   "一致しない購入を出力する前に、productsにウォーターマークを設定する必要がある。",
+   "一致しない静的商品と一致しない購入の両方を出力するため、完全外部結合と同じになる。",
+   "サポートされている状態を持たないストリーム・静的データの結合であり、events側の不一致行も、商品フィールドをNULLとして維持する。",
+   "ストリームを含む外部結合では両側がストリーミングでなければならないため、サポートされない。"
+  ],
+  "explanation": "ストリームを左、静的DataFrameを右にしたleft outerは対応しています。このstream-static結合自体は状態を保持せず、一致しない購入は商品列nullで出ます。",
+  "reasons": [
+   "static DataFrameにstream watermarkを設定して待つ必要はない。",
+   "left outerは一致しない右側static行だけを出すことはない。",
+   "対応する非stateful lookupで左側stream行を保持する。",
+   "stream-staticのleft outerは明示的に対応する。"
+  ]
+ }
+}

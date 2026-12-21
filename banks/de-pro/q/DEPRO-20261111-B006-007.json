@@ -1,0 +1,31 @@
+{
+ "stem": "A data engineer is configuring a Databricks Declarative Automation Bundle to deploy a Lakeflow Job with resource-specific permissions. The configuration must:\n\n- \nGrant the `data-engineers` group permission to manage the job.\n\n- \nAllow the `auditors` group to view the job without running or modifying it.\n\n- \nAvoid granting access to additional identities or unrelated bundle resources.\n\nWhich configuration meets these requirements?",
+ "options": [
+  "A.\n\n```\npermissions:\n  - group_name: data-engineers\n    level: CAN_MANAGE\n  - group_name: auditors\n    level: CAN_VIEW\n \nresources:\n  jobs:\n    my_job:\n      name: data-pipeline\n      tasks: [...]\n      job_clusters: [...]\n```",
+  "B.\n\n```\nresources:\n  jobs:\n    my_job:\n      name: data-pipeline\n      tasks: [...]\n      job_clusters: [...]\n      permissions:\n        - group_name: data-engineers\n          level: CAN_MANAGE\n        - group_name: auditors\n          level: CAN_VIEW\n        - group_name: admin-team\n          level: IS_OWNER\n```",
+  "C.\n\n```\nresources:\n  jobs:\n    my_job:\n      name: data-pipeline\n      tasks: [...]\n      job_clusters: [...]\n      permissions:\n        - group_name: data-engineers\n          level: CAN_MANAGE\n        - group_name: auditors\n          level: CAN_VIEW\n```",
+  "D.\n\n```\nresources:\n  jobs:\n    my_job:\n      name: data-pipeline\n      tasks: [...]\n      job: [...]\n      permissions:\n        - group_name: data-engineers\n          level: CAN_MANAGE\n \npermissions:\n  - group_name: auditors\n    level: CAN_VIEW\n```"
+ ],
+ "stem_ja": "データエンジニアはDeclarative Automation Bundleから、リソース固有の権限を持つLakeflow Jobをデプロイします。\n\n- data-engineersグループへジョブ管理を許可する。\n- auditorsグループには閲覧だけを許可し、実行・変更は許可しない。\n- 追加のIDや無関係なバンドルリソースへ権限を広げない。\n\n要件を満たす設定はどれですか。",
+ "options_ja": [
+  "```\npermissions:\n  - group_name: data-engineers\n    level: CAN_MANAGE\n  - group_name: auditors\n    level: CAN_VIEW\n \nresources:\n  jobs:\n    my_job:\n      name: data-pipeline\n      tasks: [...]\n      job_clusters: [...]\n```",
+  "```\nresources:\n  jobs:\n    my_job:\n      name: data-pipeline\n      tasks: [...]\n      job_clusters: [...]\n      permissions:\n        - group_name: data-engineers\n          level: CAN_MANAGE\n        - group_name: auditors\n          level: CAN_VIEW\n        - group_name: admin-team\n          level: IS_OWNER\n```",
+  "```\nresources:\n  jobs:\n    my_job:\n      name: data-pipeline\n      tasks: [...]\n      job_clusters: [...]\n      permissions:\n        - group_name: data-engineers\n          level: CAN_MANAGE\n        - group_name: auditors\n          level: CAN_VIEW\n```",
+  "```\nresources:\n  jobs:\n    my_job:\n      name: data-pipeline\n      tasks: [...]\n      job: [...]\n      permissions:\n        - group_name: data-engineers\n          level: CAN_MANAGE\n \npermissions:\n  - group_name: auditors\n    level: CAN_VIEW\n```"
+ ],
+ "explanation_ja": "このジョブだけに付ける権限はresources.jobs.my_job.permissionsへ定義します。data-engineersにはCAN_MANAGE、auditorsにはCAN_VIEWです。最上位のpermissionsは他の対応リソースへも及ぶため、特定ジョブだけという条件では避けます。",
+ "distractors_ja": [
+  "最上位のpermissionsはバンドル全体の対応リソースへ及び、無関係なリソースにも権限を広げ得ます。",
+  "追加のadmin-teamへ権限を与えるうえ、ジョブの所有者をグループにする記述も不適切です。",
+  "ジョブ固有のpermissionsに、指定された2グループと必要なレベルだけを設定しています。",
+  "auditorsの権限が最上位にあり、不要なjobというフィールドも含まれています。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/dev-tools/bundles/permissions",
+ "references": [
+  "https://docs.databricks.com/aws/en/dev-tools/bundles/permissions",
+  "https://docs.databricks.com/aws/en/dev-tools/bundles/reference",
+  "https://docs.databricks.com/aws/en/jobs/privileges"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

@@ -1,0 +1,30 @@
+{
+ "stem": "A bank's loan-review agent uses extended thinking on the databricks-claude-sonnet-4-5 endpoint.\n\nEach turn produces about 6k reasoning tokens, and a session runs about 15 turns.\n\nAn engineer proposes switching to standard mode, arguing that 15 turns of reasoning will add 90k tokens to the context window and crowd out the loan facts.\n\nHow should the team respond?",
+ "options": [
+  "Agree and switch to standard mode, since every reasoning block stays in context and pushes the earlier loan facts out of focus.",
+  "Agree in part and lower the thinking budget to about 1,000 tokens, so 15 turns of reasoning add only about 15k tokens to context.",
+  "Keep extended thinking, because reasoning blocks from earlier turns can be dropped from the history, so the cost falls mostly on each current turn's output.",
+  "Keep extended thinking and move the sessions to a model with a larger context window, so that all 90k reasoning tokens fit."
+ ],
+ "source_explanation": "Thinking tokens are output tokens of the turn that produces them.\n\nThe Databricks guide to reasoning models says you can omit reasoning blocks from earlier turns when the model does not need its earlier reasoning, because only the reasoning tied to the last assistant turn or tool-use session is visible to the model; you pass the full message back only when it should reason over that earlier thinking.\n\nIn practice: judge the context cost of extended thinking per turn, not as a running total across the session.\n\nResources:\n• [Databricks Docs — Query reasoning models](https://docs.databricks.com/aws/en/machine-learning/model-serving/query-reason-models)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://docs.databricks.com/aws/en/machine-learning/model-serving/query-reason-models"
+ ],
+ "stem_ja": "銀行のローン審査エージェントは、databricks-claude-sonnet-4-5エンドポイントで拡張思考を使っています。\n\n各ターンは約6,000の推論トークンを生成し、1セッションは約15ターンです。\n\nエンジニアは、15ターン分の推論が90,000トークンとしてコンテキストウィンドウに積み上がり、ローンの事実を圧迫するため、標準モードへ切り替えるよう提案しました。\n\nチームはどう答えるべきですか？",
+ "options_ja": [
+  "すべての推論ブロックが入力に残り、以前のローン情報への注意を奪うため、同意して標準モードへ切り替える。",
+  "部分的に同意し、思考予算を約1,000トークンへ下げ、15ターン分の推論を約15,000トークンに抑える。",
+  "以前のターンの推論ブロックは履歴から除外でき、負担は主に各現在ターンの出力にかかるため、拡張思考を維持する。",
+  "90,000トークンすべてを収めるため、拡張思考を維持しつつ、より大きなウィンドウのモデルへ移す。"
+ ],
+ "explanation_ja": "生成した思考トークンの合計が、そのまま将来の入力に累積するとは限りません。指定モデルの思考ブロックの扱いを確認し、過去ターンの推論と、現在の出力費用を区別します。90,000という単純な掛け算だけでモード変更を決めず、必要な推論品質、出力費用、実際の入力使用量で評価します。",
+ "distractors_ja": [
+  "全ブロックが永久に入力へ累積するという前提が適切ではありません。",
+  "同じ累積の前提に立っており、予算低下は審査に必要な推論まで制限し得ます。",
+  "正解です。過去の思考の取扱いと、現在ターンで発生する費用を分けて考えます。",
+  "存在を確認していない90,000トークンの累積を理由に容量を増やす必要はありません。"
+ ],
+ "validation": "提供されたMock Exam 2 問30。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。思考ブロックの保持・除外はモデルとAPIの仕様に依存します。特に進行中のツール利用では保持が必要なブロックがあるため、すべての推論モデルで任意に削除できると一般化しないでください。"
+}

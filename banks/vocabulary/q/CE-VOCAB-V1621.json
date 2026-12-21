@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\ntool selection",
+ "stem_ja": "「tool selection」の意味として最も適切なものを選んでください。",
+ "options": [
+  "ツールの名前・説明・引数を含む定義",
+  "ツールの実行結果",
+  "適切なツールを選ぶこと",
+  "ツールを使って外部の処理を実行すること"
+ ],
+ "options_ja": [
+  "ツールの名前・説明・引数を含む定義",
+  "ツールの実行結果",
+  "適切なツールを選ぶこと",
+  "ツールを使って外部の処理を実行すること"
+ ],
+ "explanation_ja": "tool selection ＝ 適切なツールを選ぶこと。\nMCPはツール接続の規約、toolは呼び出す機能、serverは機能を提供する側。",
+ "distractors_ja": [
+  "これは tool definition の意味です。tool selection は「適切なツールを選ぶこと」です。",
+  "これは tool result の意味です。tool selection は「適切なツールを選ぶこと」です。",
+  "正解。tool selection は「適切なツールを選ぶこと」です。",
+  "これは tool use の意味です。tool selection は「適切なツールを選ぶこと」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

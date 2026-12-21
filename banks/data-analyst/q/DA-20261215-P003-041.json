@@ -1,0 +1,30 @@
+{
+ "stem": "In `main.analytics.articles`, the `tags` column is an array of strings. An analyst wants to return articles whose `tags` array includes the element `'sql'`. Comparing the entire array with `'sql'` does not test for an element match. Which query should the analyst use?",
+ "options": [
+  "`SELECT * FROM main.analytics.articles WHERE tags IN ('sql');`",
+  "`SELECT * FROM main.analytics.articles WHERE tags LIKE '%sql%';`",
+  "`SELECT * FROM main.analytics.articles WHERE 'sql' IN tags;`",
+  "`SELECT * FROM main.analytics.articles WHERE array_contains(tags, 'sql');`"
+ ],
+ "source_explanation": "Correct Answer\n\nD. `SELECT * FROM main.analytics.articles WHERE array_contains(tags, 'sql');`\n\nExam Reasoning Explanation\n\nThe required test is whether one string occurs inside an array. Databricks SQL provides `array_contains(array, value)` for that test. The other filters use scalar list membership or string pattern matching.\n\nKey Exam Clues\n\n- “Array of strings” — technical signal: `tags` contains multiple elements.\n\n- “Includes the element” — hard constraint: Match an array member, rather than compare the whole column with a string.\n\nWhy This Is Correct\n\n`array_contains(tags, 'sql')` returns true when `'sql'` is an element of `tags`, so the `WHERE` clause keeps those rows.\n\nWhy the Other Options Are Not the Best Fit\n\n- - Option A — Incorrect: `IN ('sql')` compares the entire `tags` expression against a list of scalar values; it does not inspect array elements.\n\n- Option B — Incorrect: `LIKE` matches a pattern against a string expression, not individual elements of an array.\n\n- Option C — Incorrect: Databricks SQL’s `IN` predicate takes a parenthesized list or subquery, not an array column in this form.\n\nExam Trap\n\n`IN` looks like a membership test, but its SQL list syntax does not search an array column. The supplied item also misspelled the intended array function; option D has been corrected here so the query is executable.\n\nFoundation Concept\n\nA scalar comparison checks one value against another. An array membership function checks whether a collection contains a specified element.\n\nReal-World Connection\n\nAn article tagged with both `'analytics'` and `'sql'` will appear in results filtered with `array_contains(tags, 'sql')`. If `tags` can contain nulls, the function may return null when no matching element is found, which the `WHERE` clause excludes.\n\nMemory Hook\n\nFor an element inside an array, use `array_contains(array_column, value)`.\n\n30-Second Exam Takeaway\n\nIdentify the column’s type before choosing a filter. For an `ARRAY`, use an array function to test element membership.\n\nOfficial References\n\n[Databricks — array_contains function:](https://docs.databricks.com/aws/en/sql/language-manual/functions/array_contains)\n\nSupports: Array membership syntax, return value, and null behavior.\n\n[Databricks — in predicate:](https://docs.databricks.com/aws/en/sql/language-manual/functions/in)\n\nSupports: Why options A and C do not perform the required array element test.\n\n[Databricks — like operator:](https://docs.databricks.com/aws/en/sql/language-manual/functions/like)\n\nSupports: Why option B is a string pattern test.\n\n[Databricks — Databricks Certified Data Analyst Associate Exam Guide:](https://www.databricks.com/sites/default/files/2025-10/databricks-certified-data-analyst-associate-oct-2025.pdf)\n\nSupports: The domain objective covering SQL filtering operations.",
+ "source_option_explanations": [
+  "Option A — Incorrect: `IN ('sql')` compares the entire `tags` expression against a list of scalar values; it does not inspect array elements.",
+  "Option B — Incorrect: `LIKE` matches a pattern against a string expression, not individual elements of an array.",
+  "Option C — Incorrect: Databricks SQL’s `IN` predicate takes a parenthesized list or subquery, not an array column in this form.",
+  "Correct Answer\n\nD. `SELECT * FROM main.analytics.articles WHERE array_contains(tags, 'sql');`\n\nExam Reasoning Explanation\n\nThe required test is whether one string occurs inside an array. Databricks SQL provides `array_contains(array, value)` for that test. The other filters use scalar list membership or string pattern matching.\n\nKey Exam Clues\n\n- “Array of strings” — technical signal: `tags` contains multiple elements.\n\n- “Includes the element” — hard constraint: Match an array member, rather than compare the whole column with a string.\n\nWhy This Is Correct\n\n`array_contains(tags, 'sql')` returns true when `'sql'` is an element of `tags`, so the `WHERE` clause keeps those rows."
+ ],
+ "references": [
+  "https://docs.databricks.com/aws/en/sql/language-manual/functions/array_contains",
+  "https://docs.databricks.com/aws/en/sql/language-manual/functions/in",
+  "https://docs.databricks.com/aws/en/sql/language-manual/functions/like"
+ ],
+ "source_url": "https://www.udemy.com/course/databricks-certified-data-analyst-associate-practice-tests-z/",
+ "explanation_ja": "回答後の英語原文解説を参照してください。",
+ "distractors_ja": [
+  "原文解説を参照してください。",
+  "原文解説を参照してください。",
+  "原文解説を参照してください。",
+  "原文解説を参照してください。"
+ ],
+ "validation": "添付の英語原文と正答キーを保持。日本語の全文訳は未収録。原資料に由来する旧UI・用語を含みます。"
+}

@@ -1,0 +1,26 @@
+{
+ "stem": "この語彙は何か？\nwell-structured",
+ "stem_ja": "「well-structured」の意味として最も適切なものを選んでください。",
+ "options": [
+  "メタデータ・データの意味や属性情報",
+  "スキーマ・データや出力の構造定義",
+  "構造・構造化された",
+  "構造が適切に整理された"
+ ],
+ "options_ja": [
+  "メタデータ・データの意味や属性情報",
+  "スキーマ・データや出力の構造定義",
+  "構造・構造化された",
+  "構造が適切に整理された"
+ ],
+ "explanation_ja": "well-structured ＝ 構造が適切に整理された。\nschemaは構造仕様、metadataは意味・属性情報、contentは実際の内容。",
+ "distractors_ja": [
+  "これは metadata の意味です。well-structured は「構造が適切に整理された」です。",
+  "これは schema の意味です。well-structured は「構造が適切に整理された」です。",
+  "これは structure の意味です。well-structured は「構造が適切に整理された」です。",
+  "正解。well-structured は「構造が適切に整理された」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "retired": true
+}

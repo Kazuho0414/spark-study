@@ -1,0 +1,26 @@
+{
+ "stem": "この語彙は何か？\nhard-coded",
+ "stem_ja": "「hard-coded」の意味として最も適切なものを選んでください。",
+ "options": [
+  "コードに固定で組み込まれた",
+  "情報の内容や重要性を考慮する",
+  "目的に合わせて選別・整備する",
+  "必要になったときだけ読み込む"
+ ],
+ "options_ja": [
+  "コードに固定で組み込まれた",
+  "情報の内容や重要性を考慮する",
+  "目的に合わせて選別・整備する",
+  "必要になったときだけ読み込む"
+ ],
+ "explanation_ja": "hard-coded ＝ コードに固定で組み込まれた。",
+ "distractors_ja": [
+  "正解。hard-coded は「コードに固定で組み込まれた」です。",
+  "これは content-aware の意味です。hard-coded は「コードに固定で組み込まれた」です。",
+  "これは curate の意味です。hard-coded は「コードに固定で組み込まれた」です。",
+  "これは on-demand-loaded の意味です。hard-coded は「コードに固定で組み込まれた」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "retired": true
+}

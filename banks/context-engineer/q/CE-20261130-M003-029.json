@@ -1,0 +1,35 @@
+{
+ "stem": "A logistics firm is preparing a dispatch-policy agent that will run as a Databricks App.\n\nThe developer built and tested it with their own credentials, which can query the AI Search index main.ops.policy_chunks_index, built on a table the data stewards certified, and several sandbox indexes built from draft policy notes. Dispatchers also hold SELECT on those sandbox indexes for their own drafting work.\n\nEvery dispatcher should get answers from the same approved policies, and no per-user data permissions are needed.\n\nOver the next year, three teams will add retrieval tools to the agent in separate releases, and the governance lead wants no release to go live with a tool that reads data the data stewards have not certified.\n\nWhich two changes meet these requirements? Select TWO.",
+ "options": [
+  "Use User authorization so that each dispatcher's own Unity Catalog permissions decide which indexes the agent can query.",
+  "Use App authorization with a dedicated service principal granted SELECT only on the approved index and its parents' USE.",
+  "Deploy with the developer's credentials as tested, and add a system prompt rule naming the certified index as the only one.",
+  "Tag the sandbox indexes' source tables with system.certification_status = deprecated so that the search tool refuses to query them.",
+  "Add a release check that lists every table the agent's tools read, including each index's source table, and fails if any lacks the certified tag value."
+ ],
+ "source_explanation": "Two controls keep an agent on authoritative sources before it ships: the identity it runs as, and a check on what its tools read.\n\nWith App authorization every user shares the app's service principal, so a dedicated principal with SELECT only on the approved index sets a hard boundary that the developer's and dispatchers' identities would not.\n\nThe system.certification_status tag does not block anything at query time, but stewards' certified value is exactly what a release check can test, so the tables behind each new tool must be certified before go-live.\n\nIn practice: run agents under a least-privilege app principal and make certification of every source table a release gate.\n\nResources:\n• [Databricks Docs — Authentication for agents](https://docs.databricks.com/aws/en/generative-ai/agent-framework/agent-authentication)\n• [Databricks Docs — Flag data as certified or deprecated](https://docs.databricks.com/aws/en/data-governance/unity-catalog/certify-deprecate-data)\n• [Databricks Docs — Query an AI Search index](https://docs.databricks.com/aws/en/vector-search/query-vector-search)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://docs.databricks.com/aws/en/generative-ai/agent-framework/agent-authentication",
+  "https://docs.databricks.com/aws/en/data-governance/unity-catalog/certify-deprecate-data",
+  "https://docs.databricks.com/aws/en/vector-search/query-vector-search"
+ ],
+ "stem_ja": "物流会社は、Databricks Appとして動く配送ポリシーエージェントを準備しています。\n\n開発者は自分の認証情報で構築・テストしました。このIDは、データ管理者が認証したテーブルに基づくAI Searchインデックスmain.ops.policy_chunks_indexに加え、下書きポリシーメモに基づく複数のサンドボックス用インデックスも照会できます。配送担当者も、自分の下書き作業用にサンドボックス用インデックスのSELECTを持ちます。\n\nすべての配送担当者に同じ承認済みポリシーから回答し、ユーザーごとのデータ権限は不要です。\n\n今後1年間に3つのチームが別々のリリースで検索ツールを追加します。ガバナンス責任者は、データ管理者が認証していないデータを読むツールを含むリリースが本番公開されないようにしたいと考えています。\n\nこの要件を満たす2つの変更はどれですか。2つ選択してください。",
+ "options_ja": [
+  "User authorizationを使い、各配送担当者自身のUnity Catalog権限で、エージェントが照会できるインデックスを決めます。",
+  "専用サービスプリンシパルによるApp authorizationを使い、承認済みインデックスのSELECTと、その親に必要なUSEだけを付与します。",
+  "テスト時と同じ開発者の認証情報でデプロイし、認証済みインデックスだけを使うというシステムプロンプト規則を追加します。",
+  "サンドボックス用インデックスのソーステーブルへsystem.certification_status = deprecatedを付け、検索ツールが照会を拒否するようにします。",
+  "インデックスのソーステーブルを含め、エージェントのツールが読むすべてのテーブルを列挙し、certifiedのタグ値がないものがあれば失敗するリリース検査を追加します。"
+ ],
+ "explanation_ja": "全利用者が同じ承認データを使うため、専用のアプリIDへ最小権限を与えます。さらに将来追加されるツールも含め、リリース時に検索元テーブルの認証状態を検査します。権限は実行時のアクセスを制限し、検査は未承認ソースの公開を防ぎます。認証タグだけでアクセス拒否されるとは考えません。",
+ "distractors_ja": [
+  "配送担当者は下書きデータにもアクセスできるため、全員を承認済みソースへ限定する要件を満たしません。",
+  "専用IDへ必要な権限だけを付けることで、利用者や開発者の広い権限から実行を分離できます。",
+  "プロンプトはアクセス制御ではありません。開発者IDが持つ不要な権限が残ります。",
+  "deprecatedタグは状態を示すもので、その付与だけで検索が自動拒否されるわけではありません。",
+  "追加されるすべての検索ツールとソースを検査し、未認証データを含むリリースを止められます。"
+ ],
+ "validation": "提供されたMock Exam 3 問29。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

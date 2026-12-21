@@ -1,0 +1,58 @@
+{
+ "stem": "A data engineer needs to persist a file-based data source to a specific storage location. However, when saving the data as a table, it is automatically stored in the default warehouse directory.\n\nWhich line of code should the data engineer use to ensure the data is written to a custom location instead of the default warehouse path?",
+ "options": [
+  "A.\nusers.write(path=\"/some/path\").saveAsTable(\"default_table\")",
+  "B.\nusers.write.saveAsTable(\"default_table\").option(\"path\", \"/some/path\")",
+  "C.\nusers.write.option(\"path\", \"/some/path\").saveAsTable(\"default_table\")",
+  "D.\nusers.write.saveAsTable(\"default_table\", path=\"/some/path\")"
+ ],
+ "explanation_ja": "pathオプションはoption経由でもsaveAsTableのキーワード引数でも渡せる。",
+ "distractors_ja": [
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrameWriter.saveAsTable.html",
+ "source_explanation": null,
+ "source_option_explanations": null,
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrameWriter.saveAsTable.html",
+  "https://spark.apache.org/docs/latest/sql-data-sources-load-save-functions.html"
+ ],
+ "images": [],
+ "revision": {
+  "id": "20261025-r1",
+  "reason": "saveAsTableの**optionsでpathを渡せるためCとDが有効。",
+  "sources": [
+   "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrameWriter.saveAsTable.html"
+  ],
+  "original_stem": "A data engineer needs to persist a file-based data source to a specific storage location. However, when saving the data as a table, it is automatically stored in the default warehouse directory.\n\nWhich line of code should the data engineer use to ensure the data is written to a custom location instead of the default warehouse path?",
+  "original_options": [
+   "A.\nusers.write(path=\"/some/path\").saveAsTable(\"default_table\")",
+   "B.\nusers.write.saveAsTable(\"default_table\").option(\"path\", \"/some/path\")",
+   "C.\nusers.write.option(\"path\", \"/some/path\").saveAsTable(\"default_table\")",
+   "D.\nusers.write.saveAsTable(\"default_table\", path=\"/some/path\")"
+  ],
+  "original_correct": [
+   "C"
+  ]
+ },
+ "validation": "公式仕様に基づき訂正。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "データエンジニアが、ファイルベースのデータソースを特定の保存先へ永続化する必要があります。しかし、テーブルとして保存すると、既定のwarehouseディレクトリへ自動的に保存されてしまいます。\n\n既定のwarehouseパスではなく、独自の保存先へデータを書き込むコードはどれですか。",
+  "options": [
+   "users.write(path=\"/some/path\").saveAsTable(\"default_table\")",
+   "users.write.saveAsTable(\"default_table\").option(\"path\", \"/some/path\")",
+   "users.write.option(\"path\", \"/some/path\").saveAsTable(\"default_table\")",
+   "users.write.saveAsTable(\"default_table\", path=\"/some/path\")"
+  ],
+  "explanation": "writer optionは保存を実行する前に指定します。saveAsTableは追加optionをキーワード引数でも受け取れるため、path指定には2通りの書き方があります。",
+  "reasons": [
+   "writeはwriterを取得するプロパティで、この呼出し方は不適切です。",
+   "保存後では設定できず、戻り値にoptionも呼べません。",
+   "保存前にwriterへpathを設定する有効な方法です。",
+   "保存時の追加optionとしてpathを渡せます。"
+  ]
+ }
+}

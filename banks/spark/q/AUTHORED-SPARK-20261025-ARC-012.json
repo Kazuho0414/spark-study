@@ -1,0 +1,46 @@
+{
+ "stem": "A shared cluster runs an application with dynamic allocation enabled and its required shuffle-preservation mechanism configured. One phase has a sustained backlog of pending tasks. A later phase leaves several uncached executors idle beyond the configured timeout. What behavior is dynamic allocation designed to provide?",
+ "options": [
+  "Increase the number of rows in each DataFrame until all cores are busy.",
+  "Keep the original executor count fixed and change only Python thread counts.",
+  "Move the driver between executors whenever a stage finishes.",
+  "Request more executors for the backlog and release eligible idle executors later."
+ ],
+ "stem_ja": "A shared cluster runs an application with dynamic allocation enabled and its required shuffle-preservation mechanism configured. One phase has a sustained backlog of pending tasks. A later phase leaves several uncached executors idle beyond the configured timeout. What behavior is dynamic allocation designed to provide?",
+ "options_ja": [
+  "Increase the number of rows in each DataFrame until all cores are busy.",
+  "Keep the original executor count fixed and change only Python thread counts.",
+  "Move the driver between executors whenever a stage finishes.",
+  "Request more executors for the backlog and release eligible idle executors later."
+ ],
+ "explanation_ja": "dynamic allocationは待機taskのbacklogに応じexecutorを増やし、条件を満たすidle executorを解放する。partition数やPython thread数の自動調整そのものではない。",
+ "distractors_ja": [
+  "入力の行数を変える機能ではない。",
+  "固定executor数の説明はdynamic allocationの目的と逆。",
+  "driverの移動機能ではない。",
+  "正答。applicationが占有するexecutor resourceを負荷に合わせて伸縮する。"
+ ],
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/job-scheduling.html#dynamic-resource-allocation"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/job-scheduling.html#dynamic-resource-allocation",
+ "validation": "公式文書と選択肢の整合性を確認。実行未検証。",
+ "revision": null,
+ "images": [],
+ "feedback_ja": {
+  "stem": "共有クラスターで、動的割り当てを有効にしたアプリケーションが動作しています。必要なシャッフルデータ保持の仕組みも設定済みです。あるフェーズでは未実行タスクが継続的にたまっています。その後のフェーズでは、キャッシュを持たない複数のExecutorが、設定したタイムアウトを超えてアイドル状態になっています。動的割り当ては、どのような動作を提供するためのものですか？",
+  "options": [
+   "すべてのコアが使用中になるまで、各DataFrameの行数を増やす。",
+   "初期のExecutor数を固定したまま、Pythonのスレッド数だけを変える。",
+   "ステージが終了するたびに、DriverをExecutor間で移動させる。",
+   "未実行タスクの蓄積に応じてExecutorを追加要求し、後で解放条件を満たすアイドル状態のExecutorを解放する。"
+  ],
+  "explanation": "動的割り当ては、未実行タスクの滞留に応じてエグゼキューターを要求し、条件を満たす遊休分を解放します。データの行数やPythonスレッド数を変える機能ではありません。",
+  "reasons": [
+   "入力の行数を変える機能ではない。",
+   "固定エグゼキューター数の説明はdynamic allocationの目的と逆。",
+   "ドライバーの移動機能ではない。",
+   "アプリケーションが占有するエグゼキューター 資源を負荷に合わせて伸縮する。"
+  ]
+ }
+}

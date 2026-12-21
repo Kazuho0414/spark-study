@@ -1,0 +1,35 @@
+{
+ "stem": "A data engineer is preparing the following Databricks notebook for execution as a task in a scheduled production Lakeflow Job. All commands run successfully during interactive testing.\n\n```\n# Command 1\nrawDF = spark.table(\"raw_data\")\n \n# Command 2\nrawDF.printSchema()\n \n# Command 3\nflattenedDF = rawDF.select(\"*\", \"values.*\")\n \n# Command 4\nfinalDF = flattenedDF.drop(\"values\")\n \n# Command 5\nfinalDF.explain()\n \n# Command 6\ndisplay(finalDF)\n \n# Command 7\nfinalDF.write.mode(\"append\").saveAsTable(\"flat_data\")\n```\n\nWhich command should be removed before scheduling the notebook for automated production execution?",
+ "options": [
+  "A. Command 2",
+  "B. Command 3",
+  "C. Command 4",
+  "D. Command 5",
+  "E. Command 6"
+ ],
+ "stem_ja": "データエンジニアが、次のDatabricksノートブックを、本番でスケジュール実行するLakeflow Jobのタスクとして準備しています。対話的なテストでは、すべてのコマンドが正常に動作します。\n\n```\n# Command 1\nrawDF = spark.table(\"raw_data\")\n \n# Command 2\nrawDF.printSchema()\n \n# Command 3\nflattenedDF = rawDF.select(\"*\", \"values.*\")\n \n# Command 4\nfinalDF = flattenedDF.drop(\"values\")\n \n# Command 5\nfinalDF.explain()\n \n# Command 6\ndisplay(finalDF)\n \n# Command 7\nfinalDF.write.mode(\"append\").saveAsTable(\"flat_data\")\n```\n\n自動化された本番実行をスケジュールする前に、削除すべきコマンドはどれですか。",
+ "options_ja": [
+  "Command 2。",
+  "Command 3。",
+  "Command 4。",
+  "Command 5。",
+  "Command 6。"
+ ],
+ "explanation_ja": "display(finalDF)は対話的な表示のためにデータを評価します。その後のwriteも評価を行うため、自動実行では不要な追加処理になります。printSchemaやexplainは主にスキーマや計画の確認で、データ行を表示するアクションとは負担が違います。",
+ "distractors_ja": [
+  "printSchemaはスキーマを表示するもので、全データ変換の実行を要求する表示とは異なります。",
+  "values構造体の展開という必要な変換を定義しています。",
+  "展開後に不要な元の構造体列を除く、必要な変換です。",
+  "explainは計画確認用であり、displayによるデータ取得とは違います。",
+  "自動実行には不要な対話表示で、書き込み前の追加評価を起こします。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/notebooks/eda-tutorial",
+ "references": [
+  "https://docs.databricks.com/aws/en/notebooks/eda-tutorial",
+  "https://spark.apache.org/docs/latest/api/python/getting_started/quickstart_df.html",
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.explain.html",
+  "https://docs.databricks.com/aws/en/jobs/"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

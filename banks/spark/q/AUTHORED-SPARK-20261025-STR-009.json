@@ -1,0 +1,46 @@
+{
+ "stem": "A running PySpark StreamingQuery named query has completed at least one micro-batch. An engineer needs the latest completed trigger's input-row count and processing rates as a Python dictionary, without stopping or waiting for the stream to terminate. Which property provides these progress metrics?",
+ "options": [
+  "query.lastProgress",
+  "query.isActive",
+  "query.awaitTermination",
+  "query.exception"
+ ],
+ "explanation_ja": "Pythonのquery.lastProgressは直近のprogress更新を辞書で返し、numInputRowsやprocessedRowsPerSecondなどを含む。実行直後で更新がまだないとNoneになり得るが、この設問では少なくとも1バッチ完了している。",
+ "distractors_ja": [
+  "正解。直近のトリガーの入力件数や処理速度などの進捗指標を参照できる。",
+  "実行中かどうかの真偽値で、バッチの進捗辞書ではない。",
+  "終了を待つメソッドであり、要件の進捗辞書を返すプロパティではない。",
+  "エラーによる終了時の例外を確認するもので、通常の処理指標ではない。"
+ ],
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/structured-streaming-programming-guide.html#managing-streaming-queries"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/structured-streaming-programming-guide.html#managing-streaming-queries",
+ "images": [],
+ "revision": null,
+ "validation": "公式Spark 3.5.6文書・選択肢・既存問題との論点差を確認。Spark実行は未検証。",
+ "stem_ja": "A running PySpark StreamingQuery named query has completed at least one micro-batch. An engineer needs the latest completed trigger's input-row count and processing rates as a Python dictionary, without stopping or waiting for the stream to terminate. Which property provides these progress metrics?",
+ "options_ja": [
+  "query.lastProgress",
+  "query.isActive",
+  "query.awaitTermination",
+  "query.exception"
+ ],
+ "feedback_ja": {
+  "stem": "queryという実行中のPySpark StreamingQueryが、少なくとも1つのマイクロバッチを完了しています。ストリームを停止せず、終了を待つこともなく、最後に完了したトリガーの入力行数と処理レートをPythonの辞書として取得したいと考えています。これらの進捗指標を提供するプロパティはどれですか？",
+  "options": [
+   "query.lastProgress",
+   "query.isActive",
+   "query.awaitTermination",
+   "query.exception"
+  ],
+  "explanation": "query.lastProgressは、直近の進捗情報を辞書で返します。numInputRowsやprocessedRowsPerSecondなどを含みます。更新前はNoneもあり得ますが、ここではバッチ完了済みです。",
+  "reasons": [
+   "直近のトリガーの入力件数や処理速度などの進捗指標を参照できる。",
+   "実行中かどうかの真偽値で、バッチの進捗辞書ではない。",
+   "終了を待つメソッドであり、要件の進捗辞書を返すプロパティではない。",
+   "エラーによる終了時の例外を確認するもので、通常の処理指標ではない。"
+  ]
+ }
+}

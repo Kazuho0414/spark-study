@@ -1,0 +1,30 @@
+{
+ "stem": "An insurer's claims-triage agent on Model Serving has this per-request context, taken from an MLflow trace:\n\n```\nsystem prompt (role, rules)          1,800 tokens\nfew-shot examples (46 cases)        14,200 tokens\ntool definitions (5 tools)           2,100 tokens\nclaim record + adjuster notes        3,500 tokens\n```\n\nThe examples were added one at a time, each after a production bug, so most of them are rare edge cases.\n\nAn evaluation now shows the agent handling common claim types worse than it did when the prompt held only the first six examples, and it copies the layout of an unusual flood claim into ordinary windscreen claims. Latency per request has also risen by about a third.\n\nThe adjusters still need flood and subrogation claims handled correctly, the claim record must stay complete, and the team cannot add tools.\n\nWhich change is most likely to restore the agent's focus?",
+ "options": [
+  "Replace the 46 cases with a few diverse, canonical examples and turn edge-case lessons into short prompt rules.",
+  "Keep all 46 cases but place them after the claim record, so the model reads the current claim before the examples.",
+  "Compress the claim record and adjuster notes into a short summary so the examples get a bigger share of attention.",
+  "Raise max_tokens and enable extended thinking so the model has room to reason over all 46 cases before it answers."
+ ],
+ "source_explanation": "The trace shows the few-shot block holding about two thirds of the request, and the symptoms (worse common cases, a rare layout copied into ordinary claims) are what a laundry list of edge cases does to a model.\n\nAnthropic recommends a set of diverse, canonical examples that show the expected behaviour rather than every edge case packed into the prompt, with the lessons from bugs written as brief guidance.\n\nIn practice: when examples pile up after each incident, prune them back to a representative handful and re-run the evaluation to confirm nothing regressed.\n\nResources:\n• [Anthropic Engineering — Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
+ ],
+ "stem_ja": "Model Servingで動く保険会社の請求振り分けエージェントについて、MLflowトレースには1依頼当たり次の入力が記録されています。\n\n```\nシステムプロンプト（役割・ルール）  1,800トークン\nfew-shot例（46件）                 14,200トークン\nツール定義（5ツール）               2,100トークン\n請求記録＋査定担当者のメモ           3,500トークン\n```\n\n例は本番の不具合が起きるたびに1件ずつ追加され、大半がまれな例外です。\n\n評価では、最初の6例だけだった頃より一般的な請求の処理が悪化し、特殊な洪水被害の書式を通常のフロントガラス請求にコピーしています。依頼ごとの待ち時間も約3分の1増えました。\n\n洪水や代位請求も正しく処理する必要があり、請求記録は完全に残し、ツールの追加はできません。\n\n注意を本来の対象に戻す可能性が最も高い変更はどれですか？",
+ "options_ja": [
+  "46件を、多様で代表的な少数の例に置き換え、例外事例からの教訓は短いプロンプトのルールにする。",
+  "46件をすべて残して請求記録の後に置き、現在の請求を例より先に読ませる。",
+  "請求記録と査定担当者のメモを短く要約し、例により多くの注意を向けられるようにする。",
+  "max_tokensを増やし、拡張思考を有効にして、回答前に46件すべてを検討する余裕を与える。"
+ ],
+ "explanation_ja": "例は多ければよいとは限りません。まれなケースが入力の大部分を占めると、通常案件にもその形を当てはめるおそれがあります。代表的な少数例で出力の型を示し、例外の学びは短い規則として残します。「例の量より代表性」が重要です。現在の請求記録を削らず、過剰な例側を整理します。",
+ "distractors_ja": [
+  "正解です。通常業務への集中と、例外時の必要ルールを両立できます。",
+  "位置を変えても、過剰な例とその偏りは残ります。",
+  "完全に残すべき現在の記録を削り、問題の例の比重をさらに増やします。",
+  "出力容量や推論量を増やしても、入力の偏りと費用の原因は解消しません。"
+ ],
+ "validation": "提供されたMock Exam 2 問36。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

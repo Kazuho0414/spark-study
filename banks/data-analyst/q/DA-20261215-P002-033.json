@@ -1,0 +1,29 @@
+{
+ "stem": "In the legacy `hive_metastore`, an analyst successfully creates a schema with this statement:\n\n```sql\nCREATE SCHEMA accounting LOCATION 'dbfs:/accounting/data';\n```\n\nWhich path is the schema’s specified storage location?",
+ "options": [
+  "`dbfs:/accounting/data/accounting.db`",
+  "`dbfs:/accounting/data`",
+  "`dbfs:/accounting/data.db`",
+  "`dbfs:/user/hive/warehouse/accounting.db`"
+ ],
+ "source_explanation": "Correct Answer\n\nB. `dbfs:/accounting/data`\n\nExam Reasoning Explanation\n\nThe `LOCATION` clause explicitly sets the schema’s storage directory. Databricks uses the supplied path as the schema location; it does not append `.db` or switch to the default warehouse directory.\n\nKey Exam Clues\n\n- `LOCATION 'dbfs:/accounting/data'` — hard constraint: Specifies the directory directly.\n\n- “Legacy `hive_metastore`” — technical signal: This is where the shown `LOCATION` syntax is supported.\n\nWhy This Is Correct\n\n`dbfs:/accounting/data` is the exact directory supplied to `CREATE SCHEMA`. Managed tables created in this legacy schema use its storage location as their base; individual table files can reside beneath it.\n\nWhy the Other Options Are Not the Best Fit\n\n- Option A — Incorrect: Databricks does not append `accounting.db` to an explicitly supplied schema path.\n\n- Option C — Incorrect: It does not add a `.db` suffix to the supplied directory.\n\n- Option D — Different use case: The warehouse path applies when a Hive metastore schema has no explicit `LOCATION`.\n\nExam Trap\n\nThe `.db` paths are tempting because schema names can appear in default warehouse paths. Here, the explicit `LOCATION` determines the answer. The syntax also matters: Unity Catalog schemas use `MANAGED LOCATION`, not `LOCATION`.\n\nFoundation Concept\n\nA schema’s storage location is a base directory for its managed tables. In the legacy Hive metastore, an explicit schema location takes precedence over the default warehouse location.\n\nReal-World Connection\n\nAn analyst can inspect the specified schema location to understand where its managed tables will be stored. For new Unity Catalog designs, Databricks uses `MANAGED LOCATION` with an appropriately configured storage location; the DBFS root is legacy storage.\n\nMemory Hook\n\nExplicit `LOCATION`? Use the path written in the statement.\n\n30-Second Exam Takeaway\n\nChoose B. The specified schema directory is `dbfs:/accounting/data`; none of the extra `.db` suffixes is implied by this statement.\n\nOfficial References\n\n[Databricks — CREATE SCHEMA](https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-ddl-create-schema):\n\nSupports: The meaning of `LOCATION` and its restriction to the Hive or other non-Unity Catalog metastore.\n\n[Databricks — Database objects in the legacy Hive metastore](https://docs.databricks.com/aws/en/database-objects/hive-metastore):\n\nSupports: Explicit schema locations, their relationship to managed tables, and the default location when none is supplied.\n\n[Databricks — Certified Data Analyst Associate exam guide](https://www.databricks.com/sites/default/files/2025-10/databricks-certified-data-analyst-associate-oct-2025.pdf):\n\nSupports: The official objective covering schemas and Databricks data objects.",
+ "source_option_explanations": [
+  "Option A — Incorrect: Databricks does not append `accounting.db` to an explicitly supplied schema path.",
+  "Correct Answer\n\nB. `dbfs:/accounting/data`\n\nExam Reasoning Explanation\n\nThe `LOCATION` clause explicitly sets the schema’s storage directory. Databricks uses the supplied path as the schema location; it does not append `.db` or switch to the default warehouse directory.\n\nKey Exam Clues\n\n- `LOCATION 'dbfs:/accounting/data'` — hard constraint: Specifies the directory directly.\n\n- “Legacy `hive_metastore`” — technical signal: This is where the shown `LOCATION` syntax is supported.\n\nWhy This Is Correct\n\n`dbfs:/accounting/data` is the exact directory supplied to `CREATE SCHEMA`. Managed tables created in this legacy schema use its storage location as their base; individual table files can reside beneath it.",
+  "Option C — Incorrect: It does not add a `.db` suffix to the supplied directory.",
+  "Option D — Different use case: The warehouse path applies when a Hive metastore schema has no explicit `LOCATION`."
+ ],
+ "references": [
+  "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-ddl-create-schema",
+  "https://docs.databricks.com/aws/en/database-objects/hive-metastore"
+ ],
+ "source_url": "https://www.udemy.com/course/databricks-certified-data-analyst-associate-practice-tests-z/",
+ "explanation_ja": "回答後の英語原文解説を参照してください。",
+ "distractors_ja": [
+  "原文解説を参照してください。",
+  "原文解説を参照してください。",
+  "原文解説を参照してください。",
+  "原文解説を参照してください。"
+ ],
+ "validation": "添付の英語原文と正答キーを保持。日本語の全文訳は未収録。原資料に由来する旧UI・用語を含みます。"
+}

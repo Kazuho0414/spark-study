@@ -1,0 +1,26 @@
+{
+ "stem": "この語彙は何か？\ncompliance-audit",
+ "stem_ja": "「compliance-audit」の意味として最も適切なものを選んでください。",
+ "options": [
+  "規程・方針・ポリシー",
+  "法令や規則への準拠を確認する監査",
+  "維持する・保守・管理し続ける",
+  "認証主体・権限を持つユーザーやサービス"
+ ],
+ "options_ja": [
+  "規程・方針・ポリシー",
+  "法令や規則への準拠を確認する監査",
+  "維持する・保守・管理し続ける",
+  "認証主体・権限を持つユーザーやサービス"
+ ],
+ "explanation_ja": "compliance-audit ＝ 法令や規則への準拠を確認する監査。",
+ "distractors_ja": [
+  "これは policy の意味です。compliance-audit は「法令や規則への準拠を確認する監査」です。",
+  "正解。compliance-audit は「法令や規則への準拠を確認する監査」です。",
+  "これは maintain の意味です。compliance-audit は「法令や規則への準拠を確認する監査」です。",
+  "これは principal の意味です。compliance-audit は「法令や規則への準拠を確認する監査」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "retired": true
+}

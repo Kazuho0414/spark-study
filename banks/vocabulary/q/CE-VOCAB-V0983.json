@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\ntraceability",
+ "stem_ja": "「traceability」の意味として最も適切なものを選んでください。",
+ "options": [
+  "追跡可能性・根拠へたどれること",
+  "取引・トランザクション・取引上の",
+  "資料・重要な・実質的な",
+  "モデルへ渡すコンテキスト内の"
+ ],
+ "options_ja": [
+  "追跡可能性・根拠へたどれること",
+  "取引・トランザクション・取引上の",
+  "資料・重要な・実質的な",
+  "モデルへ渡すコンテキスト内の"
+ ],
+ "explanation_ja": "traceability ＝ 追跡可能性・根拠へたどれること。",
+ "distractors_ja": [
+  "正解。traceability は「追跡可能性・根拠へたどれること」です。",
+  "これは transaction の意味です。traceability は「追跡可能性・根拠へたどれること」です。",
+  "これは material の意味です。traceability は「追跡可能性・根拠へたどれること」です。",
+  "これは in-context の意味です。traceability は「追跡可能性・根拠へたどれること」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

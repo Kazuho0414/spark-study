@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nnecessary",
+ "stem_ja": "「necessary」の意味として最も適切なものを選んでください。",
+ "options": [
+  "必要な・不可欠な",
+  "対象となる資格がある・適格性",
+  "十分な・必要量を満たす",
+  "利用可能な・可用性"
+ ],
+ "options_ja": [
+  "必要な・不可欠な",
+  "対象となる資格がある・適格性",
+  "十分な・必要量を満たす",
+  "利用可能な・可用性"
+ ],
+ "explanation_ja": "necessary ＝ 必要な・不可欠な。\n対象が全部・片方・1つだけか、条件を満たす範囲を確認する。",
+ "distractors_ja": [
+  "正解。necessary は「必要な・不可欠な」です。",
+  "これは eligible の意味です。necessary は「必要な・不可欠な」です。",
+  "これは sufficient の意味です。necessary は「必要な・不可欠な」です。",
+  "これは available の意味です。necessary は「必要な・不可欠な」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

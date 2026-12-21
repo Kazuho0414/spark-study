@@ -1,0 +1,32 @@
+{
+ "stem": "User A creates several production jobs through the Databricks REST API using User A’s personal access token. User B then uses an external orchestration tool and User B’s personal access token to trigger those jobs through the REST API.\n\nHow will these API request events be attributed in the workspace audit logs?",
+ "options": [
+  "A. Databricks automatically attributes both events to a service principal because the REST API was used.",
+  "B. User A is identified for both the job-creation and run-trigger events because User A created the jobs.",
+  "C. User A is identified for the job-creation events, while User B is identified for the run-trigger events.",
+  "D. The audit logs do not capture an initiating identity for REST API events."
+ ],
+ "stem_ja": "User Aは自分の個人用アクセストークンを使い、Databricks REST APIから複数の本番ジョブを作成します。その後、User Bが外部オーケストレーションツールと自分の個人用アクセストークンを使い、REST APIからそれらのジョブの実行を開始します。\n\nワークスペース監査ログでは、これらのAPIリクエストイベントは誰の操作として記録されますか。",
+ "options_ja": [
+  "REST APIを使ったため、両方のイベントは自動的にサービスプリンシパルに帰属する。",
+  "User Aがジョブを作成したため、ジョブ作成と実行開始の両方がUser Aの操作として記録される。",
+  "ジョブ作成イベントはUser A、実行開始イベントはUser Bの操作として記録される。",
+  "監査ログはREST APIイベントを開始したIDを記録しない。"
+ ],
+ "explanation_ja": "監査ログは、各APIリクエストを認証した主体を記録します。ジョブ作成はUser Aのトークン、実行開始はUser Bのトークンなので、別々の利用者に帰属します。ジョブの作成者、APIを呼び出した人、処理時に権限を使うRun asのIDは別です。「監査する操作ごとに、使った認証情報を追う」と覚えます。",
+ "distractors_ja": [
+  "API利用だけでサービスプリンシパルへ変わりません。今回は各ユーザーの個人トークンを使用しています。",
+  "ジョブの作成者が、後から行われるすべてのAPI操作の開始者になるわけではありません。",
+  "それぞれのリクエストを認証したユーザーに対応しており、作成と実行開始を正しく区別しています。",
+  "監査記録には操作したユーザーまたはプリンシパルを示す情報があります。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/admin/system-tables/audit-logs",
+ "references": [
+  "https://docs.databricks.com/aws/en/admin/system-tables/audit-logs",
+  "https://docs.databricks.com/aws/en/admin/account-settings/audit-logs",
+  "https://docs.databricks.com/aws/en/dev-tools/auth/pat",
+  "https://docs.databricks.com/aws/en/dev-tools/auth"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

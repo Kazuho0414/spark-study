@@ -1,0 +1,46 @@
+{
+ "stem": "A CSV schema is explicitly defined as id INT, name STRING. A supplier accidentally reverses the header to name,id while keeping a comma delimiter. The pipeline uses header=true and spark.sql.caseSensitive=true. It must reject the mismatched column positions rather than silently applying the schema by position. Which CSV option should the engineer set in Spark 3.5.6?",
+ "options": [
+  "enforceSchema=true",
+  "inferSchema=true",
+  "header=false",
+  "enforceSchema=false"
+ ],
+ "stem_ja": "A CSV schema is explicitly defined as id INT, name STRING. A supplier accidentally reverses the header to name,id while keeping a comma delimiter. The pipeline uses header=true and spark.sql.caseSensitive=true. It must reject the mismatched column positions rather than silently applying the schema by position. Which CSV option should the engineer set in Spark 3.5.6?",
+ "options_ja": [
+  "enforceSchema=true",
+  "inferSchema=true",
+  "header=false",
+  "enforceSchema=false"
+ ],
+ "explanation_ja": "header=trueかつenforceSchema=falseでは、CSV header名とschema名を位置ごとに比較する。headerの順序が違うと検証で失敗する。名前から自動で列を並べ替える機能ではない。",
+ "distractors_ja": [
+  "明示schemaを位置で強制適用し、header名を無視する。",
+  "schemaは明示済みであり、schema推論を有効化することが位置検証の指定にはならない。",
+  "headerをデータ行として扱い、列位置の検証を行わない。",
+  "正解。明示schemaとheaderの位置・名前を検証する。"
+ ],
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/sql-data-sources-csv.html"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/sql-data-sources-csv.html",
+ "validation": "公式文書と選択肢の整合性を確認。実行未検証。",
+ "revision": null,
+ "images": [],
+ "feedback_ja": {
+  "stem": "CSVのスキーマをid INT, name STRINGと明示的に定義しています。供給元はカンマ区切りを維持したまま、誤ってヘッダーをname,idの順に逆転させました。パイプラインではheader=true、spark.sql.caseSensitive=trueを使用します。位置だけでスキーマを黙って適用するのではなく、列位置の不一致を拒否する必要があります。Spark 3.5.6で設定すべきCSVオプションはどれですか？",
+  "options": [
+   "enforceSchema=true",
+   "inferSchema=true",
+   "header=false",
+   "enforceSchema=false"
+  ],
+  "explanation": "header=trueでenforceSchema=falseにすると、ヘッダーと明示スキーマの名前を位置ごとに検証します。違えば失敗し、名前に合わせて列順を自動修正するわけではありません。",
+  "reasons": [
+   "明示スキーマを位置で強制適用し、header名を無視する。",
+   "スキーマは明示済みであり、スキーマ推論を有効化することが位置検証の指定にはならない。",
+   "headerをデータ行として扱い、列位置の検証を行わない。",
+   "明示スキーマとheaderの位置・名前を検証する。"
+  ]
+ }
+}

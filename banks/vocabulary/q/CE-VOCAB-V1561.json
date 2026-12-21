@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nnet-revenue",
+ "stem_ja": "「net-revenue」の意味として最も適切なものを選んでください。",
+ "options": [
+  "総売上・控除前の収益",
+  "パーセントポイント・割合同士の差",
+  "為替レート",
+  "純売上・控除後の収益"
+ ],
+ "options_ja": [
+  "総売上・控除前の収益",
+  "パーセントポイント・割合同士の差",
+  "為替レート",
+  "純売上・控除後の収益"
+ ],
+ "explanation_ja": "net-revenue ＝ 純売上・控除後の収益。\nnetは控除後、grossは控除前。割合・差額・合計も区別する。",
+ "distractors_ja": [
+  "これは gross-revenue の意味です。net-revenue は「純売上・控除後の収益」です。",
+  "これは percentage-point の意味です。net-revenue は「純売上・控除後の収益」です。",
+  "これは fx-rate の意味です。net-revenue は「純売上・控除後の収益」です。",
+  "正解。net-revenue は「純売上・控除後の収益」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

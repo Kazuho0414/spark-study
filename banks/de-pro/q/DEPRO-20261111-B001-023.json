@@ -1,0 +1,35 @@
+{
+ "stem": "An external orchestrator runs an hourly ingestion workflow. After an upstream system writes Parquet files to `/mnt/raw_orders/`, a Databricks job executes the following incremental streaming workload. Assume that `order_schema` is defined and the same checkpoint location is preserved across runs.\n\n```\n(\n    spark.readStream\n        .format(\"parquet\")\n        .schema(order_schema)\n        .load(\"/mnt/raw_orders/\")\n        .withWatermark(\"time\", \"2 hours\")\n        .dropDuplicatesWithinWatermark(\n            [\"customer_id\", \"order_id\"]\n        )\n        .writeStream\n        .trigger(availableNow=True)\n        .option(\n            \"checkpointLocation\",\n            \"/mnt/checkpoints/orders\"\n        )\n        .toTable(\"orders\")\n)\n```\n\nThe combination of `customer_id` and `order_id` uniquely identifies an order. The `time` column records when the source system queued each record. Occasionally, the source re-emits an order several hours after its original event.\n\nWhich statement correctly describes the pipeline’s behavior?",
+ "options": [
+  "A. Duplicates whose event-time difference exceeds two hours may both be written, producing repeated `customer_id` and `order_id` combinations.",
+  "B. Every record is held in the state store for two hours before it is deduplicated and committed.",
+  "C. The target table retains only records from the most recent two hours and is always free of duplicates.",
+  "D. Duplicates older than two hours are discarded, but duplicate keys within the same micro-batch may both be written.",
+  "E. The target table is guaranteed to remain duplicate-free because all records arriving outside the watermark are discarded."
+ ],
+ "stem_ja": "外部オーケストレーターが、1時間ごとに取り込みワークフローを実行しています。上流システムが`/mnt/raw_orders/`へParquetファイルを書き込んだ後、Databricksジョブが次の増分ストリーミング処理を実行します。`order_schema`は定義済みで、実行間で同じチェックポイントの場所を維持するものとします。\n\n```\n(\n    spark.readStream\n        .format(\"parquet\")\n        .schema(order_schema)\n        .load(\"/mnt/raw_orders/\")\n        .withWatermark(\"time\", \"2 hours\")\n        .dropDuplicatesWithinWatermark(\n            [\"customer_id\", \"order_id\"]\n        )\n        .writeStream\n        .trigger(availableNow=True)\n        .option(\n            \"checkpointLocation\",\n            \"/mnt/checkpoints/orders\"\n        )\n        .toTable(\"orders\")\n)\n```\n\n`customer_id`と`order_id`の組合せは注文を一意に識別します。`time`列には、ソースシステムが各レコードをキューに入れた時刻が記録されています。ソースは、ときどき元のイベントから数時間後に同じ注文を再送します。\n\nこのパイプラインの動作を正しく説明するものはどれですか。",
+ "options_ja": [
+  "イベント時刻の差が2時間を超える重複は両方とも書き込まれ、customer_idとorder_idの組合せが重複する場合がある。",
+  "各レコードは、重複除去とコミットの前に2時間、状態ストアへ保留される。",
+  "出力先テーブルには直近2時間のレコードだけが保持され、常に重複がない。",
+  "2時間より古い重複は破棄されるが、同じマイクロバッチ内の重複キーは両方とも書き込まれる場合がある。",
+  "ウォーターマークの範囲外に到着したレコードはすべて破棄されるため、出力先に重複がないことが保証される。"
+ ],
+ "explanation_ja": "ウォーターマーク付き重複除去は、キーの記憶を永久には保持しません。2時間を超えてイベント時刻が離れた再送では、古いキーの状態が既に削除され、別レコードとして書き込まれる可能性があります。ウォーターマークは出力テーブルの保存期間ではなく、状態管理の境界です。",
+ "distractors_ja": [
+  "重複キーを覚える期間を超えた再送は、再び出力され得ます。",
+  "ウォーターマークは、すべての行を必ず2時間待たせる設定ではありません。",
+  "ウォーターマークは、出力先の古い行を自動削除する機能ではありません。",
+  "同じマイクロバッチ内も重複除去の対象であり、この説明は逆です。",
+  "すべての遅延到着を条件なく破棄し、永久の一意性を保証するわけではありません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/pyspark/reference/classes/dataframe/dropDuplicatesWithinWatermark",
+ "references": [
+  "https://docs.databricks.com/aws/en/pyspark/reference/classes/dataframe/dropDuplicatesWithinWatermark",
+  "https://docs.databricks.com/aws/en/structured-streaming/watermarks",
+  "https://docs.databricks.com/aws/en/structured-streaming/checkpoints",
+  "https://www.databricks.com/sites/default/files/2025-10/databricks-certified-data-engineer-professional-se"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

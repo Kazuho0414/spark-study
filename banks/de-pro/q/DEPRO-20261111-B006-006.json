@@ -1,0 +1,32 @@
+{
+ "stem": "A data engineer must install the PyYAML package in an air-gapped Databricks workspace that cannot access PyPI. The compatible PyYAML wheel has already been downloaded to a local computer.\n\nThe package must be installed automatically on every new classic compute resource created under the organization’s approved configuration.\n\nWhich approach follows the current Databricks-recommended pattern?",
+ "options": [
+  "A. Upload the wheel to a Unity Catalog volume, grant the required identities access to the volume, and add the wheel as an enforced library in the compute policy used to create the new compute resources.",
+  "B. Commit the wheel to a Databricks Git folder and assume that attaching a notebook from that folder automatically installs the package on the compute resource.",
+  "C. Upload the wheel to a personal workspace directory and attach an init script containing the notebook command `%pip install` to one shared cluster.",
+  "D. Configure an internal Python package repository and use a cluster-scoped init script to install PyYAML, without enforcing that configuration through a compute policy."
+ ],
+ "stem_ja": "データエンジニアは、PyPIへ接続できない閉域DatabricksワークスペースにPyYAMLをインストールする必要があります。互換性のあるwheelファイルはローカルPCへダウンロード済みです。\n\n組織が承認した構成から新しく作られるすべての従来型コンピュートへ、自動インストールする必要があります。\n\n現在の推奨パターンに沿う方法はどれですか。",
+ "options_ja": [
+  "wheelをUnity Catalogボリュームへアップロードし、必要なIDへアクセス権を与え、新規コンピュート作成に使うポリシーで強制ライブラリとして指定する。",
+  "wheelをDatabricks Gitフォルダーにcommitし、そのノートブックを接続すれば自動インストールされると考える。",
+  "個人のワークスペースディレクトリにwheelを置き、%pip installというノートブックコマンドを含む初期化スクリプトを1台の共有クラスターに付ける。",
+  "社内Pythonリポジトリを構成してクラスター単位の初期化スクリプトで入れるが、ポリシーによる強制はしない。"
+ ],
+ "explanation_ja": "閉域での依存配布と、全コンピュートへ適用する統制が必要です。アクセス制御したボリュームへwheelを置き、コンピュートポリシーでライブラリを指定すれば、承認した構成での新規作成に一貫して適用できます。Gitへ置くだけではインストールは実行されません。",
+ "distractors_ja": [
+  "統制された保管先・アクセス権・ポリシーによる自動導入を組み合わせ、全新規作成へ適用できます。",
+  "コードやwheelがGit内にあることと、コンピュートへライブラリを導入することは別です。",
+  "%pipはノートブック用であり、1台に付けたスクリプトでは全新規コンピュートを統制できません。",
+  "導入手段はあっても強制しなければ、別設定で作った新規コンピュートに適用されません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/admin/clusters/policies",
+ "references": [
+  "https://docs.databricks.com/aws/en/admin/clusters/policies",
+  "https://docs.databricks.com/aws/en/libraries",
+  "https://docs.databricks.com/aws/en/libraries/volume-libraries",
+  "https://docs.databricks.com/aws/en/init-scripts/"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

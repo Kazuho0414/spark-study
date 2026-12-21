@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nsynchronize",
+ "stem_ja": "「synchronize」の意味として最も適切なものを選んでください。",
+ "options": [
+  "同期する・同期",
+  "接続する・接続",
+  "組み込む・取り入れる",
+  "含む・格納する"
+ ],
+ "options_ja": [
+  "同期する・同期",
+  "接続する・接続",
+  "組み込む・取り入れる",
+  "含む・格納する"
+ ],
+ "explanation_ja": "synchronize ＝ 同期する・同期。",
+ "distractors_ja": [
+  "正解。synchronize は「同期する・同期」です。",
+  "これは connect の意味です。synchronize は「同期する・同期」です。",
+  "これは incorporate の意味です。synchronize は「同期する・同期」です。",
+  "これは contain の意味です。synchronize は「同期する・同期」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

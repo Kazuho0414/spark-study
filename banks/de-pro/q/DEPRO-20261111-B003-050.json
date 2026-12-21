@@ -1,0 +1,32 @@
+{
+ "stem": "A dataset containing user reviews is stored in Parquet with the following schema:\n\n```\nitem_id INT\nuser_id INT\nreview_id INT\nrating FLOAT\nreview STRING\n```\n\nThe data science team frequently searches `review` for the presence of any of 30 keywords. A junior engineer proposes converting the dataset to Delta Lake, expecting Delta’s file-level statistics to accelerate these searches.\n\nWhich statement correctly evaluates this proposal?",
+ "options": [
+  "A. Delta Lake’s file-level statistics are not well suited to keyword searches within high-cardinality, free-form text.",
+  "B. Delta Lake collects statistics only for the first four columns of a table.",
+  "C. Running `ZORDER BY review` is required and will accelerate searches for words contained anywhere in each review.",
+  "D. The Delta transaction log automatically creates a term-frequency matrix for string columns."
+ ],
+ "stem_ja": "ユーザーレビューのデータセットを、次のスキーマのParquetで保存しています。\n\n```\nitem_id INT\nuser_id INT\nreview_id INT\nrating FLOAT\nreview STRING\n```\n\nデータサイエンスチームは、reviewに30個のキーワードのいずれかが含まれるかを頻繁に検索します。若手エンジニアは、Deltaのファイル単位統計で検索が速くなると考え、データセットをDelta Lakeへ変換する案を示しました。\n\nこの案を正しく評価する記述はどれですか。",
+ "options_ja": [
+  "Delta Lakeのファイル単位統計は、高カーディナリティの自由記述テキスト内のキーワード検索には適していない。",
+  "Delta Lakeはテーブルの先頭4列にしか統計を収集しない。",
+  "ZORDER BY reviewが必須であり、レビュー内のどこにでも含まれる単語の検索を高速化できる。",
+  "Deltaトランザクションログは文字列列の単語頻度行列を自動作成する。"
+ ],
+ "explanation_ja": "ファイル統計の最小値・最大値は値の範囲を除外するのに有効ですが、長い文章の途中に特定語があるかは通常判断できません。高カーディナリティの自由文をDeltaへ変えるだけで、全文検索用の索引が作られるわけではありません。ZORDERも任意の部分文字列検索を保証しません。「範囲統計」と「文章中の単語検索」を分けて考えます。",
+ "distractors_ja": [
+  "自由文の途中に単語を含むかは、ファイルの最小値・最大値だけで効率よく判定しにくいため正解です。",
+  "先頭4列という一般規則はありません。統計対象列数や収集方式の設定と混同しています。",
+  "ZORDERは任意位置の単語検索用の全文索引ではなく、実行を必須とする根拠もありません。",
+  "Deltaログはトランザクションとファイル統計を管理します。単語頻度行列を自動生成しません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/tables/data-skipping",
+ "references": [
+  "https://docs.databricks.com/aws/en/tables/data-skipping",
+  "https://docs.databricks.com/aws/en/tables/table-properties",
+  "https://docs.databricks.com/aws/en/tables/clustering",
+  "https://docs.databricks.com/aws/en/delta"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

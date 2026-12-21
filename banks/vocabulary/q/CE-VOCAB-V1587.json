@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nup-to-date",
+ "stem_ja": "「up-to-date」の意味として最も適切なものを選んでください。",
+ "options": [
+  "新鮮な・最新状態の・鮮度",
+  "状態・状態情報",
+  "最新の状態に更新されている",
+  "ある時点の状態を保存したもの"
+ ],
+ "options_ja": [
+  "新鮮な・最新状態の・鮮度",
+  "状態・状態情報",
+  "最新の状態に更新されている",
+  "ある時点の状態を保存したもの"
+ ],
+ "explanation_ja": "up-to-date ＝ 最新の状態に更新されている。",
+ "distractors_ja": [
+  "これは fresh の意味です。up-to-date は「最新の状態に更新されている」です。",
+  "これは state の意味です。up-to-date は「最新の状態に更新されている」です。",
+  "正解。up-to-date は「最新の状態に更新されている」です。",
+  "これは snapshot の意味です。up-to-date は「最新の状態に更新されている」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

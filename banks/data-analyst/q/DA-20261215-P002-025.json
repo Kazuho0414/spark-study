@@ -1,0 +1,29 @@
+{
+ "stem": "An analyst needs to derive a business-ready Gold table from refined Silver data in a medallion architecture. Which SQL option best represents that transformation?",
+ "options": [
+  "`CREATE TABLE cleaned_transactions AS SELECT store_id, customer_id, sales, units FROM transactions;`",
+  "`CREATE TABLE transactions AS SELECT * FROM raw_transactions; CREATE TABLE store_sales AS`",
+  "`CREATE TABLE store_sales AS SELECT store_id, SUM(sales) AS store_sales FROM cleaned_transactions GROUP BY store_id;`",
+  "`CREATE TABLE cleaned_transactions AS SELECT * FROM transactions WHERE units > 0;`"
+ ],
+ "source_explanation": "Correct Answer\n\nC. `CREATE TABLE store_sales AS SELECT store_id, SUM(sales) AS store_sales FROM cleaned_transactions GROUP BY store_id;`\n\nExam Reasoning Explanation\n\nThe task calls for a Gold table built from Silver data. Option C reads the cleaned transaction table and calculates a business metric—total sales by store—into a new table. That makes it the best match.\n\nKey Exam Clues\n\n- “Gold table” — hard requirement: Calls for data shaped for a business or reporting need.\n\n- “From refined Silver data” — source constraint: Points to `cleaned_transactions`.\n\n- `SUM(sales)` with `GROUP BY store_id` — technical signal: Produces store-level sales totals.\n\nWhy This Is Correct\n\nOption C groups the cleaned transaction records by store and sums their sales. The resulting `store_sales` table contains a reporting-ready measure at a defined business grain: one result per store.\n\nWhy the Other Options Are Not the Best Fit\n\n- Option A — Different use case: It selects transaction-level columns into a cleaned table but does not calculate the requested business-level result.\n\n- Option B — Incorrect: It reads from `raw_transactions`, rather than a Silver table. As written, its second `CREATE TABLE` statement is also incomplete.\n\n- Option D — Different use case: Filtering out rows with nonpositive units is a data-cleaning step; it does not produce a store-level sales measure.\n\nExam Trap\n\n`SUM` alone does not make every dataset Gold. Silver can also contain aggregates. Here, the combination of a cleaned source, a store-level business measure, and a reporting-oriented output makes C the strongest choice.\n\nFoundation Concept\n\nMedallion layers describe the data’s purpose and refinement. Silver commonly holds validated, cleaned records; Gold shapes data for specific analytics and business uses.\n\nReal-World Connection\n\nA reporting team could query `store_sales` to show sales totals by store without rebuilding that aggregation in every report. If transactions continue to arrive, the team must also plan how to keep the Gold table current.\n\nMemory Hook\n\nSilver prepares reliable records; Gold packages them for a business question.\n\n30-Second Exam Takeaway\n\nLook for a transformation that starts with refined data and produces the requested business-ready result. In this set, the store-level aggregation in C does both.\n\nOfficial References\n\n[Databricks — What is the medallion lakehouse architecture?](https://docs.databricks.com/gcp/en/lakehouse/medallion):\n\nSupports: Silver-layer cleansing, Gold-layer business datasets, and the qualification that aggregates can sometimes exist in Silver.\n\n[Databricks — GROUP BY clause](https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-qry-select-groupby):\n\nSupports: Grouping rows by `store_id` to calculate an aggregate such as `SUM(sales)`.\n\n[Databricks — Certified Data Analyst Associate exam guide](https://www.databricks.com/sites/default/files/2025-10/databricks-certified-data-analyst-associate-oct-2025.pdf):\n\nSupports: The Data Modeling with Databricks SQL domain and its medallion architecture objective.",
+ "source_option_explanations": [
+  "Option A — Different use case: It selects transaction-level columns into a cleaned table but does not calculate the requested business-level result.",
+  "Option B — Incorrect: It reads from `raw_transactions`, rather than a Silver table. As written, its second `CREATE TABLE` statement is also incomplete.",
+  "Correct Answer\n\nC. `CREATE TABLE store_sales AS SELECT store_id, SUM(sales) AS store_sales FROM cleaned_transactions GROUP BY store_id;`\n\nExam Reasoning Explanation\n\nThe task calls for a Gold table built from Silver data. Option C reads the cleaned transaction table and calculates a business metric—total sales by store—into a new table. That makes it the best match.\n\nKey Exam Clues\n\n- “Gold table” — hard requirement: Calls for data shaped for a business or reporting need.\n\n- “From refined Silver data” — source constraint: Points to `cleaned_transactions`.\n\n- `SUM(sales)` with `GROUP BY store_id` — technical signal: Produces store-level sales totals.\n\nWhy This Is Correct\n\nOption C groups the cleaned transaction records by store and sums their sales. The resulting `store_sales` table contains a reporting-ready measure at a defined business grain: one result per store.",
+  "Option D — Different use case: Filtering out rows with nonpositive units is a data-cleaning step; it does not produce a store-level sales measure."
+ ],
+ "references": [
+  "https://docs.databricks.com/gcp/en/lakehouse/medallion",
+  "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-qry-select-groupby"
+ ],
+ "source_url": "https://www.udemy.com/course/databricks-certified-data-analyst-associate-practice-tests-z/",
+ "explanation_ja": "回答後の英語原文解説を参照してください。",
+ "distractors_ja": [
+  "原文解説を参照してください。",
+  "原文解説を参照してください。",
+  "原文解説を参照してください。",
+  "原文解説を参照してください。"
+ ],
+ "validation": "添付の英語原文と正答キーを保持。日本語の全文訳は未収録。原資料に由来する旧UI・用語を含みます。"
+}

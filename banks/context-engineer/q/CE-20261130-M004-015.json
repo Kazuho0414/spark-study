@@ -1,0 +1,31 @@
+{
+ "stem": "A logistics company's dispatch agent is built with LangGraph and uses a Databricks session store through the agent-memory checkpointer, so follow-ups within a conversation work well. To give it memory across conversations, the team created a memory pipeline from that session store to a new memory store and added recall before each run.\n\nWeeks later, dispatchers say the agent never remembers their preferred carriers in new conversations. The context engineer collects the facts below.\n\n```\nagent: LangGraph, checkpointer(store=dispatch-sessions)\npipeline: dispatch-sessions -> dispatch-memory\ntrigger: scheduled\nruns: SUCCEEDED (last 5 nights)\ndispatch-memory entries: 0\nagent service principal: granted on both stores\n```\n\nWhich cause and fix explain why the memory store is still empty?",
+ "options": [
+  "The pipeline runs under its own identity and needs read access to the session store; grant the creator's identity on that store and run it again.",
+  "The pipeline was created with the default manual trigger and never ran; recreate it with the scheduled trigger so it runs about every 24 hours.",
+  "The pipeline has no steering instructions, so nothing counts as durable; add instructions naming carrier preferences as facts to keep.",
+  "The pipeline reads only user and assistant messages, not LangGraph checkpoints; record each turn as a separate transcript the pipeline can then read."
+ ],
+ "source_explanation": "A memory pipeline builds long-term memory by reading conversation history from a session store, distilling durable facts such as explicit preferences, and merging them into a memory store.\n\nWith LangGraph, the checkpointer stores graph state, and the pipeline reads only user and assistant messages, not checkpoints, so the tutorial says to record a separate transcript with record_turn for the pipeline to use. The successful scheduled runs rule out trigger and access problems.\n\nIn practice: after wiring a pipeline, run it once on demand and check that entries appear before relying on the schedule.\n\nResources:\n• [Databricks Docs — Tutorial: Add sessions and memory to an existing agent](https://docs.databricks.com/aws/en/agents/agent-memory/existing-agent-tutorial)\n• [Databricks Docs — Agent memory pipelines](https://docs.databricks.com/aws/en/agents/agent-memory/memory-pipelines)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://docs.databricks.com/aws/en/agents/agent-memory/existing-agent-tutorial",
+  "https://docs.databricks.com/aws/en/agents/agent-memory/memory-pipelines"
+ ],
+ "stem_ja": "ある物流会社の配車エージェントはLangGraphで構築され、agent-memoryのチェックポインターを通じてDatabricksのsession storeを利用しているため、同じ会話内の追加質問にはうまく対応できる。会話をまたぐメモリを与えるため、チームはこのsession storeから新しいmemory storeへのメモリパイプラインを作成し、各実行前に想起処理を追加した。\n\n数週間後、配車担当者は、新しい会話で希望する運送業者を一度も覚えていないと報告した。コンテキストエンジニアは次の事実を収集した。\n\n```\nagent: LangGraph, checkpointer(store=dispatch-sessions)\npipeline: dispatch-sessions -> dispatch-memory\ntrigger: scheduled\nruns: SUCCEEDED（直近5夜）\ndispatch-memory entries: 0\nagent service principal: 両ストアへの権限を付与済み\n```\n\nmemory storeが空のままである理由を説明する原因と修正はどれか？",
+ "options_ja": [
+  "パイプラインは独自の実行主体で動作し、session storeの読み取り権限が必要である。作成者の実行主体にそのストアへの権限を付与し、再実行する。",
+  "パイプラインが既定のmanualトリガーで作成され、まだ一度も実行されていない。scheduledトリガーで再作成し、およそ24時間ごとに実行する。",
+  "パイプラインに抽出方針の指示がないため、何も永続的な情報と判定されない。運送業者の好みを保持する事実として指定する指示を加える。",
+  "パイプラインが読むのはユーザーとアシスタントのメッセージであり、LangGraphのチェックポイントではない。各ターンを別の会話記録として記録し、パイプラインが読めるようにする。"
+ ],
+ "explanation_ja": "同一会話の再開に使うグラフのチェックポイントと、長期メモリを抽出する会話記録は別物である。チェックポインターだけでは、パイプラインが読むユーザー・アシスタントのメッセージが用意されない場合がある。各ターンを対応する会話記録へ書き込み、その記録から運送業者の好みを抽出させる。",
+ "distractors_ja": [
+  "権限確認は一般に必要だが、この設問で示されたチェックポイントだけの保存を会話記録へ変える対策ではない。",
+  "scheduledで直近5夜に成功しているという事実と矛盾する。",
+  "標準の抽出でも永続的な好みは対象となり得る。指示がないと常に何も抽出しないわけではない。",
+  "正解。チェックポイントとは別に、メモリ抽出用のメッセージ記録が必要である。"
+ ],
+ "validation": "提供されたMock Exam 4 問15。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。公式の既存エージェント向けチュートリアルで、LangGraphチェックポイントはメモリパイプラインの抽出対象外であり、別のsession storeへ会話メッセージを記録する構成を確認。Agent memoryは2026年11月時点でBeta。正解の変更なし。"
+}

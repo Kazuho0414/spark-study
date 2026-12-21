@@ -1,0 +1,35 @@
+{
+ "stem": "When the Databricks CLI or Jobs REST API retrieves run information for a multi-task Lakeflow Job, how are the job run and its task runs identified in the response?",
+ "options": [
+  "A. Every execution receives a unique `job_id`, and every task within that execution receives another unique `job_id`.",
+  "B. Every execution receives a unique `job_id`, while each task within that execution receives a unique `task_id`.",
+  "C. Every execution receives a unique `orchestration_id`, while each task within that execution receives a unique `run_id`.",
+  "D. Every execution receives a unique `run_id`, while each task within that execution receives a unique `task_id`.",
+  "E. Every execution receives a unique `run_id`, and each task within that execution also receives its own unique `run_id`."
+ ],
+ "stem_ja": "Databricks CLIまたはJobs REST APIで、複数タスクを持つLakeflow Jobの実行情報を取得します。応答の中で、ジョブ実行と各タスクの実行はどのように識別されますか。",
+ "options_ja": [
+  "実行のたびに一意の`job_id`が付与され、その実行内の各タスクにも別の一意な`job_id`が付与される。",
+  "実行のたびに一意の`job_id`が付与され、その実行内の各タスクには一意の`task_id`が付与される。",
+  "実行のたびに一意の`orchestration_id`が付与され、その実行内の各タスクには一意の`run_id`が付与される。",
+  "実行のたびに一意の`run_id`が付与され、その実行内の各タスクには一意の`task_id`が付与される。",
+  "実行のたびに一意の`run_id`が付与され、その実行内の各タスクの実行にも独自の一意な`run_id`が付与される。"
+ ],
+ "explanation_ja": "`job_id`は保存されたジョブ定義のID、`run_id`は実行のIDです。マルチタスクジョブでは親のジョブ実行に加え、各タスクの実行にもそれぞれrun_idがあります。タスク出力を取得するときは、そのタスク実行のrun_idを使います。",
+ "distractors_ja": [
+  "実行のたびに変わるのはjob_idではなくrun_idです。",
+  "job_idはジョブ定義を識別し、各タスク実行のIDはrun_idです。",
+  "この応答で親実行を識別する標準フィールドはorchestration_idではありません。",
+  "タスクの定義上の名前と、タスク実行のrun_idを区別します。",
+  "親実行と子タスク実行の両方が、それぞれrun_idで識別されます。"
+ ],
+ "source_url": "https://docs.databricks.com/api/jobs/v2/run",
+ "references": [
+  "https://docs.databricks.com/api/jobs/v2/run",
+  "https://docs.databricks.com/api/workspace/jobs/getrun",
+  "https://docs.databricks.com/api/workspace/jobs/getrunoutput",
+  "https://docs.databricks.com/aws/en/dev-tools/cli/reference/jobs-commands?utm_source=chatgpt.com"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

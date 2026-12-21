@@ -1,0 +1,58 @@
+{
+ "stem": "What is a defining characteristic of client mode in Apache Spark?",
+ "options": [
+  "A.\nIn client mode, tasks are sent directly from the client to worker nodes, improving performance by reducing communication overhead.",
+  "B.\nIn client mode, the driver runs on the client machine, which may introduce higher latency due to network communication.",
+  "C.\nIn client mode, the driver runs on the cluster manager, enabling resource usage across multiple machines.",
+  "D.\nIn client mode, the driver runs on the machine that submits the application, which simplifies debugging but may limit available resources."
+ ],
+ "explanation_ja": "client modeではdriverがsubmit側に存在する。BとDは同じ配置を説明する。",
+ "distractors_ja": [
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/submitting-applications.html",
+ "source_explanation": null,
+ "source_option_explanations": null,
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/submitting-applications.html",
+  "https://spark.apache.org/docs/latest/cluster-overview.html"
+ ],
+ "images": [],
+ "revision": {
+  "id": "20261025-r1",
+  "reason": "BもDもclient modeのdriver配置を正しく説明している。",
+  "sources": [
+   "https://spark.apache.org/docs/3.5.6/submitting-applications.html"
+  ],
+  "original_stem": "What is a defining characteristic of client mode in Apache Spark?",
+  "original_options": [
+   "A.\nIn client mode, tasks are sent directly from the client to worker nodes, improving performance by reducing communication overhead.",
+   "B.\nIn client mode, the driver runs on the client machine, which may introduce higher latency due to network communication.",
+   "C.\nIn client mode, the driver runs on the cluster manager, enabling resource usage across multiple machines.",
+   "D.\nIn client mode, the driver runs on the machine that submits the application, which simplifies debugging but may limit available resources."
+  ],
+  "original_correct": [
+   "D"
+  ]
+ },
+ "validation": "公式仕様に基づき訂正。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "Apache Sparkのclientモードを特徴づけるものはどれですか。",
+  "options": [
+   "clientモードではタスクをクライアントからワーカーノードへ直接送り、通信の負担を減らして性能を改善する。",
+   "clientモードではドライバーがクライアントマシン上で動き、ネットワーク通信のため遅延が大きくなる可能性がある。",
+   "clientモードではドライバーがクラスターマネージャー上で動き、複数マシンの資源を利用できる。",
+   "clientモードではドライバーがアプリケーションを送信したマシン上で動くため、デバッグしやすい一方、利用できる資源が限られる可能性がある。"
+  ],
+  "explanation": "client/clusterの区別は、driverがどこで動くかです。client modeでは送信元のプロセス側でdriverが動くため、そのマシンの資源と通信条件が重要になります。",
+  "reasons": [
+   "executorへのtask送信はdriverの役割で、clientがdriverを飛ばす方式ではありません。",
+   "driverが送信元側にあるため、クラスターとの通信が影響することがあります。",
+   "client modeのdriver配置を取り違えています。",
+   "配置場所と、その利点・制約を正しく説明しています。"
+  ]
+ }
+}

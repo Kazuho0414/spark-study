@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\ntransaction",
+ "stem_ja": "「transaction」の意味として最も適切なものを選んでください。",
+ "options": [
+  "関数・機能・機能面の",
+  "利用組織・テナントに固有の",
+  "取引・トランザクション・取引上の",
+  "プログラムによる・コードからの"
+ ],
+ "options_ja": [
+  "関数・機能・機能面の",
+  "利用組織・テナントに固有の",
+  "取引・トランザクション・取引上の",
+  "プログラムによる・コードからの"
+ ],
+ "explanation_ja": "transaction ＝ 取引・トランザクション・取引上の。",
+ "distractors_ja": [
+  "これは function の意味です。transaction は「取引・トランザクション・取引上の」です。",
+  "これは tenant-specific の意味です。transaction は「取引・トランザクション・取引上の」です。",
+  "正解。transaction は「取引・トランザクション・取引上の」です。",
+  "これは programmatic の意味です。transaction は「取引・トランザクション・取引上の」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

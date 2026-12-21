@@ -1,0 +1,33 @@
+{
+ "stem": "Which statement correctly describes the behavior of `pyspark.sql.functions.broadcast()`?",
+ "options": [
+  "A. It marks a low-cardinality column for distributing distinct values across partitions.",
+  "B. It marks a column as sufficiently small to replicate across executors during a join.",
+  "C. It permanently caches a table on every cluster node for use by future queries.",
+  "D. It marks a DataFrame as sufficiently small to replicate across executors for a broadcast join."
+ ],
+ "stem_ja": "pyspark.sql.functions.broadcast()の動作を正しく説明する記述はどれですか。",
+ "options_ja": [
+  "低カーディナリティの列へ印を付け、一意の値をパーティション間へ配布する。",
+  "結合時にエグゼキューターへ複製できるほど小さい列として印を付ける。",
+  "将来のクエリ用に、テーブルを全ノードへ永久キャッシュする。",
+  "ブロードキャスト結合のため、エグゼキューターへ複製できるほど小さいDataFrameとして印を付ける。"
+ ],
+ "explanation_ja": "broadcast関数が受け取るのは列ではなくDataFrameです。小さい結合側を配布するヒントを付け、大きい側のキー再分配を避ける戦略へ導きます。永久キャッシュや、一意値を各パーティションへ配る処理とは異なります。",
+ "distractors_ja": [
+  "対象は単一列の値の分布ではなく、結合に使うDataFrameです。",
+  "broadcast関数はColumnではなくDataFrameを対象にします。",
+  "永久キャッシュを作るAPIではなく、結合計画のためのヒントです。",
+  "小さいDataFrameをブロードキャスト結合側として指定する機能です。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.functions.broadcast.html",
+ "references": [
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.functions.broadcast.html",
+  "https://spark.apache.org/docs/latest/sql-performance-tuning.html",
+  "https://spark.apache.org/docs/latest/sql-ref-syntax-qry-select-hints.html",
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.join.html?utm_source=chatgpt.com",
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.join.html"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

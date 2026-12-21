@@ -1,0 +1,32 @@
+{
+ "stem": "A workspace uses legacy Hive metastore table access control. The following privileges are the only privileges granted to the non-administrator group `eng`:\n\n```\nGRANT USAGE ON DATABASE prod TO eng;\nGRANT SELECT ON DATABASE prod TO eng;\n```\n\nWhat operations can members of `eng` perform in the `prod` database?",
+ "options": [
+  "A. Create, query, and modify all tables and views but not create functions.",
+  "B. List tables but not retrieve data from them.",
+  "C. Query and modify all tables and views but not create new objects.",
+  "D. Query all tables and views but not create objects or modify data."
+ ],
+ "stem_ja": "ワークスペースは、旧Hive metastoreのテーブルアクセス制御を使っています。管理者ではないengグループに付与した権限は、次だけです。\n\n```\nGRANT USAGE ON DATABASE prod TO eng;\nGRANT SELECT ON DATABASE prod TO eng;\n```\n\nengのメンバーはprodデータベースで何ができますか。",
+ "options_ja": [
+  "全テーブル・ビューの作成、照会、変更ができるが、関数は作れない。",
+  "テーブルを一覧できるが、データを取得できない。",
+  "全テーブル・ビューを照会・変更できるが、新しいオブジェクトは作れない。",
+  "全テーブル・ビューを照会できるが、オブジェクトの作成やデータ変更はできない。"
+ ],
+ "explanation_ja": "USAGEはデータベース内のオブジェクトを使う前提で、SELECTが読取りを許可します。CREATEやMODIFYはないため、作成・変更は許されません。この問題は旧Hive metastoreの権限モデルを指定しているので、UCのUSE CATALOG等へ読み替えずに判定します。",
+ "distractors_ja": [
+  "CREATEとMODIFYが付与されていないため、作成・データ変更はできません。",
+  "SELECTが付与されているので、一覧だけでなくデータの照会ができます。",
+  "SELECTはデータ変更権限ではありません。変更には別の権限が必要です。",
+  "USAGEとSELECTの組合せによる読取りだけの権限を正しく表しています。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/data-governance/table-acls/object-privileges",
+ "references": [
+  "https://docs.databricks.com/aws/en/data-governance/table-acls/object-privileges",
+  "https://docs.databricks.com/aws/en/data-governance/unity-catalog/access-control/table-acls",
+  "https://docs.databricks.com/aws/en/data-governance/unity-catalog/access-control/privileges-reference",
+  "https://docs.databricks.com/aws/en/data-governance/unity-catalog/securable-objects"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

@@ -1,0 +1,46 @@
+{
+ "stem": "A batch query calculates a running total with SUM(amount) OVER (PARTITION BY account ORDER BY day RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW). For one account the rows are (day=1, amount=10), (day=1, amount=20), and (day=2, amount=5). All values are non-null. Which totals are attached to these three rows, respectively?",
+ "options": [
+  "10, 30, 35",
+  "10, 20, 5",
+  "30, 30, 35",
+  "35, 35, 35"
+ ],
+ "stem_ja": "A batch query calculates a running total with SUM(amount) OVER (PARTITION BY account ORDER BY day RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW). For one account the rows are (day=1, amount=10), (day=1, amount=20), and (day=2, amount=5). All values are non-null. Which totals are attached to these three rows, respectively?",
+ "options_ja": [
+  "10, 30, 35",
+  "10, 20, 5",
+  "30, 30, 35",
+  "35, 35, 35"
+ ],
+ "explanation_ja": "RANGEのCURRENT ROWはORDER BY値が同じpeerを含む。day=1の2行はともに10+20=30。day=2では35になる。ROWSの物理行数のframeとは区別する。",
+ "distractors_ja": [
+  "最初の行だけ10にするのは、同順位の扱いが異なるROWSの累積を想定した値。",
+  "windowの集約を行わず元の金額を返している。",
+  "正解。day=1のpeer全体を含め、その後day=2まで含める。",
+  "UNBOUNDED FOLLOWINGは指定されていない。day=1にはday=2を含めない。"
+ ],
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/sql-ref-syntax-qry-select-window.html"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/sql-ref-syntax-qry-select-window.html",
+ "validation": "公式文書と選択肢の整合性を確認。実行未検証。",
+ "revision": null,
+ "images": [],
+ "feedback_ja": {
+  "stem": "バッチクエリでSUM(amount) OVER (PARTITION BY account ORDER BY day RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)を使い、累計を計算します。あるaccountの行は、(day=1, amount=10)、(day=1, amount=20)、(day=2, amount=5)です。すべての値は非NULLです。この3行に付く合計値は、それぞれどれですか？",
+  "options": [
+   "10, 30, 35",
+   "10, 20, 5",
+   "30, 30, 35",
+   "35, 35, 35"
+  ],
+  "explanation": "RANGEのCURRENT ROWは、並べ替え値が同じ行も含みます。day=1の両行は10+20=30、day=2はそこへ5を加えて35です。行単位で範囲を指定するROWSと区別します。",
+  "reasons": [
+   "最初の行だけ10にするのは、同順位の扱いが異なるROWSの累積を想定した値。",
+   "windowの集約を行わず元の金額を返している。",
+   "day=1のpeer全体を含め、その後day=2まで含める。",
+   "UNBOUNDED FOLLOWINGは指定されていない。day=1にはday=2を含めない。"
+  ]
+ }
+}

@@ -1,0 +1,32 @@
+{
+ "stem": "Which statement best describes the logical programming model used by Apache Spark Structured Streaming?",
+ "options": [
+  "A. It uses GPU-based parallel processing as the foundation of its streaming model.",
+  "B. It implements a message bus derived from Apache Kafka.",
+  "C. It requires every cluster node to maintain incremental state for cached stages.",
+  "D. It treats incoming stream records as new rows appended to an unbounded input table."
+ ],
+ "stem_ja": "Apache Sparkの構造化ストリーミングが用いる、論理的なプログラミングモデルを最もよく説明する記述はどれですか。",
+ "options_ja": [
+  "GPUによる並列処理をストリーミングモデルの基盤とする。",
+  "Apache Kafkaから派生したメッセージバスを実装する。",
+  "すべてのクラスターノードが、キャッシュしたステージの増分状態を保持する必要がある。",
+  "到着するストリームレコードを、無限に増える入力テーブルへ追加される新しい行として扱う。"
+ ],
+ "explanation_ja": "構造化ストリーミングでは、イベントを「増え続ける入力テーブルへの追記」と捉え、DataFrameやSQLの変換を増分で実行します。問われているのは物理的なCPU/GPU構成ではなく、データと処理を表す論理モデルです。Kafkaは入力ソースの1つであり、構造化ストリーミングそのものがメッセージバスになるわけではありません。",
+ "distractors_ja": [
+  "GPUを必要条件とするモデルではありません。通常のCPU上でも構造化ストリーミングを実行できます。",
+  "Kafkaをソースにできますが、構造化ストリーミング自体はメッセージバスではなく処理エンジンです。",
+  "状態が必要なのは集計やストリーム間結合などの処理であり、全ノードのキャッシュ状態がモデルの定義ではありません。",
+  "境界のない入力テーブルと増分クエリという、構造化ストリーミングの抽象化を表しています。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/structured-streaming/concepts",
+ "references": [
+  "https://docs.databricks.com/aws/en/structured-streaming/concepts",
+  "https://spark.apache.org/docs/latest/streaming/getting-started.html",
+  "https://docs.databricks.com/aws/en/structured-streaming/stateful-streaming",
+  "https://docs.databricks.com/aws/en/structured-streaming/output-mode"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

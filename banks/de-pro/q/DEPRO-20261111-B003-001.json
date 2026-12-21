@@ -1,0 +1,32 @@
+{
+ "stem": "A Databricks Python notebook is saved or exported in source format and then opened in a text editor. Which line appears at the beginning of the file?",
+ "options": [
+  "A. %python",
+  "B. // Databricks notebook source",
+  "C. # Databricks notebook source",
+  "D. -- Databricks notebook source"
+ ],
+ "stem_ja": "DatabricksのPythonノートブックをソース形式で保存またはエクスポートし、テキストエディターで開きました。ファイルの先頭に現れる行はどれですか。",
+ "options_ja": [
+  "%python",
+  "// Databricks notebook source",
+  "# Databricks notebook source",
+  "-- Databricks notebook source"
+ ],
+ "explanation_ja": "ソース形式のPythonノートブックは、先頭の「# Databricks notebook source」でノートブックとして識別されます。判断の鍵はPythonのコメント記号が # であることです。%pythonはセルの実行言語を切り替えるマジックで、ファイルを識別する先頭行ではありません。「Pythonは#、Scalaは//、SQLは--」を対応させて覚えます。",
+ "distractors_ja": [
+  "%pythonはセルの言語を指定するマジックです。ソースファイル先頭の識別コメントではありません。",
+  "//はScalaのコメント記号です。Pythonノートブックという条件に合いません。",
+  "#はPythonのコメント記号です。識別用の文字列と組み合わせたこの行が正解です。",
+  "--はSQLのコメント記号です。Pythonのソース形式には使用しません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/notebooks/notebook-export-import",
+ "references": [
+  "https://docs.databricks.com/aws/en/notebooks/notebook-export-import",
+  "https://docs.databricks.com/aws/en/notebooks/notebook-format",
+  "https://docs.databricks.com/aws/en/repos/supported-artifact-types",
+  "https://www.databricks.com/sites/default/files/2026-07/databricks-certified-data-engineer-professional-exam-guide-july-3-2026.pdf"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

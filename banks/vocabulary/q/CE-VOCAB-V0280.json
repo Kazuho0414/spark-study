@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nasset",
+ "stem_ja": "「asset」の意味として最も適切なものを選んでください。",
+ "options": [
+  "資産・管理対象のデータや機能",
+  "情報源・元データ・ソース",
+  "スキーマ・データや出力の構造定義",
+  "内容・コンテンツ"
+ ],
+ "options_ja": [
+  "資産・管理対象のデータや機能",
+  "情報源・元データ・ソース",
+  "スキーマ・データや出力の構造定義",
+  "内容・コンテンツ"
+ ],
+ "explanation_ja": "asset ＝ 資産・管理対象のデータや機能。\nsourceは情報源、document/corpusは文書、indexは検索用構造。",
+ "distractors_ja": [
+  "正解。asset は「資産・管理対象のデータや機能」です。",
+  "これは source の意味です。asset は「資産・管理対象のデータや機能」です。",
+  "これは schema の意味です。asset は「資産・管理対象のデータや機能」です。",
+  "これは content の意味です。asset は「資産・管理対象のデータや機能」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

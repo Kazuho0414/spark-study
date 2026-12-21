@@ -1,0 +1,26 @@
+{
+ "stem": "この語彙は何か？\nincrease",
+ "stem_ja": "「increase」の意味として最も適切なものを選んでください。",
+ "options": [
+  "保持する・損なわず残す",
+  "再利用する・再利用可能な",
+  "解決する・解決結果",
+  "増やす・増加する・ますます"
+ ],
+ "options_ja": [
+  "保持する・損なわず残す",
+  "再利用する・再利用可能な",
+  "解決する・解決結果",
+  "増やす・増加する・ますます"
+ ],
+ "explanation_ja": "increase ＝ 増やす・増加する・ますます。",
+ "distractors_ja": [
+  "これは preserve の意味です。increase は「増やす・増加する・ますます」です。",
+  "これは reuse の意味です。increase は「増やす・増加する・ますます」です。",
+  "これは resolve の意味です。increase は「増やす・増加する・ますます」です。",
+  "正解。increase は「増やす・増加する・ますます」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "retired": true
+}

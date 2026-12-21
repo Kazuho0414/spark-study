@@ -1,0 +1,58 @@
+{
+ "stem": "A data engineer is processing a streaming DataFrame that receives sensor readings every second with the columns sensor_id, temperature, and timestamp. The engineer needs to compute the average temperature for each sensor for each fixed, non-overlapping 5-minute event-time window while the data stream is continuously processed.\n\nWhich code implementation correctly satisfies this requirement?",
+ "options": [
+  "A.\n\n```\ndf.withColumn(\"avg_temp\",\n    avg(\"temperature\").over(\n        Window.partitionBy(\"sensor_id\")\n        .orderBy(\"timestamp\")\n        .rangeBetween(-300, 0)\n    )\n)\n```",
+  "B.\n\n```\ndf.groupBy(\"sensor_id\", \"timestamp\") \\\n  .agg(avg(\"temperature\").alias(\"avg_temp\"))\n```",
+  "C.\n\n```\ndf.groupBy(\"sensor_id\").avg(\"temperature\")\n```",
+  "D.\n\n```\ndf.withWatermark(\"timestamp\", \"5 minutes\") \\\n  .groupBy(\"sensor_id\", window(\"timestamp\", \"5 minutes\")) \\\n  .agg(avg(\"temperature\").alias(\"avg_temp\"))\n```"
+ ],
+ "explanation_ja": "window(timestamp,5 minutes)は固定幅のtumbling window。watermarkの遅延許容と窓の幅は別の設定。",
+ "distractors_ja": [
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.functions.window.html",
+ "source_explanation": null,
+ "source_option_explanations": null,
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.functions.window.html",
+  "https://spark.apache.org/docs/latest/structured-streaming-programming-guide.html#window-operations-on-event-time"
+ ],
+ "images": [],
+ "revision": {
+  "id": "20261025-r1",
+  "reason": "window(timestamp,5 minutes)は5分のtumbling windowであり各時点から遡るローリング窓ではない。",
+  "sources": [
+   "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.functions.window.html"
+  ],
+  "original_stem": "A data engineer is processing a streaming DataFrame that receives sensor readings every second with the columns sensor_id, temperature, and timestamp. The engineer needs to compute the average temperature for each sensor over the previous 5 minutes while the data stream is continuously processed.\n\nWhich code implementation correctly satisfies this requirement?",
+  "original_options": [
+   "A.\n\n```\ndf.withColumn(\"avg_temp\",\n    avg(\"temperature\").over(\n        Window.partitionBy(\"sensor_id\")\n        .orderBy(\"timestamp\")\n        .rangeBetween(-300, 0)\n    )\n)\n```",
+   "B.\n\n```\ndf.groupBy(\"sensor_id\", \"timestamp\") \\\n  .agg(avg(\"temperature\").alias(\"avg_temp\"))\n```",
+   "C.\n\n```\ndf.groupBy(\"sensor_id\").avg(\"temperature\")\n```",
+   "D.\n\n```\ndf.withWatermark(\"timestamp\", \"5 minutes\") \\\n  .groupBy(\"sensor_id\", window(\"timestamp\", \"5 minutes\")) \\\n  .agg(avg(\"temperature\").alias(\"avg_temp\"))\n```"
+  ],
+  "original_correct": [
+   "D"
+  ]
+ },
+ "validation": "公式仕様に基づき訂正。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "データエンジニアは、sensor_id、temperature、timestampという列を持ち、毎秒センサー測定値を受け取るストリーミングDataFrameを処理しています。ストリームを継続的に処理しながら、重なりのない固定長5分のイベント時刻ウィンドウごとに、各センサーの平均温度を計算する必要があります。\n\nこの要件を正しく満たすコードはどれですか？",
+  "options": [
+   "```\ndf.withColumn(\"avg_temp\",\n    avg(\"temperature\").over(\n        Window.partitionBy(\"sensor_id\")\n        .orderBy(\"timestamp\")\n        .rangeBetween(-300, 0)\n    )\n)\n```",
+   "```\ndf.groupBy(\"sensor_id\", \"timestamp\") \\\n  .agg(avg(\"temperature\").alias(\"avg_temp\"))\n```",
+   "```\ndf.groupBy(\"sensor_id\").avg(\"temperature\")\n```",
+   "```\ndf.withWatermark(\"timestamp\", \"5 minutes\") \\\n  .groupBy(\"sensor_id\", window(\"timestamp\", \"5 minutes\")) \\\n  .agg(avg(\"temperature\").alias(\"avg_temp\"))\n```"
+  ],
+  "explanation": "時刻を一定幅に区切る集計には、groupByのキーにwindowを使います。watermarkは遅延データと状態の保持に関する設定で、5分の集計幅そのものはwindowで指定します。",
+  "reasons": [
+   "分析関数の行範囲と、ストリーミングの時間ウィンドウは別の仕組みです。",
+   "同じ時刻の行しかまとまらず、5分単位になりません。",
+   "時間による区切りがありません。",
+   "センサー別・5分ごとの集計を表します。"
+  ]
+ }
+}

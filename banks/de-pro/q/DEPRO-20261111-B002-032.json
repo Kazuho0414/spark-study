@@ -1,0 +1,34 @@
+{
+ "stem": "Five Databricks cluster configurations provide the same aggregate capacity: 400 GB of executor memory and 160 executor cores. Each worker VM runs one Spark executor.\n\nAssume that:\n\n- \nThe workload contains a highly parallel wide transformation.\n\n- \nThere are enough shuffle partitions to use all available cores.\n\n- \nEach VM contributes independent local-disk and network throughput.\n\n- \nIndividual tasks fit comfortably within the memory available in every configuration.\n\n- \nNo data skew or external-system bottleneck exists.\n\nUnder these assumptions, which configuration is expected to provide the greatest executor-level distribution for the shuffle workload?",
+ "options": [
+  "A. 1 worker VM, with 400 GB and 160 cores assigned to one executor",
+  "B. 8 worker VMs, each with 50 GB and 20 cores per executor",
+  "C. 16 worker VMs, each with 25 GB and 10 cores per executor",
+  "D. 4 worker VMs, each with 100 GB and 40 cores per executor",
+  "E. 2 worker VMs, each with 200 GB and 80 cores per executor"
+ ],
+ "stem_ja": "5つのDatabricksクラスター構成は、いずれもエグゼキューター全体で400 GBのメモリと160コアを提供します。各ワーカーVMではSparkエグゼキューターが1つ動作します。\n\n次を前提とします。\n\n- ワークロードには、並列度の高いワイド変換がある。\n- 全コアを利用するのに十分なシャッフルパーティションがある。\n- 各VMは、独立したローカルディスクとネットワークのスループットを提供する。\n- 各タスクは、どの構成でも利用可能なメモリへ十分収まる。\n- データスキューや外部システムのボトルネックはない。\n\nこの前提で、シャッフル処理をエグゼキューターレベルで最も広く分散できる構成はどれですか。",
+ "options_ja": [
+  "ワーカーVMを1台使用し、1つのエグゼキューターへ400 GBと160コアを割り当てる。",
+  "ワーカーVMを8台使用し、各エグゼキューターへ50 GBと20コアを割り当てる。",
+  "ワーカーVMを16台使用し、各エグゼキューターへ25 GBと10コアを割り当てる。",
+  "ワーカーVMを4台使用し、各エグゼキューターへ100 GBと40コアを割り当てる。",
+  "ワーカーVMを2台使用し、各エグゼキューターへ200 GBと80コアを割り当てる。"
+ ],
+ "explanation_ja": "総コア数が同じでも、16台なら独立したエグゼキューター・ディスク・ネットワークへ最も広く分散できます。これは設問の前提付きの比較です。一般に「ノード数が多いほど常に速い」とはせず、通信量やタスクの必要メモリなどの条件も確認します。",
+ "distractors_ja": [
+  "1つのエグゼキューターへ資源が集中し、分散の単位が最も少なくなります。",
+  "8つへ分散できますが、16台構成より分散の単位は少なくなります。",
+  "最も多数の独立したエグゼキューターとI/O資源を利用できます。",
+  "4つへ分散しますが、最も広く分散する構成ではありません。",
+  "2つのVMへ資源が集中し、エグゼキューターの分散数が少なくなります。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/tuning.html",
+ "references": [
+  "https://spark.apache.org/docs/latest/tuning.html",
+  "https://docs.databricks.com/aws/en/compute/cluster-config-best-practices",
+  "https://docs.databricks.com/aws/en/lakehouse-architecture/cost-optimization/best-practices"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

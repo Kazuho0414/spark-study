@@ -1,0 +1,52 @@
+{
+ "stem": "A developer needs to work with large-scale structured data that cannot fit into the memory of a single machine. The developer must also run queries involving complex aggregations and transformations on this dataset.\n\nWhich two Apache Spark modules or components provide the functionality required for this scenario? (Choose two.)",
+ "options": [
+  "A.\nStructured Streaming",
+  "B.\nSpark SQL",
+  "C.\nDataFrames",
+  "D.\nGraphX",
+  "E.\nMLlib"
+ ],
+ "explanation_ja": "Spark SQLとDataFrame APIは大規模structured dataの問合せ・変換を担う。",
+ "distractors_ja": [
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/sql-programming-guide.html",
+ "source_explanation": "Correct Answers: B and C\n\nExplanation:\n\nThe scenario requires:\n\n- \nProcessing large-scale structured data\n\n- \nRunning complex aggregations and transformations\n\n- \nHandling datasets larger than a single machine's memory\n\nTwo Spark components designed specifically for these needs are Spark SQL and DataFrames.\n\nB. Spark SQL\n\nSpark SQL is the module that enables Spark to process structured data using SQL queries and relational operations. It supports:\n\n- \nComplex aggregations (`GROUP BY`, `SUM`, `AVG`)\n\n- \nJoins and filters\n\n- \nSQL-based analytics on large datasets\n\nSpark SQL also uses the Catalyst Optimizer, which analyzes query plans and automatically optimizes execution strategies such as predicate pushdown and join optimization.\n\nDocumentation:\n[https://spark.apache.org/docs/latest/sql-programming-guide.html](https://spark.apache.org/docs/latest/sql-programming-guide.html)\n\nC. DataFrames\n\nDataFrames provide a distributed tabular abstraction similar to relational tables. They allow developers to perform structured data transformations using a high-level API while leveraging Spark’s distributed computation engine.\n\nKey benefits include:\n\n- \nSchema-aware data processing\n\n- \nEfficient distributed execution\n\n- \nIntegration with Spark SQL\n\n- \nOptimization through the Catalyst optimizer and Tungsten execution engine\n\nExample operations include:\n\n- \n`select()`\n\n- \n`groupBy()`\n\n- \n`agg()`\n\n- \n`join()`\n\nDocumentation:\n[https://spark.apache.org/docs/latest/sql-programming-guide.html#dataframes](https://spark.apache.org/docs/latest/sql-programming-guide.html#dataframes)\n\nWhy the other options are not the best choice:\n\nA. Structured Streaming\nStructured Streaming is used for real-time data stream processing, not primarily for batch analytics on large structured datasets.\n\nD. GraphX\nGraphX is Spark’s graph-processing library used for graph algorithms such as PageRank and connected components. It is not intended for relational aggregations or structured data transformations.\n\nE. MLlib\nMLlib provides machine learning algorithms and pipelines. While it can operate on structured data, it is designed for model training and analytics, not general-purpose data transformation and aggregation queries.\n\nNeed-to-know foundational concept:\n\nSpark provides multiple APIs for structured data processing:\n\n- \nDataFrames provide a distributed tabular abstraction.\n\n- \nSpark SQL enables SQL queries on structured datasets.\n\nBoth share the same underlying execution engine and optimizations, allowing developers to perform large-scale structured data processing efficiently across distributed clusters.",
+ "source_option_explanations": [
+  "A. Structured Streaming\nStructured Streaming is used for real-time data stream processing, not primarily for batch analytics on large structured datasets.",
+  "B. Spark SQL\n\nSpark SQL is the module that enables Spark to process structured data using SQL queries and relational operations. It supports:\n\n- \nComplex aggregations (`GROUP BY`, `SUM`, `AVG`)\n\n- \nJoins and filters\n\n- \nSQL-based analytics on large datasets\n\nSpark SQL also uses the Catalyst Optimizer, which analyzes query plans and automatically optimizes execution strategies such as predicate pushdown and join optimization.",
+  "C. DataFrames\n\nDataFrames provide a distributed tabular abstraction similar to relational tables. They allow developers to perform structured data transformations using a high-level API while leveraging Spark’s distributed computation engine.\n\nKey benefits include:\n\n- \nSchema-aware data processing\n\n- \nEfficient distributed execution\n\n- \nIntegration with Spark SQL\n\n- \nOptimization through the Catalyst optimizer and Tungsten execution engine",
+  "D. GraphX\nGraphX is Spark’s graph-processing library used for graph algorithms such as PageRank and connected components. It is not intended for relational aggregations or structured data transformations.",
+  "E. MLlib\nMLlib provides machine learning algorithms and pipelines. While it can operate on structured data, it is designed for model training and analytics, not general-purpose data transformation and aggregation queries."
+ ],
+ "references": [
+  "https://spark.apache.org/docs/latest/sql-programming-guide.html",
+  "https://spark.apache.org/docs/latest/sql-programming-guide.html#dataframes"
+ ],
+ "images": [],
+ "revision": null,
+ "validation": "設問・全選択肢を静的確認。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "開発者が、単一マシンのメモリに収まらない大規模な構造化データを扱う必要があります。このデータセットに対し、複雑な集約や変換を含むクエリも実行しなければなりません。\n\nこの状況で必要な機能を提供するApache Sparkのモジュールまたはコンポーネントを2つ選んでください。",
+  "options": [
+   "Structured Streaming",
+   "Spark SQL",
+   "DataFrame",
+   "GraphX",
+   "MLlib"
+  ],
+  "explanation": "構造化データのSQL処理はSpark SQL、列・行を扱う高水準APIはDataFrameです。データ量が大きくても、通常の構造化データ処理の入口は変わりません。",
+  "reasons": [
+   "継続到着するデータの処理用で、今回の要件にstreamingはありません。",
+   "構造化データをSQLで集約・変換できます。",
+   "列を持つ分散データを高水準APIで操作できます。",
+   "グラフ処理向けのライブラリです。",
+   "機械学習用で、通常の構造化データ集約そのものの選択肢ではありません。"
+  ]
+ }
+}

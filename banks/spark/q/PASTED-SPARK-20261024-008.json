@@ -1,0 +1,46 @@
+{
+ "stem": "What is the primary benefit of partitioning data when storing or persisting tables?",
+ "options": [
+  "A.It automatically removes unused partitions to improve storage efficiency.",
+  "B.It compresses the stored data to reduce disk usage.",
+  "C.It improves performance by allowing queries to read only the relevant subset of data from specific partitions.",
+  "D.It guarantees that all data is loaded into memory at once to speed up query execution."
+ ],
+ "explanation_ja": "partition列の条件で不要なディレクトリを読まないpartition pruningが狙い。",
+ "distractors_ja": [
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/sql-data-sources-parquet.html#partition-discovery",
+ "source_explanation": "Correct Answer: C. It improves performance by allowing queries to read only the relevant subset of data from specific partitions.\n\nExplanation:\n\nPartitioning is a common optimization technique in Apache Spark and distributed data systems where a table is physically organized into separate directories based on column values (for example, partitioning by `date`, `country`, or `region`). Each partition contains only the rows associated with a specific value of the partition column.\n\nThe primary advantage is partition pruning. When a query filters on the partition column, Spark can skip reading irrelevant partitions and access only the data that matches the filter condition. This significantly reduces disk I/O and speeds up query execution.\n\nExample concept:\n\nIf a table is partitioned by `year`:\n\n```\n/events/year=2023/\n/events/year=2024/\n/events/year=2025/\n```\n\nA query like:\n\n```\nSELECT * FROM events WHERE year = 2025\n```\n\nwill only read the directory `year=2025` instead of scanning the entire dataset. This leads to faster queries and reduced resource consumption.\n\nOfficial documentation:\n[https://spark.apache.org/docs/latest/sql-data-sources-parquet.html#partition-discovery](https://spark.apache.org/docs/latest/sql-data-sources-parquet.html#partition-discovery)\n\nWhy the other options are not the best choice:\n\nA. It automatically removes unused partitions to improve storage efficiency.\nPartitioning does not automatically delete unused partitions. Partition management (adding or removing partitions) must be handled explicitly using table operations or data lifecycle processes.\n\nB. It compresses the stored data to reduce disk usage.\nCompression is controlled by file formats and compression codecs (such as Snappy, Gzip, or ZSTD), not by partitioning. Partitioning organizes data but does not compress it.\n\nD. It guarantees that all data is loaded into memory at once to speed up query execution.\nSpark does not load all data into memory at once. Instead, it processes data partition by partition across the cluster. Loading entire datasets into memory would not scale for large distributed datasets.\n\nNeed-to-know foundational concept:\n\nPartitioning works together with predicate pushdown and partition pruning to reduce the amount of data scanned during queries. When queries filter on partition columns, Spark avoids scanning unnecessary files, which greatly improves performance in large data lakes and warehouse environments.",
+ "source_option_explanations": [
+  "A. It automatically removes unused partitions to improve storage efficiency.\nPartitioning does not automatically delete unused partitions. Partition management (adding or removing partitions) must be handled explicitly using table operations or data lifecycle processes.",
+  "B. It compresses the stored data to reduce disk usage.\nCompression is controlled by file formats and compression codecs (such as Snappy, Gzip, or ZSTD), not by partitioning. Partitioning organizes data but does not compress it.",
+  "Correct Answer: C. It improves performance by allowing queries to read only the relevant subset of data from specific partitions.\n\nExplanation:\n\nPartitioning is a common optimization technique in Apache Spark and distributed data systems where a table is physically organized into separate directories based on column values (for example, partitioning by `date`, `country`, or `region`). Each partition contains only the rows associated with a specific value of the partition column.\n\nThe primary advantage is partition pruning. When a query filters on the partition column, Spark can skip reading irrelevant partitions and access only the data that matches the filter condition. This significantly reduces disk I/O and speeds up query execution.\n\nExample concept:\n\nIf a table is partitioned by `year`:\n\n```\n/events/year=2023/\n/events/year=2024/\n/events/year=2025/\n```\n\nA query like:\n\n```\nSELECT * FROM events WHERE year = 2025\n```\n\nwill only read the directory `year=2025` instead of scanning the entire dataset. This leads to faster queries and reduced resource consumption.",
+  "D. It guarantees that all data is loaded into memory at once to speed up query execution.\nSpark does not load all data into memory at once. Instead, it processes data partition by partition across the cluster. Loading entire datasets into memory would not scale for large distributed datasets."
+ ],
+ "references": [
+  "https://spark.apache.org/docs/latest/sql-data-sources-parquet.html#partition-discovery"
+ ],
+ "images": [],
+ "revision": null,
+ "validation": "設問・全選択肢を静的確認。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "テーブルを保存または永続化するとき、データをパーティション分割する主な利点は何ですか。",
+  "options": [
+   "使用されていないパーティションを自動削除して、ストレージ効率を改善する。",
+   "保存するデータを圧縮して、ディスク使用量を減らす。",
+   "クエリが特定のパーティション内の必要なデータ部分だけを読み取れるようにし、処理性能を改善する。",
+   "全データを一度にメモリへ読み込むことを保証して、クエリの実行を速くする。"
+  ],
+  "explanation": "保存時のpartitioningは、パーティション列への絞込みで不要な場所を読み飛ばすために使います。この仕組みがpartition pruningです。",
+  "reasons": [
+   "partitioning自体は不要データを自動削除しません。",
+   "圧縮方式の設定と、ディレクトリを分けるpartitioningは別です。",
+   "必要な範囲だけを読むことでI/Oを減らせます。",
+   "全件をメモリに載せる保証はなく、むしろ不要な読込みを避けます。"
+  ]
+ }
+}

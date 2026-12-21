@@ -1,0 +1,46 @@
+{
+ "stem": "A notebook executes spark.sql(\"WITH recent AS (SELECT * FROM events WHERE event_date = DATE '2026-10-01') SELECT COUNT(*) FROM recent\") successfully. In a separate spark.sql call, SELECT * FROM recent fails because no table or view named recent exists. The SparkSession remains open. Which statement correctly explains this behavior?",
+ "options": [
+  "The CTE name is scoped to its SQL statement and does not register a session view.",
+  "The first query must run collect() before the CTE becomes a permanent table.",
+  "Every CTE is stored in the global_temp database and needs that prefix.",
+  "A CTE is available only after the SparkSession is stopped and restarted."
+ ],
+ "stem_ja": "A notebook executes spark.sql(\"WITH recent AS (SELECT * FROM events WHERE event_date = DATE '2026-10-01') SELECT COUNT(*) FROM recent\") successfully. In a separate spark.sql call, SELECT * FROM recent fails because no table or view named recent exists. The SparkSession remains open. Which statement correctly explains this behavior?",
+ "options_ja": [
+  "The CTE name is scoped to its SQL statement and does not register a session view.",
+  "The first query must run collect() before the CTE becomes a permanent table.",
+  "Every CTE is stored in the global_temp database and needs that prefix.",
+  "A CTE is available only after the SparkSession is stopped and restarted."
+ ],
+ "explanation_ja": "WITHで定義したCTEはそのSQL文の中だけで参照できる。SparkSessionが継続していてもカタログへ一時viewを作ったことにはならない。",
+ "distractors_ja": [
+  "正解。別のSQL文から同じCTE名は直接参照できない。",
+  "actionの実行はCTEを永続tableへ登録しない。",
+  "CTEはglobal temporary viewではない。",
+  "sessionの再起動でCTEの範囲は拡張されない。"
+ ],
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/sql-ref-syntax-qry-select-cte.html"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/sql-ref-syntax-qry-select-cte.html",
+ "validation": "公式文書と選択肢の整合性を確認。実行未検証。",
+ "revision": null,
+ "images": [],
+ "feedback_ja": {
+  "stem": "ノートブックでspark.sql(\"WITH recent AS (SELECT * FROM events WHERE event_date = DATE '2026-10-01') SELECT COUNT(*) FROM recent\")を実行すると成功します。しかし別のspark.sql呼び出しでSELECT * FROM recentを実行すると、recentというテーブルもビューも存在しないため失敗します。SparkSessionは開いたままです。この動作を正しく説明しているのはどれですか？",
+  "options": [
+   "CTE名の有効範囲はそのSQL文内であり、セッションのビューとしては登録されない。",
+   "最初のクエリでcollect()を実行すれば、CTEが永続テーブルになる。",
+   "すべてのCTEはglobal_tempデータベースに格納されるため、その接頭辞が必要である。",
+   "SparkSessionを停止して再起動した後でのみ、CTEを利用できる。"
+  ],
+  "explanation": "WITHで定義したCTEは、そのSQL文の中だけで有効です。セッションが開いたままでも、一時ビューとしてカタログに登録されたことにはなりません。",
+  "reasons": [
+   "別のSQL文から同じCTE名は直接参照できない。",
+   "actionの実行はCTEを永続tableへ登録しない。",
+   "CTEはglobal temporary viewではない。",
+   "sessionの再起動でCTEの範囲は拡張されない。"
+  ]
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\ncheckpoint",
+ "stem_ja": "「checkpoint」の意味として最も適切なものを選んでください。",
+ "options": [
+  "保管用に退避する・アーカイブ",
+  "チェックポイント・再開用の状態保存点",
+  "キャッシュ・取得済みデータを一時保持する",
+  "カタログ・管理対象の登録簿"
+ ],
+ "options_ja": [
+  "保管用に退避する・アーカイブ",
+  "チェックポイント・再開用の状態保存点",
+  "キャッシュ・取得済みデータを一時保持する",
+  "カタログ・管理対象の登録簿"
+ ],
+ "explanation_ja": "checkpoint ＝ チェックポイント・再開用の状態保存点。\ncheckpointは実行・スレッド状態、長期memoryは次の対話でも使う事実。",
+ "distractors_ja": [
+  "これは archive の意味です。checkpoint は「チェックポイント・再開用の状態保存点」です。",
+  "正解。checkpoint は「チェックポイント・再開用の状態保存点」です。",
+  "これは cache の意味です。checkpoint は「チェックポイント・再開用の状態保存点」です。",
+  "これは catalog の意味です。checkpoint は「チェックポイント・再開用の状態保存点」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

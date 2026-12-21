@@ -1,0 +1,65 @@
+{
+ "stem": "Which option lists both equivalent operations that can be used to replace missing values in a specified column with a given value in a Spark DataFrame?",
+ "options": [
+  "A.\nDataFrame.na.fill()",
+  "B.\nDataFrame.nafill()",
+  "C.\nDataFrame.fillna()",
+  "D.\nDataFrame.na.fill() and DataFrame.nafill()",
+  "E.\nDataFrame.na.fill() and DataFrame.fillna()"
+ ],
+ "explanation_ja": "DataFrame.fillnaとDataFrame.na.fillはエイリアス。nafillというメソッドはない。",
+ "distractors_ja": [
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.fillna.html",
+ "source_explanation": null,
+ "source_option_explanations": null,
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.fillna.html",
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.fillna.html",
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrameNaFunctions.fill.html",
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrameNaFunctions.html"
+ ],
+ "images": [],
+ "revision": {
+  "id": "20261025-r1",
+  "reason": "AとCも部分的には正しいため、対応する2つのエイリアスを両方列挙する選択肢を尋ねる。",
+  "sources": [
+   "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.fillna.html"
+  ],
+  "original_stem": "Which of the following operations can be used to replace missing values in a specified column with a given value in a Spark DataFrame?",
+  "original_options": [
+   "A.\nDataFrame.na.fill()",
+   "B.\nDataFrame.nafill()",
+   "C.\nDataFrame.fillna()",
+   "D.\nDataFrame.na.fill() and DataFrame.nafill()",
+   "E.\nDataFrame.na.fill() and DataFrame.fillna()"
+  ],
+  "original_correct": [
+   "E"
+  ]
+ },
+ "validation": "公式仕様に基づき訂正。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "Spark DataFrameの指定した列の欠損値を、指定した値で置き換えるために使用できる、同等の2つの操作を両方とも挙げている選択肢はどれですか？",
+  "options": [
+   "DataFrame.na.fill()",
+   "DataFrame.nafill()",
+   "DataFrame.fillna()",
+   "DataFrame.na.fill() と DataFrame.nafill()",
+   "DataFrame.na.fill() と DataFrame.fillna()"
+  ],
+  "explanation": "fillnaとna.fillは同じ用途の別名です。単に有効なAPIを1つ選ぶのではなく、『同等な2つを両方挙げる』という設問の条件を読み取ります。",
+  "reasons": [
+   "有効ですが、2つを両方挙げてはいません。",
+   "nafillというAPI名はありません。",
+   "有効ですが、もう一方の別名が含まれていません。",
+   "nafillが誤りです。",
+   "両方とも有効で、同じ欠損値補完を行います。"
+  ]
+ }
+}

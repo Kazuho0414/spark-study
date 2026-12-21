@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\ncompile",
+ "stem_ja": "「compile」の意味として最も適切なものを選んでください。",
+ "options": [
+  "コンパイルする・まとめて組み立てる",
+  "テーブルの信頼性などを提供する技術",
+  "認識する・見分けられる・認識",
+  "接続する・接続"
+ ],
+ "options_ja": [
+  "コンパイルする・まとめて組み立てる",
+  "テーブルの信頼性などを提供する技術",
+  "認識する・見分けられる・認識",
+  "接続する・接続"
+ ],
+ "explanation_ja": "compile ＝ コンパイルする・まとめて組み立てる。\ncompileはグラフ構築・プログラム変換、invokeは構築したものの呼出し。",
+ "distractors_ja": [
+  "正解。compile は「コンパイルする・まとめて組み立てる」です。",
+  "これは Delta Lake の意味です。compile は「コンパイルする・まとめて組み立てる」です。",
+  "これは recognize の意味です。compile は「コンパイルする・まとめて組み立てる」です。",
+  "これは connect の意味です。compile は「コンパイルする・まとめて組み立てる」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

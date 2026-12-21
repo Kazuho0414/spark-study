@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\npost-processing",
+ "stem_ja": "「post-processing」の意味として最も適切なものを選んでください。",
+ "options": [
+  "取得や生成の前で行う追加処理",
+  "後続や別エージェントへ文脈を引き継ぐこと",
+  "伝播する・後続へ引き継ぐ",
+  "取得や生成の後で行う追加処理"
+ ],
+ "options_ja": [
+  "取得や生成の前で行う追加処理",
+  "後続や別エージェントへ文脈を引き継ぐこと",
+  "伝播する・後続へ引き継ぐ",
+  "取得や生成の後で行う追加処理"
+ ],
+ "explanation_ja": "post-processing ＝ 取得や生成の後で行う追加処理。\n前後関係・頻度・保持期間・対象範囲を確認する。",
+ "distractors_ja": [
+  "元の「取得や生成の後で行う追加処理」から対象・前後関係・条件などを変えた説明です。",
+  "これは context-propagation の意味です。post-processing は「取得や生成の後で行う追加処理」です。",
+  "これは propagate の意味です。post-processing は「取得や生成の後で行う追加処理」です。",
+  "正解。post-processing は「取得や生成の後で行う追加処理」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

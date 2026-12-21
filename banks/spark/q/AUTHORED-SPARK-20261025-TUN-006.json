@@ -1,0 +1,46 @@
+{
+ "stem": "A Spark 3.5.6 batch rewrites a partitioned Parquet data source at /reports. Existing day partitions must remain unchanged except days present in replacement_df, which contains complete replacements for those days. This is a V1 file data source, not a Hive SerDe table or Delta table. Which writer configuration replaces only partitions receiving new rows?",
+ "options": [
+  "replacement_df.write.mode('overwrite').option('partitionOverwriteMode', 'dynamic').partitionBy('day').parquet('/reports')",
+  "replacement_df.write.mode('overwrite').option('partitionOverwriteMode', 'static').partitionBy('day').parquet('/reports')",
+  "replacement_df.write.mode('append').partitionBy('day').parquet('/reports')",
+  "replacement_df.write.mode('ignore').partitionBy('day').parquet('/reports')"
+ ],
+ "stem_ja": "A Spark 3.5.6 batch rewrites a partitioned Parquet data source at /reports. Existing day partitions must remain unchanged except days present in replacement_df, which contains complete replacements for those days. This is a V1 file data source, not a Hive SerDe table or Delta table. Which writer configuration replaces only partitions receiving new rows?",
+ "options_ja": [
+  "replacement_df.write.mode('overwrite').option('partitionOverwriteMode', 'dynamic').partitionBy('day').parquet('/reports')",
+  "replacement_df.write.mode('overwrite').option('partitionOverwriteMode', 'static').partitionBy('day').parquet('/reports')",
+  "replacement_df.write.mode('append').partitionBy('day').parquet('/reports')",
+  "replacement_df.write.mode('ignore').partitionBy('day').parquet('/reports')"
+ ],
+ "explanation_ja": "dynamic partition overwriteは実行時にデータを書いたpartitionだけを上書きする。入力が対象日の全置換データである条件が重要。Hive SerDe/Delta等に一般化せず、V1 Parquetのwriter条件を明記した。",
+ "distractors_ja": [
+  "正解。入力にあるdayの既存partitionを置き換え、それ以外を残す。",
+  "path全体のstatic overwriteは未入力日のpartition保持を満たさない。",
+  "既存対象日のデータを残して追加するため、置換にならず重複し得る。",
+  "既存pathがあるためwriteを行わず、対象日を更新できない。"
+ ],
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/configuration.html"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/configuration.html",
+ "validation": "公式文書と選択肢の整合性を確認。実行未検証。",
+ "revision": null,
+ "images": [],
+ "feedback_ja": {
+  "stem": "Spark 3.5.6のバッチ処理で、/reportsのパーティション分割されたParquetデータソースを書き直します。replacement_dfには対象日の完全な置き換えデータが入っており、そのDataFrameに含まれる日以外の既存のdayパーティションは変更せずに残す必要があります。対象はV1のファイルデータソースであり、Hive SerDeテーブルやDeltaテーブルではありません。新しい行を受け取るパーティションだけを置き換えるライター設定はどれですか？",
+  "options": [
+   "replacement_df.write.mode('overwrite').option('partitionOverwriteMode', 'dynamic').partitionBy('day').parquet('/reports')",
+   "replacement_df.write.mode('overwrite').option('partitionOverwriteMode', 'static').partitionBy('day').parquet('/reports')",
+   "replacement_df.write.mode('append').partitionBy('day').parquet('/reports')",
+   "replacement_df.write.mode('ignore').partitionBy('day').parquet('/reports')"
+  ],
+  "explanation": "dynamicのパーティション上書きは、新しいデータが入るパーティションだけを置換します。入力がその日の完全な置換データという前提が重要で、appendのような単純追加とは異なります。",
+  "reasons": [
+   "入力にあるdayの既存パーティションを置き換え、それ以外を残す。",
+   "path全体のstatic overwriteは未入力日のパーティション保持を満たさない。",
+   "既存対象日のデータを残して追加するため、置換にならず重複し得る。",
+   "既存pathがあるためwriteを行わず、対象日を更新できない。"
+  ]
+ }
+}

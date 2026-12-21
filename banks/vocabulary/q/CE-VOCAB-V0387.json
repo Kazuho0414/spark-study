@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\ncapacity",
+ "stem_ja": "「capacity」の意味として最も適切なものを選んでください。",
+ "options": [
+  "切り詰める・上限で切り捨てる",
+  "占有量・必要な容量",
+  "容量・処理能力",
+  "上限・制限・限界"
+ ],
+ "options_ja": [
+  "切り詰める・上限で切り捨てる",
+  "占有量・必要な容量",
+  "容量・処理能力",
+  "上限・制限・限界"
+ ],
+ "explanation_ja": "capacity ＝ 容量・処理能力。\n数量・集計対象・費用や評価単位を確認する。",
+ "distractors_ja": [
+  "これは truncation の意味です。capacity は「容量・処理能力」です。",
+  "これは footprint の意味です。capacity は「容量・処理能力」です。",
+  "正解。capacity は「容量・処理能力」です。",
+  "これは limit の意味です。capacity は「容量・処理能力」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

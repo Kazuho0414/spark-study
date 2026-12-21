@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nversion-specific",
+ "stem_ja": "「version-specific」の意味として最も適切なものを選んでください。",
+ "options": [
+  "特定のバージョンに固有の",
+  "利用組織・テナントに固有の",
+  "情報源に固有の",
+  "致命的ではない・主要でない"
+ ],
+ "options_ja": [
+  "特定のバージョンに固有の",
+  "利用組織・テナントに固有の",
+  "情報源に固有の",
+  "致命的ではない・主要でない"
+ ],
+ "explanation_ja": "version-specific ＝ 特定のバージョンに固有の。",
+ "distractors_ja": [
+  "正解。version-specific は「特定のバージョンに固有の」です。",
+  "これは tenant-specific の意味です。version-specific は「特定のバージョンに固有の」です。",
+  "これは source-specific の意味です。version-specific は「特定のバージョンに固有の」です。",
+  "これは non-critical の意味です。version-specific は「特定のバージョンに固有の」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

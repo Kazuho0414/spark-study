@@ -1,0 +1,31 @@
+{
+ "stem": "An analytics team needs a temporary, isolated environment in which to experiment with a production Delta table containing approximately 20 billion customer-transaction records. Production ETL pipelines must continue updating the source table without interruption.\n\nWhich approach provides the experimental table with the least creation time and resource consumption while protecting the production workload?",
+ "options": [
+  "A. Create a fully independent copy of the table by using `DEEP CLONE`.",
+  "B. Create and populate a separate table by using a `CREATE TABLE AS SELECT` statement.",
+  "C. Create a metadata-based copy of the table by using `SHALLOW CLONE`.",
+  "D. Grant the analytics team direct access to the production table."
+ ],
+ "stem_ja": "分析チームは、約200億件の顧客取引を持つ本番Deltaテーブルを使い、一時的に隔離された環境で実験する必要があります。本番ETLはソーステーブルの更新を中断せず続けなければなりません。\n\n本番ワークロードを保護しつつ、実験用テーブルの作成時間と資源消費を最小にする方法はどれですか。",
+ "options_ja": [
+  "DEEP CLONEで完全に独立したコピーを作る。",
+  "CREATE TABLE AS SELECTで別のテーブルを作成し、データを格納する。",
+  "SHALLOW CLONEでメタデータベースのコピーを作る。",
+  "本番テーブルへの直接アクセスを分析チームへ与える。"
+ ],
+ "explanation_ja": "SHALLOW CLONEは元のデータファイルを参照し、独自のテーブルメタデータとログを持つコピーを作ります。200億行を複製しないため作成が軽く、クローン側の変更も本番へ反映されません。ただし浅いクローンのファイル依存と保持条件には注意が必要です。",
+ "distractors_ja": [
+  "データを実際にコピーするため、作成時間と追加ストレージが大きくなります。",
+  "全件読取り・書込みが必要で、最小の作成負荷という要件に劣ります。",
+  "既存ファイルを参照して隔離された書込み先を作るため、コピー量を抑えられます。",
+  "本番への直接アクセスでは実験用の隔離テーブルを作る要件を満たしません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/tables/operations/clone",
+ "references": [
+  "https://docs.databricks.com/aws/en/tables/operations/clone",
+  "https://docs.databricks.com/aws/en/sql/language-manual/delta-clone",
+  "https://docs.databricks.com/aws/en/tables/operations/clone-unity-catalog"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

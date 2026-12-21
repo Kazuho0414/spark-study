@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nas of",
+ "stem_ja": "「as of」の意味として最も適切なものを選んでください。",
+ "options": [
+  "契約・契約書・契約上の",
+  "在庫が少ない",
+  "〜時点の",
+  "情報源に固有の"
+ ],
+ "options_ja": [
+  "契約・契約書・契約上の",
+  "在庫が少ない",
+  "〜時点の",
+  "情報源に固有の"
+ ],
+ "explanation_ja": "as of ＝ 〜時点の。\n否定・限定・比較の境界や適用時点が答えを左右する。表現をひとまとまりで読む。",
+ "distractors_ja": [
+  "これは contract の意味です。as of は「〜時点の」です。",
+  "これは low-stock の意味です。as of は「〜時点の」です。",
+  "正解。as of は「〜時点の」です。",
+  "これは source-specific の意味です。as of は「〜時点の」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

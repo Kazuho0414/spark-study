@@ -1,0 +1,30 @@
+{
+ "stem": "A hospital network's appointment agent runs on Model Serving. The application code adds the full clinic directory and booking policy to every user message it sends.\n\nA trace of a 14-turn session shows:\n\n```\nsystem prompt                         1,600 tokens\ntool definitions (4 tools)            1,900 tokens\nuser messages incl. added block      40,600 tokens  (14 x 2,800 block)\ntool results                          2,400 tokens\nagent replies                         1,500 tokens\n```\n\nThe directory and policy do not change during a session. At turn 3 the patient said \"no Monday mornings\", yet at turn 12 the agent offers a Monday 9:00 slot.\n\nThe agent needs the directory and policy to book correctly, and the team wants the smallest change to the application code.\n\nWhich change most likely improves the agent's focus?",
+ "options": [
+  "Compact the history every five turns, so the added blocks are summarized together with the patient's own messages.",
+  "Clear tool results older than three turns, so earlier lookups stop taking space in the agent's context window.",
+  "Move the patient's constraints into the system prompt, so they sit ahead of the repeated blocks in each request.",
+  "Add the directory and booking policy once per session rather than with every user message, keeping turns small."
+ ],
+ "source_explanation": "The token breakdown shows the user messages holding most of the context, and the reason is the same 2,800-token block added to all 14 of them. Every copy competes for the model's attention, so a constraint stated once at turn 3 gets lost under repeated reference text.\n\nRemoving the redundant copies keeps the information the agent needs and gives the patient's own words a fair share of attention.\n\nIn practice: check what your application code adds to each turn, since repeated injections grow the context quietly.\n\nResources:\n• [Anthropic Engineering — Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)\n• [Drew Breunig — How to Fix Your Context](https://www.dbreunig.com/2025/06/26/how-to-fix-your-context.html)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
+ ],
+ "stem_ja": "病院ネットワークの予約エージェントはModel Servingで動作しています。アプリケーションコードは、送信するすべてのユーザーメッセージに、診療所一覧と予約ポリシーの全文を追加します。\n\n14ターンのセッションのトレースは次のとおりです。\n\n```\nsystem prompt                         1,600 tokens\ntool definitions (4 tools)            1,900 tokens\nuser messages incl. added block      40,600 tokens  (14 x 2,800 block)\ntool results                          2,400 tokens\nagent replies                         1,500 tokens\n```\n\n診療所一覧とポリシーはセッション中に変わりません。患者はターン3で「月曜日の午前中は不可」と伝えましたが、ターン12でエージェントは月曜日9時の予約枠を提案します。\n\n正しく予約するために一覧とポリシーは必要で、チームはアプリケーションコードの最小限の変更を求めています。\n\nどの変更がエージェントの集中を最も改善しそうですか。",
+ "options_ja": [
+  "5ターンごとに履歴を圧縮し、追加したブロックを患者自身のメッセージとまとめて要約します。",
+  "3ターンより古いツール結果を削除し、以前の照会結果がコンテキストウィンドウを占有しないようにします。",
+  "患者の制約をシステムプロンプトへ移し、各リクエストで繰り返すブロックより前に配置します。",
+  "ユーザーメッセージごとではなく、セッションにつき一度だけ診療所一覧と予約ポリシーを追加し、各ターンを小さく保ちます。"
+ ],
+ "explanation_ja": "変化しない2,800トークンの情報を毎ターン追加すると、同じ内容が履歴に積み重なり、患者固有の制約が埋もれます。必要な固定情報を1組だけ残し、重複投入をやめるのが最小の変更です。これは固定情報の費用をゼロにする意味ではなく、同じ履歴内に多数のコピーを増やさないための対策です。",
+ "distractors_ja": [
+  "根本の重複追加を残したまま要約処理を増やし、患者の制約を要約で落とすリスクも生じます。",
+  "ツール結果は2,400トークンで、繰り返し追加する大きな固定ブロックが主因です。",
+  "重要度の強調にはなりますが、同じ情報を14回投入する無駄は残ります。",
+  "必要な固定情報を維持しながら、毎ターンの重複による入力の膨張を止められます。"
+ ],
+ "validation": "提供されたMock Exam 3 問23。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

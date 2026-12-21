@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\ncontract-domain",
+ "stem_ja": "「contract-domain」の意味として最も適切なものを選んでください。",
+ "options": [
+  "制約する・制約条件",
+  "契約に関する専門領域",
+  "構築する・構築",
+  "翻訳する・変換する"
+ ],
+ "options_ja": [
+  "制約する・制約条件",
+  "契約に関する専門領域",
+  "構築する・構築",
+  "翻訳する・変換する"
+ ],
+ "explanation_ja": "contract-domain ＝ 契約に関する専門領域。",
+ "distractors_ja": [
+  "これは constrain の意味です。contract-domain は「契約に関する専門領域」です。",
+  "正解。contract-domain は「契約に関する専門領域」です。",
+  "これは construct の意味です。contract-domain は「契約に関する専門領域」です。",
+  "これは translated の意味です。contract-domain は「契約に関する専門領域」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

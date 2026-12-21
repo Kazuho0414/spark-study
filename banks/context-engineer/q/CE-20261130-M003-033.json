@@ -1,0 +1,31 @@
+{
+ "stem": "A logistics team writes chunked shipping manuals into a Delta table and wants a Delta Sync index on a standard AI Search endpoint to pick up only the changed rows at each sync.\n\nWhat must the source table have?",
+ "options": [
+  "Liquid clustering on the chunk_id column, so each sync can find the newly written chunks quickly.",
+  "Change data feed enabled on the table, so the sync can read which rows were inserted, updated or deleted.",
+  "A partition column on the load date, so each sync scans only the most recent partition.",
+  "An embedding column filled with vectors by the ingestion job before the index is created."
+ ],
+ "source_explanation": "A Delta Sync index keeps itself in step with its source table by reading the table's change data feed, so each sync processes only rows that were added, changed or removed since the last one.\n\nTables with row tracking enabled get a change data feed automatically.\n\nIn practice: turn on change data feed (or row tracking) when you create the chunk table, before you build the index on it.\n\nResources:\n• [Databricks Docs — Create AI Search endpoints and indexes](https://docs.databricks.com/aws/en/vector-search/create-vector-search)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://docs.databricks.com/aws/en/ai-search/create-ai-search",
+  "https://docs.databricks.com/aws/en/vector-search/create-vector-search"
+ ],
+ "stem_ja": "物流チームは、チャンク化した出荷マニュアルをDeltaテーブルへ書き込み、標準のAI Searchエンドポイント上のDelta Syncインデックスで、各同期時に変更行だけを取り込みたいと考えています。\n\nソーステーブルに必要なものはどれですか。",
+ "options_ja": [
+  "各同期で新しく書き込まれたチャンクを素早く探せるように、chunk_id列へLiquid Clusteringを設定すること。",
+  "挿入・更新・削除された行を同期処理が読めるように、テーブルで変更データフィードを有効にすること。",
+  "各同期で最新パーティションだけをスキャンするように、読み込み日のパーティション列を持つこと。",
+  "インデックス作成前に取り込みジョブがベクトルを格納した、埋め込み列を持つこと。"
+ ],
+ "explanation_ja": "標準エンドポイントのDelta Syncインデックスは、Deltaテーブルの変更データフィード（CDF）を使って追加・更新・削除を追跡します。クラスタリングや日付パーティションは変更の記録を代替しません。公式文書では、行追跡が有効なテーブルはCDFを自動利用するため、手動の有効化が不要な場合もあります。",
+ "distractors_ja": [
+  "データ配置の最適化であり、行の挿入・更新・削除を記録する機能ではありません。",
+  "前回以降の行レベルの変更を取得するための仕組みです。標準エンドポイントという条件に注目します。",
+  "日付の区分だけでは、過去の行の更新や削除を正確に追跡できません。",
+  "Databricks管理の埋め込みも利用できるため、事前計算済みのベクトル列は必須ではありません。"
+ ],
+ "validation": "提供されたMock Exam 3 問33。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

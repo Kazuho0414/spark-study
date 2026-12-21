@@ -1,0 +1,35 @@
+{
+ "stem": "A data engineer, User A, authenticates to the Databricks Jobs REST API with a personal access token and creates several production jobs. Later, a DevOps engineer, User B, uses a different personal access token from an external orchestration system to trigger those jobs.\n\nHow are these activities attributed in the workspace audit logs?",
+ "options": [
+  "A. Both activities are automatically attributed to a service principal because they were performed through the REST API.",
+  "B. Both activities are attributed to User B because User B configured the orchestration integration most recently.",
+  "C. Job-creation events are attributed to User A, while job-run trigger events are attributed to User B.",
+  "D. Neither activity includes a user identity because both were performed through the REST API.",
+  "E. Both activities are attributed to User A because User A originally created the jobs."
+ ],
+ "stem_ja": "データエンジニアのユーザーAが、個人用アクセストークンでDatabricks Jobs REST APIを認証し、複数の本番ジョブを作成します。その後、DevOpsエンジニアのユーザーBが、別の個人用アクセストークンを使用する外部オーケストレーションシステムから、これらのジョブを起動します。\n\nワークスペースの監査ログでは、これらの操作は誰の操作として記録されますか。",
+ "options_ja": [
+  "REST API経由で行ったため、両方とも自動的にサービスプリンシパルの操作として記録される。",
+  "ユーザーBが最後にオーケストレーション連携を設定したため、両方ともBの操作として記録される。",
+  "ジョブ作成イベントはユーザーA、ジョブ実行の起動イベントはユーザーBの操作として記録される。",
+  "REST API経由の操作なので、どちらもユーザーIDを含まない。",
+  "ユーザーAが最初にジョブを作成したため、両方ともAの操作として記録される。"
+ ],
+ "explanation_ja": "監査では、それぞれのリクエストを認証して開始したプリンシパルを追います。作成はAのトークン、起動はBのトークンなので、別々に記録されます。API経由だから匿名になる、あるいは自動的にサービスプリンシパルになるわけではありません。",
+ "distractors_ja": [
+  "個人用トークンで認証したユーザーが、サービスプリンシパルへ自動変換されません。",
+  "後の連携設定によって、Aが行った作成イベントの主体は変わりません。",
+  "各APIリクエストに使った認証情報の持ち主へ、操作が対応します。",
+  "APIリクエストにも、認証したユーザーの監査情報が含まれます。",
+  "ジョブの作成者と、後から実行を起動したユーザーは区別されます。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/admin/system-tables/audit-logs",
+ "references": [
+  "https://docs.databricks.com/aws/en/admin/system-tables/audit-logs",
+  "https://docs.databricks.com/aws/en/admin/account-settings/audit-logs",
+  "https://docs.databricks.com/aws/en/dev-tools/cli/authentication",
+  "https://docs.databricks.com/aws/en/admin/access-control/tokens"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

@@ -1,0 +1,31 @@
+{
+ "stem": "An analyst needs one row per customer, with columns named `customer_name` and `number_of_orders`. The expected results include John Doe with 388 orders and Zhang San with 234. Which query produces that output?",
+ "options": [
+  "```sql\nSELECT customer_name, (order_id) number_of_orders\nFROM customers\nJOIN orders\n  ON customers.customer_id = orders.customer_id;\n```",
+  "```sql\nSELECT customer_name, COUNT(order_id)\nFROM customers\nJOIN orders\n  ON customers.customer_id = orders.customer_id\nGROUP BY customer_name;\n```",
+  "```sql\nSELECT customer_name, COUNT(order_id) number_of_orders\nFROM customers\nJOIN orders\n  ON customers.customer_id = orders.customer_id\nUSE customer_name;\n```",
+  "```sql\nSELECT customer_name, COUNT(order_id) AS number_of_orders\nFROM customers\nJOIN orders\n  ON customers.customer_id = orders.customer_id\nGROUP BY customer_name;\n```"
+ ],
+ "source_explanation": "Correct Answer: D\n\nExam Reasoning Explanation\n\nThe query must join customers to orders, count orders within each customer group, and name the count column `number_of_orders`. D does all three.\n\nKey Exam Clues\n\nThe output requires one count per customer and an exact column name.\n\nWhy This Is Correct\n\n`GROUP BY customer_name` creates the groups, `COUNT(order_id)` calculates each total, and `AS number_of_orders` supplies the requested heading.\n\nWhy the Other Options Are Not the Best Fit\n\n- A: Selects individual order IDs; it does not count or group them.\n\n- B: Calculates the counts, but does not give the result column the requested name.\n\n- C: `USE customer_name` is not the clause for grouping rows.\n\nExam Trap\n\nB can produce the right numbers while still missing the specified output schema. Check column aliases as well as calculations.\n\nFoundation Concept\n\n`JOIN` matches related rows, `GROUP BY` forms groups, `COUNT` aggregates within them, and `AS` names the result.\n\nReal-World Connection\n\nIf different customers can share a name, group by customer ID as well to keep their order totals separate.\n\nMemory Hook\n\nJoin → group → count → name.\n\n30-Second Exam Takeaway\n\nChoose D: it returns per-customer counts under the required `number_of_orders` column.\n\nOfficial References\n\n[Databricks — count aggregate function.](https://docs.databricks.com/aws/en/sql/language-manual/functions/count) Defines how `COUNT(order_id)` counts non-null values within a group.\n\n[Databricks — GROUP BY clause.](https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-qry-select-groupby)Documents grouping rows for aggregation.\n\n[Databricks — SELECT clause.](https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-qry-select-column-list) Documents column aliases for naming expression results.\n\n[Databricks — JOIN.](https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-qry-select-join)Documents matching rows using an `ON` condition.",
+ "source_option_explanations": [
+  "A: Selects individual order IDs; it does not count or group them.",
+  "B: Calculates the counts, but does not give the result column the requested name.",
+  "C: `USE customer_name` is not the clause for grouping rows.",
+  "Correct Answer: D\n\nExam Reasoning Explanation\n\nThe query must join customers to orders, count orders within each customer group, and name the count column `number_of_orders`. D does all three.\n\nKey Exam Clues\n\nThe output requires one count per customer and an exact column name.\n\nWhy This Is Correct\n\n`GROUP BY customer_name` creates the groups, `COUNT(order_id)` calculates each total, and `AS number_of_orders` supplies the requested heading."
+ ],
+ "references": [
+  "https://docs.databricks.com/aws/en/sql/language-manual/functions/count",
+  "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-qry-select-groupby",
+  "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-qry-select-column-list",
+  "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-qry-select-join"
+ ],
+ "source_url": "https://www.udemy.com/course/databricks-certified-data-analyst-associate-practice-tests-z/",
+ "explanation_ja": "回答後の英語原文解説を参照してください。",
+ "distractors_ja": [
+  "原文解説を参照してください。",
+  "原文解説を参照してください。",
+  "原文解説を参照してください。",
+  "原文解説を参照してください。"
+ ],
+ "validation": "添付の英語原文と正答キーを保持。日本語の全文訳は未収録。原資料に由来する旧UI・用語を含みます。"
+}

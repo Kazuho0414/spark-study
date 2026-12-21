@@ -1,0 +1,26 @@
+{
+ "stem": "この語彙は何か？\nlatency-sensitive",
+ "stem_ja": "「latency-sensitive」の意味として最も適切なものを選んでください。",
+ "options": [
+  "応答までの遅延・レイテンシー",
+  "大量の・処理量が多い",
+  "状態情報の単位での",
+  "応答遅延の影響を受けやすい"
+ ],
+ "options_ja": [
+  "応答までの遅延・レイテンシー",
+  "大量の・処理量が多い",
+  "状態情報の単位での",
+  "応答遅延の影響を受けやすい"
+ ],
+ "explanation_ja": "latency-sensitive ＝ 応答遅延の影響を受けやすい。",
+ "distractors_ja": [
+  "これは latency の意味です。latency-sensitive は「応答遅延の影響を受けやすい」です。",
+  "これは high-volume の意味です。latency-sensitive は「応答遅延の影響を受けやすい」です。",
+  "これは state-level の意味です。latency-sensitive は「応答遅延の影響を受けやすい」です。",
+  "正解。latency-sensitive は「応答遅延の影響を受けやすい」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "retired": true
+}

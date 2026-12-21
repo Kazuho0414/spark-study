@@ -1,0 +1,34 @@
+{
+ "stem": "A hospital network's platform team supports agents built with two different frameworks, plus an MCP-capable coding assistant that its analysts use.\n\nThe team has two requirements. First, the agents' system prompt templates must be versioned, with an approved version that can be switched without redeploying code, and access governed in Unity Catalog.\n\nSecond, every client, including the coding assistant, must query an existing Databricks AI Search index of clinical guidelines without the team writing a custom tool for each framework.\n\nWhich TWO components meet these requirements? Select TWO.",
+ "options": [
+  "A Lakebase table with one row per template version and a status column that each agent reads when a session starts.",
+  "A custom Model Serving endpoint per framework that wraps the AI Search query in that framework's tool interface.",
+  "The MLflow Prompt Registry, with each agent loading its template through an alias such as production.",
+  "A Unity Catalog volume holding each template as a versioned file, with its path recorded as a tag on each trace.",
+  "One custom MCP server hosted on Databricks Apps that wraps the AI Search query, which every client connects to over MCP."
+ ],
+ "source_explanation": "The two needs map to two parts of the stack. The MLflow Prompt Registry stores prompts as Unity Catalog entities with immutable versions and movable aliases, so the approved version changes by moving an alias such as production.\n\nA custom MCP server hosted on Databricks Apps wraps the AI Search query once and serves it over the open MCP protocol, so every framework and the coding assistant can call it without per-framework wrappers.\n\nIn practice: version prompts in the registry and share data tools through one MCP server rather than rebuilding them for each framework.\n\nResources:\n• [Databricks Docs — Prompt Registry](https://docs.databricks.com/aws/en/mlflow3/genai/prompt-version-mgmt/prompt-registry/)\n• [Databricks Docs — Custom MCP servers](https://docs.databricks.com/aws/en/agents/mcp-tools/custom-mcp)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://docs.databricks.com/aws/en/mlflow3/genai/prompt-version-mgmt/prompt-registry/",
+  "https://docs.databricks.com/aws/en/agents/mcp-tools/custom-mcp"
+ ],
+ "stem_ja": "病院ネットワークのプラットフォームチームは、異なる2つのフレームワークで構築されたエージェントと、分析担当者が使うMCP対応のコーディングアシスタントをサポートしています。\n\n要件は2つあります。第一に、エージェントのシステムプロンプトテンプレートをバージョン管理し、コードを再デプロイせずに承認済みバージョンへ切り替えられること、そしてアクセスをUnity Catalogで管理することです。\n\n第二に、コーディングアシスタントを含むすべてのクライアントが、フレームワークごとにカスタムツールを作らずに、既存の診療ガイドラインのDatabricks AI Searchインデックスを検索できることです。\n\nこの要件を満たす2つのコンポーネントはどれですか。2つ選択してください。",
+ "options_ja": [
+  "テンプレートの各バージョンを1行ずつ保存し、各エージェントがセッション開始時に読むステータス列を持つLakebaseテーブル。",
+  "AI Searchのクエリを各フレームワークのツールインターフェースでラップした、フレームワークごとのカスタムModel Servingエンドポイント。",
+  "各エージェントがproductionなどのエイリアスを使ってテンプレートを読み込む、MLflow Prompt Registry。",
+  "各テンプレートをバージョン付きファイルとして保存し、そのパスを各トレースのタグに記録するUnity Catalogボリューム。",
+  "AI Searchのクエリをラップし、すべてのクライアントがMCPで接続する、Databricks Apps上の1つのカスタムMCPサーバー。"
+ ],
+ "explanation_ja": "Prompt RegistryはプロンプトをUnity Catalogの管理対象として版管理し、エイリアスの参照先を変更して承認版を切り替えられます。検索処理は共通のMCPサーバーとして一度だけ公開すれば、複数フレームワークから利用できます。「プロンプトの版管理」と「ツールの相互運用」を分けて対応付けます。",
+ "distractors_ja": [
+  "独自の版管理は作れますが、Prompt Registryが提供する版・エイリアス・ガバナンスを自前で実装することになります。最適な製品選択ではありません。",
+  "フレームワークごとの実装が必要になり、共通化の要件に反します。",
+  "不変のバージョンと切り替え可能なエイリアスを使えます。承認版の変更をコードの再デプロイから分離できます。",
+  "ファイルとトレースのタグだけでは、承認版をエイリアスで切り替える仕組みを満たしません。",
+  "共通のMCPインターフェースで検索ツールを一度公開すれば、対応クライアントから共通利用できます。"
+ ],
+ "validation": "提供されたMock Exam 3 問2。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

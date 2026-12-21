@@ -1,0 +1,32 @@
+{
+ "stem": "A data engineer is implementing a Lakeflow Spark Declarative Pipeline that uses Auto Loader to incrementally ingest truck telemetry JSON files from Amazon S3. The pipeline must provide:\n\n- \nLow-latency visibility into each truck’s most recent location, speed, and fuel level.\n\n- \nDaily reports containing total distance traveled and average fuel efficiency for each truck.\n\nWhich pipeline design best matches these processing requirements?",
+ "options": [
+  "A. Ingest the raw telemetry into a streaming table, calculate the daily metrics in another streaming table, and maintain the latest truck state in a materialized view.",
+  "B. Ingest the raw telemetry into a streaming table, then use separate materialized views for both the latest truck state and the daily metrics.",
+  "C. Ingest the raw telemetry into a streaming table, incrementally maintain each truck’s latest state in another streaming table, and calculate the daily metrics in a materialized view.",
+  "D. Ingest the raw telemetry into a materialized view, maintain the latest truck state in a streaming table, and calculate the daily metrics in another materialized view."
+ ],
+ "stem_ja": "データエンジニアは、Auto LoaderでAmazon S3のトラック遠隔測定JSONを増分取込みするLakeflow Spark Declarative Pipelineを実装しています。必要なものは次のとおりです。\n\n- 各トラックの最新の位置・速度・燃料残量を低遅延で確認できること。\n- トラックごとの総走行距離と平均燃費を含む日次レポート。\n\nこの処理要件に最も合う設計はどれですか。",
+ "options_ja": [
+  "生データをストリーミングテーブルへ取り込み、別のストリーミングテーブルで日次指標を計算し、マテリアライズドビューで最新状態を維持する。",
+  "生データをストリーミングテーブルへ取り込み、最新状態と日次指標をそれぞれ別のマテリアライズドビューで計算する。",
+  "生データをストリーミングテーブルへ取り込み、別のストリーミングテーブルで各トラックの最新状態を増分維持し、日次指標をマテリアライズドビューで計算する。",
+  "生データをマテリアライズドビューへ取り込み、ストリーミングテーブルで最新状態を、別のマテリアライズドビューで日次指標を計算する。"
+ ],
+ "explanation_ja": "この選択肢では、新着ファイルの取込みをストリーミングテーブル、既存行の最新値や集計の結果をマテリアライズドビューに分けるBが基本構成です。低遅延を満たすよう更新頻度も設定します。AUTO CDCを使う最新状態の維持など別の実装も可能ですが、Cにはそのキー・順序に基づく適用方法が明示されていません。",
+ "distractors_ja": [
+  "日次集計をストリーミングテーブルで管理するには状態・遅延などの追加設計が必要です。",
+  "増分入力と、更新される最新状態・日次集計の結果を分離する基本構成です。",
+  "最新状態の維持に必要なキー・順序・更新適用の仕組みが示されず、単純な追記では要件を満たしません。",
+  "Auto Loaderによる新着入力は、まずストリーミングテーブルで取り込む構成が適しています。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/ldp/concepts",
+ "references": [
+  "https://docs.databricks.com/aws/en/ldp/concepts",
+  "https://docs.databricks.com/aws/en/ldp/best-practices",
+  "https://docs.databricks.com/aws/en/ldp/materialized-views",
+  "https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

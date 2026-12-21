@@ -1,0 +1,32 @@
+{
+ "stem": "The following PySpark expression raises an `AnalysisException`:\n\n```\ndisplay(df.select(3 * \"heartrate\"))\n```\n\nThe traceback shows that Spark attempts to project a column named `heartrateheartrateheartrate`, although the DataFrame contains only a column named `heartrate`.\n\nWhat causes this error?",
+ "options": [
+  "A. The expression contains invalid Python syntax because `heartrate` was not converted into a Spark column.",
+  "B. Python repeats the string `heartrate` three times, after which Spark attempts to resolve the resulting string as a column name that does not exist.",
+  "C. Spark column expressions cannot be multiplied by numeric values.",
+  "D. The error occurs because DataFrame objects do not support multiplication."
+ ],
+ "stem_ja": "次のPySpark式で `AnalysisException` が発生します。\n\n```\ndisplay(df.select(3 * \"heartrate\"))\n```\n\nトレースバックでは、DataFrameに `heartrate` という列しかないにもかかわらず、Sparkが `heartrateheartrateheartrate` という列を射影しようとしていることが分かります。\n\nこのエラーの原因は何ですか。",
+ "options_ja": [
+  "heartrateをSparkの列に変換していないため、この式はPythonの構文として不正である。",
+  "Pythonが文字列heartrateを3回繰り返し、その結果の文字列をSparkが存在しない列名として解決しようとする。",
+  "Sparkの列式には数値を掛けることができない。",
+  "DataFrameオブジェクトが乗算をサポートしていないためである。"
+ ],
+ "explanation_ja": "関数に渡す引数は、まずPython側で評価されます。3 * \"heartrate\"は文字列の3回反復なので、selectには長い文字列が列名として渡ります。存在しない列の解決に失敗するためAnalysisExceptionになります。値を3倍にするには、3 * F.col(\"heartrate\")のようにColumnを使います。「列名の文字列」と「列式」を区別する問題です。",
+ "distractors_ja": [
+  "文字列と整数の乗算は有効なPython構文です。構文解析ではなくSparkの列解決で失敗しています。",
+  "Pythonの文字列反復と、selectが文字列を列名として扱う動作の組合せを正しく説明しています。",
+  "SparkのColumnは数値との乗算に対応します。F.colで列を参照すれば値を3倍にできます。",
+  "元の式で乗算しているのはDataFrameではなく、整数と文字列です。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/pyspark/reference/classes/dataframe/select",
+ "references": [
+  "https://docs.databricks.com/aws/en/pyspark/reference/classes/dataframe/select",
+  "https://docs.databricks.com/aws/en/pyspark/reference/functions/col",
+  "https://docs.databricks.com/aws/en/pyspark/reference/classes/column",
+  "https://docs.python.org/3/library/stdtypes.html#common-sequence-operations"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

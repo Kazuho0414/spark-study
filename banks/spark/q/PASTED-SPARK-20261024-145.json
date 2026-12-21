@@ -1,0 +1,47 @@
+{
+ "stem": "A developer needs to write data in Parquet format containing the name and platform columns from the file devices.json. The following code has been written, but it contains three placeholders: X, Y, and Z.\n\n```\ndevices_df = spark.read.json(\"devices.json\")\ndevices_df.createOrReplaceTempView(\"devices\")\n \nspark.sql(\"SELECT name, platform FROM X\").Y.Z(\"names.parquet\", format=\"parquet\")\n```\n\nWhat should replace X, Y, and Z, respectively, so that the query result is correctly written as a Parquet file?",
+ "options": [
+  "A.\ndevices_df, write, save",
+  "B.\ndevices, save, write",
+  "C.\ndevices, write, saveAsTable",
+  "D.\ndevices, write, save"
+ ],
+ "explanation_ja": "SQLのFROMは登録したview名。結果DataFrameのwrite.saveでパスへParquet出力する。",
+ "distractors_ja": [
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrameWriter.save.html",
+ "source_explanation": "Correct Answer: D\n\ndevices, write, save\n\nWhy this option is correct\n\nThe SQL query references a temporary view created earlier in the code:\n\n```\ndevices_df.createOrReplaceTempView(\"devices\")\n```\n\nTherefore, the table name used in the SQL query must be `devices`, not the DataFrame variable name.\n\nThe result of `spark.sql()` returns a DataFrame, and to write this DataFrame to storage, Spark uses the DataFrameWriter API:\n\n```\nDataFrame.write\n```\n\nFinally, the `save()` method writes the DataFrame to the specified path with the desired format.\n\nCorrect completed code:\n\n```\ndevices_df = spark.read.json(\"devices.json\")\ndevices_df.createOrReplaceTempView(\"devices\")\n \nspark.sql(\"SELECT name, platform FROM devices\") \\\n     .write \\\n     .save(\"names.parquet\", format=\"parquet\")\n```\n\nExplanation of each placeholder:\n\nX → `devices` (the SQL temporary view)\nY → `write` (DataFrameWriter interface)\nZ → `save` (method used to write data to a file path)\n\nSpark documentation:\n[https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrameWriter.save.html](https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrameWriter.save.html)\n\nNeed-to-know foundational concept\n\nWhen using Spark SQL with temporary views:\n\n- \nCreate a temporary view\n\n```\ndf.createOrReplaceTempView(\"view_name\")\n```\n\n- \nQuery it with SQL\n\n```\nspark.sql(\"SELECT * FROM view_name\")\n```\n\n- \nWrite the result using the DataFrameWriter API\n\n```\ndf.write.format(\"parquet\").save(\"path\")\n```\n\nThe `.write` property exposes methods such as:\n\n• `save()`\n• `parquet()`\n• `json()`\n• `csv()`\n• `saveAsTable()`\n\nWhy the other options are not the best choice\n\nA. `devices_df, write, save`\n\nIncorrect because SQL queries must reference the temporary view name, not the DataFrame variable.\n\nB. `devices, save, write`\n\nIncorrect order. `save()` is a method of `DataFrameWriter`, which is accessed through `.write`.\n\nCorrect order:\n\n```\nDataFrame.write.save()\n```\n\nC. `devices, write, saveAsTable`\n\n`saveAsTable()` writes to a managed Spark table in the metastore, not to a file path like `\"names.parquet\"`.\n\nDocumentation:\n[https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrameWriter.saveAsTable.html](https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrameWriter.saveAsTable.html)\n\nKey takeaway for the exam\n\nWhen writing query results in Spark:\n\n```\nspark.sql(\"SELECT ... FROM table\") \\\n     .write \\\n     .save(\"path\", format=\"parquet\")\n```\n\nPattern to remember:\n\nSQL Query → DataFrame → `.write` → `.save()`",
+ "source_option_explanations": [
+  "A. `devices_df, write, save`\n\nIncorrect because SQL queries must reference the temporary view name, not the DataFrame variable.",
+  "B. `devices, save, write`\n\nIncorrect order. `save()` is a method of `DataFrameWriter`, which is accessed through `.write`.\n\nCorrect order:\n\n```\nDataFrame.write.save()\n```",
+  "C. `devices, write, saveAsTable`\n\n`saveAsTable()` writes to a managed Spark table in the metastore, not to a file path like `\"names.parquet\"`.",
+  "Correct Answer: D\n\ndevices, write, save\n\nWhy this option is correct\n\nThe SQL query references a temporary view created earlier in the code:\n\n```\ndevices_df.createOrReplaceTempView(\"devices\")\n```\n\nTherefore, the table name used in the SQL query must be `devices`, not the DataFrame variable name.\n\nThe result of `spark.sql()` returns a DataFrame, and to write this DataFrame to storage, Spark uses the DataFrameWriter API:\n\n```\nDataFrame.write\n```\n\nFinally, the `save()` method writes the DataFrame to the specified path with the desired format.\n\nCorrect completed code:\n\n```\ndevices_df = spark.read.json(\"devices.json\")\ndevices_df.createOrReplaceTempView(\"devices\")\n \nspark.sql(\"SELECT name, platform FROM devices\") \\\n     .write \\\n     .save(\"names.parquet\", format=\"parquet\")\n```\n\nExplanation of each placeholder:\n\nX → `devices` (the SQL temporary view)\nY → `write` (DataFrameWriter interface)\nZ → `save` (method used to write data to a file path)"
+ ],
+ "references": [
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrameWriter.save.html",
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrameWriter.saveAsTable.html"
+ ],
+ "images": [],
+ "revision": null,
+ "validation": "設問・全選択肢を静的確認。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "開発者は、devices.jsonファイルのname列とplatform列を含むデータをParquet形式で書き込む必要があります。次のコードが書かれていますが、X、Y、Zという3つの空欄があります。\n\n```\ndevices_df = spark.read.json(\"devices.json\")\ndevices_df.createOrReplaceTempView(\"devices\")\n \nspark.sql(\"SELECT name, platform FROM X\").Y.Z(\"names.parquet\", format=\"parquet\")\n```\n\nクエリ結果をParquetファイルとして正しく書き込むには、X、Y、Zをそれぞれ何に置き換えるべきですか？",
+  "options": [
+   "devices_df, write, save",
+   "devices, save, write",
+   "devices, write, saveAsTable",
+   "devices, write, save"
+  ],
+  "explanation": "SQLのFROMにはPython変数名ではなく、登録したビュー名devicesを使います。結果はDataFrameなので、write.saveでパスへ保存します。",
+  "reasons": [
+   "SQLから参照する名前は登録したdevicesです。",
+   "Writer取得のwriteと、保存するsaveの順番が逆です。",
+   "saveAsTableはテーブル名として登録するAPIで、パス保存の要件に合いません。",
+   "ビュー名・Writer・パスへの保存という順番が正しい指定です。"
+  ]
+ }
+}

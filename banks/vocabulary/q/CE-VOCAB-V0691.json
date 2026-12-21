@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\ncomponent",
+ "stem_ja": "「component」の意味として最も適切なものを選んでください。",
+ "options": [
+  "構成要素・コンポーネント",
+  "口座・アカウント・取引先",
+  "コメント・説明注記",
+  "内容・コンテンツ"
+ ],
+ "options_ja": [
+  "構成要素・コンポーネント",
+  "口座・アカウント・取引先",
+  "コメント・説明注記",
+  "内容・コンテンツ"
+ ],
+ "explanation_ja": "component ＝ 構成要素・コンポーネント。",
+ "distractors_ja": [
+  "正解。component は「構成要素・コンポーネント」です。",
+  "これは account の意味です。component は「構成要素・コンポーネント」です。",
+  "これは comment の意味です。component は「構成要素・コンポーネント」です。",
+  "これは content の意味です。component は「構成要素・コンポーネント」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

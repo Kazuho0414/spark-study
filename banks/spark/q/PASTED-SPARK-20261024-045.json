@@ -1,0 +1,46 @@
+{
+ "stem": "What is the correct relationship between jobs, stages, and tasks during execution in Apache Spark?",
+ "options": [
+  "A.\nA job consists of multiple stages, and each stage is composed of multiple tasks.",
+  "B.\nA job contains multiple tasks, and each task includes multiple stages.",
+  "C.\nA stage consists of multiple jobs, and each job includes multiple tasks.",
+  "D.\nA stage contains multiple tasks, and each task includes multiple jobs."
+ ],
+ "explanation_ja": "job→stage→taskという階層。単一stageのjobもあるため必ず複数stageという意味ではない。",
+ "distractors_ja": [
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/cluster-overview.html",
+ "source_explanation": "Correct Answer: A. A job consists of multiple stages, and each stage is composed of multiple tasks.\n\nExplanation:\n\nApache Spark executes applications using a hierarchical execution structure composed of jobs, stages, and tasks.\n\nExecution hierarchy:\n\nApplication\n→ Job\n→ Stage\n→ Task\n\nHow this hierarchy works:\n\n- \nAction triggers a job\n\nWhen an action such as `count()`, `collect()`, or `write()` is executed, Spark creates a job.\n\nExample:\n\n```\ndf.filter(\"age > 30\").count()\n```\n\nThe `count()` action triggers a job.\n\n- \nJob is divided into stages\n\nSpark analyzes the DAG (Directed Acyclic Graph) of transformations and divides the job into stages. Stages are separated by shuffle boundaries caused by wide transformations such as:\n\n- \n`groupBy`\n\n- \n`join`\n\n- \n`reduceByKey`\n\n- \nStages are executed as parallel tasks\n\nEach stage is broken into tasks, where each task processes one partition of data.\n\nExample hierarchy:\n\nJob\n\n- \nStage 1\n\n- \nTask 1\n\n- \nTask 2\n\n- \nTask 3\n\n- \nStage 2\n\n- \nTask 1\n\n- \nTask 2\n\n- \nTask 3\n\nTasks are distributed across executors and executed in parallel.\n\nOfficial documentation:\n[https://spark.apache.org/docs/latest/cluster-overview.html](https://spark.apache.org/docs/latest/cluster-overview.html)\n\nWhy the other options are not the best choice:\n\nB. A job contains multiple tasks, and each task includes multiple stages.\nThis reverses the correct hierarchy. Tasks are the lowest execution unit, not containers for stages.\n\nC. A stage consists of multiple jobs, and each job includes multiple tasks.\nStages do not contain jobs. Instead, jobs contain stages.\n\nD. A stage contains multiple tasks, and each task includes multiple jobs.\nTasks never contain jobs. Jobs are the highest-level execution unit triggered by an action.\n\nNeed-to-know foundational concept:\n\nSpark’s execution model works as follows:\n\n- \nJob\n\n- \nTriggered by an action\n\n- \nRepresents a full computation\n\n- \nStage\n\n- \nLogical grouping of transformations\n\n- \nSeparated by shuffle operations\n\n- \nTask\n\n- \nSmallest unit of execution\n\n- \nRuns on a single partition of data\n\nUnderstanding this hierarchy is important for performance tuning and debugging Spark jobs.",
+ "source_option_explanations": [
+  "Correct Answer: A. A job consists of multiple stages, and each stage is composed of multiple tasks.\n\nExplanation:\n\nApache Spark executes applications using a hierarchical execution structure composed of jobs, stages, and tasks.\n\nExecution hierarchy:\n\nApplication\n→ Job\n→ Stage\n→ Task\n\nHow this hierarchy works:\n\n- \nAction triggers a job\n\nWhen an action such as `count()`, `collect()`, or `write()` is executed, Spark creates a job.\n\nExample:\n\n```\ndf.filter(\"age > 30\").count()\n```\n\nThe `count()` action triggers a job.\n\n- \nJob is divided into stages\n\nSpark analyzes the DAG (Directed Acyclic Graph) of transformations and divides the job into stages. Stages are separated by shuffle boundaries caused by wide transformations such as:\n\n- \n`groupBy`\n\n- \n`join`\n\n- \n`reduceByKey`\n\n- \nStages are executed as parallel tasks",
+  "B. A job contains multiple tasks, and each task includes multiple stages.\nThis reverses the correct hierarchy. Tasks are the lowest execution unit, not containers for stages.",
+  "C. A stage consists of multiple jobs, and each job includes multiple tasks.\nStages do not contain jobs. Instead, jobs contain stages.",
+  "D. A stage contains multiple tasks, and each task includes multiple jobs.\nTasks never contain jobs. Jobs are the highest-level execution unit triggered by an action."
+ ],
+ "references": [
+  "https://spark.apache.org/docs/latest/cluster-overview.html"
+ ],
+ "images": [],
+ "revision": null,
+ "validation": "設問・全選択肢を静的確認。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "Apache Sparkの実行時における、ジョブ・ステージ・タスクの正しい関係はどれですか。",
+  "options": [
+   "1つのジョブは複数のステージから成り、各ステージは複数のタスクから成る。",
+   "1つのジョブは複数のタスクを含み、各タスクは複数のステージを含む。",
+   "1つのステージは複数のジョブから成り、各ジョブは複数のタスクを含む。",
+   "1つのステージは複数のタスクを含み、各タスクは複数のジョブを含む。"
+  ],
+  "explanation": "大きい単位からjob → stage → taskの順です。stage内では、処理対象のパーティションに対するtaskが並列に動きます。",
+  "reasons": [
+   "実行単位の大小関係が正しい説明です。",
+   "taskはstageより小さい単位です。",
+   "stageがjobを含むという関係は逆です。",
+   "taskがjobを含むことはありません。"
+  ]
+ }
+}

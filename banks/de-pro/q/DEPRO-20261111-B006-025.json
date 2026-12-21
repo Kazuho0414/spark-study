@@ -1,0 +1,32 @@
+{
+ "stem": "A company wants to provide governed access to data stored across multiple external systems without creating additional copies. Teams should query the authoritative source data and see its current state rather than relying on separately refreshed replicas.\n\nWhich statement correctly describes how Lakehouse Federation supports this requirement?",
+ "options": [
+  "A. Lakehouse Federation creates local data copies that must be refreshed manually.",
+  "B. Lakehouse Federation automatically implements change data capture for every connected source.",
+  "C. Lakehouse Federation requires a separate synchronization service to maintain local replicas.",
+  "D. Lakehouse Federation provides governed, read-only access that queries the current data in the source systems."
+ ],
+ "stem_ja": "企業は、複数の外部システムへ保存されたデータに、複製を増やさず統制されたアクセスを提供したいと考えています。別途更新されるレプリカではなく、正本のソースデータをクエリして現在の状態を見る必要があります。\n\nLakehouse Federationによる実現方法の正しい説明はどれですか。",
+ "options_ja": [
+  "手動更新が必要なローカルコピーを作成する。",
+  "接続された全ソースへ自動的にCDCを実装する。",
+  "ローカルレプリカを維持するため別の同期サービスが必須である。",
+  "ソースシステムの現在データへ、統制された読取り専用クエリアクセスを提供する。"
+ ],
+ "explanation_ja": "Lakehouse Federationは、外部システムへクエリを送り、その結果をDatabricksから利用する仕組みです。事前に全データをDeltaへ複製しなくても、Unity Catalogで統制された参照を提供できます。取り込みやCDCによるコピーの維持と、正本へ直接問合せるフェデレーションを分けて覚えます。",
+ "distractors_ja": [
+  "ローカルコピーを手動更新する機能ではなく、ソースへのクエリアクセスを提供します。",
+  "外部データを参照する仕組みで、全ソースのCDCパイプラインを自動構築する機能ではありません。",
+  "ローカルレプリカが前提ではなく、別の同期サービスも必須ではありません。",
+  "コピーを事前維持せず、外部ソースの現在データを統制された方法で参照できます。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/query-federation/",
+ "references": [
+  "https://docs.databricks.com/aws/en/query-federation/",
+  "https://docs.databricks.com/aws/en/query-federation/database-federation",
+  "https://docs.databricks.com/aws/en/query-federation/foreign-catalogs",
+  "https://docs.databricks.com/aws/en/query-federation/catalog-federation"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

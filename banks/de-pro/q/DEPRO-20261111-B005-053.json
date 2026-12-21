@@ -1,0 +1,33 @@
+{
+ "stem": "A Unity Catalog managed table is smaller than 1 TB, contains skewed data, and is queried using filter columns that change over time. The engineer needs a data-layout strategy that can adapt to new query patterns without requiring an immediate full-table rewrite whenever the optimization columns change.\n\nWhich approach should be used?",
+ "options": [
+  "A. Apply Hive-style partitioning and periodically change the partition columns.",
+  "B. Combine static partitioning with `ZORDER` to accommodate changing filters.",
+  "C. Enable liquid clustering, preferably automatic liquid clustering, so clustering keys can evolve without immediately rewriting existing data.",
+  "D. Apply `ZORDER` and change its columns whenever query filters evolve."
+ ],
+ "stem_ja": "1TB未満のUnity Catalogマネージドテーブルは、データ分布に偏りがあり、クエリで使うフィルター列が時間とともに変わります。最適化列を変えるたびに、すぐに全件を書き直さず新しいクエリパターンへ適応できる配置が必要です。\n\n採用すべき方法はどれですか。",
+ "options_ja": [
+  "Hive形式のパーティション分割を適用し、パーティション列を定期変更する。",
+  "固定パーティション分割とZORDERを組み合わせ、変わるフィルターへ対応する。",
+  "リキッドクラスタリング、できれば自動リキッドクラスタリングを有効化し、既存データを即座に書き直さずキーを変えられるようにする。",
+  "ZORDERを適用し、フィルターが変わるたびに列を変更する。"
+ ],
+ "explanation_ja": "リキッドクラスタリングは、固定パーティションより柔軟にキーを変更でき、変更時点で既存データの全件書換えは不要です。以後の書込みやOPTIMIZEで新しい方針を適用します。自動クラスタリングなら利用状況を基にキー選択も任せられます。「キー変更」と「既存データの再配置」を分けて考えます。",
+ "distractors_ja": [
+  "パーティション列の変更は柔軟な段階的最適化に向かず、小規模・偏りのあるテーブルでは細分化も問題です。",
+  "固定パーティションとZORDERの運用を続けるより、可変パターンには柔軟なクラスタリングが適します。",
+  "キーを変えても直ちに全データを書き換えず、以降の最適化で新配置へ移行できます。",
+  "ZORDER列を変える運用より、キー変更と増分整理に対応するリキッドクラスタリングが要件に合います。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/delta/clustering",
+ "references": [
+  "https://docs.databricks.com/aws/en/delta/clustering",
+  "https://docs.databricks.com/aws/en/tables/partitions",
+  "https://docs.databricks.com/aws/en/delta/optimize",
+  "https://docs.databricks.com/aws/en/tables/data-skipping",
+  "https://docs.databricks.com/aws/en/delta/best-practices"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

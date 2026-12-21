@@ -1,0 +1,46 @@
+{
+ "stem": "Which feature of Apache Spark’s execution model delays the execution of transformations and allows Spark to optimize the execution plan before an action is triggered?",
+ "options": [
+  "A.\nImmediate Execution",
+  "B.\nLazy Evaluation with the Catalyst Optimizer",
+  "C.\nTransformations Pre-Caching",
+  "D.\nParallel Execution of Transformations"
+ ],
+ "explanation_ja": "lazy evaluationにより変換を先に組み立て、action時に最適化された計画を実行する。",
+ "distractors_ja": [
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/sql-programming-guide.html#catalyst-optimizer",
+ "source_explanation": "Correct Answer: B. Lazy Evaluation with the Catalyst Optimizer\n\nExplanation:\n\nApache Spark uses lazy evaluation, meaning that transformations such as `filter()`, `map()`, `select()`, and `groupBy()` are not executed immediately. Instead, Spark records these operations and builds a logical execution plan (a DAG) describing how the data should be processed.\n\nExecution only begins when an action is triggered, such as:\n\n- \n`show()`\n\n- \n`count()`\n\n- \n`collect()`\n\n- \n`write()`\n\nBefore executing the plan, Spark applies optimizations through the Catalyst Optimizer, which analyzes the logical plan and produces an optimized physical execution plan. Catalyst performs optimizations such as:\n\n- \nPredicate pushdown\n\n- \nColumn pruning\n\n- \nJoin reordering\n\n- \nConstant folding\n\nThis combination of lazy evaluation and Catalyst optimization allows Spark to optimize the entire query pipeline before execution, improving performance.\n\nExample concept:\n\n```\ndf.filter(\"age > 30\").groupBy(\"region\").count()\n```\n\nSpark records the transformations but does not execute them until an action like `show()` or `write()` is called.\n\nOfficial documentation:\n[https://spark.apache.org/docs/latest/sql-programming-guide.html#catalyst-optimizer](https://spark.apache.org/docs/latest/sql-programming-guide.html#catalyst-optimizer)\n\nWhy the other options are not the best choice:\n\nA. Immediate Execution\nSpark does not execute transformations immediately. Immediate execution would prevent Spark from optimizing the full execution plan.\n\nC. Transformations Pre-Caching\nCaching stores intermediate results in memory for reuse, but it does not delay execution or optimize query plans.\n\nD. Parallel Execution of Transformations\nSpark executes tasks in parallel across executors, but parallel execution is not the feature responsible for delaying transformations or optimizing the plan.\n\nNeed-to-know foundational concept:\n\nSpark operations are divided into two categories:\n\nTransformations\n\n- \nLazy operations that build a DAG\n\n- \nExamples: `filter`, `map`, `groupBy`\n\nActions\n\n- \nTrigger execution of the DAG\n\n- \nExamples: `count`, `collect`, `show`, `write`\n\nLazy evaluation enables Spark to optimize the full execution plan before computation begins, which is a key reason for Spark’s performance advantages.",
+ "source_option_explanations": [
+  "A. Immediate Execution\nSpark does not execute transformations immediately. Immediate execution would prevent Spark from optimizing the full execution plan.",
+  "Correct Answer: B. Lazy Evaluation with the Catalyst Optimizer\n\nExplanation:\n\nApache Spark uses lazy evaluation, meaning that transformations such as `filter()`, `map()`, `select()`, and `groupBy()` are not executed immediately. Instead, Spark records these operations and builds a logical execution plan (a DAG) describing how the data should be processed.\n\nExecution only begins when an action is triggered, such as:\n\n- \n`show()`\n\n- \n`count()`\n\n- \n`collect()`\n\n- \n`write()`\n\nBefore executing the plan, Spark applies optimizations through the Catalyst Optimizer, which analyzes the logical plan and produces an optimized physical execution plan. Catalyst performs optimizations such as:\n\n- \nPredicate pushdown\n\n- \nColumn pruning\n\n- \nJoin reordering\n\n- \nConstant folding",
+  "C. Transformations Pre-Caching\nCaching stores intermediate results in memory for reuse, but it does not delay execution or optimize query plans.",
+  "D. Parallel Execution of Transformations\nSpark executes tasks in parallel across executors, but parallel execution is not the feature responsible for delaying transformations or optimizing the plan."
+ ],
+ "references": [
+  "https://spark.apache.org/docs/latest/sql-programming-guide.html#catalyst-optimizer"
+ ],
+ "images": [],
+ "revision": null,
+ "validation": "設問・全選択肢を静的確認。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "Apache Sparkの実行モデルのうち、変換の実行を遅らせ、アクションが呼ばれる前に実行計画を最適化できるようにする機能はどれですか。",
+  "options": [
+   "即時実行",
+   "Catalystオプティマイザーと組み合わせた遅延評価",
+   "変換の事前キャッシュ",
+   "変換の並列実行"
+  ],
+  "explanation": "遅延評価で処理をすぐ実行せず計画として蓄え、Catalystがその計画を最適化します。遅延は「処理が遅い」という意味ではありません。",
+  "reasons": [
+   "変換を直ちに実行する説明なので逆です。",
+   "実行のタイミングと計画最適化の両方を表しています。",
+   "明示的なcacheと遅延評価は別の仕組みです。",
+   "並列実行は速度に関係しますが、actionまで実行を遅らせる理由ではありません。"
+  ]
+ }
+}

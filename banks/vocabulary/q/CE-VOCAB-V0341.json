@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nappend",
+ "stem_ja": "「append」の意味として最も適切なものを選んでください。",
+ "options": [
+  "承認する・承認済みの",
+  "末尾に追加する・追記する",
+  "記録・レコード・記録する",
+  "共有する・共有された"
+ ],
+ "options_ja": [
+  "承認する・承認済みの",
+  "末尾に追加する・追記する",
+  "記録・レコード・記録する",
+  "共有する・共有された"
+ ],
+ "explanation_ja": "append ＝ 末尾に追加する・追記する。",
+ "distractors_ja": [
+  "これは approved の意味です。append は「末尾に追加する・追記する」です。",
+  "正解。append は「末尾に追加する・追記する」です。",
+  "これは record の意味です。append は「末尾に追加する・追記する」です。",
+  "これは share の意味です。append は「末尾に追加する・追記する」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

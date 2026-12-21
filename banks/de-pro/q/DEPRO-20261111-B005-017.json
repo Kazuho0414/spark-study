@@ -1,0 +1,33 @@
+{
+ "stem": "A data engineer must build an ingestion pipeline that detects and processes newly arriving CSV files in Amazon S3. The solution should scale efficiently and support automatic schema inference and evolution as the source files change.\n\nWhich Databricks feature is designed for this requirement?",
+ "options": [
+  "A. Use the standard Spark Structured Streaming file source and configure both CSV and JSON readers.",
+  "B. Repeatedly execute `COPY INTO` while manually supplying parameters to track previously processed files.",
+  "C. Run a conventional batch ingestion notebook through a scheduled Databricks job.",
+  "D. Use Auto Loader with schema inference and schema evolution enabled."
+ ],
+ "stem_ja": "データエンジニアは、Amazon S3へ新しく到着するCSVファイルを検出して処理する取込みパイプラインを作る必要があります。効率よく拡張でき、ソースファイルの変化に応じた自動スキーマ推論と進化に対応する必要があります。\n\nこの要件向けに設計されたDatabricks機能はどれですか。",
+ "options_ja": [
+  "通常のSpark Structured Streamingのファイルソースを使い、CSVとJSON両方のリーダーを設定する。",
+  "COPY INTOを繰り返し実行し、処理済みファイルを追跡するパラメータを手動指定する。",
+  "従来型のバッチ取込みノートブックをDatabricksジョブで定期実行する。",
+  "スキーマ推論とスキーマ進化を有効にしてAuto Loaderを使う。"
+ ],
+ "explanation_ja": "Auto Loaderは、クラウドストレージへ到着するファイルの増分検出と取込みに適した機能です。スキーマ推論・進化と、チェックポイントによる処理状況の追跡を組み合わせられます。新着ファイルを大規模に検出し、列追加にも対応するという条件がそろったらAuto Loaderを候補にします。",
+ "distractors_ja": [
+  "通常のファイルソースを複数形式で設定するだけでは、求めるスキーマ管理と効率的な新着検出を満たしません。",
+  "COPY INTOは処理済みファイルを追跡しますが、この記述の手動管理よりAuto Loaderが要件に合います。",
+  "単なる定期実行では、新着検出やスキーマ推論・進化の仕組みを別に構築する必要があります。",
+  "新着ファイルの増分取込みと自動的なスキーマ管理を組み合わせるための機能です。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/",
+ "references": [
+  "https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/",
+  "https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/schema",
+  "https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/production",
+  "https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/options",
+  "https://docs.databricks.com/aws/en/sql/language-manual/delta-copy-into"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

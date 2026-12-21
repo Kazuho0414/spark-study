@@ -1,0 +1,46 @@
+{
+ "stem": "A data engineer is developing a Spark job that needs to join multiple DataFrames. Consider the following code snippet where several joins are performed:\n\n```\ndata1 = [Row(id=1, value=\"A\")]\ndf1 = spark.createDataFrame(data1)\n \ndata2 = [Row(id=1, description=\"Desc1\")]\ndf2 = spark.createDataFrame(data2)\n \ndata3 = [Row(id=1, details=\"Details1\")]\ndf3 = spark.createDataFrame(data3)\n \njoined_df = df1.join(broadcast(df2), df1.id == df2.id, \"inner\") \\\n .join(broadcast(df3), df2.id == df3.id, \"inner\")\n```\n\nWhat will be the result when this code is executed?",
+ "options": [
+  "A.The code will fail because Spark allows only one broadcast join in a single query.",
+  "B.The code will fail because the second join condition (df2.id == df3.id) is incorrect; it should instead be (df1.id == df3.id).",
+  "C.The code will execute successfully and perform two broadcast joins: first joining df1 with df2, and then joining the result with df3.",
+  "D.The code will throw an error because the broadcast function is used improperly; df2 and df3 must be broadcast separately before executing the joins."
+ ],
+ "explanation_ja": "小さい側を個別にbroadcastしたjoinは複数つなげられる。join条件の列参照を区別する。",
+ "distractors_ja": [
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/sql-performance-tuning.html#broadcast-hint-for-sql-queries",
+ "source_explanation": "Correct Answer: C. The code will execute successfully and perform two broadcast joins: first joining df1 with df2, and then joining the result with df3.\n\nExplanation:\n\nIn Apache Spark, a broadcast join is an optimization where a small DataFrame is replicated to all worker nodes so that the larger DataFrame does not need to be shuffled across the cluster. This reduces network I/O and significantly improves performance for joins involving small lookup datasets.\n\nIn the provided code:\n\n- \n`df1` is joined with `df2` using `broadcast(df2)`\n\n- \nThe result of that join is then joined with `df3` using `broadcast(df3)`\n\nSpark allows multiple broadcast joins within the same query plan. Each broadcast hint instructs Spark to replicate the specified DataFrame to executors before performing the join.\n\nExecution flow:\n\n- \nSpark broadcasts `df2` to executors and performs the first inner join between `df1` and `df2`.\n\n- \nThe resulting DataFrame is then joined with `df3`.\n\n- \nBecause `df3` is also wrapped with `broadcast()`, Spark performs another broadcast join.\n\nSince all three DataFrames contain a row with `id = 1`, the final result will contain one row combining all columns:\n\n```\nid | value | description | details\n1  | A     | Desc1       | Details1\n```\n\nBroadcast joins can be applied multiple times in a query when joining several small lookup tables.\n\nDocumentation reference:\n[https://spark.apache.org/docs/latest/sql-performance-tuning.html#broadcast-hint-for-sql-queries](https://spark.apache.org/docs/latest/sql-performance-tuning.html#broadcast-hint-for-sql-queries)\n\nWhy the other options are not the best choice:\n\nA. The code will fail because Spark allows only one broadcast join in a single query.\nThis is incorrect. Spark can apply multiple broadcast joins in the same query plan. Each join operation can independently use a broadcast hint if the optimizer determines it is beneficial.\n\nB. The code will fail because the second join condition (df2.id == df3.id) is incorrect; it should instead be (df1.id == df3.id).\nThis is not true. After the first join, the resulting DataFrame contains columns from both df1 and df2, so referencing `df2.id` in the second join condition is valid. Spark resolves columns from the joined logical plan.\n\nD. The code will throw an error because the broadcast function is used improperly; df2 and df3 must be broadcast separately before executing the joins.\nThis is incorrect because `broadcast()` is designed to be used directly within the join statement as a join hint. There is no requirement to pre-broadcast a DataFrame before using it in a join.\n\nNeed-to-know foundational concept:\n\nA broadcast join is most effective when one side of the join is small enough to fit in executor memory. Instead of shuffling both datasets, Spark sends the small dataset to all executors and performs the join locally, avoiding expensive shuffle operations and improving performance in distributed environments.",
+ "source_option_explanations": [
+  "A. The code will fail because Spark allows only one broadcast join in a single query.\nThis is incorrect. Spark can apply multiple broadcast joins in the same query plan. Each join operation can independently use a broadcast hint if the optimizer determines it is beneficial.",
+  "B. The code will fail because the second join condition (df2.id == df3.id) is incorrect; it should instead be (df1.id == df3.id).\nThis is not true. After the first join, the resulting DataFrame contains columns from both df1 and df2, so referencing `df2.id` in the second join condition is valid. Spark resolves columns from the joined logical plan.",
+  "Correct Answer: C. The code will execute successfully and perform two broadcast joins: first joining df1 with df2, and then joining the result with df3.\n\nExplanation:\n\nIn Apache Spark, a broadcast join is an optimization where a small DataFrame is replicated to all worker nodes so that the larger DataFrame does not need to be shuffled across the cluster. This reduces network I/O and significantly improves performance for joins involving small lookup datasets.\n\nIn the provided code:\n\n- \n`df1` is joined with `df2` using `broadcast(df2)`\n\n- \nThe result of that join is then joined with `df3` using `broadcast(df3)`\n\nSpark allows multiple broadcast joins within the same query plan. Each broadcast hint instructs Spark to replicate the specified DataFrame to executors before performing the join.\n\nExecution flow:\n\n- \nSpark broadcasts `df2` to executors and performs the first inner join between `df1` and `df2`.\n\n- \nThe resulting DataFrame is then joined with `df3`.\n\n- \nBecause `df3` is also wrapped with `broadcast()`, Spark performs another broadcast join.\n\nSince all three DataFrames contain a row with `id = 1`, the final result will contain one row combining all columns:\n\n```\nid | value | description | details\n1  | A     | Desc1       | Details1\n```\n\nBroadcast joins can be applied multiple times in a query when joining several small lookup tables.",
+  "D. The code will throw an error because the broadcast function is used improperly; df2 and df3 must be broadcast separately before executing the joins.\nThis is incorrect because `broadcast()` is designed to be used directly within the join statement as a join hint. There is no requirement to pre-broadcast a DataFrame before using it in a join."
+ ],
+ "references": [
+  "https://spark.apache.org/docs/latest/sql-performance-tuning.html#broadcast-hint-for-sql-queries"
+ ],
+ "images": [],
+ "revision": null,
+ "validation": "設問・全選択肢を静的確認。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "データエンジニアが、複数のDataFrameを結合するSparkジョブを開発しています。複数の結合を行う次のコードを考えてください。\n\n```\ndata1 = [Row(id=1, value=\"A\")]\ndf1 = spark.createDataFrame(data1)\n \ndata2 = [Row(id=1, description=\"Desc1\")]\ndf2 = spark.createDataFrame(data2)\n \ndata3 = [Row(id=1, details=\"Details1\")]\ndf3 = spark.createDataFrame(data3)\n \njoined_df = df1.join(broadcast(df2), df1.id == df2.id, \"inner\") \\\n .join(broadcast(df3), df2.id == df3.id, \"inner\")\n```\n\nこのコードを実行すると、どのような結果になりますか。",
+  "options": [
+   "Sparkでは1つのクエリでブロードキャスト結合を1回しか使用できないため、コードは失敗する。",
+   "2回目の結合条件df2.id == df3.idが誤っており、df1.id == df3.idにする必要があるため、コードは失敗する。",
+   "コードは正常に実行され、最初にdf1とdf2を結合し、次にその結果とdf3を結合する、2回のブロードキャスト結合を行う。",
+   "broadcast関数の使い方が不適切なためエラーになる。結合前にdf2とdf3をそれぞれ別にブロードキャストする必要がある。"
+  ],
+  "explanation": "broadcast joinは複数つなげられます。最初の結果にはdf2の列参照も含まれるため、提示された2回目の結合条件を使えます。",
+  "reasons": [
+   "broadcast joinを1回に制限するルールはありません。",
+   "この例ではdf2.idも最初の結合結果に含まれ、条件に使えます。",
+   "それぞれの小さい側にbroadcastのヒントを付けています。",
+   "joinの引数内でbroadcast(df)を使う書き方が有効です。"
+  ]
+ }
+}

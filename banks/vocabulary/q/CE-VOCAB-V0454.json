@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nassociate",
+ "stem_ja": "「associate」の意味として最も適切なものを選んでください。",
+ "options": [
+  "関連付ける・関連する・アソシエイト",
+  "検証する・妥当性確認",
+  "場所を特定する・所在・場所",
+  "照合して整合させる・突き合わせ"
+ ],
+ "options_ja": [
+  "関連付ける・関連する・アソシエイト",
+  "検証する・妥当性確認",
+  "場所を特定する・所在・場所",
+  "照合して整合させる・突き合わせ"
+ ],
+ "explanation_ja": "associate ＝ 関連付ける・関連する・アソシエイト。",
+ "distractors_ja": [
+  "正解。associate は「関連付ける・関連する・アソシエイト」です。",
+  "これは validate の意味です。associate は「関連付ける・関連する・アソシエイト」です。",
+  "これは locate の意味です。associate は「関連付ける・関連する・アソシエイト」です。",
+  "これは reconciliation の意味です。associate は「関連付ける・関連する・アソシエイト」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

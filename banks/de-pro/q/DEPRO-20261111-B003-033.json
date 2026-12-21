@@ -1,0 +1,32 @@
+{
+ "stem": "A Spark job is running longer than expected. In the Spark UI, the minimum and median task durations for a stage are almost identical, but the maximum task duration is approximately 100 times greater than the minimum.\n\nWhat is the most likely cause?",
+ "options": [
+  "A. Tasks are being queued because of an incorrectly configured thread pool.",
+  "B. Data is spilling because attached disk storage is insufficient.",
+  "C. Some worker nodes have higher network latency because they are in different regions from the source.",
+  "D. Data skew has assigned substantially more data to a small number of Spark partitions."
+ ],
+ "stem_ja": "Sparkジョブの実行時間が予想より長くなっています。Spark UIで、あるステージのタスク時間の最小値と中央値はほぼ同じですが、最大値は最小値の約100倍です。\n\n最も可能性の高い原因は何ですか。",
+ "options_ja": [
+  "スレッドプールの設定が誤っているため、タスクがキューで待っている。",
+  "接続したディスク容量が不足しているため、データがスピルしている。",
+  "一部のワーカーノードがソースと異なるリージョンにあり、ネットワーク遅延が大きい。",
+  "データスキューにより、一部のSparkパーティションへ大幅に多くのデータが割り当てられている。"
+ ],
+ "explanation_ja": "大半のタスクは同じ程度で終わるのに、ごく一部だけが極端に遅いという分布はスキューの典型です。データ量が偏ったパーティションを処理するタスクが長くかかり、ステージ全体がその終了を待ちます。全体が一様に遅い場合とは診断が違います。「中央値は短い、最大だけ長い」なら、まず偏りを疑います。",
+ "distractors_ja": [
+  "主に少数タスクの実行時間だけが極端に長い状況を、スレッドプールだけでは最もよく説明できません。",
+  "スピルはメモリ圧迫で生じます。ディスク不足を原因としてこの時間分布を説明するのは不適切です。",
+  "異なるリージョンへのワーカー配置を示す情報はなく、提示された分布はスキューをより直接的に示します。",
+  "一部パーティションのデータ過多が少数の長時間タスクを生み、観察した時間分布に合います。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/optimizations/spark-ui-guide/long-spark-stage-page",
+ "references": [
+  "https://docs.databricks.com/aws/en/optimizations/spark-ui-guide/long-spark-stage-page",
+  "https://docs.databricks.com/aws/en/optimizations/spark-ui-guide/",
+  "https://docs.databricks.com/aws/en/optimizations/spark-ui-guide/long-spark-stage",
+  "https://docs.databricks.com/aws/en/optimizations/spark-ui-guide/long-spark-stage-io"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

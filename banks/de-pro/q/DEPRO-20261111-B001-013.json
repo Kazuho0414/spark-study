@@ -1,0 +1,36 @@
+{
+ "stem": "A nightly ingestion job appends newly available product reviews to the append-only Delta table reviews_raw. Reviews can arrive late because moderator approval might occur well after the original review_timestamp.\n\nThe next pipeline stage must incrementally deduplicate, validate, enrich, and propagate only records that have not been processed previously. Which solution minimizes compute consumption?",
+ "options": [
+  "A. Perform a batch read of the entire reviews_raw table and execute an insert-only MERGE using user_id, review_id, product_id, and review_timestamp.",
+  "B. Read reviews_raw with Structured Streaming, maintain a persistent checkpoint, and use Trigger.AvailableNow for each scheduled incremental run.",
+  "C. Compare the latest Delta table version with only the immediately preceding version and propagate the calculated difference.",
+  "D. Read reviews_raw, filter for records whose review_timestamp occurred within the last 48 hours, and append those records.",
+  "E. Reprocess all records in reviews_raw and overwrite the fully processed target table every night."
+ ],
+ "stem_ja": "夜間の取り込みジョブが、新たに利用可能になった商品レビューを追記専用Deltaテーブルreviews_rawへ追加します。モデレーターの承認が元のreview_timestampより大幅に遅れることがあるため、レビューは遅れて到着する可能性があります。\n\n次のパイプライン段階では、未処理のレコードだけを増分で重複除去・検証・エンリッチメントし、下流へ渡す必要があります。コンピュートの使用量を最小限にする方法はどれですか。",
+ "options_ja": [
+  "reviews_raw全体をバッチ読み取りし、user_id、review_id、product_id、review_timestampを使う挿入専用MERGEを実行する。",
+  "構造化ストリーミングでreviews_rawを読み取り、永続的なチェックポイントを保持し、スケジュールされた各増分実行にTrigger.AvailableNowを使用する。",
+  "最新のDeltaテーブルバージョンと直前の1バージョンだけを比較し、算出した差分を下流へ渡す。",
+  "reviews_rawを読み取り、review_timestampが直近48時間以内のレコードに絞って追記する。",
+  "毎晩reviews_rawの全レコードを再処理し、処理済みの出力先テーブル全体を上書きする。"
+ ],
+ "explanation_ja": "チェックポイントで「どこまで読んだか」を保持し、AvailableNowで実行開始時点の未処理分を処理して停止します。到着が遅いレビューも、新しく到着したデータとして拾えます。イベント時刻の48時間フィルターでは古いレビューを取りこぼす点が重要です。",
+ "distractors_ja": [
+  "全体を毎回読むため、未処理分だけを読む方法より計算量が増えます。",
+  "到着済みの未処理分だけを処理し、終わったら停止する構成です。",
+  "前回実行から複数バージョン進んでいた場合の変更を取りこぼします。",
+  "承認が遅い古いレビューは、48時間の条件から外れてしまいます。",
+  "全件再処理は、計算量を最小限にする条件に合いません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/delta/merge",
+ "references": [
+  "https://docs.databricks.com/aws/en/delta/merge",
+  "https://docs.databricks.com/aws/en/delta/history",
+  "https://docs.databricks.com/aws/en/delta/delta-change-data-feed",
+  "https://docs.databricks.com/aws/en/structured-streaming/triggers",
+  "https://docs.databricks.com/aws/en/structured-streaming/delta-lake"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

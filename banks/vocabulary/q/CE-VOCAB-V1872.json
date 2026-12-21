@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nsuccess rate",
+ "stem_ja": "「success rate」の意味として最も適切なものを選んでください。",
+ "options": [
+  "成功率",
+  "割合・百分率",
+  "率・レート",
+  "パーセントポイント・割合同士の差"
+ ],
+ "options_ja": [
+  "成功率",
+  "割合・百分率",
+  "率・レート",
+  "パーセントポイント・割合同士の差"
+ ],
+ "explanation_ja": "success rate ＝ 成功率。\nnetは控除後、grossは控除前。割合・差額・合計も区別する。",
+ "distractors_ja": [
+  "正解。success rate は「成功率」です。",
+  "これは percentage の意味です。success rate は「成功率」です。",
+  "これは rate の意味です。success rate は「成功率」です。",
+  "これは percentage-point の意味です。success rate は「成功率」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

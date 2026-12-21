@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nsaas-generated",
+ "stem_ja": "「saas-generated」の意味として最も適切なものを選んでください。",
+ "options": [
+  "エンドポイント・呼び出し先",
+  "追加情報で拡張された・補強された",
+  "Genieを基盤・手段として使う",
+  "SaaSサービスで生成された"
+ ],
+ "options_ja": [
+  "エンドポイント・呼び出し先",
+  "追加情報で拡張された・補強された",
+  "Genieを基盤・手段として使う",
+  "SaaSサービスで生成された"
+ ],
+ "explanation_ja": "saas-generated ＝ SaaSサービスで生成された。\nderive/inferは導く、extractは取り出す、generateは作る。",
+ "distractors_ja": [
+  "これは endpoint の意味です。saas-generated は「SaaSサービスで生成された」です。",
+  "これは augmented の意味です。saas-generated は「SaaSサービスで生成された」です。",
+  "これは genie-based の意味です。saas-generated は「SaaSサービスで生成された」です。",
+  "正解。saas-generated は「SaaSサービスで生成された」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

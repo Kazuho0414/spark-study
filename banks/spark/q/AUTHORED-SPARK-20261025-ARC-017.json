@@ -1,0 +1,47 @@
+{
+ "stem": "An engineer sees two executor process identifiers on a single worker machine. Both executors belong to the same application, and the cluster manager has allocated enough CPU and memory for both. Which conclusion is valid?",
+ "options": [
+  "This can be valid: a worker is a machine that can host executor processes, and an executor is not the same thing as a worker node.",
+  "Spark must merge the two executor heaps into a single shared JVM heap.",
+  "Both process identifiers must refer to the driver.",
+  "The application must be in local mode because a worker can never host multiple executors."
+ ],
+ "stem_ja": "An engineer sees two executor process identifiers on a single worker machine. Both executors belong to the same application, and the cluster manager has allocated enough CPU and memory for both. Which conclusion is valid?",
+ "options_ja": [
+  "This can be valid: a worker is a machine that can host executor processes, and an executor is not the same thing as a worker node.",
+  "Spark must merge the two executor heaps into a single shared JVM heap.",
+  "Both process identifiers must refer to the driver.",
+  "The application must be in local mode because a worker can never host multiple executors."
+ ],
+ "explanation_ja": "workerはcodeを実行できるnode、executorはapplication用に起動するprocess。適切なresourceと設定があれば同一worker上の複数executorは成立する。",
+ "distractors_ja": [
+  "正答。nodeとprocessを区別する。",
+  "独立JVM processのheapが自動的に一つになるわけではない。",
+  "executor IDがdriver process IDを表すわけではない。",
+  "複数executorが同じworkerにあることはlocal modeの証拠ではない。"
+ ],
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/cluster-overview.html#glossary",
+  "https://spark.apache.org/docs/3.5.6/job-scheduling.html#scheduling-across-applications"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/cluster-overview.html#glossary",
+ "validation": "公式文書と選択肢の整合性を確認。実行未検証。",
+ "revision": null,
+ "images": [],
+ "feedback_ja": {
+  "stem": "エンジニアは、1台のWorkerマシン上で2つのExecutorプロセスの識別子を確認しました。どちらも同じアプリケーションに属し、クラスターマネージャーは両方に十分なCPUとメモリを割り当てています。妥当な結論はどれですか？",
+  "options": [
+   "これは有効な構成になり得る。WorkerはExecutorプロセスを配置できるマシンであり、ExecutorとWorkerノードは同じものではない。",
+   "Sparkは2つのExecutorのヒープを、1つの共有JVMヒープに統合しなければならない。",
+   "両方のプロセス識別子が、必ずDriverを指している。",
+   "Workerには複数のExecutorを配置できないため、このアプリケーションは必ずローカルモードである。"
+  ],
+  "explanation": "ワーカーは処理を動かすマシン、エグゼキューターはアプリケーション用のプロセスです。資源と設定が許せば、同じワーカーに複数のエグゼキューターを配置できます。",
+  "reasons": [
+   "nodeとプロセスを区別する。",
+   "独立JVM プロセスのheapが自動的に一つになるわけではない。",
+   "エグゼキューター IDがドライバー プロセス IDを表すわけではない。",
+   "複数エグゼキューターが同じワーカーにあることはlocal modeの証拠ではない。"
+  ]
+ }
+}

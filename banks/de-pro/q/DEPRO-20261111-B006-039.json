@@ -1,0 +1,32 @@
+{
+ "stem": "A data organization uses Delta Sharing from a Unity Catalog-enabled workspace. Large Delta tables are shared with an internal partner through Databricks-to-Databricks sharing, while selected reports are shared with an external, non-Databricks client through Databricks-to-Open sharing.\n\nWhich statement identifies a limitation of Databricks-to-Open sharing?",
+ "options": [
+  "A. Delta Sharing supports only legacy Hive metastore tables and cannot share objects governed by Unity Catalog.",
+  "B. Databricks-to-Databricks recipients must periodically ingest shared data using `COPY INTO` to receive provider updates.",
+  "C. Recipients can modify the provider’s source data when they have `SELECT` access to a shared table.",
+  "D. Databricks-to-Open sharing cannot share Unity Catalog volumes, registered models, or Databricks notebooks; these asset types require Databricks-to-Databricks sharing."
+ ],
+ "stem_ja": "データ組織は、Unity Catalog有効ワークスペースからDelta Sharingを利用しています。大きなDeltaテーブルはDatabricks-to-Databricks共有で内部パートナーへ、選択したレポートはDatabricks-to-Open共有でDatabricksを使わない外部クライアントへ渡しています。\n\nDatabricks-to-Open共有の制限を示す記述はどれですか。",
+ "options_ja": [
+  "Delta Sharingは旧Hiveメタストアのテーブルだけに対応し、Unity Catalogのオブジェクトを共有できない。",
+  "Databricks-to-Databricks受信者は、更新を得るためCOPY INTOで定期的にデータを取り込む必要がある。",
+  "共有テーブルのSELECT権限があれば、受信者は提供側の元データを変更できる。",
+  "Databricks-to-OpenではUnity Catalogボリューム、登録済みモデル、Databricksノートブックを共有できず、これらにはDatabricks-to-Databricks共有が必要である。"
+ ],
+ "explanation_ja": "オープン共有はDatabricks外からのデータアクセスを可能にしますが、Databricks固有の全アセットを扱えるわけではありません。ボリューム、登録モデル、ノートブックはDatabricks間共有の対応範囲です。共有参照は読取りであり、受信者が提供元を更新する権限ではありません。",
+ "distractors_ja": [
+  "Unity Catalogの統制された共有に対応しており、Hiveメタストアだけという説明は逆です。",
+  "共有参照で提供データを読めるため、更新を得るための定期COPY INTOは必須ではありません。",
+  "SELECTは読取りであり、提供側のソースを変更する権限を与えません。",
+  "アセット種別によって対応する共有方式が異なるという制限を正しく述べています。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/opensharing",
+ "references": [
+  "https://docs.databricks.com/aws/en/opensharing",
+  "https://docs.databricks.com/aws/en/opensharing/create-share",
+  "https://docs.databricks.com/aws/en/opensharing/read-data-databricks",
+  "https://docs.databricks.com/aws/en/opensharing/read-data-open"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

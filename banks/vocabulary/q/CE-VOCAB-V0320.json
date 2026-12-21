@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\ninfer",
+ "stem_ja": "「infer」の意味として最も適切なものを選んでください。",
+ "options": [
+  "問い合わせ・クエリ・照会可能な",
+  "推論する・推測・モデルの推論実行",
+  "照会・キーによる検索",
+  "指示する・指示"
+ ],
+ "options_ja": [
+  "問い合わせ・クエリ・照会可能な",
+  "推論する・推測・モデルの推論実行",
+  "照会・キーによる検索",
+  "指示する・指示"
+ ],
+ "explanation_ja": "infer ＝ 推論する・推測・モデルの推論実行。\nquery/lookupは照会、inferenceは推論実行、reasoningは判断過程。",
+ "distractors_ja": [
+  "これは query の意味です。infer は「推論する・推測・モデルの推論実行」です。",
+  "正解。infer は「推論する・推測・モデルの推論実行」です。",
+  "これは lookup の意味です。infer は「推論する・推測・モデルの推論実行」です。",
+  "これは instruct の意味です。infer は「推論する・推測・モデルの推論実行」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

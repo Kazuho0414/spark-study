@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nspan-level",
+ "stem_ja": "「span-level」の意味として最も適切なものを選んでください。",
+ "options": [
+  "ページ単位の",
+  "状態情報の単位での",
+  "スキーマ単位の",
+  "実行トレース中の個々の処理単位での"
+ ],
+ "options_ja": [
+  "ページ単位の",
+  "状態情報の単位での",
+  "スキーマ単位の",
+  "実行トレース中の個々の処理単位での"
+ ],
+ "explanation_ja": "span-level ＝ 実行トレース中の個々の処理単位での。\nrun・call・span・traceは実行の粒度が違う。1依頼に複数回のモデル呼出しがある。",
+ "distractors_ja": [
+  "これは page-level の意味です。span-level は「実行トレース中の個々の処理単位での」です。",
+  "これは state-level の意味です。span-level は「実行トレース中の個々の処理単位での」です。",
+  "これは schema-level の意味です。span-level は「実行トレース中の個々の処理単位での」です。",
+  "正解。span-level は「実行トレース中の個々の処理単位での」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

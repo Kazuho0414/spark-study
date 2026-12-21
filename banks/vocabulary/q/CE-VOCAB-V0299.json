@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nshare",
+ "stem_ja": "「share」の意味として最も適切なものを選んでください。",
+ "options": [
+  "分離する・別々の・別々に",
+  "提供する・配信する・サービス",
+  "変更する・変更",
+  "共有する・共有された"
+ ],
+ "options_ja": [
+  "分離する・別々の・別々に",
+  "提供する・配信する・サービス",
+  "変更する・変更",
+  "共有する・共有された"
+ ],
+ "explanation_ja": "share ＝ 共有する・共有された。",
+ "distractors_ja": [
+  "これは separate の意味です。share は「共有する・共有された」です。",
+  "これは serve の意味です。share は「共有する・共有された」です。",
+  "これは change の意味です。share は「共有する・共有された」です。",
+  "正解。share は「共有する・共有された」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

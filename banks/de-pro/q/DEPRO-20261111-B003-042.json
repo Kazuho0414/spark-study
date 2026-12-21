@@ -1,0 +1,32 @@
+{
+ "stem": "A retail dashboard presents prior-day sales and historical totals and averages calculated from the validated Delta table `products_per_order`. Although the source receives near-real-time updates, analysts require the dashboard metrics to be refreshed only once per day.\n\nThe dashboard is queried interactively by many users and must provide fast responses while controlling compute costs. Which architecture best meets these requirements?",
+ "options": [
+  "A. Run a nightly batch job that calculates the metrics, saves them in a summary table, and overwrites that table during each refresh.",
+  "B. Run a continuous Structured Streaming pipeline that supplies live results directly from `products_per_order`.",
+  "C. Create a standard view over `products_per_order` and have the dashboard query the view.",
+  "D. Use the Databricks disk cache to cache `products_per_order` and recalculate the dashboard metrics with each query."
+ ],
+ "stem_ja": "小売ダッシュボードが、検証済みDeltaテーブルproducts_per_orderから、前日の売上と過去分の合計・平均を表示します。ソースはほぼリアルタイムで更新されますが、アナリストが必要とするダッシュボード指標の更新は1日1回だけです。\n\n多くのユーザーが対話的に参照するため、コンピュート費用を抑えながら高速に応答する必要があります。最も適切な構成はどれですか。",
+ "options_ja": [
+  "夜間バッチジョブで指標を計算してサマリーテーブルへ保存し、各更新時にそのテーブルを上書きする。",
+  "products_per_orderからライブの結果を直接提供する継続的な構造化ストリーミングを実行する。",
+  "products_per_order上に標準ビューを作り、そのビューをダッシュボードからクエリする。",
+  "Databricksのディスクキャッシュへproducts_per_orderを保持し、クエリごとに指標を再計算する。"
+ ],
+ "explanation_ja": "更新頻度はソースの速さではなく、利用者の鮮度要件に合わせます。1日1回でよければ、夜間に集計結果を保存して多数の参照で再利用する方が、各クエリで同じ集計を繰り返すより効率的です。ストリーミングの継続計算も不要です。「日次の鮮度、多数の参照」なら「日次に事前集計して保存」が判断の軸になります。",
+ "distractors_ja": [
+  "必要な頻度だけ計算し、保存した小さな集計結果を繰り返し参照するため、鮮度・応答・費用を両立します。",
+  "日次だけでよい要件に対して計算頻度が過剰で、継続実行の費用が増えます。",
+  "標準ビューは結果を保存しません。参照のたびに重い集計を評価する可能性があります。",
+  "読取りキャッシュは役立ちますが、毎回の集計計算をなくすサマリーテーブルの方が要件に直接合います。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/jobs/triggers",
+ "references": [
+  "https://docs.databricks.com/aws/en/jobs/triggers",
+  "https://docs.databricks.com/aws/en/data-engineering/tables-views",
+  "https://docs.databricks.com/aws/en/structured-streaming/concepts",
+  "https://docs.databricks.com/aws/en/optimizations/disk-cache"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

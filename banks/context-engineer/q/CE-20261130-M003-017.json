@@ -1,0 +1,31 @@
+{
+ "stem": "A bank's card-dispute agent calls four tools in sequence and must check each result against card-network rules before choosing the next call. With thinking only before the first call, it misreads later results.\n\nWhich reasoning setup fits?",
+ "options": [
+  "Standard mode, with the card-network rules repeated in the system prompt ahead of each tool call.",
+  "Extended thinking that alternates with tool calls, so the model reasons over each new result first.",
+  "A larger thinking budget for the single block before the first call, so the plan covers every result.",
+  "Reduced thinking on every call, so that each tool result is handled faster and with fewer tokens."
+ ],
+ "source_explanation": "In a sequential tool chain, the hard part comes after each tool returns: the model has to judge the result before choosing the next call.\n\nExtended thinking that can alternate with tool use gives it a reasoning step at each of those points, while thinking only once up front cannot see results that do not exist yet.\n\nIn practice: for policy-heavy, multi-step tool chains, let the model reason between calls rather than only before the first.\n\nResources:\n• [Anthropic Engineering — The \"think\" tool: Enabling Claude to stop and think in complex tool use situations](https://www.anthropic.com/engineering/claude-think-tool)\n• [Anthropic Engineering — Introducing Claude 4](https://www.anthropic.com/news/claude-4)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://www.anthropic.com/engineering/claude-think-tool",
+  "https://www.anthropic.com/news/claude-4"
+ ],
+ "stem_ja": "銀行のカード利用異議申し立てエージェントは、4つのツールを順番に呼び出します。次の呼び出しを選ぶ前に、各結果をカードネットワークの規則と照合する必要があります。最初の呼び出しの前だけに思考する構成では、その後の結果を読み違えます。\n\n適した推論設定はどれですか。",
+ "options_ja": [
+  "標準モードを使い、各ツール呼び出しの前にシステムプロンプトでカードネットワークの規則を繰り返します。",
+  "ツール呼び出しと交互に拡張思考を行い、それぞれの新しい結果について先に推論します。",
+  "最初の呼び出し前の1回の思考ブロックに、より大きな思考予算を割り当て、あらゆる結果を計画に含めます。",
+  "すべての呼び出しで思考を減らし、各ツール結果を短い時間と少ないトークンで処理します。"
+ ],
+ "explanation_ja": "次の行動が新しいツール結果に依存するため、最初に長く考えるだけでは不十分です。対応モデルで、思考とツール呼び出しを交互に行えば、結果を規則と照合してから次の呼び出しを選べます。「未知の結果を最初から予測」するより、「結果を得てから再評価」する構成が適します。",
+ "distractors_ja": [
+  "規則を繰り返しても、新しく得た結果について推論する段階を設ける対策にはなりません。",
+  "新しい結果を受け取った後に判断を更新でき、逐次的な規則照合に適します。",
+  "まだ得ていない結果をすべて見通せるとは限らず、途中の再評価を置き換えられません。",
+  "速度は重視できますが、結果の読み違いを直すための推論をさらに減らしてしまいます。"
+ ],
+ "validation": "提供されたMock Exam 3 問17。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

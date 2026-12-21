@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\ncapture",
+ "stem_ja": "「capture」の意味として最も適切なものを選んでください。",
+ "options": [
+  "取得して記録する・捉える",
+  "情報を保持・再取得できるかの検証",
+  "検索・分析対象の文書集合",
+  "ベクトル・数値表現"
+ ],
+ "options_ja": [
+  "取得して記録する・捉える",
+  "情報を保持・再取得できるかの検証",
+  "検索・分析対象の文書集合",
+  "ベクトル・数値表現"
+ ],
+ "explanation_ja": "capture ＝ 取得して記録する・捉える。",
+ "distractors_ja": [
+  "正解。capture は「取得して記録する・捉える」です。",
+  "これは recall-testing の意味です。capture は「取得して記録する・捉える」です。",
+  "これは corpus の意味です。capture は「取得して記録する・捉える」です。",
+  "これは vector の意味です。capture は「取得して記録する・捉える」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

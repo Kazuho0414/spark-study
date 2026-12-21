@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nproduce",
+ "stem_ja": "「produce」の意味として最も適切なものを選んでください。",
+ "options": [
+  "生成する・作り出す・本番運用",
+  "減らす・削減する",
+  "振り分ける・経路・ルーティング",
+  "提供する・与える"
+ ],
+ "options_ja": [
+  "生成する・作り出す・本番運用",
+  "減らす・削減する",
+  "振り分ける・経路・ルーティング",
+  "提供する・与える"
+ ],
+ "explanation_ja": "produce ＝ 生成する・作り出す・本番運用。",
+ "distractors_ja": [
+  "正解。produce は「生成する・作り出す・本番運用」です。",
+  "これは reduce の意味です。produce は「生成する・作り出す・本番運用」です。",
+  "これは route の意味です。produce は「生成する・作り出す・本番運用」です。",
+  "これは provide の意味です。produce は「生成する・作り出す・本番運用」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

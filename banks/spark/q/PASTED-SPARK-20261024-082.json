@@ -1,0 +1,47 @@
+{
+ "stem": "A data analyst is working with `sensor_df`. This DataFrame contains two columns: `record_datetime`, which is a timestamp column, and `record`, which is an array column.\n\nWhich code fragment returns a DataFrame that expands the `record` array so that each array element becomes a separate row, and the fields inside each array element are selected as separate columns?",
+ "options": [
+  "A.\n\n```\nexploded_df = sensor_df.withColumn(\"record_exploded\", explode(\"record\"))\n \nexploded_df = exploded_df.select(\n    \"record_datetime\",\n    \"sensor_id\",\n    \"status\",\n    \"health\"\n)\n```",
+  "B.\n\n```\nexploded_df = sensor_df.withColumn(\"record_exploded\", col(\"record\"))\n \nexploded_df = exploded_df.select(\n    \"record_datetime\",\n    \"record_exploded.sensor_id\",\n    \"record_exploded.status\",\n    \"record_exploded.health\"\n)\n```",
+  "C.\n\n```\nexploded_df = sensor_df.withColumn(\"record_exploded\", explode(\"record\"))\n \nexploded_df = exploded_df.select(\n    \"record_datetime\",\n    \"record_exploded.sensor_id\",\n    \"record_exploded.status\",\n    \"record_exploded.health\"\n)\n```",
+  "D.\n\n```\nexploded_df = sensor_df.withColumn(\"record_exploded\", explode(\"record\"))\n \nexploded_df = exploded_df.select(\n    \"record_datetime\",\n    \"record_exploded\"\n)\n```"
+ ],
+ "explanation_ja": "explodeしたstruct列のフィールドをrecord_exploded.xxxとして選択する。",
+ "distractors_ja": [
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.functions.explode.html",
+ "source_explanation": "Correct answer: C\n\nThe correct code fragment is:\n\n```\nexploded_df = sensor_df.withColumn(\"record_exploded\", explode(\"record\"))\n \nexploded_df = exploded_df.select(\n    \"record_datetime\",\n    \"record_exploded.sensor_id\",\n    \"record_exploded.status\",\n    \"record_exploded.health\"\n)\n```\n\nOption C is correct because `explode(\"record\")` converts each element of the `record` array into a separate row. Since each array element appears to be a structured value containing fields such as `sensor_id`, `status`, and `health`, those fields can then be selected using dot notation, such as `record_exploded.sensor_id`. The Spark documentation explains that `explode()` returns a new row for each element in an array or map, and the DataFrame `select()` method is used to project columns from a DataFrame. Documentation: [PySpark explode function](https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.functions.explode.html), [PySpark DataFrame.select](https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.select.html)\n\nWhy the other options are not the best choice\n\nOption A is incorrect because it uses `explode(\"record\")`, but then tries to select `\"sensor_id\"`, `\"status\"`, and `\"health\"` directly. These fields are not top-level columns in the DataFrame. After exploding, they are nested inside the new `record_exploded` column, so they must be referenced as `\"record_exploded.sensor_id\"`, `\"record_exploded.status\"`, and `\"record_exploded.health\"`.\n\nOption B is incorrect because it uses `col(\"record\")` instead of `explode(\"record\")`. This does not expand the array into separate rows. It only copies or references the original array column as `record_exploded`, so each array element will not become a separate row.\n\nOption D is incorrect because it explodes the array but selects the whole `record_exploded` struct instead of selecting the individual fields as separate columns. The question specifically asks for the fields inside each array element to be selected as separate columns.\n\nNeed-to-know foundational concept\n\nIn Spark, use:\n\n```\nexplode(array_column)\n```\n\nwhen each array element must become a separate row.\n\nUse dot notation:\n\n```\n\"struct_column.field_name\"\n```\n\nwhen selecting fields from a struct column.\n\nSo the standard pattern is:\n\n```\ndf.withColumn(\"exploded_col\", explode(\"array_col\")) \\\n  .select(\"other_col\", \"exploded_col.field1\", \"exploded_col.field2\")\n```\n\nThat is why C is the correct answer.",
+ "source_option_explanations": [
+  "Option A is incorrect because it uses `explode(\"record\")`, but then tries to select `\"sensor_id\"`, `\"status\"`, and `\"health\"` directly. These fields are not top-level columns in the DataFrame. After exploding, they are nested inside the new `record_exploded` column, so they must be referenced as `\"record_exploded.sensor_id\"`, `\"record_exploded.status\"`, and `\"record_exploded.health\"`.",
+  "Option B is incorrect because it uses `col(\"record\")` instead of `explode(\"record\")`. This does not expand the array into separate rows. It only copies or references the original array column as `record_exploded`, so each array element will not become a separate row.",
+  "Correct answer: C\n\nThe correct code fragment is:\n\n```\nexploded_df = sensor_df.withColumn(\"record_exploded\", explode(\"record\"))\n \nexploded_df = exploded_df.select(\n    \"record_datetime\",\n    \"record_exploded.sensor_id\",\n    \"record_exploded.status\",\n    \"record_exploded.health\"\n)\n```\n\nOption C is correct because `explode(\"record\")` converts each element of the `record` array into a separate row. Since each array element appears to be a structured value containing fields such as `sensor_id`, `status`, and `health`, those fields can then be selected using dot notation, such as `record_exploded.sensor_id`. The Spark documentation explains that `explode()` returns a new row for each element in an array or map, and the DataFrame `select()` method is used to project columns from a DataFrame. Documentation: [PySpark explode function](https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.functions.explode.html), [PySpark DataFrame.select](https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.select.html)",
+  "Option D is incorrect because it explodes the array but selects the whole `record_exploded` struct instead of selecting the individual fields as separate columns. The question specifically asks for the fields inside each array element to be selected as separate columns."
+ ],
+ "references": [
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.functions.explode.html",
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.select.html"
+ ],
+ "images": [],
+ "revision": null,
+ "validation": "設問・全選択肢を静的確認。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "データアナリストは`sensor_df`を扱っています。このDataFrameには、タイムスタンプ列の`record_datetime`と、配列列の`record`という2つの列があります。\n\n`record`配列の各要素を別々の行に展開し、さらに各配列要素の中のフィールドを個別の列として選択したDataFrameを返すコードはどれですか？",
+  "options": [
+   "```\nexploded_df = sensor_df.withColumn(\"record_exploded\", explode(\"record\"))\n \nexploded_df = exploded_df.select(\n    \"record_datetime\",\n    \"sensor_id\",\n    \"status\",\n    \"health\"\n)\n```",
+   "```\nexploded_df = sensor_df.withColumn(\"record_exploded\", col(\"record\"))\n \nexploded_df = exploded_df.select(\n    \"record_datetime\",\n    \"record_exploded.sensor_id\",\n    \"record_exploded.status\",\n    \"record_exploded.health\"\n)\n```",
+   "```\nexploded_df = sensor_df.withColumn(\"record_exploded\", explode(\"record\"))\n \nexploded_df = exploded_df.select(\n    \"record_datetime\",\n    \"record_exploded.sensor_id\",\n    \"record_exploded.status\",\n    \"record_exploded.health\"\n)\n```",
+   "```\nexploded_df = sensor_df.withColumn(\"record_exploded\", explode(\"record\"))\n \nexploded_df = exploded_df.select(\n    \"record_datetime\",\n    \"record_exploded\"\n)\n```"
+  ],
+  "explanation": "配列を行へ展開するexplodeと、構造体からフィールドを取り出す操作を組み合わせます。フィールドは展開後の構造体列を経由して参照します。",
+  "reasons": [
+   "内部フィールドが自動で最上位列になるわけではありません。",
+   "配列の要素を行に展開していません。",
+   "配列の展開と構造体の列分解の両方を行います。",
+   "行には展開しますが、要求された個別の列には分解していません。"
+  ]
+ }
+}

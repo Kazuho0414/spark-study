@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nforward",
+ "stem_ja": "「forward」の意味として最も適切なものを選んでください。",
+ "options": [
+  "比較する・比較・比較可能な",
+  "先へ・転送する",
+  "予測・予測する",
+  "追加する・追加の"
+ ],
+ "options_ja": [
+  "比較する・比較・比較可能な",
+  "先へ・転送する",
+  "予測・予測する",
+  "追加する・追加の"
+ ],
+ "explanation_ja": "forward ＝ 先へ・転送する。\n処理順序・継続・依存する入力を取り違えない。",
+ "distractors_ja": [
+  "これは compare の意味です。forward は「先へ・転送する」です。",
+  "正解。forward は「先へ・転送する」です。",
+  "これは forecasts の意味です。forward は「先へ・転送する」です。",
+  "これは add の意味です。forward は「先へ・転送する」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

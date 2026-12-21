@@ -1,0 +1,26 @@
+{
+ "stem": "この語彙は何か？\ndocument-summarization",
+ "stem_ja": "「document-summarization」の意味として最も適切なものを選んでください。",
+ "options": [
+  "文書の逐語記録",
+  "版管理されたプロンプトの1つの版",
+  "文書の要約",
+  "要約をもう一度作り直すこと"
+ ],
+ "options_ja": [
+  "文書の逐語記録",
+  "版管理されたプロンプトの1つの版",
+  "文書の要約",
+  "要約をもう一度作り直すこと"
+ ],
+ "explanation_ja": "document-summarization ＝ 文書の要約。\nsourceは情報源、document/corpusは文書、indexは検索用構造。",
+ "distractors_ja": [
+  "元の「文書の要約」から対象・前後関係・条件などを変えた説明です。",
+  "これは prompt version の意味です。document-summarization は「文書の要約」です。",
+  "正解。document-summarization は「文書の要約」です。",
+  "これは re-summarizing の意味です。document-summarization は「文書の要約」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "retired": true
+}

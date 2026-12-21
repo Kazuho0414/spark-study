@@ -1,0 +1,31 @@
+{
+ "stem": "An e-commerce marketplace's order-support agent calls a Unity Catalog function, get_orders(seller_id), that returns every order row for a seller, often 4,000 rows with 30 columns, although the agent usually needs only the delayed orders from the last two days.\n\nThe context fills quickly and compaction already runs twice per session.\n\nWhich proactive change reduces context pressure most directly?",
+ "options": [
+  "Add date and status parameters to the function and return a capped, paged result with only the columns that the agent uses.",
+  "Lower the compaction threshold so the order rows are summarized earlier in the session, before they crowd out the instructions.",
+  "Instruct the agent in the system prompt to ignore order rows that are not delayed or not from the last two days.",
+  "Load all of the seller's orders when the session starts, so the agent stops calling the function many times."
+ ],
+ "source_explanation": "Tool result scoping is a proactive strategy: the tool returns only what the task needs, so the context never fills with rows the agent will not use. Filters such as date and status, a row limit and paging are the usual levers, and returning only the needed columns cuts tokens further.\n\nLowering the compaction threshold or telling the agent to ignore rows still pays for every row.\n\nIn practice: give any tool that can return large results filter parameters, sensible defaults and a cap.\n\nResources:\n• [Anthropic Engineering — Writing effective tools for AI agents—using AI agents](https://www.anthropic.com/engineering/writing-tools-for-agents)\n• [Databricks Docs — Create agent tools using Unity Catalog functions](https://docs.databricks.com/aws/en/agents/custom-agents/create-custom-tool)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://www.anthropic.com/engineering/writing-tools-for-agents",
+  "https://docs.databricks.com/aws/en/agents/custom-agents/create-custom-tool"
+ ],
+ "stem_ja": "ある電子商取引マーケットプレイスの注文サポートエージェントは、Unity Catalog関数 get_orders(seller_id) を呼ぶ。この関数は出品者の注文を全件返し、しばしば30列・4,000行になるが、エージェントが通常必要なのは直近2日間の遅延注文だけである。\n\nコンテキストはすぐに埋まり、既にセッション当たり二度のコンパクションが実行されている。\n\nコンテキスト負荷を最も直接減らす、事前の変更はどれか？",
+ "options_ja": [
+  "関数へ日付と状態のパラメーターを加え、エージェントが使う列だけを、上限とページングのある結果として返す。",
+  "注文行が指示を押し出す前に要約するよう、コンパクションのしきい値を下げる。",
+  "遅延していない行や直近2日間でない注文行を無視するよう、システムプロンプトで指示する。",
+  "何度も関数を呼ばずに済むよう、セッション開始時に出品者の注文を全件ロードする。"
+ ],
+ "explanation_ja": "不要な行を読み込んでから圧縮するより、最初から返さない設計が効く。直近2日・遅延という条件をツールへ渡し、必要列、件数上限、ページングを設ける。こうすれば4,000行を一度に入力する事態を防げる。大量取得の問題では、まず取得元での絞り込みと出力量制御を考える。",
+ "distractors_ja": [
+  "正解。不要な行と列を、モデルのコンテキストに入る前に除ける。",
+  "早く要約しても、不要な注文行を入力する費用は残る。",
+  "無視するよう指示しても、全行がコンテキストを占めることは変わらない。",
+  "全件の先読みは、必要のないデータを最初から大量に入力する。"
+ ],
+ "validation": "提供されたMock Exam 1 問2。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

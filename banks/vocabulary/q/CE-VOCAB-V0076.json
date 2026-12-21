@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nrequest",
+ "stem_ja": "「request」の意味として最も適切なものを選んでください。",
+ "options": [
+  "必要とする・必須条件",
+  "応答する・応答",
+  "報告書・報告する",
+  "依頼・リクエスト・要求する"
+ ],
+ "options_ja": [
+  "必要とする・必須条件",
+  "応答する・応答",
+  "報告書・報告する",
+  "依頼・リクエスト・要求する"
+ ],
+ "explanation_ja": "request ＝ 依頼・リクエスト・要求する。\nrequire＝必須条件、request＝依頼。要求の意味の違いを区別する。",
+ "distractors_ja": [
+  "これは require の意味です。request は「依頼・リクエスト・要求する」です。",
+  "これは respond の意味です。request は「依頼・リクエスト・要求する」です。",
+  "これは report の意味です。request は「依頼・リクエスト・要求する」です。",
+  "正解。request は「依頼・リクエスト・要求する」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

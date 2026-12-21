@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\ninspect",
+ "stem_ja": "「inspect」の意味として最も適切なものを選んでください。",
+ "options": [
+  "注入する・入力へ差し込む",
+  "一覧・列挙する",
+  "調べる・点検する・検査",
+  "同時に実行される・並行性"
+ ],
+ "options_ja": [
+  "注入する・入力へ差し込む",
+  "一覧・列挙する",
+  "調べる・点検する・検査",
+  "同時に実行される・並行性"
+ ],
+ "explanation_ja": "inspect ＝ 調べる・点検する・検査。",
+ "distractors_ja": [
+  "これは inject の意味です。inspect は「調べる・点検する・検査」です。",
+  "これは list の意味です。inspect は「調べる・点検する・検査」です。",
+  "正解。inspect は「調べる・点検する・検査」です。",
+  "これは concurrency の意味です。inspect は「調べる・点検する・検査」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

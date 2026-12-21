@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nevaluate",
+ "stem_ja": "「evaluate」の意味として最も適切なものを選んでください。",
+ "options": [
+  "指標・計測値",
+  "評価する・評価・評価処理",
+  "ほかの結果に依存せず行う評価",
+  "実験・評価実行のまとまり"
+ ],
+ "options_ja": [
+  "指標・計測値",
+  "評価する・評価・評価処理",
+  "ほかの結果に依存せず行う評価",
+  "実験・評価実行のまとまり"
+ ],
+ "explanation_ja": "evaluate ＝ 評価する・評価・評価処理。\nscoreは計算値、metricは測る尺度、evaluationは評価全体。",
+ "distractors_ja": [
+  "これは metric の意味です。evaluate は「評価する・評価・評価処理」です。",
+  "正解。evaluate は「評価する・評価・評価処理」です。",
+  "これは independent evaluation の意味です。evaluate は「評価する・評価・評価処理」です。",
+  "これは experiment の意味です。evaluate は「評価する・評価・評価処理」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

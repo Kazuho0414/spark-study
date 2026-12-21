@@ -1,0 +1,34 @@
+{
+ "stem": "A claims agent at a regional insurer runs the same prompt for every adjuster: \"Summarise last quarter's open claims in my territory and flag any over the reserve limit.\" The agent can query a governed claims table and call a Unity Catalog function that returns reserve limits by product.\n\nTraces show two errors: on 3 October it summarised July to September, although the insurer's fiscal year starts in February, so the quarter it wanted was May to July; and it summarised every territory because nothing told it who was asking.\n\nThe team does not want adjusters to rewrite the prompt.\n\nWhich two context elements should the agent receive with each request? Select TWO.",
+ "options": [
+  "The full table definitions of every schema in the claims catalog, so the agent can find any column the question might need.",
+  "The adjuster's past conversations with the agent, so it can infer the usual territory from earlier questions and answers.",
+  "Today's date with the insurer's fiscal calendar definition, so the agent can turn last quarter into the right date range.",
+  "Five worked examples of claims summaries from other territories, so the agent copies the expected output format and the flags.",
+  "The requesting adjuster's identity and territory, passed from the app, so the agent filters the claims to that territory."
+ ],
+ "source_explanation": "To scope a task, the agent needs the facts that turn vague words into exact parameters: \"last quarter\" needs today's date and the company's fiscal calendar, and \"my territory\" needs the identity of the person asking. Neither can be found by querying the data, so they belong in the context with each request.\n\nExtra schemas, history or examples add tokens without resolving either term.\n\nIn practice: list the relative words in a task (\"my\", \"last\", \"current\") and make sure the context carries what each one depends on.\n\nResources:\n• [Anthropic Engineering — Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)\n• [Databricks Docs — Authentication for agents](https://docs.databricks.com/aws/en/generative-ai/agent-framework/agent-authentication)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+  "https://docs.databricks.com/aws/en/generative-ai/agent-framework/agent-authentication"
+ ],
+ "stem_ja": "地方の保険会社の請求エージェントは、全査定担当者に同じ「私の担当地区の前四半期の未完了請求を要約し、準備金限度額を超えるものを示して」というプロンプトを使います。統制された請求テーブルの照会と、商品別の準備金限度額を返すUnity Catalog関数の呼び出しが可能です。\n\nトレースに2つの誤りがありました。10月3日に7～9月を要約しましたが、この会社の会計年度は2月始まりなので、対象は5～7月でした。また、誰の質問か分かる情報がなく、全地区を要約しました。\n\nチームは担当者にプロンプトを書き直してもらいたくありません。\n\n各依頼にどの2つのコンテキストを付けるべきですか？2つ選んでください。",
+ "options_ja": [
+  "必要な列を探せるよう、請求カタログにある全スキーマの完全なテーブル定義。",
+  "以前のやり取りから通常の担当地区を推測できるよう、担当者の過去の会話。",
+  "「前四半期」を正しい期間へ変換できるよう、今日の日付と会社の会計カレンダーの定義。",
+  "期待する形式と注意の付け方をまねできるよう、他地区の請求要約の完成例5件。",
+  "その地区で請求を絞れるよう、アプリから渡す依頼者の本人情報と担当地区。"
+ ],
+ "explanation_ja": "「前四半期」には基準日と会計カレンダー、「私の地区」には認証した利用者と担当範囲が必要です。相対表現を正確な検索条件へ変換できる情報をアプリから渡します。「私・前・現在」のような語を見たら、その意味を決める値が入力にあるか確認しましょう。追加の例や全スキーマでは解決しません。",
+ "distractors_ja": [
+  "大量のスキーマを追加しても、会計期間と質問者の地区は確定しません。",
+  "過去の会話から推測するより、アプリの確かな本人・担当情報を渡すべきです。",
+  "正解です。相対的な四半期を、会社の定義に合う日付範囲へ解決できます。",
+  "形式例は、質問の対象期間や担当地区を決める情報ではありません。",
+  "正解です。「私の担当地区」を確実なフィルター条件にできます。"
+ ],
+ "validation": "提供されたMock Exam 1 問18。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

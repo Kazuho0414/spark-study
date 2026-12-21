@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nfailure mode",
+ "stem_ja": "「failure mode」の意味として最も適切なものを選んでください。",
+ "options": [
+  "順序が前後した・順不同の",
+  "誤った情報が文脈に入り後続の判断を汚すこと",
+  "障害のパターン・失敗の起こり方",
+  "セッション内で保持する状態"
+ ],
+ "options_ja": [
+  "順序が前後した・順不同の",
+  "誤った情報が文脈に入り後続の判断を汚すこと",
+  "障害のパターン・失敗の起こり方",
+  "セッション内で保持する状態"
+ ],
+ "explanation_ja": "failure mode ＝ 障害のパターン・失敗の起こり方。\nerrorは誤り・エラー、failureはタスク失敗。評価の粒度を区別する。",
+ "distractors_ja": [
+  "これは out-of-order の意味です。failure mode は「障害のパターン・失敗の起こり方」です。",
+  "これは context poisoning の意味です。failure mode は「障害のパターン・失敗の起こり方」です。",
+  "正解。failure mode は「障害のパターン・失敗の起こり方」です。",
+  "これは session state の意味です。failure mode は「障害のパターン・失敗の起こり方」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

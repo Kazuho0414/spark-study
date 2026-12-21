@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nclause-specific",
+ "stem_ja": "「clause-specific」の意味として最も適切なものを選んでください。",
+ "options": [
+  "特定の条項に限定した",
+  "ユーザーIDで対象範囲を限定した",
+  "完了する・完全な・すべて含む",
+  "〜以内で・〜の範囲内で"
+ ],
+ "options_ja": [
+  "特定の条項に限定した",
+  "ユーザーIDで対象範囲を限定した",
+  "完了する・完全な・すべて含む",
+  "〜以内で・〜の範囲内で"
+ ],
+ "explanation_ja": "clause-specific ＝ 特定の条項に限定した。\n対象範囲・期間・処理時機・比較の条件を取り違えない。",
+ "distractors_ja": [
+  "正解。clause-specific は「特定の条項に限定した」です。",
+  "これは user-scoped の意味です。clause-specific は「特定の条項に限定した」です。",
+  "これは complete の意味です。clause-specific は「特定の条項に限定した」です。",
+  "これは within の意味です。clause-specific は「特定の条項に限定した」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

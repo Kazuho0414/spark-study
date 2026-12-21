@@ -1,0 +1,32 @@
+{
+ "stem": "A Databricks workspace was automatically enabled for Unity Catalog, and a workspace catalog with a `default` schema was provisioned.\n\nNew workspace users can create tables in the `default` schema, but they cannot query tables located in other schemas of the same workspace catalog.\n\nWhat explains this behavior?",
+ "options": [
+  "A. Privileges granted on a workspace catalog do not follow the standard Unity Catalog inheritance model.",
+  "B. Workspace users automatically receive `USE CATALOG` on the workspace catalog and a defined set of privileges only on its `default` schema.",
+  "C. Accessing tables in other schemas requires `BROWSE`, which is not automatically assigned to workspace users.",
+  "D. Workspace users automatically receive only `CREATE TABLE` on the `default` schema."
+ ],
+ "stem_ja": "DatabricksワークスペースでUnity Catalogが自動的に有効化され、defaultスキーマを含むワークスペースカタログが作成されました。\n\n新しい利用者はdefaultスキーマにテーブルを作れますが、同じカタログの別スキーマにあるテーブルをクエリできません。\n\nこの挙動の理由はどれですか。",
+ "options_ja": [
+  "ワークスペースカタログの権限は、通常のUnity Catalogの継承モデルに従わない。",
+  "利用者にはワークスペースカタログのUSE CATALOGと、defaultスキーマに限定された所定の権限が自動付与される。",
+  "他スキーマへのアクセスには、自動付与されていないBROWSEが必要だからである。",
+  "利用者にはdefaultスキーマのCREATE TABLEだけが自動付与される。"
+ ],
+ "explanation_ja": "自動有効化されたワークスペースの初期権限は、ワークスペースカタログとdefaultスキーマの利用を始めやすくするものです。defaultに権限があることは、隣の別スキーマにもSELECTがあることを意味しません。カタログ・スキーマの利用権限と、対象テーブルのデータ権限を区別します。",
+ "distractors_ja": [
+  "通常の権限継承を無効にする特別なモデルではなく、初期付与の範囲が限定されています。",
+  "自動付与がdefault中心であるため、別スキーマのテーブルには追加の権限が必要になります。",
+  "BROWSEは発見用であり、テーブルを読むためのSELECTや利用権限の代わりにはなりません。",
+  "CREATE TABLEだけではなく、カタログやスキーマの利用など所定の権限も付与されます。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/data-governance/unity-catalog/manage-privileges/ownership",
+ "references": [
+  "https://docs.databricks.com/aws/en/data-governance/unity-catalog/manage-privileges/ownership",
+  "https://docs.databricks.com/aws/en/data-governance/unity-catalog/manage-privileges/admin-privileges",
+  "https://docs.databricks.com/aws/en/data-governance/unity-catalog/access-control/permissions-concepts",
+  "https://docs.databricks.com/aws/en/data-governance/unity-catalog/setup-uc"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

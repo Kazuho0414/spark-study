@@ -1,0 +1,30 @@
+{
+ "stem": "An analyst must send stakeholders a dashboard update after each scheduled refresh. The stakeholders cannot have Databricks accounts. Which option requires the least ongoing work?",
+ "options": [
+  "Grant their email addresses dashboard permissions.",
+  "Add their email addresses to the refresh schedule’s subscribers.",
+  "Add them to a SQL warehouse subscribers list.",
+  "Download and email a PDF after every refresh."
+ ],
+ "source_explanation": "Correct Answer\n\nB. Add their email addresses to the refresh schedule’s subscribers.\n\nExam Reasoning Explanation\n\nA dashboard subscription sends a PDF snapshot by email after each scheduled run. Databricks supports external recipients through email notification destinations. [Databricks on AWS](https://docs.databricks.com/aws/en/dashboards/share/schedule-subscribe)\n\nKey Exam Clues\n\nThe stakeholders cannot have Databricks accounts, need updates after refreshes, and the analyst wants to avoid repeated manual work.\n\nWhy This Is Correct\n\nOnce an administrator configures the external email destinations, the analyst can select them as schedule subscribers. The schedule then handles the recurring delivery. [Databricks on AWS](https://docs.databricks.com/aws/en/dashboards/share/schedule-subscribe)\n\nWhy the Other Options Are Not the Best Fit\n\n- A: Direct dashboard access requires recipients to be registered with the Databricks account; permissions alone do not send refresh emails. [Databricks on AWS](https://docs.databricks.com/aws/en/dashboards/share/share)\n\n- C: The SQL warehouse runs dashboard queries; subscribers are configured on the dashboard schedule. [Databricks on AWS](https://docs.databricks.com/aws/en/dashboards/share/schedule-subscribe)\n\n- D: Manual PDF emails would require work after every refresh.\n\nExam Trap\n\nA subscription delivers a snapshot, not interactive access to the live dashboard. “After every refresh” here means after each scheduled run; an ordinary manual refresh is not the same as running the schedule. [Databricks on AWS](https://docs.databricks.com/aws/en/dashboards/share/schedule-subscribe)\n\nFoundation Concept\n\nA refresh schedule updates dashboard results; its subscriber list controls who receives notifications and snapshots.\n\nReal-World Connection\n\nAn external stakeholder can receive a current dashboard PDF on a recurring schedule without signing in to Databricks.\n\nMemory Hook\n\nSchedule + subscribers = automatic dashboard emails.\n\n30-Second Exam Takeaway\n\nChoose B when external recipients need emailed dashboard snapshots after scheduled refreshes. An administrator must first configure their email notification destinations.\n\nOfficial References\n\n[Databricks: Manage scheduled dashboard updates and subscriptions](https://docs.databricks.com/aws/en/dashboards/share/schedule-subscribe)\n\n[Databricks: Manage notification destinations](https://docs.databricks.com/aws/en/admin/workspace-settings/notification-destinations)\n\n[Databricks: Share a dashboard](https://docs.databricks.com/aws/en/dashboards/share/share)",
+ "source_option_explanations": [
+  "A: Direct dashboard access requires recipients to be registered with the Databricks account; permissions alone do not send refresh emails. [Databricks on AWS](https://docs.databricks.com/aws/en/dashboards/share/share)",
+  "Correct Answer\n\nB. Add their email addresses to the refresh schedule’s subscribers.\n\nExam Reasoning Explanation\n\nA dashboard subscription sends a PDF snapshot by email after each scheduled run. Databricks supports external recipients through email notification destinations. [Databricks on AWS](https://docs.databricks.com/aws/en/dashboards/share/schedule-subscribe)\n\nKey Exam Clues\n\nThe stakeholders cannot have Databricks accounts, need updates after refreshes, and the analyst wants to avoid repeated manual work.",
+  "C: The SQL warehouse runs dashboard queries; subscribers are configured on the dashboard schedule. [Databricks on AWS](https://docs.databricks.com/aws/en/dashboards/share/schedule-subscribe)",
+  "D: Manual PDF emails would require work after every refresh."
+ ],
+ "references": [
+  "https://docs.databricks.com/aws/en/dashboards/share/schedule-subscribe",
+  "https://docs.databricks.com/aws/en/dashboards/share/share",
+  "https://docs.databricks.com/aws/en/admin/workspace-settings/notification-destinations"
+ ],
+ "source_url": "https://www.udemy.com/course/databricks-certified-data-analyst-associate-practice-tests-z/",
+ "explanation_ja": "回答後の英語原文解説を参照してください。",
+ "distractors_ja": [
+  "原文解説を参照してください。",
+  "原文解説を参照してください。",
+  "原文解説を参照してください。",
+  "原文解説を参照してください。"
+ ],
+ "validation": "添付の英語原文と正答キーを保持。日本語の全文訳は未収録。原資料に由来する旧UI・用語を含みます。"
+}

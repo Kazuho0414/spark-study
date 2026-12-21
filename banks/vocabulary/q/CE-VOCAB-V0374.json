@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\ndurable",
+ "stem_ja": "「durable」の意味として最も適切なものを選んでください。",
+ "options": [
+  "実行中だけ存在し、終了すると失われる",
+  "値が事前に固定されて変化しない",
+  "入力に応じて内容や動作が変わる",
+  "耐久的な・実行終了後も残る"
+ ],
+ "options_ja": [
+  "実行中だけ存在し、終了すると失われる",
+  "値が事前に固定されて変化しない",
+  "入力に応じて内容や動作が変わる",
+  "耐久的な・実行終了後も残る"
+ ],
+ "explanation_ja": "durable ＝ 耐久的な・実行終了後も残る。\n情報の時点・更新頻度・保持期間が要件に合うか確認する。\ndurable/persistentは永続性、static/dynamicは読込・判断の方式。別の軸として区別する。",
+ "distractors_ja": [
+  "一時的な状態の説明です。durableは終了や再起動をまたいで残る性質です。",
+  "staticは固定かどうか、durableは残り続けるかどうかを表します。",
+  "dynamicは状況で変わること。durableとは別の軸です。",
+  "正解。durable は「耐久的な・実行終了後も残る」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

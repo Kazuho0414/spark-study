@@ -1,0 +1,30 @@
+{
+ "stem": "A bar chart on a Databricks dashboard has an associated date-range parameter widget. How do the dates selected in the widget affect the chart?",
+ "options": [
+  "They supply start and end dates to a `WHERE` condition in the query that provides the chart’s data.",
+  "They set the minimum and maximum dates displayed on the chart’s x-axis.",
+  "They automatically filter every visualization on the dashboard to the selected dates.",
+  "They appear as explanatory text showing the dashboard’s date range without changing the data."
+ ],
+ "source_explanation": "Correct Answer\n\nA. They supply start and end dates to a `WHERE` condition in the query that provides the chart’s data.\n\nExam Reasoning Explanation\n\nThe decisive distinction is between filtering query results and changing chart presentation. A date-range parameter supplies values to the associated query; the query’s `WHERE` clause determines which records reach the bar chart.\n\nKey Exam Clues\n\n- “Date-range parameter widget” — technical signal: The selected dates are parameter values available to a query.\n\n- “Associated” with the bar chart — scope signal: Nothing states that the widget is connected to every visualization.\n\nWhy This Is Correct\n\nDatabricks documents date-range parameters with start and end values, referenced in a SQL `WHERE` clause—for example, with `BETWEEN :date_param.min AND :date_param.max`. The chart then displays results from the query using that range.\n\nWhy the Other Options Are Not the Best Fit\n\n- Option B — Incorrect: Axis bounds control how a chart is displayed. The parameter instead affects which rows its query returns.\n\n- Option C — Technically Possible but Not Best: A filter widget can be connected to multiple datasets and affect multiple visualizations, but association with this bar chart does not automatically give it dashboard-wide scope.\n\n- Option D — Incorrect: A parameter can change query results; it is not merely descriptive text.\n\nExam Trap\n\nDo not infer dashboard-wide filtering from the presence of a date widget. Option C could fit if the question specified that the filter was configured for all relevant datasets and visualizations.\n\nFoundation Concept\n\nA query parameter supplies an input value to SQL. A visualization renders the resulting data, while its axis settings govern presentation.\n\nReal-World Connection\n\nAn analyst can place a date-range condition in the chart’s dataset query so viewers can examine a chosen period without editing SQL. The analyst should check which other widgets, if any, are connected to that parameter.\n\nMemory Hook\n\nDate parameter → query condition → chart data.\n\n30-Second Exam Takeaway\n\nWhen a date-range widget is associated with a chart’s parameterized query, look for the option that uses its dates in SQL. Dashboard-wide effects require an explicit filter configuration.\n\nOfficial References\n\n- [Databricks — Work with dashboard parameters](https://docs.databricks.com/aws/en/dashboards/manage/filters/parameters):\n\nSupports: Date-range parameters, their use in `WHERE` clauses, and widget connections.\n\n- [Databricks — Dashboard filter types](https://docs.databricks.com/gcp/en/dashboards/manage/filter-types):\n\nSupports: A filter widget can be configured for one or more datasets; dashboard-wide scope is not automatic.\n\n- [Databricks — Dashboard visualizations](https://docs.databricks.com/aws/en/dashboards/manage/visualizations):\n\nSupports: The distinction between a visualization’s data query and its axis configuration.\n\n- [Databricks — Data Analyst Associate Exam Guide](https://www.databricks.com/sites/default/files/2025-10/databricks-certified-data-analyst-associate-oct-2025.pdf):\n\nSupports: The official dashboard and SQL-parameter objectives in the assigned domain.",
+ "source_option_explanations": [
+  "Correct Answer\n\nA. They supply start and end dates to a `WHERE` condition in the query that provides the chart’s data.\n\nExam Reasoning Explanation\n\nThe decisive distinction is between filtering query results and changing chart presentation. A date-range parameter supplies values to the associated query; the query’s `WHERE` clause determines which records reach the bar chart.\n\nKey Exam Clues\n\n- “Date-range parameter widget” — technical signal: The selected dates are parameter values available to a query.\n\n- “Associated” with the bar chart — scope signal: Nothing states that the widget is connected to every visualization.\n\nWhy This Is Correct\n\nDatabricks documents date-range parameters with start and end values, referenced in a SQL `WHERE` clause—for example, with `BETWEEN :date_param.min AND :date_param.max`. The chart then displays results from the query using that range.",
+  "Option B — Incorrect: Axis bounds control how a chart is displayed. The parameter instead affects which rows its query returns.",
+  "Option C — Technically Possible but Not Best: A filter widget can be connected to multiple datasets and affect multiple visualizations, but association with this bar chart does not automatically give it dashboard-wide scope.",
+  "Option D — Incorrect: A parameter can change query results; it is not merely descriptive text."
+ ],
+ "references": [
+  "https://docs.databricks.com/aws/en/dashboards/manage/filters/parameters",
+  "https://docs.databricks.com/gcp/en/dashboards/manage/filter-types",
+  "https://docs.databricks.com/aws/en/dashboards/manage/visualizations"
+ ],
+ "source_url": "https://www.udemy.com/course/databricks-certified-data-analyst-associate-practice-tests-z/",
+ "explanation_ja": "回答後の英語原文解説を参照してください。",
+ "distractors_ja": [
+  "原文解説を参照してください。",
+  "原文解説を参照してください。",
+  "原文解説を参照してください。",
+  "原文解説を参照してください。"
+ ],
+ "validation": "添付の英語原文と正答キーを保持。日本語の全文訳は未収録。原資料に由来する旧UI・用語を含みます。"
+}

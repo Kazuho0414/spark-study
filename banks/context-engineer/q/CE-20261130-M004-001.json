@@ -1,0 +1,32 @@
+{
+ "stem": "A travel company's booking-support agent has a compaction prompt versioned in the MLflow Prompt Registry. Version 3 was tuned for recall and passes the team's evaluation dataset of long sessions.\n\nFor version 4, the team added three precision instructions at once: drop raw search results, drop greeting and small-talk turns, and drop fare rules already quoted to the customer. Evaluation with mlflow.genai.evaluate shows summaries 40% smaller, but correctness falls on sessions where customers later ask to change a booking. The team wants to keep as much of the saving as possible.\n\nWhat should the team do next?",
+ "options": [
+  "Test each of the three precision instructions separately against version 3, keep the ones that hold correctness, and drop the one that removes the needed detail.",
+  "Roll back to version 3 and keep it in production, because the recall-tuned prompt is the only one that has passed the evaluation dataset so far.",
+  "Keep version 4 and add the booking-change sessions as a separate evaluation set of their own, so that their lower scores no longer pull down the overall correctness metric.",
+  "Keep version 4 and add a fourth precision instruction that tells the model to shorten all remaining content, to reach the token target sooner."
+ ],
+ "source_explanation": "Precision tuning removes superfluous content in steps, and each step must be checked against the recall baseline.\n\nChanging three things at once makes it impossible to tell which cut removed something the later steps need; here the quoted fare rules are the likely culprit, since a booking change depends on them. Evaluating each instruction on its own against version 3 keeps the safe cuts.\n\nIn practice: one precision change per prompt version, scored on the same evaluation dataset.\n\nResources:\n• [Databricks Docs — Prompt Registry](https://docs.databricks.com/aws/en/mlflow3/genai/prompt-version-mgmt/prompt-registry/)\n• [Databricks Docs — Evaluate and improve](https://docs.databricks.com/aws/en/mlflow3/genai/eval-monitor/)\n• [Anthropic Engineering — Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://docs.databricks.com/aws/en/mlflow3/genai/prompt-version-mgmt/prompt-registry/",
+  "https://docs.databricks.com/aws/en/mlflow3/genai/eval-monitor/",
+  "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
+ ],
+ "stem_ja": "ある旅行会社の予約サポートエージェントには、MLflow Prompt Registry でバージョン管理されたコンパクション用プロンプトがある。バージョン3は情報の保持率（Recall）を重視して調整され、長いセッションから成るチームの評価データセットに合格している。\n\nバージョン4では、検索結果の生データを削除する、挨拶や雑談のターンを削除する、顧客に既に伝えた運賃規則を削除する、という精度（Precision）を高める指示を三つ同時に追加した。mlflow.genai.evaluate による評価では要約が40%小さくなったが、顧客が後から予約変更を求めるセッションでは正確性が低下した。チームは削減効果をできるだけ維持したい。\n\n次に何をすべきか？",
+ "options_ja": [
+  "三つのPrecision改善指示をそれぞれ個別にバージョン3と比較してテストし、正確性を維持する指示を残して、必要な詳細を削除する指示を取り除く。",
+  "バージョン3に戻して本番運用を続ける。Recall重視のこのプロンプトだけが、これまで評価データセットに合格しているためである。",
+  "バージョン4を維持し、予約変更のセッションを独立した別の評価セットに移すことで、その低いスコアが全体の正確性指標を押し下げないようにする。",
+  "バージョン4を維持し、目標トークン数に早く到達するため、残るすべての内容を短縮する四つ目のPrecision改善指示を追加する。"
+ ],
+ "explanation_ja": "圧縮は、必要情報を保持できる基準版から一項目ずつ削る。三つ同時に変更すると、どの削除が予約変更に必要な情報を失わせたか分からない。同じ評価データで各指示を個別に比較し、安全な削減だけを採用する。運賃規則の削除は疑わしいが、原因と断定せず検証することが要点。",
+ "distractors_ja": [
+  "正解。変更を分離して比較すれば、品質を損なう削除だけを特定できる。",
+  "安全な暫定対応にはなるが、安全な削減効果まで失うため、次の改善策として最適ではない。",
+  "評価対象を移しても予約変更時の誤りは直らない。",
+  "原因が未特定のまま圧縮を強めると、さらに必要情報を失うおそれがある。"
+ ],
+ "validation": "提供されたMock Exam 4 問1。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

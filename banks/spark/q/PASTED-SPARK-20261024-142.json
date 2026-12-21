@@ -1,0 +1,47 @@
+{
+ "stem": "An MLOps engineer is implementing a Pandas UDF that uses a language model to translate English text into Spanish. However, the current implementation loads the translation model every time the UDF is invoked, which significantly reduces the performance of the pipeline.\n\nThe current code is shown below:\n\n```\ndef in_spanish_inner(df: pd.Series) -> pd.Series:\n    model = get_translation_model(target_lang='es')\n    return df.apply(model)\nin_spanish = sf.pandas_udf(in_spanish_inner, StringType())\n```\n\nWhat modification should the engineer make to reduce the number of times the language model is loaded?",
+ "options": [
+  "A.\nConvert the Pandas UDF into a standard PySpark UDF.",
+  "B.\nChange the Pandas UDF from a Series → Series UDF to a Series → Scalar UDF.",
+  "C.\nExecute the `in_spanish_inner()` logic using a mapInPandas() function call.",
+  "D.\nModify the Pandas UDF from a Series → Series UDF to an Iterator[Series] → Iterator[Series] UDF."
+ ],
+ "explanation_ja": "Iterator型のPandas UDFで初期化をiteratorごとに行い、各Series batchでモデルを使い回す。",
+ "distractors_ja": [
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/api/python/user_guide/sql/arrow_pandas.html#iterator-of-series-to-iterator-of-series-udf",
+ "source_explanation": "Correct Answer: D\n\nModify the Pandas UDF from a Series → Series UDF to an Iterator[Series] → Iterator[Series] UDF.\n\nWhy this option is correct\n\nIn the current implementation, the translation model is loaded inside the UDF function:\n\n```\ndef in_spanish_inner(df: pd.Series) -> pd.Series:\n    model = get_translation_model(target_lang='es')\n    return df.apply(model)\n```\n\nWith a Series → Series Pandas UDF, Spark invokes the function once per batch of data, meaning the model may be loaded multiple times per executor, which causes significant performance overhead.\n\nUsing an Iterator Pandas UDF (`Iterator[pd.Series] -> Iterator[pd.Series]`) allows initialization logic (like loading the model) to be executed once per Python worker, and then reused across multiple batches processed by that worker.\n\nExample optimized implementation:\n\n```\ndef in_spanish_inner(iterator):\n    model = get_translation_model(target_lang=\"es\")\n    for series in iterator:\n        yield series.apply(model)\n```\n\nThen register the UDF:\n\n```\nin_spanish = sf.pandas_udf(in_spanish_inner, StringType())\n```\n\nThis approach ensures:\n\n• The model loads once per Python worker\n• Multiple batches reuse the same model instance\n• Significant improvement in performance and latency\n\nDocumentation:\n[https://spark.apache.org/docs/latest/api/python/user_guide/sql/arrow_pandas.html#iterator-of-series-to-iterator-of-series-udf](https://spark.apache.org/docs/latest/api/python/user_guide/sql/arrow_pandas.html#iterator-of-series-to-iterator-of-series-udf)\n\nNeed-to-know foundational concept\n\nSpark provides several types of Pandas UDFs:\n\nSeries → Series UDF\n• Processes batches of column data\n• Function called once per batch\n\nIterator[Series] → Iterator[Series] UDF\n• Allows state initialization once per worker\n• Ideal for machine learning models, NLP models, or external resources\n\nThis pattern is commonly used in MLOps pipelines where loading models repeatedly is expensive.\n\nWhy the other options are not the best choice\n\nA. Convert the Pandas UDF into a standard PySpark UDF.\n\nStandard PySpark UDFs operate row-by-row, do not use Apache Arrow, and are typically much slower than Pandas UDFs. This would worsen performance rather than improve it.\n\nDocumentation:\n[https://spark.apache.org/docs/latest/sql-pyspark-pandas-with-arrow.html](https://spark.apache.org/docs/latest/sql-pyspark-pandas-with-arrow.html)\n\nB. Change the Pandas UDF from a Series → Series UDF to a Series → Scalar UDF.\n\nThis type of UDF does not exist in the Pandas UDF API. Pandas UDFs operate on vectorized batches, not scalar outputs.\n\nC. Execute the logic using `mapInPandas()`.\n\n`mapInPandas()` is used when the entire DataFrame schema may change or when performing complex transformations, but it does not directly address the model initialization issue as cleanly as Iterator Pandas UDFs designed for this purpose.\n\nKey takeaway for the exam\n\nWhen working with machine learning or large models in Pandas UDFs, use:\n\nIterator-based Pandas UDFs\n\nBecause they allow:\n\n• one-time initialization per worker\n• reuse of expensive resources\n• significantly improved performance\n\nThis pattern is widely used in Databricks MLOps pipelines and large-scale inference workloads.",
+ "source_option_explanations": [
+  "A. Convert the Pandas UDF into a standard PySpark UDF.\n\nStandard PySpark UDFs operate row-by-row, do not use Apache Arrow, and are typically much slower than Pandas UDFs. This would worsen performance rather than improve it.",
+  "B. Change the Pandas UDF from a Series → Series UDF to a Series → Scalar UDF.\n\nThis type of UDF does not exist in the Pandas UDF API. Pandas UDFs operate on vectorized batches, not scalar outputs.",
+  "C. Execute the logic using `mapInPandas()`.\n\n`mapInPandas()` is used when the entire DataFrame schema may change or when performing complex transformations, but it does not directly address the model initialization issue as cleanly as Iterator Pandas UDFs designed for this purpose.",
+  "Correct Answer: D\n\nModify the Pandas UDF from a Series → Series UDF to an Iterator[Series] → Iterator[Series] UDF.\n\nWhy this option is correct\n\nIn the current implementation, the translation model is loaded inside the UDF function:\n\n```\ndef in_spanish_inner(df: pd.Series) -> pd.Series:\n    model = get_translation_model(target_lang='es')\n    return df.apply(model)\n```\n\nWith a Series → Series Pandas UDF, Spark invokes the function once per batch of data, meaning the model may be loaded multiple times per executor, which causes significant performance overhead.\n\nUsing an Iterator Pandas UDF (`Iterator[pd.Series] -> Iterator[pd.Series]`) allows initialization logic (like loading the model) to be executed once per Python worker, and then reused across multiple batches processed by that worker.\n\nExample optimized implementation:\n\n```\ndef in_spanish_inner(iterator):\n    model = get_translation_model(target_lang=\"es\")\n    for series in iterator:\n        yield series.apply(model)\n```\n\nThen register the UDF:\n\n```\nin_spanish = sf.pandas_udf(in_spanish_inner, StringType())\n```"
+ ],
+ "references": [
+  "https://spark.apache.org/docs/latest/api/python/user_guide/sql/arrow_pandas.html#iterator-of-series-to-iterator-of-series-udf",
+  "https://spark.apache.org/docs/latest/sql-pyspark-pandas-with-arrow.html"
+ ],
+ "images": [],
+ "revision": null,
+ "validation": "設問・全選択肢を静的確認。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "MLOpsエンジニアは、言語モデルを使って英語の文章をスペイン語に翻訳するPandas UDFを実装しています。しかし現在の実装では、UDFを呼び出すたびに翻訳モデルを読み込むため、パイプラインの性能が大幅に低下しています。\n\n現在のコードは次のとおりです。\n\n```\ndef in_spanish_inner(df: pd.Series) -> pd.Series:\n    model = get_translation_model(target_lang='es')\n    return df.apply(model)\nin_spanish = sf.pandas_udf(in_spanish_inner, StringType())\n```\n\n言語モデルの読み込み回数を減らすには、何を変更すべきですか？",
+  "options": [
+   "Pandas UDFを標準のPySpark UDFに変換する。",
+   "Pandas UDFをSeries → Series形式からSeries → Scalar形式に変更する。",
+   "mapInPandas()関数呼び出しを使って`in_spanish_inner()`のロジックを実行する。",
+   "Pandas UDFをSeries → Series形式からIterator[Series] → Iterator[Series]形式に変更する。"
+  ],
+  "explanation": "Iterator型なら、複数バッチを処理する反復の前にモデルを初期化し、各Seriesで再利用できます。型だけでなく、関数本体もiteratorを処理する形に変更します。",
+  "reasons": [
+   "行単位に変えるだけではモデルの初期化コストを減らせません。",
+   "行ごとの翻訳を集約値へ変えるため、処理の意味が変わります。",
+   "初期化位置を変えずにAPIだけ置き換えても、再利用は実現しません。",
+   "反復処理の外側で初期化し、複数バッチで使い回せます。"
+  ]
+ }
+}

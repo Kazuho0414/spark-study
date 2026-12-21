@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nserver",
+ "stem_ja": "「server」の意味として最も適切なものを選んでください。",
+ "options": [
+  "サーバー",
+  "セッション・一続きの対話や処理",
+  "情報源・元データ・ソース",
+  "利用者・ユーザー"
+ ],
+ "options_ja": [
+  "サーバー",
+  "セッション・一続きの対話や処理",
+  "情報源・元データ・ソース",
+  "利用者・ユーザー"
+ ],
+ "explanation_ja": "server ＝ サーバー。\nMCPはツール接続の規約、toolは呼び出す機能、serverは機能を提供する側。",
+ "distractors_ja": [
+  "正解。server は「サーバー」です。",
+  "これは session の意味です。server は「サーバー」です。",
+  "これは source の意味です。server は「サーバー」です。",
+  "これは user の意味です。server は「サーバー」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

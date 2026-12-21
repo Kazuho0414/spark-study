@@ -1,0 +1,30 @@
+{
+ "stem": "In the legacy Databricks SQL dashboard workflow, an analyst wants to add several charts and counter visualizations to a dashboard. What must be done before adding them?",
+ "options": [
+  "Create the charts and counters from queries.",
+  "Manually start and select a SQL warehouse for the dashboard.",
+  "Place a Markdown tile containing the dashboard name at the top.",
+  "Make the dashboard owner the owner of every query and visualization."
+ ],
+ "source_explanation": "Correct Answer\n\nA. Create the charts and counters from queries.\n\nExam Reasoning Explanation\n\nThe question asks for a preparation step before adding visualizations. In the legacy workflow, visualizations were associated with queries, so the analyst first created the queries and their charts or counters, then added those visualizations to the dashboard.\n\nKey Exam Clues\n\n- “Legacy Databricks SQL dashboard workflow” — technical signal: Identifies the query-based workflow tested by this item.\n\n- “Before adding them” — sequence instruction: Asks what must exist before the charts and counters can be placed on the dashboard.\n\nWhy This Is Correct\n\nA query supplies the results used by a legacy visualization. Databricks’ legacy query documentation states that a visualization cannot be added until its query has been created.\n\nWhy the Other Options Are Not the Best Fit\n\n- Option B — Incorrect: A SQL warehouse runs the queries, but manually starting one is not a required preparation step; a selected stopped warehouse can start when a query runs.\n\n- Option C — Incorrect: A Markdown title tile is optional dashboard content.\n\n- Option D — Incorrect: The dashboard owner does not have to own every underlying query and visualization.\n\nExam Trap\n\nA SQL warehouse is necessary to execute SQL, which makes B tempting. The question asks what must be created before the visualizations are added, making A the intended legacy-workflow answer.\n\nFoundation Concept\n\nA dashboard displays results derived from data. In the legacy Databricks SQL workflow, the sequence was query → visualization → dashboard. Current AI/BI dashboards use dashboard datasets and let authors configure visualization widgets on the canvas.\n\nReal-World Connection\n\nAn analyst building a legacy report would prepare a query for each needed result, configure its chart or counter, and then assemble the dashboard. For a new dashboard today, the analyst should use the current AI/BI workflow.\n\nMemory Hook\n\nLegacy SQL dashboard: create the query, create its visualization, then add it to the dashboard.\n\n30-Second Exam Takeaway\n\nChoose A for this historical Databricks SQL dashboard question. Legacy dashboards reached end of life on March 5, 2026, so this prerequisite should not be applied to a new AI/BI dashboard.\n\nOfficial References\n\n- [Databricks — Legacy query CLI commands](https://docs.databricks.com/aws/en/dev-tools/cli/reference/queries-legacy-commands):\n\nSupports: A query must be created before adding a legacy visualization.\n\n- [Databricks — Create a dashboard](https://docs.databricks.com/gcp/en/dashboards/tutorials/create-dashboard):\n\nSupports: The current AI/BI workflow defines datasets and configures visualizations on the dashboard canvas.\n\n- [Databricks — AI/BI release notes 2026](https://docs.databricks.com/aws/en/ai-bi/release-notes/2026):\n\nSupports: The March 5, 2026 end-of-life status of legacy dashboards.\n\n- [Databricks — Certified Data Analyst Associate exam guide](https://www.databricks.com/sites/default/files/2025-10/databricks-certified-data-analyst-associate-oct-2025.pdf):\n\nSupports: The official dashboards and visualizations domain.",
+ "source_option_explanations": [
+  "Correct Answer\n\nA. Create the charts and counters from queries.\n\nExam Reasoning Explanation\n\nThe question asks for a preparation step before adding visualizations. In the legacy workflow, visualizations were associated with queries, so the analyst first created the queries and their charts or counters, then added those visualizations to the dashboard.\n\nKey Exam Clues\n\n- “Legacy Databricks SQL dashboard workflow” — technical signal: Identifies the query-based workflow tested by this item.\n\n- “Before adding them” — sequence instruction: Asks what must exist before the charts and counters can be placed on the dashboard.\n\nWhy This Is Correct\n\nA query supplies the results used by a legacy visualization. Databricks’ legacy query documentation states that a visualization cannot be added until its query has been created.",
+  "Option B — Incorrect: A SQL warehouse runs the queries, but manually starting one is not a required preparation step; a selected stopped warehouse can start when a query runs.",
+  "Option C — Incorrect: A Markdown title tile is optional dashboard content.",
+  "Option D — Incorrect: The dashboard owner does not have to own every underlying query and visualization."
+ ],
+ "references": [
+  "https://docs.databricks.com/aws/en/dev-tools/cli/reference/queries-legacy-commands",
+  "https://docs.databricks.com/gcp/en/dashboards/tutorials/create-dashboard",
+  "https://docs.databricks.com/aws/en/ai-bi/release-notes/2026"
+ ],
+ "source_url": "https://www.udemy.com/course/databricks-certified-data-analyst-associate-practice-tests-z/",
+ "explanation_ja": "回答後の英語原文解説を参照してください。",
+ "distractors_ja": [
+  "原文解説を参照してください。",
+  "原文解説を参照してください。",
+  "原文解説を参照してください。",
+  "原文解説を参照してください。"
+ ],
+ "validation": "添付の英語原文と正答キーを保持。日本語の全文訳は未収録。原資料に由来する旧UI・用語を含みます。"
+}

@@ -1,0 +1,46 @@
+{
+ "stem": "A platform team wants to upgrade its Spark Connect server while several deployed applications continue to use their existing client releases. The team expects client-server separation to reduce coordinated application deployments, but it still reviews compatibility before the rollout. Which condition is essential to the compatibility benefit described by Spark Connect's architecture?",
+ "options": [
+  "A client can use any future RPC without checking server support because gRPC removes all version constraints.",
+  "The server-side RPC definitions used by the existing clients must remain backward compatible.",
+  "The server must execute every application inside the client Python process.",
+  "Every client and the server must share one Python virtual environment."
+ ],
+ "stem_ja": "A platform team wants to upgrade its Spark Connect server while several deployed applications continue to use their existing client releases. The team expects client-server separation to reduce coordinated application deployments, but it still reviews compatibility before the rollout. Which condition is essential to the compatibility benefit described by Spark Connect's architecture?",
+ "options_ja": [
+  "A client can use any future RPC without checking server support because gRPC removes all version constraints.",
+  "The server-side RPC definitions used by the existing clients must remain backward compatible.",
+  "The server must execute every application inside the client Python process.",
+  "Every client and the server must share one Python virtual environment."
+ ],
+ "explanation_ja": "Connectの分離設計ではserverをclientアプリから独立更新しやすいが、既存clientが使うserver RPCの後方互換を前提とする。任意version組合せを無条件に保証するものではない。",
+ "distractors_ja": [
+  "gRPCはすべてのversion組合せの互換を自動保証しない。",
+  "正答。既存clientが利用するRPC定義の互換維持が条件。",
+  "実行をclient processへ移すことはserver独立更新の条件ではない。",
+  "別process環境を共有virtualenvへ統一する必要はない。"
+ ],
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/spark-connect-overview.html"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/spark-connect-overview.html",
+ "validation": "公式文書と選択肢の整合性を確認。実行未検証。",
+ "revision": null,
+ "images": [],
+ "feedback_ja": {
+  "stem": "プラットフォームチームはSpark Connectサーバーを更新したいと考えていますが、デプロイ済みの複数のアプリケーションでは既存のクライアントリリースを使い続けます。クライアントとサーバーの分離により、アプリケーションの同時更新を減らせると期待していますが、展開前に互換性を確認します。Spark Connectの構成が持つ互換性の利点を得るために不可欠な条件はどれですか？",
+  "options": [
+   "gRPCがバージョンの制約をすべて取り除くため、クライアントはサーバーの対応を確認せず、将来のどんなRPCでも使用できる。",
+   "既存のクライアントが使用するサーバー側のRPC定義で、後方互換性が維持されている必要がある。",
+   "サーバーはすべてのアプリケーションをクライアントのPythonプロセス内で実行する必要がある。",
+   "すべてのクライアントとサーバーで、1つのPython仮想環境を共有する必要がある。"
+  ],
+  "explanation": "クライアントとサーバーを独立に更新しやすい設計でも、既存クライアントが使うRPCの後方互換性は必要です。gRPCだから全バージョンが無条件に互換となるわけではありません。",
+  "reasons": [
+   "gRPCはすべてのversion組合せの互換を自動保証しない。",
+   "既存clientが利用するRPC定義の互換維持が条件。",
+   "実行をclient プロセスへ移すことはserver独立更新の条件ではない。",
+   "別プロセス環境を共有virtualenvへ統一する必要はない。"
+  ]
+ }
+}

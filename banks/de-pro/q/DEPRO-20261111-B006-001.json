@@ -1,0 +1,32 @@
+{
+ "stem": "A platform team wants to identify the ten identities responsible for the highest Databricks compute consumption in a particular workspace. The report will query `system.billing.usage`, restrict the results to DBU-based records for that workspace, aggregate consumption by identity, and order the results from highest to lowest.\n\nWhich SQL query correctly generates the report?",
+ "options": [
+  "```\nA.\n \nSELECT\n    usage_metadata.run_name AS user_identity,\n    SUM(usage_quantity) AS total_dbus\nFROM system.billing.usage\nWHERE workspace_id = '<workspace-id>'\n  AND usage_unit = 'DBU'\nGROUP BY user_identity\nORDER BY total_dbus DESC\nLIMIT 10;\n```",
+  "```\nB.\n \nSELECT\n    identity_metadata.created_by AS user_identity,\n    COUNT(usage_quantity) AS total_dbus\nFROM system.billing.usage\nWHERE workspace_id = '<workspace-id>'\n  AND usage_unit = 'DBU'\nGROUP BY user_identity\nORDER BY total_dbus DESC\nLIMIT 10;\n```",
+  "```\nC.\n \nSELECT\n    identity_metadata.created_by AS user_identity,\n    SUM(usage_quantity * usage_unit) AS total_dbus\nFROM system.billing.usage\nWHERE workspace_id = '<workspace-id>'\n  AND usage_unit = 'DBU'\nGROUP BY user_identity\nORDER BY total_dbus DESC\nLIMIT 10;\n```",
+  "```\nD.\n \nSELECT\n    identity_metadata.run_as AS user_identity,\n    SUM(usage_quantity) AS total_dbus\nFROM system.billing.usage\nWHERE workspace_id = '<workspace-id>'\n  AND usage_unit = 'DBU'\n  AND identity_metadata.run_as IS NOT NULL\nGROUP BY user_identity\nORDER BY total_dbus DESC\nLIMIT 10;\n```"
+ ],
+ "stem_ja": "プラットフォームチームは、特定のワークスペースでDatabricksコンピュート消費量が最も多い上位10のIDを特定したいと考えています。system.billing.usageをクエリし、そのワークスペースのDBU単位のレコードに絞り、ID別に消費量を合計して多い順に並べます。\n\nこのレポートを正しく生成するSQLはどれですか。",
+ "options_ja": [
+  "```\nA.\n \nSELECT\n    usage_metadata.run_name AS user_identity,\n    SUM(usage_quantity) AS total_dbus\nFROM system.billing.usage\nWHERE workspace_id = '<workspace-id>'\n  AND usage_unit = 'DBU'\nGROUP BY user_identity\nORDER BY total_dbus DESC\nLIMIT 10;\n```",
+  "```\nB.\n \nSELECT\n    identity_metadata.created_by AS user_identity,\n    COUNT(usage_quantity) AS total_dbus\nFROM system.billing.usage\nWHERE workspace_id = '<workspace-id>'\n  AND usage_unit = 'DBU'\nGROUP BY user_identity\nORDER BY total_dbus DESC\nLIMIT 10;\n```",
+  "```\nC.\n \nSELECT\n    identity_metadata.created_by AS user_identity,\n    SUM(usage_quantity * usage_unit) AS total_dbus\nFROM system.billing.usage\nWHERE workspace_id = '<workspace-id>'\n  AND usage_unit = 'DBU'\nGROUP BY user_identity\nORDER BY total_dbus DESC\nLIMIT 10;\n```",
+  "```\nD.\n \nSELECT\n    identity_metadata.run_as AS user_identity,\n    SUM(usage_quantity) AS total_dbus\nFROM system.billing.usage\nWHERE workspace_id = '<workspace-id>'\n  AND usage_unit = 'DBU'\n  AND identity_metadata.run_as IS NOT NULL\nGROUP BY user_identity\nORDER BY total_dbus DESC\nLIMIT 10;\n```"
+ ],
+ "explanation_ja": "使用量はusage_quantityをSUMで合計し、IDにはidentity_metadata.run_asを使います。workspace_idとusage_unitで対象を限定する点も確認します。ただしrun_asはワークロード種別によって意味が異なり、すべての対話クエリ実行者へ正確に費用配賦できる万能の列ではありません。",
+ "distractors_ja": [
+  "usage_metadata.run_nameは、この用途で利用者を表す正しい属性ではありません。",
+  "created_byを使う点と、使用量でなく行数をCOUNTする点が不適切です。",
+  "単位は文字列DBUであり、usage_quantityに掛ける値ではありません。ID属性も不適切です。",
+  "run_asで分類してDBU使用量をSUMし、ワークスペースを限定する正しい選択肢です。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/admin/system-tables/billing",
+ "references": [
+  "https://docs.databricks.com/aws/en/admin/system-tables/billing",
+  "https://docs.databricks.com/aws/en/admin/usage/system-tables",
+  "https://docs.databricks.com/aws/en/admin/system-tables",
+  "https://docs.databricks.com/aws/en/admin/system-tables/serverless-billing"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

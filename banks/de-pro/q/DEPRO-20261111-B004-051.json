@@ -1,0 +1,33 @@
+{
+ "stem": "A workspace administrator has provisioned all-purpose compute for separate engineering groups. Each compute resource automatically terminates after 30 minutes of inactivity. Users must be able to restart their assigned compute and attach notebooks to it, but they do not need to create or modify compute resources.\n\nWhich minimum compute permission should each user receive?",
+ "options": [
+  "A. `CAN MANAGE`",
+  "B. Allow unrestricted cluster creation and `CAN RESTART`",
+  "C. Allow unrestricted cluster creation and `CAN ATTACH TO`",
+  "D. `CAN RESTART`"
+ ],
+ "stem_ja": "ワークスペース管理者が、別々のエンジニアリンググループへ汎用コンピュートを用意しました。各コンピュートは30分間使わないと自動停止します。ユーザーは自分のコンピュートを再起動し、ノートブックを接続する必要がありますが、作成や設定変更は不要です。\n\n付与すべき最小権限はどれですか。",
+ "options_ja": [
+  "CAN MANAGE",
+  "無制限のクラスター作成を許可し、CAN RESTARTを付与する。",
+  "無制限のクラスター作成を許可し、CAN ATTACH TOを付与する。",
+  "CAN RESTART"
+ ],
+ "explanation_ja": "CAN RESTARTは停止済みコンピュートの起動・再起動に加え、接続の権限も含みます。既存リソースを使うだけなら、作成権限や全管理権限を追加する必要はありません。「接続だけ」と「止まっているものを起動する」を区別して最小の権限を選びます。",
+ "distractors_ja": [
+  "設定や権限管理まで含み、必要な起動・接続に対して過剰です。",
+  "CAN RESTARTは適切ですが、不要な新規作成権限まで与えており最小ではありません。",
+  "CAN ATTACH TOだけでは停止済みコンピュートの起動を満たせず、作成権限も不要です。",
+  "既存コンピュートを起動し、ノートブックを接続できる最小のレベルです。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/compute/clusters-manage",
+ "references": [
+  "https://docs.databricks.com/aws/en/compute/clusters-manage",
+  "https://docs.databricks.com/aws/en/security/auth/entitlements",
+  "https://docs.databricks.com/aws/en/security/auth/access-control",
+  "https://docs.databricks.com/aws/en/compute/use-compute",
+  "https://docs.databricks.com/aws/en/security/auth/entitlements?utm_source=chatgpt.com"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

@@ -1,0 +1,30 @@
+{
+ "stem": "A pharma research agent has spent 60 steps compiling a drug-interaction brief and is near its context limit.\n\nIts history holds raw outputs from two tools. `read_volume_file` returned full guideline texts from a Unity Catalog volume by file path. `get_live_stock` returned hospital pharmacy stock levels; those levels have changed since, and the brief's step 41 recommendation is based on the values the agent saw then.\n\nWhich outputs are the best candidates for clearing?",
+ "options": [
+  "The stock-level outputs, since live values go stale quickly and the agent can call the stock tool again later",
+  "Every raw output older than 20 steps from either tool, keeping only the most recent window of results visible",
+  "Neither kind; move the agent to a model with a larger window so all of the raw outputs stay visible to it",
+  "The guideline file outputs, since the agent can read any of those files again by its volume path if it needs them"
+ ],
+ "source_explanation": "When choosing what to clear, ask whether the raw output can be recovered.\n\nA file in a Unity Catalog volume can be read again by its path, so its full text does not need to sit in the history; the path works as a lightweight identifier for just-in-time retrieval.\n\nA point-in-time reading from a live system cannot be reproduced, so if a decision rests on it, keep it or record the values first.\n\nIn practice: clear outputs you can fetch again and protect snapshots you cannot.\n\nResources:\n• [Anthropic Engineering — Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
+ ],
+ "stem_ja": "製薬調査エージェントは薬物相互作用の概要を作成するため60手順を実行し、コンテキスト上限に近づいています。\n\n履歴には2種類のツールの生の出力があります。read_volume_fileはUnity Catalogボリュームのファイルパスからガイドライン全文を返しました。get_live_stockは病院薬局の在庫数を返しましたが、在庫はその後変わっており、手順41の提言は当時見た在庫数に基づいています。\n\n削除に最も適した出力はどれですか？",
+ "options_ja": [
+  "最新値はすぐ古くなり、後で在庫ツールを再実行できるため、在庫数の出力。",
+  "どちらのツールでも20手順より古い生の出力をすべて削除し、最新の一定範囲だけを残す。",
+  "どちらも削除せず、大きなウィンドウのモデルに移行して、生の出力をすべて保持する。",
+  "必要ならボリュームのパスから再読込できるため、ガイドラインのファイル出力。"
+ ],
+ "explanation_ja": "削除の判断は古さだけでなく、同じ情報を再現できるかで行います。安定したガイドラインはパスを残せば再読込できます。一方、変化した在庫の再照会では、手順41の判断根拠だった当時の値を再現できません。「再取得できる原文は削除候補、判断に使った再現不能な時点情報は保持」が基本です。",
+ "distractors_ja": [
+  "再照会で得られるのは現在値であり、提言の根拠だった過去の値ではありません。",
+  "機械的な古さによる削除は、必要な過去の判断根拠まで失わせます。",
+  "容量を増やす前に、再取得可能で不要な出力を整理できます。",
+  "正解です。参照パスを保持すれば、必要なときに同じ資料を読み直せます。"
+ ],
+ "validation": "提供されたMock Exam 2 問12。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

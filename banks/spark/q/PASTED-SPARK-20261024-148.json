@@ -1,0 +1,58 @@
+{
+ "stem": "A developer needs to store the result of a complex Spark transformation pipeline into a Parquet table named `events.live_latest`. Downstream users typically query this table using Spark SQL filters directly on event_year and event_month, extracted from the `event_ts` column, which is of TIMESTAMP type.\n\nThe following implementation is currently used:\n\n```\nimport pyspark.sql.functions as F\n \nfinal_df \\\n  .withColumn(\"event_year\", F.year(\"event_ts\")) \\\n  .withColumn(\"event_month\", F.month(\"event_ts\")) \\\n  .write \\\n  .bucketBy(42, [\"event_year\", \"event_month\"]) \\\n  .format(\"parquet\") \\\n  .saveAsTable(\"events.live_latest\")\n```\n\nHowever, downstream users report poor query performance when filtering by year and month.\n\nWhich modification should be applied so that queries filtering on both year and month of `event_ts` perform more efficiently?",
+ "options": [
+  "A.\nReplace `.bucketBy()` with `.partitionBy(\"event_year\")`.",
+  "B.\nReplace `.bucketBy()` with `.partitionBy([\"event_year\", \"event_month\"])`.",
+  "C.\nReduce the bucket count by lowering the value in `.bucketBy(42, ...)`.",
+  "D.\nAdd `.sortBy(\"event_month\")` after `.bucketBy()`."
+ ],
+ "explanation_ja": "年・月のpartition列自体をfilterするとdirectory pruningを使える。bucketByとpartitionByは用途が違う。",
+ "distractors_ja": [
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/sql-data-sources-parquet.html#partition-discovery",
+ "source_explanation": null,
+ "source_option_explanations": null,
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/sql-data-sources-parquet.html#partition-discovery",
+  "https://spark.apache.org/docs/latest/sql-data-sources-parquet.html#partition-discovery"
+ ],
+ "images": [],
+ "revision": {
+  "id": "20261025-r1",
+  "reason": "partition pruningは派生元timestampへの任意の式のfilterで常に効くとは限らない。partition列自体をfilterする条件に明示。",
+  "sources": [
+   "https://spark.apache.org/docs/3.5.6/sql-data-sources-parquet.html#partition-discovery"
+  ],
+  "original_stem": "A developer needs to store the result of a complex Spark transformation pipeline into a Parquet table named `events.live_latest`. Downstream users typically query this table using Spark SQL filters on both the year and month extracted from the `event_ts` column, which is of TIMESTAMP type.\n\nThe following implementation is currently used:\n\n```\nimport pyspark.sql.functions as F\n \nfinal_df \\\n  .withColumn(\"event_year\", F.year(\"event_ts\")) \\\n  .withColumn(\"event_month\", F.month(\"event_ts\")) \\\n  .write \\\n  .bucketBy(42, [\"event_year\", \"event_month\"]) \\\n  .format(\"parquet\") \\\n  .saveAsTable(\"events.live_latest\")\n```\n\nHowever, downstream users report poor query performance when filtering by year and month.\n\nWhich modification should be applied so that queries filtering on both year and month of `event_ts` perform more efficiently?",
+  "original_options": [
+   "A.\nReplace `.bucketBy()` with `.partitionBy(\"event_year\")`.",
+   "B.\nReplace `.bucketBy()` with `.partitionBy([\"event_year\", \"event_month\"])`.",
+   "C.\nReduce the bucket count by lowering the value in `.bucketBy(42, ...)`.",
+   "D.\nAdd `.sortBy(\"event_month\")` after `.bucketBy()`."
+  ],
+  "original_correct": [
+   "B"
+  ]
+ },
+ "validation": "公式仕様に基づき訂正。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "開発者は、複雑なSparkの変換パイプラインの結果を、`events.live_latest`というParquetテーブルに保存する必要があります。下流の利用者は通常、TIMESTAMP型の`event_ts`列から取り出したevent_yearとevent_monthをSpark SQLで直接フィルタリングして、このテーブルをクエリします。\n\n現在は次の実装を使用しています。\n\n```\nimport pyspark.sql.functions as F\n \nfinal_df \\\n  .withColumn(\"event_year\", F.year(\"event_ts\")) \\\n  .withColumn(\"event_month\", F.month(\"event_ts\")) \\\n  .write \\\n  .bucketBy(42, [\"event_year\", \"event_month\"]) \\\n  .format(\"parquet\") \\\n  .saveAsTable(\"events.live_latest\")\n```\n\nしかし下流の利用者から、年と月で絞り込むクエリの性能が低いという報告がありました。\n\n`event_ts`の年と月の両方で絞り込むクエリをより効率よく実行するには、どの変更を適用すべきですか？",
+  "options": [
+   "`.bucketBy()`を`.partitionBy(\"event_year\")`に置き換える。",
+   "`.bucketBy()`を`.partitionBy([\"event_year\", \"event_month\"])`に置き換える。",
+   "`.bucketBy(42, ...)`の値を小さくして、バケット数を減らす。",
+   "`.bucketBy()`の後に`.sortBy(\"event_month\")`を追加する。"
+  ],
+  "explanation": "年・月をパーティション列として保存し、その列を条件にするとパーティションプルーニングを使えます。bucketByのハッシュ分割と、partitionByのディレクトリ分割を区別します。",
+  "reasons": [
+   "年の絞り込みには役立ちますが、月のディレクトリ分割がありません。",
+   "両方の絞り込み条件で不要なパーティションを省けます。",
+   "バケット数の変更だけでは、年・月ごとのディレクトリになりません。",
+   "バケット内の並び替えであり、年・月のパーティション分割ではありません。"
+  ]
+ }
+}

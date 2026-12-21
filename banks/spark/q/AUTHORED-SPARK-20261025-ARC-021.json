@@ -1,0 +1,46 @@
+{
+ "stem": "A server wants two Spark SQL sessions with separate temporary views and session SQL configuration while keeping the same underlying SparkContext. It calls second = spark.newSession(). Which statement describes second?",
+ "options": [
+  "It permanently stops spark and transfers its driver process to an executor.",
+  "It shares every temporary view and all SQL configuration changes with spark.",
+  "It has a new independent SparkContext and a completely separate cluster allocation.",
+  "It has separate SQL configuration, temporary views, and UDF registration state, while sharing SparkContext and the table cache."
+ ],
+ "stem_ja": "A server wants two Spark SQL sessions with separate temporary views and session SQL configuration while keeping the same underlying SparkContext. It calls second = spark.newSession(). Which statement describes second?",
+ "options_ja": [
+  "It permanently stops spark and transfers its driver process to an executor.",
+  "It shares every temporary view and all SQL configuration changes with spark.",
+  "It has a new independent SparkContext and a completely separate cluster allocation.",
+  "It has separate SQL configuration, temporary views, and UDF registration state, while sharing SparkContext and the table cache."
+ ],
+ "explanation_ja": "newSessionはSQLConf、temporary view、登録UDFを分離しつつSparkContextとtable cacheを共有する。getOrCreateの既存session再利用とは別のAPI契約。",
+ "distractors_ja": [
+  "元sessionの停止やdriver移転を行わない。",
+  "temporary view等は分離するため全て共有するわけではない。",
+  "newSessionは別SparkContextを作らない。",
+  "正答。sessionのSQL状態を分離し実行基盤を共有する。"
+ ],
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.SparkSession.newSession.html"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.SparkSession.newSession.html",
+ "validation": "公式文書と選択肢の整合性を確認。実行未検証。",
+ "revision": null,
+ "images": [],
+ "feedback_ja": {
+  "stem": "サーバーは、同じSparkContextを使いながら、一時ビューとセッションのSQL設定を分離した2つのSpark SQLセッションを必要としています。second = spark.newSession()を呼び出しました。secondを正しく説明しているのはどれですか？",
+  "options": [
+   "sparkを永久に停止し、そのDriverプロセスをExecutorに移動する。",
+   "すべての一時ビューとSQL設定の変更をsparkと共有する。",
+   "新しい独立したSparkContextと、完全に別のクラスターリソース割り当てを持つ。",
+   "SQL設定、一時ビュー、UDFの登録状態は別々だが、SparkContextとテーブルキャッシュは共有する。"
+  ],
+  "explanation": "newSessionはSQL設定・一時ビュー・UDF登録を分離し、SparkContextとテーブルキャッシュは共有します。新しい独立アプリケーションを作る操作ではありません。",
+  "reasons": [
+   "元sessionの停止やドライバー移転を行わない。",
+   "temporary view等は分離するため全て共有するわけではない。",
+   "newSessionは別SparkContextを作らない。",
+   "sessionのSQL状態を分離し実行基盤を共有する。"
+  ]
+ }
+}

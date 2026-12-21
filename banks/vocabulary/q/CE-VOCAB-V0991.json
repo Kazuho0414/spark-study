@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\ncheckpointer",
+ "stem_ja": "「checkpointer」の意味として最も適切なものを選んでください。",
+ "options": [
+  "チェックポイントを保存・復元する仕組み",
+  "プロセスのメモリー内へ状態を保存する仕組み",
+  "ベクトル検索のためのインデックス",
+  "記憶・メモリー"
+ ],
+ "options_ja": [
+  "チェックポイントを保存・復元する仕組み",
+  "プロセスのメモリー内へ状態を保存する仕組み",
+  "ベクトル検索のためのインデックス",
+  "記憶・メモリー"
+ ],
+ "explanation_ja": "checkpointer ＝ チェックポイントを保存・復元する仕組み。\ncheckpointは実行・スレッド状態、長期memoryは次の対話でも使う事実。\n原資料に出た名称の読み取りを確認する問題です。製品やAPIの実在・推奨を判定する問題ではありません。",
+ "distractors_ja": [
+  "正解。checkpointer は「チェックポイントを保存・復元する仕組み」です。",
+  "これは inmemorysaver の意味です。checkpointer は「チェックポイントを保存・復元する仕組み」です。",
+  "これは vector index の意味です。checkpointer は「チェックポイントを保存・復元する仕組み」です。",
+  "これは memory の意味です。checkpointer は「チェックポイントを保存・復元する仕組み」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

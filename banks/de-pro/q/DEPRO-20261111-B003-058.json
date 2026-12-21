@@ -1,0 +1,32 @@
+{
+ "stem": "A data engineer develops the following Databricks notebook and plans to run it as a scheduled Lakeflow Job. Every command executes successfully and produces the intended result during interactive testing.\n\nCommand 1\n\n```\nrawDF = spark.table(\"raw_data\")\n```\n\nCommand 2\n\n```\nrawDF.printSchema()\n```\n\nCommand 3\n\n```\nflattenedDF = rawDF.select(\"*\", \"values.*\")\n```\n\nCommand 4\n\n```\nfinalDF = flattenedDF.drop(\"values\")\n```\n\nCommand 5\n\n```\ndisplay(finalDF)\n```\n\nCommand 6\n\n```\nfinalDF.write.mode(\"append\").saveAsTable(\"flat_data\")\n```\n\nWhich command should be removed when preparing this notebook for scheduled production execution?",
+ "options": [
+  "A. Command 2",
+  "B. Command 3",
+  "C. Command 4",
+  "D. Command 5"
+ ],
+ "stem_ja": "データエンジニアは次のDatabricksノートブックを開発し、定期実行するLakeflow Jobとして使う予定です。対話的なテストでは、すべてのコマンドが成功し、意図した結果を得ています。\n\nコマンド1\n\n```\nrawDF = spark.table(\"raw_data\")\n```\n\nコマンド2\n\n```\nrawDF.printSchema()\n```\n\nコマンド3\n\n```\nflattenedDF = rawDF.select(\"*\", \"values.*\")\n```\n\nコマンド4\n\n```\nfinalDF = flattenedDF.drop(\"values\")\n```\n\nコマンド5\n\n```\ndisplay(finalDF)\n```\n\nコマンド6\n\n```\nfinalDF.write.mode(\"append\").saveAsTable(\"flat_data\")\n```\n\n定期的な本番実行へ向けて、どのコマンドを取り除くべきですか。",
+ "options_ja": [
+  "コマンド2",
+  "コマンド3",
+  "コマンド4",
+  "コマンド5"
+ ],
+ "explanation_ja": "display(finalDF)は対話的な確認のためのアクションです。後で必要な保存アクションも実行するため、キャッシュなどがなければ変換を再計算する可能性があります。本番でプレビューが不要ならdisplayを外して余計な計算と出力を減らします。printSchemaは主にスキーマ表示であり、SELECTやDROPは必要なデータ整形なので、最も直接的な削減対象はコマンド5です。",
+ "distractors_ja": [
+  "スキーマ確認は本番で残す意義がある場合もあり、displayのようなデータプレビューの追加実行とは負荷が違います。",
+  "ネストを展開する変換で、意図する出力を作るために必要です。",
+  "元の構造体列を除く変換で、期待するフラットな出力を作る処理です。",
+  "不要な対話型のプレビューを外し、後続の保存に必要なアクションだけへ絞れます。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/pyspark/basics",
+ "references": [
+  "https://docs.databricks.com/aws/en/pyspark/basics",
+  "https://docs.databricks.com/aws/en/visualizations/",
+  "https://docs.databricks.com/aws/en/notebooks/notebook-limitations",
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrameWriter.sa"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

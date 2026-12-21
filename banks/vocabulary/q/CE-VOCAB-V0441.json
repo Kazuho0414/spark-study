@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nshipping",
+ "stem_ja": "「shipping」の意味として最も適切なものを選んでください。",
+ "options": [
+  "出荷する・配送・出荷品",
+  "条件に最もよく一致する",
+  "移動する・スライドする",
+  "分離する・隔離・独立した"
+ ],
+ "options_ja": [
+  "出荷する・配送・出荷品",
+  "条件に最もよく一致する",
+  "移動する・スライドする",
+  "分離する・隔離・独立した"
+ ],
+ "explanation_ja": "shipping ＝ 出荷する・配送・出荷品。",
+ "distractors_ja": [
+  "正解。shipping は「出荷する・配送・出荷品」です。",
+  "これは best-matching の意味です。shipping は「出荷する・配送・出荷品」です。",
+  "これは sliding の意味です。shipping は「出荷する・配送・出荷品」です。",
+  "これは isolation の意味です。shipping は「出荷する・配送・出荷品」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

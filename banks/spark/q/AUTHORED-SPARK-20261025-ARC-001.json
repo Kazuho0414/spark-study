@@ -1,0 +1,46 @@
+{
+ "stem": "A batch application has materialized a persisted RDD. One executor fails and the only cached copies of several partitions are lost. The driver and sufficient executors remain healthy. The original input is still accessible, and all transformations are deterministic. What should Spark normally do when a later action needs the lost partitions?",
+ "options": [
+  "Recompute every partition of every RDD in the application from the beginning.",
+  "Return NULL for each record that was stored on the failed executor.",
+  "Recompute the missing partitions from their lineage and reuse surviving cached partitions where possible.",
+  "Stop permanently because persistence disables fault recovery."
+ ],
+ "stem_ja": "A batch application has materialized a persisted RDD. One executor fails and the only cached copies of several partitions are lost. The driver and sufficient executors remain healthy. The original input is still accessible, and all transformations are deterministic. What should Spark normally do when a later action needs the lost partitions?",
+ "options_ja": [
+  "Recompute every partition of every RDD in the application from the beginning.",
+  "Return NULL for each record that was stored on the failed executor.",
+  "Recompute the missing partitions from their lineage and reuse surviving cached partitions where possible.",
+  "Stop permanently because persistence disables fault recovery."
+ ],
+ "explanation_ja": "失われたcache partitionは元の変換から再計算できる。cacheはlineageを消さず、残るpartitionまで必ず全て捨てる必要はない。",
+ "distractors_ja": [
+  "障害で全applicationの全partitionを無条件に再計算する規則ではない。",
+  "cache喪失をレコードのNULL置換で埋めない。",
+  "正答。lineageと元入力が利用可能なら失われたpartitionを再構築する。",
+  "persistenceしてもlineageによる障害回復が可能。"
+ ],
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/rdd-programming-guide.html#rdd-persistence"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/rdd-programming-guide.html#rdd-persistence",
+ "validation": "公式文書と選択肢の整合性を確認。実行未検証。",
+ "revision": null,
+ "images": [],
+ "feedback_ja": {
+  "stem": "バッチアプリケーションで、永続化したRDDの実体化が完了しています。1つのExecutorが故障し、複数のパーティションについて唯一のキャッシュコピーが失われました。Driverと十分な数のExecutorは正常です。元の入力には引き続きアクセスでき、すべての変換は決定的です。後続のアクションで失われたパーティションが必要になったとき、Sparkは通常どのように対応すべきですか？",
+  "options": [
+   "アプリケーション内のすべてのRDDの全パーティションを、最初から再計算する。",
+   "故障したExecutorに保存されていた各レコードの代わりにNULLを返す。",
+   "失われたパーティションをリネージから再計算し、可能な場合は残っているキャッシュ済みパーティションを再利用する。",
+   "永続化によって障害復旧が無効になるため、永久に停止する。"
+  ],
+  "explanation": "失われたパーティションは、元入力と変換の依存関係（lineage）から再計算できます。残ったキャッシュまで全て捨てる必要はありません。キャッシュは計算結果の再利用であり、依存関係を消す操作ではありません。",
+  "reasons": [
+   "障害で全アプリケーションの全パーティションを無条件に再計算する規則ではない。",
+   "cache喪失をレコードのNULL置換で埋めない。",
+   "lineageと元入力が利用可能なら失われたパーティションを再構築する。",
+   "persistenceしてもlineageによる障害回復が可能。"
+  ]
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "stem": "A travel booking agent's system prompt says \"ALWAYS call search_fares before you reply.\" Traces show it calls search_fares even for \"thanks\" or \"what is my booking reference?\", adding tokens and latency.\n\nWhich revision is the smallest fix?",
+ "options": [
+  "Add a second rule after it listing every message type for which the agent must skip search_fares.",
+  "Move search_fares behind a router agent that decides first whether a fare search is needed at all.",
+  "Reword the rule to call search_fares only when the user asks about fares or seats.",
+  "Add few-shot examples of greetings and booking questions answered without any tool call."
+ ],
+ "source_explanation": "An unconditional instruction makes the agent apply a behaviour everywhere, including where it only wastes tokens.\n\nThe smallest revision states the condition under which the tool is useful, so the agent can decide.\n\nIn practice: tell the agent when a tool fits rather than forcing it with ALWAYS.\n\nResources:\n• [Anthropic Engineering — Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
+ ],
+ "stem_ja": "ある旅行予約エージェントのシステムプロンプトには、「返信する前に必ず search_fares を呼び出す」と書かれている。トレースによると、「ありがとう」や「私の予約番号は？」に対しても search_fares を呼び出し、トークン数とレイテンシを増やしている。\n\n最小の修正となる改訂はどれか？",
+ "options_ja": [
+  "search_fares を呼び出してはいけないメッセージの種類をすべて列挙する二つ目の規則を、その後に追加する。",
+  "運賃検索が必要かを最初に判断するルーターエージェントの後ろに search_fares を置く。",
+  "運賃や座席についてユーザーが質問した場合にだけ search_fares を呼び出すよう規則を書き換える。",
+  "ツールを一度も呼ばずに挨拶や予約に関する質問に答える少数例を追加する。"
+ ],
+ "explanation_ja": "無駄な呼び出しの原因はALWAYSという適用範囲の広すぎる指示である。検索が必要な意図を直接条件にして書き換えるのが最小で明確な修正となる。例外の積み上げや別エージェントの追加より先に、元の指示がどの状況で適用されるべきかを正す。例だけでは既存の無条件指示との矛盾が残る。",
+ "distractors_ja": [
+  "例外を漏れなく列挙するのは難しく、元の無条件規則との競合も生む。",
+  "仕組みを追加する前に、元の規則を限定するだけで対処できる。",
+  "正解。必要な場合だけ検索するという条件を元の指示に明示する。",
+  "少数例と「必ず呼ぶ」という直接の指示が食い違ったままになる。"
+ ],
+ "validation": "提供されたMock Exam 4 問16。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

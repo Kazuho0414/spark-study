@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\ninference-log",
+ "stem_ja": "「inference-log」の意味として最も適切なものを選んでください。",
+ "options": [
+  "理由・推論・推論する",
+  "モデルの推論実行に関するログ",
+  "版管理されたプロンプトの1つの版",
+  "3つのツールを組み合わせた"
+ ],
+ "options_ja": [
+  "理由・推論・推論する",
+  "モデルの推論実行に関するログ",
+  "版管理されたプロンプトの1つの版",
+  "3つのツールを組み合わせた"
+ ],
+ "explanation_ja": "inference-log ＝ モデルの推論実行に関するログ。\nquery/lookupは照会、inferenceは推論実行、reasoningは判断過程。",
+ "distractors_ja": [
+  "これは reasoning の意味です。inference-log は「モデルの推論実行に関するログ」です。",
+  "正解。inference-log は「モデルの推論実行に関するログ」です。",
+  "これは prompt version の意味です。inference-log は「モデルの推論実行に関するログ」です。",
+  "これは three-tool の意味です。inference-log は「モデルの推論実行に関するログ」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

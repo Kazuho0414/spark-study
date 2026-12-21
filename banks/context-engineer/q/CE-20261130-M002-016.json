@@ -1,0 +1,30 @@
+{
+ "stem": "An analytics engineer at a hospital network has built a Genie Agent (formerly Genie space) for bed-management managers: three tables, SQL expressions for occupancy rate, two parameterized example queries and short general instructions.\n\nBefore rollout, the department head asks for evidence that the Genie Agent answers the managers' real questions reliably, and for a way to detect when a later instruction change breaks something that used to work.\n\nThe engineer has the 40 questions managers ask most often, collected from ward meetings, and knows that managers phrase the same question in several ways.\n\nWhich validation approach meets both requirements?",
+ "options": [
+  "Add the 40 questions as common questions on the Genie Agent's landing page, then review the generated SQL each time a manager clicks one during the first month.",
+  "Ask three managers to test the Genie Agent for a week, upvote correct answers and add clarifications, then copy the upvoted queries in as examples.",
+  "Register each of the 40 questions as a parameterized example SQL query, so each answer becomes a verified answer that cannot drift.",
+  "Save the 40 questions as benchmarks with a SQL Answer each, add two to four phrasings per question, and rerun them after every change."
+ ],
+ "source_explanation": "Genie benchmarks are test questions with an optional SQL Answer; Genie's result is compared with that answer and rated, and only questions with a SQL Answer are scored automatically.\n\nAdding several phrasings of the same question checks that Genie is consistent, and rerunning the benchmark as you refine the Genie Agent tracks accuracy over time.\n\nIn practice: build benchmarks from what users really ask before rollout, and rerun them after every instruction or example change.\n\nResources:\n• [Databricks Docs — Test and monitor a Genie Agent](https://docs.databricks.com/aws/en/genie-agents/monitor)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://docs.databricks.com/aws/en/genie-agents/monitor"
+ ],
+ "stem_ja": "病院ネットワークの分析エンジニアは、病床管理担当者向けにGenie Agent（旧Genie space）を作成しました。3つのテーブル、病床稼働率のSQL式、パラメーター付きクエリ例2件、短い一般指示を設定しています。\n\n展開前に部門長は、担当者の実際の質問に信頼して回答できる証拠と、後の指示変更で以前できたことができなくなった場合に検出する方法を求めています。\n\nエンジニアは病棟会議から、担当者が最もよく尋ねる40問を収集しており、同じ質問にも複数の言い方があると把握しています。\n\n両方の要件を満たす検証方法はどれですか？",
+ "options_ja": [
+  "40問をGenie Agentの開始ページのよくある質問に追加し、最初の1か月は担当者がクリックするたびに生成SQLを確認する。",
+  "3人の担当者に1週間使ってもらい、正しい回答への高評価と補足を集め、高評価のクエリを例としてコピーする。",
+  "40問をすべてパラメーター付きSQL例として登録し、回答をそれぞれ、変化することのない検証済み回答にする。",
+  "40問それぞれにSQL Answerを付けたベンチマークを保存し、1問につき2～4通りの表現を追加し、変更のたびに再実行する。"
+ ],
+ "explanation_ja": "実際の質問に期待するSQLを対応させ、言い換えも含めた固定の評価セットを作ります。同じセットを変更前後で再実行すれば、実用性と回帰の両方を確認できます。「例示は振る舞いを教えるもの、ベンチマークは結果を測るもの」です。例の登録だけで、その後の回答が絶対に変わらないわけではありません。",
+ "distractors_ja": [
+  "手作業の確認には役立ちますが、変更後に同じ条件で繰り返す評価になりません。",
+  "有用なフィードバックですが、体系的な期待結果と回帰検出が不足します。",
+  "SQL例は生成の手掛かりであり、回答が変化しない保証にはなりません。",
+  "正解です。実際の質問と言い換えを、同じ期待結果で繰り返し検証できます。"
+ ],
+ "validation": "提供されたMock Exam 2 問16。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

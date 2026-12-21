@@ -1,0 +1,32 @@
+{
+ "stem": "A data pipeline can receive late-arriving duplicate records. Each incoming batch is already deduplicated internally, but the engineer must also prevent records from being inserted when the same unique key exists in a previously processed batch.\n\nWhich approach provides this cross-batch deduplication when writing to a Delta table?",
+ "options": [
+  "A. Rely on Delta Lake schema enforcement to reject duplicate records.",
+  "B. Run `VACUUM` after every batch.",
+  "C. Perform an insert-only `MERGE` using a unique-key matching condition.",
+  "D. Perform a full outer join on the unique key and overwrite the target table."
+ ],
+ "stem_ja": "データパイプラインに、遅れて到着する重複レコードが含まれることがあります。各入力バッチ内の重複は既に除去済みですが、以前に処理したバッチの一意キーと同じレコードも挿入しないようにする必要があります。\n\nDeltaテーブルへの書込みで、このバッチ間重複除去を実現する方法はどれですか。",
+ "options_ja": [
+  "Delta Lakeのスキーマ強制に任せて、重複レコードを拒否する。",
+  "各バッチの後にVACUUMを実行する。",
+  "一意キーの一致条件を使い、挿入だけを行うMERGEを実行する。",
+  "一意キーで完全外部結合し、対象テーブルを上書きする。"
+ ],
+ "explanation_ja": "バッチ内の重複除去だけでは、以前のバッチで保存済みのキーとの重複は防げません。insert-only MERGEで既存ターゲットとキーを照合し、WHEN NOT MATCHEDだけで挿入すれば、新規キーだけを追加できます。ソースバッチ内は既に一意という前提も重要です。「バッチ内はdedup、既存との照合はMERGE」と分けて覚えます。",
+ "distractors_ja": [
+  "スキーマ強制が検証するのは列や型などです。キーの一意性を自動的に強制する機能ではありません。",
+  "VACUUMは不要な古いファイルを消す処理で、同じキーのレコードを判別して除去しません。",
+  "既存に一致した行は挿入せず、未一致だけを追加するため、過去バッチとの重複を防げます。",
+  "単純な完全外部結合では重複防止のルールが明確にならず、全体上書きという余計な処理も発生します。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/delta/merge#data-deduplication-when-writing-into-delta-lake-tables",
+ "references": [
+  "https://docs.databricks.com/aws/en/delta/merge#data-deduplication-when-writing-into-delta-lake-tables",
+  "https://docs.databricks.com/aws/en/structured-streaming/delta-lake#upsert-from-streaming-queries-using-foreachbatch",
+  "https://docs.databricks.com/aws/en/structured-streaming/foreach",
+  "https://docs.databricks.com/aws/en/delta/vacuum"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

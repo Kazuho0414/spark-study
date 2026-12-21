@@ -1,0 +1,31 @@
+{
+ "stem": "A supermarket chain's store-operations agent answers managers' questions.\n\nAsked how many units of oat milk store 112 has in its backroom right now, it replied \"40 units\" from a memory entry saved two days ago.\n\nStock levels change every hour in the governed Delta table main.ops.inventory_current. Managers need current counts, and the agent should still remember each manager's reporting preferences.\n\nWhich change should the context engineer make?",
+ "options": [
+  "Answer stock levels from a Unity Catalog function that queries the current inventory table, and keep memory for manager preferences only.",
+  "Run the memory pipeline on demand after every conversation so that stock counts mentioned in each chat are extracted again and the memory entry stays fresh.",
+  "Keep each stock answer in the session history so that later questions in the same conversation reuse the count without another inventory lookup.",
+  "Add a saved-at timestamp to every stock memory entry and tell the agent in the system prompt to prefer the most recent entry it retrieves."
+ ],
+ "source_explanation": "Memory is meant for durable facts, preferences and decisions that still matter in a later conversation, such as how a manager likes reports laid out.\n\nA stock level is operational data that is out of date within the hour, so remembering it gives confident but wrong answers. The right source is a just-in-time lookup through a tool, such as a Unity Catalog function that runs a fixed query against the governed inventory table.\n\nIn practice: before writing something to memory, ask whether it will still be true next week; if not, give the agent a tool to fetch it instead.\n\nResources:\n• [Databricks Docs — Agent memory and sessions](https://docs.databricks.com/aws/en/agents/custom-agents/stateful-agents)\n• [Databricks Docs — Create agent tools using Unity Catalog functions](https://docs.databricks.com/aws/en/agents/custom-agents/create-custom-tool)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://docs.databricks.com/aws/en/agents/custom-agents/stateful-agents",
+  "https://docs.databricks.com/aws/en/agents/custom-agents/create-custom-tool"
+ ],
+ "stem_ja": "あるスーパーの店舗運用エージェントは、店長の質問に答える。\n\n店舗112のバックヤードにオーツミルクが今何個あるかを尋ねられ、2日前に保存したメモリエントリから「40個」と回答した。\n\n在庫数は、統制されたDeltaテーブル main.ops.inventory_current で毎時変わる。店長は現在の数量を必要とする一方、エージェントには各店長のレポートの好みも引き続き覚えていてほしい。\n\nコンテキストエンジニアはどの変更を行うべきか？",
+ "options_ja": [
+  "在庫数は現在の在庫テーブルを照会するUnity Catalog関数から回答し、メモリは店長の好みだけに使う。",
+  "会話ごとにメモリパイプラインをオンデマンド実行し、会話で言及された在庫数を再抽出してメモリエントリを新鮮に保つ。",
+  "在庫に再アクセスせず同じ会話の後の質問で再利用できるよう、各在庫回答をセッション履歴に残す。",
+  "在庫の全メモリエントリに保存時刻を付け、取得した中で最新のものを優先するようシステムプロンプトで指示する。"
+ ],
+ "explanation_ja": "長く有効な好みと、毎時変わる業務値を区別する。在庫は必要時に現在の統制テーブルを問い合わせ、店長の表示・レポートの好みは長期メモリに置く。最新の保存済みメモリであっても、実在庫が変われば古い。会話から再抽出する仕組みは、在庫システムの現在値を照会する代わりにはならない。",
+ "distractors_ja": [
+  "正解。現在値はライブな照会、長期的な好みはメモリという役割分担にする。",
+  "会話中の数値を抽出し直しても、在庫システムの現在値にはならない。",
+  "履歴に残した数量も時間とともに古くなる。",
+  "保存時刻を比べても、最新エントリが今の在庫と一致するとは限らない。"
+ ],
+ "validation": "提供されたMock Exam 4 問44。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nworkflow",
+ "stem_ja": "「workflow」の意味として最も適切なものを選んでください。",
+ "options": [
+  "タスク・達成すべき仕事",
+  "パイプライン・一連の処理経路",
+  "ワークフロー・業務の流れ",
+  "ジョブ・仕事"
+ ],
+ "options_ja": [
+  "タスク・達成すべき仕事",
+  "パイプライン・一連の処理経路",
+  "ワークフロー・業務の流れ",
+  "ジョブ・仕事"
+ ],
+ "explanation_ja": "workflow ＝ ワークフロー・業務の流れ。\ntaskは目的の仕事、workflow/pipelineは工程、jobは実行単位。",
+ "distractors_ja": [
+  "これは task の意味です。workflow は「ワークフロー・業務の流れ」です。",
+  "これは pipeline の意味です。workflow は「ワークフロー・業務の流れ」です。",
+  "正解。workflow は「ワークフロー・業務の流れ」です。",
+  "これは job の意味です。workflow は「ワークフロー・業務の流れ」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

@@ -1,0 +1,46 @@
+{
+ "stem": "A data engineer is working with a dataset that contains 2 billion records distributed across 10 Spark partitions. The engineer must compute an approximate count of distinct users based on the `user_id` column and also calculate the average of `transaction_amount`. Both calculations should be executed within a single aggregation step to minimize shuffle operations and improve performance.\n\nWhich Spark code snippet correctly performs these calculations while maintaining optimal performance?",
+ "options": [
+  "A.\n\n```\nfrom pyspark.sql.functions import approx_count_distinct, avg\n \ndf.agg(\n    approx_count_distinct(\"user_id\").alias(\"approx_count_distinct\"),\n    avg(\"transaction_amount\").alias(\"average_transaction\")\n).show()\n```",
+  "B.\n\n```\nfrom pyspark.sql.functions import countDistinct, avg\n \ndf.agg(\n    countDistinct(\"user_id\").alias(\"approx_count_distinct\"),\n    avg(\"transaction_amount\").alias(\"average_transaction\")\n).show()\n```",
+  "C.\n\n```\ndf.createOrReplaceTempView(\"transactions\")\n \nspark.sql(\"\"\"\nSELECT\nCOUNT(DISTINCT user_id) AS approx_count_distinct,\nAVG(transaction_amount) AS average_transaction\nFROM transactions\n\"\"\").show()\n```",
+  "D.\n\n```\nfrom pyspark.sql.functions import col\n \napprox_count = df.select(\"user_id\").distinct().count()\naverage_transaction = df.select(\"transaction_amount\").groupBy().avg().collect()[0][0]\n \nprint(approx_count, average_transaction)\n```"
+ ],
+ "explanation_ja": "approx_count_distinctとavgを同じaggに渡す。countDistinctは近似ではなく厳密集計。",
+ "distractors_ja": [
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/sql-ref-functions-builtin.html#aggregate-functions",
+ "source_explanation": "Correct Answer: A\n\nExplanation:\n\nThe requirement is to:\n\n- \nCompute an approximate distinct count of `user_id`\n\n- \nCompute the average of `transaction_amount`\n\n- \nPerform both calculations within a single aggregation step\n\n- \nMinimize shuffle operations for performance\n\nOption A correctly satisfies all these requirements.\n\n```\nfrom pyspark.sql.functions import approx_count_distinct, avg\n \ndf.agg(\n    approx_count_distinct(\"user_id\").alias(\"approx_count_distinct\"),\n    avg(\"transaction_amount\").alias(\"average_transaction\")\n).show()\n```\n\nKey foundational concepts:\n\n- \nSingle aggregation stage\n\n`df.agg()` allows multiple aggregation functions to be executed in one aggregation step. Spark constructs a single logical plan where both aggregates are computed together, minimizing shuffle stages.\n\n- \nApproximate distinct counting\n\n`approx_count_distinct()` uses the HyperLogLog++ algorithm, which provides a fast and memory-efficient approximation of distinct values. This is particularly useful for very large datasets such as the 2 billion records mentioned in the scenario.\n\n- \nPerformance benefit\n\nCompared to exact distinct counting, approximate counting:\n\n- \nReduces memory usage\n\n- \nReduces shuffle overhead\n\n- \nImproves scalability for very large datasets\n\nOfficial documentation:\n[https://spark.apache.org/docs/latest/sql-ref-functions-builtin.html#aggregate-functions](https://spark.apache.org/docs/latest/sql-ref-functions-builtin.html#aggregate-functions)\n\nWhy the other options are not the best choice:\n\nB.\n\n```\ncountDistinct(\"user_id\")\n```\n\n`countDistinct()` performs an exact distinct count, which requires a much heavier shuffle and aggregation process across partitions. For very large datasets, this is significantly more expensive than `approx_count_distinct()`. The question explicitly asks for an approximate count to improve performance.\n\nC.\n\n```\nCOUNT(DISTINCT user_id)\n```\n\nThis SQL expression performs the same exact distinct aggregation as `countDistinct()`. While it technically runs in a single aggregation step, it still requires a full shuffle for exact distinct computation, making it less performant than the approximate method.\n\nD.\n\n```\ndf.select(\"user_id\").distinct().count()\ndf.select(\"transaction_amount\").groupBy().avg()\n```\n\nThis approach is inefficient because:\n\n- \nIt performs two separate actions\n\n- \nIt triggers multiple Spark jobs\n\n- \n`distinct()` introduces a large shuffle\n\n- \n`collect()` brings results to the driver unnecessarily\n\nThis violates the requirement to perform both calculations in a single aggregation step and minimize shuffle operations.\n\nNeed-to-know foundational concept:\n\nSpark provides approximate aggregation functions (such as `approx_count_distinct`) specifically designed for large-scale analytics workloads. These functions trade a small amount of accuracy for significantly better performance and scalability, making them ideal for datasets containing billions of records.",
+ "source_option_explanations": [
+  "Correct Answer: A\n\nExplanation:\n\nThe requirement is to:\n\n- \nCompute an approximate distinct count of `user_id`\n\n- \nCompute the average of `transaction_amount`\n\n- \nPerform both calculations within a single aggregation step\n\n- \nMinimize shuffle operations for performance\n\nOption A correctly satisfies all these requirements.\n\n```\nfrom pyspark.sql.functions import approx_count_distinct, avg\n \ndf.agg(\n    approx_count_distinct(\"user_id\").alias(\"approx_count_distinct\"),\n    avg(\"transaction_amount\").alias(\"average_transaction\")\n).show()\n```\n\nKey foundational concepts:\n\n- \nSingle aggregation stage\n\n`df.agg()` allows multiple aggregation functions to be executed in one aggregation step. Spark constructs a single logical plan where both aggregates are computed together, minimizing shuffle stages.\n\n- \nApproximate distinct counting\n\n`approx_count_distinct()` uses the HyperLogLog++ algorithm, which provides a fast and memory-efficient approximation of distinct values. This is particularly useful for very large datasets such as the 2 billion records mentioned in the scenario.\n\n- \nPerformance benefit\n\nCompared to exact distinct counting, approximate counting:\n\n- \nReduces memory usage\n\n- \nReduces shuffle overhead\n\n- \nImproves scalability for very large datasets",
+  "B.\n\n```\ncountDistinct(\"user_id\")\n```\n\n`countDistinct()` performs an exact distinct count, which requires a much heavier shuffle and aggregation process across partitions. For very large datasets, this is significantly more expensive than `approx_count_distinct()`. The question explicitly asks for an approximate count to improve performance.",
+  "C.\n\n```\nCOUNT(DISTINCT user_id)\n```\n\nThis SQL expression performs the same exact distinct aggregation as `countDistinct()`. While it technically runs in a single aggregation step, it still requires a full shuffle for exact distinct computation, making it less performant than the approximate method.",
+  "D.\n\n```\ndf.select(\"user_id\").distinct().count()\ndf.select(\"transaction_amount\").groupBy().avg()\n```\n\nThis approach is inefficient because:\n\n- \nIt performs two separate actions\n\n- \nIt triggers multiple Spark jobs\n\n- \n`distinct()` introduces a large shuffle\n\n- \n`collect()` brings results to the driver unnecessarily"
+ ],
+ "references": [
+  "https://spark.apache.org/docs/latest/sql-ref-functions-builtin.html#aggregate-functions"
+ ],
+ "images": [],
+ "revision": null,
+ "validation": "設問・全選択肢を静的確認。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "データエンジニアが、10個のSparkパーティションに分かれた20億件のレコードを持つデータセットを処理しています。user_id列に基づく一意なユーザー数の近似値と、transaction_amountの平均を求める必要があります。シャッフル操作を最小限にし、性能を改善するため、両方を1回の集約で計算しなければなりません。\n\n最適なパフォーマンスを保ちながら、この計算を正しく行うSparkコードはどれですか。",
+  "options": [
+   "```\nfrom pyspark.sql.functions import approx_count_distinct, avg\n \ndf.agg(\n    approx_count_distinct(\"user_id\").alias(\"approx_count_distinct\"),\n    avg(\"transaction_amount\").alias(\"average_transaction\")\n).show()\n```",
+   "```\nfrom pyspark.sql.functions import countDistinct, avg\n \ndf.agg(\n    countDistinct(\"user_id\").alias(\"approx_count_distinct\"),\n    avg(\"transaction_amount\").alias(\"average_transaction\")\n).show()\n```",
+   "```\ndf.createOrReplaceTempView(\"transactions\")\n \nspark.sql(\"\"\"\nSELECT\nCOUNT(DISTINCT user_id) AS approx_count_distinct,\nAVG(transaction_amount) AS average_transaction\nFROM transactions\n\"\"\").show()\n```",
+   "```\nfrom pyspark.sql.functions import col\n \napprox_count = df.select(\"user_id\").distinct().count()\naverage_transaction = df.select(\"transaction_amount\").groupBy().avg().collect()[0][0]\n \nprint(approx_count, average_transaction)\n```"
+  ],
+  "explanation": "要件は「近似」と「1つの集約」です。approx_count_distinctとavgを同じaggへ渡します。列の別名にapproxと書くだけでは、厳密集計が近似にはなりません。",
+  "reasons": [
+   "近似関数と平均関数を、同じ集約にまとめています。",
+   "countDistinctは厳密なユニーク数で、近似という要件と異なります。",
+   "COUNT(DISTINCT ...)も厳密集計です。",
+   "近似ではなく、計算も別々の処理になっています。"
+  ]
+ }
+}

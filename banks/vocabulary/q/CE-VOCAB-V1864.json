@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nchunking strategy",
+ "stem_ja": "「chunking strategy」の意味として最も適切なものを選んでください。",
+ "options": [
+  "解析する・構造を読み取る",
+  "文書全体に及ぶ",
+  "文書・文書化・ドキュメント",
+  "文書をどう分割するかの方針"
+ ],
+ "options_ja": [
+  "解析する・構造を読み取る",
+  "文書全体に及ぶ",
+  "文書・文書化・ドキュメント",
+  "文書をどう分割するかの方針"
+ ],
+ "explanation_ja": "chunking strategy ＝ 文書をどう分割するかの方針。\nfilteringは絞り込み、parsingは構造解析、chunkingは文書分割。",
+ "distractors_ja": [
+  "これは parsing の意味です。chunking strategy は「文書をどう分割するかの方針」です。",
+  "これは document-wide の意味です。chunking strategy は「文書をどう分割するかの方針」です。",
+  "これは document の意味です。chunking strategy は「文書をどう分割するかの方針」です。",
+  "正解。chunking strategy は「文書をどう分割するかの方針」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

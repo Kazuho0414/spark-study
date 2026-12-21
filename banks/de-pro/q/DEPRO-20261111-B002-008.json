@@ -1,0 +1,35 @@
+{
+ "stem": "Where in the Spark UI should an engineer investigate a performance issue caused by failure to use predicate pushdown?",
+ "options": [
+  "A. In an executor log, by searching for the phrase `predicate push-down`",
+  "B. In a stage-detail page, by reviewing the Input value in the Completed Stages table",
+  "C. In the Storage page, by identifying RDDs that have not been persisted to disk",
+  "D. In the Delta transaction log, by reviewing stored column statistics",
+  "E. In the SQL query’s execution-detail page, by examining the physical plan"
+ ],
+ "stem_ja": "述語プッシュダウンが使われていないことによる性能問題を調べるには、Spark UIのどこを確認すべきですか。",
+ "options_ja": [
+  "エグゼキューターログで、predicate push-downという語句を検索する。",
+  "ステージ詳細ページで、Completed Stages表のInputの値を確認する。",
+  "Storageページで、ディスクに永続化されていないRDDを見つける。",
+  "Deltaトランザクションログで、保存済みの列統計を確認する。",
+  "SQLクエリの実行詳細ページで、物理実行計画を調べる。"
+ ],
+ "explanation_ja": "述語プッシュダウンは、フィルターをデータソースへ渡す実行計画の最適化です。スキャン演算子のPushedFiltersなどを見て、条件が実際に渡されたかを確認します。読み取り量が大きいという数値だけでは、プッシュダウンの有無までは判断できません。",
+ "distractors_ja": [
+  "特定の文字列が必ずログに出るわけではなく、物理計画の確認が直接的です。",
+  "読み取り量は影響を示しますが、プッシュダウンの有無そのものは分かりません。",
+  "キャッシュ状態と、ソースへ渡されたフィルター条件は別です。",
+  "Deltaのファイル統計と、実際のクエリの述語プッシュダウンは別です。",
+  "実際に選ばれたスキャンやフィルターの適用を確認できます。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/web-ui.html#sql-tab",
+ "references": [
+  "https://spark.apache.org/docs/latest/web-ui.html#sql-tab",
+  "https://docs.databricks.com/aws/en/optimizations/spark-ui-guide/",
+  "https://docs.databricks.com/aws/en/query-federation/performance-recommendations",
+  "https://www.databricks.com/sites/default/files/2026-07/databricks-certified-data-engineer-professional-exam-guide-july-3-2026.pdf"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

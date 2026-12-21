@@ -1,0 +1,32 @@
+{
+ "stem": "Designing a PySpark application for unit testing can require substantial upfront effort or refactoring of existing jobs. Which benefit most directly justifies this effort?",
+ "options": [
+  "A. It improves the quality of the data being processed.",
+  "B. It validates a complete application use case from end to end.",
+  "C. It simplifies troubleshooting by isolating and testing each processing step independently.",
+  "D. It ensures all processing steps interact correctly to produce the expected result."
+ ],
+ "stem_ja": "ユニットテスト可能なPySparkアプリケーションの設計には、大きな初期作業や既存ジョブのリファクタリングが必要になる場合があります。この作業を最も直接的に正当化する利点はどれですか。",
+ "options_ja": [
+  "処理対象データの品質を改善する。",
+  "アプリケーションの完全なユースケースを、端から端まで検証する。",
+  "各処理ステップを分離して独立にテストすることで、トラブルシューティングが容易になる。",
+  "すべての処理ステップが正しく連携して、期待する結果を生成することを保証する。"
+ ],
+ "explanation_ja": "小さな変換関数に分けて単独で確認できれば、不具合を起こした処理を特定しやすくなります。全パイプラインを毎回動かす必要が減り、変更の影響も確認しやすくなります。主な利点は、部品単位の検証と原因切り分けです。",
+ "distractors_ja": [
+  "品質に間接的な効果はありますが、単体テストの主目的を直接説明していません。",
+  "全体のユースケースはエンドツーエンドテストで確認します。",
+  "独立した処理を確認し、不具合の範囲を狭められます。",
+  "部品間の連携は統合テストの対象で、単体テストだけでは保証できません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/notebooks/testing",
+ "references": [
+  "https://docs.databricks.com/aws/en/notebooks/testing",
+  "https://spark.apache.org/docs/latest/api/python/getting_started/testing_pyspark.html",
+  "https://learn.microsoft.com/en-us/aspnet/core/test/integration-tests",
+  "https://www.databricks.com/sites/default/files/2026-07/databricks-certified-data-engineer-professional-exam-guide-july-3-2026.pdf"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

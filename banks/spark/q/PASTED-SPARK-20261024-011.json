@@ -1,0 +1,46 @@
+{
+ "stem": "A data engineer needs to append all rows from one table to another. However, one of the columns present in the first table does not exist in the second table. When running the code below, the following error occurs:\n\nAnalysisException: [NUM_COLUMNS_MISMATCH] UNION can only be performed on inputs with the same number of columns.\n\nThe current implementation is:\n\n`anz_df = au_df.union(nz_df)`\n\nThe DataFrame au_df contains one additional column that is missing in nz_df, although the remaining columns share the same names and data types.\n\nWhat change should the data engineer make so that the DataFrames can be successfully combined?",
+ "options": [
+  "A.anz_df = au_df.unionByName(nz_df, allowMissingColumns=False)",
+  "B.anz_df = au_df.unionAll(nz_df)",
+  "C.anz_df = au_df.unionByName(nz_df, allowMissingColumns=True)",
+  "D.anz_df = au_df.join(nz_df, how='full_outer')"
+ ],
+ "explanation_ja": "列名で揃え、片側にない列をNULLで補うunionByNameのallowMissingColumns=Trueを使う。",
+ "distractors_ja": [
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.unionByName.html",
+ "source_explanation": "Correct Answer: C. anz_df = au_df.unionByName(nz_df, allowMissingColumns=True)\n\nExplanation:\n\nIn Apache Spark, the standard `union()` operation requires both DataFrames to have the same number of columns and the same schema order. If one DataFrame contains an additional column, Spark throws the error:\n\n`AnalysisException: [NUM_COLUMNS_MISMATCH] UNION can only be performed on inputs with the same number of columns.`\n\nSpark provides a more flexible method called `unionByName()`, which aligns columns based on column names rather than column positions. When the parameter `allowMissingColumns=True` is used, Spark automatically handles schema differences by inserting NULL values for columns that are missing in one of the DataFrames.\n\nCorrect implementation:\n\n```\nanz_df = au_df.unionByName(nz_df, allowMissingColumns=True)\n```\n\nExecution behavior:\n\n- \nColumns with the same names are matched together.\n\n- \nIf a column exists in `au_df` but not in `nz_df`, Spark adds that column to `nz_df` with NULL values.\n\n- \nThe resulting DataFrame contains the union of both schemas.\n\nThis allows the append operation to succeed even when schemas differ.\n\nOfficial documentation:\n[https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.unionByName.html](https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.unionByName.html)\n\nWhy the other options are not the best choice:\n\nA. `anz_df = au_df.unionByName(nz_df, allowMissingColumns=False)`\nThis still requires both DataFrames to contain the exact same set of columns. Since `au_df` has an extra column, Spark will still throw a schema mismatch error.\n\nB. `anz_df = au_df.unionAll(nz_df)`\n`unionAll()` is deprecated and behaves similarly to `union()`, meaning the schemas must still match exactly. It will still fail due to the column mismatch.\n\nD. `anz_df = au_df.join(nz_df, how='full_outer')`\nA join combines rows based on matching column values (keys). The requirement here is to append rows from one table to another, which is a vertical operation. Using a join would produce an entirely different result and is not appropriate.\n\nNeed-to-know foundational concept:\n\nSpark supports two main ways to combine DataFrames vertically:\n\n- \nunion()\n\n- \nRequires identical schemas\n\n- \nMatches columns by position\n\n- \nunionByName()\n\n- \nMatches columns by name\n\n- \nCan optionally handle missing columns using `allowMissingColumns=True`\n\nWhen dealing with evolving schemas or datasets with slightly different structures, `unionByName()` with `allowMissingColumns=True` is the recommended approach.",
+ "source_option_explanations": [
+  "A. `anz_df = au_df.unionByName(nz_df, allowMissingColumns=False)`\nThis still requires both DataFrames to contain the exact same set of columns. Since `au_df` has an extra column, Spark will still throw a schema mismatch error.",
+  "B. `anz_df = au_df.unionAll(nz_df)`\n`unionAll()` is deprecated and behaves similarly to `union()`, meaning the schemas must still match exactly. It will still fail due to the column mismatch.",
+  "Correct Answer: C. anz_df = au_df.unionByName(nz_df, allowMissingColumns=True)\n\nExplanation:\n\nIn Apache Spark, the standard `union()` operation requires both DataFrames to have the same number of columns and the same schema order. If one DataFrame contains an additional column, Spark throws the error:\n\n`AnalysisException: [NUM_COLUMNS_MISMATCH] UNION can only be performed on inputs with the same number of columns.`\n\nSpark provides a more flexible method called `unionByName()`, which aligns columns based on column names rather than column positions. When the parameter `allowMissingColumns=True` is used, Spark automatically handles schema differences by inserting NULL values for columns that are missing in one of the DataFrames.\n\nCorrect implementation:\n\n```\nanz_df = au_df.unionByName(nz_df, allowMissingColumns=True)\n```\n\nExecution behavior:\n\n- \nColumns with the same names are matched together.\n\n- \nIf a column exists in `au_df` but not in `nz_df`, Spark adds that column to `nz_df` with NULL values.\n\n- \nThe resulting DataFrame contains the union of both schemas.",
+  "D. `anz_df = au_df.join(nz_df, how='full_outer')`\nA join combines rows based on matching column values (keys). The requirement here is to append rows from one table to another, which is a vertical operation. Using a join would produce an entirely different result and is not appropriate."
+ ],
+ "references": [
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.unionByName.html"
+ ],
+ "images": [],
+ "revision": null,
+ "validation": "設問・全選択肢を静的確認。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "データエンジニアが、あるテーブルの全行を別のテーブルへ追加する必要があります。しかし、最初のテーブルの1列が、2つ目のテーブルには存在しません。現在の実装を実行すると、次のエラーが発生します。\n\nAnalysisException: [NUM_COLUMNS_MISMATCH] UNIONは、列数が同じ入力に対してしか実行できません。\n\n現在の実装：\n\n`anz_df = au_df.union(nz_df)`\n\nau_dfにはnz_dfにない列が1つ余分にありますが、それ以外の列名とデータ型は一致しています。\n\nDataFrame同士を正常に結合するために、どのように変更しますか。",
+  "options": [
+   "anz_df = au_df.unionByName(nz_df, allowMissingColumns=False)",
+   "anz_df = au_df.unionAll(nz_df)",
+   "anz_df = au_df.unionByName(nz_df, allowMissingColumns=True)",
+   "anz_df = au_df.join(nz_df, how='full_outer')"
+  ],
+  "explanation": "unionByNameは列名で対応させます。allowMissingColumns=Trueを加えると、片側にない列をNULLで補い、列数が違っても行を追加できます。",
+  "reasons": [
+   "不足列を許可しないため、今回の不一致を解消できません。",
+   "unionと同様、列数を一致させる必要があります。",
+   "列名を合わせ、不足列をNULLで補う指定です。",
+   "joinはキーで横に結合する操作で、行を縦に追加するunionとは異なります。"
+  ]
+ }
+}

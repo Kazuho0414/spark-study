@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nfield-service",
+ "stem_ja": "「field-service」の意味として最も適切なものを選んでください。",
+ "options": [
+  "手順・処理手続き",
+  "現場での保守・作業支援",
+  "絞り込みをしていない",
+  "パイプライン・一連の処理経路"
+ ],
+ "options_ja": [
+  "手順・処理手続き",
+  "現場での保守・作業支援",
+  "絞り込みをしていない",
+  "パイプライン・一連の処理経路"
+ ],
+ "explanation_ja": "field-service ＝ 現場での保守・作業支援。\nfield＝データ項目／現場。columnや現場保守の文脈を区別する。",
+ "distractors_ja": [
+  "これは procedure の意味です。field-service は「現場での保守・作業支援」です。",
+  "正解。field-service は「現場での保守・作業支援」です。",
+  "これは unfiltered の意味です。field-service は「現場での保守・作業支援」です。",
+  "これは pipeline の意味です。field-service は「現場での保守・作業支援」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

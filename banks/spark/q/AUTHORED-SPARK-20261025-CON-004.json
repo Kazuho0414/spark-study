@@ -1,0 +1,46 @@
+{
+ "stem": "A team plans to move an existing PySpark DataFrame application to Spark Connect. Most transformations are supported, but the application uses one less common DataFrame method. The team cannot assume that support in the traditional in-process PySpark API proves support in Spark Connect for the target release. What is the most reliable first check before choosing a replacement or running a migration test?",
+ "options": [
+  "Verify only that the method is supported in pandas, because Spark Connect delegates every method to pandas.",
+  "Consult the target release API reference for an explicit Spark Connect support indication on that method.",
+  "Check only whether the client machine has Java installed.",
+  "Assume all DataFrame methods are supported because the class name is the same."
+ ],
+ "stem_ja": "A team plans to move an existing PySpark DataFrame application to Spark Connect. Most transformations are supported, but the application uses one less common DataFrame method. The team cannot assume that support in the traditional in-process PySpark API proves support in Spark Connect for the target release. What is the most reliable first check before choosing a replacement or running a migration test?",
+ "options_ja": [
+  "Verify only that the method is supported in pandas, because Spark Connect delegates every method to pandas.",
+  "Consult the target release API reference for an explicit Spark Connect support indication on that method.",
+  "Check only whether the client machine has Java installed.",
+  "Assume all DataFrame methods are supported because the class name is the same."
+ ],
+ "explanation_ja": "公式Connect概要は、対応APIにSupports Spark Connectの注記があるため対象versionのAPI referenceを確認するよう案内する。class全体の概論から個別methodへ無条件に一般化しない。",
+ "distractors_ja": [
+  "Spark Connectは全操作をpandasへ委譲する実装ではない。",
+  "正答。対象version・対象methodの明示対応を確認する。",
+  "client Java有無ではremote method対応を判断できない。",
+  "DataFrameの大部分の対応は、すべてのmethod対応の保証ではない。"
+ ],
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/spark-connect-overview.html"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/spark-connect-overview.html",
+ "validation": "公式文書と選択肢の整合性を確認。実行未検証。",
+ "revision": null,
+ "images": [],
+ "feedback_ja": {
+  "stem": "チームは、既存のPySpark DataFrameアプリケーションをSpark Connectへ移行する予定です。大半の変換はサポートされていますが、アプリケーションはあまり一般的でないDataFrameメソッドを1つ使用しています。従来の同一プロセス型のPySpark APIで使えるからといって、対象リリースのSpark Connectでも使えるとは仮定できません。代替手段を選んだり、移行テストを実行したりする前に、最初に行う最も確かな確認はどれですか？",
+  "options": [
+   "Spark Connectはすべてのメソッドをpandasに委譲するため、pandasでサポートされているかだけを確認する。",
+   "対象リリースのAPIリファレンスを参照し、そのメソッドにSpark Connectのサポートが明示されているか確認する。",
+   "クライアントマシンにJavaがインストールされているかだけを確認する。",
+   "クラス名が同じなので、すべてのDataFrameメソッドがサポートされると仮定する。"
+  ],
+  "explanation": "対象リリースの個別メソッドに、Supports Spark Connectなどの対応表記があるか確認します。従来PySparkや同名クラスにあることだけでは、対応を保証できません。",
+  "reasons": [
+   "Spark Connectは全操作をpandasへ委譲する実装ではない。",
+   "対象version・対象methodの明示対応を確認する。",
+   "client Java有無ではremote method対応を判断できない。",
+   "DataFrameの大部分の対応は、すべてのmethod対応の保証ではない。"
+  ]
+ }
+}

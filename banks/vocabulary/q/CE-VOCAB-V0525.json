@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nderived",
+ "stem_ja": "「derived」の意味として最も適切なものを選んでください。",
+ "options": [
+  "生成する・生成処理",
+  "抽出する・抽出",
+  "導出する・〜から得る",
+  "提供する・配信する・サービス"
+ ],
+ "options_ja": [
+  "生成する・生成処理",
+  "抽出する・抽出",
+  "導出する・〜から得る",
+  "提供する・配信する・サービス"
+ ],
+ "explanation_ja": "derived ＝ 導出する・〜から得る。\nderive/inferは導く、extractは取り出す、generateは作る。",
+ "distractors_ja": [
+  "これは generate の意味です。derived は「導出する・〜から得る」です。",
+  "これは extract の意味です。derived は「導出する・〜から得る」です。",
+  "正解。derived は「導出する・〜から得る」です。",
+  "これは serve の意味です。derived は「導出する・〜から得る」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

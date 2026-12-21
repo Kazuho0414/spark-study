@@ -1,0 +1,37 @@
+{
+ "stem": "A Lakeflow Job contains three notebook tasks with the following dependency graph:\n\n- \nTask A has no dependencies.\n\n- \nTasks B and C both depend on Task A.\n\n- \nAfter Task A succeeds, Tasks B and C run in parallel.\n\nDuring a scheduled job run, Tasks A and B succeed, but Task C fails. Assume the notebooks use ordinary independent Delta write operations and do not use an explicit multi-statement transaction.\n\nWhich statement correctly describes the resulting state?",
+ "options": [
+  "A. Changes successfully committed by Tasks A and B remain; operations completed and committed by Task C before its failure may also remain.",
+  "B. Changes from Tasks A and B remain, but every change made by Task C is automatically rolled back.",
+  "C. Only Task A’s changes remain because the parallel failure prevents Task B from committing.",
+  "D. Lakeflow Jobs waits for the complete task DAG to succeed before committing any changes.",
+  "E. Failure of Task C automatically rolls back all changes made during the job run."
+ ],
+ "stem_ja": "Lakeflow Jobに、次の依存グラフを持つ3つのノートブックタスクがあります。\n\n- タスクAには依存関係がない。\n- タスクBとCは、どちらもAに依存する。\n- Aが成功すると、BとCは並列に実行される。\n\nスケジュール実行中、AとBは成功しましたが、Cは失敗しました。各ノートブックは通常の独立したDelta書き込みを使い、明示的な複数ステートメントのトランザクションは使わないものとします。\n\n結果の状態を正しく説明するものはどれですか。",
+ "options_ja": [
+  "AとBが正常にコミットした変更は残り、Cが失敗前に完了・コミットした操作の変更も残る可能性がある。",
+  "AとBの変更は残るが、Cによるすべての変更は自動的にロールバックされる。",
+  "並列実行の失敗によりBはコミットできないので、Aの変更だけが残る。",
+  "Lakeflow JobsはタスクDAG全体が成功するまで、どの変更もコミットしない。",
+  "Cの失敗によって、ジョブ実行中のすべての変更が自動的にロールバックされる。"
+ ],
+ "explanation_ja": "Lakeflow Jobsは実行順序や成否を管理しますが、DAG全体を自動で1つのトランザクションにはしません。成功したAとBの書き込みは残ります。Cも、失敗前に独立してコミット済みの書き込みがあれば残ります。ジョブ失敗と全体ロールバックを同一視しないのがポイントです。",
+ "distractors_ja": [
+  "各書き込みの独立したコミットと、タスクの成否を正しく区別しています。",
+  "Cも途中でコミット済みの書き込みを残す場合があります。",
+  "Cの失敗は、既に成功したBの独立したコミットを取り消しません。",
+  "DAG全体の成功を待つ一括コミットという動作ではありません。",
+  "ジョブ失敗による自動的な全体ロールバックはありません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/jobs/repair-job-failures",
+ "references": [
+  "https://docs.databricks.com/aws/en/jobs/repair-job-failures",
+  "https://docs.databricks.com/aws/en/jobs/monitor",
+  "https://docs.databricks.com/aws/en/jobs/run-if",
+  "https://docs.databricks.com/aws/en/jobs/control-flow",
+  "https://docs.databricks.com/aws/en/lakehouse/acid",
+  "https://docs.databricks.com/aws/en/transactions/"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\ninterrupt",
+ "stem_ja": "「interrupt」の意味として最も適切なものを選んでください。",
+ "options": [
+  "中断する・中断",
+  "解釈する・解釈",
+  "構築する・構築",
+  "再開する・中断位置から続ける"
+ ],
+ "options_ja": [
+  "中断する・中断",
+  "解釈する・解釈",
+  "構築する・構築",
+  "再開する・中断位置から続ける"
+ ],
+ "explanation_ja": "interrupt ＝ 中断する・中断。",
+ "distractors_ja": [
+  "正解。interrupt は「中断する・中断」です。",
+  "これは interpret の意味です。interrupt は「中断する・中断」です。",
+  "これは construct の意味です。interrupt は「中断する・中断」です。",
+  "これは resume の意味です。interrupt は「中断する・中断」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

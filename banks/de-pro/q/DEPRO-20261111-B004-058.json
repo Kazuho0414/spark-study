@@ -1,0 +1,33 @@
+{
+ "stem": "A Lakeflow Job contains three notebook tasks. Task A runs first. After Task A succeeds, Tasks B and C run concurrently. During a scheduled run, Tasks A and B succeed, but Task C fails.\n\nWhich statement correctly describes the resulting task and data state?",
+ "options": [
+  "A. Tasks A and B remain successful, while operations completed by Task C before its failure might already have committed.",
+  "B. The failure of Task C causes Databricks to roll back every change made by all three tasks.",
+  "C. Lakeflow Jobs delays all Lakehouse commits until every task in the dependency graph succeeds.",
+  "D. Tasks A and B remain successful, but every change made by Task C is automatically rolled back."
+ ],
+ "stem_ja": "Lakeflow Jobに3つのノートブックタスクがあります。Aが最初に動き、その成功後にBとCが並列実行されます。ある定期実行でAとBは成功し、Cだけが失敗しました。\n\nタスクとデータの状態を正しく説明する記述はどれですか。",
+ "options_ja": [
+  "AとBは成功のままで、Cも失敗前に完了した操作が既にコミットされている可能性がある。",
+  "Cの失敗により、3タスクすべての変更がDatabricksによってロールバックされる。",
+  "依存グラフの全タスクが成功するまで、Lakeflow Jobsがレイクハウスへの全コミットを遅らせる。",
+  "AとBは成功のままだが、Cの全変更は自動的にロールバックされる。"
+ ],
+ "explanation_ja": "ジョブの依存関係は実行順序を制御しますが、全タスクを1つのトランザクションにしません。A・Bの成功やコミットは残り、Cにも失敗前にコミット済みの文があり得ます。ジョブ全体の失敗状態と、各書込みの原子性を混同しないことが要点です。",
+ "distractors_ja": [
+  "タスク状態と、既にコミットされた処理の永続性を正しく区別しています。",
+  "ジョブDAG全体を自動で1つのトランザクションへまとめる機能ではありません。",
+  "書込みのコミットは各操作や明示トランザクションで決まり、全タスク成功まで自動保留しません。",
+  "Cの中でも別々の操作が成功・コミット済みなら、後の失敗で自動取消しされません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/jobs/repair-job-failures",
+ "references": [
+  "https://docs.databricks.com/aws/en/jobs/repair-job-failures",
+  "https://docs.databricks.com/aws/en/jobs",
+  "https://docs.databricks.com/aws/en/jobs/run-if",
+  "https://docs.databricks.com/aws/en/transactions/",
+  "https://docs.databricks.com/aws/en/jobs/monitor"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

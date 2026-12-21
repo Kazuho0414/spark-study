@@ -1,0 +1,30 @@
+{
+ "stem": "An analyst has written a SQL statement in the SQL editor. They want to find and reuse the statement later, and potentially display its results on a dashboard as a counter, table, or chart. How should they retain the statement?",
+ "options": [
+  "Save it as a dashboard.",
+  "Save it in a notebook.",
+  "Save it as a query.",
+  "Save it on the Query History page."
+ ],
+ "source_explanation": "Correct Answer\n\nC. Save it as a query.\n\nExam Reasoning Explanation\n\nThe analyst needs a reusable SQL editor asset. A query retains the statement and can be opened again; its results can be visualized and added to a dashboard.\n\nKey Exam Clues\n\n- “SQL editor” — technical signal: Points to a Databricks SQL query.\n\n- “Find and reuse the statement later” — hard requirement: Calls for a retained query, rather than a record of one execution.\n\nWhy This Is Correct\n\nDatabricks lets analysts access their queries in the SQL editor, create visualizations from query results, and add a query with its visualizations to an AI/BI dashboard. Counter, table, and chart are supported visualization types.\n\nWhy the Other Options Are Not the Best Fit\n\n- Option A — Different use case: A dashboard presents results; it is not the SQL editor asset used to retain the statement for reuse.\n\n- Option B — Technically possible but not best: A notebook can contain SQL, but the analyst has already authored this statement in the SQL editor and wants to retain it there.\n\n- Option D — Incorrect: Query History records executions. It is not where the analyst saves a reusable query.\n\nExam Trap\n\nThe new SQL editor continuously autosaves query content. Its Save button also controls when draft changes are applied to related assets. That interface detail does not change the answer: the reusable asset is a query, not a Query History entry.\n\nFoundation Concept\n\nA query is the reusable definition of SQL work; query history records runs of that work. A visualization displays results, and a dashboard assembles visualizations for viewers.\n\nReal-World Connection\n\nAn analyst can keep a named query for a sales metric, visualize its result as a counter, and add that visualization to a dashboard. Keeping the query accessible makes later SQL changes easier to manage.\n\nMemory Hook\n\nReuse the SQL: query. Review a past run: Query History.\n\n30-Second Exam Takeaway\n\nWhen the task starts in the SQL editor and asks how to retain a statement for later use, choose Query. A dashboard is the eventual presentation destination.\n\nOfficial References\n\n[Databricks — Write queries in the new SQL editor](https://docs.databricks.com/gcp/en/sql/user/sql-editor/write-queries):\n\nSupports: Creating, reopening, and retaining SQL editor queries, including current autosave behavior.\n\n[Databricks — View query results in the new SQL editor](https://docs.databricks.com/gcp/en/sql/user/sql-editor/results):\n\nSupports: Creating visualizations from results and adding the query and visualizations to a dashboard.\n\n[Databricks — Query history](https://docs.databricks.com/aws/en/sql/user/queries/query-history):\n\nSupports: The distinction between a saved query and a record of its execution.\n\n[Databricks — Certified Data Analyst Associate exam guide](https://www.databricks.com/sites/default/files/2025-10/databricks-certified-data-analyst-associate-oct-2025.pdf):\n\nSupports: The official dashboards and visualizations domain.",
+ "source_option_explanations": [
+  "Option A — Different use case: A dashboard presents results; it is not the SQL editor asset used to retain the statement for reuse.",
+  "Option B — Technically possible but not best: A notebook can contain SQL, but the analyst has already authored this statement in the SQL editor and wants to retain it there.",
+  "Correct Answer\n\nC. Save it as a query.\n\nExam Reasoning Explanation\n\nThe analyst needs a reusable SQL editor asset. A query retains the statement and can be opened again; its results can be visualized and added to a dashboard.\n\nKey Exam Clues\n\n- “SQL editor” — technical signal: Points to a Databricks SQL query.\n\n- “Find and reuse the statement later” — hard requirement: Calls for a retained query, rather than a record of one execution.\n\nWhy This Is Correct\n\nDatabricks lets analysts access their queries in the SQL editor, create visualizations from query results, and add a query with its visualizations to an AI/BI dashboard. Counter, table, and chart are supported visualization types.",
+  "Option D — Incorrect: Query History records executions. It is not where the analyst saves a reusable query."
+ ],
+ "references": [
+  "https://docs.databricks.com/gcp/en/sql/user/sql-editor/write-queries",
+  "https://docs.databricks.com/gcp/en/sql/user/sql-editor/results",
+  "https://docs.databricks.com/aws/en/sql/user/queries/query-history"
+ ],
+ "source_url": "https://www.udemy.com/course/databricks-certified-data-analyst-associate-practice-tests-z/",
+ "explanation_ja": "回答後の英語原文解説を参照してください。",
+ "distractors_ja": [
+  "原文解説を参照してください。",
+  "原文解説を参照してください。",
+  "原文解説を参照してください。",
+  "原文解説を参照してください。"
+ ],
+ "validation": "添付の英語原文と正答キーを保持。日本語の全文訳は未収録。原資料に由来する旧UI・用語を含みます。"
+}

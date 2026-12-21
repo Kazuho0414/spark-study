@@ -1,0 +1,46 @@
+{
+ "stem": "A developer initializes a SparkSession using the following code:\n\n```\nspark = SparkSession.builder \\\n    .appName(\"Analytics Application\") \\\n    .getOrCreate()\n```\n\nWhich statement correctly describes the behavior of the SparkSession created in this code?",
+ "options": [
+  "A.\nThe `getOrCreate()` method explicitly destroys any existing SparkSession and then creates a new one.",
+  "B.\nA SparkSession is unique for each `appName`, and calling `getOrCreate()` with the same name will return the previously created SparkSession.",
+  "C.\nIf a SparkSession already exists, this code returns the existing session instead of creating a new one.",
+  "D.\nA new SparkSession is created every time the `getOrCreate()` method is called."
+ ],
+ "explanation_ja": "getOrCreateは利用可能な既存SparkSessionを返す。appName別にセッションを分離する機能ではない。",
+ "distractors_ja": [
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.SparkSession.builder.getOrCreate.html",
+ "source_explanation": "Correct Answer: C. If a SparkSession already exists, this code returns the existing session instead of creating a new one.\n\nExplanation:\n\nIn Apache Spark, the `SparkSession` is the entry point for working with Spark functionality such as:\n\n- \nSpark SQL\n\n- \nDataFrames\n\n- \nStructured Streaming\n\n- \nCatalog operations\n\nThe method `getOrCreate()` follows a simple rule:\n\n- \nIf a SparkSession already exists → return the existing session\n\n- \nIf no SparkSession exists → create a new one\n\nExample:\n\n```\nspark = SparkSession.builder \\\n    .appName(\"Analytics Application\") \\\n    .getOrCreate()\n```\n\nExecution behavior:\n\n- \nSpark checks whether a SparkSession already exists in the current JVM.\n\n- \nIf it exists, Spark returns the existing session.\n\n- \nIf it does not exist, Spark creates a new SparkSession with the specified configuration.\n\nThis ensures that an application maintains a single shared SparkSession, which avoids unnecessary resource creation.\n\nOfficial documentation:\n[https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.SparkSession.builder.getOrCreate.html](https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.SparkSession.builder.getOrCreate.html)\n\nWhy the other options are not suitable:\n\nA. The getOrCreate() method explicitly destroys any existing SparkSession and then creates a new one.\nThis is incorrect. `getOrCreate()` does not destroy existing sessions.\n\nB. A SparkSession is unique for each appName.\n`appName` is only a label for the application and does not determine session uniqueness.\n\nD. A new SparkSession is created every time the getOrCreate() method is called.\nThis would lead to unnecessary session creation and resource usage. Instead, Spark reuses the existing session.\n\nNeed-to-know foundational concept\n\nSpark has two key entry objects:\n\nSparkSession\n\n- \nUnified entry point for Spark (Spark 2.0+)\n\n- \nReplaces `SQLContext`, `HiveContext`, etc.\n\nSparkContext\n\n- \nLower-level object that manages cluster execution\n\nA typical Spark application should use one SparkSession, which internally manages the underlying SparkContext.",
+ "source_option_explanations": [
+  "A. The getOrCreate() method explicitly destroys any existing SparkSession and then creates a new one.\nThis is incorrect. `getOrCreate()` does not destroy existing sessions.",
+  "B. A SparkSession is unique for each appName.\n`appName` is only a label for the application and does not determine session uniqueness.",
+  "Correct Answer: C. If a SparkSession already exists, this code returns the existing session instead of creating a new one.\n\nExplanation:\n\nIn Apache Spark, the `SparkSession` is the entry point for working with Spark functionality such as:\n\n- \nSpark SQL\n\n- \nDataFrames\n\n- \nStructured Streaming\n\n- \nCatalog operations\n\nThe method `getOrCreate()` follows a simple rule:\n\n- \nIf a SparkSession already exists → return the existing session\n\n- \nIf no SparkSession exists → create a new one\n\nExample:\n\n```\nspark = SparkSession.builder \\\n    .appName(\"Analytics Application\") \\\n    .getOrCreate()\n```\n\nExecution behavior:\n\n- \nSpark checks whether a SparkSession already exists in the current JVM.\n\n- \nIf it exists, Spark returns the existing session.\n\n- \nIf it does not exist, Spark creates a new SparkSession with the specified configuration.\n\nThis ensures that an application maintains a single shared SparkSession, which avoids unnecessary resource creation.",
+  "D. A new SparkSession is created every time the getOrCreate() method is called.\nThis would lead to unnecessary session creation and resource usage. Instead, Spark reuses the existing session."
+ ],
+ "references": [
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.SparkSession.builder.getOrCreate.html"
+ ],
+ "images": [],
+ "revision": null,
+ "validation": "設問・全選択肢を静的確認。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "開発者は、次のコードでSparkSessionを初期化します。\n\n```\nspark = SparkSession.builder \\\n    .appName(\"Analytics Application\") \\\n    .getOrCreate()\n```\n\nこのコードで作成されるSparkSessionの動作を正しく説明しているのはどれですか？",
+  "options": [
+   "`getOrCreate()`メソッドは、既存のSparkSessionを明示的に破棄してから、新しいものを作成する。",
+   "SparkSessionは`appName`ごとに一意であり、同じ名前で`getOrCreate()`を呼び出すと、以前作成されたSparkSessionが返される。",
+   "SparkSessionがすでに存在する場合、このコードは新しいセッションを作成せず、既存のセッションを返す。",
+   "`getOrCreate()`メソッドを呼び出すたびに、新しいSparkSessionが作成される。"
+  ],
+  "explanation": "getOrCreateは、既存の利用可能なセッションを取得し、なければ作成します。appNameを指定しても、それだけで別セッションが保証されるわけではありません。",
+  "reasons": [
+   "既存セッションを自動で破棄する処理ではありません。",
+   "appNameはセッションを一意に分離するキーではありません。",
+   "メソッド名のgetの部分に対応する動作です。",
+   "既存セッションを再利用できるため、毎回新規にはなりません。"
+  ]
+ }
+}

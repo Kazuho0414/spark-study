@@ -1,0 +1,35 @@
+{
+ "stem": "A data engineering team is preparing isolated development, testing, and production environments for a new pipeline migration. The team needs extensive code and data-quality testing and wants non-production testing data to resemble production data as closely as possible.\n\nA junior engineer proposes granting the development and testing environments direct access to production storage through a Unity Catalog external location. Because every user has workspace-admin privileges in development, the engineer offers to configure the storage access and permissions.\n\nWhich statement reflects the best practice for this situation?",
+ "options": [
+  "A. Keep all development, testing, and production code and data in one workspace because separate environments only increase administrative overhead.",
+  "B. Permit interactive development and testing environments to access production data only through read-only permissions, and further reduce risk by isolating environment-specific catalogs, schemas, and storage.",
+  "C. Require every notebook to begin with `USE CATALOG dev`; this makes it impossible for development code to write to production assets.",
+  "D. Rely on Delta table history and time travel because they prevent errors or malicious actions from permanently deleting production data, making broad access safe.",
+  "E. Rely on Unity Catalog storage credentials to verify every access because this makes it safe to connect production storage to any development environment."
+ ],
+ "stem_ja": "データエンジニアリングチームが、新しいパイプラインへの移行に向けて、開発・テスト・本番の環境を分離して準備しています。コードとデータ品質を十分にテストする必要があり、非本番のテストデータをできるだけ本番データに近づけたいと考えています。\n\n若手エンジニアは、Unity Catalogの外部ロケーションを通じて、開発・テスト環境から本番ストレージへ直接アクセスできるようにすることを提案しました。開発環境では全ユーザーがワークスペース管理者権限を持っているため、そのエンジニアはストレージアクセスと権限の設定を申し出ています。\n\nこの状況におけるベストプラクティスを示すものはどれですか。",
+ "options_ja": [
+  "環境を分けると管理負担が増すだけなので、開発・テスト・本番のコードとデータをすべて1つのワークスペースに置く。",
+  "対話的な開発・テスト環境から本番データへのアクセスは読み取り専用に限定し、環境別のカタログ、スキーマ、ストレージを分離してリスクをさらに低減する。",
+  "すべてのノートブックを`USE CATALOG dev`から開始させる。これにより、開発コードから本番の資産へ書き込むことは不可能になる。",
+  "Deltaテーブルの履歴とタイムトラベルは、誤操作や悪意のある操作による本番データの完全削除を防ぐため、広範なアクセスを許可してよい。",
+  "Unity Catalogのストレージ認証情報がアクセスを検証するため、どの開発環境にも本番ストレージを安全に接続できる。"
+ ],
+ "explanation_ja": "本番に似たデータでテストする必要があっても、本番への書き込み権限まで渡す必要はありません。最小権限と環境分離で、未検証の開発コードによる本番の変更・削除を防ぎます。「テストの再現性」と「本番の保護」を両立する選択肢を選びます。",
+ "distractors_ja": [
+  "同じ環境への集約は、本番へ変更が波及する範囲を広げます。",
+  "必要な読み取りだけを許可し、環境も分離する方針です。",
+  "既定カタログを変えるだけで、他カタログへの書き込み権限は消えません。",
+  "履歴には保持期限があり、すべての削除や不正操作を防げません。",
+  "認証情報があること自体は、最小権限や環境分離の代わりになりません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/data-governance/unity-catalog/best-practices",
+ "references": [
+  "https://docs.databricks.com/aws/en/data-governance/unity-catalog/best-practices",
+  "https://docs.databricks.com/aws/en/lakehouse-architecture/deployment-guide/storage",
+  "https://docs.databricks.com/aws/en/dbfs/unity-catalog",
+  "https://docs.databricks.com/aws/en/tables/history"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

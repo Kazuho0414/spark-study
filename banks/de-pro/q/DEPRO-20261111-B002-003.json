@@ -1,0 +1,35 @@
+{
+ "stem": "Which statement most accurately characterizes integration testing?",
+ "options": [
+  "A. It verifies interactions between application subsystems.",
+  "B. It can be performed only with an automated testing framework.",
+  "C. It can be performed only through manual intervention.",
+  "D. It verifies a complete application use case.",
+  "E. It verifies the behavior of individual application components."
+ ],
+ "stem_ja": "統合テストを最も正確に説明しているものはどれですか。",
+ "options_ja": [
+  "アプリケーションのサブシステム間の連携を検証する。",
+  "自動テストフレームワークでのみ実施できる。",
+  "人による手動の操作でのみ実施できる。",
+  "アプリケーション全体のユースケースを検証する。",
+  "アプリケーションの個々のコンポーネントの動作を検証する。"
+ ],
+ "explanation_ja": "統合テストでは、組み合わせた部品同士が正しくデータを受け渡しできるかなど、境界の連携を確認します。自動・手動という実行方法ではなく、「何を対象として確かめるか」で分類します。単体テストやエンドツーエンドテストと役割を分けます。",
+ "distractors_ja": [
+  "複数の部品やサブシステムをつなげた際の振る舞いが対象です。",
+  "自動化は可能ですが、自動フレームワークに限定されません。",
+  "手動でも可能ですが、手動でしか実施できないわけではありません。",
+  "利用の流れ全体は、エンドツーエンドテストの説明としてより適切です。",
+  "個々の独立した部品を対象とするのは、主にユニットテストです。"
+ ],
+ "source_url": "https://glossary.istqb.org/en_US/term/integration-testing",
+ "references": [
+  "https://glossary.istqb.org/en_US/term/integration-testing",
+  "https://docs.databricks.com/aws/en/machine-learning/mlops/mlops-workflow",
+  "https://docs.databricks.com/aws/en/notebooks/testing",
+  "https://www.databricks.com/sites/default/files/2026-07/databricks-certified-data-engineer-professional-exam-guide-july-3-2026.pdf"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

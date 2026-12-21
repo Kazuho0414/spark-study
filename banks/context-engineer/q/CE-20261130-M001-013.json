@@ -1,0 +1,30 @@
+{
+ "stem": "A SaaS company's IT help-desk agent handles long chat sessions in which users raise a series of unrelated requests, such as a password reset, then a license question.\n\nTraces show each answer depends only on the current request and the last few turns, and context pressure builds late in busy sessions.\n\nWhich approach fits this pattern?",
+ "options": [
+  "Use model-written summaries at each compaction, because only a model can decide which earlier request still matters.",
+  "Use structured note-taking to an external store, so each request is saved and read back at later turns.",
+  "Use a sub-agent for each new request, so that every request runs in a clean context window of its own.",
+  "Use a sliding window that keeps the system prompt and the most recent turns, and drops older ones."
+ ],
+ "source_explanation": "Whether a hard-coded heuristic is enough depends on where the relevant information sits. When each request is independent and only the latest turns matter, relevance follows recency, so keeping the most recent turns is both cheap and safe.\n\nModel-written compaction pays off when older content keeps mattering in ways a simple rule cannot predict.\n\nIn practice: check traces for whether old turns are ever used before paying for model-written summaries.\n\nResources:\n• [Anthropic Engineering — Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
+ ],
+ "stem_ja": "あるSaaS企業のITヘルプデスクエージェントは、パスワード再設定の次にライセンスの質問をするなど、ユーザーが無関係な依頼を次々に行う長いチャットを扱う。\n\nトレースでは各回答が現在の依頼と直近の数ターンだけに依存し、忙しいセッションの後半でコンテキスト負荷が高まる。\n\nこのパターンに合う方法はどれか？",
+ "options_ja": [
+  "各コンパクションでモデルによる要約を使う。どの過去の依頼がまだ重要かを判断できるのはモデルだけだからである。",
+  "外部ストアへの構造化されたメモを使い、各依頼を保存して後のターンで読み戻す。",
+  "新しい依頼ごとにサブエージェントを使い、すべての依頼をそれぞれ空のコンテキストウィンドウで実行する。",
+  "システムプロンプトと直近のターンを残し、古いターンを削除するスライディングウィンドウを使う。"
+ ],
+ "explanation_ja": "必要な情報が常に最近の数ターンにあり、過去の依頼と独立しているなら、古い会話を落とす単純な窓で十分である。モデルによる要約や外部保存は、古い情報を後から使うときに価値が出る。この設問ではトレースが直近だけへの依存を示しているため、余分な推論や受け渡しを増やさずウィンドウを適用する。",
+ "distractors_ja": [
+  "どの古い情報も必要になる状況ではなく、毎回モデル要約する追加費用は不要である。",
+  "後のターンで過去の依頼を再利用しないので、保存・読み戻しを追加する必要性が弱い。",
+  "独立処理はできるが、単純な保持範囲の調整で済む条件に対して仕組みが大きい。",
+  "正解。関連性が新しさに対応するため、直近のターンだけ残す方法が合う。"
+ ],
+ "validation": "提供されたMock Exam 1 問13。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

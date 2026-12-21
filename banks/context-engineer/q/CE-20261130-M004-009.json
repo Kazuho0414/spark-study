@@ -1,0 +1,31 @@
+{
+ "stem": "A device maker's support agent keeps repair notes as memories, indexed in Databricks AI Search.\n\nTechnicians ask things like \"fixes for E-4471 when the screen flickers after an update\". The notes mix error codes with symptoms written in many different ways.\n\nWhich retrieval fits?",
+ "options": [
+  "An AI Search similarity query on the note text with the default ANN type.",
+  "An AI Search query with query_type set to hybrid on the note text.",
+  "A SQL query with a LIKE match on \"E-4471\" in the note text.",
+  "An AI Search full-text query that ranks the notes by keyword matches."
+ ],
+ "source_explanation": "This question has an exact part, the error code, and a meaning part, the symptom described in the technician's own words.\n\nPlain similarity search handles the meaning but blurs codes that differ by a digit, while keyword search finds the code but misses paraphrases. Hybrid search in AI Search runs both and merges the results, which the docs recommend for data with unique identifiers.\n\nIn practice - when queries mix codes or IDs with free-text descriptions, start with hybrid search.\n\nResources:\n• [Databricks Docs — Query an AI Search index](https://docs.databricks.com/aws/en/vector-search/query-vector-search)\n• [Databricks Docs — Databricks AI Search](https://docs.databricks.com/aws/en/vector-search/vector-search)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://docs.databricks.com/aws/en/vector-search/query-vector-search",
+  "https://docs.databricks.com/aws/en/vector-search/vector-search"
+ ],
+ "stem_ja": "ある機器メーカーのサポートエージェントは修理メモをメモリとして保持し、Databricks AI Searchで索引化している。\n\n技術者は「更新後に画面がちらつく場合のE-4471の修理方法」のように質問する。メモにはエラーコードと、さまざまな言い回しで記述された症状が混在している。\n\n適切な検索方法はどれか？",
+ "options_ja": [
+  "メモ本文に対し、既定のANN方式でAI Searchの類似検索を実行する。",
+  "メモ本文に対し、query_type を hybrid に設定したAI Searchクエリを実行する。",
+  "メモ本文の「E-4471」をLIKEで照合するSQLクエリを実行する。",
+  "キーワード一致でメモを順位付けするAI Searchの全文検索を実行する。"
+ ],
+ "explanation_ja": "エラーコードは文字として正確に合わせたい一方、「画面がちらつく」のような症状は表現が変わっても探したい。ハイブリッド検索はキーワードと意味の両方を利用するため、この組み合わせに適する。コードだけの照合では症状の違いを捉えにくく、意味だけでは識別子の一致が弱くなり得る。",
+ "distractors_ja": [
+  "意味の近さは捉えられるが、エラーコードの正確な文字一致も活用したい。",
+  "正解。識別子の一致と症状の言い換えの両方に対応する。",
+  "コードは一致しても、症状の意味による絞り込みや順位付けが弱い。",
+  "キーワードだけでは、別の言い方で書かれた同じ症状を見落とし得る。"
+ ],
+ "validation": "提供されたMock Exam 4 問9。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

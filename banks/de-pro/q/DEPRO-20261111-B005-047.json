@@ -1,0 +1,33 @@
+{
+ "stem": "A Databricks SQL query performs several complex joins over large Delta tables and is running slowly. The engineer needs runtime evidence showing whether the delay comes from ineffective data skipping, an expensive join strategy, or excessive shuffle traffic.\n\nWhich native diagnostic approach should the engineer use?",
+ "options": [
+  "A. Examine the Top operators panel and detailed operator metrics in the Query Profile.",
+  "B. Review only the total execution time in the Jobs UI and compare it with cluster-utilization metrics.",
+  "C. Use `EXPLAIN` to inspect the parsed logical plan and manually estimate the amount of shuffled data.",
+  "D. Add a `LIMIT` clause and compare its execution time with the original query."
+ ],
+ "stem_ja": "Databricks SQLのクエリが大きなDeltaテーブルに複雑な結合をいくつも行い、遅くなっています。エンジニアは、ファイルスキッピングの不足、高コストな結合方式、過剰なシャッフルのどれが原因か、実行時の証拠を得る必要があります。\n\n使うべきネイティブの診断方法はどれですか。",
+ "options_ja": [
+  "Query ProfileのTop operatorsと詳細な演算子指標を調べる。",
+  "Jobs UIの総実行時間だけを見て、クラスター利用率と比較する。",
+  "EXPLAINで解析済み論理計画を確認し、シャッフル量を手動推定する。",
+  "LIMITを追加し、元クエリとの実行時間を比較する。"
+ ],
+ "explanation_ja": "Query Profileなら、実際に実行された演算子の時間、読取り量、行数、シャッフルなどを調べ、遅い箇所を特定できます。EXPLAINは計画を理解するために有用ですが、解析済み論理計画だけでは実行時のデータ量や所要時間を証明できません。「実測を聞かれたら実行プロファイル」が目印です。",
+ "distractors_ja": [
+  "実行時の演算子別の指標から、読取り・結合・シャッフルのどこに負荷があるかを判断できます。",
+  "全体時間だけでは、ファイル読取りや結合演算子のどれが原因か特定できません。",
+  "解析済み論理計画は実行時の測定値ではなく、推定では必要な証拠を得られません。",
+  "LIMITで計画や処理量が変わり、元クエリのボトルネックを直接説明できません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/sql/user/queries/query-profile",
+ "references": [
+  "https://docs.databricks.com/aws/en/sql/user/queries/query-profile",
+  "https://docs.databricks.com/aws/en/sql/user/queries/query-history",
+  "https://docs.databricks.com/aws/en/sql/user/queries/performance-insights",
+  "https://docs.databricks.com/aws/en/tables/data-skipping",
+  "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-qry-select-hints"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

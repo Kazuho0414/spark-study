@@ -1,0 +1,37 @@
+{
+ "stem": "A data engineer is tuning a `MERGE` workload against an 800-GB Unity Catalog managed Delta table. The table receives frequent updates and deletions, and the merge condition uses stable business-key columns to locate matching target records.\n\nWhich two actions should the engineer prioritize to improve performance? Choose two.",
+ "options": [
+  "A. Enable liquid clustering using the columns referenced by the merge condition.",
+  "B. Enable deletion vectors if the table does not already support them.",
+  "C. Introduce static date partitioning for the table.",
+  "D. Apply Z-ordering to high-cardinality columns.",
+  "E. Replace each `MERGE` operation with a complete table overwrite."
+ ],
+ "stem_ja": "データエンジニアは、800GBのUnity CatalogマネージドDeltaテーブルに対するMERGE処理を調整しています。更新・削除が頻繁にあり、MERGE条件は安定した業務キー列を使ってターゲットの一致レコードを見つけます。\n\n性能改善のため優先すべき対応を2つ選んでください。",
+ "options_ja": [
+  "MERGE条件で参照する列を使ってリキッドクラスタリングを有効にする。",
+  "テーブルがまだ対応していなければ削除ベクトルを有効にする。",
+  "テーブルに固定的な日付パーティション分割を導入する。",
+  "高カーディナリティ列へZ-orderingを適用する。",
+  "各MERGEをテーブル全体の上書きに置き換える。"
+ ],
+ "explanation_ja": "MERGEでは「一致するファイルを減らす」と「変更のための書換えを減らす」が重要です。条件に使う業務キーでリキッドクラスタリングすれば候補を絞りやすくなり、削除ベクトルは更新・削除時のファイル書換えを抑えられます。日付で探すとは書かれていないため、日付パーティションを機械的に選ばないでください。",
+ "distractors_ja": [
+  "一致判定の列でデータをまとめると、ターゲット読取りを絞り込みやすくなります。",
+  "更新・削除の記録に削除ベクトルを利用し、データファイル全体の即時書換えを減らせます。",
+  "条件は業務キーであり、固定日付パーティションを導入する根拠がありません。",
+  "Z-orderingより、更新される大きなテーブルで柔軟に管理できるリキッドクラスタリングを優先します。",
+  "変更が一部でも全データを読み書きするため、増分更新の性能改善になりません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/tables/clustering",
+ "references": [
+  "https://docs.databricks.com/aws/en/tables/clustering",
+  "https://docs.databricks.com/aws/en/tables/features/deletion-vectors",
+  "https://docs.databricks.com/aws/en/optimizations/dynamic-file-pruning",
+  "https://docs.databricks.com/aws/en/tables/partitions",
+  "https://docs.databricks.com/aws/en/delta/optimize",
+  "https://docs.databricks.com/aws/en/optimizations/predictive-optimization"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

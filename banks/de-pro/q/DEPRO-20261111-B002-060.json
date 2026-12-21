@@ -1,0 +1,32 @@
+{
+ "stem": "A workspace administrator creates a Unity Catalog catalog named `finance_data`. The administrator wants a finance team lead to manage permissions for this catalog and its child objects without making that person a workspace or metastore administrator.\n\nWhich privilege should the administrator grant?",
+ "options": [
+  "A. `GRANT_OPTION` on the `finance_data` catalog.",
+  "B. Metastore administrator access.",
+  "C. `MANAGE` on the `finance_data` catalog.",
+  "D. `ALL PRIVILEGES` on the `finance_data` catalog."
+ ],
+ "stem_ja": "ワークスペース管理者がfinance_dataというUnity Catalogカタログを作成しました。financeのチームリーダーに、ワークスペース管理者やメタストア管理者の役割を与えず、このカタログと子オブジェクトの権限を管理させたいと考えています。\n\n管理者が付与すべき権限はどれですか。",
+ "options_ja": [
+  "finance_dataカタログのGRANT_OPTION。",
+  "メタストア管理者のアクセス権。",
+  "finance_dataカタログのMANAGE。",
+  "finance_dataカタログのALL PRIVILEGES。"
+ ],
+ "explanation_ja": "MANAGEをカタログへ付与すると、その範囲と子オブジェクトの権限管理を委任できます。ワークスペースやメタストア全体の管理者にする必要はありません。ALL PRIVILEGESにはMANAGEが含まれないため、「すべて」という名前だけで選ばないことが重要です。",
+ "distractors_ja": [
+  "この目的に使うUnity Catalogの権限はMANAGEであり、GRANT_OPTIONではありません。",
+  "メタストア全体への強い権限で、設問が避けたい役割です。",
+  "特定のカタログ範囲に限定して、権限管理を委任できます。",
+  "ALL PRIVILEGESにはMANAGEが含まれず、アクセス管理の委任には不十分です。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/data-governance/unity-catalog/access-control/privileges-reference",
+ "references": [
+  "https://docs.databricks.com/aws/en/data-governance/unity-catalog/access-control/privileges-reference",
+  "https://docs.databricks.com/aws/en/data-governance/unity-catalog/manage-privileges/ownership",
+  "https://docs.databricks.com/aws/en/sql/language-manual/security-grant",
+  "https://docs.databricks.com/aws/en/catalogs/manage-catalog"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

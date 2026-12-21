@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nlakebase-backed",
+ "stem_ja": "「lakebase-backed」の意味として最も適切なものを選んでください。",
+ "options": [
+  "外部のデータベースへ非同期でチェックポイントを保存する仕組み",
+  "状態を持つエージェントの処理をグラフで組み立てる枠組み",
+  "Lakebaseに保存されたテーブル",
+  "Lakebaseを保存基盤として使う"
+ ],
+ "options_ja": [
+  "外部のデータベースへ非同期でチェックポイントを保存する仕組み",
+  "状態を持つエージェントの処理をグラフで組み立てる枠組み",
+  "Lakebaseに保存されたテーブル",
+  "Lakebaseを保存基盤として使う"
+ ],
+ "explanation_ja": "lakebase-backed ＝ Lakebaseを保存基盤として使う。",
+ "distractors_ja": [
+  "これは asyncpostgressaver の意味です。lakebase-backed は「Lakebaseを保存基盤として使う」です。",
+  "これは langgraph の意味です。lakebase-backed は「Lakebaseを保存基盤として使う」です。",
+  "これは Lakebase table の意味です。lakebase-backed は「Lakebaseを保存基盤として使う」です。",
+  "正解。lakebase-backed は「Lakebaseを保存基盤として使う」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

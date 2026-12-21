@@ -1,0 +1,50 @@
+{
+ "stem": "A Delta table named `transactions` uses liquid clustering on `product_id`, `user_id`, and `event_date`. The default liquid-clustering configuration is in effect; no setting has been enabled for eager clustering of streaming writes.\n\nAssume df is a batch DataFrame. Which operation does not apply clustering during the write?",
+ "options": [
+  "A. `CREATE TABLE AS SELECT` and `REPLACE TABLE AS SELECT` statements.",
+  "B. A Structured Streaming append performed through `writeStream` without enabling eager streaming clustering.",
+  "C. A batch DataFrame append performed through `df.write.format(\"delta\").mode(\"append\")`.",
+  "D. An `INSERT INTO` operation."
+ ],
+ "stem_ja": "transactionsというDeltaテーブルは、product_id、user_id、event_dateでリキッドクラスタリングされています。既定の設定が有効で、ストリーミング書込みの即時クラスタリングを有効にする設定はしていません。\n\ndfはバッチDataFrameとします。書込み時にクラスタリングを適用しない操作はどれですか。",
+ "options_ja": [
+  "CREATE TABLE AS SELECT文とREPLACE TABLE AS SELECT文。",
+  "即時ストリーミングクラスタリングを有効にせず、writeStreamで行う構造化ストリーミングの追記。",
+  "df.write.format(\"delta\").mode(\"append\")によるバッチDataFrameの追記。",
+  "INSERT INTO操作。"
+ ],
+ "explanation_ja": "この問題ではストリーミングのeager clusteringを無効と明示しています。対応するバッチ操作と違い、この設定のストリーミング追記では書込み時クラスタリングをしません。「ストリーミングでは絶対不可」と暗記せず、専用設定の有無を確認します。",
+ "distractors_ja": [
+  "CTASとRTASは書込み時クラスタリングをサポートする操作です。",
+  "専用のeager streaming clusteringを有効にしていないという条件で、適用しない操作です。",
+  "バッチDataFrameのappendは、書込み時クラスタリングに対応する操作です。",
+  "INSERT INTOは書込み時クラスタリングに対応する操作です。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/tables/clustering",
+ "references": [
+  "https://docs.databricks.com/aws/en/tables/clustering",
+  "https://docs.databricks.com/aws/en/pyspark/reference/classes/dataframewriter",
+  "https://docs.databricks.com/aws/en/tables/operations/optimize",
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.ss/api/pyspark.sql.streaming.DataStreamWriter.outputMode.html"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。",
+ "revision": {
+  "id": "DEPRO-JA-20261111",
+  "reason": "選択肢Cの存在しないspark.writeをDataFrameのdf.writeへ修正し、dfの前提を明記。",
+  "original_correct": [
+   "B"
+  ],
+  "original_stem": "A Delta table named `transactions` uses liquid clustering on `product_id`, `user_id`, and `event_date`. The default liquid-clustering configuration is in effect; no setting has been enabled for eager clustering of streaming writes.\n\nWhich operation does not apply clustering during the write?",
+  "original_options": [
+   "A. `CREATE TABLE AS SELECT` and `REPLACE TABLE AS SELECT` statements.",
+   "B. A Structured Streaming append performed through `writeStream` without enabling eager streaming clustering.",
+   "C. A batch DataFrame append performed through `spark.write.format(\"delta\").mode(\"append\")`.",
+   "D. An `INSERT INTO` operation."
+  ],
+  "sources": [
+   "https://docs.databricks.com/aws/en/tables/clustering",
+   "https://docs.databricks.com/aws/en/pyspark/reference/classes/dataframewriter"
+  ]
+ }
+}

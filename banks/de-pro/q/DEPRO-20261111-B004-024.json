@@ -1,0 +1,33 @@
+{
+ "stem": "A newly hired engineer needs to review the logic in a production Databricks notebook. The engineer must not be able to edit its cells or execute its commands interactively. Production-data privileges and job permissions are managed separately.\n\nWhat is the highest notebook permission that satisfies these requirements?",
+ "options": [
+  "A. `CAN MANAGE`",
+  "B. `CAN EDIT`",
+  "C. `CAN RUN`",
+  "D. `CAN READ`"
+ ],
+ "stem_ja": "新しく入社したエンジニアが、本番Databricksノートブックのロジックを確認する必要があります。セルを編集したり、コマンドを対話的に実行したりすることは許可しません。本番データ権限とジョブ権限は別途管理しています。\n\nこの要件を満たす、最も高いノートブック権限はどれですか。",
+ "options_ja": [
+  "`CAN MANAGE`",
+  "`CAN EDIT`",
+  "`CAN RUN`",
+  "`CAN READ`"
+ ],
+ "explanation_ja": "閲覧だけならCAN READです。セルの実行を許すCAN RUNや編集を許すCAN EDITは要件を超えます。ノートブックを見られることと、その処理を実行する権限やデータへの権限を分けて判断します。画面では閲覧権限をCAN VIEWと表示する場合があります。",
+ "distractors_ja": [
+  "管理・権限変更を含むため、閲覧だけという要件には過剰です。",
+  "セルを変更できてしまうため、編集を禁止する条件を満たしません。",
+  "対話的なコマンド実行が可能になり、禁止したい操作を許してしまいます。",
+  "ノートブックの内容を確認でき、実行・編集を許さないレベルです。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/security/auth/access-control",
+ "references": [
+  "https://docs.databricks.com/aws/en/security/auth/access-control",
+  "https://docs.databricks.com/aws/en/notebooks/notebooks-collaborate?utm_source=chatgpt.com",
+  "https://docs.databricks.com/aws/en/notebooks/notebooks-collaborate",
+  "https://docs.databricks.com/aws/en/notebooks/run-notebook",
+  "https://docs.databricks.com/aws/en/security/auth/"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

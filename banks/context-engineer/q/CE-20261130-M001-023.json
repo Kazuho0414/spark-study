@@ -1,0 +1,30 @@
+{
+ "stem": "A hedge fund's research agent files the morning's broker research. For each of 30 reports it calls an MCP tool, get_document, which returns the extracted text (about 8,000 tokens), then calls save_note(text) to store that text in a Unity Catalog table for indexing. The agent never needs to read or reason about the content.\n\nTraces show the model re-emits every document in full as the save_note argument, so the context grows by two copies per report; by report 12 the saved texts come back truncated or paraphrased, and compaction starts to run.\n\nThe agent already has a sandboxed code execution environment that can call the same MCP tools. Saved text must match the source exactly.\n\nWhich technique most directly addresses this failure?",
+ "options": [
+  "Have the agent write sandbox code that fetches each report and passes its text straight to save_note, returning only a short confirmation per report.",
+  "Clear each get_document result from the history once its save_note call has been made, so the raw text of the earlier reports stops filling the context.",
+  "Dispatch one sub-agent per report in its own clean context, have it copy the text into save_note, and return a one-line status to the lead agent when done.",
+  "Enable compaction at 60% of the window so that the earlier reports are summarized, keeping the plan and the list of saved reports in each new summary."
+ ],
+ "source_explanation": "When an agent only moves data from one tool to another, routing it through the model wastes tokens and risks the model altering it as it copies.\n\nWith code execution, the agent writes a short script that calls both tools and hands the text from one to the other inside the execution environment, so the content never enters the context and only the results the code logs reach the model.\n\nThe trade-off is running agent-written code safely, with a sandbox, limits and monitoring.\n\nIn practice: when tool output is only passed along, move it in code instead of through the model.\n\nResources:\n• [Anthropic Engineering — Code execution with MCP: building more efficient AI agents](https://www.anthropic.com/engineering/code-execution-with-mcp)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://www.anthropic.com/engineering/code-execution-with-mcp"
+ ],
+ "stem_ja": "ヘッジファンドの調査エージェントは、朝のブローカー調査資料を保存します。30レポートそれぞれについて、抽出本文を約8,000トークン返すMCPツールget_documentを呼び、その本文をsave_note(text)へ渡して、索引用のUnity Catalogテーブルに保存します。モデルが本文を読んだり推論したりする必要はありません。\n\nトレースではモデルがsave_noteの引数として全文を再出力し、1レポートごとに2コピー分入力が増えます。12件目には保存文が切り詰め・言い換えされ、圧縮が始まります。\n\n同じMCPツールを直接呼べる隔離されたコード実行環境は、すでにあります。保存文は原文と完全に一致する必要があります。\n\n最も直接的に対処する方法はどれですか？",
+ "options_ja": [
+  "隔離環境で各資料を取得し、その本文をそのままsave_noteへ渡すコードを書かせ、モデルには各資料の短い保存確認だけを返す。",
+  "save_noteの呼び出し後にget_documentの結果を履歴から削除し、以前の資料本文による圧迫をなくす。",
+  "資料ごとに新しい入力のサブエージェントを割り当て、本文をsave_noteにコピーし、完了時に1行の状態をリードへ返す。",
+  "ウィンドウの60%で圧縮を実行し、以前の資料を要約しながら、計画と保存済み一覧を新しい要約に残す。"
+ ],
+ "explanation_ja": "本文を理解せずツール間で移すだけなら、モデルに再生成させる必要はありません。コード内で取得結果をそのまま保存ツールへ渡せば、文字の改変と大量トークンの往復を防げます。「推論不要の転送はコードで直結」が重要です。安全な実行環境内で処理し、モデルには成功・失敗の短い結果だけを返します。",
+ "distractors_ja": [
+  "正解です。原文をモデルに書き直させず、そのまま転送できます。",
+  "後から消しても、保存引数として再生成する際の改変と費用は残ります。",
+  "各担当でも本文をモデルが再生成するため、完全一致の問題が残ります。",
+  "圧縮は履歴を減らしますが、原文を改変せず保存する要件への直接対策ではありません。"
+ ],
+ "validation": "提供されたMock Exam 1 問23。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

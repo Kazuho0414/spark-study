@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nmodify",
+ "stem_ja": "「modify」の意味として最も適切なものを選んでください。",
+ "options": [
+  "特定する・識別子・識別",
+  "監査・監査する",
+  "修正する・変更",
+  "異なる・違い・異なるもの"
+ ],
+ "options_ja": [
+  "特定する・識別子・識別",
+  "監査・監査する",
+  "修正する・変更",
+  "異なる・違い・異なるもの"
+ ],
+ "explanation_ja": "modify ＝ 修正する・変更。",
+ "distractors_ja": [
+  "これは identify の意味です。modify は「修正する・変更」です。",
+  "これは audit の意味です。modify は「修正する・変更」です。",
+  "正解。modify は「修正する・変更」です。",
+  "これは differ の意味です。modify は「修正する・変更」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

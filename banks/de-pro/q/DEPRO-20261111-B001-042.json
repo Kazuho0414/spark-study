@@ -1,0 +1,37 @@
+{
+ "stem": "A Structured Streaming pipeline ingests Apache Kafka records into a bronze Delta table. Since deployment, the table has stored only the Kafka-generated timestamp, key, and value.\n\nThree months later, engineers want to investigate intermittent ingestion latency. They update the pipeline and Delta schema to capture:\n\n- \nA Spark-generated ingestion timestamp\n\n- \nKafka topic\n\n- \nKafka partition\n\nWhich limitation will affect the investigation?",
+ "options": [
+  "A. The new metadata columns will not be calculated retrospectively for existing records.",
+  "B. Structured Streaming cannot retrieve topic and partition metadata from Kafka.",
+  "C. New columns cannot be added to a production Delta table.",
+  "D. Adding columns invalidates the existing Delta transaction log.",
+  "E. Every column added to a Delta table must have a default value.."
+ ],
+ "stem_ja": "構造化ストリーミングのパイプラインが、Apache KafkaのレコードをbronzeのDeltaテーブルへ取り込んでいます。導入当初から、このテーブルにはKafkaが生成したタイムスタンプ、キー、値だけを保存しています。\n\n3か月後、エンジニアは断続的に発生する取り込み遅延を調査するため、パイプラインとDeltaスキーマを更新し、次の項目も記録するようにしました。\n\n- Sparkが生成する取り込みタイムスタンプ\n- Kafkaトピック\n- Kafkaパーティション\n\n調査に影響する制約はどれですか。",
+ "options_ja": [
+  "新しいメタデータ列は、既存レコードに対して過去にさかのぼって計算されない。",
+  "構造化ストリーミングはKafkaからtopicとpartitionのメタデータを取得できない。",
+  "本番のDeltaテーブルには新しい列を追加できない。",
+  "列を追加すると既存のDeltaトランザクションログが無効になる。",
+  "Deltaテーブルへ追加する列には、必ずデフォルト値を設定しなければならない。"
+ ],
+ "explanation_ja": "列を追加しても、過去の取り込み時点の情報が自動的に復元されるわけではありません。新しい行にはメタデータを保存できますが、既存の行には通常NULLが入ります。過去の遅延を測りたいなら、当時の到着時刻などを別途記録している必要があります。",
+ "distractors_ja": [
+  "スキーマ進化は、既存行の履歴メタデータを自動生成しません。",
+  "Kafkaソースにはtopicやpartitionなどのメタデータ列があります。",
+  "Deltaはスキーマの変更・進化に対応しており、本番でも列を追加できます。",
+  "サポートされたスキーマ変更によって、ログ全体が無効になるわけではありません。",
+  "追加列すべてにデフォルト値が必須という制約はありません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/tables/update-schema",
+ "references": [
+  "https://docs.databricks.com/aws/en/tables/update-schema",
+  "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-ddl-alter-table",
+  "https://docs.databricks.com/aws/en/sql/language-manual/functions/read_kafka",
+  "https://docs.databricks.com/aws/en/connect/streaming/kafka/",
+  "https://spark.apache.org/docs/latest/streaming/structured-streaming-kafka-integration.html",
+  "https://docs.databricks.com/aws/en/sql/language-manual/functions/current_timestamp"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

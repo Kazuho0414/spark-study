@@ -1,0 +1,33 @@
+{
+ "stem": "An incremental view contains new customer records and changes to existing customer attributes. A Delta Lake `MERGE` stages two representations of changed records:\n\n- \nOne with the customer identifier as the merge key\n\n- \nAnother with a `NULL` merge key\n\nFor an existing customer whose address has changed, the matched record is updated as follows:\n\n```\nSET current = false,\n    end_date = staged_updates.effective_date\n```\n\nThe second staged representation does not match and is inserted as a new current record.\n\nWhich data-modeling pattern does this implement?",
+ "options": [
+  "A. SCD Type 2, but existing records are overwritten and only new customers are appended.",
+  "B. SCD Type 2, where previous versions are retained, expired records are marked as no longer current, and new versions are inserted.",
+  "C. SCD Type 0, where all incoming changes are appended without modifying existing records.",
+  "D. SCD Type 1, where existing values are overwritten without retaining historical versions."
+ ],
+ "stem_ja": "増分ビューに新規顧客と既存顧客属性の変更が含まれています。Delta LakeのMERGEへ、変更レコードを次の2つの表現で渡します。\n\n- 顧客IDをマージキーにした行\n- マージキーをNULLにした別の行\n\n住所が変わった既存顧客について、一致する行を次のように更新します。\n\n```\nSET current = false,\n    end_date = staged_updates.effective_date\n```\n\nもう一方の行は一致せず、新しい現行レコードとして挿入されます。\n\nこれはどのデータモデリングパターンですか。",
+ "options_ja": [
+  "SCD Type 2だが、既存レコードを上書きし、新規顧客だけを追記する。",
+  "以前の版を保持し、期限が終わった行を非現行とし、新しい版を挿入するSCD Type 2。",
+  "既存行を変更せず、すべての変更を追記するSCD Type 0。",
+  "履歴を残さず既存値を上書きするSCD Type 1。"
+ ],
+ "explanation_ja": "旧行の終了日を設定してcurrent=falseとし、新行を挿入するためSCD Type 2です。NULLのマージキーは既存行に一致しないので、同じ変更から旧版の終了と新版の追加を行えます。「旧版を消さず閉じ、新版を開く」がType 2の見分け方です。",
+ "distractors_ja": [
+  "履歴を保持するType 2の説明なのに、既存値を上書きする部分が動作と矛盾します。",
+  "旧版の有効期間を閉じ、新版を追加して履歴を残す動作に一致します。",
+  "Type 0は元値を変えない方式です。このコードは旧版のcurrentや終了日を更新します。",
+  "旧版が残るため、履歴を残さないType 1ではありません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/data-engineering/what-is-cdc",
+ "references": [
+  "https://docs.databricks.com/aws/en/data-engineering/what-is-cdc",
+  "https://docs.databricks.com/aws/en/ldp/cdc",
+  "https://docs.databricks.com/aws/en/delta/merge",
+  "https://docs.databricks.com/aws/en/sql/language-manual/delta-merge-into",
+  "https://www.databricks.com/sites/default/files/2026-07/databricks-certified-data-engineer-professional-exam"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

@@ -1,0 +1,35 @@
+{
+ "stem": "An enterprise uses Unity Catalog and maintains operational data in PostgreSQL, Snowflake, and Microsoft SQL Server. Analysts must query this data from Databricks SQL without first copying it into Delta Lake.\n\nThe platform team also needs centralized credential management, data discovery, and Unity Catalog access controls.\n\nWhich configuration satisfies these requirements?",
+ "options": [
+  "A. Ingest copies of the remote datasets into Delta Lake with Auto Loader, then govern the copied data through lineage and system tables.",
+  "B. Create Unity Catalog connections and foreign catalogs, then grant analysts the required privileges on the foreign catalogs, schemas, and tables.",
+  "C. Use Partner Connect to create linked datasets and depend exclusively on source-database table permissions for access control.",
+  "D. Create Unity Catalog storage credentials and external locations for each database, then manually register the database tables as external tables."
+ ],
+ "stem_ja": "企業はUnity Catalogを使い、業務データをPostgreSQL、Snowflake、Microsoft SQL Serverに保持しています。アナリストは先にDelta Lakeへコピーせず、Databricks SQLからこれらをクエリする必要があります。\n\nプラットフォームチームは、認証情報の一元管理、データの発見、Unity Catalogのアクセス制御も必要としています。\n\n要件を満たす設定はどれですか。",
+ "options_ja": [
+  "Auto Loaderで外部データをDelta Lakeへコピーし、リネージとシステムテーブルでコピーを統制する。",
+  "Unity Catalogの接続と外部カタログを作成し、アナリストに外部カタログ・スキーマ・テーブルの必要権限を付与する。",
+  "Partner Connectでリンクしたデータセットを作り、アクセス制御は元データベースの権限だけに依存する。",
+  "各データベースにストレージ認証情報と外部ロケーションを作り、データベースのテーブルを外部テーブルとして手動登録する。"
+ ],
+ "explanation_ja": "コピーせず外部DBをクエリする要件はLakehouse Federationです。接続で認証先・認証情報を管理し、外部カタログで外部DBのオブジェクトをUnity Catalogへ公開します。接続・外部カタログと、クラウドストレージ用のストレージ認証情報・外部ロケーションを区別するのがポイントです。",
+ "distractors_ja": [
+  "事前にコピーしないという条件に反し、Auto Loaderは外部DBのフェデレーションクエリ用ではありません。",
+  "接続と外部カタログを用い、外部データをコピーせずUnity Catalog経由でアクセスできます。",
+  "認証情報とアクセス制御をUnity Catalogで一元管理する要件を満たしません。",
+  "外部ロケーションはクラウドファイル用であり、外部DBへの接続・外部カタログの代わりにはなりません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/query-federation/",
+ "references": [
+  "https://docs.databricks.com/aws/en/query-federation/",
+  "https://docs.databricks.com/aws/en/query-federation/database-federation",
+  "https://docs.databricks.com/aws/en/query-federation/connections",
+  "https://docs.databricks.com/aws/en/query-federation/postgresql",
+  "https://docs.databricks.com/aws/en/query-federation/sql-server",
+  "https://docs.databricks.com/aws/en/query-federation/snowflake",
+  "https://docs.databricks.com/aws/en/data-governance/unity-catalog/access-control/privileges-reference"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nchange",
+ "stem_ja": "「change」の意味として最も適切なものを選んでください。",
+ "options": [
+  "設定する・設定構成",
+  "変更する・変更",
+  "含む・格納する",
+  "共有する・共有された"
+ ],
+ "options_ja": [
+  "設定する・設定構成",
+  "変更する・変更",
+  "含む・格納する",
+  "共有する・共有された"
+ ],
+ "explanation_ja": "change ＝ 変更する・変更。",
+ "distractors_ja": [
+  "これは configure の意味です。change は「変更する・変更」です。",
+  "正解。change は「変更する・変更」です。",
+  "これは contain の意味です。change は「変更する・変更」です。",
+  "これは share の意味です。change は「変更する・変更」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

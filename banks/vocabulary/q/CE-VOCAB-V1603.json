@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nintent-based",
+ "stem_ja": "「intent-based」の意味として最も適切なものを選んでください。",
+ "options": [
+  "内容・コンテンツ",
+  "狭い・対象を絞った・狭く",
+  "役割・ロールに基づく",
+  "利用者の意図に基づく"
+ ],
+ "options_ja": [
+  "内容・コンテンツ",
+  "狭い・対象を絞った・狭く",
+  "役割・ロールに基づく",
+  "利用者の意図に基づく"
+ ],
+ "explanation_ja": "intent-based ＝ 利用者の意図に基づく。",
+ "distractors_ja": [
+  "これは content の意味です。intent-based は「利用者の意図に基づく」です。",
+  "これは narrow の意味です。intent-based は「利用者の意図に基づく」です。",
+  "これは role-based の意味です。intent-based は「利用者の意図に基づく」です。",
+  "正解。intent-based は「利用者の意図に基づく」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

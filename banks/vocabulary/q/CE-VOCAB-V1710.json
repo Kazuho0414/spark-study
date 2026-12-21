@@ -1,0 +1,26 @@
+{
+ "stem": "この語彙は何か？\npreviously-untested",
+ "stem_ja": "「previously-untested」の意味として最も適切なものを選んでください。",
+ "options": [
+  "以前に検証を済ませた",
+  "以前には検証していない",
+  "今後も検証が不要な",
+  "検証によって誤りと判明した"
+ ],
+ "options_ja": [
+  "以前に検証を済ませた",
+  "以前には検証していない",
+  "今後も検証が不要な",
+  "検証によって誤りと判明した"
+ ],
+ "explanation_ja": "previously-untested ＝ 以前には検証していない。\n情報の時点・更新頻度・保持期間が要件に合うか確認する。",
+ "distractors_ja": [
+  "この説明ではありません。「以前には検証していない」という意味を押さえます。",
+  "正解。previously-untested は「以前には検証していない」です。",
+  "この説明ではありません。「以前には検証していない」という意味を押さえます。",
+  "この説明ではありません。「以前には検証していない」という意味を押さえます。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "retired": true
+}

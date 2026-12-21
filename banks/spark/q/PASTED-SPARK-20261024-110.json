@@ -1,0 +1,61 @@
+{
+ "stem": "An engineer has a large ORC file stored at /file/test_data.orc and wants to read only specific columns (for example, col1 and col2) to minimize memory usage during processing.\n\nWhich code snippet correctly selects the required columns while reading the ORC file?",
+ "options": [
+  "A.\nspark.read.orc(\"/file/test_data.orc\").filter(\"col1 = 'value'\").select(\"col2\")",
+  "B.\nspark.read.format(\"orc\").select(\"col1\", \"col2\").load(\"/file/test_data.orc\")",
+  "C.\nspark.read.orc(\"/file/test_data.orc\").select(\"col1\", \"col2\")",
+  "D.\nspark.read.format(\"orc\").load(\"/file/test_data.orc\").select(\"col1\", \"col2\")"
+ ],
+ "explanation_ja": "read.orcとformat(orc).loadはどちらもDataFrameを返しselectできる。",
+ "distractors_ja": [
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrameReader.orc.html",
+ "source_explanation": null,
+ "source_option_explanations": null,
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrameReader.orc.html",
+  "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrameReader.load.html",
+  "https://spark.apache.org/docs/latest/sql-data-sources-orc.html",
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrameReader.load.html"
+ ],
+ "images": [],
+ "revision": {
+  "id": "20261025-r1",
+  "reason": "read.orcとread.format(orc).loadは同じselectに接続できる。CとDが有効。",
+  "sources": [
+   "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrameReader.orc.html",
+   "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrameReader.load.html"
+  ],
+  "original_stem": "An engineer has a large ORC file stored at /file/test_data.orc and wants to read only specific columns (for example, col1 and col2) to minimize memory usage during processing.\n\nWhich code snippet correctly selects the required columns while reading the ORC file?",
+  "original_options": [
+   "A.\nspark.read.orc(\"/file/test_data.orc\").filter(\"col1 = 'value'\").select(\"col2\")",
+   "B.\nspark.read.format(\"orc\").select(\"col1\", \"col2\").load(\"/file/test_data.orc\")",
+   "C.\nspark.read.orc(\"/file/test_data.orc\").select(\"col1\", \"col2\")",
+   "D.\nspark.read.format(\"orc\").load(\"/file/test_data.orc\").select(\"col1\", \"col2\")"
+  ],
+  "original_correct": [
+   "C"
+  ]
+ },
+ "validation": "公式仕様に基づき訂正。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "エンジニアは/file/test_data.orcに保存された大きなORCファイルを扱っています。処理中のメモリ使用量を最小限にするため、特定の列（例えばcol1とcol2）だけを読み取りたいと考えています。\n\nORCファイルを読み込む際、必要な列を正しく選択するコードはどれですか？",
+  "options": [
+   "spark.read.orc(\"/file/test_data.orc\").filter(\"col1 = 'value'\").select(\"col2\")",
+   "spark.read.format(\"orc\").select(\"col1\", \"col2\").load(\"/file/test_data.orc\")",
+   "spark.read.orc(\"/file/test_data.orc\").select(\"col1\", \"col2\")",
+   "spark.read.format(\"orc\").load(\"/file/test_data.orc\").select(\"col1\", \"col2\")"
+  ],
+  "explanation": "read.orcとformat('orc').loadは、どちらもDataFrameを返します。その後のselectにより、最適化で不要な列の読み取りを省く列プルーニングが可能です。",
+  "reasons": [
+   "必要なcol1を結果から除き、指定のない行条件も加えています。",
+   "selectはDataFrameのAPIで、読み込み前のReaderには使えません。",
+   "短縮形の読み込みAPIを使う有効な方法です。",
+   "formatとloadを組み合わせた、同じく有効な方法です。"
+  ]
+ }
+}

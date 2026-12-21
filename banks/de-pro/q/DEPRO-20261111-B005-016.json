@@ -1,0 +1,34 @@
+{
+ "stem": "The Unity Catalog table `finance.customer_data` contains sensitive columns such as `ssn` and `credit_score`, along with a `region` column.\n\nSecurity requirements specify that:\n\n- \nMembers of the `Intern Group` must see masked sensitive values.\n\n- \nMembers of the `Analyst Group` must see only records belonging to their assigned regions.\n\n- \nAll authorized users should query the same physical table.\n\n- \nSecurity rules must be evaluated dynamically according to the querying user.\n\nWhich implementation best satisfies these requirements?",
+ "options": [
+  "A. Apply a Unity Catalog row filter using the `region` column and column masks that evaluate the querying user’s group membership.",
+  "B. Create a SQL view that uses `current_user()` and `is_account_group_member()`, embedding all row-filtering and masking expressions in its `SELECT` statement.",
+  "C. Create a separate dynamic view for every user role and control those views with access-control lists.",
+  "D. Apply row filters according only to user roles and mask sensitive columns according to the row’s region."
+ ],
+ "stem_ja": "Unity Catalogの`finance.customer_data`テーブルには、機密列`ssn`・`credit_score`と`region`列があります。セキュリティ要件は次のとおりです。\n\n- Intern Groupのメンバーには機密値をマスクする。\n- Analyst Groupのメンバーには割り当てられた地域の行だけを見せる。\n- 権限を持つ全利用者が同じ物理テーブルをクエリする。\n- クエリ実行者に応じてルールを動的評価する。\n\n最もよく満たす実装はどれですか。",
+ "options_ja": [
+  "region列を使うUnity Catalog行フィルターと、実行者のグループ所属を評価する列マスクを適用する。",
+  "current_user()とis_account_group_member()を使うSQLビューを作り、SELECT内へ行フィルターとマスクをすべて記述する。",
+  "利用者ロールごとに別の動的ビューを作り、アクセス制御リストで管理する。",
+  "利用者ロールだけで行フィルターを適用し、行の地域に基づいて機密列をマスクする。"
+ ],
+ "explanation_ja": "同じテーブルを直接使わせながら保護するには、テーブルに行フィルター・列マスクを付けます。地域は行の可視性、グループ所属は機密列の見せ方を決めます。動的ビューでも保護は可能ですが、利用者がビューを経由する設計になります。「行は地域で絞る、列は所属で隠す」と分けて覚えます。",
+ "distractors_ja": [
+  "同じ基表への問合せに対し、地域による行制限とグループ別の列マスクを動的に適用できます。",
+  "ビュー経由の保護であり、全員が同じ物理テーブルを直接クエリする条件にはAが適します。",
+  "ロールごとのビュー管理が増え、共通のテーブルにルールを集約する要件に合いません。",
+  "機密値のマスクを決めるのは指定グループへの所属であり、行の地域だけではありません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/data-governance/unity-catalog/filters-and-masks",
+ "references": [
+  "https://docs.databricks.com/aws/en/data-governance/unity-catalog/filters-and-masks",
+  "https://docs.databricks.com/aws/en/data-governance/unity-catalog/filters-and-masks/manually-apply",
+  "https://docs.databricks.com/aws/en/data-governance/unity-catalog/abac/abac-vs-rls-cm",
+  "https://docs.databricks.com/aws/en/data-governance/unity-catalog/abac/mapping-tables",
+  "https://docs.databricks.com/aws/en/data-governance/unity-catalog/abac/core-concepts",
+  "https://docs.databricks.com/aws/en/data-governance/unity-catalog/access-control/privileges-reference"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

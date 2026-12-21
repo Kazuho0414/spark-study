@@ -1,0 +1,32 @@
+{
+ "stem": "An organization processes task-creation and status-change events in near real time through Lakeflow Spark Declarative Pipelines. The pipeline maintains a streaming table named `tasks_status`, containing the current state of every task.\n\nThe table includes `task_id`, `task_name`, `task_owner`, `task_status`, and `task_event_time`. Deletion vectors, row tracking, and change data feed are enabled.\n\nA separate pipeline must enrich every current task record with the corresponding owner’s department from the static `employee` dimension while preserving near-real-time updates.\n\nWhich implementation best meets these requirements?",
+ "options": [
+  "A. Read the change data feed of `tasks_status` with `spark.readStream.option(\"readChangeFeed\", \"true\")`, enrich the change records with `employee`, declare a downstream streaming table, and use `dp.create_auto_cdc_flow()` to apply the enriched changes.",
+  "B. Read `tasks_status` directly with `spark.readStream.table()`, join the stream with `employee`, and write the output to another streaming table.",
+  "C. Read `tasks_status` with `spark.readStream.option(\"skipChangeCommits\", \"true\")`, join the stream with `employee`, and write the output to another streaming table.",
+  "D. Read the current `tasks_status` and `employee` data with `spark.read.table()`, perform the enrichment join, and publish the output as a materialized view."
+ ],
+ "stem_ja": "組織はLakeflow Spark Declarative Pipelinesで、タスク作成・状態変更イベントをほぼリアルタイムで処理しています。パイプラインは各タスクの現在の状態を保持する`tasks_status`ストリーミングテーブルを管理しています。\n\n列は`task_id`、`task_name`、`task_owner`、`task_status`、`task_event_time`です。削除ベクトル、行トラッキング、変更データフィードは有効です。\n\n別のパイプラインで、現在の各タスクレコードに静的な`employee`ディメンションから所有者の部署を付加し、ほぼリアルタイムの更新を維持する必要があります。\n\n要件を最もよく満たす実装はどれですか。",
+ "options_ja": [
+  "spark.readStream.option(\"readChangeFeed\", \"true\")でtasks_statusの変更データフィードを読み、変更レコードにemployeeを結合する。下流のストリーミングテーブルを宣言し、dp.create_auto_cdc_flow()で補強した変更を適用する。",
+  "spark.readStream.table()でtasks_statusを直接読み、employeeを結合して別のストリーミングテーブルへ書き込む。",
+  "spark.readStream.option(\"skipChangeCommits\", \"true\")でtasks_statusを読み、employeeを結合して別のストリーミングテーブルへ書き込む。",
+  "spark.read.table()でtasks_statusとemployeeの現在データを読み、結合結果をマテリアライズドビューとして公開する。"
+ ],
+ "explanation_ja": "更新・削除を含む「現在状態」を下流へ伝えるには、CDFで行レベルの変更を取り出し、AUTO CDCでキーと順序に沿って反映する方法が適します。削除ベクトルや行トラッキングが有効でも、通常のストリーム読取りが自動的に更新適用型になるわけではありません。覚え方は「CDFで変更を取得、AUTO CDCで現在状態を維持」です。",
+ "distractors_ja": [
+  "変更種別を保って取得し、結合後の更新・削除を下流の現在状態へ適用できる構成です。",
+  "通常のDeltaストリーム読取りは追記が基本で、更新や削除をそのまま下流へ正しく反映できません。",
+  "変更を含むコミットを読み飛ばすため、更新されたタスクの状態を取りこぼす可能性があります。",
+  "再計算・更新されれば反映できますが、設問が求める変更イベントの継続的な適用にはAが直接対応します。"
+ ],
+ "source_url": "https://www.databricks.com/sites/default/files/2025-11/databricks-certified-data-engineer-professional-exam-guide-november-30-2025_0.pdf",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2025-11/databricks-certified-data-engineer-professional-exam-guide-november-30-2025_0.pdf",
+  "https://docs.databricks.com/aws/en/tables/features/change-data-feed",
+  "https://docs.databricks.com/aws/en/ldp/cdc",
+  "https://docs.databricks.com/aws/en/structured-streaming/delta-lake"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

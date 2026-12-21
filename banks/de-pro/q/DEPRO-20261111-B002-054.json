@@ -1,0 +1,35 @@
+{
+ "stem": "A data engineering team uses a Databricks SQL alert to monitor `recent_sensor_recordings`, which contains readings collected during the latest five-minute window.\n\nThe alert executes this query every minute:\n\n```\nSELECT\n    MEAN(temperature) AS avg_temperature,\n    MAX(temperature) AS max_temperature,\n    MIN(temperature) AS min_temperature\nFROM recent_sensor_recordings\nGROUP BY sensor_id;\n```\n\nEach result row represents the readings for one sensor. In the alert condition, the team selects:\n\n- \n`MAX` as the alert aggregation across the `avg_temperature` result column\n\n- \n`>` as the comparison operator\n\n- \n`120` as the static threshold\n\nThe query consistently finishes in fewer than 10 seconds, and notification frequency permits one notification per minute while the alert remains triggered.\n\nNotifications are received for three consecutive scheduled evaluations and then cease. What must have been true during those three triggered evaluations?",
+ "options": [
+  "A. The combined average across every sensor was greater than 120 during each evaluation.",
+  "B. The monitored table failed to return results during each evaluation.",
+  "C. The alert query failed during each evaluation and recovered afterward.",
+  "D. The alert evaluated `max_temperature`, and a sensor’s maximum individual reading caused each notification.",
+  "E. During each evaluation, at least one sensor’s average temperature was greater than 120, although it did not have to be the same sensor each time."
+ ],
+ "stem_ja": "データエンジニアリングチームが、直近5分間の測定値を含むrecent_sensor_recordingsをDatabricks SQLアラートで監視しています。\n\nアラートは次のクエリを毎分実行します。\n\n```\nSELECT\n    MEAN(temperature) AS avg_temperature,\n    MAX(temperature) AS max_temperature,\n    MIN(temperature) AS min_temperature\nFROM recent_sensor_recordings\nGROUP BY sensor_id;\n```\n\n各結果行は1つのセンサーの測定値を表します。アラートの条件には次を選びました。\n\n- avg_temperature結果列全体に対するアラート集計はMAX\n- 比較演算子は>\n- 固定の閾値は120\n\nクエリは常に10秒未満で完了し、アラートが発火中は毎分1回の通知を許可しています。\n\nスケジュールされた3回連続の評価で通知を受け、その後通知が止まりました。その3回の発火評価中、必ず成り立っていたことはどれですか。",
+ "options_ja": [
+  "各評価で、全センサーを合計した平均が120を超えていた。",
+  "各評価で、監視対象テーブルから結果を取得できなかった。",
+  "各評価でアラートクエリが失敗し、その後回復した。",
+  "アラートはmax_temperatureを評価し、各通知は1つのセンサーの個々の測定値の最大値によって発生した。",
+  "各評価で、少なくとも1つのセンサーの平均温度が120を超えていた。ただし、毎回同じセンサーである必要はない。"
+ ],
+ "explanation_ja": "まずSQLがセンサーごとの平均を出し、次にアラートがその平均値の最大を比較します。最大の平均が120超なら、少なくとも1つのセンサーの平均が120超です。SQL内のMAX(temperature)列を使う条件ではなく、3回とも同じセンサーという条件もありません。",
+ "distractors_ja": [
+  "センサー別の平均の最大値と、全センサーをまとめた平均は異なります。",
+  "正常に得られた平均値の閾値超過であり、取得失敗を意味しません。",
+  "クエリは正常に完了する前提で、失敗通知の条件ではありません。",
+  "アラートが選択した列はavg_temperatureであり、max_temperatureではありません。",
+  "平均をセンサー別に求め、その最大を評価する2段階に対応します。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/sql/user/alerts/create",
+ "references": [
+  "https://docs.databricks.com/aws/en/sql/user/alerts/create",
+  "https://docs.databricks.com/aws/en/sql/user/alerts",
+  "https://docs.databricks.com/aws/en/sql/language-manual/functions/avg",
+  "https://www.databricks.com/sites/default/files/2026-07/databricks-certified-data-engineer-professional-exam"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

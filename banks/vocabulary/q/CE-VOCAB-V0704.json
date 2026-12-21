@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nfetch",
+ "stem_ja": "「fetch」の意味として最も適切なものを選んでください。",
+ "options": [
+  "検索する・検索",
+  "意味の近さで情報を検索すること",
+  "取得する・取りに行く",
+  "ベクトル・数値表現"
+ ],
+ "options_ja": [
+  "検索する・検索",
+  "意味の近さで情報を検索すること",
+  "取得する・取りに行く",
+  "ベクトル・数値表現"
+ ],
+ "explanation_ja": "fetch ＝ 取得する・取りに行く。",
+ "distractors_ja": [
+  "これは search の意味です。fetch は「取得する・取りに行く」です。",
+  "これは semantic search の意味です。fetch は「取得する・取りに行く」です。",
+  "正解。fetch は「取得する・取りに行く」です。",
+  "これは vector の意味です。fetch は「取得する・取りに行く」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

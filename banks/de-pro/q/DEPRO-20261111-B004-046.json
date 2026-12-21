@@ -1,0 +1,49 @@
+{
+ "stem": "The payload names the job \"Ingest new data\" and defines no schedule or trigger; no external process starts the created jobs.\n\nA data engineer submits the same valid JSON payload three separate times to the Databricks Jobs API `2.0/jobs/create` endpoint. The payload defines a notebook task that uses an existing all-purpose cluster.\n\nWhat is the expected outcome?",
+ "options": [
+  "A. The notebook is immediately executed three times on the specified existing cluster.",
+  "B. The notebook is executed three times, with a new cluster created for each execution.",
+  "C. Three distinct jobs named Ingest new data are created, but none of them are executed.",
+  "D. One job named Ingest new data is created, but it is not executed."
+ ],
+ "stem_ja": "ペイロードのジョブ名はIngest new dataで、スケジュールとトリガーはなく、作成したジョブを外部から開始する処理もないとします。\n\nデータエンジニアが、同じ有効なJSONペイロードを、Databricks Jobs APIの2.0/jobs/createへ別々に3回送ります。ペイロードは既存の汎用クラスターを使うノートブックタスクを定義しています。\n\nどの結果が予想されますか。",
+ "options_ja": [
+  "指定した既存クラスター上で、ノートブックが直ちに3回実行される。",
+  "各実行のたびに新しいクラスターを作り、ノートブックが3回実行される。",
+  "Ingest new dataという別々のジョブが3つ作られるが、どれも実行されない。",
+  "Ingest new dataというジョブが1つ作られるが、実行されない。"
+ ],
+ "explanation_ja": "jobs/createはジョブ定義を作るAPIで、run-nowではありません。各成功リクエストは別のjob_idを作り、同じ名前でも自動重複排除されません。スケジュールも実行要求もないので、作成しただけでは実行しません。「定義を作る」と「実行を作る」を区別します。",
+ "distractors_ja": [
+  "createは実行開始APIではありません。既存クラスター指定も即時実行を意味しません。",
+  "作成APIは実行を開始せず、指定も新規クラスターではなく既存クラスターです。",
+  "3回の作成要求で独立した定義ができ、実行要求は送っていないため、この意図に合います。",
+  "同じ名前や同じペイロードでも、自動的に1つへまとめられません。"
+ ],
+ "source_url": "https://docs.databricks.com/api/workspace/jobs/create",
+ "references": [
+  "https://docs.databricks.com/api/workspace/jobs/create",
+  "https://docs.databricks.com/aws/en/reference/jobs-2.0-api",
+  "https://docs.databricks.com/api/workspace/jobs/runnow",
+  "https://docs.databricks.com/api/workspace/jobs/submit"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。",
+ "revision": {
+  "id": "DEPRO-JA-20261111",
+  "reason": "回答にだけ登場したジョブ名を前提へ追記し、スケジュール・トリガー・外部開始がないことを明確化。",
+  "original_correct": [
+   "C"
+  ],
+  "original_stem": "A data engineer submits the same valid JSON payload three separate times to the Databricks Jobs API `2.0/jobs/create` endpoint. The payload defines a notebook task that uses an existing all-purpose cluster.\n\nWhat is the expected outcome?",
+  "original_options": [
+   "A. The notebook is immediately executed three times on the specified existing cluster.",
+   "B. The notebook is executed three times, with a new cluster created for each execution.",
+   "C. Three distinct jobs named Ingest new data are created, but none of them are executed.",
+   "D. One job named Ingest new data is created, but it is not executed."
+  ],
+  "sources": [
+   "https://docs.databricks.com/api/workspace/jobs/create"
+  ]
+ }
+}

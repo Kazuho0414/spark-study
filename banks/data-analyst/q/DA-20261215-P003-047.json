@@ -1,0 +1,30 @@
+{
+ "stem": "A lakehouse team wants data to pass through successive layers, becoming more structured and reliable at each stage before it is used for analytics. What is this design pattern called?",
+ "options": [
+  "Medallion architecture",
+  "Change data feed",
+  "Delta Lake",
+  "Data mesh"
+ ],
+ "source_explanation": "Correct Answer\n\nA. Medallion architecture\n\nExam Reasoning Explanation\n\nThe decisive requirement is progressive refinement across data layers. Medallion architecture organizes data from raw through validated to business-ready datasets, commonly called bronze, silver, and gold.\n\nKey Exam Clues\n\n- “Successive layers” — technical signal: Data moves through distinct stages.\n\n- “More structured and reliable at each stage” — hard constraint: Quality improves as data progresses.\n\nWhy This Is Correct\n\nMedallion architecture is the lakehouse design pattern for organizing data into layers that progressively improve its structure and quality. Bronze generally retains raw data, silver validates and refines it, and gold prepares it for business use.\n\nWhy the Other Options Are Not the Best Fit\n\n- Option B — Different Use Case: Change data feed exposes row-level changes between table versions. It can support incremental processing, but does not define the layered design.\n\n- Option C — Different Use Case: Delta Lake provides a storage foundation for reliable lakehouse tables. Those tables can be used in a medallion architecture, but Delta Lake is not the name of the pattern.\n\n- Option D — Different Use Case: Data mesh concerns domain ownership and publication of data products. It can coexist with layered data processing, but describes a different organizational choice.\n\nExam Trap\n\n“Incremental” may suggest change data feed. Here it describes improving data through stages, rather than capturing changed rows. If the requirement were to process only inserts, updates, and deletes since a previous table version, change data feed would fit.\n\nFoundation Concept\n\nA medallion design describes the maturity of datasets as they move through a pipeline. It does not prescribe a particular ingestion schedule or require every layer to use a separate storage technology.\n\nReal-World Connection\n\nA sales team might retain source transactions in bronze, remove invalid and duplicate records in silver, and publish reporting measures in gold. Maintaining these stages adds storage and pipeline work, while giving analysts a clearer, validated reporting source.\n\nMemory Hook\n\nBronze → silver → gold means progressively refined data: medallion architecture.\n\n30-Second Exam Takeaway\n\nWhen a lakehouse question describes improving data quality across successive layers, choose medallion architecture. Distinguish that pattern from change capture, storage technology, and domain ownership.\n\nOfficial References\n\n- [Databricks — What is the medallion lakehouse architecture?:](https://docs.databricks.com/aws/en/lakehouse/medallion)\n\nSupports: The layered design, its purpose, and the roles of bronze, silver, and gold.\n\n- [Databricks — What is Delta Lake in Databricks?:](https://docs.databricks.com/aws/en/delta)\n\nSupports: Delta Lake’s storage role and change data feed’s row-level change role.\n\n- [Databricks — Phase 3: Design Unity Catalog architecture:](https://docs.databricks.com/aws/en/lakehouse-architecture/deployment-guide/unity-catalog)\n\nSupports: The distinction between domain-based data mesh organization and medallion data maturity stages.\n\n- [Databricks — Databricks Certified Data Analyst Associate Exam Guide:](https://www.databricks.com/sites/default/files/2025-10/databricks-certified-data-analyst-associate-oct-2025.pdf)\n\nSupports: The Data Modeling with Databricks SQL objective concerning medallion architecture.",
+ "source_option_explanations": [
+  "Correct Answer\n\nA. Medallion architecture\n\nExam Reasoning Explanation\n\nThe decisive requirement is progressive refinement across data layers. Medallion architecture organizes data from raw through validated to business-ready datasets, commonly called bronze, silver, and gold.\n\nKey Exam Clues\n\n- “Successive layers” — technical signal: Data moves through distinct stages.\n\n- “More structured and reliable at each stage” — hard constraint: Quality improves as data progresses.\n\nWhy This Is Correct\n\nMedallion architecture is the lakehouse design pattern for organizing data into layers that progressively improve its structure and quality. Bronze generally retains raw data, silver validates and refines it, and gold prepares it for business use.",
+  "Option B — Different Use Case: Change data feed exposes row-level changes between table versions. It can support incremental processing, but does not define the layered design.",
+  "Option C — Different Use Case: Delta Lake provides a storage foundation for reliable lakehouse tables. Those tables can be used in a medallion architecture, but Delta Lake is not the name of the pattern.",
+  "Option D — Different Use Case: Data mesh concerns domain ownership and publication of data products. It can coexist with layered data processing, but describes a different organizational choice."
+ ],
+ "references": [
+  "https://docs.databricks.com/aws/en/lakehouse/medallion",
+  "https://docs.databricks.com/aws/en/delta",
+  "https://docs.databricks.com/aws/en/lakehouse-architecture/deployment-guide/unity-catalog"
+ ],
+ "source_url": "https://www.udemy.com/course/databricks-certified-data-analyst-associate-practice-tests-z/",
+ "explanation_ja": "回答後の英語原文解説を参照してください。",
+ "distractors_ja": [
+  "原文解説を参照してください。",
+  "原文解説を参照してください。",
+  "原文解説を参照してください。",
+  "原文解説を参照してください。"
+ ],
+ "validation": "添付の英語原文と正答キーを保持。日本語の全文訳は未収録。原資料に由来する旧UI・用語を含みます。"
+}

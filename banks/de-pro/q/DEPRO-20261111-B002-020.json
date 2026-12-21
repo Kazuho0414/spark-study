@@ -1,0 +1,35 @@
+{
+ "stem": "A Delta Lake table named `activity_details` contains invalid coordinate values that are disrupting downstream geolocation processing. An engineer attempts to enforce valid latitude and longitude ranges with this constraint:\n\n```\nALTER TABLE activity_details\nADD CONSTRAINT valid_coordinates\nCHECK (\n    latitude >= -90 AND\n    latitude <= 90 AND\n    longitude >= -180 AND\n    longitude <= 180\n);\n```\n\nThe constraint expression is syntactically correct and uses the appropriate coordinate ranges, but the command fails. What is the most likely reason?",
+ "options": [
+  "A. Another application is using the table, so two-phase locking prevents the constraint from being committed.",
+  "B. Delta Lake requires `CHECK` constraints to be declared when a table is created.",
+  "C. At least one existing row violates the proposed constraint, and Delta Lake requires all existing data to satisfy it before adding the constraint.",
+  "D. A `CHECK` constraint can be added only while the target table is empty.",
+  "E. The constraint name must correspond to an existing table column, and schema evolution must be enabled before creating it."
+ ],
+ "stem_ja": "activity_detailsというDelta Lakeテーブルに、下流の位置情報処理を妨げる無効な座標値が入っています。エンジニアは次の制約で、有効な緯度・経度の範囲を強制しようとします。\n\n```\nALTER TABLE activity_details\nADD CONSTRAINT valid_coordinates\nCHECK (\n    latitude >= -90 AND\n    latitude <= 90 AND\n    longitude >= -180 AND\n    longitude <= 180\n);\n```\n\n制約式の構文と座標の許容範囲は正しいですが、コマンドが失敗します。最も考えられる理由はどれですか。",
+ "options_ja": [
+  "別のアプリケーションがテーブルを使用中なので、二相ロックによって制約をコミットできない。",
+  "Delta Lakeでは、CHECK制約はテーブル作成時にしか宣言できない。",
+  "既存行の少なくとも1つが新しい制約に違反している。Delta Lakeでは、制約を追加する前に、既存データすべてが制約を満たす必要がある。",
+  "CHECK制約を追加できるのは、出力先テーブルが空のときだけである。",
+  "制約名は既存の列名に対応している必要があり、追加前にスキーマ進化を有効にしなければならない。"
+ ],
+ "explanation_ja": "CHECK制約を追加するときは、新しい書き込みだけでなく既存行も検証されます。既に範囲外の座標が含まれるため、追加が失敗します。先に不正データを修正・除去してから制約を付けます。「既存データも合格しないと制約を追加できない」と覚えます。",
+ "distractors_ja": [
+  "この失敗を、従来型データベースの二相ロックのせいとする根拠はありません。",
+  "ALTER TABLEで作成後にCHECK制約を追加できます。",
+  "既存の違反行があるため、追加時の検証を通りません。",
+  "空である必要はなく、既存行がすべて条件を満たせば追加できます。",
+  "制約名はルールの名前であり、同じ名前の列は不要です。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-ddl-alter-table-add-constraint",
+ "references": [
+  "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-ddl-alter-table-add-constraint",
+  "https://docs.databricks.com/aws/en/tables/constraints",
+  "https://docs.databricks.com/aws/en/transform/validate",
+  "https://www.databricks.com/sites/default/files/2026-07/databricks-certified-data-engineer-professional"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

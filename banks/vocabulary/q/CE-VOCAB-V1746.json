@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nfree-text",
+ "stem_ja": "「free-text」の意味として最も適切なものを選んでください。",
+ "options": [
+  "引数・パラメーター",
+  "為替レート",
+  "影響を受けていない",
+  "自由記述のテキスト"
+ ],
+ "options_ja": [
+  "引数・パラメーター",
+  "為替レート",
+  "影響を受けていない",
+  "自由記述のテキスト"
+ ],
+ "explanation_ja": "free-text ＝ 自由記述のテキスト。\n対象範囲・期間・処理時機・比較の条件を取り違えない。",
+ "distractors_ja": [
+  "これは parameter の意味です。free-text は「自由記述のテキスト」です。",
+  "これは fx-rate の意味です。free-text は「自由記述のテキスト」です。",
+  "これは unaffected の意味です。free-text は「自由記述のテキスト」です。",
+  "正解。free-text は「自由記述のテキスト」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

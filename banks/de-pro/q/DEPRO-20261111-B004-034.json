@@ -1,0 +1,35 @@
+{
+ "stem": "A production streaming application reads records from Kafka, transforms them, and writes the results to Delta Lake. After three months, the team discovers that the ingestion code failed to retain a critical source field. Kafka retains messages for only seven days, so most affected source records are no longer available.\n\nWhich design would prevent this type of unrecoverable data loss in the future?",
+ "options": [
+  "A. Depend on the Delta transaction log and streaming checkpoint because they retain the complete Kafka messages.",
+  "B. Use Delta schema evolution to reconstruct the missing historical values automatically.",
+  "C. Rely on Delta Lake to verify that every source field is included in the target table.",
+  "D. Persist the complete raw Kafka payload and its metadata in a Bronze Delta table before applying downstream transformations."
+ ],
+ "stem_ja": "本番ストリーミングアプリケーションがKafkaから読み、変換してDelta Lakeへ書きます。3か月後、重要なソースフィールドを取り込みコードが保存していなかったことが判明しました。Kafkaの保持期間は7日なので、影響を受けたソースの大半は既に利用できません。\n\n今後、この種の復元不能なデータ損失を防ぐ設計はどれですか。",
+ "options_ja": [
+  "Kafkaメッセージ全体が保存されるため、Deltaログとストリーミングチェックポイントに依存する。",
+  "Deltaのスキーマ進化で欠けた過去の値を自動再構築する。",
+  "Delta Lakeが全ソースフィールドの対象表への保存を検証することに依存する。",
+  "下流変換の前に、Kafkaの生ペイロード全体とメタデータをBronzeのDeltaテーブルへ永続化する。"
+ ],
+ "explanation_ja": "Bronzeへ未加工のペイロードを残せば、下流の解析ミスや列の取り漏れを後から再処理できます。チェックポイントは進捗や状態を保持するもので、取り逃したKafka内容の永久バックアップではありません。「まず生データを残し、後で解釈する」が復旧可能性を高めます。",
+ "distractors_ja": [
+  "チェックポイントやDeltaログは、保存していない元ペイロードを完全に復元するバックアップではありません。",
+  "列を追加しても、既に失われた過去のフィールド値は自動生成できません。",
+  "スキーマ強制は対象スキーマとの整合性を検証するもので、全元フィールドの保存を保証しません。",
+  "元データを耐久的に残すことで、Kafkaの保持期限後でも下流を再構築できます。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/lakehouse/medallion",
+ "references": [
+  "https://docs.databricks.com/aws/en/lakehouse/medallion",
+  "https://docs.databricks.com/aws/en/connect/streaming/kafka/",
+  "https://docs.databricks.com/aws/en/structured-streaming/checkpoints",
+  "https://docs.databricks.com/aws/en/lakehouse-architecture/reliability/best-practices",
+  "https://docs.databricks.com/aws/en/tables/schema-enforcement",
+  "https://docs.databricks.com/aws/en/data-engineering/schema-evolution",
+  "https://docs.databricks.com/aws/en/tables/history"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nfollow-up",
+ "stem_ja": "「follow-up」の意味として最も適切なものを選んでください。",
+ "options": [
+  "最終的な・最後の",
+  "古い・以前の・より古い",
+  "追加の確認・後続の対応",
+  "長時間継続する・長く実行される"
+ ],
+ "options_ja": [
+  "最終的な・最後の",
+  "古い・以前の・より古い",
+  "追加の確認・後続の対応",
+  "長時間継続する・長く実行される"
+ ],
+ "explanation_ja": "follow-up ＝ 追加の確認・後続の対応。",
+ "distractors_ja": [
+  "これは final の意味です。follow-up は「追加の確認・後続の対応」です。",
+  "これは old の意味です。follow-up は「追加の確認・後続の対応」です。",
+  "正解。follow-up は「追加の確認・後続の対応」です。",
+  "これは long-running の意味です。follow-up は「追加の確認・後続の対応」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

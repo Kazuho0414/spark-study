@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nbricks",
+ "stem_ja": "「bricks」の意味として最も適切なものを選んでください。",
+ "options": [
+  "Bricks（Agent Bricksの名称要素）に関する名称",
+  "独自に実装するエージェント",
+  "確認する・検証可能な・検証",
+  "公開する・出版物"
+ ],
+ "options_ja": [
+  "Bricks（Agent Bricksの名称要素）に関する名称",
+  "独自に実装するエージェント",
+  "確認する・検証可能な・検証",
+  "公開する・出版物"
+ ],
+ "explanation_ja": "bricks ＝ Bricks（Agent Bricksの名称要素）に関する名称。",
+ "distractors_ja": [
+  "正解。bricks は「Bricks（Agent Bricksの名称要素）に関する名称」です。",
+  "これは Custom Agents の意味です。bricks は「Bricks（Agent Bricksの名称要素）に関する名称」です。",
+  "これは verify の意味です。bricks は「Bricks（Agent Bricksの名称要素）に関する名称」です。",
+  "これは publish の意味です。bricks は「Bricks（Agent Bricksの名称要素）に関する名称」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

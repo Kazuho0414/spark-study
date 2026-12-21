@@ -1,0 +1,33 @@
+{
+ "stem": "A data engineer must apply custom Python processing to a large Spark DataFrame. Performance testing shows that a conventional scalar Python UDF introduces significant overhead.\n\nWhy would a Pandas UDF generally perform better for vectorizable processing?",
+ "options": [
+  "A. It passes one row at a time through a lightweight Python wrapper, thereby avoiding batch-processing overhead.",
+  "B. It uses Apache Arrow for columnar data exchange between the JVM and Python and processes records in vectorized batches.",
+  "C. It executes Python code row by row while allowing Spark’s optimizer to optimize the internal function logic.",
+  "D. It removes the boundary between the JVM and Python processes and requires no serialization or data conversion."
+ ],
+ "stem_ja": "データエンジニアは、大きなSpark DataFrameへ独自のPython処理を適用する必要があります。性能テストで、従来のスカラーPython UDFのオーバーヘッドが大きいことが分かりました。\n\nベクトル化できる処理で、Pandas UDFの方が一般に高速になる理由はどれですか。",
+ "options_ja": [
+  "軽量なPythonラッパーへ1行ずつ渡すため、バッチ処理のオーバーヘッドを避けられる。",
+  "JVMとPythonの間の列指向データ交換にApache Arrowを使い、レコードをベクトル化したバッチで処理する。",
+  "Pythonコードを1行ずつ実行し、Sparkのオプティマイザーが関数内部の処理を最適化する。",
+  "JVMとPythonプロセスの境界をなくし、シリアライズやデータ変換が不要になる。"
+ ],
+ "explanation_ja": "Pandas UDFはArrowによる列指向のデータ交換と、バッチ単位のベクトル処理を利用します。行ごとのPython呼出しやデータ変換の負担を減らせるため、ベクトル化に適した計算で有利です。Pythonの関数内部をCatalystが自由に最適化したり、JVMとPythonの境界が消えたりするわけではありません。",
+ "distractors_ja": [
+  "Pandas UDFの利点は行単位のラッパーではなく、列指向のバッチ交換と処理です。",
+  "Arrowで交換コストを抑え、バッチに対してベクトル処理できる点が性能上の利点です。",
+  "通常のPython UDF内部をSparkの最適化器が解析・最適化するという説明は誤りです。",
+  "プロセス境界とデータ交換は残ります。コストを減らす仕組みであり、完全に不要にはしません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/pyspark/reference/functions/pandas_udf",
+ "references": [
+  "https://docs.databricks.com/aws/en/pyspark/reference/functions/pandas_udf",
+  "https://docs.databricks.com/aws/en/udf",
+  "https://docs.databricks.com/aws/en/pandas/pandas-function-apis",
+  "https://spark.apache.org/docs/latest/api/python/tutorial/sql/arrow_pandas.html",
+  "https://spark.apache.org/docs/latest/api/python/user_guide/udfandudtf.html"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

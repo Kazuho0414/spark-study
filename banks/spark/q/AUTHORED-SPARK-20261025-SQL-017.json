@@ -1,0 +1,46 @@
+{
+ "stem": "An engineer inherits a catalog-registered data source table, analytics.clicks. Before changing the ingestion job, the engineer needs to inspect the table's storage location and provider as well as its columns. The command must inspect the existing catalog object without scanning all table rows or changing data. Which statement should the engineer use?",
+ "options": [
+  "REFRESH TABLE analytics.clicks",
+  "DESCRIBE TABLE EXTENDED analytics.clicks",
+  "SHOW TABLES IN analytics",
+  "SELECT * FROM analytics.clicks LIMIT 0"
+ ],
+ "stem_ja": "An engineer inherits a catalog-registered data source table, analytics.clicks. Before changing the ingestion job, the engineer needs to inspect the table's storage location and provider as well as its columns. The command must inspect the existing catalog object without scanning all table rows or changing data. Which statement should the engineer use?",
+ "options_ja": [
+  "REFRESH TABLE analytics.clicks",
+  "DESCRIBE TABLE EXTENDED analytics.clicks",
+  "SHOW TABLES IN analytics",
+  "SELECT * FROM analytics.clicks LIMIT 0"
+ ],
+ "explanation_ja": "DESCRIBE TABLE EXTENDEDは列情報に加えprovider、location等の詳細table metadataを返す。データ行の読取や定義の変更をせず既存tableを確認できる。",
+ "distractors_ja": [
+  "cacheの無効化を行う命令であり、詳細metadataの表示ではない。",
+  "正解。columnsと詳細metadataを同時に確認する。",
+  "tableの一覧であり、個々のstorage locationやproviderを返さない。",
+  "結果のschemaは得られるが、tableのproviderやlocationを表示しない。"
+ ],
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/sql-ref-syntax-aux-describe-table.html"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/sql-ref-syntax-aux-describe-table.html",
+ "validation": "公式文書と選択肢の整合性を確認。実行未検証。",
+ "revision": null,
+ "images": [],
+ "feedback_ja": {
+  "stem": "エンジニアは、カタログに登録されたデータソーステーブルanalytics.clicksを引き継ぎました。取り込みジョブを変更する前に、列に加え、保存先とプロバイダーを確認する必要があります。テーブル全行の走査やデータ変更をせず、既存のカタログオブジェクトを調べるコマンドでなければなりません。使用すべき文はどれですか？",
+  "options": [
+   "REFRESH TABLE analytics.clicks",
+   "DESCRIBE TABLE EXTENDED analytics.clicks",
+   "SHOW TABLES IN analytics",
+   "SELECT * FROM analytics.clicks LIMIT 0"
+  ],
+  "explanation": "DESCRIBE TABLE EXTENDEDでは、列情報に加え、providerや保存先などの詳細を確認できます。既存テーブルの情報を調べるだけなので、全行の読み取りや定義の変更は不要です。",
+  "reasons": [
+   "cacheの無効化を行う命令であり、詳細metadataの表示ではない。",
+   "columnsと詳細metadataを同時に確認する。",
+   "tableの一覧であり、個々のstorage locationやproviderを返さない。",
+   "結果のスキーマは得られるが、tableのproviderやlocationを表示しない。"
+  ]
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "stem": "An energy utility runs an agent as a nightly Lakeflow Jobs task to work through 4,000 meter-reading exceptions. For each exception it checks the reading, decides a correction and sends the customer a notice through a tool. The agent tracks which exceptions are done in a scratchpad inside its context window.\n\nLast night, at exception 2,600, a call to the model serving endpoint timed out and the task was retried. The retried run started again at exception 1 and sent 2,600 customers a second notice.\n\nThe team needs the run to resume exactly where it stopped after any failure, with no duplicate notices.\n\nWhich change meets this requirement?",
+ "options": [
+  "Have the agent rewrite its scratchpad more often, keeping a compact list of the finished exception IDs at the top of its context window during the run.",
+  "Compact the context after every 500 exceptions so the scratchpad summary of finished work keeps fitting in the window for the whole run.",
+  "Write each exception's status to a Delta table as it finishes, and have every run read the table first and skip exceptions already marked done.",
+  "Raise the job task's retry count and the endpoint timeout so that the agent run is far less likely to be interrupted before it reaches the last exception."
+ ],
+ "source_explanation": "An in-context scratchpad is fine for keeping track within one run, but it exists only while that context exists.\n\nWhen a multi-step task must survive a restart, and especially when its steps have side effects such as sending notices, the progress has to be stored outside the context window in a durable state object that the next run reads first. A Delta table gives that durability with transactional writes, so each finished exception is recorded once and a retry can skip it.\n\nIn practice: if repeating a step would hurt, record each step's completion in a table before moving on and check it at startup.\n\nResources:\n• [Anthropic Engineering — Effective harnesses for long-running agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents)\n• [Databricks Docs — Work with table history](https://docs.databricks.com/aws/en/delta/history)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents",
+  "https://docs.databricks.com/aws/en/delta/history"
+ ],
+ "stem_ja": "電力会社は、4,000件の検針例外を処理するエージェントを夜間のLakeflow Jobsタスクとして実行しています。各例外について検針値を確認し、訂正を決め、ツールで顧客へ通知します。完了した例外は、コンテキストウィンドウ内の作業メモで管理しています。\n\n昨晩、2,600件目でモデルサービングエンドポイントへの呼び出しがタイムアウトし、タスクが再試行されました。再試行は1件目から始まり、2,600人の顧客へ2度目の通知が送られました。\n\nチームは、どのような失敗後も、通知を重複させず、止まった位置から正確に再開する必要があります。\n\n要件に合う変更はどれですか。",
+ "options_ja": [
+  "作業メモをより頻繁に書き直し、完了した例外IDの簡潔な一覧を、実行中のコンテキストウィンドウの先頭に置きます。",
+  "500件の例外ごとにコンテキストを圧縮し、完了した作業の要約を全実行中にウィンドウへ収まるようにします。",
+  "各例外の処理が完了した時点で状態をDeltaテーブルへ書き、すべての実行が最初にテーブルを読んで、完了と記録された例外をスキップします。",
+  "最後の例外へ到達する前に中断される可能性を減らすため、ジョブタスクの再試行回数とエンドポイントのタイムアウトを増やします。"
+ ],
+ "explanation_ja": "コンテキスト内のメモは、その実行が失われると後任から参照できません。完了IDをDeltaなどの永続ストアへ保存し、再開時に確認すれば、記録済みの処理を繰り返さずに済みます。厳密に重複通知を防ぐには、通知成功と状態保存の間の障害も想定し、送信処理の冪等キーなどを併用します。",
+ "distractors_ja": [
+  "位置や書き直し頻度を変えても、実行のコンテキストとともに失われる点は変わりません。",
+  "長い1回の実行には有効でも、再起動後から参照できる永続的な完了記録にはなりません。",
+  "実行をまたいで参照できる状態を持ち、再試行時に完了済みの対象を判別できます。",
+  "失敗確率を下げてもゼロにはならず、失敗後の正しい再開を保証しません。"
+ ],
+ "validation": "提供されたMock Exam 1 問32。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。正答Cを維持。ただし外部への通知とDeltaへの完了記録が別操作なら、通知後・記録前の失敗で重複し得ます。「どの失敗でも重複なし」という厳密な要件には、通知IDによる冪等性や原子的な送信管理も必要です。"
+}

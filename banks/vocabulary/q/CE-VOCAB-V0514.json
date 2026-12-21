@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nclaim",
+ "stem_ja": "「claim」の意味として最も適切なものを選んでください。",
+ "options": [
+  "事例・案件・調査対象",
+  "保険金の請求",
+  "保険金請求・主張",
+  "出典を示す・引用・出典参照"
+ ],
+ "options_ja": [
+  "事例・案件・調査対象",
+  "保険金の請求",
+  "保険金請求・主張",
+  "出典を示す・引用・出典参照"
+ ],
+ "explanation_ja": "claim ＝ 保険金請求・主張。\ncase＝場合／調査案件、claim＝主張／保険金請求。業務の文脈で読む。",
+ "distractors_ja": [
+  "これは case の意味です。claim は「保険金請求・主張」です。",
+  "これは insurance-claims の意味です。claim は「保険金請求・主張」です。",
+  "正解。claim は「保険金請求・主張」です。",
+  "これは citation の意味です。claim は「保険金請求・主張」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

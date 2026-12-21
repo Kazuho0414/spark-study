@@ -1,0 +1,31 @@
+{
+ "stem": "A low-cost airline's booking agent keeps each conversation in an Agent session store and keeps durable traveller preferences in an Agent memory store.\n\nA traveller complains that the agent ignored what she had just told it. The trace of the conversation shows:\n\n```\nturn 2  user:  This trip I'm flying with my baby, so I need a bulkhead row.\nturn 9  tool:  memory_store.search(\"seat preference\")\n               -> \"Prefers aisle seats\" (saved 2025-11)\nturn 9  agent: Booked seat 22C, an aisle seat, as you usually prefer.\n```\n\nThe aisle preference is still correct for her future trips and must stay in memory. The bulkhead request applies only to this booking.\n\nThe team wants the agent to act on the right information without losing either fact.\n\nWhich diagnosis and change should the context engineer make?",
+ "options": [
+  "The stored preference is out of date; delete the aisle entry from the memory store and write the bulkhead row request as her new durable seat preference.",
+  "The memory query was too vague; add the trip dates and passenger count to the memory search so that long-term memory returns the bulkhead request instead.",
+  "The agent used a long-term default although the session already held an override; resolve seat needs from the current session first and fall back to memory only when it is silent.",
+  "The session is too long for the model to attend to; compact the history after every booking step so that the bulkhead request sits closer to the end of the context window the agent reads."
+ ],
+ "source_explanation": "Databricks separates session state, which carries one interaction, from memory, which holds durable facts and preferences that should still matter in a later, unrelated conversation.\n\nHere the needed fact lived in the current session, but the agent filled its context from long-term memory, so a stored default overrode a fresh instruction. The fix is an order of precedence: check what the user said in this session, then use remembered defaults only for what the session does not cover.\n\nIn practice: treat memory as defaults and the session as the latest word, and never write one-off requests back to memory as preferences.\n\nResources:\n• [Databricks Docs — Agent memory and sessions](https://docs.databricks.com/aws/en/generative-ai/agent-framework/stateful-agents)\n• [Databricks Docs — Agent sessions](https://docs.databricks.com/aws/en/agents/agent-memory/managed-sessions)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://docs.databricks.com/aws/en/generative-ai/agent-framework/stateful-agents",
+  "https://docs.databricks.com/aws/en/agents/agent-memory/managed-sessions"
+ ],
+ "stem_ja": "格安航空会社の予約エージェントは、各会話をAgentセッションストアに、継続的な旅行者の好みをAgentメモリストアに保存しています。\n\n旅行者が、直前に伝えた内容を無視されたと苦情を伝えました。会話のトレースは次のとおりです。\n\n```\nturn 2  user:  This trip I'm flying with my baby, so I need a bulkhead row.\nturn 9  tool:  memory_store.search(\"seat preference\")\n               -> \"Prefers aisle seats\" (saved 2025-11)\nturn 9  agent: Booked seat 22C, an aisle seat, as you usually prefer.\n```\n\n通路側の好みは今後の旅行についても正しく、メモリに残す必要があります。バルクヘッド席の要求は、今回の予約だけに適用されます。\n\nチームはどちらの事実も失わず、正しい情報に基づいてエージェントを動かしたいと考えています。\n\n適した診断と変更はどれですか。",
+ "options_ja": [
+  "保存済みの好みが古いので、通路側のエントリを削除し、バルクヘッド席の要求を新しい継続的な座席の好みとして保存します。",
+  "メモリ検索が曖昧すぎるので、日付と乗客数を検索へ追加し、長期メモリからバルクヘッド席の要求が返るようにします。",
+  "セッション内に上書き指定があるのに長期的な既定値を使いました。現在のセッションから座席要件を先に決め、指定がない場合だけメモリへ戻ります。",
+  "モデルが注意を払うにはセッションが長すぎるので、各予約ステップ後に履歴を圧縮し、バルクヘッド席の要求を読込コンテキストの末尾に近付けます。"
+ ],
+ "explanation_ja": "長期メモリの好みは既定値であり、今回の明示的な要求より優先しません。まず現在のセッションの指定を使い、指定されていない事項だけを保存済みの好みで補います。今回だけの例外を長期的な好みに上書きすると将来の予約も誤るため、セッションの状態と会話をまたぐ事実を区別します。",
+ "distractors_ja": [
+  "通路側の好みは今後も正しいと明示されています。一時的な要求で長期メモリを置き換えてはいけません。",
+  "今回だけの要求は長期メモリにないため、検索語を変えても正しい情報源になりません。",
+  "現在の明示的な条件を優先し、長期的な既定値を不足情報の補完に限定できます。",
+  "長さによる欠落は示されていません。問題は取得した既定値と現在の指定の優先順位です。"
+ ],
+ "validation": "提供されたMock Exam 1 問44。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

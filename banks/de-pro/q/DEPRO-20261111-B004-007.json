@@ -1,0 +1,32 @@
+{
+ "stem": "A data engineer must provision Databricks compute from the Databricks CLI for a large ETL workload. The compute must use Databricks Runtime `14.3.x-scala2.12`, five worker nodes, and an `i3.xlarge` node type for both the workers and driver.\n\nWhich command has the correct CLI command group, operation, runtime argument, and configuration flags?",
+ "options": [
+  "A. `databricks compute add 14.3.x-scala2.12 --num-workers 5 --node-type-id i3.xlarge --cluster-name \"Data Engineer_cluster\"`",
+  "B. `databricks clusters create 14.3.x-scala2.12 --num-workers 5 --node-type-id i3.xlarge --cluster-name \"Data Engineer_cluster\"`",
+  "C. `databricks compute create 14.3.x-scala2.12 --num-workers 5 --node-type-id i3.xlarge --cluster-name \"Data Engineer_cluster\"`",
+  "D. `databricks clusters add 14.3.x-scala2.12 --num-workers 5 --node-type-id i3.xlarge --cluster-name \"Data Engineer_cluster\"`"
+ ],
+ "stem_ja": "データエンジニアは、大規模ETL用のDatabricksコンピュートをDatabricks CLIから作成する必要があります。Runtimeは14.3.x-scala2.12、ワーカーは5台、ワーカーとドライバーのノード型はともにi3.xlargeとします。\n\nCLIのコマンドグループ、操作、Runtime引数、設定フラグが正しいコマンドはどれですか。",
+ "options_ja": [
+  "`databricks compute add 14.3.x-scala2.12 --num-workers 5 --node-type-id i3.xlarge --cluster-name \"Data Engineer_cluster\"`",
+  "`databricks clusters create 14.3.x-scala2.12 --num-workers 5 --node-type-id i3.xlarge --cluster-name \"Data Engineer_cluster\"`",
+  "`databricks compute create 14.3.x-scala2.12 --num-workers 5 --node-type-id i3.xlarge --cluster-name \"Data Engineer_cluster\"`",
+  "`databricks clusters add 14.3.x-scala2.12 --num-workers 5 --node-type-id i3.xlarge --cluster-name \"Data Engineer_cluster\"`"
+ ],
+ "explanation_ja": "クラシックコンピュートをCLIで作る操作はclusters createです。RuntimeをSPARK_VERSIONの位置引数にし、ワーカー数、ノード型、名前をフラグで指定します。ワーカー5台にドライバー1台が加わる点も確認します。compute addやclusters addという操作と混同しません。",
+ "distractors_ja": [
+  "クラシックコンピュート作成のコマンドグループと操作が違います。",
+  "clusters createとRuntime位置引数、設定フラグの組合せが正しい構文です。",
+  "このCLIでクラスター作成に使うグループはcomputeではなくclustersです。",
+  "clustersの作成操作はaddではなくcreateです。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/dev-tools/cli/reference/clusters-commands",
+ "references": [
+  "https://docs.databricks.com/aws/en/dev-tools/cli/reference/clusters-commands",
+  "https://docs.databricks.com/aws/en/dev-tools/cli/commands",
+  "https://docs.databricks.com/aws/en/dev-tools/cli/usage",
+  "https://docs.databricks.com/aws/en/compute/configure"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

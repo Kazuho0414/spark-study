@@ -1,0 +1,33 @@
+{
+ "stem": "A central platform team uses Terraform and a service principal to provision each project’s Databricks workspace, Unity Catalog catalog, managed storage, and project group.\n\nProject members must be able to create and operate schemas, managed tables, managed volumes, and other objects inside their assigned catalog. However, the central team must retain authority to rename or drop the catalog and modify its permissions.\n\nWhich catalog-level grant provides the required project autonomy while preserving central governance?",
+ "options": [
+  "A. Grant the group `USE CATALOG` and `USE SCHEMA` only.",
+  "B. Grant the group both `ALL PRIVILEGES` and `MANAGE` on the catalog.",
+  "C. Grant the group `ALL PRIVILEGES` on the catalog.",
+  "D. Make the project group the catalog’s `OWNER`."
+ ],
+ "stem_ja": "中央プラットフォームチームは、Terraformとサービスプリンシパルを使い、各プロジェクトのDatabricksワークスペース、Unity Catalogのカタログ、マネージドストレージ、プロジェクトグループを作成します。\n\nメンバーは割り当てられたカタログ内で、スキーマ、マネージドテーブル、マネージドボリュームなどを作成・運用できる必要があります。一方、カタログの名前変更・削除・権限変更の権限は中央チームが保持する必要があります。\n\nこの自律性と中央の統制を両立するカタログレベルの付与はどれですか。",
+ "options_ja": [
+  "グループにUSE CATALOGとUSE SCHEMAだけを付与する。",
+  "グループにカタログのALL PRIVILEGESとMANAGEを両方付与する。",
+  "グループにカタログのALL PRIVILEGESを付与する。",
+  "プロジェクトグループをカタログのOWNERにする。"
+ ],
+ "explanation_ja": "ALL PRIVILEGESは、そのオブジェクトで適用されるデータ利用・作成の権限をまとめて付与しますが、MANAGEを含みません。したがって、プロジェクトの作業権限を広く与えつつ、カタログ自身の管理権限を中央側に残せます。「ALLと書いてあっても所有者・MANAGEと同じではない」と覚えると、権限問題で迷いにくくなります。",
+ "distractors_ja": [
+  "利用権限だけでは、必要なスキーマやオブジェクトの作成・変更権限が足りません。",
+  "MANAGEまで与えるとカタログの権限管理などが可能になり、中央に管理権限を残す要件に反します。",
+  "作業に必要な適用可能権限を与え、MANAGEや所有権を付与しない構成です。",
+  "所有権を移すと名前変更や削除などの管理権限もプロジェクト側に渡ってしまいます。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/data-governance/unity-catalog/access-control/privileges-reference",
+ "references": [
+  "https://docs.databricks.com/aws/en/data-governance/unity-catalog/access-control/privileges-reference",
+  "https://docs.databricks.com/aws/en/data-governance/unity-catalog/access-control/permissions-concepts",
+  "https://docs.databricks.com/aws/en/data-governance/unity-catalog/manage-privileges/ownership",
+  "https://docs.databricks.com/aws/en/schemas/create-schema",
+  "https://docs.databricks.com/aws/en/volumes/privileges"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

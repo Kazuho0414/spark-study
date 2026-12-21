@@ -1,0 +1,51 @@
+{
+ "stem": "The code block below contains an error. It is intended to return a new DataFrame that represents an outer join between storesDF and employeesDF using the column storeId.\n\nCode block:\n\n```\nstoresDF.join(employeesDF, \"storeId\")\n```\n\nIdentify the error.",
+ "options": [
+  "A.\nThe default value of the how parameter is `\"inner\"`, so an additional argument specifying `\"outer\"` must be provided.",
+  "B.\nThe join key storeId must be wrapped using the col() function.",
+  "C.\nThe join key must be written as an explicit condition such as\n`storesDF.storeId == employeesDF.storeId`.",
+  "D.\nThe join key storeId must be placed inside a list like `[\"storeId\"]`.",
+  "E.\nThere is no DataFrame.join() method; DataFrame.merge() should be used instead."
+ ],
+ "explanation_ja": "joinの既定howはinner。outerの要件なら明示する。",
+ "distractors_ja": [
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.join.html",
+ "source_explanation": "Correct Answer: A\n\nThe default value of the `how` parameter is `\"inner\"`, so an additional argument specifying `\"outer\"` must be provided.\n\nWhy this option is correct\n\nThe code snippet:\n\n```\nstoresDF.join(employeesDF, \"storeId\")\n```\n\nperforms a join using `storeId` as the key, but Spark’s `DataFrame.join()` method uses `inner` join as the default join type. Since the requirement is to perform an outer join, the join type must be explicitly specified.\n\nCorrect implementation:\n\n```\nstoresDF.join(employeesDF, \"storeId\", \"outer\")\n```\n\nHere:\n\n- \n`\"storeId\"` specifies the join key.\n\n- \n`\"outer\"` specifies the join type.\n\nSpark documentation confirms that the default join type is `inner` when the `how` parameter is omitted.\n\nDocumentation:\n[https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.join.html](https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.join.html)\n\nNeed-to-know foundational concept\n\nSpark supports multiple join types:\n\n- \n`inner` (default)\n\n- \n`left`\n\n- \n`right`\n\n- \n`outer`\n\n- \n`left_outer`\n\n- \n`right_outer`\n\n- \n`full`\n\n- \n`left_semi`\n\n- \n`left_anti`\n\nWhen no join type is specified, Spark performs an inner join, which returns only rows where the key exists in both DataFrames.\n\nAn outer join returns rows from both DataFrames, inserting `NULL` where matches are missing.\n\nExample:\n\n```\ndf1.join(df2, \"key\", \"outer\")\n```\n\nWhy the other options are not the best choice\n\nB. The join key storeId must be wrapped using the col() function.\n\nIncorrect. Spark allows the join key to be passed directly as a string when both DataFrames contain a column with the same name.\n\nExample:\n\n```\ndf1.join(df2, \"storeId\")\n```\n\nThis is valid syntax.\n\nC. The join key must be written as an explicit condition such as\n`storesDF.storeId == employeesDF.storeId`.\n\nThis is another valid way to write a join condition, but it is not required when both columns have the same name. Using `\"storeId\"` directly is perfectly valid.\n\nD. The join key storeId must be placed inside a list like `[\"storeId\"]`.\n\nUsing a list is optional and typically used when joining on multiple columns. For a single key, `\"storeId\"` is valid syntax.\n\nE. There is no DataFrame.join() method; DataFrame.merge() should be used instead.\n\nIncorrect. `join()` is the correct Spark DataFrame method. `merge()` is used in pandas, not in Spark.\n\nKey takeaway for the exam\n\nSpark joins follow this pattern:\n\n```\ndf1.join(df2, joinColumn, joinType)\n```\n\nIf the `joinType` argument is omitted:\n\n```\njoinType = \"inner\"\n```\n\nTherefore, to perform an outer join, you must explicitly specify:\n\n```\ndf1.join(df2, \"key\", \"outer\")\n```",
+ "source_option_explanations": [
+  "Correct Answer: A\n\nThe default value of the `how` parameter is `\"inner\"`, so an additional argument specifying `\"outer\"` must be provided.\n\nWhy this option is correct\n\nThe code snippet:\n\n```\nstoresDF.join(employeesDF, \"storeId\")\n```\n\nperforms a join using `storeId` as the key, but Spark’s `DataFrame.join()` method uses `inner` join as the default join type. Since the requirement is to perform an outer join, the join type must be explicitly specified.\n\nCorrect implementation:\n\n```\nstoresDF.join(employeesDF, \"storeId\", \"outer\")\n```\n\nHere:\n\n- \n`\"storeId\"` specifies the join key.\n\n- \n`\"outer\"` specifies the join type.\n\nSpark documentation confirms that the default join type is `inner` when the `how` parameter is omitted.",
+  "B. The join key storeId must be wrapped using the col() function.\n\nIncorrect. Spark allows the join key to be passed directly as a string when both DataFrames contain a column with the same name.\n\nExample:\n\n```\ndf1.join(df2, \"storeId\")\n```",
+  "C. The join key must be written as an explicit condition such as\n`storesDF.storeId == employeesDF.storeId`.\n\nThis is another valid way to write a join condition, but it is not required when both columns have the same name. Using `\"storeId\"` directly is perfectly valid.",
+  "D. The join key storeId must be placed inside a list like `[\"storeId\"]`.\n\nUsing a list is optional and typically used when joining on multiple columns. For a single key, `\"storeId\"` is valid syntax.",
+  "E. There is no DataFrame.join() method; DataFrame.merge() should be used instead.\n\nIncorrect. `join()` is the correct Spark DataFrame method. `merge()` is used in pandas, not in Spark."
+ ],
+ "references": [
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.join.html"
+ ],
+ "images": [],
+ "revision": null,
+ "validation": "設問・全選択肢を静的確認。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "次のコードには誤りがあります。このコードは、storeId列を使ってstoresDFとemployeesDFを外部結合した、新しいDataFrameを返すことを目的としています。\n\nコード：\n\n```\nstoresDF.join(employeesDF, \"storeId\")\n```\n\n誤りを特定してください。",
+  "options": [
+   "howパラメーターのデフォルト値は`\"inner\"`なので、`\"outer\"`を指定する引数を追加する必要がある。",
+   "結合キーstoreIdをcol()関数で囲む必要がある。",
+   "結合キーを`storesDF.storeId == employeesDF.storeId`のような明示的な条件として記述する必要がある。",
+   "結合キーstoreIdを`[\"storeId\"]`のようにリストに入れる必要がある。",
+   "DataFrame.join()メソッドは存在しないので、代わりにDataFrame.merge()を使用する必要がある。"
+  ],
+  "explanation": "joinは結合種類を省略すると内部結合です。一致しない左右の行も残す外部結合にするには、how='outer'などを明示します。",
+  "reasons": [
+   "不足している結合種類の指定を正しく指摘しています。",
+   "共通キーは列名文字列で指定できます。",
+   "列名を使う書き方も有効なので、条件式への変更は必須ではありません。",
+   "1列なら文字列のままで有効です。",
+   "DataFrame.joinは有効なAPIです。"
+  ]
+ }
+}

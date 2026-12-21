@@ -1,0 +1,30 @@
+{
+ "stem": "A travel company's agent helps a pricing analyst refine fare rules in long working sessions: the analyst proposes a change, the agent tests it with SQL against the fare tables, and they adjust it together, often over 150 turns.\n\nTo control context, the team made the agent reset its context at each milestone and continue from a notes file listing the rules approved so far.\n\nAfter each reset, the agent proposes options the analyst already rejected and loses the reasons behind earlier choices, such as a corporate-route exception discussed in passing.\n\nWhich mismatch explains this, and what should replace the strategy?",
+ "options": [
+  "Milestone notes suit this session but are read too rarely; have the agent re-read the notes file before every turn, not only after a reset.",
+  "The session needs parallel exploration; dispatch sub-agents to test each proposed rule in a clean context and return a short pass or fail.",
+  "The session suffers from context rot; reset the context more often, every few turns, so the notes file stays the main context the agent uses.",
+  "Milestone notes suit discrete milestones, not a back-and-forth where rejected ideas and reasons matter; compact the history, keeping decisions and rejections."
+ ],
+ "source_explanation": "Structured note-taking works when progress can be captured as milestones, such as rules approved. A pricing session is a continuous conversation where much of what matters is in passing remarks: what was rejected and why. Resetting to a milestone list throws that away.\n\nCompaction summarizes the conversation itself and can be told to keep decisions, rejected options and their reasons.\n\nIn practice: use compaction for long back-and-forth sessions and notes for work with clear checkpoints.\n\nResources:\n• [Anthropic Engineering — Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)\n• [Drew Breunig — How to Fix Your Context](https://www.dbreunig.com/2025/06/26/how-to-fix-your-context.html)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
+ ],
+ "stem_ja": "旅行会社のエージェントは、運賃分析担当者が長時間の作業セッションで運賃規則を改良するのを支援します。担当者が変更を提案し、エージェントが運賃テーブルに対してSQLで検証し、両者で調整します。150ターンを超えることもよくあります。\n\nコンテキストを制御するため、チームは各マイルストーンでエージェントのコンテキストをリセットし、それまでに承認された規則を記載したメモファイルから作業を続けるようにしました。\n\nしかしリセット後に、エージェントは担当者がすでに却下した案を再提案し、会話の途中で触れた法人向け路線の例外など、以前の判断の理由も失います。\n\nどの不一致がこの現象を説明し、どの戦略へ置き換えるべきですか。",
+ "options_ja": [
+  "マイルストーンのメモはこのセッションに適していますが、読む頻度が足りません。リセット後だけでなく、各ターンの前にメモファイルを読み直します。",
+  "セッションには並列探索が必要です。サブエージェントを派遣し、空のコンテキストで各規則案を検証して、合格か不合格かを短く返させます。",
+  "セッションにはコンテキストの劣化が起きています。メモファイルを主なコンテキストにするため、数ターンごとに、さらに頻繁にリセットします。",
+  "マイルストーンのメモは独立した区切りには適しますが、却下した案と理由が重要な対話の反復には合いません。決定と却下内容を残すように履歴を圧縮します。"
+ ],
+ "explanation_ja": "承認済み規則だけを残すメモでは、「何を採用しなかったか」「なぜ例外が必要か」が消えます。この対話では判断の経緯も次の検討を制約するため、決定・却下案・理由を保持するコンパクションが適します。長期処理では、明確な作業区切りか、理由が積み重なる継続的な相談かを見分けます。",
+ "distractors_ja": [
+  "メモに必要な理由や却下案が書かれていないため、読む頻度だけを増やしても失われた情報は戻りません。",
+  "独立した検証の並列化はできますが、担当者との過去の合意や却下理由が失われる原因を直しません。",
+  "不十分なメモへ頻繁にリセットすると、判断の経緯をさらに失いやすくなります。",
+  "対話の進行に必要な決定と理由を含めて圧縮すれば、長い会話を短くしながら検討の連続性を守れます。"
+ ],
+ "validation": "提供されたMock Exam 3 問5。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

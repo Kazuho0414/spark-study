@@ -1,0 +1,47 @@
+{
+ "stem": "A Spark application must read several Parquet files from a directory, where the files contain different but compatible schemas. The data engineer wants to create a DataFrame that includes every column present across all the files.\n\nWhich code snippet should the data engineer use in Apache Spark to read the Parquet files while ensuring all columns are merged into the resulting DataFrame?",
+ "options": [
+  "A.\ndf = spark.read.option(\"mergeSchema\", \"true\").parquet(\"/data/parquet_files\")",
+  "B.\ndf = spark.read.parquet(\"/data/parquet_files\").mergeAllColumns()",
+  "C.\ndf = spark.read.schema(\"merge\").parquet(\"/data/parquet_files\")",
+  "D.\ndf = spark.read.format(\"parquet\").load(\"/data/parquet_files\")"
+ ],
+ "explanation_ja": "Parquetでファイル間のschemaを統合するにはmergeSchema=True。",
+ "distractors_ja": [
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/sql-data-sources-parquet.html",
+ "source_explanation": "Correct answer: A\n\nWhy this option is correct\n\nWhen multiple Parquet files contain different but compatible schemas, Spark can merge the schemas so that the resulting DataFrame contains all columns from all files. This is done by enabling the `mergeSchema` option during the read operation.\n\nThe correct implementation is:\n\n```\ndf = spark.read.option(\"mergeSchema\", \"true\").parquet(\"/data/parquet_files\")\n```\n\nWhen `mergeSchema` is enabled:\n\n- \nSpark scans the schema metadata of all Parquet files.\n\n- \nIt computes the union of all columns across files.\n\n- \nMissing columns in individual files are filled with null values.\n\nExample scenario:\n\nFile 1 schema\n\n```\nname, age\n```\n\nFile 2 schema\n\n```\nname, salary\n```\n\nMerged schema produced by Spark:\n\n```\nname, age, salary\n```\n\nRows from files that do not contain a column will have null values for that column.\n\nOfficial documentation:\n[https://spark.apache.org/docs/latest/sql-data-sources-parquet.html](https://spark.apache.org/docs/latest/sql-data-sources-parquet.html)\n\nThe documentation explains that setting `mergeSchema` to true enables Spark to merge schemas from multiple Parquet files into a unified schema.\n\nWhy the other options are not the best choice\n\nOption B\n\n```\ndf = spark.read.parquet(\"/data/parquet_files\").mergeAllColumns()\n```\n\nThis is incorrect because `mergeAllColumns()` is not a valid Spark DataFrame API method. Spark performs schema merging only through the `mergeSchema` configuration option.\n\nOption C\n\n```\ndf = spark.read.schema(\"merge\").parquet(\"/data/parquet_files\")\n```\n\nThis is invalid because `schema()` expects a StructType schema definition, not a string instruction like `\"merge\"`. This code would fail.\n\nDocumentation:\n[https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrameReader.schema.html](https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrameReader.schema.html)\n\nOption D\n\n```\ndf = spark.read.format(\"parquet\").load(\"/data/parquet_files\")\n```\n\nThis simply reads the files using the default schema inference behavior. Spark typically uses the schema from the first file it encounters, which means columns present in other files may be ignored unless schema merging is explicitly enabled.\n\nNeed-to-know foundational concept\n\nParquet stores schema metadata within each file. When datasets evolve over time, different files may contain additional or missing columns.\n\nSpark handles this through schema evolution.\n\nKey points:\n\n- \nBy default, Spark does not merge schemas automatically for performance reasons.\n\n- \nEnabling `mergeSchema` forces Spark to inspect all file schemas and compute a unified schema.\n\n- \nMissing values in individual files appear as null in the final DataFrame.\n\nBecause schema merging requires scanning metadata across files, it can increase read latency, so it should be used only when necessary.",
+ "source_option_explanations": [
+  "Correct answer: A\n\nWhy this option is correct\n\nWhen multiple Parquet files contain different but compatible schemas, Spark can merge the schemas so that the resulting DataFrame contains all columns from all files. This is done by enabling the `mergeSchema` option during the read operation.\n\nThe correct implementation is:\n\n```\ndf = spark.read.option(\"mergeSchema\", \"true\").parquet(\"/data/parquet_files\")\n```\n\nWhen `mergeSchema` is enabled:\n\n- \nSpark scans the schema metadata of all Parquet files.\n\n- \nIt computes the union of all columns across files.\n\n- \nMissing columns in individual files are filled with null values.\n\nExample scenario:\n\nFile 1 schema\n\n```\nname, age\n```\n\nFile 2 schema\n\n```\nname, salary\n```\n\nMerged schema produced by Spark:\n\n```\nname, age, salary\n```\n\nRows from files that do not contain a column will have null values for that column.",
+  "Option B\n\n```\ndf = spark.read.parquet(\"/data/parquet_files\").mergeAllColumns()\n```\n\nThis is incorrect because `mergeAllColumns()` is not a valid Spark DataFrame API method. Spark performs schema merging only through the `mergeSchema` configuration option.",
+  "Option C\n\n```\ndf = spark.read.schema(\"merge\").parquet(\"/data/parquet_files\")\n```\n\nThis is invalid because `schema()` expects a StructType schema definition, not a string instruction like `\"merge\"`. This code would fail.",
+  "Option D\n\n```\ndf = spark.read.format(\"parquet\").load(\"/data/parquet_files\")\n```\n\nThis simply reads the files using the default schema inference behavior. Spark typically uses the schema from the first file it encounters, which means columns present in other files may be ignored unless schema merging is explicitly enabled."
+ ],
+ "references": [
+  "https://spark.apache.org/docs/latest/sql-data-sources-parquet.html",
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrameReader.schema.html"
+ ],
+ "images": [],
+ "revision": null,
+ "validation": "設問・全選択肢を静的確認。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "Sparkアプリケーションは、同じディレクトリ内の複数のParquetファイルを読み込む必要があります。各ファイルのスキーマは異なりますが、互換性があります。データエンジニアは、すべてのファイルに存在する列を漏れなく含むDataFrameを作成したいと考えています。\n\nすべての列を結果のDataFrameに統合しながらParquetファイルを読み込むには、Apache Sparkでどのコードを使用すべきですか？",
+  "options": [
+   "df = spark.read.option(\"mergeSchema\", \"true\").parquet(\"/data/parquet_files\")",
+   "df = spark.read.parquet(\"/data/parquet_files\").mergeAllColumns()",
+   "df = spark.read.schema(\"merge\").parquet(\"/data/parquet_files\")",
+   "df = spark.read.format(\"parquet\").load(\"/data/parquet_files\")"
+  ],
+  "explanation": "Parquetのスキーマ統合はmergeSchemaで有効にします。すべての列を含む共通スキーマを作れますが、追加のスキーマ確認コストがかかります。",
+  "reasons": [
+   "複数ファイルの互換性のあるスキーマを統合します。",
+   "この名前のDataFrameReader APIはありません。",
+   "schemaには実際のスキーマを渡し、mergeは統合命令になりません。",
+   "既定ではすべてのファイルのスキーマ統合は保証されません。"
+  ]
+ }
+}

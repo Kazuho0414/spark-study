@@ -1,0 +1,35 @@
+{
+ "stem": "Two independent Structured Streaming queries consume records from different Apache Kafka topics and append identically structured data to the same bronze Delta table.\n\nAn engineer proposes that both queries use the following single checkpoint directory:\n\n```\n/bronze\n├── _checkpoint\n├── _delta_log\n├── year_week=2020_01\n├── year_week=2020_02\n└── ...\n```\n\nIs this checkpoint configuration valid?",
+ "options": [
+  "A. No. Delta Lake records all streaming progress in `_delta_log`, so the queries do not require a separate checkpoint.",
+  "B. Yes. Independent Structured Streaming queries can safely maintain their progress in the same checkpoint directory.",
+  "C. No. A Delta table can have only one active streaming writer.",
+  "D. Yes. Delta Lake permits any number of concurrent writers to share both the target and its checkpoint.",
+  "E. No; each streaming query must maintain its own independent checkpoint directory to track progress and state correctly."
+ ],
+ "stem_ja": "独立した2つの構造化ストリーミングクエリが、異なるApache Kafkaトピックを読み取り、同じ構造のデータを1つのbronze Deltaテーブルへ追記しています。\n\nエンジニアは、両方のクエリで次の単一チェックポイントディレクトリを使うことを提案しています。\n\n```\n/bronze\n├── _checkpoint\n├── _delta_log\n├── year_week=2020_01\n├── year_week=2020_02\n└── ...\n```\n\nこのチェックポイント設定は有効ですか。",
+ "options_ja": [
+  "いいえ。Delta Lakeはすべてのストリーミング進捗を_delta_logへ記録するため、個別のチェックポイントは不要である。",
+  "はい。独立した構造化ストリーミングクエリは、同じチェックポイントディレクトリで安全に進捗を管理できる。",
+  "いいえ。Deltaテーブルには、アクティブなストリーミングライターを1つしか設定できない。",
+  "はい。Delta Lakeでは、任意の数の同時ライターが出力先とチェックポイントの両方を共有できる。",
+  "いいえ。各ストリーミングクエリが進捗と状態を正しく追跡するため、独立した専用のチェックポイントディレクトリを持つ必要がある。"
+ ],
+ "explanation_ja": "出力先テーブルは共有できても、チェックポイントはクエリごとに分けます。そこにはソースのオフセット、コミット、クエリID、状態が入るため、独立したクエリが共有すると整合しません。「同じ出力先」と「同じ進捗管理」は別です。",
+ "distractors_ja": [
+  "_delta_logはテーブルのトランザクションログで、クエリのチェックポイントを代替しません。",
+  "独立したクエリは、同じチェックポイントを共有できません。",
+  "同じDeltaテーブルへ複数クエリが書くこと自体は禁止されていません。",
+  "同時書き込みの対応は、チェックポイント共有の許可ではありません。",
+  "ソースとクエリの進捗・状態を、独立して保存する必要があります。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/structured-streaming/checkpoints",
+ "references": [
+  "https://docs.databricks.com/aws/en/structured-streaming/checkpoints",
+  "https://docs.databricks.com/aws/en/structured-streaming/delta-lake",
+  "https://docs.databricks.com/aws/en/lakehouse/acid",
+  "https://www.databricks.com/sites/default/files/2026-07/databricks-certified-data-engineer-professional-ex"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

@@ -1,0 +1,46 @@
+{
+ "stem": "An engineer has two DataFrames, df1 and df2, where df1 is small and df2 is large. To improve the performance of the join operation, the engineer uses a broadcast join:\n\n```\nfrom pyspark.sql.functions import broadcast\n \nresult = df2.join(broadcast(df1), on='id', how='inner')\n```\n\nWhat is the purpose of using `broadcast()` in this situation?",
+ "options": [
+  "A.\nIt filters the `id` values before executing the join operation.",
+  "B.\nIt increases the partition size for both `df1` and `df2`.",
+  "C.\nIt reduces shuffle operations by replicating the smaller DataFrame across all executor nodes.",
+  "D.\nIt ensures that the join occurs only when the `id` values exactly match."
+ ],
+ "explanation_ja": "broadcast hintは小さい側のデータをexecutorに配り、大きい側のshuffleを回避するために使う。",
+ "distractors_ja": [
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/sql-performance-tuning.html#broadcast-hint-for-sql-queries",
+ "source_explanation": "Correct Answer: C. It reduces shuffle operations by replicating the smaller DataFrame across all executor nodes.\n\nExplanation:\n\nIn Apache Spark, a broadcast join is an optimization used when one dataset is much smaller than the other. Instead of shuffling both DataFrames across the cluster, Spark broadcasts the smaller DataFrame to every executor node.\n\nIn the given code:\n\n```\nfrom pyspark.sql.functions import broadcast\n \nresult = df2.join(broadcast(df1), on='id', how='inner')\n```\n\nExecution behavior:\n\n- \n`df1` (the small DataFrame) is sent to all executor nodes.\n\n- \nEach executor performs the join locally with its partition of `df2`.\n\n- \nThis avoids expensive shuffle operations, which significantly improves performance when joining large and small datasets.\n\nWithout broadcasting, Spark might perform a shuffle-based join (such as a Sort-Merge Join), where data from both DataFrames must be redistributed across the cluster.\n\nBroadcast joins are particularly effective when:\n\n- \nOne dataset is small enough to fit in executor memory\n\n- \nThe other dataset is very large\n\nDocumentation:\n[https://spark.apache.org/docs/latest/sql-performance-tuning.html#broadcast-hint-for-sql-queries](https://spark.apache.org/docs/latest/sql-performance-tuning.html#broadcast-hint-for-sql-queries)\n\nWhy the other options are not the best choice:\n\nA. It filters the id values before executing the join operation.\nBroadcasting does not filter values. It only changes the join execution strategy.\n\nB. It increases the partition size for both df1 and df2.\nBroadcasting does not modify partition sizes. It simply copies the small DataFrame to each executor.\n\nD. It ensures that the join occurs only when the id values exactly match.\nMatching `id` values is determined by the join condition (`on='id'`), not by broadcasting.\n\nNeed-to-know foundational concept:\n\nSpark supports several join strategies:\n\nBroadcast Hash Join\n\n- \nUsed when one dataset is small\n\n- \nAvoids shuffle\n\n- \nOften the fastest option\n\nSort-Merge Join\n\n- \nUsed when both datasets are large\n\n- \nRequires shuffle and sorting\n\nShuffle Hash Join\n\n- \nRequires data redistribution\n\nBroadcast joins are one of the most important performance optimizations in Spark when joining large datasets with small lookup tables.",
+ "source_option_explanations": [
+  "A. It filters the id values before executing the join operation.\nBroadcasting does not filter values. It only changes the join execution strategy.",
+  "B. It increases the partition size for both df1 and df2.\nBroadcasting does not modify partition sizes. It simply copies the small DataFrame to each executor.",
+  "Correct Answer: C. It reduces shuffle operations by replicating the smaller DataFrame across all executor nodes.\n\nExplanation:\n\nIn Apache Spark, a broadcast join is an optimization used when one dataset is much smaller than the other. Instead of shuffling both DataFrames across the cluster, Spark broadcasts the smaller DataFrame to every executor node.\n\nIn the given code:\n\n```\nfrom pyspark.sql.functions import broadcast\n \nresult = df2.join(broadcast(df1), on='id', how='inner')\n```\n\nExecution behavior:\n\n- \n`df1` (the small DataFrame) is sent to all executor nodes.\n\n- \nEach executor performs the join locally with its partition of `df2`.\n\n- \nThis avoids expensive shuffle operations, which significantly improves performance when joining large and small datasets.",
+  "D. It ensures that the join occurs only when the id values exactly match.\nMatching `id` values is determined by the join condition (`on='id'`), not by broadcasting."
+ ],
+ "references": [
+  "https://spark.apache.org/docs/latest/sql-performance-tuning.html#broadcast-hint-for-sql-queries"
+ ],
+ "images": [],
+ "revision": null,
+ "validation": "設問・全選択肢を静的確認。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "エンジニアはdf1とdf2という2つのDataFrameを扱っています。df1は小さく、df2は大きいDataFrameです。結合処理の性能を改善するため、次のブロードキャスト結合を使用します。\n\n```\nfrom pyspark.sql.functions import broadcast\n \nresult = df2.join(broadcast(df1), on='id', how='inner')\n```\n\nこの状況で`broadcast()`を使用する目的は何ですか？",
+  "options": [
+   "結合処理を実行する前に`id`の値をフィルタリングする。",
+   "`df1`と`df2`の両方のパーティションサイズを増やす。",
+   "小さいDataFrameをすべてのExecutorノードに複製し、シャッフル処理を減らす。",
+   "`id`の値が完全に一致する場合にのみ結合が行われるようにする。"
+  ],
+  "explanation": "broadcastは結合条件ではなく、結合の実行方式に関するヒントです。小さい側の複製を各executorに置き、大きい側の再分散を抑えます。",
+  "reasons": [
+   "idのfilter条件を追加する操作ではありません。",
+   "両方のパーティションサイズを一律に増やす指定ではありません。",
+   "小さい側を複製して結合する狙いを説明しています。",
+   "一致条件はon=\"id\"で決まり、broadcastが決めるものではありません。"
+  ]
+ }
+}

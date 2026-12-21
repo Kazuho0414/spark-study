@@ -1,0 +1,31 @@
+{
+ "stem": "An asset manager's due-diligence agent answers analysts' questions about one fund at a time. Each request holds the fund's full offering memorandum, about 70k tokens, followed by the analyst's question.\n\nAn MLflow evaluation with the Correctness judge groups 300 questions by where the answer sits in the memorandum:\n\n```\nanswer location in document   questions   correct\nlast 20%                      60          92%\nmiddle 60%                    180         74%\nfirst 20%                     60          69%\n```\n\nThe compliance team requires the agent to work from the full memorandum, not from excerpts selected in advance, because answers often depend on clauses that refer to each other across sections.\n\nWhich change most likely restores accuracy for answers found early in the document?",
+ "options": [
+  "Put the analyst's question at the start of the request, so the model reads it before the 70k-token memorandum.",
+  "Add general finance question-and-answer examples to the prompt, so the agent learns how analysts phrase questions.",
+  "Have the agent first quote the passages relevant to the question, then write its answer from those quotes.",
+  "Summarize the memorandum to about 10k tokens first, so that the agent answers each question from a shorter text."
+ ],
+ "source_explanation": "The evaluation shows accuracy falling with the distance between the answer and the question at the end of the request, a pattern Anthropic measured in its long-context tests.\n\nIts fix that helped in every comparison was to have the model first pull the relevant quotes into a scratchpad and answer from them, which brings far-away passages close to the question while the full document stays in context.\n\nIn practice: group your evaluation results by where the evidence sits, not only by total length, to find this kind of degradation.\n\nResources:\n• [Anthropic Engineering — Prompting Claude's long context window](https://www.anthropic.com/news/prompting-long-context)\n• [Databricks Docs — Built-in LLM judges](https://docs.databricks.com/aws/en/mlflow3/genai/eval-monitor/concepts/judges/)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://www.anthropic.com/news/prompting-long-context",
+  "https://docs.databricks.com/aws/en/mlflow3/genai/eval-monitor/concepts/judges/"
+ ],
+ "stem_ja": "資産運用会社のデューデリジェンスエージェントは、一度に1ファンドについて回答します。各依頼にはファンドの募集説明書全文、約70,000トークンを置き、その後に分析担当者の質問を付けます。\n\nMLflowのCorrectness評価で、300問を説明書内の答えの位置別に分けると、次の結果でした。\n\n```\n文書内の答えの位置  問題数  正答率\n最後の20%           60      92%\n中央の60%           180     74%\n最初の20%           60      69%\n```\n\n条項同士が節をまたいで参照し合い、回答がその関係に依存することが多いため、コンプライアンスチームは、事前に抜粋した部分ではなく説明書全文を使うことを要求しています。\n\n文書の前半に答えがある質問の正確さを最も改善しそうな変更はどれですか？",
+ "options_ja": [
+  "70,000トークンの説明書より先に質問を読めるよう、分析担当者の質問を依頼の冒頭へ移す。",
+  "分析担当者の質問の仕方を学べるよう、一般的な金融の質問と回答の例を追加する。",
+  "まず質問に関係する文章を引用させ、その引用を使って回答を書かせる。",
+  "説明書を先に約10,000トークンへ要約し、短い文章から各質問に回答させる。"
+ ],
+ "explanation_ja": "全文を維持したまま、関連箇所を先に引用させると、離れた位置の根拠を回答直前に集められます。文書の場所別の評価から、必要情報の欠如ではなく、長文内の情報活用の偏りを疑います。「根拠を抜き出してから答える」がポイントです。事前要約では、節をまたぐ必要な条項が落ちるおそれがあります。",
+ "distractors_ja": [
+  "質問の位置だけを変えても、必要な根拠を回答の近くへ集める処理になりません。",
+  "一般的な例では、長い説明書の前半にある根拠を使いにくい問題を解決しません。",
+  "正解です。全文を保ちながら、関連する根拠を回答前に明示できます。",
+  "全文を使う要件に合わず、相互参照に必要な条項を落とすおそれがあります。"
+ ],
+ "validation": "提供されたMock Exam 1 問30。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

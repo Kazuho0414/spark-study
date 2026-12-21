@@ -1,0 +1,31 @@
+{
+ "stem": "A pharmaceutical company's research agent calls a Databricks AI Search index and SQL tools dozens of times per session.\n\nTraces show most tokens are raw tool results, and each result is used once: the agent writes its finding in the next turn and never rereads the result. Context pressure is building.\n\nWhich approach fits?",
+ "options": [
+  "A model-written summary of the whole history at each compaction point, so that nothing relevant is lost.",
+  "Tool result clearing, a rule that removes raw results from older tool calls once they have been used.",
+  "A sliding window that keeps only the last few turns, so old tool calls and findings both drop out.",
+  "A smaller number of results per AI Search query, so that every tool call returns fewer tokens to the agent."
+ ],
+ "source_explanation": "Here the information relevance pattern is clear: raw tool results matter for one turn, and the agent's own findings matter for the rest of the task.\n\nA simple rule that clears old tool results while keeping the turns around them matches that pattern exactly, and Anthropic describes tool result clearing as one of the safest, lightest forms of compaction.\n\nModel-written summaries are not needed when a rule can tell what is stale.\n\nIn practice: clear used tool results first and add summarization only if pressure remains.\n\nResources:\n• [Anthropic Engineering — Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)\n• [Databricks Docs — Tracing overview](https://docs.databricks.com/aws/en/mlflow3/genai/tracing/)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+  "https://docs.databricks.com/aws/en/mlflow3/genai/tracing/"
+ ],
+ "stem_ja": "製薬会社の調査エージェントは、1セッション中にDatabricks AI SearchとSQLツールを数十回呼び出します。\n\nトレースではトークンの大半が生のツール結果です。各結果は一度だけ使われ、次のターンで発見を書いた後は二度と読み返されません。コンテキストの圧迫が増しています。\n\n適した方法はどれですか？",
+ "options_ja": [
+  "圧縮のたびに履歴全体をモデルに要約させ、関連情報が一切失われないようにする。",
+  "利用済みの古いツール呼び出しの生の結果を削除する、ツール結果のクリアリング。",
+  "最新の数ターンだけを残すスライディングウィンドウで、古い呼び出しと発見の両方を削除する。",
+  "AI Searchの返す件数を減らし、各ツール呼び出しの結果を小さくする。"
+ ],
+ "explanation_ja": "発見として必要な内容を残した後に再利用しない生データは、削除の良い候補です。会話や導出済みの結論を維持し、使い終えた大きなツール出力だけを取り除きます。「結果から得た知見は残し、役目を終えた原材料は整理」と覚えましょう。履歴全体の再要約や発見の削除より、対象を絞った管理です。",
+ "distractors_ja": [
+  "要約には費用がかかり、関連情報が絶対に失われない保証もありません。",
+  "正解です。不要になった生の出力だけを選んで削除できます。",
+  "必要な発見まで一緒に落とすため、後の推論に支障が出ます。",
+  "今後の結果を減らしても既存の蓄積は消えず、検索の再現率も下げ得ます。"
+ ],
+ "validation": "提供されたMock Exam 2 問22。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

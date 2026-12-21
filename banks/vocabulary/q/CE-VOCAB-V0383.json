@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\ninterpret",
+ "stem_ja": "「interpret」の意味として最も適切なものを選んでください。",
+ "options": [
+  "中断する・中断",
+  "解釈する・解釈",
+  "意図する・想定された",
+  "出力・出力する"
+ ],
+ "options_ja": [
+  "中断する・中断",
+  "解釈する・解釈",
+  "意図する・想定された",
+  "出力・出力する"
+ ],
+ "explanation_ja": "interpret ＝ 解釈する・解釈。",
+ "distractors_ja": [
+  "これは interrupt の意味です。interpret は「解釈する・解釈」です。",
+  "正解。interpret は「解釈する・解釈」です。",
+  "これは intended の意味です。interpret は「解釈する・解釈」です。",
+  "これは output の意味です。interpret は「解釈する・解釈」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

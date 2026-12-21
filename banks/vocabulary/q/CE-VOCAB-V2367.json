@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nevaluation dataset",
+ "stem_ja": "「evaluation dataset」の意味として最も適切なものを選んでください。",
+ "options": [
+  "得点・評価値・評価する",
+  "品質比較に使う評価データ集合",
+  "指標・計測値",
+  "評価を行った1回の実行"
+ ],
+ "options_ja": [
+  "得点・評価値・評価する",
+  "品質比較に使う評価データ集合",
+  "指標・計測値",
+  "評価を行った1回の実行"
+ ],
+ "explanation_ja": "evaluation dataset ＝ 品質比較に使う評価データ集合。\nscoreは計算値、metricは測る尺度、evaluationは評価全体。",
+ "distractors_ja": [
+  "これは score の意味です。evaluation dataset は「品質比較に使う評価データ集合」です。",
+  "正解。evaluation dataset は「品質比較に使う評価データ集合」です。",
+  "これは metric の意味です。evaluation dataset は「品質比較に使う評価データ集合」です。",
+  "これは evaluation run の意味です。evaluation dataset は「品質比較に使う評価データ集合」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

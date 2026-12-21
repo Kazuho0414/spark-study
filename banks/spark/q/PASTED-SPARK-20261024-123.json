@@ -1,0 +1,52 @@
+{
+ "stem": "Which of the following code snippets returns a DataFrame in which every row is unique?",
+ "options": [
+  "A.\nstoresDF.getDistinct()",
+  "B.\nstoresDF.duplicates.drop()",
+  "C.\nstoresDF.removeDuplicates()",
+  "D.\nstoresDF.distinct()",
+  "E.\nstoresDF.duplicates()"
+ ],
+ "explanation_ja": "distinctで全列が同じ行をまとめる。",
+ "distractors_ja": [
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.distinct.html",
+ "source_explanation": "Correct Answer: D\n\n`storesDF.distinct()`\n\nWhy this option is correct\n\nThe `distinct()` method in Spark DataFrames returns a new DataFrame that contains only unique rows, removing duplicate rows across all columns.\n\nExample:\n\n```\nstoresDF.distinct()\n```\n\nThis operation scans the dataset and removes rows that have identical values across all columns, ensuring that every row in the resulting DataFrame is unique.\n\nOfficial documentation:\n[https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.distinct.html](https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.distinct.html)\n\nFoundational concept\n\nSpark DataFrames may contain duplicate rows due to:\n\n- \nData ingestion from multiple sources\n\n- \nJoins or unions\n\n- \nData replication during transformations\n\nTo ensure uniqueness, Spark provides two main operations:\n\n- \n`distinct()` → removes duplicate rows across all columns\n\n- \n`dropDuplicates()` → removes duplicates based on specific columns\n\nExample of `dropDuplicates()`:\n\n```\ndf.dropDuplicates([\"storeId\"])\n```\n\nHowever, the question asks for every row to be unique, which means all columns must be considered, making `distinct()` the correct operation.\n\nWhy the other options are not suitable\n\nA. `storesDF.getDistinct()`\n\nThis method does not exist in the Spark DataFrame API. The correct method is `distinct()`.\n\nB. `storesDF.duplicates.drop()`\n\nThere is no `duplicates` attribute or object in Spark DataFrames. Duplicate removal is handled by `distinct()` or `dropDuplicates()`.\n\nC. `storesDF.removeDuplicates()`\n\nThis method does not exist in the Spark DataFrame API. Spark uses `dropDuplicates()` instead.\n\nDocumentation reference for removing duplicates:\n[https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.dropDuplicates.html](https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.dropDuplicates.html)\n\nE. `storesDF.duplicates()`\n\nThis method is also not part of the Spark DataFrame API.\n\nKey takeaway for the exam\n\nTo ensure every row in a Spark DataFrame is unique, use:\n\n```\ndf.distinct()\n```\n\nIf uniqueness is required based on specific columns only, use:\n\n```\ndf.dropDuplicates([\"column1\", \"column2\"])\n```\n\nUnderstanding the difference between global row uniqueness (`distinct`) and column-based deduplication (`dropDuplicates`) is an important concept frequently tested in the Databricks Certified Associate Developer for Apache Spark exam.",
+ "source_option_explanations": [
+  "A. `storesDF.getDistinct()`\n\nThis method does not exist in the Spark DataFrame API. The correct method is `distinct()`.",
+  "B. `storesDF.duplicates.drop()`\n\nThere is no `duplicates` attribute or object in Spark DataFrames. Duplicate removal is handled by `distinct()` or `dropDuplicates()`.",
+  "C. `storesDF.removeDuplicates()`\n\nThis method does not exist in the Spark DataFrame API. Spark uses `dropDuplicates()` instead.",
+  "Correct Answer: D\n\n`storesDF.distinct()`\n\nWhy this option is correct\n\nThe `distinct()` method in Spark DataFrames returns a new DataFrame that contains only unique rows, removing duplicate rows across all columns.\n\nExample:\n\n```\nstoresDF.distinct()\n```\n\nThis operation scans the dataset and removes rows that have identical values across all columns, ensuring that every row in the resulting DataFrame is unique.",
+  "E. `storesDF.duplicates()`\n\nThis method is also not part of the Spark DataFrame API."
+ ],
+ "references": [
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.distinct.html",
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.dropDuplicates.html"
+ ],
+ "images": [],
+ "revision": null,
+ "validation": "設問・全選択肢を静的確認。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "すべての行が一意になるDataFrameを返すコードはどれですか？",
+  "options": [
+   "storesDF.getDistinct()",
+   "storesDF.duplicates.drop()",
+   "storesDF.removeDuplicates()",
+   "storesDF.distinct()",
+   "storesDF.duplicates()"
+  ],
+  "explanation": "distinct()は全列を比較して同一行を1行にまとめます。特定のキーだけで重複を判定したい場合はdropDuplicatesにキーを指定します。",
+  "reasons": [
+   "この名前のAPIはありません。",
+   "duplicatesという属性からdropする構文ではありません。",
+   "正しい類似API名はdropDuplicatesです。",
+   "全列一致の重複を除く有効なAPIです。",
+   "この名前のAPIはありません。"
+  ]
+ }
+}

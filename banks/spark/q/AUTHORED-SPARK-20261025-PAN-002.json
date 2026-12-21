@@ -1,0 +1,46 @@
+{
+ "stem": "A job uses df.groupBy(\"customer_id\").applyInPandas(...) for a custom per-customer calculation. One customer has millions of rows, while most have only a few. The job fails in the Python worker when processing that customer's group. Lowering spark.sql.execution.arrow.maxRecordsPerBatch does not solve the failure. Which explanation best identifies the relevant memory boundary in Spark 3.5.6?",
+ "options": [
+  "applyInPandas always collects the entire input DataFrame into the driver.",
+  "Each group is loaded into memory for the function, and maxRecordsPerBatch does not limit the number of rows in that group.",
+  "The configuration guarantees each group is divided into smaller independent function calls, so the failure must be unrelated to group size.",
+  "Every group is processed as one row at a time, so only the size of one row can affect worker memory."
+ ],
+ "stem_ja": "A job uses df.groupBy(\"customer_id\").applyInPandas(...) for a custom per-customer calculation. One customer has millions of rows, while most have only a few. The job fails in the Python worker when processing that customer's group. Lowering spark.sql.execution.arrow.maxRecordsPerBatch does not solve the failure. Which explanation best identifies the relevant memory boundary in Spark 3.5.6?",
+ "options_ja": [
+  "applyInPandas always collects the entire input DataFrame into the driver.",
+  "Each group is loaded into memory for the function, and maxRecordsPerBatch does not limit the number of rows in that group.",
+  "The configuration guarantees each group is divided into smaller independent function calls, so the failure must be unrelated to group size.",
+  "Every group is processed as one row at a time, so only the size of one row can affect worker memory."
+ ],
+ "explanation_ja": "grouped applyInPandasはgroup全体を1つのpandas.DataFrameへ渡す。skewした巨大groupでworker memoryを超える可能性があり、maxRecordsPerBatchはこのgroup境界に適用されない。group分割が計算の意味を変えないか検討したうえで設計/分散集約を見直す。",
+ "distractors_ja": [
+  "全入力をdriverへ集める処理ではなく、問題はworker内groupの大きさ。",
+  "正答。関数の入力単位はgroup全体でbatch設定とは別。",
+  "その設定は巨大groupの自動分割を保証しない。",
+  "関数へ1行ずつ渡すAPIではない。"
+ ],
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/api/python/user_guide/sql/arrow_pandas.html#grouped-map"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/api/python/user_guide/sql/arrow_pandas.html#grouped-map",
+ "validation": "公式文書と選択肢の整合性を確認。実行未検証。",
+ "revision": null,
+ "images": [],
+ "feedback_ja": {
+  "stem": "ジョブは、顧客ごとの独自計算のためにdf.groupBy(\"customer_id\").applyInPandas(...)を使用しています。大半の顧客は数行ですが、ある1人の顧客には数百万行あります。その顧客のグループを処理する際、Python Workerでジョブが失敗します。spark.sql.execution.arrow.maxRecordsPerBatchを小さくしても解決しません。Spark 3.5.6で、関係するメモリ上の処理単位を最もよく説明しているのはどれですか？",
+  "options": [
+   "applyInPandasは、常に入力DataFrame全体をDriverに集める。",
+   "関数のためにグループ全体がメモリに読み込まれ、maxRecordsPerBatchはそのグループ内の行数を制限しない。",
+   "この設定により、各グループは必ず小さな独立した関数呼び出しに分割されるので、失敗はグループサイズと無関係である。",
+   "各グループは1行ずつ処理されるため、Workerのメモリに影響するのは1行のサイズだけである。"
+  ],
+  "explanation": "applyInPandasはグループ全体を1つのpandas DataFrameとして関数へ渡します。maxRecordsPerBatchではその巨大グループを分割できないため、偏りとグループ単位のメモリ量を見直します。",
+  "reasons": [
+   "全入力をドライバーへ集める処理ではなく、問題はワーカー内グループの大きさ。",
+   "関数の入力単位はグループ全体でバッチ設定とは別。",
+   "その設定は巨大グループの自動分割を保証しない。",
+   "関数へ1行ずつ渡すAPIではない。"
+  ]
+ }
+}

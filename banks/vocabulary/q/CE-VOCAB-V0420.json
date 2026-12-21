@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\ncannot",
+ "stem_ja": "「cannot」の意味として最も適切なものを選んでください。",
+ "options": [
+  "〜してもよい",
+  "〜できない",
+  "必ず〜しなければならない",
+  "〜すべきである"
+ ],
+ "options_ja": [
+  "〜してもよい",
+  "〜できない",
+  "必ず〜しなければならない",
+  "〜すべきである"
+ ],
+ "explanation_ja": "cannot ＝ 〜できない。\n否定・限定・例外・必須条件を読み落とすと選択の向きが逆になる。",
+ "distractors_ja": [
+  "こちらは許可です。cannotでは否定が付いています。",
+  "正解。cannot は「〜できない」です。",
+  "こちらはmustの必須条件です。cannotは不可能・禁止を表します。",
+  "こちらはshouldの推奨です。cannotとは否定の向きが異なります。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

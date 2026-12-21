@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nsemantic search",
+ "stem_ja": "「semantic search」の意味として最も適切なものを選んでください。",
+ "options": [
+  "単語や識別子への一致を使う検索",
+  "キーワードとベクトルの結果を組み合わせる検索",
+  "意味の近さで情報を検索すること",
+  "カタログ内の資産を探す検索"
+ ],
+ "options_ja": [
+  "単語や識別子への一致を使う検索",
+  "キーワードとベクトルの結果を組み合わせる検索",
+  "意味の近さで情報を検索すること",
+  "カタログ内の資産を探す検索"
+ ],
+ "explanation_ja": "semantic search ＝ 意味の近さで情報を検索すること。\nsemantic/vector検索、keyword/full-text検索、hybrid検索の役割を区別する。",
+ "distractors_ja": [
+  "これは keyword search の意味です。semantic search は「意味の近さで情報を検索すること」です。",
+  "これは hybrid search の意味です。semantic search は「意味の近さで情報を検索すること」です。",
+  "正解。semantic search は「意味の近さで情報を検索すること」です。",
+  "これは catalog-search の意味です。semantic search は「意味の近さで情報を検索すること」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

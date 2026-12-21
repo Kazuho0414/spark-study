@@ -1,0 +1,46 @@
+{
+ "stem": "A data engineer is running a Spark job that reads data from a large text file, filters out invalid records, and then performs a grouping operation based on a particular column. After the results are written to a table, the engineer wants to analyze how Spark executed the job in order to improve performance.\n\nWhich sequence best describes how Spark processes these operations?",
+ "options": [
+  "A. Spark loads the entire text file into memory first, then applies the filter, and finally performs the grouping operation on the specified column.",
+  "B. Spark reads the text file, executes the filter as an action, and then performs the grouping as a transformation.",
+  "C. Spark reads the text file lazily, treats the filter and grouping as a single transformation, and executes the entire sequence only when an action is triggered.",
+  "D.Spark reads the text file lazily, applies the filter as a narrow transformation, and then performs the grouping on the specified column as a wide transformation that triggers a shuffle."
+ ],
+ "explanation_ja": "filterはnarrow、groupByの集計は通常shuffleを伴う。変換は実行計画を構築し、書込み等のactionで動く。",
+ "distractors_ja": [
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/rdd-programming-guide.html#transformations-and-actions",
+ "source_explanation": "Correct Answer: D. Spark reads the text file lazily, applies the filter as a narrow transformation, and then performs the grouping on the specified column as a wide transformation that triggers a shuffle.\n\nExplanation:\n\nApache Spark follows a lazy evaluation model. Transformations such as `filter()` or `groupBy()` do not execute immediately. Instead, Spark builds a logical execution plan (DAG) and executes the plan only when an action is triggered, such as writing results to a table.\n\nExecution behavior in the given scenario:\n\n- \nReading the text file\n\n- \nSpark reads the data lazily. No computation occurs yet; Spark simply creates a logical representation of the dataset.\n\n- \nFiltering invalid records\n\n- \nA `filter()` operation is a narrow transformation because each output partition depends only on a single input partition.\n\n- \nNarrow transformations do not require data movement between partitions.\n\n- \nGrouping by a column\n\n- \nA `groupBy()` operation is a wide transformation.\n\n- \nIt requires data to be reshuffled across partitions so that rows with the same key are grouped together.\n\n- \nExecution triggered by an action\n\n- \nWhen the results are written to a table, Spark executes the full DAG of transformations.\n\nThis sequence accurately reflects Spark's internal processing and explains why grouping operations often involve a shuffle stage, which can impact performance.\n\nOfficial documentation:\n[https://spark.apache.org/docs/latest/rdd-programming-guide.html#transformations-and-actions](https://spark.apache.org/docs/latest/rdd-programming-guide.html#transformations-and-actions)\n\nWhy the other options are not the best choice:\n\nA. Spark loads the entire text file into memory first, then applies the filter, and finally performs the grouping operation.\nThis is incorrect because Spark does not load the entire dataset into memory first. Spark processes data partition by partition in a distributed manner and uses lazy evaluation to avoid unnecessary computation.\n\nB. Spark reads the text file, executes the filter as an action, and then performs the grouping as a transformation.\nThis is incorrect because filter is a transformation, not an action. Actions are operations like `collect()`, `count()`, or writing results to storage.\n\nC. Spark reads the text file lazily, treats the filter and grouping as a single transformation, and executes the entire sequence only when an action is triggered.\nAlthough Spark executes transformations lazily, filter and grouping are different types of transformations. Spark specifically distinguishes between narrow and wide transformations, and grouping triggers a shuffle stage. Therefore they are not treated as a single transformation.\n\nNeed-to-know foundational concept:\n\nSpark transformations are categorized into two main types:\n\nNarrow transformations\n\n- \nData remains within the same partition\n\n- \nNo shuffle required\n\n- \nExamples: `map()`, `filter()`, `select()`\n\nWide transformations\n\n- \nRequire data movement across partitions\n\n- \nTrigger shuffle operations\n\n- \nExamples: `groupByKey()`, `groupBy()`, `reduceByKey()`, `join()`\n\nUnderstanding the difference between narrow and wide transformations is critical for optimizing Spark performance because shuffle operations are the most expensive operations in Spark jobs.",
+ "source_option_explanations": [
+  "A. Spark loads the entire text file into memory first, then applies the filter, and finally performs the grouping operation.\nThis is incorrect because Spark does not load the entire dataset into memory first. Spark processes data partition by partition in a distributed manner and uses lazy evaluation to avoid unnecessary computation.",
+  "B. Spark reads the text file, executes the filter as an action, and then performs the grouping as a transformation.\nThis is incorrect because filter is a transformation, not an action. Actions are operations like `collect()`, `count()`, or writing results to storage.",
+  "C. Spark reads the text file lazily, treats the filter and grouping as a single transformation, and executes the entire sequence only when an action is triggered.\nAlthough Spark executes transformations lazily, filter and grouping are different types of transformations. Spark specifically distinguishes between narrow and wide transformations, and grouping triggers a shuffle stage. Therefore they are not treated as a single transformation.",
+  "Correct Answer: D. Spark reads the text file lazily, applies the filter as a narrow transformation, and then performs the grouping on the specified column as a wide transformation that triggers a shuffle.\n\nExplanation:\n\nApache Spark follows a lazy evaluation model. Transformations such as `filter()` or `groupBy()` do not execute immediately. Instead, Spark builds a logical execution plan (DAG) and executes the plan only when an action is triggered, such as writing results to a table.\n\nExecution behavior in the given scenario:\n\n- \nReading the text file\n\n- \nSpark reads the data lazily. No computation occurs yet; Spark simply creates a logical representation of the dataset.\n\n- \nFiltering invalid records\n\n- \nA `filter()` operation is a narrow transformation because each output partition depends only on a single input partition.\n\n- \nNarrow transformations do not require data movement between partitions.\n\n- \nGrouping by a column\n\n- \nA `groupBy()` operation is a wide transformation.\n\n- \nIt requires data to be reshuffled across partitions so that rows with the same key are grouped together.\n\n- \nExecution triggered by an action\n\n- \nWhen the results are written to a table, Spark executes the full DAG of transformations."
+ ],
+ "references": [
+  "https://spark.apache.org/docs/latest/rdd-programming-guide.html#transformations-and-actions"
+ ],
+ "images": [],
+ "revision": null,
+ "validation": "設問・全選択肢を静的確認。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "データエンジニアが、大きなテキストファイルを読み、不正なレコードを除外し、特定の列を基準にグループ化するSparkジョブを実行しています。結果をテーブルへ書き込んだ後、性能を改善するためにSparkがどのようにジョブを実行したか分析したいと考えています。\n\nSparkがこれらの操作を処理する流れを最も適切に説明するものはどれですか。",
+  "options": [
+   "Sparkは最初にテキストファイル全体をメモリへ読み込み、次にフィルターを適用し、最後に指定列でグループ化する。",
+   "Sparkはテキストファイルを読み、フィルターをアクションとして実行した後、グループ化を変換として実行する。",
+   "Sparkはテキストファイルを遅延的に読み、フィルターとグループ化を1つの変換として扱い、アクションが呼ばれたときに初めて一連の処理を実行する。",
+   "Sparkはテキストファイルを遅延的に読み、フィルターを狭い依存関係の変換（narrow transformation）として適用し、次に指定列でのグループ化を、シャッフルを伴う広い依存関係の変換（wide transformation）として実行する。"
+  ],
+  "explanation": "filterは各パーティション内で処理できます。groupBy集約では同じキーの行を集めるため通常shuffleが必要です。計算は遅延され、書込みなどのアクションで実行します。",
+  "reasons": [
+   "全データを最初にメモリへ載せる必要はありません。",
+   "filterはアクションではなく変換です。",
+   "遅延評価の説明だけでは、narrowとwideの違いを説明できません。",
+   "行の絞込みとキー集約で、データ移動の有無が異なります。"
+  ]
+ }
+}

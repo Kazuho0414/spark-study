@@ -1,0 +1,26 @@
+{
+ "stem": "この語彙は何か？\nmulti-week",
+ "stem_ja": "「multi-week」の意味として最も適切なものを選んでください。",
+ "options": [
+  "週をまたぐ",
+  "分割した小さなタスク",
+  "ほかと依存しない独立したサブタスク",
+  "複数週にまたがる"
+ ],
+ "options_ja": [
+  "週をまたぐ",
+  "分割した小さなタスク",
+  "ほかと依存しない独立したサブタスク",
+  "複数週にまたがる"
+ ],
+ "explanation_ja": "multi-week ＝ 複数週にまたがる。",
+ "distractors_ja": [
+  "これは cross-week の意味です。multi-week は「複数週にまたがる」です。",
+  "これは sub-task の意味です。multi-week は「複数週にまたがる」です。",
+  "これは independent-subtask の意味です。multi-week は「複数週にまたがる」です。",
+  "正解。multi-week は「複数週にまたがる」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "retired": true
+}

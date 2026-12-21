@@ -1,0 +1,38 @@
+{
+ "stem": "A junior developer reports that a notebook is producing incorrect results in the development environment. The notebook is stored in a Databricks Git folder—formerly called Databricks Repos.\n\nA screenshot shows that the developer’s Git folder is currently checked out to an outdated personal branch. The required branch, `dev-2.3.9`, exists in the remote Git repository but does not appear in the Git folder’s branch-selection dropdown.\n\nWhich approach allows the developer to review the current notebook logic from `dev-2.3.9`?",
+ "options": [
+  "A. Create a pull request from the personal branch and use the Databricks Repos REST API to update the Git folder to `dev-2.3.9`.",
+  "B. Pull changes from the remote Git repository to refresh the Git folder’s remote state, and then select the `dev-2.3.9` branch.",
+  "C. Check out `dev-2.3.9` and configure Databricks to automatically resolve conflicts with the personal branch.",
+  "D. Merge `dev-2.3.9` into the remote repository’s main branch and then delete and re-clone the Git folder.",
+  "E. Merge the personal branch with `dev-2.3.9` inside the Git folder and create a pull request to synchronize the result."
+ ],
+ "stem_ja": "若手開発者が、開発環境のノートブックの結果が正しくないと報告しました。ノートブックは、以前Databricks Reposと呼ばれていたDatabricks Gitフォルダーに保存されています。\n\n画面から、Gitフォルダーは古い個人用ブランチをチェックアウトしていると分かりました。必要なdev-2.3.9ブランチはリモートリポジトリに存在しますが、Gitフォルダーのブランチ選択ドロップダウンには表示されません。\n\ndev-2.3.9の現在のノートブックロジックを確認できる方法はどれですか。",
+ "options_ja": [
+  "個人用ブランチからプルリクエストを作り、Databricks Repos REST APIでGitフォルダーをdev-2.3.9へ更新する。",
+  "リモートリポジトリから変更をpullしてGitフォルダーのリモート状態を更新し、その後dev-2.3.9を選択する。",
+  "dev-2.3.9をチェックアウトし、個人用ブランチとの競合を自動解決するようDatabricksを設定する。",
+  "リモートのmainへdev-2.3.9をマージし、Gitフォルダーを削除・再クローンする。",
+  "Gitフォルダー内で個人用ブランチとdev-2.3.9をマージし、その結果を同期するプルリクエストを作る。"
+ ],
+ "explanation_ja": "リモートにある新しいブランチが表示されない場合は、リモート状態を更新してからブランチを切り替えます。目的は既存ブランチの内容を見ることで、他ブランチへのマージやリポジトリ全体の作り直しではありません。未コミット変更がある場合は、切り替え前に保護します。",
+ "distractors_ja": [
+  "既存ブランチを表示するために、新しいプルリクエストを作る必要はありません。",
+  "リモート状態を取り込み、目的のブランチへ切り替える最小限の操作です。",
+  "競合を常に自動解決できる設定を前提にしてはいけません。",
+  "mainへの変更や再クローンは不要で、他者への影響も増やします。",
+  "内容を見るだけの目的に、ブランチ間マージは不要です。"
+ ],
+ "source_url": "https://docs.databricks.com/api/repos/v1/update-repo",
+ "references": [
+  "https://docs.databricks.com/api/repos/v1/update-repo",
+  "https://docs.databricks.com/aws/en/repos/errors-troubleshooting",
+  "https://docs.databricks.com/aws/en/repos/limits",
+  "https://docs.databricks.com/aws/en/repos/git-operations-with-repos",
+  "https://docs.databricks.com/aws/en/repos/git-folders-concepts",
+  "https://docs.databricks.com/aws/en/repos/",
+  "https://docs.databricks.com/api/repos/v1/update-repo?utm_source=chatgpt.com"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

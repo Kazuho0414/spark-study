@@ -1,0 +1,33 @@
+{
+ "stem": "An upstream database writes CDC events to cloud object storage. Each event contains:\n\n- \nThe primary key `pk_id`\n\n- \nThe operation type: `INSERT`, `UPDATE`, or `DELETE`\n\n- \nThe column values after the operation\n\n- \nA deterministic event sequence or change timestamp\n\nThe governance team must retain every version that was valid in the source system. Analytical queries need only the current version of each record. Because ingestion runs hourly, multiple changes for the same `pk_id` can appear in a single batch.\n\nWhich solution meets both requirements?",
+ "options": [
+  "A. Process every CDC event in its source-defined sequence, apply inserts, updates, and deletes to an SCD Type 2 table, and derive the current state from records whose validity has not ended.",
+  "B. Retain only the latest event for each `pk_id`, merge those records into a current-state table, and propagate that result downstream.",
+  "C. Deduplicate each hourly batch by `pk_id` and overwrite the target table.",
+  "D. Enable Delta Lake Change Data Feed and rely on it to interpret and automatically apply the external CDC events to all dependent tables."
+ ],
+ "stem_ja": "上流データベースがCDCイベントをクラウドオブジェクトストレージへ書き込みます。各イベントには次が含まれます。\n\n- 主キーpk_id\n- 操作の種類：INSERT、UPDATE、DELETE\n- 操作後の列値\n- 決定的なイベント順序、または変更タイムスタンプ\n\nガバナンスチームは、ソースで有効だった全バージョンを保持する必要があります。分析クエリは各レコードの現在版だけを必要とします。取り込みは毎時なので、同じpk_idの複数変更が1バッチに現れる場合があります。\n\n両方の要件を満たす方法はどれですか。",
+ "options_ja": [
+  "ソースで定義された順序で全CDCイベントを処理し、挿入・更新・削除をSCD Type 2テーブルへ適用する。有効期間が終了していない行から現在状態を得る。",
+  "pk_idごとの最後のイベントだけを残し、現在状態のテーブルへMERGEしてその結果を下流へ伝える。",
+  "毎時のバッチをpk_idで重複除去し、対象テーブルを上書きする。",
+  "Delta LakeのCDFを有効にし、外部CDCイベントの解釈と、すべての依存テーブルへの適用を自動で行わせる。"
+ ],
+ "explanation_ja": "同じキーが1時間に何度変わっても、監査には途中の有効状態を失わず残す必要があります。順序情報に従ってSCD Type 2へ適用すれば、各版とその有効期間を保持し、終了していない行から現在状態も得られます。最後のイベントだけに絞ると中間履歴が消えます。CDFは外部CDCを自動解釈して全テーブルへ適用する機能ではありません。",
+ "distractors_ja": [
+  "すべての変更を順序通りに履歴化し、同じ履歴から現在状態も導くため両要件を満たします。",
+  "現在状態は作れても、1時間内の途中バージョンを捨てるため、全履歴の保持を満たしません。",
+  "キー単位で変更をまとめて上書きすると、中間状態や以前の有効期間が失われます。",
+  "CDFはDeltaへの変更を提供する仕組みです。外部イベントの意味の解釈や適用はAUTO CDCなどで設計します。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/ldp/cdc",
+ "references": [
+  "https://docs.databricks.com/aws/en/ldp/cdc",
+  "https://docs.databricks.com/aws/en/ldp/developer/ldp-sql-ref-apply-changes-into",
+  "https://docs.databricks.com/aws/en/ldp/cdc-advanced",
+  "https://docs.databricks.com/aws/en/tables/features/change-data-feed",
+  "https://docs.databricks.com/aws/en/data-engineering/what-is-cdc"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

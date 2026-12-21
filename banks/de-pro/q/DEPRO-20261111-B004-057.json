@@ -1,0 +1,33 @@
+{
+ "stem": "A production Structured Streaming workload must restart automatically after transient failures, prevent overlapping executions, and use compute intended for automated workloads.\n\nWhich configuration best satisfies these requirements?",
+ "options": [
+  "A. Use jobs compute with automatic failure recovery and allow only one active run.",
+  "B. Use jobs compute with automatic failure recovery and allow unlimited concurrent runs.",
+  "C. Use an existing all-purpose compute resource with automatic failure recovery and allow only one active run.",
+  "D. Use jobs compute without retries and allow only one active run."
+ ],
+ "stem_ja": "本番の構造化ストリーミングは、一時障害から自動再起動し、実行の重複を防ぎ、自動ワークロード向けのコンピュートを使う必要があります。\n\n要件を最もよく満たす構成はどれですか。",
+ "options_ja": [
+  "ジョブ用コンピュートで障害から自動復旧し、アクティブな実行を1つに制限する。",
+  "ジョブ用コンピュートで障害から自動復旧し、同時実行数を無制限にする。",
+  "既存の汎用コンピュートで障害から自動復旧し、アクティブな実行を1つに制限する。",
+  "ジョブ用コンピュートで再試行せず、アクティブな実行を1つに制限する。"
+ ],
+ "explanation_ja": "自動復旧、重複防止、ジョブ向けコンピュートの3条件を同時に確認します。継続スケジュール等の復旧機能と1つのアクティブ実行で、同じチェックポイントへの重複実行を避けます。再試行だけを増やし、同時実行を無制限にする案は要件に反します。",
+ "distractors_ja": [
+  "ジョブ向け計算資源、自動復旧、実行重複の抑止をすべて満たします。",
+  "同時実行無制限は、重複した実行を防ぐ条件を満たしません。",
+  "復旧と重複防止は合いますが、自動処理専用のジョブ用コンピュートという条件に劣ります。",
+  "再試行なしでは、一時障害から自動復旧する要件を満たしません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/jobs/continuous",
+ "references": [
+  "https://docs.databricks.com/aws/en/jobs/continuous",
+  "https://docs.databricks.com/aws/en/jobs/configure-job",
+  "https://docs.databricks.com/aws/en/structured-streaming/production",
+  "https://docs.databricks.com/aws/en/jobs/configure-task",
+  "https://docs.databricks.com/aws/en/jobs/compute"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

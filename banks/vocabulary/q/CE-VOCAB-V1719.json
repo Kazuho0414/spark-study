@@ -1,0 +1,26 @@
+{
+ "stem": "この語彙は何か？\ngovernance-reviewed",
+ "stem_ja": "「governance-reviewed」の意味として最も適切なものを選んでください。",
+ "options": [
+  "権限を付与する・許可する",
+  "アクセスする・利用権限・アクセス可能な",
+  "統制されていない・権限制御のない",
+  "統制・管理上の確認を受けた"
+ ],
+ "options_ja": [
+  "権限を付与する・許可する",
+  "アクセスする・利用権限・アクセス可能な",
+  "統制されていない・権限制御のない",
+  "統制・管理上の確認を受けた"
+ ],
+ "explanation_ja": "governance-reviewed ＝ 統制・管理上の確認を受けた。\ngrantは許可する／権限の付与。accessはアクセス行為または権限。",
+ "distractors_ja": [
+  "これは grant の意味です。governance-reviewed は「統制・管理上の確認を受けた」です。",
+  "これは access の意味です。governance-reviewed は「統制・管理上の確認を受けた」です。",
+  "これは ungoverned の意味です。governance-reviewed は「統制・管理上の確認を受けた」です。",
+  "正解。governance-reviewed は「統制・管理上の確認を受けた」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "retired": true
+}

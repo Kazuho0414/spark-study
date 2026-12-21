@@ -1,0 +1,60 @@
+{
+ "stem": "A developer is analyzing user behavior data originating from a web application and already loaded into a Spark DataFrame df. The developer wants to execute a groupBy operation in parallel across all Apache Spark 3.5 workers.\n\nWhich approach passes each complete user group, with its key, to a custom Python function operating on a pandas DataFrame, returning a DataFrame with the supplied schema?",
+ "options": [
+  "A.\nUse the applyInPandas API:\n\n```\nimport pandas as pd\n \ndef mean_func(key, pdf):\n    return pd.DataFrame([(key + (pdf['value'].mean(),))])\n \ndf.groupby('user_id').applyInPandas(mean_func, schema=\"user_id long, value double\").show()\n```",
+  "B.\nUse the mapInPandas API:\n\n```\ndef mean_func(pdf_iter):\n    for pdf in pdf_iter:\n        yield pdf.groupby('user_id').agg({'value': 'mean'}).reset_index()\n \ndf.mapInPandas(mean_func, schema=\"user_id long, value double\").show()\n```",
+  "C.\nUse a standard Spark UDF (User-Defined Function):\n\n```\nfrom pyspark.sql.functions import mean\ndf.groupBy('user_id').agg(mean('value')).show()\n```",
+  "D.\nDefine a Pandas UDF:\n\n```\nfrom pyspark.sql.functions import pandas_udf\n \n@pandas_udf(\"double\")\ndef mean_func(value: pd.Series) -> float:\n    return value.mean()\n \ndf.groupby(\"user_id\").agg(mean_func(df['value'])).show()\n```"
+ ],
+ "explanation_ja": "Sparkのgroupごとにpandas DataFrameを関数へ渡すのはapplyInPandas。単なるpartition単位のmapとは異なる。",
+ "distractors_ja": [
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.GroupedData.applyInPandas.html",
+ "source_explanation": null,
+ "source_option_explanations": null,
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.GroupedData.applyInPandas.html",
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.mapInPandas.html",
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.GroupedData.applyInPandas.html",
+  "https://spark.apache.org/docs/latest/sql-pyspark-pandas-with-arrow.html"
+ ],
+ "images": [],
+ "revision": {
+  "id": "20261025-r1",
+  "reason": "入力はSpark DataFrame。group全体をpandasで処理する要件を明記しbuilt-in集計との曖昧さを除く。",
+  "sources": [
+   "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.GroupedData.applyInPandas.html"
+  ],
+  "original_stem": "A developer is analyzing user behavior data stored in a pandas DataFrame that originates from a web application. The developer wants to execute a groupBy operation in parallel across all Apache Spark 3.5 workers.\n\nWhich approach should be used to achieve this distributed group-by processing?",
+  "original_options": [
+   "A.\nUse the applyInPandas API:\n\n```\nimport pandas as pd\n \ndef mean_func(key, pdf):\n    return pd.DataFrame([(key + (pdf['value'].mean(),))])\n \ndf.groupby('user_id').applyInPandas(mean_func, schema=\"user_id long, value double\").show()\n```",
+   "B.\nUse the mapInPandas API:\n\n```\ndef mean_func(pdf_iter):\n    for pdf in pdf_iter:\n        yield pdf.groupby('user_id').agg({'value': 'mean'}).reset_index()\n \ndf.mapInPandas(mean_func, schema=\"user_id long, value double\").show()\n```",
+   "C.\nUse a standard Spark UDF (User-Defined Function):\n\n```\nfrom pyspark.sql.functions import mean\ndf.groupBy('user_id').agg(mean('value')).show()\n```",
+   "D.\nDefine a Pandas UDF:\n\n```\nfrom pyspark.sql.functions import pandas_udf\n \n@pandas_udf(\"double\")\ndef mean_func(value: pd.Series) -> float:\n    return value.mean()\n \ndf.groupby(\"user_id\").agg(mean_func(df['value'])).show()\n```"
+  ],
+  "original_correct": [
+   "A"
+  ]
+ },
+ "validation": "公式仕様に基づき訂正。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "開発者は、Webアプリケーションに由来し、すでにSpark DataFrame dfに読み込まれているユーザー行動データを分析しています。Apache Spark 3.5のすべてのWorkerでgroupBy処理を並列実行したいと考えています。\n\n各ユーザーの完全なグループを、そのキーとともに、pandas DataFrameを処理する独自のPython関数へ渡し、指定されたスキーマのDataFrameを返す方法はどれですか？",
+  "options": [
+   "applyInPandas APIを使用する：\n\n```\nimport pandas as pd\n \ndef mean_func(key, pdf):\n    return pd.DataFrame([(key + (pdf['value'].mean(),))])\n \ndf.groupby('user_id').applyInPandas(mean_func, schema=\"user_id long, value double\").show()\n```",
+   "mapInPandas APIを使用する：\n\n```\ndef mean_func(pdf_iter):\n    for pdf in pdf_iter:\n        yield pdf.groupby('user_id').agg({'value': 'mean'}).reset_index()\n \ndf.mapInPandas(mean_func, schema=\"user_id long, value double\").show()\n```",
+   "標準のSpark UDF（ユーザー定義関数）を使用する：\n\n```\nfrom pyspark.sql.functions import mean\ndf.groupBy('user_id').agg(mean('value')).show()\n```",
+   "Pandas UDFを定義する：\n\n```\nfrom pyspark.sql.functions import pandas_udf\n \n@pandas_udf(\"double\")\ndef mean_func(value: pd.Series) -> float:\n    return value.mean()\n \ndf.groupby(\"user_id\").agg(mean_func(df['value'])).show()\n```"
+  ],
+  "explanation": "グループ全体をpandas DataFrameとして独自関数へ渡すのはapplyInPandasです。mapInPandasのバッチ単位処理や、Seriesを受け取る集約UDFとは入力と戻り値が異なります。",
+  "reasons": [
+   "キーとグループ全体を受け取り、指定スキーマの結果を返せます。",
+   "同じキーが複数バッチに分かれると、グループ全体を処理できません。",
+   "平均は求められますが、独自関数へグループのDataFrameを渡す要件とは異なります。",
+   "入力はSeries、結果はスカラーの集約で、グループのDataFrameを返す方式ではありません。"
+  ]
+ }
+}

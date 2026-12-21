@@ -1,0 +1,66 @@
+{
+ "stem": "Assume a Databricks Runtime that supports the hidden _metadata.file_path field.\n\nA data scientist needs to ingest a directory containing multiple plain text files such that each row in the resulting DataFrame contains the full content of a single file along with the file’s full path.\n\nThe initial code successfully reads the files but produces one row per line, rather than one row per file:\n\n```\nraw_txt_path = '/datasets/raw_txt/*'\n \ncorpus = spark.read.text(raw_txt_path) \\\n    .select(\"*\", \"_metadata.file_path\")\n```\n\nWhich code modification should be made so that each row contains the entire content of a file instead of individual lines?",
+ "options": [
+  "A.\nAdd the option `wholetext=True` to the `text()` function.",
+  "B.\nAdd the option `lineSep=\"\\n\"` to the `text()` function.",
+  "C.\nAdd the option `wholetext=False` to the `text()` function.",
+  "D.\nAdd the option `lineSep=\",\"` to the `text()` function."
+ ],
+ "explanation_ja": "wholetext=Trueで1ファイルの内容を1行にまとめる。_metadata.file_pathはDatabricks固有の前提。",
+ "distractors_ja": [
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/sql-data-sources-text.html",
+ "source_explanation": "Correct Answer: A. Add the option wholetext=True to the text() function.\n\nExplanation:\n\nBy default, when Spark reads text files using:\n\n```\nspark.read.text(...)\n```\n\nSpark creates one row per line in the file. Each row contains a single line of text in the column named `value`.\n\nHowever, the requirement in this scenario is different:\n\n- \nEach row should represent one entire file\n\n- \nThe row should contain the full content of the file\n\n- \nThe file path metadata should also be available\n\nSpark provides a configuration option called `wholetext` to support this behavior. When `wholetext=True`, Spark reads each file as a single record, placing the entire file content into one row.\n\nCorrect implementation:\n\n```\ncorpus = spark.read \\\n    .option(\"wholetext\", True) \\\n    .text(raw_txt_path) \\\n    .select(\"*\", \"_metadata.file_path\")\n```\n\nExecution behavior:\n\n- \nEach input file becomes one row\n\n- \nThe full file content appears in the `value` column\n\n- \n`_metadata.file_path` contains the source file path\n\nThis is commonly used in scenarios such as:\n\n- \nDocument ingestion\n\n- \nNLP pipelines\n\n- \nProcessing logs or reports stored as individual files\n\nDocumentation:\n[https://spark.apache.org/docs/latest/sql-data-sources-text.html](https://spark.apache.org/docs/latest/sql-data-sources-text.html)\n\nWhy the other options are not the best choice:\n\nB. Add the option `lineSep=\"\\n\"` to the text() function.\nThis only specifies the line separator used to split lines. Spark will still produce one row per line, which does not satisfy the requirement.\n\nC. Add the option `wholetext=False` to the text() function.\n`wholetext=False` is the default behavior, which results in one row per line instead of one row per file.\n\nD. Add the option `lineSep=\",\"` to the text() function.\nChanging the line separator would split rows based on commas, which is unrelated to reading the entire file as a single row.\n\nNeed-to-know foundational concept:\n\nSpark’s text data source supports two modes:\n\n- \nDefault mode (`wholetext=False`)\n\n- \nEach line becomes one row\n\n- \nWhole file mode (`wholetext=True`)\n\n- \nEach file becomes one row\n\n- \nThe entire file content is stored in the `value` column\n\nWhole-file mode is particularly useful for document processing and text analytics pipelines.",
+ "source_option_explanations": [
+  "Correct Answer: A. Add the option wholetext=True to the text() function.\n\nExplanation:\n\nBy default, when Spark reads text files using:\n\n```\nspark.read.text(...)\n```\n\nSpark creates one row per line in the file. Each row contains a single line of text in the column named `value`.\n\nHowever, the requirement in this scenario is different:\n\n- \nEach row should represent one entire file\n\n- \nThe row should contain the full content of the file\n\n- \nThe file path metadata should also be available\n\nSpark provides a configuration option called `wholetext` to support this behavior. When `wholetext=True`, Spark reads each file as a single record, placing the entire file content into one row.\n\nCorrect implementation:\n\n```\ncorpus = spark.read \\\n    .option(\"wholetext\", True) \\\n    .text(raw_txt_path) \\\n    .select(\"*\", \"_metadata.file_path\")\n```\n\nExecution behavior:\n\n- \nEach input file becomes one row\n\n- \nThe full file content appears in the `value` column\n\n- \n`_metadata.file_path` contains the source file path",
+  "B. Add the option `lineSep=\"\\n\"` to the text() function.\nThis only specifies the line separator used to split lines. Spark will still produce one row per line, which does not satisfy the requirement.",
+  "C. Add the option `wholetext=False` to the text() function.\n`wholetext=False` is the default behavior, which results in one row per line instead of one row per file.",
+  "D. Add the option `lineSep=\",\"` to the text() function.\nChanging the line separator would split rows based on commas, which is unrelated to reading the entire file as a single row."
+ ],
+ "references": [
+  "https://spark.apache.org/docs/latest/sql-data-sources-text.html",
+  "https://docs.databricks.com/aws/en/ingestion/file-metadata-column",
+  "https://spark.apache.org/docs/3.5.6/sql-data-sources-text.html"
+ ],
+ "images": [],
+ "revision": {
+  "id": "20261025-preserve147-r1",
+  "reason": "_metadata.file_pathの利用に必要なDatabricks Runtimeの前提を追加。コードと選択肢は保持。",
+  "sources": [
+   "https://docs.databricks.com/aws/en/ingestion/file-metadata-column",
+   "https://spark.apache.org/docs/3.5.6/sql-data-sources-text.html"
+  ],
+  "original_stem": "A data scientist needs to ingest a directory containing multiple plain text files such that each row in the resulting DataFrame contains the full content of a single file along with the file’s full path.\n\nThe initial code successfully reads the files but produces one row per line, rather than one row per file:\n\n```\nraw_txt_path = '/datasets/raw_txt/*'\n \ncorpus = spark.read.text(raw_txt_path) \\\n    .select(\"*\", \"_metadata.file_path\")\n```\n\nWhich code modification should be made so that each row contains the entire content of a file instead of individual lines?",
+  "original_options": [
+   "A.\nAdd the option `wholetext=True` to the `text()` function.",
+   "B.\nAdd the option `lineSep=\"\\n\"` to the `text()` function.",
+   "C.\nAdd the option `wholetext=False` to the `text()` function.",
+   "D.\nAdd the option `lineSep=\",\"` to the `text()` function."
+  ],
+  "original_correct": [
+   "A"
+  ],
+  "previous_revision": null
+ },
+ "validation": "設問・全選択肢を静的確認。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "非表示フィールド_metadata.file_pathに対応するDatabricks Runtimeを使用しているとします。\n\nデータサイエンティストが、複数のプレーンテキストファイルを含むディレクトリを取り込み、結果のDataFrameの各行へ、1ファイルの全文とそのファイルのフルパスを格納する必要があります。\n\n次の初期コードでファイルは読めますが、ファイルごとではなく、テキストの行ごとにDataFrameの行が作られます。\n\n```\nraw_txt_path = '/datasets/raw_txt/*'\n \ncorpus = spark.read.text(raw_txt_path) \\\n    .select(\"*\", \"_metadata.file_path\")\n```\n\n各行へ個々のテキスト行ではなくファイル全体の内容を入れるには、どの変更を行いますか。",
+  "options": [
+   "text()へwholetext=Trueを追加する。",
+   "`text()`関数に`lineSep=\"\\n\"`オプションを追加する。",
+   "text()へwholetext=Falseを追加する。",
+   "`text()`関数に`lineSep=\",\"`オプションを追加する。"
+  ],
+  "explanation": "wholetext=Trueにすると、1ファイルの全文が1つの文字列になります。区切り文字の変更と、ファイル全体を1レコードにする指定は別です。",
+  "reasons": [
+   "1ファイルを1行として読み込む指定です。",
+   "改行単位での読込みを続けるため、全文が1行にはなりません。",
+   "通常の行単位の読込みのままです。",
+   "カンマで区切るだけで、1ファイル1行を保証しません。"
+  ]
+ }
+}

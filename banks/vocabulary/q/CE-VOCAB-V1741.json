@@ -1,0 +1,26 @@
+{
+ "stem": "この語彙は何か？\nmiddle-ground",
+ "stem_ja": "「middle-ground」の意味として最も適切なものを選んでください。",
+ "options": [
+  "両極端の中間案・折衷案",
+  "正確な・正確に・正確性",
+  "関連性に基づいて対象範囲を絞った",
+  "話題の上では関連している"
+ ],
+ "options_ja": [
+  "両極端の中間案・折衷案",
+  "正確な・正確に・正確性",
+  "関連性に基づいて対象範囲を絞った",
+  "話題の上では関連している"
+ ],
+ "explanation_ja": "middle-ground ＝ 両極端の中間案・折衷案。\naccurate/correctは正しさ、relevantは質問との関連性。もっともらしさとも分ける。",
+ "distractors_ja": [
+  "正解。middle-ground は「両極端の中間案・折衷案」です。",
+  "これは accurate の意味です。middle-ground は「両極端の中間案・折衷案」です。",
+  "これは relevance-scoped の意味です。middle-ground は「両極端の中間案・折衷案」です。",
+  "これは topically-related の意味です。middle-ground は「両極端の中間案・折衷案」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "retired": true
+}

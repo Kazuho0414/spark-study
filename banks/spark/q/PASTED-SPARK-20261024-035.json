@@ -1,0 +1,46 @@
+{
+ "stem": "To improve performance, a developer plans to reduce the number of partitions of a DataFrame to 100. The developer must decide whether to use coalesce() or repartition() for this task.\n\nWhat is the behavior of these two functions?",
+ "options": [
+  "A.\n`coalesce()` reduces the number of partitions by merging existing partitions with minimal shuffling, whereas `repartition()` performs a full shuffle of the data.",
+  "B.\nBoth methods evenly shuffle the data across the cluster.",
+  "C.\nBoth methods maintain the current partitioning and require the same amount of memory.",
+  "D.\n`coalesce()` performs a full shuffle of the data, while `repartition()` reduces partitions with minimal shuffling."
+ ],
+ "explanation_ja": "coalesceは既存partitionをまとめ、repartitionはshuffleで再配置する。",
+ "distractors_ja": [
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.repartition.html",
+ "source_explanation": "Correct Answer: A. coalesce() reduces the number of partitions by merging existing partitions with minimal shuffling, whereas repartition() performs a full shuffle of the data.\n\nExplanation:\n\nIn Apache Spark, both `coalesce()` and `repartition()` are used to change the number of partitions in a DataFrame or RDD, but they behave differently in terms of data movement and performance.\n\ncoalesce()\n\n`coalesce()` is primarily used to reduce the number of partitions. It works by merging existing partitions without performing a full shuffle of the data. Because it avoids expensive data redistribution across the cluster, it is generally more efficient when decreasing the number of partitions.\n\nExample:\n\n```\ndf = df.coalesce(100)\n```\n\nThis operation combines existing partitions into fewer partitions with minimal data movement, which improves performance when reducing partitions.\n\nrepartition()\n\n`repartition()` always performs a full shuffle of the data across the cluster. This ensures that the data is evenly redistributed across the specified number of partitions.\n\nExample:\n\n```\ndf = df.repartition(100)\n```\n\nThis is useful when:\n\n- \nIncreasing the number of partitions\n\n- \nRedistributing data evenly across partitions\n\n- \nAvoiding data skew\n\nBecause it requires a shuffle, `repartition()` is more expensive than `coalesce()`.\n\nOfficial documentation:\n[https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.repartition.html](https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.repartition.html)\n\nWhy the other options are not the best choice:\n\nB. Both methods evenly shuffle the data across the cluster.\nThis is incorrect because `coalesce()` avoids a full shuffle, while `repartition()` explicitly performs one.\n\nC. Both methods maintain the current partitioning and require the same amount of memory.\nBoth methods change the partition count, and their resource usage differs due to shuffle behavior.\n\nD. coalesce() performs a full shuffle of the data, while repartition() reduces partitions with minimal shuffling.\nThis reverses the actual behavior of the two functions.\n\nNeed-to-know foundational concept:\n\nPartitioning directly affects Spark performance because each partition corresponds to a task executed by an executor core. Efficient partition management helps control:\n\n- \nParallelism\n\n- \nShuffle overhead\n\n- \nTask scheduling efficiency\n\nGeneral rule:\n\n- \nUse `coalesce()` when decreasing partitions\n\n- \nUse `repartition()` when increasing partitions or requiring balanced distribution",
+ "source_option_explanations": [
+  "Correct Answer: A. coalesce() reduces the number of partitions by merging existing partitions with minimal shuffling, whereas repartition() performs a full shuffle of the data.\n\nExplanation:\n\nIn Apache Spark, both `coalesce()` and `repartition()` are used to change the number of partitions in a DataFrame or RDD, but they behave differently in terms of data movement and performance.\n\ncoalesce()\n\n`coalesce()` is primarily used to reduce the number of partitions. It works by merging existing partitions without performing a full shuffle of the data. Because it avoids expensive data redistribution across the cluster, it is generally more efficient when decreasing the number of partitions.\n\nExample:\n\n```\ndf = df.coalesce(100)\n```\n\nThis operation combines existing partitions into fewer partitions with minimal data movement, which improves performance when reducing partitions.\n\nrepartition()\n\n`repartition()` always performs a full shuffle of the data across the cluster. This ensures that the data is evenly redistributed across the specified number of partitions.\n\nExample:\n\n```\ndf = df.repartition(100)\n```\n\nThis is useful when:\n\n- \nIncreasing the number of partitions\n\n- \nRedistributing data evenly across partitions\n\n- \nAvoiding data skew",
+  "B. Both methods evenly shuffle the data across the cluster.\nThis is incorrect because `coalesce()` avoids a full shuffle, while `repartition()` explicitly performs one.",
+  "C. Both methods maintain the current partitioning and require the same amount of memory.\nBoth methods change the partition count, and their resource usage differs due to shuffle behavior.",
+  "D. coalesce() performs a full shuffle of the data, while repartition() reduces partitions with minimal shuffling.\nThis reverses the actual behavior of the two functions."
+ ],
+ "references": [
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.repartition.html"
+ ],
+ "images": [],
+ "revision": null,
+ "validation": "設問・全選択肢を静的確認。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "性能を改善するため、開発者がDataFrameのパーティション数を100へ減らそうとしています。この処理にcoalesce()とrepartition()のどちらを使うか、判断する必要があります。\n\nこの2つの関数は、それぞれどのように動作しますか。",
+  "options": [
+   "coalesce()は既存のパーティションをまとめ、シャッフルを最小限に抑えて数を減らす。一方、repartition()はデータ全体をシャッフルする。",
+   "どちらのメソッドも、クラスター全体へデータを均等にシャッフルする。",
+   "どちらのメソッドも、現在のパーティション分割を維持し、同じ量のメモリを必要とする。",
+   "coalesce()はデータ全体をシャッフルし、repartition()はシャッフルを最小限に抑えてパーティションを減らす。"
+  ],
+  "explanation": "coalesceはshuffleを避けて減らせますが、偏りが残ることがあります。repartitionはshuffleで再分配するため、その費用と分散の改善を引き換えにします。",
+  "reasons": [
+   "移動を抑えて減らす操作と、再分散する操作の違いを説明しています。",
+   "coalesceは通常、全体のshuffleを行いません。",
+   "どちらもパーティション数を変える操作です。",
+   "2つの役割が逆になっています。"
+  ]
+ }
+}

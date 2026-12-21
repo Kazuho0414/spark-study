@@ -1,0 +1,32 @@
+{
+ "stem": "A data architect must choose between a materialized view and a streaming table for a Databricks data pipeline.\n\nWhich scenario is best suited to a materialized view?",
+ "options": [
+  "A. Precompute complex aggregations and joins across multiple large tables to accelerate BI dashboard queries.",
+  "B. Process a continuous, high-volume website clickstream for near-real-time user-behavior monitoring.",
+  "C. Ingest events continuously from Apache Kafka for immediate alerting.",
+  "D. Process a change data capture feed containing database inserts, updates, and deletes within seconds."
+ ],
+ "stem_ja": "データアーキテクトは、Databricksデータパイプラインでマテリアライズドビューとストリーミングテーブルのどちらを使うか選んでいます。\n\nマテリアライズドビューに最も適した場面はどれですか。",
+ "options_ja": [
+  "複数の大きなテーブルの複雑な集計・結合を事前計算し、BIダッシュボードを高速化する。",
+  "大量のWebクリックストリームを継続処理し、ほぼリアルタイムで利用行動を監視する。",
+  "Apache Kafkaイベントを継続取込みし、即時アラートを出す。",
+  "DBの挿入・更新・削除を含むCDCを数秒以内に処理する。"
+ ],
+ "explanation_ja": "マテリアライズドビューはクエリ結果を保持して更新するため、複雑な集計・結合を事前計算する用途に向きます。ストリーミングテーブルは新着イベントの継続的な取込み・処理に適します。「毎回重い集計を読ませたくない」なら前計算したビューが有力です。",
+ "distractors_ja": [
+  "計算結果を保存・更新し、ダッシュボードの重い集計・結合を繰り返さずに済みます。",
+  "新着イベントを低遅延で処理する入力系の用途であり、ストリーミングテーブルが適します。",
+  "継続イベント取込みと即時処理は、ストリーミング側の典型的な用途です。",
+  "イベントの変更を順序に沿って素早く反映する用途であり、AUTO CDCなどが適します。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/ldp/best-practices",
+ "references": [
+  "https://docs.databricks.com/aws/en/ldp/best-practices",
+  "https://docs.databricks.com/aws/en/ldp/materialized-views",
+  "https://docs.databricks.com/aws/en/ldp/concepts/streaming-tables",
+  "https://docs.databricks.com/aws/en/transform/aggregation"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

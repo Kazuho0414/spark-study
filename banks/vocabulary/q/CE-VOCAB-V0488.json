@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nerror",
+ "stem_ja": "「error」の意味として最も適切なものを選んでください。",
+ "options": [
+  "進捗・進める",
+  "誤り・エラー",
+  "週をまたぐ",
+  "〜当たり・〜ごとに"
+ ],
+ "options_ja": [
+  "進捗・進める",
+  "誤り・エラー",
+  "週をまたぐ",
+  "〜当たり・〜ごとに"
+ ],
+ "explanation_ja": "error ＝ 誤り・エラー。\nerrorは誤り・エラー、failureはタスク失敗。評価の粒度を区別する。",
+ "distractors_ja": [
+  "これは progress の意味です。error は「誤り・エラー」です。",
+  "正解。error は「誤り・エラー」です。",
+  "これは cross-week の意味です。error は「誤り・エラー」です。",
+  "これは per の意味です。error は「誤り・エラー」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

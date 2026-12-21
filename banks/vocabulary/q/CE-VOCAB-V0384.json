@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nlist",
+ "stem_ja": "「list」の意味として最も適切なものを選んでください。",
+ "options": [
+  "一覧・列挙する",
+  "調べる・点検する・検査",
+  "編集する・修正",
+  "競合・矛盾する内容"
+ ],
+ "options_ja": [
+  "一覧・列挙する",
+  "調べる・点検する・検査",
+  "編集する・修正",
+  "競合・矛盾する内容"
+ ],
+ "explanation_ja": "list ＝ 一覧・列挙する。",
+ "distractors_ja": [
+  "正解。list は「一覧・列挙する」です。",
+  "これは inspect の意味です。list は「一覧・列挙する」です。",
+  "これは edit の意味です。list は「一覧・列挙する」です。",
+  "これは conflict の意味です。list は「一覧・列挙する」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

@@ -1,0 +1,58 @@
+{
+ "stem": "A data engineer is analyzing a Spark cluster that shows underutilization during scheduled batch processing jobs. Upon reviewing the Spark logs, the engineer observes that executors are being marked as lost after network heartbeat timeouts. The resource warnings have already been resolved, and healthy executors are known to respond after the current network timeout.\n\nWhich action should the engineer take to address the underutilization problem?",
+ "options": [
+  "A.Increase the executor memory allocation in the Spark configuration.",
+  "B. Adjust `spark.network.timeout` to tolerate the diagnosed network/heartbeat delay before healthy executors are treated as lost.",
+  "C. Increase the number of executor instances so the cluster can process more tasks concurrently.",
+  "D. Decrease the size of the data partitions to improve task scheduling efficiency."
+ ],
+ "explanation_ja": "network.timeoutをタスクの最大実行時間と混同しない。実際のネットワーク遅延・heartbeatの原因を診断する。",
+ "distractors_ja": [
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/configuration.html",
+ "source_explanation": null,
+ "source_option_explanations": null,
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/configuration.html",
+  "https://spark.apache.org/docs/latest/configuration.html#networking"
+ ],
+ "images": [],
+ "revision": {
+  "id": "20261025-r1",
+  "reason": "network.timeoutは個々のタスクの実行時間制限ではなくネットワーク応答のタイムアウト。診断条件を明記し誤った説明を修正。",
+  "sources": [
+   "https://spark.apache.org/docs/3.5.6/configuration.html"
+  ],
+  "original_stem": "A data engineer is analyzing a Spark cluster that shows underutilization during scheduled batch processing jobs. Upon reviewing the Spark logs, the engineer observes that several tasks are being terminated due to timeout errors, and multiple warnings indicate insufficient resources.\n\nWhich action should the engineer take to address the underutilization problem?",
+  "original_options": [
+   "A.Increase the executor memory allocation in the Spark configuration.",
+   "B. Adjust the `spark.network.timeout` setting to give tasks more time to complete before they are terminated.",
+   "C. Increase the number of executor instances so the cluster can process more tasks concurrently.",
+   "D. Decrease the size of the data partitions to improve task scheduling efficiency."
+  ],
+  "original_correct": [
+   "B"
+  ]
+ },
+ "validation": "公式仕様に基づき訂正。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "データエンジニアが、定期バッチ処理中に十分活用されていないSparkクラスターを分析しています。ログを確認すると、ネットワークのハートビートがタイムアウトした後、エグゼキューターが失われたものと判断されています。資源に関する警告は既に解消されており、正常なエグゼキューターの応答が現在のネットワークタイムアウトを超えて届くことも確認されています。\n\nこのクラスター利用率の問題に対処するため、どの対応を行いますか。",
+  "options": [
+   "Sparkの設定で、エグゼキューターに割り当てるメモリを増やす。",
+   "正常なエグゼキューターが失われたと判断される前に、診断済みのネットワーク／ハートビートの遅延を許容できるよう、spark.network.timeoutを調整する。",
+   "エグゼキューターのインスタンス数を増やし、同時に処理できるタスクを増やす。",
+   "データパーティションを小さくして、タスクのスケジューリング効率を上げる。"
+  ],
+  "explanation": "原因がネットワーク・heartbeatの遅延と分かっているので、その待ち時間の設定を調整します。network.timeoutは、長いタスクの実行時間を一律に制限する設定ではありません。",
+  "reasons": [
+   "今回確認された原因はメモリ不足ではありません。",
+   "正常なexecutorを早過ぎるtimeoutで切り離すことを防ぎます。",
+   "正常なexecutorをlostと誤認する根本原因は残ります。",
+   "パーティションのサイズ変更はheartbeat待機時間の直接の修正ではありません。"
+  ]
+ }
+}

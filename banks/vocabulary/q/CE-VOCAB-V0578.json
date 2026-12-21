@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nexpand",
+ "stem_ja": "「expand」の意味として最も適切なものを選んでください。",
+ "options": [
+  "拡大する・広げる",
+  "調査する・試験・検査",
+  "非推奨にする・非推奨となった",
+  "編集する・修正"
+ ],
+ "options_ja": [
+  "拡大する・広げる",
+  "調査する・試験・検査",
+  "非推奨にする・非推奨となった",
+  "編集する・修正"
+ ],
+ "explanation_ja": "expand ＝ 拡大する・広げる。",
+ "distractors_ja": [
+  "正解。expand は「拡大する・広げる」です。",
+  "これは examining の意味です。expand は「拡大する・広げる」です。",
+  "これは deprecated の意味です。expand は「拡大する・広げる」です。",
+  "これは edit の意味です。expand は「拡大する・広げる」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

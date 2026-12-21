@@ -1,0 +1,47 @@
+{
+ "stem": "A sales table contains real NULL values in region. A report uses GROUP BY ROLLUP(region), producing both a group for the real NULL region and a grand-total row whose region is also NULL. The engineer must label only the grand total as 'ALL' and retain real NULL values. Which expression should replace region in the SELECT list?",
+ "options": [
+  "CASE WHEN GROUPING(region) = 1 THEN 'ALL' ELSE region END",
+  "COALESCE(region, 'ALL')",
+  "CASE WHEN region IS NULL THEN 'ALL' ELSE region END",
+  "CASE WHEN GROUPING(region) = 0 THEN 'ALL' ELSE region END"
+ ],
+ "stem_ja": "A sales table contains real NULL values in region. A report uses GROUP BY ROLLUP(region), producing both a group for the real NULL region and a grand-total row whose region is also NULL. The engineer must label only the grand total as 'ALL' and retain real NULL values. Which expression should replace region in the SELECT list?",
+ "options_ja": [
+  "CASE WHEN GROUPING(region) = 1 THEN 'ALL' ELSE region END",
+  "COALESCE(region, 'ALL')",
+  "CASE WHEN region IS NULL THEN 'ALL' ELSE region END",
+  "CASE WHEN GROUPING(region) = 0 THEN 'ALL' ELSE region END"
+ ],
+ "explanation_ja": "GROUPING(region)=1は、その行でregionが集計によって省略されたことを示す。実データのNULLをまとめたgroupでは0なので、実NULLと総計用NULLを区別できる。",
+ "distractors_ja": [
+  "正解。集計によって省略された総計行だけをALLにする。",
+  "実データのNULLもALLへ変えるので区別できない。",
+  "NULLである理由を区別せず、どちらの行もALLにする。",
+  "条件が逆であり、詳細groupをALLにしてしまう。"
+ ],
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/sql-ref-syntax-qry-select-groupby.html",
+  "https://spark.apache.org/docs/3.5.6/sql-ref-functions-builtin.html"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/sql-ref-syntax-qry-select-groupby.html",
+ "validation": "公式文書と選択肢の整合性を確認。実行未検証。",
+ "revision": null,
+ "images": [],
+ "feedback_ja": {
+  "stem": "salesテーブルのregionには、実際のデータとしてNULLが含まれています。レポートでGROUP BY ROLLUP(region)を使用すると、実際のNULL地域のグループと、regionが同じくNULLとなる総計行の両方が生成されます。実際のNULLは維持し、総計だけを'ALL'と表示する必要があります。SELECT句のregionをどの式に置き換えるべきですか？",
+  "options": [
+   "CASE WHEN GROUPING(region) = 1 THEN 'ALL' ELSE region END",
+   "COALESCE(region, 'ALL')",
+   "CASE WHEN region IS NULL THEN 'ALL' ELSE region END",
+   "CASE WHEN GROUPING(region) = 0 THEN 'ALL' ELSE region END"
+  ],
+  "explanation": "GROUPING(region)=1は、集計のためにregionが省略された行を示します。実データのnullをまとめたグループは0なので、総計のnullだけを区別できます。",
+  "reasons": [
+   "集計によって省略された総計行だけをALLにする。",
+   "実データのNULLもALLへ変えるので区別できない。",
+   "NULLである理由を区別せず、どちらの行もALLにする。",
+   "条件が逆であり、詳細グループをALLにしてしまう。"
+  ]
+ }
+}

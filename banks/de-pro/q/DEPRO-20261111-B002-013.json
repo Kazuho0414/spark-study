@@ -1,0 +1,35 @@
+{
+ "stem": "A Databricks workspace uses the legacy Hive metastore and table ACLs. A cloud object storage container is mounted at:\n\n```\n/mnt/finance_eda_bucket\n```\n\nAn administrator creates a database with this location and grants the finance group permission to use the database and create objects:\n\n```\nCREATE DATABASE finance_eda_db\nLOCATION '/mnt/finance_eda_bucket';\n \nGRANT USAGE ON DATABASE finance_eda_db TO finance;\nGRANT CREATE ON DATABASE finance_eda_db TO finance;\n```\n\nA member of the finance group then executes:\n\n```\nCREATE TABLE finance_eda_db.tx_sales AS\nSELECT *\nFROM sales\nWHERE state = 'TX';\n```\n\nHow is `tx_sales` created?",
+ "options": [
+  "A. A logical object is created, and only its query definition is stored in the Hive metastore.",
+  "B. An external table is created, with its data written under `/mnt/finance_eda_bucket`.",
+  "C. A logical object is created, and its physical execution plan is stored in the Hive metastore.",
+  "D. A managed table is created, with its data written under `/mnt/finance_eda_bucket`.",
+  "E. A managed table is created, with its data written to the default DBFS root warehouse location."
+ ],
+ "stem_ja": "Databricksワークスペースが、レガシーHiveメタストアとテーブルACLを使用しています。クラウドオブジェクトストレージのコンテナーが、次の場所へマウントされています。\n\n```\n/mnt/finance_eda_bucket\n```\n\n管理者がこの場所を保存先とするデータベースを作成し、financeグループへデータベースの使用とオブジェクト作成の権限を与えます。\n\n```\nCREATE DATABASE finance_eda_db\nLOCATION '/mnt/finance_eda_bucket';\n \nGRANT USAGE ON DATABASE finance_eda_db TO finance;\nGRANT CREATE ON DATABASE finance_eda_db TO finance;\n```\n\nその後、financeグループのメンバーが次を実行します。\n\n```\nCREATE TABLE finance_eda_db.tx_sales AS\nSELECT *\nFROM sales\nWHERE state = 'TX';\n```\n\ntx_salesはどのように作成されますか。",
+ "options_ja": [
+  "論理オブジェクトが作成され、クエリ定義だけがHiveメタストアへ保存される。",
+  "外部テーブルが作成され、データは/mnt/finance_eda_bucket配下へ書き込まれる。",
+  "論理オブジェクトが作成され、物理実行計画がHiveメタストアへ保存される。",
+  "管理テーブルが作成され、データは/mnt/finance_eda_bucket配下へ書き込まれる。",
+  "管理テーブルが作成され、データは既定のDBFSルートのwarehouse保存場所へ書き込まれる。"
+ ],
+ "explanation_ja": "レガシーHiveメタストアでは、データベースのLOCATIONは、その中で作る管理テーブルの既定保存先です。テーブル自体にはLOCATIONを指定していないので、CTASは管理テーブルを作成します。保存先がマウント配下でも、テーブルが自動で外部扱いになるわけではありません。",
+ "distractors_ja": [
+  "CTASはクエリ結果を物理的に書き込むため、定義だけのビューではありません。",
+  "テーブル単位のLOCATIONがなく、データベースの保存先指定だけでは外部になりません。",
+  "実行計画だけを保存するオブジェクトではありません。",
+  "データベースの指定保存先を使う管理テーブルです。",
+  "既定のルートではなく、データベースに指定した保存先を使用します。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/database-objects/hive-metastore",
+ "references": [
+  "https://docs.databricks.com/aws/en/database-objects/hive-metastore",
+  "https://docs.databricks.com/aws/en/dbfs/dbfs-root",
+  "https://docs.databricks.com/aws/en/data-governance/unity-catalog/access-control/table-acls/object-privileges",
+  "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-ddl-create-table-using"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

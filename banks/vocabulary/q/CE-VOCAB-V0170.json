@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nregardless",
+ "stem_ja": "「regardless」の意味として最も適切なものを選んでください。",
+ "options": [
+  "進捗・進める",
+  "〜に関係なく",
+  "早い段階の・早めに",
+  "読む・読み取る"
+ ],
+ "options_ja": [
+  "進捗・進める",
+  "〜に関係なく",
+  "早い段階の・早めに",
+  "読む・読み取る"
+ ],
+ "explanation_ja": "regardless ＝ 〜に関係なく。\n条件・譲歩・例外・可能性と必須性の違いを確認する。",
+ "distractors_ja": [
+  "これは progress の意味です。regardless は「〜に関係なく」です。",
+  "正解。regardless は「〜に関係なく」です。",
+  "これは early の意味です。regardless は「〜に関係なく」です。",
+  "これは read の意味です。regardless は「〜に関係なく」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\ntype",
+ "stem_ja": "「type」の意味として最も適切なものを選んでください。",
+ "options": [
+  "層・処理レイヤー",
+  "テキスト・本文",
+  "種類・型",
+  "上位の・最上位"
+ ],
+ "options_ja": [
+  "層・処理レイヤー",
+  "テキスト・本文",
+  "種類・型",
+  "上位の・最上位"
+ ],
+ "explanation_ja": "type ＝ 種類・型。",
+ "distractors_ja": [
+  "これは layer の意味です。type は「種類・型」です。",
+  "これは text の意味です。type は「種類・型」です。",
+  "正解。type は「種類・型」です。",
+  "これは top の意味です。type は「種類・型」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

@@ -1,0 +1,47 @@
+{
+ "stem": "A Spark Connect client can import a custom Python package named pricing_rules. A Python UDF imports that package inside its function body, but running the query fails with ModuleNotFoundError on a remote Python worker. The client already connects successfully and only built-in operations work. Which action addresses the reported failure?",
+ "options": [
+  "Install the package only in the client virtual environment again.",
+  "Make the package available to the remote Python workers that execute the UDF, using a supported dependency-deployment method.",
+  "Replace the Spark Connect server address with localhost without starting another server.",
+  "Increase only the client's driver-memory setting; Python imports on workers use that memory."
+ ],
+ "explanation_ja": "Spark Connectのクライアントでimportできても、リモートのUDF実行環境に同じ依存パッケージがあるとは限らない。エラーが出たremote Python workerで利用できるよう、対応する配布・環境構成を行う。クライアント間の環境分離を問う既存問題とは、UDF実行先での依存不足の診断という違いがある。",
+ "distractors_ja": [
+  "依存不足が起きたのはremote workerであり、クライアントだけの再インストールでは解決しない。",
+  "正解。実際にUDFを実行するremote workerのPython環境へ依存関係を届ける。",
+  "接続先を変えても必要なpackageが配布されるわけではなく、接続失敗にもなり得る。",
+  "メモリ量ではなくPython環境にpackageが見つからない問題。"
+ ],
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/spark-connect-overview.html",
+  "https://spark.apache.org/docs/3.5.6/api/python/user_guide/python_packaging.html"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/spark-connect-overview.html",
+ "images": [],
+ "revision": null,
+ "validation": "公式Spark 3.5.6文書・選択肢・既存問題との論点差を確認。Spark実行は未検証。",
+ "stem_ja": "A Spark Connect client can import a custom Python package named pricing_rules. A Python UDF imports that package inside its function body, but running the query fails with ModuleNotFoundError on a remote Python worker. The client already connects successfully and only built-in operations work. Which action addresses the reported failure?",
+ "options_ja": [
+  "Install the package only in the client virtual environment again.",
+  "Make the package available to the remote Python workers that execute the UDF, using a supported dependency-deployment method.",
+  "Replace the Spark Connect server address with localhost without starting another server.",
+  "Increase only the client's driver-memory setting; Python imports on workers use that memory."
+ ],
+ "feedback_ja": {
+  "stem": "Spark Connectクライアントでは、pricing_rulesという独自のPythonパッケージをインポートできます。あるPython UDFは関数本体内でこのパッケージをインポートしますが、クエリを実行すると、リモートのPython WorkerでModuleNotFoundErrorが発生します。クライアントの接続には成功しており、組み込み操作だけなら動作します。この失敗に対処する方法はどれですか？",
+  "options": [
+   "クライアントの仮想環境だけに、パッケージを再インストールする。",
+   "サポートされている依存関係の配置方法を使い、UDFを実行するリモートのPython Workerでパッケージを利用可能にする。",
+   "別のサーバーを起動せず、Spark Connectサーバーのアドレスをlocalhostに置き換える。",
+   "クライアントのdriver-memory設定だけを増やす。WorkerでのPythonのインポートはそのメモリを使用するため。"
+  ],
+  "explanation": "クライアントでimportできても、UDFを動かすリモートPythonワーカーに同じパッケージがあるとは限りません。エラーが出た実行先で使えるよう、依存関係を配布します。",
+  "reasons": [
+   "依存不足が起きたのはremote ワーカーであり、クライアントだけの再インストールでは解決しない。",
+   "実際にUDFを実行するremote ワーカーのPython環境へ依存関係を届ける。",
+   "接続先を変えても必要なpackageが配布されるわけではなく、接続失敗にもなり得る。",
+   "メモリ量ではなくPython環境にpackageが見つからない問題。"
+  ]
+ }
+}

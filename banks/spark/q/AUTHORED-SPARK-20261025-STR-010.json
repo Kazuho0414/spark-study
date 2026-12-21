@@ -1,0 +1,46 @@
+{
+ "stem": "A Kafka Structured Streaming query has a valid existing checkpoint and retained source offsets. It was stopped after processing some records. The engineer restarts the same logical query with the same checkpoint but changes startingOffsets from 'latest' to 'earliest'. No Kafka data has expired and no new partitions are added. From where will the resumed query read?",
+ "options": [
+  "From the earliest retained Kafka record because startingOffsets always overrides a checkpoint.",
+  "From Kafka's latest offsets, skipping every unprocessed record.",
+  "From the offsets recorded in the existing checkpoint.",
+  "From offset zero for every micro-batch."
+ ],
+ "explanation_ja": "startingOffsetsは新規クエリの開始位置に適用される。既存checkpointを使って再開する場合は、保存されたoffsetから継続する。設定を書き換えただけで既存の処理位置を巻き戻すことにはならない。",
+ "distractors_ja": [
+  "startingOffsetsは既存checkpointの再開位置を上書きしない。",
+  "再開時に未処理データを飛ばしてlatestに移動する仕様ではない。",
+  "正解。既存checkpointの進捗が再開位置を決める。",
+  "各micro-batchで先頭に戻ることはない。"
+ ],
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/structured-streaming-kafka-integration.html"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/structured-streaming-kafka-integration.html",
+ "images": [],
+ "revision": null,
+ "validation": "公式Spark 3.5.6文書・選択肢・既存問題との論点差を確認。Spark実行は未検証。",
+ "stem_ja": "A Kafka Structured Streaming query has a valid existing checkpoint and retained source offsets. It was stopped after processing some records. The engineer restarts the same logical query with the same checkpoint but changes startingOffsets from 'latest' to 'earliest'. No Kafka data has expired and no new partitions are added. From where will the resumed query read?",
+ "options_ja": [
+  "From the earliest retained Kafka record because startingOffsets always overrides a checkpoint.",
+  "From Kafka's latest offsets, skipping every unprocessed record.",
+  "From the offsets recorded in the existing checkpoint.",
+  "From offset zero for every micro-batch."
+ ],
+ "feedback_ja": {
+  "stem": "KafkaのStructured Streamingクエリには、有効な既存チェックポイントがあり、ソースのオフセットが保持されています。一部のレコードを処理した後、クエリを停止しました。同じ論理クエリを同じチェックポイントで再開しますが、startingOffsetsを'latest'から'earliest'へ変更します。Kafkaのデータは期限切れになっておらず、新しいパーティションも追加されていません。再開したクエリはどこから読み込みますか？",
+  "options": [
+   "startingOffsetsは常にチェックポイントより優先されるため、Kafkaに残っている最も古いレコードから。",
+   "Kafkaの最新オフセットから読み込み、未処理レコードをすべて飛ばす。",
+   "既存のチェックポイントに記録されたオフセットから。",
+   "マイクロバッチごとにオフセット0から。"
+  ],
+  "explanation": "startingOffsetsは新しいクエリの開始位置です。同じチェックポイントから再開するときは、保存済みoffsetが使われ、設定変更だけで最初からの読み直しにはなりません。",
+  "reasons": [
+   "startingOffsetsは既存checkpointの再開位置を上書きしない。",
+   "再開時に未処理データを飛ばしてlatestに移動する仕様ではない。",
+   "既存checkpointの進捗が再開位置を決める。",
+   "各micro-batchで先頭に戻ることはない。"
+  ]
+ }
+}

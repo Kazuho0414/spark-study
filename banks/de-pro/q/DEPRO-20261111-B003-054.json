@@ -1,0 +1,51 @@
+{
+ "stem": "A Delta table is created in Unity Catalog using a `CREATE TABLE AS SELECT` statement without specifying a storage location:\n\n```\nCREATE TABLE prod.sales_by_store AS\nSELECT s.*\nFROM prod.sales s\nINNER JOIN prod.store t\n    ON s.store_id = t.store_id;\n```\n\nThe default managed-table recovery settings apply. A workspace administrator later runs:\n\n```\nDROP TABLE prod.sales_by_store;\n```\n\nWhat happens to the table?",
+ "options": [
+  "A. Its data files are recorded as logically deleted Delta versions, and the dropped table remains directly queryable through time travel.",
+  "B. Its catalog metadata is removed, but the underlying data files remain in storage indefinitely.",
+  "C. Its catalog entry is dropped, and the managed data is retained during the recovery period before being permanently deleted.",
+  "D. The command fails because tables located in a production schema cannot be dropped."
+ ],
+ "stem_ja": "ストレージの場所を指定せず、Unity CatalogでCREATE TABLE AS SELECTを使ってDeltaテーブルを作成します。\n\n```\nCREATE TABLE prod.sales_by_store AS\nSELECT s.*\nFROM prod.sales s\nINNER JOIN prod.store t\n    ON s.store_id = t.store_id;\n```\n\n既定のマネージドテーブルの復元設定を適用しています。後でワークスペース管理者が次を実行します。\n\n```\nDROP TABLE prod.sales_by_store;\n```\n\nテーブルはどうなりますか。",
+ "options_ja": [
+  "データファイルが論理削除されたDeltaバージョンとして記録され、削除後もテーブルをタイムトラベルで直接クエリできる。",
+  "カタログのメタデータは除かれるが、元データファイルは無期限にストレージへ残る。",
+  "カタログエントリーが削除され、マネージドデータは復元期間中保持された後で永久削除される。",
+  "本番スキーマにあるテーブルは削除できないため、コマンドは失敗する。"
+ ],
+ "explanation_ja": "LOCATIONがないUCテーブルはマネージドです。DROPで有効なカタログから消え、復元可能期間の後にデータも削除されます。外部テーブルのようにメタデータだけを消してファイルを永久に残す扱いとは違います。削除後の通常名でのクエリと、UNDROPによる復元も区別します。",
+ "distractors_ja": [
+  "DROPは通常の行削除やタイムトラベルの版追加とは異なります。元のテーブル名でそのまま照会できません。",
+  "データを保持し続ける外部テーブルの挙動と混同しています。UCマネージドではデータのライフサイクルも管理されます。",
+  "UCマネージドテーブルのDROPと、復元期間後のデータ削除を正しく説明しています。",
+  "prodというスキーマ名だけでDROPを禁止する規則はありません。必要な権限等で制御します。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-ddl-create-table-using",
+ "references": [
+  "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-ddl-create-table-using",
+  "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-qry-select",
+  "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-ddl-drop-table",
+  "https://docs.databricks.com/aws/en/tables/managed",
+  "https://docs.databricks.com/aws/en/data-governance/unity-catalog/managed-versus-external"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。",
+ "revision": {
+  "id": "DEPRO-JA-20261111",
+  "reason": "CTASのSELECT *で結合キーstore_idが重複する作成エラーを避け、SELECT s.*へ最小修正。DROPの出題意図は維持。",
+  "original_correct": [
+   "C"
+  ],
+  "original_stem": "A Delta table is created in Unity Catalog using a `CREATE TABLE AS SELECT` statement without specifying a storage location:\n\n```\nCREATE TABLE prod.sales_by_store AS\nSELECT *\nFROM prod.sales s\nINNER JOIN prod.store t\n    ON s.store_id = t.store_id;\n```\n\nThe default managed-table recovery settings apply. A workspace administrator later runs:\n\n```\nDROP TABLE prod.sales_by_store;\n```\n\nWhat happens to the table?",
+  "original_options": [
+   "A. Its data files are recorded as logically deleted Delta versions, and the dropped table remains directly queryable through time travel.",
+   "B. Its catalog metadata is removed, but the underlying data files remain in storage indefinitely.",
+   "C. Its catalog entry is dropped, and the managed data is retained during the recovery period before being permanently deleted.",
+   "D. The command fails because tables located in a production schema cannot be dropped."
+  ],
+  "sources": [
+   "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-ddl-create-table-using",
+   "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-qry-select"
+  ]
+ }
+}

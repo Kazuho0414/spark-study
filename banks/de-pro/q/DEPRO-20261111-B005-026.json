@@ -1,0 +1,33 @@
+{
+ "stem": "A team develops notebooks and source files collaboratively in Databricks. Every developer must work independently, maintain a separate feature branch, push version-controlled changes to the same remote repository, and submit those changes for review before CI/CD deployment.\n\nWhich collaboration model should the team adopt?",
+ "options": [
+  "A. Each developer creates a separate Databricks Git folder connected to the common remote repository and works on an individual development branch.",
+  "B. Every developer edits one shared Git folder and independently performs branch switching, pulls, commits, and pushes from that folder.",
+  "C. Developers work in a shared workspace folder and occasionally copy their notebooks into a Git folder.",
+  "D. Developers use the Databricks CLI to clone the repository into cluster storage and perform all Git operations from a cluster web terminal."
+ ],
+ "stem_ja": "チームはDatabricksでノートブックとソースファイルを共同開発しています。各開発者は独立して作業し、別々の機能ブランチを使い、同じリモートリポジトリへ変更をpushし、CI/CDデプロイ前にレビューへ提出する必要があります。\n\n採用すべき共同開発モデルはどれですか。",
+ "options_ja": [
+  "各開発者が共通のリモートリポジトリにつながる別々のDatabricks Gitフォルダーを作り、個別の開発ブランチで作業する。",
+  "全員が1つのGitフォルダーを共有し、それぞれがそこでブランチ切替え、pull、commit、pushを行う。",
+  "共有ワークスペースフォルダーで作業し、ときどきノートブックをGitフォルダーへコピーする。",
+  "Databricks CLIでリポジトリをクラスターストレージへcloneし、クラスターのWebターミナルですべてのGit操作を行う。"
+ ],
+ "explanation_ja": "独立作業には、開発者ごとに作業コピーとブランチを分けます。Databricks Gitフォルダーはリモートリポジトリへつながる作業領域であり、共有の1領域でブランチを切り替えると他の人の表示・作業へ影響します。「リモートは共通、作業コピーは個別」が基本です。",
+ "distractors_ja": [
+  "作業コピーとブランチを分離し、共通リモートを介してレビュー・統合できます。",
+  "ブランチ切替えやpullが他の開発者の作業状態に影響し、独立した開発になりません。",
+  "手動コピーに依存し、日々の変更を一貫してバージョン管理・レビューする運用になりません。",
+  "クラスター保存領域は各開発者のGitフォルダーを代替する標準の共同開発モデルではありません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/repos/git-operations-with-repos",
+ "references": [
+  "https://docs.databricks.com/aws/en/repos/git-operations-with-repos",
+  "https://docs.databricks.com/aws/en/repos/git-folders-concepts",
+  "https://docs.databricks.com/aws/en/repos/repos-setup",
+  "https://docs.databricks.com/aws/en/repos/get-access-tokens-from-git-provider",
+  "https://docs.databricks.com/aws/en/repos/automate-with-sp"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

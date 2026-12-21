@@ -1,0 +1,31 @@
+{
+ "stem": "A mobile operator's billing team uses an agent to review 180,000 roaming charge lines in a dispute audit. The task has several steps: classify each line as valid, disputed or unclear, then report the total disputed amount per country, then list every line still unclear for a human.\n\nThe agent keeps the per-line results in a scratchpad in its context. By the reporting step the scratchpad holds about 300,000 tokens, and the per-country totals differ between two runs on the same data.\n\nThe final list must contain every unclear line, and the totals must be exact.\n\nWhich change should the context engineer make?",
+ "options": [
+  "Summarise the per-line results into running totals per country after each batch, so the scratchpad stays small enough to fit in the window.",
+  "Move the per-line results to the start of the context, so the totals are computed while those rows receive the most attention from the model.",
+  "Write the per-line results to a Delta table, and compute the totals and the unclear list with SQL queries when a step needs them.",
+  "Switch to a model with a larger context window and extended thinking, so that it can hold all the per-line results and add them up itself."
+ ],
+ "source_explanation": "A scratchpad works when the state is small and the agent only needs to glance at it, but here the state is a large table of results that later steps must aggregate and filter exactly. Keeping it in context costs a huge share of the window and asks the model to do bookkeeping it does unreliably, which is why the totals drift.\n\nWriting the results to a Delta table moves the bookkeeping to the data platform: SQL gives the same totals every time and returns every unclear line, and only the small query results enter the context.\n\nIn practice: when later steps must count, sum or list everything, store the state in a table and query it.\n\nResources:\n• [Anthropic Engineering — Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)\n• [Databricks Docs — What is Delta Lake in Databricks?](https://docs.databricks.com/aws/en/delta/)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+  "https://docs.databricks.com/aws/en/delta/"
+ ],
+ "stem_ja": "携帯通信事業者の請求チームは、異議申し立ての監査で18万件のローミング料金明細をエージェントに確認させます。タスクは、各明細をvalid、disputed、unclearへ分類し、国別の異議申し立て金額の合計を報告し、最後にunclearの全明細を人へ渡すという複数のステップからなります。\n\nエージェントは明細ごとの結果をコンテキスト内の作業メモに保持します。報告の段階では作業メモが約30万トークンになり、同じデータで2回実行しても国別合計が異なります。\n\n最終一覧にはunclearの全明細を含め、合計は正確でなければなりません。\n\nコンテキストエンジニアはどの変更を行うべきですか。",
+ "options_ja": [
+  "バッチごとに明細結果を国別の累計へ要約し、作業メモをウィンドウへ収まる大きさに保ちます。",
+  "明細結果をコンテキストの先頭へ移し、モデルがその行に最も注目している間に合計を計算するようにします。",
+  "明細ごとの結果をDeltaテーブルへ書き込み、必要な段階でSQLクエリによって合計とunclearの一覧を計算します。",
+  "より大きいコンテキストウィンドウと拡張思考を持つモデルへ切り替え、すべての明細結果を保持してモデル自身に合計させます。"
+ ],
+ "explanation_ja": "大量の行の保存・合計・全件抽出は、自然言語の要約よりテーブルとSQLに適しています。分類結果をDeltaへ保存し、SUMやWHEREで計算すれば、途中で行を落とさず同じ保存データから一貫した結果を得られます。モデルには必要な照会結果だけを渡し、正確な台帳管理をコンテキストに任せないことが要点です。",
+ "distractors_ja": [
+  "累計だけへ要約すると、後で必要なunclearの全明細を失うおそれがあります。集計の正確性も保証されません。",
+  "情報の位置を変えても、18万行の正確な集計をモデルへ任せる構造は変わりません。",
+  "保存・集計・絞り込みをデータ基盤へ任せ、全件性と計算の再現性を確保できます。",
+  "ウィンドウが大きくなっても、モデルによる大量の台帳管理や算術の正確性は保証されません。"
+ ],
+ "validation": "提供されたMock Exam 3 問37。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

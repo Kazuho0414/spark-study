@@ -1,0 +1,34 @@
+{
+ "stem": "A hospital network's HR benefits assistant keeps conversations in an agent session store and long-term facts in an agent memory store, both backed by Lakebase. A memory pipeline distills sessions into memories on its scheduled trigger, and before each run the app searches memory and adds the matches to the instructions.\n\nEmployees complain that the assistant \"keeps forgetting\" things they told it. The context engineer reviews a week of MLflow traces to separate under-retrieval, where relevant history exists but never reaches the context, from over-retrieval, where too much reaches it.\n\nWhich two observations point to under-retrieval? Select TWO.",
+ "options": [
+  "The recall step returns about 30 entries on each turn, and most cover benefits the employee never asked about, such as pet insurance and tuition aid.",
+  "A dependent change the employee stated in yesterday's chat is not in the memory store yet, because the scheduled pipeline has not run since then.",
+  "An answer blends the dental plan terms recalled from an older entry about a previous employer with the terms of the employee's current plan.",
+  "Recalled entries fill about 6,000 tokens of the instructions on every turn, and answers drift as more unrelated facts pile in.",
+  "An entry about the employee's preferred clinic exists, but the recall query used the model's paraphrase and returned no matching entries."
+ ],
+ "source_explanation": "Under-retrieval shows up as a fact that exists, or should exist, but never reaches the context: a memory pipeline on its scheduled trigger only distills new sessions about once a day, and a full-text memory search built from a paraphrase can miss an entry that uses the user's own words.\n\nOver-retrieval shows the opposite signs: many unrelated or outdated entries in the context, growing token counts and answers that mix facts.\n\nIn practice: when users say the agent forgets, check whether the entry is in the store and whether the recall span returned it before changing limits or prompts.\n\nResources:\n• [Databricks Docs — Agent memory pipelines](https://docs.databricks.com/aws/en/agents/agent-memory/memory-pipelines)\n• [Databricks Docs — Tutorial: Add sessions and memory to an existing agent](https://docs.databricks.com/aws/en/agents/agent-memory/existing-agent-tutorial)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://docs.databricks.com/aws/en/agents/agent-memory/memory-pipelines",
+  "https://docs.databricks.com/aws/en/agents/agent-memory/existing-agent-tutorial"
+ ],
+ "stem_ja": "病院ネットワークの人事福利厚生アシスタントは、Lakebaseベースのエージェントセッションストアに会話を、同じくLakebaseベースのエージェントメモリストアに長期的な事実を保存します。メモリパイプラインは予定されたトリガーでセッションをメモリへ抽出し、アプリは各実行の前にメモリを検索して、一致した情報を指示に追加します。\n\n従業員から、伝えたことをアシスタントが「何度も忘れる」という苦情が出ています。コンテキストエンジニアは1週間分のMLflowトレースを確認し、関連する履歴が存在してもコンテキストに届かない取得不足と、情報が届きすぎる過剰取得を区別しています。\n\n取得不足を示す観察はどれですか？2つ選んでください。",
+ "options_ja": [
+  "想起処理は各ターンで約30件を返しますが、大半はペット保険や学費補助など、従業員が尋ねていない福利厚生の情報です。",
+  "従業員が昨日の会話で伝えた扶養家族の変更が、その後に予定されたパイプラインがまだ実行されていないため、メモリストアにありません。",
+  "以前の雇用主に関する古いメモリから取得した歯科保険の条件が、現在の保険の条件と回答内で混在しています。",
+  "各ターンで想起した情報が指示の約6,000トークンを占め、無関係な事実が増えるにつれて回答が本筋から外れます。",
+  "従業員が好む診療所のメモリは存在しますが、モデルが言い換えた表現を想起クエリに使ったため、一致する情報が返りませんでした。"
+ ],
+ "explanation_ja": "必要な情報が入力まで届かないのが取得不足です。昨日の情報はまだ抽出されておらず、診療所の情報は存在しても検索で漏れています。一方、無関係な情報の大量取得や古い保険との混在は過剰取得側の問題です。「保存前の遅延か、保存後の検索漏れか」も分けて確認しましょう。",
+ "distractors_ja": [
+  "無関係な情報が大量に届いているため、過剰取得です。",
+  "正解です。抽出の実行待ちにより、必要な履歴が有効なコンテキストまで届いていません。",
+  "古い不要な情報を取り込んで混ぜているため、過剰取得です。",
+  "関連しないメモリの蓄積による、過剰取得とコンテキストの圧迫です。",
+  "正解です。保存済みでも検索に一致せず、必要な情報が入力から欠落しています。"
+ ],
+ "validation": "提供されたMock Exam 2 問4。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

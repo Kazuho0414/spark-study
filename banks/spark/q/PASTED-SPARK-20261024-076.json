@@ -1,0 +1,46 @@
+{
+ "stem": "A data engineer is addressing complaints that a feature engineering job has been slowing down over time. After discussions with the data science team, it was agreed to replace the `percentile()` Spark function with `approx_percentile()` to trade some accuracy for improved performance.\n\nThe updated code is:\n\n```\nfeatures_df = raw_df \\\n.select(\n    F.approx_percentile(\n        \"price\",\n        percentage=[0.25, 0.5, 0.75],\n        accuracy=1000\n    ).alias(\"price_perc\")\n)\n```\n\nAlthough the change significantly improved runtime, the data scientists observed that the returned percentile values now deviate too much from the actual values.\n\nWhat modification should the data engineer make to resolve this issue?",
+ "options": [
+  "A.\nDecrease the first value in the `percentage` parameter to increase the accuracy of the percentile ranges.",
+  "B.\nDecrease the value of the `accuracy` parameter to reduce memory usage while improving accuracy.",
+  "C.\nIncrease the last value in the `percentage` parameter to increase the accuracy of the percentile ranges.",
+  "D.\nIncrease the value of the `accuracy` parameter to use more memory but improve the accuracy of the computed percentiles."
+ ],
+ "explanation_ja": "accuracyを上げるとメモリ使用量と引き換えに近似percentileの精度が向上する。",
+ "distractors_ja": [
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/api/sql/index.html#approx_percentile",
+ "source_explanation": "Correct Answer: D\n\nWhy the correct option is correct\n\nThe `approx_percentile()` function in Spark computes approximate percentiles using a probabilistic algorithm instead of calculating exact percentiles. This improves performance significantly for large datasets because Spark avoids expensive full data sorting.\n\nThe accuracy parameter controls the trade-off between memory usage and approximation error.\n\n- \nA higher accuracy value allows Spark to maintain a larger internal summary structure.\n\n- \nThis improves the precision of the estimated percentiles.\n\n- \nHowever, it also increases memory consumption.\n\nIn the scenario, the engineer set:\n\n`accuracy = 1000`\n\nIf the percentile values deviate too much from the actual values, the correct adjustment is to increase the accuracy parameter, which reduces approximation error and produces values closer to the real percentiles.\n\nRelevant documentation:\n[https://spark.apache.org/docs/latest/api/sql/index.html#approx_percentile](https://spark.apache.org/docs/latest/api/sql/index.html#approx_percentile)\n\nNeed-to-know foundational concept\n\nComputing exact percentiles requires sorting or heavy aggregation across the dataset, which can be expensive for large distributed datasets.\n\nSpark provides `approx_percentile()` to improve performance by using approximation algorithms with bounded error. The accuracy parameter controls the error bound:\n\n- \nHigher accuracy → more memory, better precision\n\n- \nLower accuracy → less memory, larger approximation error\n\nThus, tuning accuracy allows engineers to balance performance vs statistical precision.\n\nWhy the other options are not the best choice\n\nA.\nThe `percentage` parameter specifies which percentiles to compute (e.g., 25th, 50th, 75th percentile). Changing the first value does not affect the accuracy of the percentile estimation, only which percentile is calculated.\n\nB.\nDecreasing the accuracy value would reduce memory usage but worsen approximation error. This would make the percentile estimates less accurate, which is the opposite of the desired outcome.\n\nC.\nIncreasing the last value in the `percentage` parameter would only change which percentile is computed (for example, moving from the 75th percentile to a higher percentile). It does not affect the accuracy of the approximation algorithm.",
+ "source_option_explanations": [
+  "A.\nThe `percentage` parameter specifies which percentiles to compute (e.g., 25th, 50th, 75th percentile). Changing the first value does not affect the accuracy of the percentile estimation, only which percentile is calculated.",
+  "B.\nDecreasing the accuracy value would reduce memory usage but worsen approximation error. This would make the percentile estimates less accurate, which is the opposite of the desired outcome.",
+  "C.\nIncreasing the last value in the `percentage` parameter would only change which percentile is computed (for example, moving from the 75th percentile to a higher percentile). It does not affect the accuracy of the approximation algorithm.",
+  "Correct Answer: D\n\nWhy the correct option is correct\n\nThe `approx_percentile()` function in Spark computes approximate percentiles using a probabilistic algorithm instead of calculating exact percentiles. This improves performance significantly for large datasets because Spark avoids expensive full data sorting.\n\nThe accuracy parameter controls the trade-off between memory usage and approximation error.\n\n- \nA higher accuracy value allows Spark to maintain a larger internal summary structure.\n\n- \nThis improves the precision of the estimated percentiles.\n\n- \nHowever, it also increases memory consumption.\n\nIn the scenario, the engineer set:\n\n`accuracy = 1000`\n\nIf the percentile values deviate too much from the actual values, the correct adjustment is to increase the accuracy parameter, which reduces approximation error and produces values closer to the real percentiles."
+ ],
+ "references": [
+  "https://spark.apache.org/docs/latest/api/sql/index.html#approx_percentile"
+ ],
+ "images": [],
+ "revision": null,
+ "validation": "設問・全選択肢を静的確認。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "データエンジニアは、特徴量エンジニアリングのジョブが時間とともに遅くなっているという問題に対応しています。データサイエンスチームと相談し、精度を多少犠牲にして性能を改善するため、Sparkの`percentile()`関数を`approx_percentile()`に置き換えることに合意しました。\n\n更新後のコードは次のとおりです。\n\n```\nfeatures_df = raw_df \\\n.select(\n    F.approx_percentile(\n        \"price\",\n        percentage=[0.25, 0.5, 0.75],\n        accuracy=1000\n    ).alias(\"price_perc\")\n)\n```\n\nこの変更で実行時間は大幅に改善しましたが、返されるパーセンタイル値が実際の値から大きくずれすぎていることにデータサイエンティストが気付きました。\n\nこの問題を解決するには、データエンジニアは何を変更すべきですか？",
+  "options": [
+   "`percentage`パラメーターの最初の値を小さくし、パーセンタイル範囲の精度を上げる。",
+   "`accuracy`パラメーターの値を小さくし、メモリ使用量を減らしながら精度を改善する。",
+   "`percentage`パラメーターの最後の値を大きくし、パーセンタイル範囲の精度を上げる。",
+   "`accuracy`パラメーターの値を大きくし、メモリをより多く使う代わりに、算出されるパーセンタイルの精度を改善する。"
+  ],
+  "explanation": "求める分位点と近似精度は別の指定です。accuracyを大きくすると相対誤差の上限は小さくなりますが、メモリの使用量が増えます。",
+  "reasons": [
+   "求める位置が変わるだけで、近似精度は改善しません。",
+   "accuracyを下げると一般に精度は下がります。",
+   "別の分位点を計算することになり、精度の改善ではありません。",
+   "精度とメモリ使用量の適切なトレードオフです。"
+  ]
+ }
+}

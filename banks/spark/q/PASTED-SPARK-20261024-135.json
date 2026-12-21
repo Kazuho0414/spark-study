@@ -1,0 +1,71 @@
+{
+ "stem": "In classic PySpark, which abstraction is a distributed collection partitioned across the cluster and is returned when a developer accesses a DataFrame through its .rdd property?",
+ "options": [
+  "A.\nDelta Tables",
+  "B.\nRDDs",
+  "C.\nMultiprocessing",
+  "D.\nMultithreading",
+  "E.\nVectors"
+ ],
+ "explanation_ja": "BのRDD。classic PySparkのDataFrame.rddはRowを要素とするRDDを返す。DataFrame全体の並列実行がPython multiprocessingだけで実現するという意味ではない。Spark ConnectではRDD APIの可否が別なのでclassicを明示した。",
+ "distractors_ja": [
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/rdd-programming-guide.html#resilient-distributed-datasets-rdds",
+ "source_explanation": "Correct Answer: B\n\nRDDs\n\nWhy this option is correct\n\nParallel execution in Apache Spark fundamentally relies on RDDs (Resilient Distributed Datasets). Even when developers use higher-level APIs such as DataFrames or Datasets, Spark internally converts these operations into RDD-based execution plans. The data in an RDD is partitioned across the cluster, and Spark runs tasks in parallel on each partition across executor cores.\n\nThus, parallelism in Spark is enabled through distributed partitions of RDDs, which allow multiple tasks to process data simultaneously.\n\nOfficial documentation:\n[https://spark.apache.org/docs/latest/rdd-programming-guide.html#resilient-distributed-datasets-rdds](https://spark.apache.org/docs/latest/rdd-programming-guide.html#resilient-distributed-datasets-rdds)\n\nNeed-to-know foundational concept\n\nSpark achieves parallelism through data partitioning.\n\nExecution model:\n\nApplication\n→ Job\n→ Stage\n→ Tasks (parallel execution)\n\nEach task processes one partition of an RDD. Since DataFrames are built on top of Spark SQL and executed using the underlying RDD execution engine, they inherit this parallel processing capability.\n\nExample concept:\n\nIf a DataFrame has 200 partitions, Spark can run 200 tasks in parallel, depending on the number of executor cores available.\n\nWhy the other options are not the best choice\n\nA. Delta Tables\n\nDelta Tables provide ACID transactions, schema enforcement, and data versioning for Spark workloads. They improve reliability and data management but do not enable parallel execution.\n\nDocumentation:\n[https://docs.delta.io/latest/index.html](https://docs.delta.io/latest/index.html)\n\nC. Multiprocessing\n\nMultiprocessing refers to Python local parallelism. Spark uses its own distributed execution model, not Python multiprocessing, to achieve cluster-scale parallel processing.\n\nD. Multithreading\n\nMultithreading occurs within a single process. Spark parallelism is achieved through distributed tasks across executors, not by threads in the driver program.\n\nE. Vectors\n\nVectors are used in machine learning libraries such as Spark MLlib for representing numerical features. They have nothing to do with enabling distributed parallel computation.\n\nKey takeaway for the exam\n\nSpark parallel execution is driven by:\n\n• RDD partitions\n• tasks executed on executor cores\n• distributed computation across worker nodes\n\nEven though developers commonly use DataFrames and Spark SQL, the underlying distributed execution model is still powered by RDDs.",
+ "source_option_explanations": [
+  "A. Delta Tables\n\nDelta Tables provide ACID transactions, schema enforcement, and data versioning for Spark workloads. They improve reliability and data management but do not enable parallel execution.",
+  "Correct Answer: B\n\nRDDs\n\nWhy this option is correct\n\nParallel execution in Apache Spark fundamentally relies on RDDs (Resilient Distributed Datasets). Even when developers use higher-level APIs such as DataFrames or Datasets, Spark internally converts these operations into RDD-based execution plans. The data in an RDD is partitioned across the cluster, and Spark runs tasks in parallel on each partition across executor cores.\n\nThus, parallelism in Spark is enabled through distributed partitions of RDDs, which allow multiple tasks to process data simultaneously.",
+  "C. Multiprocessing\n\nMultiprocessing refers to Python local parallelism. Spark uses its own distributed execution model, not Python multiprocessing, to achieve cluster-scale parallel processing.",
+  "D. Multithreading\n\nMultithreading occurs within a single process. Spark parallelism is achieved through distributed tasks across executors, not by threads in the driver program.",
+  "E. Vectors\n\nVectors are used in machine learning libraries such as Spark MLlib for representing numerical features. They have nothing to do with enabling distributed parallel computation."
+ ],
+ "references": [
+  "https://spark.apache.org/docs/latest/rdd-programming-guide.html#resilient-distributed-datasets-rdds",
+  "https://docs.delta.io/latest/index.html",
+  "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.rdd.html"
+ ],
+ "images": [],
+ "revision": {
+  "id": "20261025-preserve147-r1",
+  "reason": "DataFrameの並列性を単にRDDだけで説明する曖昧さを、classic SparkのDataFrame.rddが公開する分散collectionの種類を問う形で具体化。選択肢は保持。",
+  "sources": [
+   "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.rdd.html"
+  ],
+  "original_stem": "Which of the following enables parallel execution when working with Spark DataFrames?",
+  "original_options": [
+   "A.\nDelta Tables",
+   "B.\nRDDs",
+   "C.\nMultiprocessing",
+   "D.\nMultithreading",
+   "E.\nVectors"
+  ],
+  "original_correct": [
+   "B"
+  ],
+  "previous_revision": null
+ },
+ "validation": "設問・全選択肢を静的確認。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "従来型のPySparkで、クラスター全体にパーティション分割された分散コレクションであり、DataFrameの.rddプロパティにアクセスすると返される抽象化はどれですか？",
+  "options": [
+   "Deltaテーブル。",
+   "RDD。",
+   "マルチプロセッシング。",
+   "マルチスレッディング。",
+   "ベクトル。"
+  ],
+  "explanation": "classic PySparkのDataFrame.rddは、各行をRowとして扱うRDDを返します。Pythonのマルチプロセス機能そのものを指すのではありません。",
+  "reasons": [
+   "テーブルの保存形式・管理の仕組みであり、.rddの戻り値ではありません。",
+   "分散した不変コレクションで、ここではRowのRDDです。",
+   "Pythonのプロセス並列化APIであり、Sparkの分散コレクションではありません。",
+   "スレッド並列化の仕組みで、.rddの戻り値ではありません。",
+   "機械学習などで使う値の表現であり、対象の分散コレクション名ではありません。"
+  ]
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "stem": "A large enterprise operates hundreds of near-real-time pipelines that concurrently update many high-volume Delta tables. Compute is appropriately sized, but load testing shows that requests to a shared cloud object-storage resource are being throttled by the cloud provider’s request-rate limits.\n\nWhich architecture most directly addresses this bottleneck?",
+ "options": [
+  "A. Use legacy High Concurrency compute so that optimized storage connections can increase the cloud provider’s request quota.",
+  "B. Partition ingestion tables into very small time intervals so that the pipelines generate more files concurrently.",
+  "C. Store the Delta tables on SSD volumes attached to the compute instances instead of using cloud object storage.",
+  "D. Distribute the highest-throughput Delta tables across independent cloud object-storage resources or request-limit domains, such as separate storage accounts or buckets where appropriate.",
+  "E. Place every table in one schema so that the catalog metadata service can load-balance storage requests."
+ ],
+ "stem_ja": "大企業が、準リアルタイムのパイプラインを数百本運用し、多数の大容量Deltaテーブルを同時に更新しています。コンピュートは適切な規模ですが、負荷テストにより、共有するクラウドオブジェクトストレージへのリクエストが、クラウドプロバイダーのリクエストレート上限で制限されていることが分かりました。\n\nこのボトルネックを最も直接的に解消するアーキテクチャはどれですか。",
+ "options_ja": [
+  "旧式のHigh Concurrencyコンピュートを使用し、最適化されたストレージ接続でクラウドプロバイダーのリクエスト上限を増やす。",
+  "取り込み先テーブルを非常に短い時間間隔でパーティション分割し、パイプラインが同時に生成するファイル数を増やす。",
+  "クラウドオブジェクトストレージの代わりに、コンピュートインスタンスに接続されたSSDボリュームへDeltaテーブルを保存する。",
+  "最も高いスループットを必要とするDeltaテーブルを、独立したクラウドストレージ資源またはリクエスト上限の単位へ分散する。適切な場合は、別のストレージアカウントやバケットを使う。",
+  "すべてのテーブルを1つのスキーマに置き、カタログのメタデータサービスでストレージリクエストを負荷分散する。"
+ ],
+ "explanation_ja": "原因はSparkの計算能力ではなく、共有ストレージへのリクエスト集中です。上限が独立する単位へ高負荷テーブルを分散すれば、同じ制限への集中を減らせます。クラウドごとに上限の単位が異なるため、「バケットを増やせば常に解決」と覚えず、制限の境界を分けると理解します。",
+ "distractors_ja": [
+  "コンピュートのモード変更では、プロバイダー側のリクエスト上限は増えません。",
+  "小さなファイルを増やすと、むしろストレージAPIへの要求を増やします。",
+  "ローカルSSDは、共有・永続的なDelta保存先の代わりにはなりません。",
+  "ボトルネックとなっているリクエスト上限への集中を直接緩和します。",
+  "カタログ上の分類を変えても、ストレージのレート制限は分散されません。"
+ ],
+ "source_url": "https://www.databricks.com/sites/default/files/2026-07/databricks-certified-data-engineer-professional-exam-guide-july-3-2026.pdf",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-07/databricks-certified-data-engineer-professional-exam-guide-july-3-2026.pdf",
+  "https://docs.databricks.com/aws/en/sql/user/queries/performance-insights",
+  "https://docs.databricks.com/aws/en/compute/configure",
+  "https://docs.databricks.com/aws/en/files/write-data"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

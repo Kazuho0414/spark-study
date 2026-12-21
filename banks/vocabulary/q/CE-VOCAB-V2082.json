@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nrelevancetoquery",
+ "stem_ja": "「relevancetoquery」の意味として最も適切なものを選んでください。",
+ "options": [
+  "内容が質問や検索要求に関連しているかの評価",
+  "回答が取得した根拠に裏付けられているかの評価",
+  "検索候補を再順位付けする・リランカー",
+  "取得した根拠が質問に答えるのに十分かの評価"
+ ],
+ "options_ja": [
+  "内容が質問や検索要求に関連しているかの評価",
+  "回答が取得した根拠に裏付けられているかの評価",
+  "検索候補を再順位付けする・リランカー",
+  "取得した根拠が質問に答えるのに十分かの評価"
+ ],
+ "explanation_ja": "relevancetoquery ＝ 内容が質問や検索要求に関連しているかの評価。",
+ "distractors_ja": [
+  "正解。relevancetoquery は「内容が質問や検索要求に関連しているかの評価」です。",
+  "これは retrievalgroundedness の意味です。relevancetoquery は「内容が質問や検索要求に関連しているかの評価」です。",
+  "これは reranker の意味です。relevancetoquery は「内容が質問や検索要求に関連しているかの評価」です。",
+  "これは retrievalsufficiency の意味です。relevancetoquery は「内容が質問や検索要求に関連しているかの評価」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

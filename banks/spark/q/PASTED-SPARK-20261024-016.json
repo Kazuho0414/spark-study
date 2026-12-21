@@ -1,0 +1,46 @@
+{
+ "stem": "How does the Directed Acyclic Graph (DAG) represent the execution hierarchy in Apache Spark?",
+ "options": [
+  "A. It represents the execution of multiple jobs, where each job operates independently without stages or tasks.",
+  "B. It models the execution of a job as a sequence of dependent stages, where each stage is divided into multiple parallel tasks.",
+  "C. It represents Spark tasks as separate jobs, with each job consisting of multiple applications.",
+  "D. It represents only the final tasks in execution without considering stages or jobs."
+ ],
+ "explanation_ja": "jobはstageに分かれ、stage内で各partitionのtaskを並列実行する。",
+ "distractors_ja": [
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/cluster-overview.html",
+ "source_explanation": "Correct Answer: B. It models the execution of a job as a sequence of dependent stages, where each stage is divided into multiple parallel tasks.\n\nExplanation:\n\nIn Apache Spark, the Directed Acyclic Graph (DAG) represents the logical execution plan of a Spark application. It captures the sequence of transformations and the dependencies between them. When an action is triggered, Spark uses the DAG to determine how the job should be executed.\n\nThe execution hierarchy in Spark follows this structure:\n\n- \nApplication\n\n- \nJob\n\n- \nStage\n\n- \nTask\n\nExecution flow:\n\n- \nWhen an action (such as `collect()`, `count()`, or writing data) is triggered, Spark creates a job.\n\n- \nThe DAG scheduler analyzes transformation dependencies and splits the job into stages.\n\n- \nEach stage contains multiple tasks, which are executed in parallel across cluster executors.\n\nStages are determined primarily by shuffle boundaries:\n\n- \nNarrow transformations remain in the same stage.\n\n- \nWide transformations (such as `groupBy`, `join`, `reduceByKey`) create a new stage due to shuffle.\n\nExample hierarchy:\n\n```\nJob\n ├── Stage 1\n │    ├── Task 1\n │    ├── Task 2\n │    └── Task 3\n └── Stage 2\n      ├── Task 1\n      ├── Task 2\n      └── Task 3\n```\n\nThis structure allows Spark to efficiently schedule tasks and execute them in parallel across the cluster.\n\nOfficial documentation:\n[https://spark.apache.org/docs/latest/cluster-overview.html](https://spark.apache.org/docs/latest/cluster-overview.html)\n\nWhy the other options are not the best choice:\n\nA. It represents the execution of multiple jobs, where each job operates independently without stages or tasks.\nThis is incorrect because Spark jobs are internally divided into stages and tasks based on transformation dependencies.\n\nC. It represents Spark tasks as separate jobs, with each job consisting of multiple applications.\nThis reverses the hierarchy. In Spark, applications contain jobs, and jobs contain stages and tasks.\n\nD. It represents only the final tasks in execution without considering stages or jobs.\nThe DAG describes the entire execution plan, including transformations, stage boundaries, and task parallelism, not just the final tasks.\n\nNeed-to-know foundational concept:\n\nSpark’s DAG scheduler determines how transformations are executed by analyzing data dependencies. It groups transformations into stages separated by shuffle operations and schedules tasks within those stages to run in parallel across executors.",
+ "source_option_explanations": [
+  "A. It represents the execution of multiple jobs, where each job operates independently without stages or tasks.\nThis is incorrect because Spark jobs are internally divided into stages and tasks based on transformation dependencies.",
+  "Correct Answer: B. It models the execution of a job as a sequence of dependent stages, where each stage is divided into multiple parallel tasks.\n\nExplanation:\n\nIn Apache Spark, the Directed Acyclic Graph (DAG) represents the logical execution plan of a Spark application. It captures the sequence of transformations and the dependencies between them. When an action is triggered, Spark uses the DAG to determine how the job should be executed.\n\nThe execution hierarchy in Spark follows this structure:\n\n- \nApplication\n\n- \nJob\n\n- \nStage\n\n- \nTask\n\nExecution flow:\n\n- \nWhen an action (such as `collect()`, `count()`, or writing data) is triggered, Spark creates a job.\n\n- \nThe DAG scheduler analyzes transformation dependencies and splits the job into stages.\n\n- \nEach stage contains multiple tasks, which are executed in parallel across cluster executors.\n\nStages are determined primarily by shuffle boundaries:\n\n- \nNarrow transformations remain in the same stage.\n\n- \nWide transformations (such as `groupBy`, `join`, `reduceByKey`) create a new stage due to shuffle.",
+  "C. It represents Spark tasks as separate jobs, with each job consisting of multiple applications.\nThis reverses the hierarchy. In Spark, applications contain jobs, and jobs contain stages and tasks.",
+  "D. It represents only the final tasks in execution without considering stages or jobs.\nThe DAG describes the entire execution plan, including transformations, stage boundaries, and task parallelism, not just the final tasks."
+ ],
+ "references": [
+  "https://spark.apache.org/docs/latest/cluster-overview.html"
+ ],
+ "images": [],
+ "revision": null,
+ "validation": "設問・全選択肢を静的確認。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "Apache Sparkで、有向非巡回グラフ（DAG）は実行の階層をどのように表しますか。",
+  "options": [
+   "複数ジョブの実行を表し、各ジョブはステージもタスクも持たず、独立して動作する。",
+   "1つのジョブを依存関係のあるステージの流れとして表し、各ステージを複数の並列タスクへ分割する。",
+   "Sparkのタスクを個別のジョブとして表し、各ジョブは複数のアプリケーションから構成される。",
+   "ステージやジョブは考慮せず、実行の最後のタスクだけを表す。"
+  ],
+  "explanation": "実行の基本階層はapplication → job → stage → taskです。shuffleなどがstageの境界となり、各stageではパーティションごとのtaskを実行します。",
+  "reasons": [
+   "jobの内部もstage・taskに分解されます。",
+   "依存関係と、stage内の並列実行の両方を説明しています。",
+   "階層の大小関係が逆です。",
+   "最終taskだけでは、実行の依存関係を表せません。"
+  ]
+ }
+}

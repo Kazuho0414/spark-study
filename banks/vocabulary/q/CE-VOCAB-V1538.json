@@ -1,0 +1,26 @@
+{
+ "stem": "この語彙は何か？\nsingle-turn",
+ "stem_ja": "「single-turn」の意味として最も適切なものを選んでください。",
+ "options": [
+  "長期の・複数セッションをまたぐ",
+  "短期の・同じスレッド内で使う",
+  "セッションごとの・1セッション当たり",
+  "1回の対話ターンだけの"
+ ],
+ "options_ja": [
+  "長期の・複数セッションをまたぐ",
+  "短期の・同じスレッド内で使う",
+  "セッションごとの・1セッション当たり",
+  "1回の対話ターンだけの"
+ ],
+ "explanation_ja": "single-turn ＝ 1回の対話ターンだけの。\n対象範囲・期間・処理時機・比較の条件を取り違えない。",
+ "distractors_ja": [
+  "これは long-term の意味です。single-turn は「1回の対話ターンだけの」です。",
+  "これは short-term の意味です。single-turn は「1回の対話ターンだけの」です。",
+  "これは per-session の意味です。single-turn は「1回の対話ターンだけの」です。",
+  "正解。single-turn は「1回の対話ターンだけの」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "retired": true
+}

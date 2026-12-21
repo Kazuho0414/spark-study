@@ -1,0 +1,46 @@
+{
+ "stem": "An application must extract the first and last labels from a nonempty array without exploding it into rows. A developer writes:\n\n```python\ndf = spark.createDataFrame([([\"red\", \"blue\", \"green\"],)], \"labels ARRAY<STRING>\")\nresult = df.select(\n    F.element_at(\"labels\", 1).alias(\"first\"),\n    F.element_at(\"labels\", -1).alias(\"last\")\n)\n```\n\nAssume Spark 3.5.6 and that `F` is `pyspark.sql.functions`. What values will the single output row contain in `(first, last)`?",
+ "options": [
+  "The query fails because element_at does not allow negative array indexes.",
+  "(\"red\", NULL)",
+  "(\"blue\", \"green\")",
+  "(\"red\", \"green\")"
+ ],
+ "stem_ja": "An application must extract the first and last labels from a nonempty array without exploding it into rows. A developer writes:\n\n```python\ndf = spark.createDataFrame([([\"red\", \"blue\", \"green\"],)], \"labels ARRAY<STRING>\")\nresult = df.select(\n    F.element_at(\"labels\", 1).alias(\"first\"),\n    F.element_at(\"labels\", -1).alias(\"last\")\n)\n```\n\nAssume Spark 3.5.6 and that `F` is `pyspark.sql.functions`. What values will the single output row contain in `(first, last)`?",
+ "options_ja": [
+  "The query fails because element_at does not allow negative array indexes.",
+  "(\"red\", NULL)",
+  "(\"blue\", \"green\")",
+  "(\"red\", \"green\")"
+ ],
+ "explanation_ja": "element_atの配列添字は1始まりで、負数は末尾から数える。1はred、-1はgreen。0始まりのgetItemなどとは異なる。",
+ "distractors_ja": [
+  "負の添字は正式にサポートされる。",
+  "-1は有効な添字でNULLにならない。",
+  "1を0始まりの添字として解釈している。",
+  "正答。1が先頭、-1が末尾。"
+ ],
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.functions.element_at.html"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.functions.element_at.html",
+ "validation": "公式文書と選択肢の整合性を確認。実行未検証。",
+ "revision": null,
+ "images": [],
+ "feedback_ja": {
+  "stem": "アプリケーションは、空でない配列から、行へ展開することなく最初と最後のラベルを取り出す必要があります。開発者は次のコードを書きます。\n\n```python\ndf = spark.createDataFrame([([\"red\", \"blue\", \"green\"],)], \"labels ARRAY<STRING>\")\nresult = df.select(\n    F.element_at(\"labels\", 1).alias(\"first\"),\n    F.element_at(\"labels\", -1).alias(\"last\")\n)\n```\n\nSpark 3.5.6を使用し、Fはpyspark.sql.functionsとします。1行だけの出力の(first, last)には、どの値が入りますか？",
+  "options": [
+   "element_atは負の配列インデックスを許可しないため、クエリは失敗する。",
+   "(\"red\", NULL)",
+   "(\"blue\", \"green\")",
+   "(\"red\", \"green\")"
+  ],
+  "explanation": "element_atの配列添字は1始まりで、負数は末尾から数えます。1はred、-1はgreenです。0始まりの添字を使う別APIと区別します。",
+  "reasons": [
+   "負の添字は正式にサポートされる。",
+   "-1は有効な添字でNULLにならない。",
+   "1を0始まりの添字として解釈している。",
+   "1が先頭、-1が末尾。"
+  ]
+ }
+}

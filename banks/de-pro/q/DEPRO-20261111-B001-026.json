@@ -1,0 +1,36 @@
+{
+ "stem": "A development team creates `SHALLOW CLONE` copies of production Delta tables registered in the legacy Hive metastore. Both the source tables and development clones undergo independent Type 1 SCD updates.\n\nSeveral weeks later, `VACUUM` is executed on the source tables. The development clones subsequently fail with missing-file errors.\n\nWhy are the shallow clones no longer readable?",
+ "options": [
+  "A. Type 1 SCD updates modify shared Parquet files in place, making shallow clones inconsistent.",
+  "B. Every `VACUUM` operation automatically invalidates all shallow clones of the source table.",
+  "C. A shallow clone is automatically deleted seven days after its creation.",
+  "D. The clone metadata still references source data files that `VACUUM` permanently removed.",
+  "E. `VACUUM` compacted the source files without updating the clone; running `REFRESH TABLE` will synchronize them."
+ ],
+ "stem_ja": "開発チームが、レガシーHiveメタストアに登録された本番Deltaテーブルから、`SHALLOW CLONE`で開発用コピーを作成しました。ソーステーブルと開発用クローンでは、それぞれ独立してSCDタイプ1の更新を実行しています。\n\n数週間後、ソーステーブルへ`VACUUM`を実行すると、開発用クローンでファイル欠落エラーが発生しました。\n\nシャロークローンが読み取れなくなった理由はどれですか。",
+ "options_ja": [
+  "タイプ1の更新が共有Parquetファイルを直接変更し、シャロークローンの整合性が失われた。",
+  "VACUUMは実行するたびに、ソースのすべてのシャロークローンを自動的に無効化する。",
+  "シャロークローンは作成から7日後に自動的に削除される。",
+  "クローンのメタデータが、VACUUMによって完全に削除されたソースデータファイルを引き続き参照している。",
+  "VACUUMがクローンを更新せずにソースファイルを圧縮・統合した。REFRESH TABLEで同期すれば解決する。"
+ ],
+ "explanation_ja": "シャロークローンはメタデータを複製し、データ本体はソースのファイルを参照します。レガシーHiveメタストアでは、クローンが必要とする古いファイルでも、ソース側のVACUUMで削除され得ます。「shallowは参照、deepはデータもコピー」と区別します。Unity Catalogの保護動作とは条件を分けます。",
+ "distractors_ja": [
+  "Deltaの更新は通常ファイルを書き直すもので、既存Parquetをその場で編集しません。",
+  "毎回必ず無効化するのではなく、参照中のファイルが削除された場合に問題になります。",
+  "クローン自体に、作成7日後の自動削除という仕様はありません。",
+  "データを独立コピーしていないため、参照先ファイルの削除が読み取り失敗につながります。",
+  "VACUUMは圧縮・統合ではなく不要ファイルの削除で、REFRESHでは復元できません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/lakehouse/acid",
+ "references": [
+  "https://docs.databricks.com/aws/en/lakehouse/acid",
+  "https://docs.databricks.com/aws/en/tables/operations/clone-unity-catalog",
+  "https://docs.databricks.com/aws/en/delta/vacuum",
+  "https://docs.databricks.com/aws/en/tables/operations/clone",
+  "https://docs.delta.io/delta-utility/"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

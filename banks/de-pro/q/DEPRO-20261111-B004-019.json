@@ -1,0 +1,32 @@
+{
+ "stem": "When Python processes an `import` statement, which variable contains the list of directories that the interpreter searches for the requested module?",
+ "options": [
+  "A. `importlib.resource_path`",
+  "B. `sys.path`",
+  "C. `os.path`",
+  "D. `pypi.path`"
+ ],
+ "stem_ja": "Pythonがimport文を処理するとき、要求されたモジュールを探すディレクトリーのリストを持つ変数はどれですか。",
+ "options_ja": [
+  "`importlib.resource_path`",
+  "`sys.path`",
+  "`os.path`",
+  "`pypi.path`"
+ ],
+ "explanation_ja": "モジュール探索のディレクトリー一覧はsys.pathです。os.pathはパス文字列を操作する機能で、探索先のリストではありません。パッケージ配布元のPyPIとも別です。「importの探索先はsys.path」と対応させます。",
+ "distractors_ja": [
+  "要求された探索ディレクトリー一覧を表す標準変数ではありません。",
+  "Pythonのモジュール探索先を列挙するリストです。",
+  "パス結合や存在確認等のパス操作用で、import検索先の一覧ではありません。",
+  "PyPIはパッケージ配布の仕組みで、この名前の標準探索変数はありません。"
+ ],
+ "source_url": "https://docs.python.org/3/library/sys.html#sys.path",
+ "references": [
+  "https://docs.python.org/3/library/sys.html#sys.path",
+  "https://docs.python.org/3/reference/import.html",
+  "https://docs.python.org/3/tutorial/modules.html#the-module-search-path",
+  "https://docs.databricks.com/aws/en/files/workspace-modules"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

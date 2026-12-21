@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nconstrain",
+ "stem_ja": "「constrain」の意味として最も適切なものを選んでください。",
+ "options": [
+  "制約する・制約条件",
+  "契約に関する専門領域",
+  "会話・対話・会話に関する",
+  "含む・格納する"
+ ],
+ "options_ja": [
+  "制約する・制約条件",
+  "契約に関する専門領域",
+  "会話・対話・会話に関する",
+  "含む・格納する"
+ ],
+ "explanation_ja": "constrain ＝ 制約する・制約条件。\n対象が全部・片方・1つだけか、条件を満たす範囲を確認する。",
+ "distractors_ja": [
+  "正解。constrain は「制約する・制約条件」です。",
+  "これは contract-domain の意味です。constrain は「制約する・制約条件」です。",
+  "これは conversation の意味です。constrain は「制約する・制約条件」です。",
+  "これは contain の意味です。constrain は「制約する・制約条件」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

@@ -1,0 +1,46 @@
+{
+ "stem": "An orders DataFrame has a struct column named `shipping` with fields `city` and `postal_code`. Every input struct is non-NULL. A correction should replace only the postal code and preserve each row's existing city. The developer runs:\n\n```python\nresult = orders.withColumn(\n    \"shipping\",\n    F.col(\"shipping\").withField(\"postal_code\", F.lit(\"104-0001\"))\n)\n```\n\nFor an input shipping value `{city: \"Tokyo\", postal_code: \"OLD\"}`, which output structure is correct in Spark 3.5.6?",
+ "options": [
+  "shipping becomes {city: NULL, postal_code: \"104-0001\"}.",
+  "A top-level postal_code column is added while shipping remains unchanged.",
+  "shipping becomes {city: \"Tokyo\", postal_code: \"104-0001\"}.",
+  "shipping becomes the string \"104-0001\" and city is removed."
+ ],
+ "stem_ja": "An orders DataFrame has a struct column named `shipping` with fields `city` and `postal_code`. Every input struct is non-NULL. A correction should replace only the postal code and preserve each row's existing city. The developer runs:\n\n```python\nresult = orders.withColumn(\n    \"shipping\",\n    F.col(\"shipping\").withField(\"postal_code\", F.lit(\"104-0001\"))\n)\n```\n\nFor an input shipping value `{city: \"Tokyo\", postal_code: \"OLD\"}`, which output structure is correct in Spark 3.5.6?",
+ "options_ja": [
+  "shipping becomes {city: NULL, postal_code: \"104-0001\"}.",
+  "A top-level postal_code column is added while shipping remains unchanged.",
+  "shipping becomes {city: \"Tokyo\", postal_code: \"104-0001\"}.",
+  "shipping becomes the string \"104-0001\" and city is removed."
+ ],
+ "explanation_ja": "Column.withFieldはstruct型の指定フィールドを追加または置換し、他フィールドを保持する。withColumnでshipping全体にその更新済みstructを代入している。NULL structの挙動を問わないよう前提を固定した。",
+ "distractors_ja": [
+  "cityをNULLへ変える式は存在しない。",
+  "代入先はトップレベルのpostal_codeではなくshipping。",
+  "正答。postal_codeだけ置換しcityは保持。",
+  "withFieldの戻り値は更新されたstructで、単なる文字列ではない。"
+ ],
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.Column.withField.html"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.Column.withField.html",
+ "validation": "公式文書と選択肢の整合性を確認。実行未検証。",
+ "revision": null,
+ "images": [],
+ "feedback_ja": {
+  "stem": "orders DataFrameには、cityとpostal_codeというフィールドを持つstruct列shippingがあります。入力のstructはすべて非NULLです。各行の既存のcityを維持し、郵便番号だけを修正する必要があります。開発者は次のコードを実行します。\n\n```python\nresult = orders.withColumn(\n    \"shipping\",\n    F.col(\"shipping\").withField(\"postal_code\", F.lit(\"104-0001\"))\n)\n```\n\n入力のshippingが{city: \"Tokyo\", postal_code: \"OLD\"}の場合、Spark 3.5.6での正しい出力構造はどれですか？",
+  "options": [
+   "shippingは{city: NULL, postal_code: \"104-0001\"}になる。",
+   "最上位にpostal_code列が追加され、shippingは変更されない。",
+   "shippingは{city: \"Tokyo\", postal_code: \"104-0001\"}になる。",
+   "shippingは文字列\"104-0001\"になり、cityは削除される。"
+  ],
+  "explanation": "withFieldは構造体内の指定フィールドを追加・置換し、他のフィールドを残します。更新した構造体でshippingを置き換えるため、cityはTokyoのままです。",
+  "reasons": [
+   "cityをNULLへ変える式は存在しない。",
+   "代入先はトップレベルのpostal_codeではなくshipping。",
+   "postal_codeだけ置換しcityは保持。",
+   "withFieldの戻り値は更新されたstructで、単なる文字列ではない。"
+  ]
+ }
+}

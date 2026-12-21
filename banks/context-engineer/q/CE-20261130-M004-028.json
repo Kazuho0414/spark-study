@@ -1,0 +1,31 @@
+{
+ "stem": "An asset manager's portfolio agent must get a fund's five largest holdings and then pass each one to `check_concentration(ticker STRING, weight DOUBLE)`, one call per holding.\n\nTwo Unity Catalog functions take the same `fund_id STRING` input: `top_holdings_summary` returns a STRING, a formatted paragraph written for client letters, and `top_holdings` is a table function returning `ticker STRING, weight DOUBLE` rows.\n\nWhich choice and reason fit?",
+ "options": [
+  "top_holdings_summary, because its paragraph already names each holding and the model can read the weights out of the text",
+  "top_holdings, because its rows hold each ticker and weight as typed fields that map straight onto the next tool's inputs",
+  "top_holdings_summary, because a single string result uses fewer tokens than a table and keeps the context small",
+  "Either function, because both take the same fund_id input, so input compatibility alone shows that both fit"
+ ],
+ "source_explanation": "Input and output compatibility means a tool's result must be usable by the step that follows, not only that the agent can call it.\n\nA formatted paragraph is fine for a human reader, but here every holding must become a ticker and weight argument to another tool, so typed columns from a table function map across directly while prose would have to be parsed by the model. Unity Catalog SQL functions can be scalar, returning one value, or table functions declared with RETURNS TABLE.\n\nIn practice: when an agent chains tools, choose the function whose output columns match the next tool's parameters.\n\nResources:\n• [Databricks Docs — CREATE FUNCTION (SQL, Python, Scala, and Java)](https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-ddl-create-sql-function)\n• [Databricks Docs — Create agent tools using Unity Catalog functions](https://docs.databricks.com/aws/en/agents/custom-agents/create-custom-tool)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-ddl-create-sql-function",
+  "https://docs.databricks.com/aws/en/agents/custom-agents/create-custom-tool"
+ ],
+ "stem_ja": "ある資産運用会社のポートフォリオエージェントは、ファンドの保有比率上位五銘柄を取得し、各銘柄を `check_concentration(ticker STRING, weight DOUBLE)` に一件ずつ渡す必要がある。\n\n二つのUnity Catalog関数は同じ `fund_id STRING` を入力として受け取る。`top_holdings_summary` は顧客向け文書用の整形済み段落をSTRINGとして返し、`top_holdings` は `ticker STRING, weight DOUBLE` の行を返すテーブル関数である。\n\n適切な選択と理由はどれか？",
+ "options_ja": [
+  "top_holdings_summary。段落に各保有銘柄が既に書かれており、モデルが文章から保有比率を読み取れるためである。",
+  "top_holdings。各行が銘柄コードと保有比率を型付きフィールドとして持ち、次のツールの入力へそのまま対応付けられるためである。",
+  "top_holdings_summary。一つの文字列はテーブルよりトークン数が少なく、コンテキストを小さくできるためである。",
+  "どちらでもよい。同じfund_idを受け取るので、入力の互換性だけで両方が適切だと判断できるためである。"
+ ],
+ "explanation_ja": "連続するツールは、前の出力が次の入力へどう渡るかで選ぶ。tickerとweightが型付きの行なら、文章から数値を抜き出す解釈を挟まず、check_concentrationへ対応付けられる。同じ入力を取る関数でも、戻り値が異なれば後続処理への適合性は違う。人向けの文章と機械向けの構造化結果を区別する。",
+ "distractors_ja": [
+  "文章からの抽出は可能でも、型付きフィールドに比べ余分な解釈と誤りが生じやすい。",
+  "正解。後続ツールの引数と戻り値のフィールドが直接対応する。",
+  "文章が必ず短いとは限らず、型の対応という重要条件も満たしにくい。",
+  "入力だけでなく、出力と次の入力の互換性を確認する必要がある。"
+ ],
+ "validation": "提供されたMock Exam 4 問28。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

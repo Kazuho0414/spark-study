@@ -1,0 +1,29 @@
+{
+ "stem": "An analyst wants to combine two complementary data sources into a comprehensive dataset that their team can reuse across multiple projects. Which term best describes this work?",
+ "options": [
+  "Last-mile ETL",
+  "Ad hoc improvements",
+  "Data testing",
+  "Data blending"
+ ],
+ "source_explanation": "Correct Answer\n\nD. Data blending\n\nExam Reasoning Explanation\n\nData blending is the best term among the choices for bringing complementary sources together to provide a fuller view. The current Databricks exam guide describes the related task of creating unified datasets from multiple sources. [databricks.com](https://www.databricks.com/sites/default/files/2025-10/databricks-certified-data-analyst-associate-oct-2025.pdf)\n\nKey Exam Clues\n\nThe analyst is combining two sources, and the result is intended for ongoing use across projects.\n\nWhy This Is Correct\n\nThe combined dataset makes information from both sources available for the team’s future analyses. The exact implementation could vary; Databricks documents merging multiple inputs into a unified target as one data-pipeline pattern. [Databricks on AWS](https://docs.databricks.com/aws/en/data-engineering/fan-in-fan-out)\n\nWhy the Other Options Are Not the Best Fit\n\n- A. Last-mile ETL: Refers to downstream transformation for an analytical use case. The emphasis here is combining complementary sources into a reusable dataset. Databricks discusses last-mile ETL as work that analysts can move into production data engineering code. [Databricks on AWS](https://docs.databricks.com/aws/en/lakehouse/collaboration)\n\n- B. Ad hoc improvements: Suggests one-off changes rather than a dataset maintained for repeated use.\n\n- C. Data testing: Checks data or transformations; it does not describe combining the sources.\n\nExam Trap\n\nAn analyst might use ETL steps to perform the work, but the question asks for the term that describes the combination of sources.\n\nFoundation Concept\n\nCombining complementary data can give downstream users a more complete dataset than either source provides alone. Databricks’ current exam guide includes creating unified datasets from multiple sources. [databricks.com](https://www.databricks.com/sites/default/files/2025-10/databricks-certified-data-analyst-associate-oct-2025.pdf)\n\nReal-World Connection\n\nA team might combine customer-account data with product-usage data so several projects can analyze both business and usage information together.\n\nMemory Hook\n\nComplementary sources + combined view = data blending.\n\n30-Second Exam Takeaway\n\nChoose D. The defining clue is combining multiple sources for broader, reusable analysis.\n\nOfficial References\n\n[Databricks — Certified Data Analyst Associate Exam Guide](https://www.databricks.com/sites/default/files/2025-10/databricks-certified-data-analyst-associate-oct-2025.pdf)\nSupports: The current objective concerning unified datasets created from multiple sources.\n\n[Databricks — Fan-in and fan-out architecture in Lakeflow pipelines](https://docs.databricks.com/aws/en/data-engineering/fan-in-fan-out)\nSupports: An implementation pattern that merges multiple sources into a unified target.\n\n[Databricks — Data discovery and collaboration in the lakehouse](https://docs.databricks.com/aws/en/lakehouse/collaboration)\nSupports: The distinction between shared curated datasets and analysts’ last-mile ETL work.",
+ "source_option_explanations": [
+  "A. Last-mile ETL: Refers to downstream transformation for an analytical use case. The emphasis here is combining complementary sources into a reusable dataset. Databricks discusses last-mile ETL as work that analysts can move into production data engineering code. [Databricks on AWS](https://docs.databricks.com/aws/en/lakehouse/collaboration)",
+  "B. Ad hoc improvements: Suggests one-off changes rather than a dataset maintained for repeated use.",
+  "C. Data testing: Checks data or transformations; it does not describe combining the sources.",
+  "Correct Answer\n\nD. Data blending\n\nExam Reasoning Explanation\n\nData blending is the best term among the choices for bringing complementary sources together to provide a fuller view. The current Databricks exam guide describes the related task of creating unified datasets from multiple sources. [databricks.com](https://www.databricks.com/sites/default/files/2025-10/databricks-certified-data-analyst-associate-oct-2025.pdf)\n\nKey Exam Clues\n\nThe analyst is combining two sources, and the result is intended for ongoing use across projects.\n\nWhy This Is Correct\n\nThe combined dataset makes information from both sources available for the team’s future analyses. The exact implementation could vary; Databricks documents merging multiple inputs into a unified target as one data-pipeline pattern. [Databricks on AWS](https://docs.databricks.com/aws/en/data-engineering/fan-in-fan-out)"
+ ],
+ "references": [
+  "https://docs.databricks.com/aws/en/data-engineering/fan-in-fan-out",
+  "https://docs.databricks.com/aws/en/lakehouse/collaboration"
+ ],
+ "source_url": "https://www.udemy.com/course/databricks-certified-data-analyst-associate-practice-tests-z/",
+ "explanation_ja": "回答後の英語原文解説を参照してください。",
+ "distractors_ja": [
+  "原文解説を参照してください。",
+  "原文解説を参照してください。",
+  "原文解説を参照してください。",
+  "原文解説を参照してください。"
+ ],
+ "validation": "添付の英語原文と正答キーを保持。日本語の全文訳は未収録。原資料に由来する旧UI・用語を含みます。"
+}

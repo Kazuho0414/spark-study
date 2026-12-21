@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nfidelity",
+ "stem_ja": "「fidelity」の意味として最も適切なものを選んでください。",
+ "options": [
+  "中断のない・途切れず続く",
+  "微妙な意味の違い・細かな条件",
+  "能力がある・機能・実行能力",
+  "忠実度・元情報を正しく保つ度合い"
+ ],
+ "options_ja": [
+  "中断のない・途切れず続く",
+  "微妙な意味の違い・細かな条件",
+  "能力がある・機能・実行能力",
+  "忠実度・元情報を正しく保つ度合い"
+ ],
+ "explanation_ja": "fidelity ＝ 忠実度・元情報を正しく保つ度合い。",
+ "distractors_ja": [
+  "これは uninterrupted の意味です。fidelity は「忠実度・元情報を正しく保つ度合い」です。",
+  "これは nuance の意味です。fidelity は「忠実度・元情報を正しく保つ度合い」です。",
+  "これは capabilities の意味です。fidelity は「忠実度・元情報を正しく保つ度合い」です。",
+  "正解。fidelity は「忠実度・元情報を正しく保つ度合い」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

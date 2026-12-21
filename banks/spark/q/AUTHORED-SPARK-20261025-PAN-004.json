@@ -1,0 +1,46 @@
+{
+ "stem": "A pandas API on Spark DataFrame psdf has accumulated a very large logical plan after many transformations. Planning is now slow. A durable Spark checkpoint directory is already configured, and the team can afford to materialize an intermediate result. Which operation returns a pandas-on-Spark DataFrame with the earlier plan truncated, without collecting the full dataset into local pandas memory?",
+ "options": [
+  "psdf.to_pandas()",
+  "psdf.head(5)",
+  "psdf = psdf.spark.checkpoint()",
+  "psdf.spark.explain()"
+ ],
+ "explanation_ja": "psdf.spark.checkpoint()は中間結果をcheckpointし、それ以前の複雑な計画を切り離した新しいDataFrameを返す。戻り値をpsdfに再代入して後続処理に使う。to_pandas()でdriverへ全件収集する必要はない。",
+ "distractors_ja": [
+  "全体をローカルpandasへ収集するため、分散処理を維持する要件に合わない。",
+  "先頭の一部を見るもので、全データの中間結果をcheckpointする方法ではない。",
+  "正解。設定済みcheckpoint先へ結果を保存し、計画を切断したDataFrameを使う。",
+  "計画を表示して調査できるが、計画自体を切断しない。"
+ ],
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/api/python/user_guide/pandas_on_spark/best_practices.html#use-checkpoint"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/api/python/user_guide/pandas_on_spark/best_practices.html#use-checkpoint",
+ "images": [],
+ "revision": null,
+ "validation": "公式Spark 3.5.6文書・選択肢・既存問題との論点差を確認。Spark実行は未検証。",
+ "stem_ja": "A pandas API on Spark DataFrame psdf has accumulated a very large logical plan after many transformations. Planning is now slow. A durable Spark checkpoint directory is already configured, and the team can afford to materialize an intermediate result. Which operation returns a pandas-on-Spark DataFrame with the earlier plan truncated, without collecting the full dataset into local pandas memory?",
+ "options_ja": [
+  "psdf.to_pandas()",
+  "psdf.head(5)",
+  "psdf = psdf.spark.checkpoint()",
+  "psdf.spark.explain()"
+ ],
+ "feedback_ja": {
+  "stem": "pandas API on SparkのDataFrame psdfでは、多数の変換によって論理計画が非常に大きくなり、計画の作成に時間がかかるようになっています。永続的なSparkチェックポイントのディレクトリはすでに設定されており、中間結果を実体化する余裕があります。データセット全体をローカルのpandasメモリに集めず、以前の計画を切り詰めたpandas-on-Spark DataFrameを返す操作はどれですか？",
+  "options": [
+   "psdf.to_pandas()",
+   "psdf.head(5)",
+   "psdf = psdf.spark.checkpoint()",
+   "psdf.spark.explain()"
+  ],
+  "explanation": "psdf.spark.checkpoint()は中間結果を保存し、それ以前の複雑な計画を切り離します。戻り値を後続処理に使えばよく、全データをローカルpandasへ集める必要はありません。",
+  "reasons": [
+   "全体をローカルpandasへ収集するため、分散処理を維持する要件に合わない。",
+   "先頭の一部を見るもので、全データの中間結果をcheckpointする方法ではない。",
+   "設定済みcheckpoint先へ結果を保存し、計画を切断したDataFrameを使う。",
+   "計画を表示して調査できるが、計画自体を切断しない。"
+  ]
+ }
+}

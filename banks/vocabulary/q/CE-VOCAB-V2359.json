@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nPrompt Registry",
+ "stem_ja": "「Prompt Registry」の意味として最も適切なものを選んでください。",
+ "options": [
+  "システムプロンプト・基本方針を与える指示",
+  "プロンプトを登録・版管理する仕組み",
+  "圧縮・コンパクション・文脈を整理する",
+  "必要な文脈を選び・構成・保持する設計"
+ ],
+ "options_ja": [
+  "システムプロンプト・基本方針を与える指示",
+  "プロンプトを登録・版管理する仕組み",
+  "圧縮・コンパクション・文脈を整理する",
+  "必要な文脈を選び・構成・保持する設計"
+ ],
+ "explanation_ja": "Prompt Registry ＝ プロンプトを登録・版管理する仕組み。\npolicy＝規程・方針、rule＝規則、instruction＝モデルへの指示。",
+ "distractors_ja": [
+  "これは system-prompt の意味です。Prompt Registry は「プロンプトを登録・版管理する仕組み」です。",
+  "正解。Prompt Registry は「プロンプトを登録・版管理する仕組み」です。",
+  "これは compact の意味です。Prompt Registry は「プロンプトを登録・版管理する仕組み」です。",
+  "これは context engineering の意味です。Prompt Registry は「プロンプトを登録・版管理する仕組み」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

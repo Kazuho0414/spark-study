@@ -1,0 +1,31 @@
+{
+ "stem": "A food delivery app's ordering assistant has a save_memory tool that writes to an Agent memory store.\n\nOn Saturday a customer said \"deliver to my parents' address this weekend\" and \"nothing spicy tonight, my son is eating with me\", and the agent saved both as memories.\n\nA week later the agent sent an order to the parents' house and filtered out spicy dishes. The customer still wants their peanut allergy remembered.\n\nWhich change should the context engineer make?",
+ "options": [
+  "Keep order-specific details in the current session only, and limit the save_memory tool to facts the customer presents as lasting, such as an allergy or a home address.",
+  "Clear all of the customer's memory entries at the start of each new conversation, so that facts from last week cannot affect the next order.",
+  "Load only the memory entries saved in the last 24 hours, so that the most recent facts outweigh entries written in older conversations.",
+  "Add a saved-at date to each memory entry, and have the agent ask the customer to confirm every remembered fact before it places an order."
+ ],
+ "source_explanation": "Sessions hold the working state of one interaction, while memory holds durable facts, preferences and decisions that should still matter in a later, unrelated conversation.\n\nHere the failure is on the write side - the agent filed request-scoped details as long-term memory, so every later conversation inherited them. The fix is to keep those details in session state, which ends with the interaction, and save to memory only what the customer means to last.\n\nIn practice - before an agent writes a memory, ask whether the fact should still apply next week; if not, leave it in the session.\n\nResources:\n• [Databricks Docs — Agent memory and sessions](https://docs.databricks.com/aws/en/generative-ai/agent-framework/stateful-agents)\n• [Databricks Docs — Agent memory](https://docs.databricks.com/aws/en/agents/agent-memory/managed-memory)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://docs.databricks.com/aws/en/generative-ai/agent-framework/stateful-agents",
+  "https://docs.databricks.com/aws/en/agents/agent-memory/managed-memory"
+ ],
+ "stem_ja": "食品配達アプリの注文アシスタントには、Agent memory storeに書き込むsave_memoryツールがあります。\n\n土曜日に顧客が「今週末は両親の住所に届けて」「今夜は息子と食べるので辛いものはなし」と伝え、エージェントは両方をメモリに保存しました。\n\n1週間後も両親の家に配達し、辛い料理を除外してしまいました。一方、顧客はピーナッツアレルギーは覚えておいてほしいと考えています。\n\nどの変更をすべきですか？",
+ "options_ja": [
+  "注文固有の情報は現在のセッションだけに保存し、save_memoryはアレルギーや自宅住所など、顧客が継続的なものとして示す事実に限定する。",
+  "前週の情報が次の注文に影響しないよう、新しい会話の開始時に顧客の全メモリを消去する。",
+  "最近の事実を古い会話の記録より優先できるよう、過去24時間に保存したメモリだけを読み込む。",
+  "各メモリに保存日を追加し、注文前にすべての記憶内容について顧客の確認を求める。"
+ ],
+ "explanation_ja": "その注文だけの条件を、いつでも使う好みとして保存したことが原因です。「今夜」「今週末」は一時状態、アレルギーのような継続的な事実は長期メモリと分けます。書き込む時点で保存対象を選ぶことが重要です。すべて消す方法では、顧客が保持を望む重要な情報まで失われます。",
+ "distractors_ja": [
+  "正解です。情報の有効期間と用途に合った保存先を選びます。",
+  "継続して必要なアレルギー情報まで失います。",
+  "24時間という一律の期限では、長期に必要な情報を利用できません。",
+  "日付と確認は補助になりますが、全情報の確認は負担が大きく、保存方針の誤りも残ります。"
+ ],
+ "validation": "提供されたMock Exam 2 問37。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

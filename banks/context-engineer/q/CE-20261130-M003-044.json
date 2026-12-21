@@ -1,0 +1,31 @@
+{
+ "stem": "A furniture retailer's order-help agent loads the customer's three most recent orders from Lakebase into its instructions when a session starts. Some customers have hundreds of orders, and the team wants the prompt to stay small.\n\nIn turn five a customer quotes an order number from two years ago, and the agent says it cannot find that order.\n\nWhich change fixes this?",
+ "options": [
+  "Load every order the customer has placed at session start, so any order number they quote is already in the instructions.",
+  "Keep the three-order load, and add a tool that looks up one order in Lakebase by the number the customer gives.",
+  "Raise the session-start load from the three most recent orders to the twenty most recent, so older orders are covered.",
+  "Re-run the three-order query before every turn, so the instructions always hold the customer's latest order data."
+ ],
+ "source_explanation": "A static load at session start can only hold what the app expects the conversation to need, so an entity the user introduces mid-conversation, such as an old order number, is missing.\n\nDynamic retrieval from Lakebase fetches that row at the moment the customer names it, which keeps the base prompt small and still answers the question.\n\nIn practice: preload the few items most sessions need and give the agent a lookup tool for anything the user can name later.\n\nResources:\n• [Anthropic Engineering — Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)\n• [Databricks Docs — Agent state and memory](https://docs.databricks.com/aws/en/oltp/projects/state-management)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+  "https://docs.databricks.com/aws/en/oltp/projects/state-management"
+ ],
+ "stem_ja": "家具小売業者の注文支援エージェントは、セッション開始時にLakebaseから顧客の直近3件の注文を読み、指示に含めます。数百件の注文を持つ顧客もいるため、チームはプロンプトを小さく保ちたいと考えています。\n\nターン5で顧客が2年前の注文番号を伝えると、エージェントはその注文が見つからないと答えます。\n\nこの問題を解決する変更はどれですか。",
+ "options_ja": [
+  "顧客が伝える任意の注文番号をすでに指示に含められるように、セッション開始時に顧客の全注文を読み込みます。",
+  "直近3件の読み込みは維持し、顧客が伝えた番号でLakebaseから1件の注文を照会するツールを追加します。",
+  "古い注文も対象にできるように、開始時に読む注文を直近3件から直近20件へ増やします。",
+  "指示に常に最新の注文データが入るように、各ターンの前に直近3件のクエリを再実行します。"
+ ],
+ "explanation_ja": "開始時の静的な読み込みだけでは、途中で指定される古い注文を網羅できません。よく使う3件は事前に読み、ユーザーが別の注文番号を示したら、その番号で1件だけ動的に照会します。「通常使う少量の事前取得」と「明示された対象の必要時取得」を組み合わせれば、入力を小さく保って対応範囲を広げられます。",
+ "distractors_ja": [
+  "対応範囲は広がりますが、数百件を毎回読むため、プロンプトを小さくする要件に合いません。",
+  "小さな初期入力を保ち、会話中に新たに指定された注文を正確に取得できます。",
+  "20件より前の注文は依然として見つからず、根本的な取得経路がありません。",
+  "最新3件を更新しても、2年前の注文が含まれない問題は解決しません。"
+ ],
+ "validation": "提供されたMock Exam 3 問44。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

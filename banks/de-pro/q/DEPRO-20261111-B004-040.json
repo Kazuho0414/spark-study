@@ -1,0 +1,35 @@
+{
+ "stem": "A production Structured Streaming query uses a processing-time trigger of 10 seconds. Under normal load, each micro-batch finishes in less than three seconds. During peak load, larger batches form, sometimes spill to disk, and require more than 30 seconds to complete.\n\nAssuming the stream has sufficient overall processing capacity and records must be processed within 10 seconds, which adjustment is most appropriate?",
+ "options": [
+  "A. Reduce the interval to five seconds so Spark can begin a new micro-batch while tasks from the preceding micro-batch are still running.",
+  "B. Reduce the interval to five seconds so smaller, more frequent batches can reduce backlog, memory pressure, and spill.",
+  "C. Retain the trigger interval because changing it requires a new checkpoint; instead, increase the number of shuffle partitions.",
+  "D. Replace the continuous query with `Trigger.Once` and schedule the job every 10 seconds."
+ ],
+ "stem_ja": "本番の構造化ストリーミングクエリは、10秒の処理時間トリガーを使っています。通常は各マイクロバッチが3秒未満で終わりますが、ピーク時には大きいバッチができ、ディスクへスピルし、30秒以上かかることがあります。\n\n全体として十分な処理能力があり、レコードを10秒以内に処理する必要があると仮定すると、最も適切な調整はどれですか。",
+ "options_ja": [
+  "前のバッチのタスク実行中に次を開始できるよう、間隔を5秒へ短縮する。",
+  "小さいバッチを頻繁に処理し、滞留・メモリ圧迫・スピルを減らすため、間隔を5秒へ短縮する。",
+  "間隔変更には新しいチェックポイントが必要なので維持し、代わりにシャッフルパーティション数を増やす。",
+  "継続クエリをTrigger.Onceへ置き換え、10秒ごとにジョブを開始する。"
+ ],
+ "explanation_ja": "十分な総処理能力があるなら、間隔を短くして到着データを小分けに処理すると、ピーク時のメモリ圧迫を減らせる可能性があります。前バッチと並行に次を処理するからではありません。変更後も処理時間を測り、10秒のSLAを満たすか検証します。",
+ "distractors_ja": [
+  "同じストリーミングクエリのマイクロバッチが、この変更で重なって並行実行されるわけではありません。",
+  "大きいバッチの蓄積を抑え、スピルを減らすという適切な理由で間隔を短くしています。",
+  "トリガー間隔の変更だけで必ずチェックポイントを作り直す必要はありません。",
+  "10秒ごとのジョブ起動には起動負荷があり、指定した低遅延を安定して満たす方法ではありません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/structured-streaming/triggers?utm_source=chatgpt.com",
+ "references": [
+  "https://docs.databricks.com/aws/en/structured-streaming/triggers?utm_source=chatgpt.com",
+  "https://docs.databricks.com/aws/en/structured-streaming/triggers",
+  "https://docs.databricks.com/aws/en/structured-streaming/batch-size",
+  "https://docs.databricks.com/aws/en/structured-streaming/production",
+  "https://docs.databricks.com/aws/en/structured-streaming/stream-monitoring",
+  "https://docs.databricks.com/aws/en/structured-streaming/delta-lake",
+  "https://spark.apache.org/docs/latest/streaming/index.html"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

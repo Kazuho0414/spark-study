@@ -1,0 +1,33 @@
+{
+ "stem": "A Unity Catalog table contains customer PII. Sales representatives must see only customers assigned to their region, while email addresses must remain masked for everyone except administrators.\n\nWhich implementation correctly applies both row-level and column-level protection?",
+ "options": [
+  "A. Create Unity Catalog SQL UDFs for regional filtering and role-based email masking, then attach them using `ALTER TABLE ... SET ROW FILTER` and `ALTER TABLE ... ALTER COLUMN ... SET MASK`.",
+  "B. Use a tag-based `GRANT SELECT ... WITH TAG` statement and perform regional filtering in the consuming application.",
+  "C. Create a dynamic view for regional filtering and attach a column mask to the underlying table using string-replacement logic.",
+  "D. Apply only a regional row-filter UDF because a table cannot simultaneously have a row filter and column mask."
+ ],
+ "stem_ja": "Unity Catalogテーブルに顧客のPIIがあります。営業担当者には自分の担当地域の顧客だけを見せ、管理者以外の全員にメールアドレスをマスクする必要があります。\n\n行と列の両方を正しく保護する実装はどれですか。",
+ "options_ja": [
+  "地域の行フィルターとロール別メールマスク用にUnity Catalog SQL UDFを作り、ALTER TABLE ... SET ROW FILTERとALTER TABLE ... ALTER COLUMN ... SET MASKで付ける。",
+  "タグを使うGRANT SELECT ... WITH TAG文を使い、地域の絞り込みは利用アプリで実装する。",
+  "地域用の動的ビューを作り、文字列置換ロジックの列マスクを基表へ付ける。",
+  "行フィルターと列マスクは同時設定できないため、地域の行フィルターUDFだけを付ける。"
+ ],
+ "explanation_ja": "行フィルターは見せるレコード、列マスクは見せる値を制御し、同じテーブルへ併用できます。SQL UDFで実行者の地域・グループなどを評価し、テーブルへ正式な構文で関連付けます。マスクは単に置換すればよいのではなく、管理者には元値を返す条件も必要です。",
+ "distractors_ja": [
+  "正式なテーブル設定で、地域による行制限と管理者例外を持つ列マスクを適用できます。",
+  "提示されたGRANT構文は正しくなく、アプリ側だけの絞り込みでは別経路のアクセスを保護できません。",
+  "管理者を除外する条件が示されず、単なる文字列置換では役割別マスク要件を満たしません。",
+  "行フィルターと列マスクは併用できるため、メール保護を省く理由はありません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/data-governance/unity-catalog/filters-and-masks",
+ "references": [
+  "https://docs.databricks.com/aws/en/data-governance/unity-catalog/filters-and-masks",
+  "https://docs.databricks.com/aws/en/data-governance/unity-catalog/filters-and-masks/manually-apply",
+  "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-ddl-row-filter",
+  "https://docs.databricks.com/aws/en/sql/language-manual/functions/is_account_group_member",
+  "https://docs.databricks.com/aws/en/data-governance/unity-catalog/abac/policies"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

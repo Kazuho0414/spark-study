@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nrefining",
+ "stem_ja": "「refining」の意味として最も適切なものを選んでください。",
+ "options": [
+  "訓練する・学習させる・学習",
+  "調査する・試験・検査",
+  "やり取りする・対話・相互作用",
+  "精緻化する・改善して絞る"
+ ],
+ "options_ja": [
+  "訓練する・学習させる・学習",
+  "調査する・試験・検査",
+  "やり取りする・対話・相互作用",
+  "精緻化する・改善して絞る"
+ ],
+ "explanation_ja": "refining ＝ 精緻化する・改善して絞る。",
+ "distractors_ja": [
+  "これは training の意味です。refining は「精緻化する・改善して絞る」です。",
+  "これは examining の意味です。refining は「精緻化する・改善して絞る」です。",
+  "これは interactions の意味です。refining は「精緻化する・改善して絞る」です。",
+  "正解。refining は「精緻化する・改善して絞る」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

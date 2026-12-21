@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nagentic retrieval",
+ "stem_ja": "「agentic retrieval」の意味として最も適切なものを選んでください。",
+ "options": [
+  "必要になった時点で・必要時の取得",
+  "埋め込みベクトルに基づく",
+  "出典情報や引用箇所の取得",
+  "エージェントが必要な情報源と検索時機を判断する取得"
+ ],
+ "options_ja": [
+  "必要になった時点で・必要時の取得",
+  "埋め込みベクトルに基づく",
+  "出典情報や引用箇所の取得",
+  "エージェントが必要な情報源と検索時機を判断する取得"
+ ],
+ "explanation_ja": "agentic retrieval ＝ エージェントが必要な情報源と検索時機を判断する取得。\nretrieve＝取り出す、retain＝保持する。取得と保持を混同しない。",
+ "distractors_ja": [
+  "これは just-in-time の意味です。agentic retrieval は「エージェントが必要な情報源と検索時機を判断する取得」です。",
+  "これは embedding-based の意味です。agentic retrieval は「エージェントが必要な情報源と検索時機を判断する取得」です。",
+  "これは citation-retrieval の意味です。agentic retrieval は「エージェントが必要な情報源と検索時機を判断する取得」です。",
+  "正解。agentic retrieval は「エージェントが必要な情報源と検索時機を判断する取得」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

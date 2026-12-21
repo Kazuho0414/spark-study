@@ -1,0 +1,33 @@
+{
+ "stem": "An existing Lakeflow Job is triggered through the Databricks CLI by supplying its `job_id`. The successful submission response contains a numeric `run_id`.\n\nWhat does this value represent?",
+ "options": [
+  "A. A value created by concatenating the `job_id` with the number of previous executions.",
+  "B. The globally unique identifier assigned to the newly triggered job run.",
+  "C. A counter representing how many times the job has executed in the workspace.",
+  "D. The original `job_id` returned under a different field name."
+ ],
+ "stem_ja": "既存のLakeflow Jobを、job_idを指定してDatabricks CLIから開始します。送信成功の応答には数値のrun_idがあります。\n\nこれは何を表しますか。",
+ "options_ja": [
+  "job_idと過去の実行回数を連結して作った値。",
+  "新しく開始したジョブ実行へ割り当てられた、一意の実行識別子。",
+  "そのジョブがワークスペースで何回実行されたかを示すカウンター。",
+  "別のフィールド名で返された元のjob_id。"
+ ],
+ "explanation_ja": "job_idは保存されたジョブ定義、run_idは今回の1回の実行を識別します。同じジョブでも実行ごとに別のrun_idがあり、詳細取得や監視で使います。連番の回数やjob_idの別名として計算・解釈しないことが重要です。",
+ "distractors_ja": [
+  "ジョブIDと回数を連結するという規則はありません。",
+  "今回作られた実行を特定するIDであり、ジョブ定義のIDとは役割が異なります。",
+  "実行回数を表すカウンターではなく、対象実行の識別子です。",
+  "job_idとrun_idは定義と実行という別のオブジェクトを指します。"
+ ],
+ "source_url": "https://docs.databricks.com/api/jobs/v2/run",
+ "references": [
+  "https://docs.databricks.com/api/jobs/v2/run",
+  "https://docs.databricks.com/api/jobs/v2/run-now",
+  "https://docs.databricks.com/aws/en/workspace/workspace-details",
+  "https://docs.databricks.com/aws/en/dev-tools/cli/reference/jobs-commands",
+  "https://docs.databricks.com/aws/en/jobs/run-now"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

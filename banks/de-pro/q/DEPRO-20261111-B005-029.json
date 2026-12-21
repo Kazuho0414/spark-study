@@ -1,0 +1,33 @@
+{
+ "stem": "An enterprise governance team needs to improve the discoverability of hundreds of existing Unity Catalog tables whose columns lack meaningful documentation. Manually writing thousands of column comments would require substantial time.\n\nWhich Databricks capability should the team use to generate suggested column descriptions automatically?",
+ "options": [
+  "A. Use PySpark schema inspection and `DataFrame.describe()` to turn column statistics into comments.",
+  "B. Open each table in Catalog Explorer and use AI generate to create suggested comments for its columns.",
+  "C. Run `DESCRIBE TABLE` and manually create comments from the returned names and data types.",
+  "D. Use `DESCRIBE HISTORY` to infer each column’s business purpose from previous table transactions."
+ ],
+ "stem_ja": "企業のガバナンスチームは、列の意味を説明する文書が不足している数百の既存Unity Catalogテーブルについて、発見しやすさを改善したいと考えています。数千列のコメントを手書きするには多大な時間が必要です。\n\n列の説明案を自動生成するために使うDatabricks機能はどれですか。",
+ "options_ja": [
+  "PySparkのスキーマ検査とDataFrame.describe()で、列の統計からコメントを作る。",
+  "Catalog Explorerで各テーブルを開き、AI generateで列のコメント案を作る。",
+  "DESCRIBE TABLEの名前・データ型を基に、コメントを手書きする。",
+  "DESCRIBE HISTORYで過去のトランザクションから各列の業務上の目的を推定する。"
+ ],
+ "explanation_ja": "Catalog ExplorerのAI生成コメントを使うと、テーブルや列の説明案を作成できます。生成結果は業務上の意味と合っているか確認して採用します。describe()の統計やDESCRIBE TABLEの型情報は、業務の意味を説明するコメントの自動生成機能そのものではありません。",
+ "distractors_ja": [
+  "統計値やスキーマ検査だけでは、求める業務説明の提案を自動生成する機能になりません。",
+  "Catalog ExplorerのAI生成機能でコメント案を作り、人が確認して文書化を効率化できます。",
+  "手作業の負担を減らす要件に対して、依然としてコメントを手書きしています。",
+  "更新履歴は操作の記録であり、列の業務上の意味を生成するための機能ではありません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/comments/ai-comments",
+ "references": [
+  "https://docs.databricks.com/aws/en/comments/ai-comments",
+  "https://docs.databricks.com/aws/en/lakehouse-architecture/data-governance/best-practices",
+  "https://docs.databricks.com/aws/en/catalog-explorer",
+  "https://docs.databricks.com/aws/en/discover/",
+  "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-ddl-comment"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

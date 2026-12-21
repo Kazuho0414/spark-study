@@ -1,0 +1,37 @@
+{
+ "stem": "Which statement best describes the conceptual programming model used by Apache Spark Structured Streaming?",
+ "options": [
+  "A. It depends on GPU-based parallel processing to achieve streaming throughput.",
+  "B. It implements a messaging bus derived from Apache Kafka.",
+  "C. It requires specialized streaming hardware and dedicated I/O channels to achieve low latency.",
+  "D. It models a live data stream as an unbounded input table to which newly arriving records are appended as rows.",
+  "E. It requires every worker node to maintain incremental state for previously cached Spark stages."
+ ],
+ "stem_ja": "Apache Sparkの構造化ストリーミングが使う、概念上のプログラミングモデルを最もよく説明するものはどれですか。",
+ "options_ja": [
+  "ストリーミングのスループットを得るため、GPUによる並列処理に依存する。",
+  "Apache Kafkaから派生したメッセージバスを実装する。",
+  "低遅延を達成するには、専用ストリーミングハードウェアと専用I/Oチャネルが必要である。",
+  "ライブデータストリームを、到着したレコードが行として追加される、上限のない入力テーブルとして扱う。",
+  "すべてのワーカーノードが、以前にキャッシュしたSparkステージの増分状態を保持する必要がある。"
+ ],
+ "explanation_ja": "構造化ストリーミングは、終わりのない入力テーブルへ新しい行が増えるモデルです。その上にDataFrameやSQLのクエリを書き、Sparkが到着分に応じて計算を進めます。Kafkaは入力元の1つであり、構造化ストリーミング自体がメッセージバスなのではありません。",
+ "distractors_ja": [
+  "通常のCPUでも動作し、GPUが必須ではありません。",
+  "Kafkaを入力にできますが、メッセージバスそのものを実装するモデルではありません。",
+  "専用ハードウェアや専用I/Oを必須としていません。",
+  "増え続ける入力テーブルという、基本の概念モデルです。",
+  "状態の有無は演算に依存し、全ワーカーに過去の全ステージを保持させるモデルではありません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/structured-streaming/concepts",
+ "references": [
+  "https://docs.databricks.com/aws/en/structured-streaming/concepts",
+  "https://docs.databricks.com/aws/en/connect/streaming/kafka/",
+  "https://docs.databricks.com/aws/en/structured-streaming/real-time/concepts",
+  "https://docs.databricks.com/aws/en/structured-streaming/stateful-streaming",
+  "https://docs.databricks.com/aws/en/structured-streaming/checkpoints",
+  "https://docs.databricks.com/aws/en/structured-streaming/tutorial"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

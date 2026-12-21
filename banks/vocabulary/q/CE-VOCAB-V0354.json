@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nvalue",
+ "stem_ja": "「value」の意味として最も適切なものを選んでください。",
+ "options": [
+  "役割・ロール",
+  "平均・平均値",
+  "値・価値",
+  "処理を受け持つ関数・ハンドラー"
+ ],
+ "options_ja": [
+  "役割・ロール",
+  "平均・平均値",
+  "値・価値",
+  "処理を受け持つ関数・ハンドラー"
+ ],
+ "explanation_ja": "value ＝ 値・価値。",
+ "distractors_ja": [
+  "これは role の意味です。value は「値・価値」です。",
+  "これは average の意味です。value は「値・価値」です。",
+  "正解。value は「値・価値」です。",
+  "これは handler の意味です。value は「値・価値」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

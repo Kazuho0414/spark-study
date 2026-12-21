@@ -1,0 +1,32 @@
+{
+ "stem": "An engineering team needs to improve the physical layout of an existing, rapidly expanding Delta table named `orders`. The table contains high-cardinality attributes, has a heavily skewed data distribution, and receives frequent concurrent writes.\n\nAnalytical workloads commonly filter on `user_id`, `event_timestamp`, and `product_id`, but future business requirements may change these access patterns. Which data-layout strategy best improves data skipping, supports incremental optimization, and allows the optimization keys to evolve?",
+ "options": [
+  "A. Apply static partitioning across the three columns by rewriting the table with `PARTITIONED BY (user_id, product_id, event_timestamp)`.",
+  "B. Partition by `event_timestamp`, and then optimize each recent partition with `OPTIMIZE orders ZORDER BY (user_id, product_id) WHERE event_timestamp = current_date() - INTERVAL 1 DAY`.",
+  "C. Enable liquid clustering with `ALTER TABLE orders CLUSTER BY (user_id, product_id, event_timestamp)`.",
+  "D. Apply Z-ordering by repeatedly running `OPTIMIZE orders ZORDER BY (user_id, product_id, event_timestamp)`."
+ ],
+ "stem_ja": "エンジニアリングチームは、急速に拡大している既存のDeltaテーブルordersの物理配置を改善する必要があります。高カーディナリティの属性があり、データ分布は大きく偏り、同時書込みも頻繁です。\n\n分析ではuser_id、event_timestamp、product_idでの絞込みが多いものの、将来の業務要件によってアクセスパターンは変わる可能性があります。データスキッピングを改善し、増分最適化に対応し、最適化キーを変更できる最適な配置戦略はどれですか。",
+ "options_ja": [
+  "テーブルを書き直し、PARTITIONED BY (user_id, product_id, event_timestamp)で3列の静的パーティション分割を行う。",
+  "event_timestampでパーティション分割し、OPTIMIZE orders ZORDER BY (user_id, product_id) WHERE event_timestamp = current_date() - INTERVAL 1 DAYで直近パーティションを最適化する。",
+  "ALTER TABLE orders CLUSTER BY (user_id, product_id, event_timestamp)でリキッドクラスタリングを有効にする。",
+  "OPTIMIZE orders ZORDER BY (user_id, product_id, event_timestamp)を繰り返してZ-orderingする。"
+ ],
+ "explanation_ja": "高カーディナリティ、偏り、継続的な増大、キー変更という条件はリキッドクラスタリングに合います。固定的なディレクトリーパーティションを増やさず、アクセスに合わせてキーを変更・増分最適化できます。単に現在の並びを整えるだけでなく、将来の変更しやすさまで見ます。",
+ "distractors_ja": [
+  "高カーディナリティの3列で固定分割すると、小さいパーティションが大量にできやすくなります。",
+  "高精度な時刻での固定分割は不向きで、将来のキー変更にも柔軟ではありません。",
+  "可変のクラスタリングキーと増分最適化で、成長・偏り・アクセス変化への要件に合います。",
+  "ZORDERだけでは、固定分割を置き換えてキー変更に対応するリキッドクラスタリングの利点を得られません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/tables/clustering",
+ "references": [
+  "https://docs.databricks.com/aws/en/tables/clustering",
+  "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-ddl-cluster-by",
+  "https://docs.databricks.com/aws/en/tables/data-skipping",
+  "https://docs.databricks.com/aws/en/tables/operations/optimize"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

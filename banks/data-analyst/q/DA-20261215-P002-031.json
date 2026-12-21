@@ -1,0 +1,29 @@
+{
+ "stem": "An analyst loads data into a managed table and an external table, then drops both tables. What happens to their underlying data files as a result of `DROP TABLE`?",
+ "options": [
+  "Databricks deletes the files for both tables.",
+  "Databricks deletes the managed table’s files after its recovery period; the external table’s files remain.",
+  "Databricks deletes the external table’s files but leaves the managed table’s files in place.",
+  "Databricks leaves both tables’ files in place indefinitely."
+ ],
+ "source_explanation": "Correct Answer\n\nB. Databricks deletes the managed table’s files after its recovery period; the external table’s files remain.\n\nExam Reasoning Explanation\n\nThe deciding distinction is who manages the files’ lifecycle. Databricks manages the data files of a managed table. Dropping an external table removes its table metadata, but does not delete its underlying files.\n\nKey Exam Clues\n\n- “Managed table” — technical signal: Databricks controls its file lifecycle.\n\n- “External table” — technical signal: Its data files remain at the external storage location when the table is dropped.\n\n- “Underlying data files” — hard constraint: The question asks about stored data, not just table definitions.\n\nWhy This Is Correct\n\n`DROP TABLE` starts the deletion lifecycle for managed-table data. With Unity Catalog, the files are retained during a recovery window and purged afterward. Dropping the external table removes its registration while leaving its files in cloud storage.\n\nWhy the Other Options Are Not the Best Fit\n\n- Option A — Incorrect: Dropping an external table does not delete its data files.\n\n- Option C — Incorrect: It reverses the managed and external file behaviors.\n\n- Option D — Incorrect: Managed-table files are subject to deletion after the recovery period; they are not left indefinitely by the drop operation.\n\nExam Trap\n\n“Deleted” does not necessarily mean immediately erased. Unity Catalog retains dropped managed-table data during a recovery period—seven days by default—then purges the files asynchronously. This timing does not change the answer to B.\n\nFoundation Concept\n\nA managed table delegates storage lifecycle management to Databricks. An external table registers data at a separately managed storage location, so removing its table definition does not remove those files.\n\nReal-World Connection\n\nIf a team drops an external table during cleanup, its cloud storage files and associated storage costs remain until someone removes them separately. A dropped Unity Catalog managed table can be recovered during its recovery window.\n\nMemory Hook\n\nDrop managed: files enter the deletion lifecycle. Drop external: files stay.\n\n30-Second Exam Takeaway\n\nChoose B for the managed-versus-external drop distinction. Remember the Unity Catalog timing: managed files are recoverable for a period before permanent deletion.\n\nOfficial References\n\n[Databricks — DROP TABLE](https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-ddl-drop-table):\n\nSupports: The distinct drop behavior for managed and external tables.\n\n[Databricks — Object storage lifecycle in Unity Catalog](https://docs.databricks.com/aws/en/data-governance/unity-catalog/object-storage-lifecycle):\n\nSupports: Managed-table recovery and purge, and retention of external-table data files.\n\n[Databricks — Certified Data Analyst Associate exam guide](https://www.databricks.com/sites/default/files/2025-10/databricks-certified-data-analyst-associate-oct-2025.pdf):\n\nSupports: The official objective covering managed and external tables.",
+ "source_option_explanations": [
+  "Option A — Incorrect: Dropping an external table does not delete its data files.",
+  "Correct Answer\n\nB. Databricks deletes the managed table’s files after its recovery period; the external table’s files remain.\n\nExam Reasoning Explanation\n\nThe deciding distinction is who manages the files’ lifecycle. Databricks manages the data files of a managed table. Dropping an external table removes its table metadata, but does not delete its underlying files.\n\nKey Exam Clues\n\n- “Managed table” — technical signal: Databricks controls its file lifecycle.\n\n- “External table” — technical signal: Its data files remain at the external storage location when the table is dropped.\n\n- “Underlying data files” — hard constraint: The question asks about stored data, not just table definitions.\n\nWhy This Is Correct\n\n`DROP TABLE` starts the deletion lifecycle for managed-table data. With Unity Catalog, the files are retained during a recovery window and purged afterward. Dropping the external table removes its registration while leaving its files in cloud storage.",
+  "Option C — Incorrect: It reverses the managed and external file behaviors.",
+  "Option D — Incorrect: Managed-table files are subject to deletion after the recovery period; they are not left indefinitely by the drop operation."
+ ],
+ "references": [
+  "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-ddl-drop-table",
+  "https://docs.databricks.com/aws/en/data-governance/unity-catalog/object-storage-lifecycle"
+ ],
+ "source_url": "https://www.udemy.com/course/databricks-certified-data-analyst-associate-practice-tests-z/",
+ "explanation_ja": "回答後の英語原文解説を参照してください。",
+ "distractors_ja": [
+  "原文解説を参照してください。",
+  "原文解説を参照してください。",
+  "原文解説を参照してください。",
+  "原文解説を参照してください。"
+ ],
+ "validation": "添付の英語原文と正答キーを保持。日本語の全文訳は未収録。原資料に由来する旧UI・用語を含みます。"
+}

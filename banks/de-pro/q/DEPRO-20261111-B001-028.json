@@ -1,0 +1,38 @@
+{
+ "stem": "A developer has configured Git credentials and cloned a remote repository into a Databricks Git folder. The repository’s protected main branch is initially the only visible branch, and the developer cannot push directly to it.\n\nWhich workflow allows the developer to share changes safely without overwriting teammates’ work?",
+ "options": [
+  "A. Check out all pending changes and send the Git diff output to the team.",
+  "B. Create a remote repository fork directly from the Databricks Git folder, commit the changes, and open a pull request.",
+  "C. Pull from the remote repository and commit to a branch that is automatically created by the pull operation.",
+  "D. Merge the changes into main from the Git folder before opening a pull request.",
+  "E. Create a new feature branch, commit the changes, push the branch to the remote repository, and then open a pull request through the Git provider."
+ ],
+ "stem_ja": "開発者がGit認証情報を設定し、リモートリポジトリをDatabricks Gitフォルダーへクローンしました。初めは保護されたmainブランチだけが表示され、開発者はmainへ直接pushできません。\n\nチームメンバーの作業を上書きせず、安全に変更を共有できるワークフローはどれですか。",
+ "options_ja": [
+  "保留中の変更をすべてチェックアウトし、Git diffの出力をチームへ送る。",
+  "Databricks Gitフォルダーから直接、リモートリポジトリをフォークし、変更をコミットしてプルリクエストを開く。",
+  "リモートリポジトリからpullし、そのpullによって自動作成されるブランチへコミットする。",
+  "プルリクエストを開く前に、Gitフォルダーから変更をmainへマージする。",
+  "新しいフィーチャーブランチを作成し、変更をコミットしてそのブランチをリモートへpushした後、Gitプロバイダー上でプルリクエストを開く。"
+ ],
+ "explanation_ja": "保護されたmainへ直接変更せず、作業用ブランチを作ってコミット・pushし、プルリクエストでレビューします。Gitフォルダーは一般的なブランチ操作を提供しますが、リモートの保護規則を迂回するものではありません。「別ブランチで変更、PRで共有」が基本です。",
+ "distractors_ja": [
+  "diffを送るだけでは、ブランチへ変更を共有する標準の流れになりません。",
+  "リモートのフォーク作成をGitフォルダーの標準操作として扱う点が誤りです。",
+  "pullは、変更をコミットするための新しい作業ブランチを自動作成しません。",
+  "レビュー前にmainへ反映するため、保護されたブランチの運用に合いません。",
+  "mainから分離して変更を共有し、レビュー後の統合へ進めます。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/repos/git-folders-concepts",
+ "references": [
+  "https://docs.databricks.com/aws/en/repos/git-folders-concepts",
+  "https://docs.databricks.com/aws/en/developers/best-practices",
+  "https://docs.databricks.com/aws/en/repos/git-operations-with-repos",
+  "https://docs.databricks.com/aws/en/repos/limits",
+  "https://docs.databricks.com/aws/en/repos/ci-cd",
+  "https://docs.databricks.com/aws/en/repos/",
+  "https://docs.databricks.com/aws/en/repos/repos-setup"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

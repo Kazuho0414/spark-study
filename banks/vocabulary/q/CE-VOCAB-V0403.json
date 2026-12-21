@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\ncollection",
+ "stem_ja": "「collection」の意味として最も適切なものを選んでください。",
+ "options": [
+  "義務・契約上果たすべきこと",
+  "〜を超えて・〜の範囲外で",
+  "決める・判断・意思決定",
+  "集める・集合・全体として"
+ ],
+ "options_ja": [
+  "義務・契約上果たすべきこと",
+  "〜を超えて・〜の範囲外で",
+  "決める・判断・意思決定",
+  "集める・集合・全体として"
+ ],
+ "explanation_ja": "collection ＝ 集める・集合・全体として。",
+ "distractors_ja": [
+  "これは obligations の意味です。collection は「集める・集合・全体として」です。",
+  "これは beyond の意味です。collection は「集める・集合・全体として」です。",
+  "これは decision の意味です。collection は「集める・集合・全体として」です。",
+  "正解。collection は「集める・集合・全体として」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

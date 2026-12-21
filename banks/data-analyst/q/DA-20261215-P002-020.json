@@ -1,0 +1,30 @@
+{
+ "stem": "An analyst uses Partner Connect to connect Power BI Desktop or Tableau Desktop to a Databricks SQL warehouse. Which action does Partner Connect perform for these desktop connections?",
+ "options": [
+  "It creates a personal access token, downloads and installs an ODBC driver, and downloads a connection file.",
+  "It creates a personal access token for Databricks SQL and emails the token to the analyst.",
+  "It downloads a connection file for the selected SQL warehouse.",
+  "It downloads and installs an ODBC driver."
+ ],
+ "source_explanation": "Correct Answer\n\nC. It downloads a connection file for the selected SQL warehouse.\n\nExam Reasoning Explanation\n\nThe question asks what Partner Connect performs, rather than every step needed to finish the connection. The current instructions for both desktop applications direct the analyst to select compute and download a connection file. Authentication and any required driver installation are separate steps.\n\nKey Exam Clues\n\n- “Power BI Desktop or Tableau Desktop” — technical signal: Use the partner-specific desktop connection steps.\n\n- “Partner Connect perform” — scope constraint: Exclude tasks the analyst or desktop application completes separately.\n\nWhy This Is Correct\n\nFor both tools, Partner Connect offers Download connection file after the analyst selects a compute resource. Opening that file starts the corresponding desktop application, where the analyst completes authentication.\n\nWhy the Other Options Are Not the Best Fit\n\n- Option A — Incorrect: It includes the connection file but wrongly claims Partner Connect also creates the desktop user’s token and installs the ODBC driver.\n\n- Option B — Incorrect: The desktop connection instructions do not describe emailing a token. A personal access token is one possible authentication choice entered during setup.\n\n- Option D — Incorrect: Tableau Desktop may require an ODBC driver to be installed separately. Driver installation is not the Partner Connect action described for either desktop tool.\n\nExam Trap\n\nPartner Connect can create tokens for some cloud-based partners. Databricks distinguishes those integrations from desktop partners such as Power BI and Tableau. Applying the cloud-partner behavior here makes Option A seem plausible.\n\nFoundation Concept\n\nPartner Connect helps transfer connection details to a partner tool. The tool’s authentication and local software prerequisites remain distinct parts of establishing a working connection.\n\nReal-World Connection\n\nAn analyst selects the SQL warehouse, downloads and opens the connection file, then signs in through the desktop application. Checking authentication and driver requirements separately prevents a connection file from being mistaken for a completed connection.\n\nMemory Hook\n\nDesktop Partner Connect: choose compute, download the connection file, then authenticate.\n\n30-Second Exam Takeaway\n\nFor Power BI Desktop and Tableau Desktop, choose the connection-file answer. Do not assume Partner Connect emails credentials or installs a local driver.\n\nOfficial References\n\n- [Databricks — Connect Power BI Desktop to Databricks](https://docs.databricks.com/aws/en/partners/bi/power-bi/desktop):\n\nSupports: Selecting compute, downloading the connection file, and supplying authentication in Power BI Desktop.\n\n- [Databricks — Connect Tableau and Databricks](https://docs.databricks.com/aws/en/partners/bi/tableau):\n\nSupports: Tableau’s Partner Connect file download, authentication step, and separate ODBC driver requirement.\n\n- [Databricks — What is Databricks Partner Connect?](https://docs.databricks.com/aws/en/partner-connect):\n\nSupports: The distinction between token creation for cloud-based partners and token handling for desktop partners.\n\n- [Databricks — Data Analyst Associate Exam Guide](https://www.databricks.com/sites/default/files/2025-10/databricks-certified-data-analyst-associate-oct-2025.pdf):\n\nSupports: The registered platform domain and its Marketplace objective.",
+ "source_option_explanations": [
+  "Option A — Incorrect: It includes the connection file but wrongly claims Partner Connect also creates the desktop user’s token and installs the ODBC driver.",
+  "Option B — Incorrect: The desktop connection instructions do not describe emailing a token. A personal access token is one possible authentication choice entered during setup.",
+  "Correct Answer\n\nC. It downloads a connection file for the selected SQL warehouse.\n\nExam Reasoning Explanation\n\nThe question asks what Partner Connect performs, rather than every step needed to finish the connection. The current instructions for both desktop applications direct the analyst to select compute and download a connection file. Authentication and any required driver installation are separate steps.\n\nKey Exam Clues\n\n- “Power BI Desktop or Tableau Desktop” — technical signal: Use the partner-specific desktop connection steps.\n\n- “Partner Connect perform” — scope constraint: Exclude tasks the analyst or desktop application completes separately.\n\nWhy This Is Correct\n\nFor both tools, Partner Connect offers Download connection file after the analyst selects a compute resource. Opening that file starts the corresponding desktop application, where the analyst completes authentication.",
+  "Option D — Incorrect: Tableau Desktop may require an ODBC driver to be installed separately. Driver installation is not the Partner Connect action described for either desktop tool."
+ ],
+ "references": [
+  "https://docs.databricks.com/aws/en/partners/bi/power-bi/desktop",
+  "https://docs.databricks.com/aws/en/partners/bi/tableau",
+  "https://docs.databricks.com/aws/en/partner-connect"
+ ],
+ "source_url": "https://www.udemy.com/course/databricks-certified-data-analyst-associate-practice-tests-z/",
+ "explanation_ja": "回答後の英語原文解説を参照してください。",
+ "distractors_ja": [
+  "原文解説を参照してください。",
+  "原文解説を参照してください。",
+  "原文解説を参照してください。",
+  "原文解説を参照してください。"
+ ],
+ "validation": "添付の英語原文と正答キーを保持。日本語の全文訳は未収録。原資料に由来する旧UI・用語を含みます。"
+}

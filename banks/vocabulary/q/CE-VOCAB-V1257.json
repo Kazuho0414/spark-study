@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nfuture",
+ "stem_ja": "「future」の意味として最も適切なものを選んでください。",
+ "options": [
+  "将来の・今後",
+  "一時的な・永続しない",
+  "記憶を永続的に保存する仕組み",
+  "セッションをまたぐ"
+ ],
+ "options_ja": [
+  "将来の・今後",
+  "一時的な・永続しない",
+  "記憶を永続的に保存する仕組み",
+  "セッションをまたぐ"
+ ],
+ "explanation_ja": "future ＝ 将来の・今後。\n情報の時点・更新頻度・保持期間が要件に合うか確認する。",
+ "distractors_ja": [
+  "正解。future は「将来の・今後」です。",
+  "これは transient の意味です。future は「将来の・今後」です。",
+  "これは memory store の意味です。future は「将来の・今後」です。",
+  "これは cross-session の意味です。future は「将来の・今後」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

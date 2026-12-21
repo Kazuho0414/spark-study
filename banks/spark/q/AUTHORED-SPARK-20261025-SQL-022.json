@@ -1,0 +1,46 @@
+{
+ "stem": "A JDBC read already uses an acceptable fixed number of database connections. Monitoring shows many network round trips because the JDBC driver fetches only a few rows at a time. The database and executors can handle larger result batches. The engineer wants more rows per fetch without increasing parallel connections. Which Spark JDBC read option directly controls this behavior?",
+ "options": [
+  "spark.sql.shuffle.partitions",
+  "numPartitions",
+  "fetchsize",
+  "batchsize"
+ ],
+ "stem_ja": "A JDBC read already uses an acceptable fixed number of database connections. Monitoring shows many network round trips because the JDBC driver fetches only a few rows at a time. The database and executors can handle larger result batches. The engineer wants more rows per fetch without increasing parallel connections. Which Spark JDBC read option directly controls this behavior?",
+ "options_ja": [
+  "spark.sql.shuffle.partitions",
+  "numPartitions",
+  "fetchsize",
+  "batchsize"
+ ],
+ "explanation_ja": "fetchsizeはJDBC readで1回のround tripに取得する行数を指定する。batchsizeはwriteの挿入batch、numPartitionsは並列度・接続数であり目的が異なる。",
+ "distractors_ja": [
+  "Spark内のshuffle partition数であり、JDBC driverのfetch行数ではない。",
+  "接続の並列度を変えるので、接続数維持の要求と異なる。",
+  "正解。対応するJDBC driverで読取batchの行数を調整する。",
+  "JDBC writeで1回に挿入する行数の設定。readのfetchには効かない。"
+ ],
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/sql-data-sources-jdbc.html"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/sql-data-sources-jdbc.html",
+ "validation": "公式文書と選択肢の整合性を確認。実行未検証。",
+ "revision": null,
+ "images": [],
+ "feedback_ja": {
+  "stem": "JDBC読み込みは、すでに許容範囲内の固定数のデータベース接続を使用しています。監視の結果、JDBCドライバーが1回に数行しか取得しておらず、ネットワークの往復が多く発生していることが分かりました。データベースとExecutorは、より大きな結果のバッチを処理できます。並列接続数を増やさず、1回の取得行数を増やしたいと考えています。この動作を直接制御するSpark JDBCの読み込みオプションはどれですか？",
+  "options": [
+   "spark.sql.shuffle.partitions",
+   "numPartitions",
+   "fetchsize",
+   "batchsize"
+  ],
+  "explanation": "fetchsizeは、JDBC読み取りで1回に取得する行数です。numPartitionsは並列度と接続数、batchsizeは書き込み時の挿入バッチなので、目的が異なります。",
+  "reasons": [
+   "Spark内のshuffle パーティション数であり、JDBC ドライバーのfetch行数ではない。",
+   "接続の並列度を変えるので、接続数維持の要求と異なる。",
+   "対応するJDBC ドライバーで読取バッチの行数を調整する。",
+   "JDBC writeで1回に挿入する行数の設定。readのfetchには効かない。"
+  ]
+ }
+}

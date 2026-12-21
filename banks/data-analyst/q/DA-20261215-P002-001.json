@@ -1,0 +1,30 @@
+{
+ "stem": "An analyst needs to calculate aggregates for defined time intervals as streaming records arrive in Databricks. Which approach is most appropriate?",
+ "options": [
+  "Use SQL `GROUP BY` with a timestamp `window(...)` grouping expression.",
+  "Use `MERGE INTO` to update rows in a Delta table as records arrive.",
+  "Apply an aggregate function in Databricks Runtime to incoming records.",
+  "Run a batch job every few hours to calculate the aggregates."
+ ],
+ "source_explanation": "Correct Answer\n\nA. Use SQL `GROUP BY` with a timestamp `window(...)` grouping expression.\n\nExam Reasoning Explanation\n\nThe decisive requirement is to group arriving records by time interval. A defines those intervals and aggregates the records in each one. C mentions aggregation but does not specify how records are assigned to time windows; B updates a table, and D delays the calculation until a batch job runs.\n\nKey Exam Clues\n\n- Hard constraint — streaming records: The approach must process incoming data.\n\n- Hard constraint — defined time intervals: Records must be grouped into time windows before aggregation.\n\nWhy This Is Correct\n\nDatabricks supports `window(timestamp, width)` as a grouping expression in `GROUP BY`. Aggregate functions then calculate a result for each window. In a long-running streaming pipeline, a suitable watermark can bound retained state and define how late data is handled.\n\nWhy the Other Options Are Not the Best Fit\n\n- Option B — Different Use Case: `MERGE INTO` inserts, updates, or deletes rows in a Delta table. It does not itself define time windows for aggregation.\n\n- Option C — Technically Possible but Not Best: An aggregate function calculates a value across a group, but the option omits the time-window grouping needed here.\n\n- Option D — Technically Possible but Not Best: Periodic batch jobs can produce interval summaries, but results arrive only after a job runs. This would fit a requirement that explicitly allowed that delay.\n\nExam Trap\n\nDatabricks’ `window(...)` grouping expression creates timestamp-based groups. SQL analytic window functions using `OVER (...)` are a distinct concept; the word “window” alone does not identify the right streaming aggregation method.\n\nFoundation Concept\n\nTime-based streaming aggregation has two parts: assign each event to a time interval, then aggregate the events in that interval. A watermark is an additional operational choice for managing late events and streaming state.\n\nReal-World Connection\n\nA pipeline could group event timestamps into five-minute windows and calculate a count for each window. Its watermark setting would affect both how long it waits for late events and how much state it retains.\n\nMemory Hook\n\nFor streaming totals by time period, group by a timestamp window, then aggregate.\n\n30-Second Exam Takeaway\n\nLook for an option that defines time intervals and computes aggregates within them. A generic aggregate function or table update alone does not supply the windowing step.\n\nOfficial References\n\n[Databricks — Optimize stateful processing with watermarks](https://docs.databricks.com/aws/en/ldp/stateful-processing): \n\nSupports: SQL streaming window aggregations, `GROUP BY`, and watermark behavior.\n\n[Databricks — window grouping expression](https://docs.databricks.com/aws/en/sql/language-manual/functions/window): \n\nSupports: Timestamp window syntax and aggregation by interval.\n\n[Databricks](https://docs.databricks.com/aws/en/sql/language-manual/delta-merge-into) — `MERGE INTO`: \n\nSupports: The distinction between modifying Delta table rows and defining aggregation windows.\n\n[Databricks — Data Analyst Associate Exam Guide](https://www.databricks.com/sites/default/files/2025-10/databricks-certified-data-analyst-associate-oct-2025.pdf): \n\nSupports: Mapping the item to the registered SQL query and aggregate operations domain.",
+ "source_option_explanations": [
+  "Correct Answer\n\nA. Use SQL `GROUP BY` with a timestamp `window(...)` grouping expression.\n\nExam Reasoning Explanation\n\nThe decisive requirement is to group arriving records by time interval. A defines those intervals and aggregates the records in each one. C mentions aggregation but does not specify how records are assigned to time windows; B updates a table, and D delays the calculation until a batch job runs.\n\nKey Exam Clues\n\n- Hard constraint — streaming records: The approach must process incoming data.\n\n- Hard constraint — defined time intervals: Records must be grouped into time windows before aggregation.\n\nWhy This Is Correct\n\nDatabricks supports `window(timestamp, width)` as a grouping expression in `GROUP BY`. Aggregate functions then calculate a result for each window. In a long-running streaming pipeline, a suitable watermark can bound retained state and define how late data is handled.",
+  "Option B — Different Use Case: `MERGE INTO` inserts, updates, or deletes rows in a Delta table. It does not itself define time windows for aggregation.",
+  "Option C — Technically Possible but Not Best: An aggregate function calculates a value across a group, but the option omits the time-window grouping needed here.",
+  "Option D — Technically Possible but Not Best: Periodic batch jobs can produce interval summaries, but results arrive only after a job runs. This would fit a requirement that explicitly allowed that delay."
+ ],
+ "references": [
+  "https://docs.databricks.com/aws/en/ldp/stateful-processing",
+  "https://docs.databricks.com/aws/en/sql/language-manual/functions/window",
+  "https://docs.databricks.com/aws/en/sql/language-manual/delta-merge-into"
+ ],
+ "source_url": "https://www.udemy.com/course/databricks-certified-data-analyst-associate-practice-tests-z/",
+ "explanation_ja": "回答後の英語原文解説を参照してください。",
+ "distractors_ja": [
+  "原文解説を参照してください。",
+  "原文解説を参照してください。",
+  "原文解説を参照してください。",
+  "原文解説を参照してください。"
+ ],
+ "validation": "添付の英語原文と正答キーを保持。日本語の全文訳は未収録。原資料に由来する旧UI・用語を含みます。"
+}

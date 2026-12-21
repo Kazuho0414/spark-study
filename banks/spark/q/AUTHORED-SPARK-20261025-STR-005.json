@@ -1,0 +1,46 @@
+{
+ "stem": "An advertising query left-outer-joins an impressions stream to a clicks stream using only an ad ID. A click should match only if its event time is between the impression time and one hour later. Event time and micro-batch execution continue to advance on the inputs. The team needs Spark to eventually emit an impression with NULL click fields when no eligible click can still arrive. Which design provides the necessary event-time information?",
+ "options": [
+  "Apply an equality join on ad ID only and increase executor memory.",
+  "Sort each stream by its timestamp before the equality join, without using watermarks.",
+  "Add appropriate event-time watermarks and include the one-hour event-time range in the join condition.",
+  "Use outputMode(\"complete\") without adding any time constraints."
+ ],
+ "stem_ja": "An advertising query left-outer-joins an impressions stream to a clicks stream using only an ad ID. A click should match only if its event time is between the impression time and one hour later. Event time and micro-batch execution continue to advance on the inputs. The team needs Spark to eventually emit an impression with NULL click fields when no eligible click can still arrive. Which design provides the necessary event-time information?",
+ "options_ja": [
+  "Apply an equality join on ad ID only and increase executor memory.",
+  "Sort each stream by its timestamp before the equality join, without using watermarks.",
+  "Add appropriate event-time watermarks and include the one-hour event-time range in the join condition.",
+  "Use outputMode(\"complete\") without adding any time constraints."
+ ],
+ "explanation_ja": "stream-stream outerで未一致を確定するには、右側を中心とする適切なwatermarkと対応可能な時刻範囲条件が必要。時間上限がなければ将来ずっと一致が来る可能性が残る。両側watermarkは状態清掃にも使えるが、単なるsortやmemory増強は未一致確定の論理を与えない。 watermarkはmicro-batch終了時に進み、次batchでstate清掃やouter NULL出力に使われる。入力がidleになりbatchやwatermarkが進まない場合、NULL出力はさらに遅れる可能性がある。本問は両者が継続的に進む前提。",
+ "distractors_ja": [
+  "memoryを増やしても将来一致しないと確定する時間条件がない。",
+  "sortはevent-timeの遅延上限やstateの有効期限を定義しない。",
+  "正答。watermarkと時間範囲で将来の一致可能性を制限する。",
+  "output modeだけでは外部結合の未一致確定に必要な時間情報を与えない。"
+ ],
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/structured-streaming-programming-guide.html#outer-joins-with-watermarking"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/structured-streaming-programming-guide.html#outer-joins-with-watermarking",
+ "validation": "公式文書と選択肢の整合性を確認。実行未検証。",
+ "revision": null,
+ "images": [],
+ "feedback_ja": {
+  "stem": "広告のクエリは、表示イベントのストリームをクリックのストリームへ、広告IDだけを使って左外部結合しています。クリックを一致させるのは、そのイベント時刻が表示時刻から1時間後までの範囲内にある場合だけです。入力のイベント時刻とマイクロバッチの実行は継続して進んでいます。該当するクリックがもう到着し得ない場合、最終的にクリック側のフィールドをNULLとした表示イベントをSparkから出力したいと考えています。必要なイベント時刻の情報を提供する設計はどれですか？",
+  "options": [
+   "広告IDだけの等価結合を適用し、Executorメモリを増やす。",
+   "ウォーターマークを使わず、等価結合の前に各ストリームをタイムスタンプで並べ替える。",
+   "適切なイベント時刻のウォーターマークを追加し、結合条件に1時間のイベント時刻の範囲を含める。",
+   "時間の制約を何も追加せず、outputMode(\"complete\")を使う。"
+  ],
+  "explanation": "時刻範囲で『今後一致し得るクリック』を限定し、watermarkで待てる範囲を判断します。IDだけの条件やメモリ増量では、未一致を確定できません。null行の出力はバッチとwatermarkの進行に依存します。",
+  "reasons": [
+   "メモリを増やしても将来一致しないと確定する時間条件がない。",
+   "sortはevent-timeの遅延上限やstateの有効期限を定義しない。",
+   "watermarkと時間範囲で将来の一致可能性を制限する。",
+   "出力 modeだけでは外部結合の未一致確定に必要な時間情報を与えない。"
+  ]
+ }
+}

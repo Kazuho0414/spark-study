@@ -1,0 +1,51 @@
+{
+ "stem": "Which of the following code snippets returns a new DataFrame that represents a left join between storesDF and employeesDF using the storeId column?",
+ "options": [
+  "A.\nstoresDF.join(employeesDF, \"left\", col(\"storeId\"))",
+  "B.\nstoresDF.join(employeesDF, \"storeId\")",
+  "C.\nstoresDF.join(employeesDF, \"storeId\", \"left\")",
+  "D.\nstoresDF.merge(employeesDF, \"left\", col(\"storeId\"))",
+  "E.\nstoresDF.join(employeesDF, \"left\", storesDF.storeId == employeesDF.storeId)"
+ ],
+ "explanation_ja": "join(other,on,how)の第3引数でleftを指定する。",
+ "distractors_ja": [
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.join.html",
+ "source_explanation": "Correct answer: C\n\nWhy this option is correct\n\nIn Spark, the DataFrame `join()` method has the following signature:\n\n```\nDataFrame.join(other, on=None, how=None)\n```\n\nWhere:\n\n- \n`other` → the DataFrame to join with\n\n- \n`on` → the join column(s) or join condition\n\n- \n`how` → the join type (`inner`, `left`, `right`, `outer`, etc.)\n\nCorrect code:\n\n```\nstoresDF.join(employeesDF, \"storeId\", \"left\")\n```\n\nExplanation:\n\n- \n`\"storeId\"` → specifies the join column\n\n- \n`\"left\"` → specifies a left join\n\n- \nThe result contains all rows from `storesDF` and matching rows from `employeesDF`\n\nIf no matching row exists in `employeesDF`, the corresponding columns are NULL.\n\nOfficial documentation:\n[https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.join.html](https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.join.html)\n\nThe documentation confirms that `join()` accepts parameters in the order `(other, on, how)`.\n\nWhy the other options are not the best choice\n\nOption A\n\n```\nstoresDF.join(employeesDF, \"left\", col(\"storeId\"))\n```\n\nThe parameters are in the wrong order. Spark expects the join column second and join type third.\n\nOption B\n\n```\nstoresDF.join(employeesDF, \"storeId\")\n```\n\nThis performs a join on `storeId`, but the default join type is inner, not left.\n\nOption D\n\n```\nstoresDF.merge(...)\n```\n\nSpark DataFrames do not have a `merge()` method. That method exists in Pandas, not PySpark.\n\nOption E\n\n```\nstoresDF.join(employeesDF, \"left\", storesDF.storeId == employeesDF.storeId)\n```\n\nAgain, the parameters are in the wrong order. The join condition must appear before the join type.\n\nCorrect condition-based syntax would be:\n\n```\nstoresDF.join(employeesDF, storesDF.storeId == employeesDF.storeId, \"left\")\n```\n\nNeed-to-know foundational concept\n\nSpark supports two main join styles.\n\nJoin using a shared column name\n\n```\ndf1.join(df2, \"column_name\", \"left\")\n```\n\nSpark automatically matches the column in both DataFrames.\n\nJoin using a join condition\n\n```\ndf1.join(df2, df1.col == df2.col, \"left\")\n```\n\nUsed when the column names differ between DataFrames.\n\nCommon join types include:\n\n- \n`inner`\n\n- \n`left`\n\n- \n`right`\n\n- \n`outer`\n\n- \n`left_semi`\n\n- \n`left_anti`\n\nUnderstanding these join patterns is essential for building correct and efficient Spark DataFrame pipelines.",
+ "source_option_explanations": [
+  "Option A\n\n```\nstoresDF.join(employeesDF, \"left\", col(\"storeId\"))\n```\n\nThe parameters are in the wrong order. Spark expects the join column second and join type third.",
+  "Option B\n\n```\nstoresDF.join(employeesDF, \"storeId\")\n```\n\nThis performs a join on `storeId`, but the default join type is inner, not left.",
+  "Correct answer: C\n\nWhy this option is correct\n\nIn Spark, the DataFrame `join()` method has the following signature:\n\n```\nDataFrame.join(other, on=None, how=None)\n```\n\nWhere:\n\n- \n`other` → the DataFrame to join with\n\n- \n`on` → the join column(s) or join condition\n\n- \n`how` → the join type (`inner`, `left`, `right`, `outer`, etc.)\n\nCorrect code:\n\n```\nstoresDF.join(employeesDF, \"storeId\", \"left\")\n```\n\nExplanation:\n\n- \n`\"storeId\"` → specifies the join column\n\n- \n`\"left\"` → specifies a left join\n\n- \nThe result contains all rows from `storesDF` and matching rows from `employeesDF`\n\nIf no matching row exists in `employeesDF`, the corresponding columns are NULL.",
+  "Option D\n\n```\nstoresDF.merge(...)\n```\n\nSpark DataFrames do not have a `merge()` method. That method exists in Pandas, not PySpark.",
+  "Option E\n\n```\nstoresDF.join(employeesDF, \"left\", storesDF.storeId == employeesDF.storeId)\n```"
+ ],
+ "references": [
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.join.html"
+ ],
+ "images": [],
+ "revision": null,
+ "validation": "設問・全選択肢を静的確認。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "storeId列を使ってstoresDFとemployeesDFを左結合した、新しいDataFrameを返すコードはどれですか？",
+  "options": [
+   "storesDF.join(employeesDF, \"left\", col(\"storeId\"))",
+   "storesDF.join(employeesDF, \"storeId\")",
+   "storesDF.join(employeesDF, \"storeId\", \"left\")",
+   "storesDF.merge(employeesDF, \"left\", col(\"storeId\"))",
+   "storesDF.join(employeesDF, \"left\", storesDF.storeId == employeesDF.storeId)"
+  ],
+  "explanation": "joinの基本形はjoin(相手, 条件または列名, 結合の種類)です。leftを指定すると、右側に一致がなくても左側の行を残します。",
+  "reasons": [
+   "結合条件と結合の種類の位置が逆です。",
+   "結合の種類を省略すると既定はinnerです。",
+   "共通キーとleftを正しい位置に指定しています。",
+   "PySpark DataFrameのこの用途のAPIはjoinです。",
+   "第2引数がキー、第3引数が結合種類という順番になっていません。"
+  ]
+ }
+}

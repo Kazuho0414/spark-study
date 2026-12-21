@@ -1,0 +1,31 @@
+{
+ "stem": "A retailer's merchandising assistant will call a Genie Agent (formerly Genie space) as its only tool for sales questions.\n\nUnity Catalog holds certified gold tables plus many derived team copies with similar names.\n\nBefore deployment, how should the team keep the assistant's answers on the authoritative tables?",
+ "options": [
+  "Attach every sales table to the Genie Agent, and add an instruction telling it to prefer the gold tables.",
+  "Attach only the certified gold tables to the Genie Agent, as it queries only attached sources.",
+  "Attach all sales tables to the Genie Agent, and add example SQL queries that use only the gold tables.",
+  "Attach all sales tables to the Genie Agent, and tag the derived copies as deprecated so that it skips them."
+ ],
+ "source_explanation": "A Genie Agent (formerly Genie space) uses only the tables, views and functions attached as its sources; it will not query anything else, even if an instruction mentions it. That makes the source list the governance boundary for an assistant that calls the Genie Agent as a tool.\n\nInstructions, example SQL and tags help the Genie Agent pick well, but they leave the derived copies reachable.\n\nIn practice: attach the certified assets only, and use instructions for business terms rather than for access control.\n\nResources:\n• [Databricks Docs — Create and manage a Genie Agent](https://docs.databricks.com/aws/en/genie/set-up)\n• [Databricks Docs — Flag data as certified or deprecated](https://docs.databricks.com/aws/en/data-governance/unity-catalog/certify-deprecate-data)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://docs.databricks.com/aws/en/genie/set-up",
+  "https://docs.databricks.com/aws/en/data-governance/unity-catalog/certify-deprecate-data"
+ ],
+ "stem_ja": "小売企業の商品企画アシスタントは、売上の質問に対する唯一のツールとしてGenie Agent（旧Genie space）を呼び出します。\n\nUnity Catalogには、認定済みのgoldテーブルと、名前が似たチーム別の派生コピーが多数あります。\n\n展開前に、回答が権威あるテーブルを根拠にするよう、何をすべきですか？",
+ "options_ja": [
+  "すべての売上テーブルをGenie Agentに関連付け、goldテーブルを優先するよう指示する。",
+  "関連付けたソースを照会するため、認定済みのgoldテーブルだけをGenie Agentに関連付ける。",
+  "すべての売上テーブルを関連付け、goldテーブルだけを使うSQL例を追加する。",
+  "すべての売上テーブルを関連付け、派生コピーに非推奨タグを付けて使用を避けさせる。"
+ ],
+ "explanation_ja": "正しいデータを優先するよう頼むより、最初から正しいソースだけに対象を絞る方が確実です。Genieに認定済みgoldテーブルを選んで渡し、似たコピーによる選択の曖昧さを減らします。これは回答品質のためのソース整理であり、データへのアクセス制御は別途Unity Catalogの権限で設定します。",
+ "distractors_ja": [
+  "選択肢にコピーが残るため、指示だけでは誤った参照を防ぎきれません。",
+  "正解です。対象のソースを認定済みテーブルに絞ることで曖昧さを減らします。",
+  "SQL例は助けになりますが、参照対象としてコピーを残す必要はありません。",
+  "非推奨という記述だけで、確実に参照を防ぐことはできません。"
+ ],
+ "validation": "提供されたMock Exam 2 問14。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

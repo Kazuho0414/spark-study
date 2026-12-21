@@ -1,0 +1,30 @@
+{
+ "stem": "An analyst wants to certify the Unity Catalog table `sales_data` through SQL so that colleagues can identify it as an officially trusted asset. Which statement assigns the certification status?",
+ "options": [
+  "`SET TAG ON TABLE sales_data \\`system.certification_status` = `certified`;`",
+  "`ALTER TABLE sales_data SET TAGS ('certified' = 'true');`",
+  "`GRANT CERTIFY ON TABLE sales_data TO analyst_group;`",
+  "`UPDATE TABLE sales_data ADD COMMENT 'Certified dataset';`"
+ ],
+ "source_explanation": "Correct Answer\n\nA. `SET TAG ON TABLE sales_data \\`system.certification_status` = `certified`;`\n\nExam Reasoning Explanation\n\nThe requirement is Databricks’ official certification status, applied programmatically. That status uses the system tag `system.certification_status` with the value `certified`. A custom tag, permission grant, or comment does not assign it.\n\nKey Exam Clues\n\n- “Certify” — hard constraint: The table needs the official certification status.\n\n- “Through SQL” — technical signal: Choose a supported tag assignment statement.\n\nWhy This Is Correct\n\n`SET TAG ON TABLE` assigns the documented system tag and value. Certified assets display a certification indicator and can be found using the certification status search filter. The analyst needs permission to assign the governed tag and to tag the table.\n\nWhy the Other Options Are Not the Best Fit\n\n- Option B — Different Use Case: It adds a custom tag, which may help organize data, but does not assign the official certification status.\n\n- Option C — Incorrect: `CERTIFY` is not a Unity Catalog table privilege.\n\n- Option D — Incorrect: The statement is not valid comment syntax, and a comment would not certify the table.\n\nExam Trap\n\nA tag named `certified` is distinct from the system-governed certification status. The supplied choices contained no valid certification command, so option A was corrected in the revised question.\n\nFoundation Concept\n\nUnity Catalog tags attach metadata to assets. The reserved certification status tag conveys an organization’s endorsement; adding an ordinary descriptive tag does not create that status.\n\nReal-World Connection\n\nAfter validating a sales dataset, an authorized steward can assign its certification status. Analysts can then distinguish the endorsed table in search, while tag assignment remains controlled by permissions.\n\nMemory Hook\n\nOfficial certification requires `system.certification_status = certified`.\n\n30-Second Exam Takeaway\n\nWhen a question asks for the official Certified indicator, look for the exact system tag and value, not a similarly named custom tag.\n\nOfficial References\n\n[Databricks — Flag data as certified or deprecated:](https://docs.databricks.com/aws/en/data-governance/unity-catalog/certify-deprecate-data)\n\nSupports: The system tag, certified value, required permissions, SQL example, and discoverability.\n\n[Databricks — SET TAG:](https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-ddl-set-tag)\n\nSupports: The SQL command and table tag syntax.\n\n[Databricks — ALTER TABLE:](https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-ddl-alter-table)\n\nSupports: The distinction between a custom tag assignment and the required system tag value.\n\n[Databricks — Databricks Certified Data Analyst Associate Exam Guide:](https://www.databricks.com/sites/default/files/2025-10/databricks-certified-data-analyst-associate-oct-2025.pdf)\n\nSupports: The Managing Data objective covering certified datasets and asset tags.",
+ "source_option_explanations": [
+  "Correct Answer\n\nA. `SET TAG ON TABLE sales_data \\`system.certification_status` = `certified`;`\n\nExam Reasoning Explanation\n\nThe requirement is Databricks’ official certification status, applied programmatically. That status uses the system tag `system.certification_status` with the value `certified`. A custom tag, permission grant, or comment does not assign it.\n\nKey Exam Clues\n\n- “Certify” — hard constraint: The table needs the official certification status.\n\n- “Through SQL” — technical signal: Choose a supported tag assignment statement.\n\nWhy This Is Correct\n\n`SET TAG ON TABLE` assigns the documented system tag and value. Certified assets display a certification indicator and can be found using the certification status search filter. The analyst needs permission to assign the governed tag and to tag the table.",
+  "Option B — Different Use Case: It adds a custom tag, which may help organize data, but does not assign the official certification status.",
+  "Option C — Incorrect: `CERTIFY` is not a Unity Catalog table privilege.",
+  "Option D — Incorrect: The statement is not valid comment syntax, and a comment would not certify the table."
+ ],
+ "references": [
+  "https://docs.databricks.com/aws/en/data-governance/unity-catalog/certify-deprecate-data",
+  "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-ddl-set-tag",
+  "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-ddl-alter-table"
+ ],
+ "source_url": "https://www.udemy.com/course/databricks-certified-data-analyst-associate-practice-tests-z/",
+ "explanation_ja": "回答後の英語原文解説を参照してください。",
+ "distractors_ja": [
+  "原文解説を参照してください。",
+  "原文解説を参照してください。",
+  "原文解説を参照してください。",
+  "原文解説を参照してください。"
+ ],
+ "validation": "添付の英語原文と正答キーを保持。日本語の全文訳は未収録。原資料に由来する旧UI・用語を含みます。"
+}

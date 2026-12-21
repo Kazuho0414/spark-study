@@ -1,0 +1,37 @@
+{
+ "stem": "An upstream system passes the processing date for a batch to a Lakeflow Job through the Databricks Jobs API. The value is supplied as a key-value parameter named `date` to a notebook task.\n\nThe notebook uses the parameter to load partitioned Parquet data:\n\n```\ndf = (\n    spark.read\n         .format(\"parquet\")\n         .load(f\"/Volumes/main/raw/source/date={date}\")\n)\n```\n\nWhich code retrieves the parameter and creates the Python variable `date`?",
+ "options": [
+  "A.\n\n```\ndate = spark.conf.get(\"date\")\n```",
+  "B.\n\n```\ninput_dict = input()\ndate = input_dict[\"date\"]\n```",
+  "C.\n\n```\nimport sys\ndate = sys.argv[1]\n```",
+  "D.\n\n```\ndate = dbutils.notebooks.getParam(\"date\")\n```",
+  "E.\n\n```\ndbutils.widgets.text(\"date\", \"\")\ndate = dbutils.widgets.get(\"date\")\n```"
+ ],
+ "stem_ja": "上流システムがDatabricks Jobs APIを通じて、バッチの処理日をLakeflow Jobへ渡します。その値は、ノートブックタスクへdateという名前のキー・値パラメーターとして渡されます。\n\nノートブックは、そのパラメーターを使って日付で分割されたParquetデータを読み取ります。\n\n```\ndf = (\n    spark.read\n         .format(\"parquet\")\n         .load(f\"/Volumes/main/raw/source/date={date}\")\n)\n```\n\nこのパラメーターを取得し、Python変数dateを作成するコードはどれですか。",
+ "options_ja": [
+  "```\ndate = spark.conf.get(\"date\")\n```",
+  "```\ninput_dict = input()\ndate = input_dict[\"date\"]\n```",
+  "```\nimport sys\ndate = sys.argv[1]\n```",
+  "```\ndate = dbutils.notebooks.getParam(\"date\")\n```",
+  "```\ndbutils.widgets.text(\"date\", \"\")\ndate = dbutils.widgets.get(\"date\")\n```"
+ ],
+ "explanation_ja": "ノートブックタスクのキー・値パラメーターは、同じ名前のウィジェットとして取得します。dbutils.widgets.textで名前を定義し、widgets.getで値を読みます。CLIスクリプトのsys.argvや、Spark設定のspark.confとは受け渡し先が違います。",
+ "distractors_ja": [
+  "Sparkの構成値を読むAPIで、ノートブックパラメーターの取得ではありません。",
+  "inputは対話入力を求め、Jobs APIのパラメーター辞書を返しません。",
+  "sys.argvは通常のスクリプト引数で、ノートブックのキー・値パラメーターではありません。",
+  "dbutils.notebooks.getParamという取得APIはありません。",
+  "パラメーター名と一致するウィジェットを使い、渡された値を取得できます。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/jobs/parameter-use",
+ "references": [
+  "https://docs.databricks.com/aws/en/jobs/parameter-use",
+  "https://docs.databricks.com/aws/en/jobs/parameters",
+  "https://docs.databricks.com/aws/en/jobs/task-parameters",
+  "https://docs.databricks.com/aws/en/dev-tools/databricks-utils",
+  "https://docs.databricks.com/aws/en/jobs/job-parameters",
+  "https://docs.databricks.com/aws/en/notebooks/schedule-notebook-jobs"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

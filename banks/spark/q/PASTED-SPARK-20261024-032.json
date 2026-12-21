@@ -1,0 +1,46 @@
+{
+ "stem": "A DataFrame df contains null values in the salary column.\n\nWhich command will replace all null values in this column with 0?",
+ "options": [
+  "A.\ndf.fillna(\"salary\", 0)",
+  "B.\ndf.replaceNulls(\"salary\", 0)",
+  "C.\ndf.dropna(subset=[\"salary\"])",
+  "D.\ndf.fillna({\"salary\": 0})"
+ ],
+ "explanation_ja": "fillnaは辞書で列別に置換値を渡せる。dropnaはNULL行を削除する。",
+ "distractors_ja": [
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.fillna.html",
+ "source_explanation": "Correct Answer: D. df.fillna({\"salary\": 0})\n\nExplanation:\n\nIn PySpark, the `fillna()` method is used to replace `NULL` values in a DataFrame. It allows specifying either:\n\n- \nA single value to apply to all columns, or\n\n- \nA dictionary mapping column names to replacement values\n\nTo replace null values specifically in the `salary` column with `0`, the correct syntax is:\n\n```\ndf = df.fillna({\"salary\": 0})\n```\n\nExecution behavior:\n\n- \nSpark scans the `salary` column.\n\n- \nAll `NULL` values are replaced with `0`.\n\n- \nOther columns remain unchanged.\n\nThis method is efficient because it operates using Spark’s distributed DataFrame execution model.\n\nOfficial documentation:\n[https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.fillna.html](https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.fillna.html)\n\nWhy the other options are not the best choice:\n\nA. `df.fillna(\"salary\", 0)`\nThis syntax is incorrect. `fillna()` expects either a single value or a dictionary mapping columns to values, not `(column, value)` arguments.\n\nB. `df.replaceNulls(\"salary\", 0)`\nThere is no method named `replaceNulls()` in the PySpark DataFrame API.\n\nC. `df.dropna(subset=[\"salary\"])`\nThis command removes rows containing null values in the `salary` column rather than replacing them with `0`.\n\nNeed-to-know foundational concept:\n\nSpark provides two common methods for handling missing values:\n\n- \nfillna()\n\n- \nReplaces null values with a specified value\n\n- \ndropna()\n\n- \nRemoves rows containing null values\n\nUsing `fillna()` is preferred when missing values should be imputed rather than removed, especially in analytics or machine learning pipelines.",
+ "source_option_explanations": [
+  "A. `df.fillna(\"salary\", 0)`\nThis syntax is incorrect. `fillna()` expects either a single value or a dictionary mapping columns to values, not `(column, value)` arguments.",
+  "B. `df.replaceNulls(\"salary\", 0)`\nThere is no method named `replaceNulls()` in the PySpark DataFrame API.",
+  "C. `df.dropna(subset=[\"salary\"])`\nThis command removes rows containing null values in the `salary` column rather than replacing them with `0`.",
+  "Correct Answer: D. df.fillna({\"salary\": 0})\n\nExplanation:\n\nIn PySpark, the `fillna()` method is used to replace `NULL` values in a DataFrame. It allows specifying either:\n\n- \nA single value to apply to all columns, or\n\n- \nA dictionary mapping column names to replacement values\n\nTo replace null values specifically in the `salary` column with `0`, the correct syntax is:\n\n```\ndf = df.fillna({\"salary\": 0})\n```\n\nExecution behavior:\n\n- \nSpark scans the `salary` column.\n\n- \nAll `NULL` values are replaced with `0`.\n\n- \nOther columns remain unchanged."
+ ],
+ "references": [
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.fillna.html"
+ ],
+ "images": [],
+ "revision": null,
+ "validation": "設問・全選択肢を静的確認。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "DataFrame dfのsalary列にはnullが含まれています。\n\nこの列の全てのnullを0へ置き換えるコマンドはどれですか。",
+  "options": [
+   "df.fillna(\"salary\", 0)",
+   "df.replaceNulls(\"salary\", 0)",
+   "df.dropna(subset=[\"salary\"])",
+   "df.fillna({\"salary\": 0})"
+  ],
+  "explanation": "fillnaへ辞書を渡すと、列名と置換値を対応付けられます。NULLを置換する操作と、NULLを持つ行を削除する操作を区別します。",
+  "reasons": [
+   "fillnaの引数の役割と順序が合っていません。",
+   "この名前の標準DataFrameメソッドはありません。",
+   "NULLを0にせず、その行自体を削除します。",
+   "salary列だけを指定してNULLを0へ置き換えます。"
+  ]
+ }
+}

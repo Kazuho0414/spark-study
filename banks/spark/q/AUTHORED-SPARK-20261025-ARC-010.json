@@ -1,0 +1,46 @@
+{
+ "stem": "A client-mode PySpark application starts with a 1 GB driver JVM heap. Inside the running Python program, the engineer sets spark.driver.memory to 4g and expects the existing driver heap to grow. Which change correctly sets a 4 GB driver heap for the next run?",
+ "options": [
+  "Call cache on the input DataFrame before setting the property.",
+  "Set spark.sql.shuffle.partitions to 4g in SparkSession.conf.",
+  "Pass --driver-memory 4g to spark-submit before the driver JVM starts.",
+  "Set spark.executor.memory to 4g after the first action."
+ ],
+ "stem_ja": "A client-mode PySpark application starts with a 1 GB driver JVM heap. Inside the running Python program, the engineer sets spark.driver.memory to 4g and expects the existing driver heap to grow. Which change correctly sets a 4 GB driver heap for the next run?",
+ "options_ja": [
+  "Call cache on the input DataFrame before setting the property.",
+  "Set spark.sql.shuffle.partitions to 4g in SparkSession.conf.",
+  "Pass --driver-memory 4g to spark-submit before the driver JVM starts.",
+  "Set spark.executor.memory to 4g after the first action."
+ ],
+ "explanation_ja": "client modeではapplication内コードを実行する時点でdriver JVMが起動済み。driver heapは起動前に--driver-memory等で指定する。",
+ "distractors_ja": [
+  "cacheは既存JVMの最大heapを拡張しない。",
+  "shuffle partition数はmemory量の設定ではない。",
+  "正答。driver起動時のheap量をcommand lineから渡す。",
+  "executor memoryはdriver heapとは別の設定。"
+ ],
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/configuration.html#application-properties"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/configuration.html#application-properties",
+ "validation": "公式文書と選択肢の整合性を確認。実行未検証。",
+ "revision": null,
+ "images": [],
+ "feedback_ja": {
+  "stem": "クライアントモードのPySparkアプリケーションを、DriverのJVMヒープ1 GBで起動します。エンジニアは実行中のPythonプログラム内でspark.driver.memoryを4gに設定し、既存のDriverヒープが増えることを期待しています。次回の実行でDriverヒープを4 GBに正しく設定する変更はどれですか？",
+  "options": [
+   "プロパティを設定する前に、入力DataFrameでcacheを呼ぶ。",
+   "SparkSession.confでspark.sql.shuffle.partitionsを4gに設定する。",
+   "DriverのJVMが起動する前に、spark-submitに--driver-memory 4gを渡す。",
+   "最初のアクションの後でspark.executor.memoryを4gに設定する。"
+  ],
+  "explanation": "clientモードでPythonの本体が動く時点では、ドライバーJVMは起動済みです。ヒープの大きさは、起動前にspark-submit --driver-memory 4gなどで指定します。",
+  "reasons": [
+   "cacheは既存JVMの最大heapを拡張しない。",
+   "shuffle パーティション数はメモリ量の設定ではない。",
+   "ドライバー起動時のheap量をcommand lineから渡す。",
+   "エグゼキューター メモリはドライバー heapとは別の設定。"
+  ]
+ }
+}

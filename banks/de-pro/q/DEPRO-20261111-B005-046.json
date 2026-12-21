@@ -1,0 +1,34 @@
+{
+ "stem": "An organization must securely share sensitive customer analytics with two external partners:\n\n- \nPartner A has a Unity Catalog-enabled Databricks workspace.\n\n- \nPartner B uses open-source Apache Spark on AWS without Databricks.\n\nWhich sharing strategy provides the appropriate authentication and governance model for each partner?",
+ "options": [
+  "A. Use Databricks-to-Databricks sharing for Partner A without exchanging bearer-token credentials, and use Databricks-to-Open sharing with OIDC federation or bearer-token authentication for Partner B.",
+  "B. Use Databricks-to-Open sharing with bearer-token credentials for both partners.",
+  "C. Use the open protocol for both partners because bearer tokens are always more secure than Databricks-native authentication.",
+  "D. Use the open protocol for both partners because Databricks-to-Databricks sharing cannot operate across cloud providers."
+ ],
+ "stem_ja": "組織は機密性の高い顧客分析データを2社の外部パートナーへ安全に共有する必要があります。\n\n- パートナーA：Unity Catalogが有効なDatabricksワークスペースを持つ。\n- パートナーB：Databricksを使わず、AWS上のオープンソースApache Sparkを使う。\n\nそれぞれに適切な認証・統制モデルを提供する共有方法はどれですか。",
+ "options_ja": [
+  "Aにはbearer tokenを交換せずDatabricks-to-Databricks共有を使い、BにはOIDCフェデレーションまたはbearer token認証のDatabricks-to-Open共有を使う。",
+  "両者ともbearer token認証のDatabricks-to-Open共有を使う。",
+  "bearer tokenはDatabricksネイティブ認証より常に安全なので、両者ともオープンプロトコルを使う。",
+  "Databricks-to-Databricks共有はクラウド間で動かないため、両者ともオープンプロトコルを使う。"
+ ],
+ "explanation_ja": "受信側もUnity Catalog対応Databricksなら、Databricks-to-Databricks共有で受信者識別を使い、トークン交換を避けられます。Databricks外の受信者にはオープン共有を使い、対応する認証を設定します。受信者の実行環境で方式を分けるのが基本であり、クラウドが異なることだけでネイティブ共有が不可能にはなりません。",
+ "distractors_ja": [
+  "受信者の環境に応じて、ネイティブ共有とオープン共有の適切な認証を使い分けています。",
+  "実現可能な場合はありますが、Aで不要なbearer tokenの配布・保管が増えます。",
+  "bearer tokenが常に安全という根拠はなく、配布・漏えい・更新の管理も必要です。",
+  "Databricks-to-Databricks共有はクラウドやリージョンをまたぐ共有にも対応します。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/opensharing",
+ "references": [
+  "https://docs.databricks.com/aws/en/opensharing",
+  "https://docs.databricks.com/aws/en/opensharing/share-data-databricks",
+  "https://docs.databricks.com/aws/en/opensharing/share-data-open",
+  "https://docs.databricks.com/aws/en/opensharing/create-recipient-oidc-fed",
+  "https://docs.databricks.com/aws/en/opensharing/create-recipient-token",
+  "https://docs.databricks.com/aws/en/opensharing/create-share"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

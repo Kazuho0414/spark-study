@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nslow-changing",
+ "stem_ja": "「slow-changing」の意味として最も適切なものを選んでください。",
+ "options": [
+  "リアルタイムの・稼働中の",
+  "目的への寄与や価値が低い",
+  "品質が低い・正確さなどが不十分な",
+  "変化や更新の頻度が低い"
+ ],
+ "options_ja": [
+  "リアルタイムの・稼働中の",
+  "目的への寄与や価値が低い",
+  "品質が低い・正確さなどが不十分な",
+  "変化や更新の頻度が低い"
+ ],
+ "explanation_ja": "slow-changing ＝ 変化や更新の頻度が低い。",
+ "distractors_ja": [
+  "これは live の意味です。slow-changing は「変化や更新の頻度が低い」です。",
+  "これは low-value の意味です。slow-changing は「変化や更新の頻度が低い」です。",
+  "これは low-quality の意味です。slow-changing は「変化や更新の頻度が低い」です。",
+  "正解。slow-changing は「変化や更新の頻度が低い」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

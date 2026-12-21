@@ -1,0 +1,56 @@
+{
+ "stem": "A Spark workload performs wide transformations such as joins and aggregations. One stage runs slowly, and the engineer suspects that one or more tasks are spilling intermediate data from execution memory to local disk.\n\nWhich two locations provide the most direct evidence of spilling?",
+ "options": [
+  "A. SQL query details and job details",
+  "B. Stage details and executor log files",
+  "C. Driver logs and executor logs",
+  "D. Executor details and executor log files",
+  "E. Stage details and the Storage tab"
+ ],
+ "stem_ja": "Sparkワークロードが、結合や集計などのワイド変換を実行しています。あるステージが遅く、エンジニアは1つ以上のタスクが中間データを実行メモリからローカルディスクへスピルしていると疑っています。\n\nスピルの直接的な証拠を確認できる2か所の組合せはどれですか。",
+ "options_ja": [
+  "SQLクエリの詳細とジョブの詳細。",
+  "ステージの詳細とエグゼキューターのログファイル。",
+  "ドライバーログとエグゼキューターログ。",
+  "エグゼキューターの詳細とエグゼキューターのログファイル。",
+  "ステージの詳細とStorageタブ。"
+ ],
+ "explanation_ja": "ステージ詳細には、タスクのMemory Spill・Disk Spill統計が表示されます。エグゼキューターログでは、実際にスピルした処理の診断メッセージも確認できます。「数値はステージ、実行時の手掛かりはエグゼキューターログ」と結び付けます。Storageタブのキャッシュ使用量は、実行メモリからのスピルとは別です。",
+ "distractors_ja": [
+  "ジョブ詳細は概要が中心です。一方、SQL演算子の詳細にはスピル量が表示され得ます。",
+  "原本の想定正解です。ステージの数値と実行側のログを確認できます。",
+  "エグゼキューターログは有用ですが、ドライバーログだけでタスクのスピルを特定できるとは限りません。",
+  "エグゼキューター概要より、対象ステージのタスク別統計が直接的です。",
+  "Storageタブはキャッシュされたデータを示し、タスクの実行中のスピル量を示す場所ではありません。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/web-ui.html",
+ "references": [
+  "https://spark.apache.org/docs/latest/web-ui.html",
+  "https://docs.databricks.com/aws/en/optimizations/spark-ui-guide/long-spark-stage-page",
+  "https://docs.databricks.com/aws/en/optimizations/spark-ui-guide/",
+  "https://spark.apache.org/docs/latest/monitoring.html",
+  "https://docs.databricks.com/aws/en/optimizations/spark-ui-guide/slow-spark-stage-low-io",
+  "https://spark.apache.org/docs/latest/tuning.html"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。",
+ "revision": {
+  "id": "DEPRO-JA-20261111",
+  "reason": "選択肢EのSQL query detailsをStorage tabへ変更し、想定正解Bと競合する曖昧さを解消。問題文・他の選択肢・正解Bは維持。",
+  "original_correct": [
+   "B"
+  ],
+  "original_stem": "A Spark workload performs wide transformations such as joins and aggregations. One stage runs slowly, and the engineer suspects that one or more tasks are spilling intermediate data from execution memory to local disk.\n\nWhich two locations provide the most direct evidence of spilling?",
+  "original_options": [
+   "A. SQL query details and job details",
+   "B. Stage details and executor log files",
+   "C. Driver logs and executor logs",
+   "D. Executor details and executor log files",
+   "E. Stage details and SQL query details"
+  ],
+  "sources": [
+   "https://spark.apache.org/docs/latest/web-ui.html",
+   "https://docs.databricks.com/aws/en/optimizations/spark-ui-guide/long-spark-stage-page"
+  ]
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nuser-stated",
+ "stem_ja": "「user-stated」の意味として最も適切なものを選んでください。",
+ "options": [
+  "関連性に基づいて対象範囲を絞った",
+  "情報源に固有の",
+  "特定の契約に固有の",
+  "利用者が明示的に述べた"
+ ],
+ "options_ja": [
+  "関連性に基づいて対象範囲を絞った",
+  "情報源に固有の",
+  "特定の契約に固有の",
+  "利用者が明示的に述べた"
+ ],
+ "explanation_ja": "user-stated ＝ 利用者が明示的に述べた。\nstate＝状態／述べる。会話の状態と利用者が述べた内容を区別する。",
+ "distractors_ja": [
+  "これは relevance-scoped の意味です。user-stated は「利用者が明示的に述べた」です。",
+  "これは source-specific の意味です。user-stated は「利用者が明示的に述べた」です。",
+  "これは contract-specific の意味です。user-stated は「利用者が明示的に述べた」です。",
+  "正解。user-stated は「利用者が明示的に述べた」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

@@ -1,0 +1,26 @@
+{
+ "stem": "この語彙は何か？\nbetween sessions",
+ "stem_ja": "「between sessions」の意味として最も適切なものを選んでください。",
+ "options": [
+  "永続化する・永続的な",
+  "セッションとセッションの間に",
+  "耐久的な・実行終了後も残る",
+  "対話ターンでの応答"
+ ],
+ "options_ja": [
+  "永続化する・永続的な",
+  "セッションとセッションの間に",
+  "耐久的な・実行終了後も残る",
+  "対話ターンでの応答"
+ ],
+ "explanation_ja": "between sessions ＝ セッションとセッションの間に。\n前後関係、期間、またぐ範囲、対象内に収まるかを確認する。",
+ "distractors_ja": [
+  "これは persist の意味です。between sessions は「セッションとセッションの間に」です。",
+  "正解。between sessions は「セッションとセッションの間に」です。",
+  "これは durable の意味です。between sessions は「セッションとセッションの間に」です。",
+  "これは turn-response の意味です。between sessions は「セッションとセッションの間に」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "retired": true
+}

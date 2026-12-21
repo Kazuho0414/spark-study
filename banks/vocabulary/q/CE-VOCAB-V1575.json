@@ -1,0 +1,26 @@
+{
+ "stem": "この語彙は何か？\nover-retrieval",
+ "stem_ja": "「over-retrieval」の意味として最も適切なものを選んでください。",
+ "options": [
+  "必要以上に情報を取得すること",
+  "必要な情報を十分に取得できないこと",
+  "取得済みの情報を永続保存すること",
+  "検索する前に対象範囲を限定すること"
+ ],
+ "options_ja": [
+  "必要以上に情報を取得すること",
+  "必要な情報を十分に取得できないこと",
+  "取得済みの情報を永続保存すること",
+  "検索する前に対象範囲を限定すること"
+ ],
+ "explanation_ja": "over-retrieval ＝ 必要以上に情報を取得すること。\n前後関係、期間、またぐ範囲、対象内に収まるかを確認する。\n取得不足・過剰取得・取得の実行時機を区別する。retrievalは取得で、retentionの保持とは異なる。",
+ "distractors_ja": [
+  "正解。over-retrieval は「必要以上に情報を取得すること」です。",
+  "こちらはunder-retrievalです。overは過剰、underは不足を表します。",
+  "こちらは記憶の永続化です。取得量が多すぎることとは異なります。",
+  "こちらはpre-filteringや対象範囲の限定です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "retired": true
+}

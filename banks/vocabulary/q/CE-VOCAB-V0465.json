@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nstatic",
+ "stem_ja": "「static」の意味として最も適切なものを選んでください。",
+ "options": [
+  "入力や状況に合わせて都度変わる",
+  "実行終了後も保存された状態が残る",
+  "静的な・事前に固定した",
+  "実行中だけ存在し、終了すると消える"
+ ],
+ "options_ja": [
+  "入力や状況に合わせて都度変わる",
+  "実行終了後も保存された状態が残る",
+  "静的な・事前に固定した",
+  "実行中だけ存在し、終了すると消える"
+ ],
+ "explanation_ja": "static ＝ 静的な・事前に固定した。\n情報の時点・更新頻度・保持期間が要件に合うか確認する。\ndurable/persistentは永続性、static/dynamicは読込・判断の方式。別の軸として区別する。",
+ "distractors_ja": [
+  "これはdynamic（動的な）です。staticは事前に固定した状態です。",
+  "これはdurable/persistent（永続的な）です。固定かどうかと永続性を分けます。",
+  "正解。static は「静的な・事前に固定した」です。",
+  "これはtransient（短命な・一時的な）です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

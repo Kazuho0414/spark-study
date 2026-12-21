@@ -1,0 +1,32 @@
+{
+ "stem": "The Databricks CLI is installed and authenticated. A data engineer must copy a custom Python wheel from a local development environment to cloud object storage exposed through a DBFS mount so that a production job can reference it.\n\nWhich Databricks CLI command group should be used?",
+ "options": [
+  "A. `configure`",
+  "B. `fs`",
+  "C. `workspace`",
+  "D. `libraries`"
+ ],
+ "stem_ja": "Databricks CLIはインストール済みで認証済みです。データエンジニアは、本番ジョブから参照できるよう、ローカル開発環境の独自Python wheelを、DBFSマウント経由で利用するクラウドオブジェクトストレージへコピーする必要があります。\n\nどのDatabricks CLIコマンドグループを使いますか。",
+ "options_ja": [
+  "`configure`",
+  "`fs`",
+  "`workspace`",
+  "`libraries`"
+ ],
+ "explanation_ja": "目的はパッケージのインストールではなく、ローカルファイルをDBFSパスへコピーすることです。ファイル操作のfsグループを使い、databricks fs cpで転送します。workspaceはノートブックなどのワークスペース資産、librariesはライブラリの管理、configureは認証設定です。操作対象が「ファイルの転送」なのかを先に見極めます。",
+ "distractors_ja": [
+  "認証プロファイルなどを設定するコマンドです。既に認証済みであり、wheelのコピーは行いません。",
+  "ファイルシステム操作のグループです。cpでローカルからdbfs:/のマウント先へコピーできます。",
+  "ワークスペース内のノートブック等を扱うグループで、DBFSへの一般的なファイル転送とは別です。",
+  "ライブラリのインストール等を管理するもので、ローカルwheelをマウントへコピーするコマンドではありません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/dev-tools/cli/reference/fs-commands",
+ "references": [
+  "https://docs.databricks.com/aws/en/dev-tools/cli/reference/fs-commands",
+  "https://docs.databricks.com/aws/en/dev-tools/cli/reference/workspace-commands",
+  "https://docs.databricks.com/aws/en/libraries/",
+  "https://docs.databricks.com/aws/en/files/"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

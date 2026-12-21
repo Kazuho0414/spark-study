@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\ncoarsely",
+ "stem_ja": "「coarsely」の意味として最も適切なものを選んでください。",
+ "options": [
+  "分割の境界を置く位置の決め方",
+  "記述・実行・修正を繰り返す処理",
+  "粒度が粗い・複数の作業を大きくまとめた",
+  "事例・案件・調査対象"
+ ],
+ "options_ja": [
+  "分割の境界を置く位置の決め方",
+  "記述・実行・修正を繰り返す処理",
+  "粒度が粗い・複数の作業を大きくまとめた",
+  "事例・案件・調査対象"
+ ],
+ "explanation_ja": "coarsely ＝ 粒度が粗い・複数の作業を大きくまとめた。",
+ "distractors_ja": [
+  "これは boundary-placement の意味です。coarsely は「粒度が粗い・複数の作業を大きくまとめた」です。",
+  "これは write-run-fix の意味です。coarsely は「粒度が粗い・複数の作業を大きくまとめた」です。",
+  "正解。coarsely は「粒度が粗い・複数の作業を大きくまとめた」です。",
+  "これは case の意味です。coarsely は「粒度が粗い・複数の作業を大きくまとめた」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

@@ -1,0 +1,26 @@
+{
+ "stem": "この語彙は何か？\nself-contained",
+ "stem_ja": "「self-contained」の意味として最も適切なものを選んでください。",
+ "options": [
+  "解釈が複数あり得る曖昧な依頼",
+  "〜以来・〜なので",
+  "決して〜ない",
+  "必要な情報がその中だけで完結している"
+ ],
+ "options_ja": [
+  "解釈が複数あり得る曖昧な依頼",
+  "〜以来・〜なので",
+  "決して〜ない",
+  "必要な情報がその中だけで完結している"
+ ],
+ "explanation_ja": "self-contained ＝ 必要な情報がその中だけで完結している。",
+ "distractors_ja": [
+  "これは ambiguous-request の意味です。self-contained は「必要な情報がその中だけで完結している」です。",
+  "これは since の意味です。self-contained は「必要な情報がその中だけで完結している」です。",
+  "これは never の意味です。self-contained は「必要な情報がその中だけで完結している」です。",
+  "正解。self-contained は「必要な情報がその中だけで完結している」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "retired": true
+}

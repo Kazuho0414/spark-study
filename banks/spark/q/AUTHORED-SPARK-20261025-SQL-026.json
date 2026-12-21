@@ -1,0 +1,46 @@
+{
+ "stem": "A Spark 3.5.6 session has spark.sql.ansi.enabled=true. A STRING column raw_id contains valid integer strings and malformed values such as 'bad'. The report must convert valid values to INT and return NULL for malformed values, while leaving ANSI mode enabled for all other operations. Which SQL expression should be used?",
+ "options": [
+  "CAST(raw_id AS INT)",
+  "COALESCE(CAST(raw_id AS INT), 0)",
+  "CAST(raw_id AS STRING)",
+  "TRY_CAST(raw_id AS INT)"
+ ],
+ "explanation_ja": "TRY_CASTは変換できる値を指定型にし、入力不正やオーバーフローによる変換時エラーをNULLにする。通常のCASTはANSI有効時に不正な数値文字列で例外を出す。セッション全体のANSI設定を変える必要はない。",
+ "distractors_ja": [
+  "ANSI有効時にbadのINT変換で例外が発生する。",
+  "内側のCASTが先に失敗する。さらに要件は0ではなくNULL。",
+  "文字列のままで、要求されたINTへの変換にならない。",
+  "正解。局所的に失敗をNULLへ変換し、ANSI設定を維持する。"
+ ],
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/sql-ref-ansi-compliance.html"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/sql-ref-ansi-compliance.html",
+ "images": [],
+ "revision": null,
+ "validation": "公式Spark 3.5.6文書・選択肢・既存問題との論点差を確認。Spark実行は未検証。",
+ "stem_ja": "A Spark 3.5.6 session has spark.sql.ansi.enabled=true. A STRING column raw_id contains valid integer strings and malformed values such as 'bad'. The report must convert valid values to INT and return NULL for malformed values, while leaving ANSI mode enabled for all other operations. Which SQL expression should be used?",
+ "options_ja": [
+  "CAST(raw_id AS INT)",
+  "COALESCE(CAST(raw_id AS INT), 0)",
+  "CAST(raw_id AS STRING)",
+  "TRY_CAST(raw_id AS INT)"
+ ],
+ "feedback_ja": {
+  "stem": "Spark 3.5.6のセッションでspark.sql.ansi.enabled=trueに設定されています。STRING列raw_idには、有効な整数の文字列と、'bad'のような不正な値が含まれています。他のすべての操作ではANSIモードを有効のまま維持し、有効な値はINTに変換し、不正な値はNULLとして返す必要があります。使用すべきSQL式はどれですか？",
+  "options": [
+   "CAST(raw_id AS INT)",
+   "COALESCE(CAST(raw_id AS INT), 0)",
+   "CAST(raw_id AS STRING)",
+   "TRY_CAST(raw_id AS INT)"
+  ],
+  "explanation": "TRY_CASTは、有効な値を変換し、不正な入力や変換時のオーバーフローをnullにします。ANSIモードを全体で無効にせず、この変換だけを許容的にできます。",
+  "reasons": [
+   "ANSI有効時にbadのINT変換で例外が発生する。",
+   "内側のCASTが先に失敗する。さらに要件は0ではなくNULL。",
+   "文字列のままで、要求されたINTへの変換にならない。",
+   "局所的に失敗をNULLへ変換し、ANSI設定を維持する。"
+  ]
+ }
+}

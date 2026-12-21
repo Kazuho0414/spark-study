@@ -1,0 +1,46 @@
+{
+ "stem": "A developer can read a CSV directory successfully with a batch reader, but now wants to monitor that directory with spark.readStream. The input has known columns order_id INT and amount DOUBLE. The session retains the default spark.sql.streaming.schemaInference=false. To provide a consistent schema without enabling streaming schema inference, which reader is appropriate?",
+ "options": [
+  "spark.readStream.schema(\"order_id INT, amount DOUBLE\").option(\"header\", True).csv(path)",
+  "spark.readStream.option(\"header\", True).csv(path)",
+  "spark.readStream.option(\"inferSchema\", True).csv(path), with no schema and no session configuration change",
+  "spark.readStream.option(\"header\", True).option(\"maxFilesPerTrigger\", 1).csv(path)"
+ ],
+ "stem_ja": "A developer can read a CSV directory successfully with a batch reader, but now wants to monitor that directory with spark.readStream. The input has known columns order_id INT and amount DOUBLE. The session retains the default spark.sql.streaming.schemaInference=false. To provide a consistent schema without enabling streaming schema inference, which reader is appropriate?",
+ "options_ja": [
+  "spark.readStream.schema(\"order_id INT, amount DOUBLE\").option(\"header\", True).csv(path)",
+  "spark.readStream.option(\"header\", True).csv(path)",
+  "spark.readStream.option(\"inferSchema\", True).csv(path), with no schema and no session configuration change",
+  "spark.readStream.option(\"header\", True).option(\"maxFilesPerTrigger\", 1).csv(path)"
+ ],
+ "explanation_ja": "file-based streamは既定でschemaの明示が必要。headerは列名、maxFilesPerTriggerはinput量であり型schemaを与えない。streaming schema inferenceを有効化しない条件のためschemaを指定する選択肢だけが要件を満たす。",
+ "distractors_ja": [
+  "正答。既知のschemaを明示してstream readerに与える。",
+  "headerは型schemaを提供しない。",
+  "streaming.schemaInference=falseのまま明示schemaなしで読む解決にならない。",
+  "maxFilesPerTriggerはbatch当たりfile数制限で型定義ではない。"
+ ],
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/structured-streaming-programming-guide.html#schema-inference-and-partition-of-streaming-dataframesdatasets"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/structured-streaming-programming-guide.html#schema-inference-and-partition-of-streaming-dataframesdatasets",
+ "validation": "公式文書と選択肢の整合性を確認。実行未検証。",
+ "revision": null,
+ "images": [],
+ "feedback_ja": {
+  "stem": "開発者は、バッチリーダーではCSVディレクトリを正常に読み込めますが、今度はspark.readStreamでそのディレクトリを監視したいと考えています。入力の列はorder_id INT、amount DOUBLEと分かっています。セッションではspark.sql.streaming.schemaInference=falseというデフォルト設定を維持します。ストリーミングのスキーマ推論を有効にせず、一貫したスキーマを指定する適切なリーダーはどれですか？",
+  "options": [
+   "spark.readStream.schema(\"order_id INT, amount DOUBLE\").option(\"header\", True).csv(path)",
+   "spark.readStream.option(\"header\", True).csv(path)",
+   "spark.readStream.option(\"inferSchema\", True).csv(path)を使い、スキーマの指定もセッション設定の変更も行わない。",
+   "spark.readStream.option(\"header\", True).option(\"maxFilesPerTrigger\", 1).csv(path)"
+  ],
+  "explanation": "ファイルのストリーム読み取りでは、既定で明示スキーマが必要です。headerは列名、maxFilesPerTriggerは入力ファイル数なので、列の型の指定にはなりません。",
+  "reasons": [
+   "既知のスキーマを明示してstream readerに与える。",
+   "headerは型スキーマを提供しない。",
+   "streaming.schemaInference=falseのまま明示スキーマなしで読む解決にならない。",
+   "maxFilesPerTriggerはバッチ当たりfile数制限で型定義ではない。"
+  ]
+ }
+}

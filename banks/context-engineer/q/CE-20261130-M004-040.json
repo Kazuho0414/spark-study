@@ -1,0 +1,31 @@
+{
+ "stem": "An automotive parts maker's design-review agent works with engineers over long sessions. Engineers paste long change requests and test reports into their messages and debate trade-offs with the agent, while its few tool calls return short results.\n\nTo ease context pressure, the team turned on tool result clearing. MLflow traces still show the window passing 80% within an hour, and the agent starts missing tolerances the engineers agreed on early in the session.\n\nToken counts per message show about 85% of tokens sit in user turns, and points agreed anywhere in the discussion must carry forward.\n\nWhich assessment and approach fit?",
+ "options": [
+  "Tool result clearing is sufficient once its threshold is lowered, so the agent should clear tool results sooner and keep every user turn in the window as before.",
+  "Tool result clearing is not sufficient, since most tokens sit in user turns, so the agent should use model-written compaction that keeps the agreed points.",
+  "Tool result clearing is not sufficient, so the agent should apply a sliding window that drops the oldest user turns once the window is 80% full.",
+  "Tool result clearing is not sufficient, so the agent should cut each user message to its first 500 tokens before it enters the context."
+ ],
+ "source_explanation": "A trimming rule only helps if it targets where the tokens are and what is stale.\n\nTool result clearing removes old tool output, which Anthropic calls one of the lightest forms of compaction, but here the bulk is user-written discussion whose agreed points stay relevant. Position or length rules would drop those points, so the task needs model-written compaction that reads the turns and keeps what was agreed.\n\nIn practice: measure which kind of message holds the tokens before choosing a heuristic.\n\nResources:\n• [Anthropic Engineering — Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)\n• [Databricks Docs — Tracing overview](https://docs.databricks.com/aws/en/mlflow3/genai/tracing/overview)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+  "https://docs.databricks.com/aws/en/mlflow3/genai/tracing/overview"
+ ],
+ "stem_ja": "ある自動車部品メーカーの設計レビューエージェントは、長いセッションでエンジニアと作業する。エンジニアは長い変更依頼や試験報告をメッセージへ貼り付け、トレードオフを議論する一方、少数のツール呼び出しが返す結果は短い。\n\nコンテキスト負荷を軽くするため、チームはツール結果のクリアリングを有効にした。それでもMLflowトレースでは1時間以内にウィンドウ使用率が80%を超え、エージェントは初期に合意した許容差を見落とし始める。\n\nメッセージ別の集計では、約85%のトークンがユーザーのターンにあり、議論のどこで合意した事項でも後に引き継ぐ必要がある。\n\n適切な評価と方法はどれか？",
+ "options_ja": [
+  "ツール結果のクリアリングはしきい値を下げれば十分である。ツール結果を早めに消し、従来どおりすべてのユーザーターンを残す。",
+  "トークンの大半がユーザーのターンにあるため、ツール結果のクリアリングだけでは不十分である。合意事項を保持する、モデルによるコンパクションを使う。",
+  "ツール結果のクリアリングだけでは不十分なので、使用率80%で最も古いユーザーターンを落とすスライディングウィンドウを使う。",
+  "ツール結果のクリアリングだけでは不十分なので、各ユーザーメッセージをコンテキストに入れる前に先頭500トークンだけに切り詰める。"
+ ],
+ "explanation_ja": "クリアリングは、削除対象に大きなトークンが存在するときに効く。今回は85%がユーザーの議論であり、短いツール結果をさらに消しても主因は残る。議論を読み、合意した許容差や決定事項を保持するコンパクションが適切。単純な位置・長さによる切り捨ては、必要な合意まで失うおそれがある。",
+ "distractors_ja": [
+  "短いツール結果の削除を早めても、85%を占めるユーザー入力に対処できない。",
+  "正解。主な発生源を要約し、議論全体の合意事項を残す。",
+  "古い合意も引き継ぐ必要があるため、古さだけで削除できない。",
+  "必要な条件がメッセージ後半にあると無条件に失われる。"
+ ],
+ "validation": "提供されたMock Exam 4 問40。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

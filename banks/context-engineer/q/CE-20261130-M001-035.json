@@ -1,0 +1,31 @@
+{
+ "stem": "An accounting firm's client-service agent on Model Serving has a 14,000-token system prompt.\n\nMLflow traces from the past month show how often each section was needed:\n\n```\npersona and safety rules ........ 1,200 tokens   100% of sessions\nanswer format and citations ..... 800 tokens     100% of sessions\nyear-end tax filing workflow .... 5,500 tokens   2% of sessions\npayroll correction procedure .... 4,200 tokens   3% of sessions\nbookkeeping glossary ............ 2,300 tokens   60% of sessions\n```\n\nThe team wants a lower baseline token cost on every request, because most sessions are short bookkeeping questions that never touch filing or payroll, and they must not add a retrieval step before each call either.\n\nFiling and payroll answers must still follow each step of their procedures in full, and the safety rules must shape every reply from the first turn.\n\nWhich plan meets both goals?",
+ "options": [
+  "Package all five sections as Agent Skills, so the baseline prompt holds only each skill's name and description",
+  "Summarize every section into one digest of about 2,000 tokens that stays in the system prompt for all requests",
+  "Make the filing and payroll procedures skills that load on demand, and keep the other three sections inline",
+  "Index all five sections in AI Search and pull the top three chunks into the prompt before every call"
+ ],
+ "source_explanation": "Good Agent Skill candidates are capabilities that are long, self-contained and rarely needed, such as the filing and payroll procedures used in 2-3% of sessions.\n\nAs skills, only their name and description stay in the baseline prompt, and the full instructions load when a task calls for them, so most requests pay about 9,700 fewer tokens.\n\nRules that must shape every reply, and content used in most sessions, belong in the system prompt, because on-demand loading would leave them out of turns where they matter.\n\nIn practice: sort sections by how often they are used and whether they must always apply, and move only the rare, self-contained ones into skills.\n\nResources:\n• [Anthropic Engineering — Equipping agents for the real world with Agent Skills](https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills)\n• [Databricks Docs — Extend Genie Code with agent skills](https://docs.databricks.com/aws/en/genie-code/skills)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills",
+  "https://docs.databricks.com/aws/en/genie-code/skills"
+ ],
+ "stem_ja": "会計事務所の顧客対応エージェントはModel Serving上で動き、システムプロンプトは14,000トークンあります。\n\n過去1か月のMLflowトレースでは、各節が必要になった頻度は次のとおりです。\n\n```\n役割と安全規則 ................. 1,200トークン  セッションの100%\n回答形式と引用 .................   800トークン  セッションの100%\n年末の税務申告ワークフロー ..... 5,500トークン  セッションの2%\n給与訂正手順 ................... 4,200トークン  セッションの3%\n簿記用語集 ..................... 2,300トークン  セッションの60%\n```\n\n大半は申告や給与を扱わない短い簿記の質問なので、すべてのリクエストにかかる基本トークン費用を下げたいと考えています。また、各呼び出しの前に検索段階を追加してはいけません。\n\n申告や給与への回答では手順を省略せず完全に守り、安全規則は最初のターンからすべての回答へ適用する必要があります。\n\n両方の目標を満たす計画はどれですか。",
+ "options_ja": [
+  "5節すべてをAgent Skillsへパッケージ化し、基本プロンプトには各スキルの名前と説明だけを置きます。",
+  "各節を合計約2,000トークンの1つの要約へまとめ、すべてのリクエストのシステムプロンプトに保持します。",
+  "申告と給与の手順を必要時に読み込むスキルにし、ほかの3節はプロンプト内に残します。",
+  "5節すべてをAI Searchへ索引化し、各呼び出し前に上位3チャンクをプロンプトへ取得します。"
+ ],
+ "explanation_ja": "まれにしか使わない長い自己完結した手順は、Skillsとして必要時に全文を読み込むのに適しています。常時適用すべき安全・形式の規則や頻出用語は残します。5,500＋4,200＝9,700トークン分の手順本文を基本入力から外せますが、スキルの名前と説明分の小さな負担は残ります。",
+ "distractors_ja": [
+  "安全規則まで必要時読込にすると、最初からすべての回答へ適用するという条件を満たせません。",
+  "手順を短い要約へ置き換えると、完全に守るべき申告・給与手順を落とす可能性があります。",
+  "頻度と常時適用の必要性で切り分け、まれな長い手順だけを必要時に読み込みます。",
+  "各呼び出し前に検索を追加しないという条件に反し、手順全体が取得できる保証もありません。"
+ ],
+ "validation": "提供されたMock Exam 1 問35。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

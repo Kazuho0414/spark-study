@@ -1,0 +1,31 @@
+{
+ "stem": "A clinic network's policy assistant must answer staff questions only from the retrieved policy documents, with no unsupported claims.\n\nTwo context configurations were evaluated in one MLflow 3 experiment on the same evaluation dataset:\n\n```\nconfig  context                    RelevanceToQuery  RetrievalGroundedness\nA       memory summary + 10 chunks       0.93              0.78\nB       5 chunks, no summary             0.86              0.95\n```\n\nClinicians act on the answers directly, so an answer that sounds right but is not backed by policy is the costly failure.\n\nWhich configuration is more reliable for this task, and why?",
+ "options": [
+  "Configuration A, because its higher RelevanceToQuery score shows that its answers address the staff member's actual question more often.",
+  "Configuration B, because answers must be backed by the retrieved policy text, and that support is what RetrievalGroundedness scores.",
+  "Configuration A, because loading a memory summary and ten chunks gives the model more policy context to draw on for each answer it writes.",
+  "Configuration B, because it loads fewer chunks and no summary, so each request uses fewer tokens and costs less to serve."
+ ],
+ "source_explanation": "Picking the more reliable configuration starts with naming the metric that matches the task. RelevanceToQuery asks whether the response addresses the request, while RetrievalGroundedness asks whether it is supported by the retrieved context, that is, whether the agent is hallucinating.\n\nFor a policy assistant that must not make unsupported claims, groundedness is the deciding metric, so B wins even though A looks more relevant.\n\nIn practice: decide which judge reflects the task's failure cost before you read the results table.\n\nResources:\n• [Databricks Docs — Built-in LLM judges](https://docs.databricks.com/aws/en/mlflow3/genai/eval-monitor/concepts/judges/)\n• [Databricks Docs — Tutorial: Evaluate and improve an agent](https://docs.databricks.com/aws/en/mlflow3/genai/eval-monitor/evaluate-app)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://docs.databricks.com/aws/en/mlflow3/genai/eval-monitor/concepts/judges/",
+  "https://docs.databricks.com/aws/en/mlflow3/genai/eval-monitor/evaluate-app"
+ ],
+ "stem_ja": "ある診療所ネットワークの方針アシスタントは、取得した方針文書だけに基づいて職員の質問に答え、裏付けのない主張をしてはならない。\n\n同じ評価データセットで、一つのMLflow 3実験内の二つのコンテキスト構成を評価した。\n\n```\n構成  コンテキスト               RelevanceToQuery  RetrievalGroundedness\nA     メモリ要約＋10チャンク       0.93              0.78\nB     5チャンク、要約なし          0.86              0.95\n```\n\n医療従事者は回答に基づいて直接行動するため、もっともらしいが方針の裏付けがない回答こそ、損失の大きい失敗である。\n\nこのタスクでより信頼できる構成と理由はどれか？",
+ "options_ja": [
+  "構成A。高いRelevanceToQueryが、職員の実際の質問に回答する頻度の高さを示すためである。",
+  "構成B。取得した方針文書の裏付けが必要であり、その裏付けを評価するのがRetrievalGroundednessだからである。",
+  "構成A。メモリ要約と十個のチャンクをロードすれば、各回答で参照できる方針のコンテキストが多くなるためである。",
+  "構成B。チャンクが少なく要約もないため、依頼ごとのトークンと提供費用が少なくなるためである。"
+ ],
+ "explanation_ja": "指標はタスクで最も避けたい失敗に合わせて選ぶ。質問との関連性が高くても、方針に根拠のない回答は許容できない。取得内容による裏付けを測るRetrievalGroundednessが0.95のBを優先する。Bを選ぶ理由は単なる安さではなく、裏付けを必須とする要件に対して高い測定値を持つこと。",
+ "distractors_ja": [
+  "質問への関連性と、方針文書に裏付けられていることは別の評価である。",
+  "正解。最も重要な失敗に直接対応する根拠性が高い。",
+  "情報量が多くても、裏付けのない回答を減らすとは限らない。",
+  "費用は利点になり得るが、このタスクで信頼性を決める主な理由ではない。"
+ ],
+ "validation": "提供されたMock Exam 1 問4。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

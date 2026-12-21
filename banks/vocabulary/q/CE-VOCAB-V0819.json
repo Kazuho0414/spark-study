@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nlayer",
+ "stem_ja": "「layer」の意味として最も適切なものを選んでください。",
+ "options": [
+  "層・処理レイヤー",
+  "平均・平均値",
+  "利用者の意図に基づく",
+  "狭い・対象を絞った・狭く"
+ ],
+ "options_ja": [
+  "層・処理レイヤー",
+  "平均・平均値",
+  "利用者の意図に基づく",
+  "狭い・対象を絞った・狭く"
+ ],
+ "explanation_ja": "layer ＝ 層・処理レイヤー。",
+ "distractors_ja": [
+  "正解。layer は「層・処理レイヤー」です。",
+  "これは average の意味です。layer は「層・処理レイヤー」です。",
+  "これは intent-based の意味です。layer は「層・処理レイヤー」です。",
+  "これは narrow の意味です。layer は「層・処理レイヤー」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

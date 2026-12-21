@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nconclude",
+ "stem_ja": "「conclude」の意味として最も適切なものを選んでください。",
+ "options": [
+  "コード・プログラム・識別番号",
+  "結論を出す・結論",
+  "インシデント・障害案件",
+  "正確な・正確に・正確性"
+ ],
+ "options_ja": [
+  "コード・プログラム・識別番号",
+  "結論を出す・結論",
+  "インシデント・障害案件",
+  "正確な・正確に・正確性"
+ ],
+ "explanation_ja": "conclude ＝ 結論を出す・結論。",
+ "distractors_ja": [
+  "これは code の意味です。conclude は「結論を出す・結論」です。",
+  "正解。conclude は「結論を出す・結論」です。",
+  "これは incident の意味です。conclude は「結論を出す・結論」です。",
+  "これは accurate の意味です。conclude は「結論を出す・結論」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

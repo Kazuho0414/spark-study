@@ -1,0 +1,40 @@
+{
+ "stem": "A production pipeline reads records from Kafka and writes selected fields to Delta Lake. After three months, an engineer discovers that a critical source field was never included in the Delta tables. Kafka retains records for only seven days, and no independent archive of the complete Kafka payload exists.\n\nWhich design would allow this type of omission to be corrected more reliably in the future?",
+ "options": [
+  "A. Depend on the Delta transaction log and Structured Streaming checkpoint because together they retain the complete history of every Kafka message.",
+  "B. Enable Delta schema evolution because it can reconstruct previously omitted field values from the original Kafka messages.",
+  "C. Depend on Delta Lake to verify automatically that every source field has been written to the ingestion table.",
+  "D. Rely on Delta Lake time travel because records stored in Delta Lake can never be permanently removed.",
+  "E. Ingest the complete raw Kafka payload and relevant Kafka metadata into a bronze Delta table, creating a durable source from which downstream tables can be replayed."
+ ],
+ "stem_ja": "本番パイプラインがKafkaからレコードを読み、選択したフィールドをDelta Lakeへ書き込んでいます。3か月後、重要なソースフィールドをDeltaテーブルへ一度も保存していなかったことが分かりました。Kafkaの保持期間は7日だけで、完全なKafkaペイロードの独立したアーカイブもありません。\n\n将来、この種の欠落をより確実に修正できるようにする設計はどれですか。",
+ "options_ja": [
+  "Deltaトランザクションログと構造化ストリーミングのチェックポイントが、すべてのKafkaメッセージの全履歴を保持することに依存する。",
+  "以前に省略したフィールド値を元のKafkaメッセージから復元できるため、Deltaのスキーマ進化を有効化する。",
+  "ソースの全フィールドが取り込みテーブルへ書かれたかを、Delta Lakeが自動検証することに依存する。",
+  "Delta Lakeへ保存したレコードは完全削除できないため、タイムトラベルに依存する。",
+  "完全な生のKafkaペイロードと必要なKafkaメタデータをbronzeのDeltaテーブルへ取り込み、下流テーブルを再処理できる永続的なソースを作る。"
+ ],
+ "explanation_ja": "保存しなかった値を、Deltaの機能だけで後から復元することはできません。生のペイロードをbronzeに残しておけば、下流の選択・変換を修正して再処理できます。チェックポイントは処理位置であり、ソースメッセージ全部のバックアップではない点が重要です。",
+ "distractors_ja": [
+  "ログとチェックポイントが、未保存フィールドを含む完全なKafka履歴を持つわけではありません。",
+  "スキーマ進化は、存在しない過去の値を自動復元しません。",
+  "Deltaが、ソースの全フィールドの保存漏れを自動検出する保証はありません。",
+  "タイムトラベルは保持済みの過去版を読む機能で、未保存の値は作れません。",
+  "原本データを保持し、後から別の変換で再実行できます。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/structured-streaming/checkpoints",
+ "references": [
+  "https://docs.databricks.com/aws/en/structured-streaming/checkpoints",
+  "https://docs.databricks.com/aws/en/tables/update-schema",
+  "https://docs.databricks.com/aws/en/lakehouse-architecture/reliability/best-practices",
+  "https://docs.databricks.com/aws/en/tables/history",
+  "https://docs.databricks.com/aws/en/tables/operations/vacuum",
+  "https://docs.databricks.com/aws/en/ldp/full-refresh-st",
+  "https://docs.databricks.com/aws/en/ingestion/lakeflow-connect/kafka-reference",
+  "https://docs.databricks.com/aws/en/lakehouse/medallion",
+  "https://docs.databricks.com/aws/en/connect/streaming/kafka/"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

@@ -1,0 +1,34 @@
+{
+ "stem": "A data engineer must export the configuration of an existing Lakeflow pipeline, store the configuration in version control, modify its identity and environment-specific settings, and use it to create another pipeline.\n\nWhich CLI workflow is appropriate?",
+ "options": [
+  "A. List every pipeline, parse the summary returned for the required pipeline, and submit that summary to the create command.",
+  "B. Stop the existing pipeline and pass the response from the stop command to a reset command.",
+  "C. Retrieve the existing pipeline with the get command, extract its specification, remove its existing identifier, assign a new name, and submit the modified JSON to the create command.",
+  "D. Clone the pipeline, retrieve the clone with a get-JSON command, and save the result to Git."
+ ],
+ "stem_ja": "データエンジニアは既存のLakeflowパイプライン設定をエクスポートしてバージョン管理へ保存し、識別情報と環境固有設定を変更して、別のパイプラインを作る必要があります。\n\n適切なCLIワークフローはどれですか。",
+ "options_ja": [
+  "全パイプラインを一覧取得し、必要なパイプラインのサマリーを解析してcreateへ渡す。",
+  "既存パイプラインを停止し、stopの応答をresetコマンドへ渡す。",
+  "getで既存パイプラインを取得し、specを取り出して既存IDを除き、新しい名前を付け、変更したJSONをcreateへ渡す。",
+  "パイプラインをクローンし、get-JSONコマンドで取得してGitへ保存する。"
+ ],
+ "explanation_ja": "getの応答には再利用可能なspecと、ID・状態などの運用メタデータが含まれます。新規作成にはspecを基に名前や環境設定を変更し、既存識別子を再利用しないようにします。一覧の要約や停止操作の応答を、そのまま作成設定として使うことはできません。",
+ "distractors_ja": [
+  "一覧の要約には、再作成に必要な完全な設定が含まれるとは限りません。",
+  "停止やリセットは、新しい独立パイプラインの設定をエクスポート・作成する操作ではありません。",
+  "詳細のspecを再利用し、既存ID等を除いて新規作成用に整える正しい流れです。",
+  "この形のcloneとget-JSONを前提にするのは、対応するパイプラインCLI操作として不適切です。"
+ ],
+ "source_url": "https://docs.databricks.com/api/workspace/pipelines/get",
+ "references": [
+  "https://docs.databricks.com/api/workspace/pipelines/get",
+  "https://docs.databricks.com/aws/en/dev-tools/cli/reference/pipelines-commands",
+  "https://docs.databricks.com/aws/en/ldp/configure-pipeline",
+  "https://docs.databricks.com/aws/en/dev-tools/cli/bundle-commands",
+  "https://docs.databricks.com/aws/en/dev-tools/bundles/migrate-resources",
+  "https://docs.databricks.com/aws/en/dev-tools/bundles/pipelines-tutorial"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

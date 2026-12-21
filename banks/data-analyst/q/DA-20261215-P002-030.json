@@ -1,0 +1,30 @@
+{
+ "stem": "Which statement correctly describes subqueries in Databricks SQL?",
+ "options": [
+  "Databricks SQL does not support subqueries.",
+  "Subqueries act as user-defined functions for converting data types.",
+  "Subqueries can retrieve results without creating a table or view.",
+  "Subqueries act as built-in functions for converting data types."
+ ],
+ "source_explanation": "Correct Answer\n\nC. Subqueries can retrieve results without creating a table or view.\n\nExam Reasoning Explanation\n\nA subquery is a query nested within another query. It produces a result the surrounding query can use, without requiring the analyst to save that result as a new table or view.\n\nKey Exam Clues\n\n- “Subqueries” — technical signal: Refers to nested SQL queries.\n\n- “Without creating a table or view” — capability distinction: Separates a query result from a persisted database object.\n\nWhy This Is Correct\n\nDatabricks SQL supports subqueries as constructs that produce intermediate results. For example, a subquery can supply rows to an outer query while reading an existing table; neither query has to create another table or view.\n\nWhy the Other Options Are Not the Best Fit\n\n- Option A — Incorrect: Subqueries are supported in Databricks SQL.\n\n- Option B — Incorrect: A subquery is not a user-defined function. Its purpose is to produce a query result, not to serve as a type-conversion function.\n\n- Option D — Incorrect: A subquery is not a built-in conversion function. `CAST`, for example, converts a value to a target data type.\n\nExam Trap\n\nA scalar subquery can return one value, which may make it look function-like. It remains a nested query; returning a value does not turn it into a type-conversion function.\n\nFoundation Concept\n\nA table or view is a named database object. A subquery supplies a result within a SQL statement and can be used without creating either object.\n\nReal-World Connection\n\nAn analyst can filter customers using a nested query that finds qualifying orders. This answers the immediate question without adding a table or view that the team would then need to manage.\n\nMemory Hook\n\nSubquery = query inside a query; `CAST` = type conversion.\n\n30-Second Exam Takeaway\n\nChoose C. Databricks SQL supports nested queries that retrieve results without creating a table or view.\n\nOfficial References\n\n[Databricks — Query](https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-qry-query):\n\nSupports: Subqueries as constructs that produce intermediate result sets in Databricks SQL.\n\n[Databricks — table reference](https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-qry-select-table-reference):\n\nSupports: Using a subquery as an intermediate result within SQL.\n\n[Databricks — cast function](https://docs.databricks.com/aws/en/sql/language-manual/functions/cast):\n\nSupports: The distinction between subqueries and data-type conversion.\n\n[Databricks — Certified Data Analyst Associate exam guide](https://www.databricks.com/sites/default/files/2025-10/databricks-certified-data-analyst-associate-oct-2025.pdf):\n\nSupports: The official domain covering SQL query execution.",
+ "source_option_explanations": [
+  "Option A — Incorrect: Subqueries are supported in Databricks SQL.",
+  "Option B — Incorrect: A subquery is not a user-defined function. Its purpose is to produce a query result, not to serve as a type-conversion function.",
+  "Correct Answer\n\nC. Subqueries can retrieve results without creating a table or view.\n\nExam Reasoning Explanation\n\nA subquery is a query nested within another query. It produces a result the surrounding query can use, without requiring the analyst to save that result as a new table or view.\n\nKey Exam Clues\n\n- “Subqueries” — technical signal: Refers to nested SQL queries.\n\n- “Without creating a table or view” — capability distinction: Separates a query result from a persisted database object.\n\nWhy This Is Correct\n\nDatabricks SQL supports subqueries as constructs that produce intermediate results. For example, a subquery can supply rows to an outer query while reading an existing table; neither query has to create another table or view.",
+  "Option D — Incorrect: A subquery is not a built-in conversion function. `CAST`, for example, converts a value to a target data type."
+ ],
+ "references": [
+  "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-qry-query",
+  "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-qry-select-table-reference",
+  "https://docs.databricks.com/aws/en/sql/language-manual/functions/cast"
+ ],
+ "source_url": "https://www.udemy.com/course/databricks-certified-data-analyst-associate-practice-tests-z/",
+ "explanation_ja": "回答後の英語原文解説を参照してください。",
+ "distractors_ja": [
+  "原文解説を参照してください。",
+  "原文解説を参照してください。",
+  "原文解説を参照してください。",
+  "原文解説を参照してください。"
+ ],
+ "validation": "添付の英語原文と正答キーを保持。日本語の全文訳は未収録。原資料に由来する旧UI・用語を含みます。"
+}

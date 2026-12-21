@@ -1,0 +1,26 @@
+{
+ "stem": "この語彙は何か？\nscript",
+ "stem_ja": "「script」の意味として最も適切なものを選んでください。",
+ "options": [
+  "分割した小さなタスク",
+  "古くなった・最新ではない・陳腐化",
+  "週をまたぐ",
+  "スクリプト・実行手順のコード"
+ ],
+ "options_ja": [
+  "分割した小さなタスク",
+  "古くなった・最新ではない・陳腐化",
+  "週をまたぐ",
+  "スクリプト・実行手順のコード"
+ ],
+ "explanation_ja": "script ＝ スクリプト・実行手順のコード。",
+ "distractors_ja": [
+  "これは sub-task の意味です。script は「スクリプト・実行手順のコード」です。",
+  "これは stale の意味です。script は「スクリプト・実行手順のコード」です。",
+  "これは cross-week の意味です。script は「スクリプト・実行手順のコード」です。",
+  "正解。script は「スクリプト・実行手順のコード」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "retired": true
+}

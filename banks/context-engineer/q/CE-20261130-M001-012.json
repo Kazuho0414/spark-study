@@ -1,0 +1,31 @@
+{
+ "stem": "A field-service agent at an energy utility connects to five MCP servers: work orders, asset telemetry, outage analytics, a parts catalog and a crew scheduler. Together they expose 64 tools, and their full definitions take about 48,000 tokens before the first user message.\n\nTraces show that 90% of sessions call only four tools: get_work_order, update_work_order, get_asset_readings and find_crew.\n\nThe server owners will not merge or rewrite their tools this quarter, and the four common tools must be callable on the first turn without an extra lookup. Selection accuracy on the rarely used tools has also dropped as servers were added.\n\nWhich change best reduces the upfront context cost while meeting these constraints?",
+ "options": [
+  "Consolidate the 64 tools into about a dozen workflow-level tools per server, so the agent receives fewer and broader definitions covering every operation.",
+  "Keep loading all 64 definitions but enable prompt caching on the tool block, so the repeated 48,000 tokens are cheaper to process on every later turn.",
+  "Move the 60 rare tools into a sub-agent that holds their full definitions, and route a request to it whenever the main agent cannot finish with the four tools.",
+  "Mark the 60 rarely used tools for deferred loading behind a tool search step, and keep the four common tools loaded upfront so each is callable on the first turn."
+ ],
+ "source_explanation": "Progressive disclosure means the model first sees only what it needs to start, and pulls in more tool information when the task calls for it.\n\nWith a tool search step, most tools are deferred and only a small set of frequently used tools stays loaded, so a session that never touches a rare tool never pays for its definition. Fewer definitions in view also makes selection easier, because the model compares a handful of matches instead of 64 tools.\n\nIn practice: keep the three to five tools nearly every session calls loaded upfront and defer the rest behind search.\n\nResources:\n• [Anthropic Engineering — Introducing advanced tool use on the Claude Developer Platform](https://www.anthropic.com/engineering/advanced-tool-use)\n• [Anthropic Engineering — Code execution with MCP: Building more efficient agents](https://www.anthropic.com/engineering/code-execution-with-mcp)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://www.anthropic.com/engineering/advanced-tool-use",
+  "https://www.anthropic.com/engineering/code-execution-with-mcp"
+ ],
+ "stem_ja": "ある電力会社の現場サービスエージェントは、作業指示、設備テレメトリー、停電分析、部品カタログ、作業員の予定管理という五つのMCPサーバーに接続する。合計64ツールの完全な定義は、最初のユーザーメッセージ前に約48,000トークンを占める。\n\nトレースでは90%のセッションが get_work_order、update_work_order、get_asset_readings、find_crew の四つだけを呼ぶ。\n\nサーバーの管理者は今四半期中にツールを統合・書き換えない。また頻出の四つは、追加検索なしで最初のターンから呼べなければならない。サーバー追加に伴い、まれなツールの選択精度も低下している。\n\n条件を満たしながら初期コンテキストの費用を最も減らす変更はどれか？",
+ "options_ja": [
+  "64ツールを各サーバー約12個のワークフロー単位のツールへ統合し、少数の幅広い定義ですべての操作を扱う。",
+  "全64定義のロードを維持し、ツール部分のプロンプトキャッシュを有効にして、後のターンで繰り返す48,000トークンの処理を安くする。",
+  "まれな60ツールを完全定義を持つサブエージェントへ移し、メインが四つで完了できない依頼をその担当へ渡す。",
+  "まれな60ツールをツール検索後の遅延ロード対象にし、頻出の四つは先にロードして最初のターンから呼べるようにする。"
+ ],
+ "explanation_ja": "頻出の四つは先に提示し、残る60個は必要時に検索して定義をロードする。これならツールの作り直しをせず、最初のターンの呼びやすさと、全ツールへの到達性を両立できる。キャッシュは処理費用を下げても、コンテキストを占める定義の量を減らすわけではない。提示する量そのものを絞る。",
+ "distractors_ja": [
+  "管理者が今四半期は統合・書き換えをしないという制約に反する。",
+  "キャッシュしても全定義が入力にあり、注意の負荷や選択の複雑さは残る。",
+  "別エージェントへ全60定義を移すより、必要なものだけを発見・ロードする方が直接的である。",
+  "正解。頻出四つの即時利用を維持し、それ以外の初期定義を省ける。"
+ ],
+ "validation": "提供されたMock Exam 1 問12。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

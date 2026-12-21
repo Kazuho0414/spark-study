@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nsequence",
+ "stem_ja": "「sequence」の意味として最も適切なものを選んでください。",
+ "options": [
+  "同等の・等価な",
+  "順序・一連の処理・順次の",
+  "意味・意味に基づく・意味的に",
+  "中間の・途中段階の"
+ ],
+ "options_ja": [
+  "同等の・等価な",
+  "順序・一連の処理・順次の",
+  "意味・意味に基づく・意味的に",
+  "中間の・途中段階の"
+ ],
+ "explanation_ja": "sequence ＝ 順序・一連の処理・順次の。\n処理順序・継続・依存する入力を取り違えない。",
+ "distractors_ja": [
+  "これは equivalent の意味です。sequence は「順序・一連の処理・順次の」です。",
+  "正解。sequence は「順序・一連の処理・順次の」です。",
+  "これは semantic の意味です。sequence は「順序・一連の処理・順次の」です。",
+  "これは intermediate の意味です。sequence は「順序・一連の処理・順次の」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

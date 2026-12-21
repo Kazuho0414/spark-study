@@ -1,0 +1,30 @@
+{
+ "stem": "A logistics company's shipment-exception agent returns a JSON object that a downstream workflow parses into a ticket.\n\nMLflow traces show the agent picks the right tools and the right facts, but about 15% of responses fail parsing: fields are renamed, a prose sentence comes before the JSON, or the eta field is free text instead of an ISO date.\n\nThe system prompt describes the schema in two sentences and holds four few-shot examples, all showing tool calls and reasoning but each ending in a prose summary. The token budget allows no net growth of the prompt.\n\nWhich change to the examples addresses the failure?",
+ "options": [
+  "Add four more examples covering rare exceptions such as customs holds and damaged pallets, and shorten the schema description to stay in budget.",
+  "Replace two examples with ambiguous requests where the agent asks a clarifying question, since vague inputs produce the malformed replies.",
+  "Rewrite the four examples to end in the exact JSON object, with the real field names and an ISO eta, and trim their prose summaries to fit.",
+  "Remove all four examples and expand the schema description into a full field-by-field specification using the freed tokens."
+ ],
+ "source_explanation": "Examples are read as a picture of the expected behaviour, so four examples that end in prose teach the agent to end in prose, whatever the schema sentence says.\n\nRewriting them to end in the exact JSON object, with the real field names and date format, shows the output structure at no extra cost once the prose is trimmed.\n\nIn practice: when the facts are right but the format drifts, check what your examples demonstrate before adding more instructions.\n\nResources:\n• [Anthropic Engineering — Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
+ ],
+ "stem_ja": "物流会社の配送例外エージェントは、後続ワークフローがチケットとして解析するJSONオブジェクトを返します。\n\nMLflowトレースではツールと事実は正しく選ばれていますが、約15%の回答で解析が失敗します。フィールド名の変更、JSON前の説明文、etaがISO日付ではなく自由文になることが原因です。\n\nシステムプロンプトには2文のスキーマ説明と4件のfew-shot例がありますが、例はツール呼び出しと推論を示す一方、すべて最後が文章による要約です。トークン予算上、プロンプト全体を増やせません。\n\n失敗に対処する例の変更はどれですか？",
+ "options_ja": [
+  "通関保留やパレット破損など、まれな例外の例を4件追加し、予算内に収めるためスキーマ説明を短くする。",
+  "曖昧な入力が不正な応答を生むため、2件を、エージェントが確認質問をする曖昧な依頼の例に置き換える。",
+  "4件の例の最後を、実際のフィールド名とISO形式のetaを持つ正確なJSONに書き換え、文章の要約を削って予算内に収める。",
+  "4件の例をすべて削除し、空いたトークンでスキーマ説明を全フィールドの詳細仕様へ拡張する。"
+ ],
+ "explanation_ja": "モデルは例に示された最終出力形式も学びます。JSONを要求しながら例が文章で終わると、出力契約が競合します。例の末尾を実際に解析可能なJSONにそろえ、正しいキー名と日付形式を示します。「教えたい出力を例でも実演する」がポイントです。事実やツールではなく、出力の形を直します。",
+ "distractors_ja": [
+  "例外の種類を増やしても、誤った最終形式を示す問題は残ります。",
+  "入力の曖昧さが原因という証拠はなく、形式違反への直接対策ではありません。",
+  "正解です。既存の例を正しい出力契約に一致させ、トークン数も抑えられます。",
+  "仕様の詳細化は有用ですが、既存の例を正しく直す方が形式を具体的に示せます。"
+ ],
+ "validation": "提供されたMock Exam 2 問27。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

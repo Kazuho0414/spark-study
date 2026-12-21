@@ -1,0 +1,35 @@
+{
+ "stem": "An always-on Structured Streaming workload applies a CDC feed to a Delta table using frequent `MERGE` operations. During the initial migration, `OPTIMIZE` created files close to 1 GB. Optimized writes and auto compaction are enabled, no fixed target file size is configured, and nearly all recent table operations are `MERGE` operations.\n\nThe table is larger than 10 TB, every physical partition contains at least 1 GB, but many recently created files are smaller than 64 MB.\n\nWhich condition most likely explains the smaller files?",
+ "options": [
+  "A. Databricks selected a smaller target file size to reduce the cost and duration of frequent `MERGE`-oriented rewrites.",
+  "B. Z-ordering prevents files containing Z-order metadata from being compacted.",
+  "C. Bloom filter indexes prevent indexed files from participating in compaction.",
+  "D. Table-size-based autotuning selected smaller files because the entire table exceeds 10 TB.",
+  "E. File-size autotuning selected smaller files based on the amount of data contained in each table partition."
+ ],
+ "stem_ja": "常時稼働の構造化ストリーミング処理が、頻繁なMERGEによってCDCフィードをDeltaテーブルへ反映しています。最初の移行時にはOPTIMIZEで約1 GBのファイルを作成しました。optimized writesとauto compactionは有効で、固定の目標ファイルサイズは指定しておらず、最近のテーブル操作はほぼすべてMERGEです。\n\nテーブルは10 TBを超え、各物理パーティションにも1 GB以上のデータがありますが、最近生成したファイルの多くは64 MB未満です。\n\n小さなファイルが生成される理由として、最も考えられるものはどれですか。",
+ "options_ja": [
+  "頻繁なMERGEによる再書き込みの費用と時間を減らすため、Databricksが小さい目標ファイルサイズを選んだ。",
+  "Z-orderingは、Z-orderメタデータを含むファイルのコンパクションを妨げる。",
+  "Bloom filter索引は、索引付きファイルのコンパクションへの参加を妨げる。",
+  "テーブル全体が10 TBを超えたため、テーブルサイズに基づく自動調整が小さいファイルを選んだ。",
+  "各テーブルパーティションのデータ量に基づいて、自動調整が小さいファイルを選んだ。"
+ ],
+ "explanation_ja": "大きなファイルは読み取りに有利ですが、一部の行を頻繁に更新すると、再書き込み量が増えます。MERGE中心のワークロードでは、書き換えの負担を減らすよう小さいファイルへ自動調整される場合があります。「読み取り向けの大きさ」と「更新効率」のバランスです。",
+ "distractors_ja": [
+  "頻繁な更新による再書き込みの増幅を抑える調整として説明できます。",
+  "Z-orderメタデータが、一般にコンパクションを禁止するわけではありません。",
+  "Bloom filterの存在だけで、対象ファイルをまとめられなくなるわけではありません。",
+  "大きなテーブルほど小さくするという、テーブルサイズ自動調整の説明は逆です。",
+  "この設問の手掛かりはパーティション量ではなく、MERGEが大半という操作傾向です。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/delta/optimize",
+ "references": [
+  "https://docs.databricks.com/aws/en/delta/optimize",
+  "https://docs.databricks.com/aws/en/optimizations/bloom-filters",
+  "https://docs.databricks.com/aws/en/delta/best-practices",
+  "https://docs.databricks.com/aws/en/tables/tune-file-size"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

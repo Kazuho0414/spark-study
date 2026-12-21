@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nsource-selection",
+ "stem_ja": "「source-selection」の意味として最も適切なものを選んでください。",
+ "options": [
+  "コメント・説明注記",
+  "集める・集合・全体として",
+  "上位担当へ引き継ぐ・対応を強める",
+  "適切な情報源を選ぶこと"
+ ],
+ "options_ja": [
+  "コメント・説明注記",
+  "集める・集合・全体として",
+  "上位担当へ引き継ぐ・対応を強める",
+  "適切な情報源を選ぶこと"
+ ],
+ "explanation_ja": "source-selection ＝ 適切な情報源を選ぶこと。\nsourceは情報源、document/corpusは文書、indexは検索用構造。",
+ "distractors_ja": [
+  "これは comment の意味です。source-selection は「適切な情報源を選ぶこと」です。",
+  "これは collection の意味です。source-selection は「適切な情報源を選ぶこと」です。",
+  "これは escalation の意味です。source-selection は「適切な情報源を選ぶこと」です。",
+  "正解。source-selection は「適切な情報源を選ぶこと」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

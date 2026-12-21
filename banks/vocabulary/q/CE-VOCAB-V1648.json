@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nhigh-fidelity",
+ "stem_ja": "「high-fidelity」の意味として最も適切なものを選んでください。",
+ "options": [
+  "元の情報や条件への忠実度が高い",
+  "高い・より高い・最も高い",
+  "利用できない・使用不可の",
+  "誤りや失敗の影響が重大な"
+ ],
+ "options_ja": [
+  "元の情報や条件への忠実度が高い",
+  "高い・より高い・最も高い",
+  "利用できない・使用不可の",
+  "誤りや失敗の影響が重大な"
+ ],
+ "explanation_ja": "high-fidelity ＝ 元の情報や条件への忠実度が高い。\n比較・代替・対照のどちらを選ぶ記述か確認する。",
+ "distractors_ja": [
+  "正解。high-fidelity は「元の情報や条件への忠実度が高い」です。",
+  "これは high の意味です。high-fidelity は「元の情報や条件への忠実度が高い」です。",
+  "これは unavailable の意味です。high-fidelity は「元の情報や条件への忠実度が高い」です。",
+  "これは high-stakes の意味です。high-fidelity は「元の情報や条件への忠実度が高い」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

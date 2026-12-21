@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\ntraining",
+ "stem_ja": "「training」の意味として最も適切なものを選んでください。",
+ "options": [
+  "精緻化する・改善して絞る",
+  "注意散漫・無関係な情報に注意を奪われること",
+  "訓練する・学習させる・学習",
+  "調査する・試験・検査"
+ ],
+ "options_ja": [
+  "精緻化する・改善して絞る",
+  "注意散漫・無関係な情報に注意を奪われること",
+  "訓練する・学習させる・学習",
+  "調査する・試験・検査"
+ ],
+ "explanation_ja": "training ＝ 訓練する・学習させる・学習。",
+ "distractors_ja": [
+  "これは refining の意味です。training は「訓練する・学習させる・学習」です。",
+  "これは distraction の意味です。training は「訓練する・学習させる・学習」です。",
+  "正解。training は「訓練する・学習させる・学習」です。",
+  "これは examining の意味です。training は「訓練する・学習させる・学習」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\ninteractions",
+ "stem_ja": "「interactions」の意味として最も適切なものを選んでください。",
+ "options": [
+  "会話・対話・会話に関する",
+  "やり取りする・対話・相互作用",
+  "注意散漫・無関係な情報に注意を奪われること",
+  "精緻化する・改善して絞る"
+ ],
+ "options_ja": [
+  "会話・対話・会話に関する",
+  "やり取りする・対話・相互作用",
+  "注意散漫・無関係な情報に注意を奪われること",
+  "精緻化する・改善して絞る"
+ ],
+ "explanation_ja": "interactions ＝ やり取りする・対話・相互作用。",
+ "distractors_ja": [
+  "これは conversation の意味です。interactions は「やり取りする・対話・相互作用」です。",
+  "正解。interactions は「やり取りする・対話・相互作用」です。",
+  "これは distraction の意味です。interactions は「やり取りする・対話・相互作用」です。",
+  "これは refining の意味です。interactions は「やり取りする・対話・相互作用」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

@@ -1,0 +1,36 @@
+{
+ "stem": "A data-ingestion task reads approximately 1 TiB of splittable, line-delimited JSON and writes an unpartitioned Parquet dataset. The pipeline performs only narrow transformations.\n\nThe engineer wants approximately 512 MiB input partitions and correspondingly large Parquet part files while avoiding a shuffle. Assume the expected Parquet compression ratio has already been considered.\n\nWhich strategy provides the best performance?",
+ "options": [
+  "A. Set `spark.sql.files.maxPartitionBytes` to 512 MiB, read the JSON, execute the narrow transformations, and write the result to Parquet.",
+  "B. Set `spark.sql.shuffle.partitions` to 2,048, sort the data, and write it to Parquet.",
+  "C. Set `spark.sql.adaptive.advisoryPartitionSizeInBytes` to 512 MiB and call `coalesce(2048)` before writing.",
+  "D. Execute the transformations and call `repartition(2048)` before writing.",
+  "E. Set `spark.sql.shuffle.partitions` to 512 without introducing a shuffle operation."
+ ],
+ "stem_ja": "取り込みタスクが、分割可能な行区切りJSONを約1 TiB読み取り、パーティション分割しないParquetデータセットへ書き込みます。パイプラインではナロー変換だけを実行します。\n\nエンジニアは、入力パーティションを約512 MiBとし、それに応じた大きなParquetのpartファイルを、シャッフルせずに生成したいと考えています。Parquetの想定圧縮率は既に考慮しているものとします。\n\n最も性能がよい戦略はどれですか。",
+ "options_ja": [
+  "spark.sql.files.maxPartitionBytesを512 MiBに設定してJSONを読み取り、ナロー変換を実行してParquetへ書き込む。",
+  "spark.sql.shuffle.partitionsを2,048に設定し、データをソートしてParquetへ書き込む。",
+  "spark.sql.adaptive.advisoryPartitionSizeInBytesを512 MiBに設定し、書き込み前にcoalesce(2048)を呼び出す。",
+  "変換を実行した後、書き込み前にrepartition(2048)を呼び出す。",
+  "シャッフル操作を追加せず、spark.sql.shuffle.partitionsを512に設定する。"
+ ],
+ "explanation_ja": "入力ファイルの分割サイズはmaxPartitionBytesで調整します。後続がナロー変換だけなら、その分割を大きく変えずに書き込みへ進めます。shuffle.partitionsはシャッフル後の数、AQEのサイズ設定もシャッフルの調整なので、今回の入口のサイズ調整とは役割が違います。",
+ "distractors_ja": [
+  "入力の読み取りサイズを直接調整し、不要な再分配を避けられます。",
+  "ソートで不要なシャッフルが生じ、シャッフル回避の条件に合いません。",
+  "AQEの助言サイズはファイル入力サイズを直接変えず、coalesceも分割を増やせません。",
+  "repartitionはシャッフルを起こすので、明示された条件に反します。",
+  "シャッフルがなければ、この設定だけで入力や出力の分割数は変わりません。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.repartition.html",
+ "references": [
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.repartition.html",
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.coalesce.html?utm_source=chatgpt.com",
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.coalesce.html",
+  "https://docs.databricks.com/aws/en/tables/tune-file-size",
+  "https://spark.apache.org/docs/latest/sql-performance-tuning.html"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

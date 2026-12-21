@@ -1,0 +1,31 @@
+{
+ "stem": "A global bank's operations agent connects to 40 MCP servers with about 2,000 tools.\n\nIt already uses staged discovery: a flat index of every tool's name and one-line description is loaded at session start, and full schemas load on demand.\n\nThe flat index alone now takes about 50,000 tokens, although a session touches only two or three servers.\n\nWhich change applies progressive disclosure to the index itself?",
+ "options": [
+  "Shorten every one-line description to a few keywords, so the flat index of 2,000 tools costs fewer tokens and still lists every tool at the start.",
+  "Show only the 40 server names with short summaries first, and list a server's tools only after the agent chooses to open that server.",
+  "Load the full schemas of the most used tools at session start, so the agent needs fewer index lookups and fewer on-demand loads in a session.",
+  "Clear the index from the context after the agent's first tool call, so its 50,000 tokens leave the context for the rest of the session."
+ ],
+ "source_explanation": "Progressive disclosure can be applied at more than one level.\n\nWhen the catalog is very large, even one line per tool becomes a large fixed cost, so the first stage should show servers or groups, and the tool list of a server appears only when the agent opens it, the way an agent lists folders before reading files.\n\nA session that needs three servers then carries 40 summaries plus three tool lists instead of 2,000 entries.\n\nIn practice: once a flat tool index gets large, add a level above it.\n\nResources:\n• [Anthropic Engineering — Code execution with MCP: Building more efficient agents](https://www.anthropic.com/engineering/code-execution-with-mcp)\n• [Anthropic Engineering — Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://www.anthropic.com/engineering/code-execution-with-mcp",
+  "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
+ ],
+ "stem_ja": "世界的な銀行の業務エージェントは、40のMCPサーバーに接続し、約2,000のツールを使えます。\n\nすでに段階的な発見を使っており、セッション開始時に全ツールの名前と1行説明の平坦な一覧を読み、完全なスキーマは必要時に読み込みます。\n\nしかし一覧だけで約50,000トークンを使い、1セッションで使うサーバーは2～3個だけです。\n\n一覧自体に段階的な情報開示を適用する変更はどれですか？",
+ "options_ja": [
+  "各1行説明を数語のキーワードに短縮し、開始時に2,000ツールすべてを示しつつ、一覧を小さくする。",
+  "最初は40のサーバー名と短い概要だけを示し、エージェントがサーバーを開くと決めた後に、そのツールを一覧表示する。",
+  "頻繁に使うツールの完全なスキーマを開始時に読み、一覧の検索や必要時読込の回数を減らす。",
+  "最初のツール呼び出し後に一覧を削除し、残りのセッションから50,000トークンを取り除く。"
+ ],
+ "explanation_ja": "詳細スキーマを遅延読込しても、全ツールの索引自体が大きければ基本入力が膨らみます。サーバーの概要、選択したサーバーのツール一覧、選択したツールの詳細という階層にします。「要約から範囲を選び、その先の詳細を開く」が段階的開示です。使用しないサーバーのツールは見せる必要がありません。",
+ "distractors_ja": [
+  "多少短くなっても、無関係な2,000ツールを最初に並べる構造は残ります。",
+  "正解です。サーバーを選ぶ段階を追加し、不要な一覧を読み込まずに済みます。",
+  "基本入力が増え、巨大な索引そのものの問題を解消しません。",
+  "後から別のツールを探せなくなり、最初の大きな入力も残ります。"
+ ],
+ "validation": "提供されたMock Exam 2 問28。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

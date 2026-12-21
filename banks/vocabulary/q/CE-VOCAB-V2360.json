@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nSQL warehouse",
+ "stem_ja": "「SQL warehouse」の意味として最も適切なものを選んでください。",
+ "options": [
+  "共有する・共有された",
+  "再利用する・再利用可能な",
+  "SQLを実行する計算リソース",
+  "問題に最も適切に対処する"
+ ],
+ "options_ja": [
+  "共有する・共有された",
+  "再利用する・再利用可能な",
+  "SQLを実行する計算リソース",
+  "問題に最も適切に対処する"
+ ],
+ "explanation_ja": "SQL warehouse ＝ SQLを実行する計算リソース。",
+ "distractors_ja": [
+  "これは share の意味です。SQL warehouse は「SQLを実行する計算リソース」です。",
+  "これは reuse の意味です。SQL warehouse は「SQLを実行する計算リソース」です。",
+  "正解。SQL warehouse は「SQLを実行する計算リソース」です。",
+  "これは best addresses の意味です。SQL warehouse は「SQLを実行する計算リソース」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

@@ -1,0 +1,35 @@
+{
+ "stem": "A governance policy requires every table containing personally identifiable information (PII) to include:\n\n- \nComments on relevant columns\n\n- \nA table-level comment\n\n- \nA custom `contains_pii = true` table property\n\nThe following table is created:\n\n```\nCREATE TABLE dev.pii_test (\n    id INT,\n    name STRING COMMENT 'PII'\n)\nCOMMENT 'Contains PII'\nTBLPROPERTIES ('contains_pii' = true);\n```\n\nWhich single command allows an administrator to manually verify all three metadata elements?",
+ "options": [
+  "A. `DESCRIBE EXTENDED dev.pii_test`",
+  "B. `DESCRIBE DETAIL dev.pii_test`",
+  "C. `SHOW TBLPROPERTIES dev.pii_test`",
+  "D. `DESCRIBE HISTORY dev.pii_test`",
+  "E. `SHOW TABLES IN dev`"
+ ],
+ "stem_ja": "ガバナンスポリシーにより、個人を特定できる情報（PII）を含むテーブルには、次を設定する必要があります。\n\n- 該当する列のコメント\n- テーブル全体のコメント\n- contains_pii = trueというカスタムテーブルプロパティ\n\n次のテーブルを作成しました。\n\n```\nCREATE TABLE dev.pii_test (\n    id INT,\n    name STRING COMMENT 'PII'\n)\nCOMMENT 'Contains PII'\nTBLPROPERTIES ('contains_pii' = true);\n```\n\n管理者が3種類のメタデータすべてを手動確認できる、単一のコマンドはどれですか。",
+ "options_ja": [
+  "`DESCRIBE EXTENDED dev.pii_test`",
+  "`DESCRIBE DETAIL dev.pii_test`",
+  "`SHOW TBLPROPERTIES dev.pii_test`",
+  "`DESCRIBE HISTORY dev.pii_test`",
+  "`SHOW TABLES IN dev`"
+ ],
+ "explanation_ja": "DESCRIBE EXTENDEDは列の定義とコメントに加え、テーブルコメントやテーブルプロパティなどの詳細メタデータを表示します。SHOW TBLPROPERTIESはプロパティだけ、DESCRIBE HISTORYは操作履歴なので、3種類を1回で確認する用途にはEXTENDEDが適切です。",
+ "distractors_ja": [
+  "列コメントと、テーブルコメント・プロパティをまとめて確認できます。",
+  "ファイル数や保存先などの詳細は出ますが、列コメントまで一括確認する用途ではありません。",
+  "テーブルプロパティだけで、列やテーブルのコメントをすべて確認できません。",
+  "変更操作の履歴であり、現在の3種類のメタデータ一覧ではありません。",
+  "スキーマ内のテーブルを列挙するだけです。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-aux-describe-table",
+ "references": [
+  "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-aux-describe-table",
+  "https://docs.databricks.com/aws/en/tables/operations/table-details",
+  "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-aux-show-tblproperties",
+  "https://docs.databricks.com/aws/en/tables/history"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

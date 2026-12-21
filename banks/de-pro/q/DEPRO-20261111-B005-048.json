@@ -1,0 +1,32 @@
+{
+ "stem": "An engineer needs to inspect a graphical representation of the logical and physical execution plan for a Spark SQL or DataFrame workload running on classic Databricks compute.\n\nWhere is this visualization available?",
+ "options": [
+  "A. In the Spark UI’s Jobs tab",
+  "B. In Query Profile under Query Source",
+  "C. In the Spark UI’s SQL/DataFrame tab",
+  "D. In Query Profile under a Stages tab"
+ ],
+ "stem_ja": "エンジニアは、従来型Databricksコンピュートで実行されるSpark SQLまたはDataFrameのワークロードについて、論理・物理実行計画の図を確認したいと考えています。\n\nこの可視化を見られる場所はどこですか。",
+ "options_ja": [
+  "Spark UIのJobsタブ",
+  "Query ProfileのQuery Source",
+  "Spark UIのSQL/DataFrameタブ",
+  "Query ProfileのStagesタブ"
+ ],
+ "explanation_ja": "Spark SQLやDataFrameのクエリ単位の実行計画は、Spark UIのSQL/DataFrameタブから確認します。Jobsタブはジョブとステージの実行状況を追う場所です。Query SourceのSQL本文と、演算子をつないだ実行計画の図も区別してください。",
+ "distractors_ja": [
+  "ジョブ単位の進行状況などを表示する場所で、問われたSQL/DataFrame計画の主な入口ではありません。",
+  "Query Sourceは実行元のクエリ本文であり、指定されたSparkの計画可視化ではありません。",
+  "SQL/DataFrameのクエリごとの計画と関連実行情報を確認する正しい場所です。",
+  "提示されたQuery Profile内のStagesという場所ではなく、Spark UIのSQL/DataFrameを使います。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/web-ui.html",
+ "references": [
+  "https://spark.apache.org/docs/latest/web-ui.html",
+  "https://docs.databricks.com/aws/en/optimizations/spark-ui-guide/",
+  "https://docs.databricks.com/aws/en/compute/photon",
+  "https://docs.databricks.com/aws/en/sql/user/queries/query-profile"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

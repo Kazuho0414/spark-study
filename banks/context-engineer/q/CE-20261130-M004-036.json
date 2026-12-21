@@ -1,0 +1,30 @@
+{
+ "stem": "A commodity trading firm's trade-surveillance agent runs a five-step review.\n\nStep 2 produces a 30,000-row table of flagged trades, which the agent keeps in its context so that steps 3 to 5 can filter and aggregate it with its SQL tools. Every run reaches the compaction threshold during step 3.\n\nWhich proactive design change most reduces context pressure?",
+ "options": [
+  "Have the model write a short description of the flagged trades after step 2, then drop the rows themselves from the context.",
+  "Run step 2 with extended thinking so the model reasons over the flagged rows more carefully before step 3 starts its filtering.",
+  "Raise the compaction threshold to 90% of the window, so that compaction runs later, after step 3 has finished its aggregation.",
+  "Write the step 2 output to a Delta table and keep only its name and row count in the context, so that later steps query it with SQL tools."
+ ],
+ "source_explanation": "Large intermediate data does not need to live in the context when the agent can query it. Context offloading writes the result outside the window, here to a Delta table, and keeps a lightweight reference such as the table name, so each later step pulls only the rows or aggregates it needs.\n\nMoving the compaction threshold or adding reasoning does not change how much data sits in the window.\n\nIn practice: keep handles in context, not datasets.\n\nResources:\n• [Drew Breunig — How to Fix Your Context](https://www.dbreunig.com/2025/06/26/how-to-fix-your-context.html)\n• [Anthropic Engineering — Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
+ ],
+ "stem_ja": "ある商品取引会社の取引監視エージェントは、五つのステップでレビューを行う。\n\nステップ2は疑わしい取引30,000行のテーブルを生成する。エージェントは、ステップ3から5でSQLツールを使ってフィルターと集約を行うため、その表をコンテキストに保持する。毎回ステップ3でコンパクションのしきい値に達する。\n\nコンテキストの負荷を事前に最も減らす設計変更はどれか？",
+ "options_ja": [
+  "ステップ2の後にモデルが疑わしい取引の短い説明を書き、行そのものをコンテキストから削除する。",
+  "ステップ2を拡張思考で実行し、ステップ3の絞り込み開始前に、疑わしい行をより慎重に推論させる。",
+  "コンパクションのしきい値をウィンドウの90%に上げ、ステップ3が集約を終えた後まで実行を遅らせる。",
+  "ステップ2の出力をDeltaテーブルへ書き、コンテキストには表名と行数だけを残し、後のステップがSQLツールでクエリする。"
+ ],
+ "explanation_ja": "後の処理がSQLによる絞り込み・集約なら、30,000行をLLMに保持させる必要はない。Deltaへ保存して表名を引き継げば、完全なデータを失わず必要な計算を外部で行える。文章要約で置き換えると細かな再集計ができなくなるため、正確なデータは保存し、参照だけをコンテキストへ置く。",
+ "distractors_ja": [
+  "文章要約では、後続で必要になる正確な行単位の絞り込みや再集計を維持できない。",
+  "思考を増やしても、30,000行を保持する負荷は減らない。",
+  "しきい値を遅らせるだけで、大量データがコンテキストを占める原因は残る。",
+  "正解。実データを外部へ保持し、後続処理ではSQLで必要分を扱う。"
+ ],
+ "validation": "提供されたMock Exam 4 問36。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

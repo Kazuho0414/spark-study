@@ -1,0 +1,59 @@
+{
+ "stem": "A data scientist is working with a large dataset in Apache Spark using PySpark. The DataFrame df contains the columns user_id, product_id, and purchase_amount. The scientist wants to apply a sequence of operations and is analyzing which operations will first trigger a shuffle and then perform transformations that do not require a shuffle.\n\nWhich sequence of operations fits this pattern?",
+ "options": [
+  "A.\ndf.groupBy(\"user_id\").agg(sum(\"purchase_amount\").alias(\"total_purchase\")).filter(col(\"total_purchase\") > 100)",
+  "B.\ndf.withColumn(\"discount\", df.purchase_amount * 0.1).select(\"discount\")",
+  "C.\ndf.withColumn(\"purchase_date\", current_date()).where(\"total_purchase > 50\")",
+  "D.\ndf.groupBy(\"user_id\").agg(sum(\"purchase_amount\").alias(\"total_purchase\")).repartition(10)"
+ ],
+ "explanation_ja": "groupBy/aggでshuffleした後にfilterする順序。filterだけなら通常shuffleしない。",
+ "distractors_ja": [
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.groupBy.html",
+ "source_explanation": null,
+ "source_option_explanations": null,
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.groupBy.html",
+  "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.filter.html"
+ ],
+ "images": [],
+ "revision": {
+  "id": "20261025-r1",
+  "reason": "shuffleの後に非shuffleという設問の順序に、元の正解Aが反しているためAの順序を修正。",
+  "sources": [
+   "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.groupBy.html",
+   "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.filter.html"
+  ],
+  "original_stem": "A data scientist is working with a large dataset in Apache Spark using PySpark. The DataFrame df contains the columns user_id, product_id, and purchase_amount. The scientist wants to apply a sequence of operations and is analyzing which operations will first trigger a shuffle and then perform transformations that do not require a shuffle.\n\nWhich sequence of operations fits this pattern?",
+  "original_options": [
+   "A.\ndf.filter(df.purchase_amount > 100).groupBy(\"user_id\").sum(\"purchase_amount\")",
+   "B.\ndf.withColumn(\"discount\", df.purchase_amount * 0.1).select(\"discount\")",
+   "C.\ndf.withColumn(\"purchase_date\", current_date()).where(\"total_purchase > 50\")",
+   "D.\ndf.groupBy(\"user_id\").agg(sum(\"purchase_amount\").alias(\"total_purchase\")).repartition(10)"
+  ],
+  "original_correct": [
+   "A"
+  ]
+ },
+ "validation": "公式仕様に基づき訂正。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "データサイエンティストは、PySparkを使用してApache Sparkで大規模データセットを扱っています。DataFrame dfには、user_id、product_id、purchase_amountという列があります。一連の操作を適用するにあたり、最初にシャッフルが発生し、その後にシャッフル不要の変換を行う操作の組み合わせを検討しています。\n\nこのパターンに当てはまる操作の並びはどれですか？",
+  "options": [
+   "df.groupBy(\"user_id\").agg(sum(\"purchase_amount\").alias(\"total_purchase\")).filter(col(\"total_purchase\") > 100)",
+   "df.withColumn(\"discount\", df.purchase_amount * 0.1).select(\"discount\")",
+   "df.withColumn(\"purchase_date\", current_date()).where(\"total_purchase > 50\")",
+   "df.groupBy(\"user_id\").agg(sum(\"purchase_amount\").alias(\"total_purchase\")).repartition(10)"
+  ],
+  "explanation": "キー別の集約には同じキーのデータを集めるシャッフルが必要です。その結果に対するfilterは、各パーティション内で行えます。",
+  "reasons": [
+   "集約で再分配し、その後の絞り込みは局所的に実行できます。",
+   "どちらも通常はシャッフルを必要としません。",
+   "条件の列が定義されておらず、目的の有効な処理になりません。",
+   "repartitionによって、集約後も再びシャッフルします。"
+  ]
+ }
+}

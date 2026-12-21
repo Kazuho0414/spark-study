@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nlong-running",
+ "stem_ja": "「long-running」の意味として最も適切なものを選んでください。",
+ "options": [
+  "長時間継続する・長く実行される",
+  "取得や生成の後で行う追加処理",
+  "セッション・一続きの対話や処理",
+  "後で・後の"
+ ],
+ "options_ja": [
+  "長時間継続する・長く実行される",
+  "取得や生成の後で行う追加処理",
+  "セッション・一続きの対話や処理",
+  "後で・後の"
+ ],
+ "explanation_ja": "long-running ＝ 長時間継続する・長く実行される。\n前後関係・頻度・保持期間・対象範囲を確認する。\n長時間動く1回の処理と、複数セッションをまたぐ長期記憶の必要性を分ける。",
+ "distractors_ja": [
+  "正解。long-running は「長時間継続する・長く実行される」です。",
+  "これは post-processing の意味です。long-running は「長時間継続する・長く実行される」です。",
+  "これは session の意味です。long-running は「長時間継続する・長く実行される」です。",
+  "これは later の意味です。long-running は「長時間継続する・長く実行される」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

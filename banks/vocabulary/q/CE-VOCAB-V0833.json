@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nrefresh",
+ "stem_ja": "「refresh」の意味として最も適切なものを選んでください。",
+ "options": [
+  "新鮮な・最新状態の・鮮度",
+  "ある時点の状態を保存したもの",
+  "更新して最新状態にする",
+  "最新の状態に更新されている"
+ ],
+ "options_ja": [
+  "新鮮な・最新状態の・鮮度",
+  "ある時点の状態を保存したもの",
+  "更新して最新状態にする",
+  "最新の状態に更新されている"
+ ],
+ "explanation_ja": "refresh ＝ 更新して最新状態にする。",
+ "distractors_ja": [
+  "これは fresh の意味です。refresh は「更新して最新状態にする」です。",
+  "これは snapshot の意味です。refresh は「更新して最新状態にする」です。",
+  "正解。refresh は「更新して最新状態にする」です。",
+  "これは up-to-date の意味です。refresh は「更新して最新状態にする」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

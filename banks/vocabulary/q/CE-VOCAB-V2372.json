@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nmodel-written",
+ "stem_ja": "「model-written」の意味として最も適切なものを選んでください。",
+ "options": [
+  "古い情報を落として直近の一定範囲を残す方式",
+  "忠実度・元情報を正しく保つ度合い",
+  "モデルが生成した・モデルによって書かれた",
+  "筋の通った・一貫した・整合性"
+ ],
+ "options_ja": [
+  "古い情報を落として直近の一定範囲を残す方式",
+  "忠実度・元情報を正しく保つ度合い",
+  "モデルが生成した・モデルによって書かれた",
+  "筋の通った・一貫した・整合性"
+ ],
+ "explanation_ja": "model-written ＝ モデルが生成した・モデルによって書かれた。",
+ "distractors_ja": [
+  "これは sliding-window の意味です。model-written は「モデルが生成した・モデルによって書かれた」です。",
+  "これは fidelity の意味です。model-written は「モデルが生成した・モデルによって書かれた」です。",
+  "正解。model-written は「モデルが生成した・モデルによって書かれた」です。",
+  "これは coherent の意味です。model-written は「モデルが生成した・モデルによって書かれた」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

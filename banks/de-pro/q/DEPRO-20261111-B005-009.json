@@ -1,0 +1,33 @@
+{
+ "stem": "A data engineer must continuously ingest JSON files arriving in cloud object storage into a Delta table. The solution must:\n\n- \nDiscover and process only newly arrived files.\n\n- \nSupport automatic schema inference and additive schema evolution.\n\n- \nPreserve exactly-once processing after failures or restarts.\n\n- \nMinimize manual management of checkpoints and infrastructure.\n\nWhich implementation best satisfies these requirements?",
+ "options": [
+  "A. Use a static DataFrame in Lakeflow Spark Declarative Pipelines and enable Delta schema merging with `spark.databricks.delta.schema.autoMerge.enabled`.",
+  "B. Run Auto Loader as a daily batch process and overwrite the complete Delta target during every run.",
+  "C. Use Auto Loader in Lakeflow Spark Declarative Pipelines and configure `cloudFiles.schemaEvolutionMode` as `addNewColumns`.",
+  "D. Use Auto Loader directly with Spark Structured Streaming, manually maintain the checkpoint location, and use `mergeSchema` for source-schema inference."
+ ],
+ "stem_ja": "クラウドオブジェクトストレージへ到着するJSONファイルを、継続的にDeltaテーブルへ取り込む必要があります。要件は次のとおりです。\n\n- 新しく到着したファイルだけを検出・処理する。\n- 自動スキーマ推論と列の追加によるスキーマ進化に対応する。\n- 障害や再起動後もexactly-once処理を維持する。\n- チェックポイントや基盤の手動管理を最小限にする。\n\n最もよく満たす実装はどれですか。",
+ "options_ja": [
+  "Lakeflow Spark Declarative Pipelinesで静的DataFrameを使い、spark.databricks.delta.schema.autoMerge.enabledでDeltaのスキーママージを有効にする。",
+  "Auto Loaderを日次バッチとして実行し、毎回Deltaターゲット全体を上書きする。",
+  "Lakeflow Spark Declarative Pipelines内でAuto Loaderを使い、cloudFiles.schemaEvolutionModeをaddNewColumnsに設定する。",
+  "Spark Structured StreamingからAuto Loaderを直接使い、チェックポイントを手動管理して、ソーススキーマの推論にmergeSchemaを使う。"
+ ],
+ "explanation_ja": "Auto Loaderは新しいファイルの検出とスキーマ管理を担い、宣言型パイプラインはチェックポイントなどの運用を管理します。addNewColumnsは新しい列をスキーマへ取り込む設定です。mergeSchemaは書込み先でのスキーマ統合に使うもので、ソーススキーマの推論設定そのものではありません。「検出・進化はAuto Loader、運用管理はパイプライン」と整理します。",
+ "distractors_ja": [
+  "静的読取りとターゲット側のスキーママージだけでは、新規ファイルの継続検出を実現できません。",
+  "全体上書きは増分取込みの要件と合わず、継続処理の利点を生かせません。",
+  "新規ファイル検出・スキーマ進化と、パイプラインによる管理の省力化をまとめて満たします。",
+  "手動管理が残り、mergeSchemaをソース推論に使う説明も誤っています。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/",
+ "references": [
+  "https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/",
+  "https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/schema",
+  "https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/production",
+  "https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/best-practices",
+  "https://docs.databricks.com/aws/en/ldp/best-practices/processing-guarantees"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

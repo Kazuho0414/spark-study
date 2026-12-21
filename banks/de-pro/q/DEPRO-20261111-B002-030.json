@@ -1,0 +1,54 @@
+{
+ "stem": "A junior data engineer wants to use Delta Lake Change Data Feed (CDF) to create an append-only audit table containing every inserted record and every post-update version from a `bronze` table. CDF was enabled when the source table was created.\n\nThe following batch job runs once per day:\n\n```\nfrom pyspark.sql.functions import col\n \n(\n    spark.read\n        .format(\"delta\")\n        .option(\"readChangeFeed\", \"true\")\n        .option(\"startingVersion\", 0)\n        .table(\"bronze\")\n        .filter(\n            col(\"_change_type\").isin(\n                [\"update_postimage\", \"insert\"]\n            )\n        )\n        .write\n        .mode(\"append\")\n        .saveAsTable(\"bronze_history_type1\")\n)\n```\n\nAssuming the requested CDF history remains available, what happens when this job runs repeatedly?",
+ "options": [
+  "A. Newly updated records are merged into the target on each run, replacing rows with matching primary keys.",
+  "B. Every available insert and update post-image from version 0 onward is appended again on each run, producing repeated duplicate records.",
+  "C. The complete change history replaces the target contents on each run, leaving one copy of every qualifying change.",
+  "D. Each run calculates the differences between original and current values, potentially duplicating only records that changed more than once.",
+  "E. Each run automatically resumes from the previous execution and appends only changes that have not already been processed."
+ ],
+ "stem_ja": "若手データエンジニアがDelta Lakeの変更データフィード（CDF）を使い、bronzeテーブルのすべての挿入レコードと、更新後の各バージョンを含む追記専用の監査テーブルを作りたいと考えています。CDFはソーステーブルの作成時から有効です。\n\n次のバッチジョブを1日1回実行します。\n\n```\nfrom pyspark.sql.functions import col\n \n(\n    spark.read\n        .format(\"delta\")\n        .option(\"readChangeFeed\", \"true\")\n        .option(\"startingVersion\", 0)\n        .table(\"bronze\")\n        .filter(\n            col(\"_change_type\").isin(\n                [\"update_postimage\", \"insert\"]\n            )\n        )\n        .write\n        .mode(\"append\")\n        .saveAsTable(\"bronze_history_type1\")\n)\n```\n\n要求したCDF履歴が引き続き利用可能であるものとすると、このジョブを繰り返し実行した場合、どうなりますか。",
+ "options_ja": [
+  "新しく更新されたレコードを毎回マージし、同じ主キーの出力先行を置き換える。",
+  "バージョン0以降の利用可能なすべての挿入と更新後イメージを毎回再び追記し、同じレコードが重複して増える。",
+  "毎回、出力先全体を完全な変更履歴で置き換え、各変更が1コピーだけ残る。",
+  "毎回、元の値と現在の値の差分を計算し、複数回変更された行だけが重複する可能性がある。",
+  "前回の実行位置から自動再開し、まだ処理していない変更だけを追記する。"
+ ],
+ "explanation_ja": "バッチ読み取りでstartingVersion=0を固定しているため、毎回同じ開始点から変更を読み直します。出力はappendなので、過去に書いた変更も再び加わります。CDFを使うだけで処理済み位置が自動管理されるわけではなく、バッチなら進捗管理、ストリームならチェックポイントが必要です。",
+ "distractors_ja": [
+  "出力はappendであり、既存の主キー行を置換するMERGEではありません。",
+  "同じ履歴範囲を繰り返し読み、追記するため重複します。",
+  "overwriteではなくappendなので、以前の結果を置き換えません。",
+  "変更前後の差分計算ではなく、CDFの対象行をそのまま繰り返し取得しています。",
+  "spark.readはバッチで、固定開始点からの読み取りを自動更新しません。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrameWriter.saveAsTable.html",
+ "references": [
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrameWriter.saveAsTable.html",
+  "https://docs.databricks.com/aws/en/tables/features/change-data-feed",
+  "https://docs.databricks.com/aws/en/structured-streaming/checkpoints",
+  "https://docs.databricks.com/aws/en/data-engineering/what-is-cdc",
+  "https://www.databricks.com/sites/default/files/2026-07/databricks-certified-data-engineer-professional-e"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。",
+ "revision": {
+  "id": "DEPRO-JA-20261111",
+  "reason": "原本のバッチ書き込み.tableはDataFrameWriterに存在しないためsaveAsTableへ修正。CDF全履歴を毎回追記する動作と正解Bは維持。",
+  "original_correct": [
+   "B"
+  ],
+  "original_stem": "A junior data engineer wants to use Delta Lake Change Data Feed (CDF) to create an append-only audit table containing every inserted record and every post-update version from a `bronze` table. CDF was enabled when the source table was created.\n\nThe following batch job runs once per day:\n\n```\nfrom pyspark.sql.functions import col\n \n(\n    spark.read\n        .format(\"delta\")\n        .option(\"readChangeFeed\", \"true\")\n        .option(\"startingVersion\", 0)\n        .table(\"bronze\")\n        .filter(\n            col(\"_change_type\").isin(\n                [\"update_postimage\", \"insert\"]\n            )\n        )\n        .write\n        .mode(\"append\")\n        .table(\"bronze_history_type1\")\n)\n```\n\nAssuming the requested CDF history remains available, what happens when this job runs repeatedly?",
+  "original_options": [
+   "A. Newly updated records are merged into the target on each run, replacing rows with matching primary keys.",
+   "B. Every available insert and update post-image from version 0 onward is appended again on each run, producing repeated duplicate records.",
+   "C. The complete change history replaces the target contents on each run, leaving one copy of every qualifying change.",
+   "D. Each run calculates the differences between original and current values, potentially duplicating only records that changed more than once.",
+   "E. Each run automatically resumes from the previous execution and appends only changes that have not already been processed."
+  ],
+  "sources": [
+   "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrameWriter.saveAsTable.html"
+  ]
+ }
+}

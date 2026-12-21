@@ -1,0 +1,55 @@
+{
+ "stem": "A store-level sales summary is rebuilt nightly and contains previous-day, rolling seven-day, quarter-to-date, and year-to-date measures:\n\n```\nstore_id INT,\ntotal_sales_qtd FLOAT,\navg_daily_sales_qtd FLOAT,\ntotal_sales_ytd FLOAT,\navg_daily_sales_ytd FLOAT,\nprevious_day_sales FLOAT,\ntotal_sales_7d FLOAT,\navg_daily_sales_7d FLOAT,\nupdated TIMESTAMP\n```\n\nThe source table, `daily_store_sales`, has this schema:\n\n```\nstore_id INT,\nsales_date DATE,\ntotal_sales FLOAT\n```\n\n`daily_store_sales` is maintained as a Type 1 current-state table. An audit process can retroactively correct `total_sales` for dates that were previously processed.\n\nWhich nightly maintenance strategy most reliably ensures that `store_sales_summary` incorporates new sales and all historical corrections?",
+ "options": [
+  "A. Read the complete current snapshot of `daily_store_sales`, recalculate every required aggregate, and overwrite `store_sales_summary`.",
+  "B. Calculate the aggregates and append another set of summary rows each night.",
+  "C. Read only newly arrived sales records, calculate their aggregates, and merge those results into store_sales_summary without rereading previously processed dates.",
+  "D. Read `daily_store_sales` directly with Structured Streaming and upsert the resulting values into `store_sales_summary`.",
+  "E. Stream the Change Data Feed from `daily_store_sales` and incrementally adjust the aggregates in `store_sales_summary`."
+ ],
+ "stem_ja": "店舗単位の売上サマリーを毎晩再構築し、前日、直近7日間、四半期累計、年累計の指標を保持しています。\n\n```\nstore_id INT,\ntotal_sales_qtd FLOAT,\navg_daily_sales_qtd FLOAT,\ntotal_sales_ytd FLOAT,\navg_daily_sales_ytd FLOAT,\nprevious_day_sales FLOAT,\ntotal_sales_7d FLOAT,\navg_daily_sales_7d FLOAT,\nupdated TIMESTAMP\n```\n\nソーステーブル`daily_store_sales`のスキーマは次のとおりです。\n\n```\nstore_id INT,\nsales_date DATE,\ntotal_sales FLOAT\n```\n\ndaily_store_salesは、SCDタイプ1の現在状態テーブルとして管理されています。監査処理により、既に処理した過去の日付のtotal_salesが修正されることがあります。\n\n新しい売上とすべての過去修正を、store_sales_summaryへ最も確実に反映する夜間の保守方法はどれですか。",
+ "options_ja": [
+  "daily_store_salesの現在の完全なスナップショットを読み取り、必要なすべての集計を再計算して、store_sales_summaryを上書きする。",
+  "集計を計算し、毎晩新たなサマリー行の組を追記する。",
+  "新たに到着した売上レコードだけを読み取って集計し、処理済みの過去日付を読み直さずに、結果をstore_sales_summaryへマージする。",
+  "daily_store_salesを構造化ストリーミングで直接読み取り、その結果の値をstore_sales_summaryへアップサートする。",
+  "daily_store_salesの変更データフィードをストリーミングし、store_sales_summaryの集計を増分で調整する。"
+ ],
+ "explanation_ja": "過去の日付の修正は、複数の期間集計に影響します。現在の全スナップショットから再計算すれば、変更検出の仕組みがなくてもすべて反映できます。CDFを使う増分設計も条件が整えば可能ですが、ここでは事前有効化や更新差分の処理が示されていません。",
+ "distractors_ja": [
+  "現在のソース全体を使うため、新規行と過去修正の両方を反映できます。",
+  "既存サマリーを置き換えずに追記すると、店舗ごとの結果が重複します。",
+  "過去日付を読み直さないため、後から修正された売上を反映できません。",
+  "通常のDeltaストリーム読み取りは、既存行の更新を自動的に集計へ反映しません。",
+  "CDFの事前有効化と、更新前後の値を扱う設計が追加で必要です。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/delta/merge",
+ "references": [
+  "https://docs.databricks.com/aws/en/delta/merge",
+  "https://docs.databricks.com/aws/en/delta/delta-change-data-feed",
+  "https://docs.databricks.com/aws/en/delta",
+  "https://docs.databricks.com/aws/en/structured-streaming/delta-lake",
+  "https://docs.databricks.com/aws/en/tables/features/change-data-feed"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。",
+ "revision": {
+  "id": "DEPRO-JA-20261111",
+  "reason": "原本Cは全体再集計後のMERGEとも読めてAと両立するため、「新規レコードだけを集計し過去日付を再読しない」と明確化。過去修正の取りこぼしを問う論点と正解Aを維持。",
+  "original_correct": [
+   "A"
+  ],
+  "original_stem": "A store-level sales summary is rebuilt nightly and contains previous-day, rolling seven-day, quarter-to-date, and year-to-date measures:\n\n```\nstore_id INT,\ntotal_sales_qtd FLOAT,\navg_daily_sales_qtd FLOAT,\ntotal_sales_ytd FLOAT,\navg_daily_sales_ytd FLOAT,\nprevious_day_sales FLOAT,\ntotal_sales_7d FLOAT,\navg_daily_sales_7d FLOAT,\nupdated TIMESTAMP\n```\n\nThe source table, `daily_store_sales`, has this schema:\n\n```\nstore_id INT,\nsales_date DATE,\ntotal_sales FLOAT\n```\n\n`daily_store_sales` is maintained as a Type 1 current-state table. An audit process can retroactively correct `total_sales` for dates that were previously processed.\n\nWhich nightly maintenance strategy most reliably ensures that `store_sales_summary` incorporates new sales and all historical corrections?",
+  "original_options": [
+   "A. Read the complete current snapshot of `daily_store_sales`, recalculate every required aggregate, and overwrite `store_sales_summary`.",
+   "B. Calculate the aggregates and append another set of summary rows each night.",
+   "C. Calculate the aggregates in batch and selectively merge changed rows into `store_sales_summary`.",
+   "D. Read `daily_store_sales` directly with Structured Streaming and upsert the resulting values into `store_sales_summary`.",
+   "E. Stream the Change Data Feed from `daily_store_sales` and incrementally adjust the aggregates in `store_sales_summary`."
+  ],
+  "sources": [
+   "https://docs.databricks.com/aws/en/delta/merge",
+   "https://docs.databricks.com/aws/en/delta/delta-change-data-feed"
+  ]
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nconfigure",
+ "stem_ja": "「configure」の意味として最も適切なものを選んでください。",
+ "options": [
+  "変更する・変更",
+  "設定する・設定構成",
+  "含む・格納する",
+  "確認する・確定する・確認事項"
+ ],
+ "options_ja": [
+  "変更する・変更",
+  "設定する・設定構成",
+  "含む・格納する",
+  "確認する・確定する・確認事項"
+ ],
+ "explanation_ja": "configure ＝ 設定する・設定構成。",
+ "distractors_ja": [
+  "これは change の意味です。configure は「設定する・設定構成」です。",
+  "正解。configure は「設定する・設定構成」です。",
+  "これは contain の意味です。configure は「設定する・設定構成」です。",
+  "これは confirm の意味です。configure は「設定する・設定構成」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

@@ -1,0 +1,28 @@
+{
+ "stem": "An analyst checks the Databricks SQL Alerts listing after an alert’s latest evaluation. The monitored value exceeded its threshold and satisfied the configured condition. What should the alert’s Status show?",
+ "options": [
+  "`Status: YES`",
+  "`Status: TRIGGERED`",
+  "`Status: OK`",
+  "`Status: SUCCESS`"
+ ],
+ "source_explanation": "Correct Answer\n\nB. `Status: TRIGGERED`\n\nExam Reasoning Explanation\n\nThe decisive fact is that the condition was met on the most recent evaluation. Databricks displays `TRIGGERED` for that result.\n\nKey Exam Clues\n\n- “Latest evaluation” — sequence signal: The listing reflects the most recent result.\n\n- “Satisfied the configured condition” — hard constraint: The alert has triggered.\n\nWhy This Is Correct\n\nDatabricks defines `TRIGGERED` as the status shown when the latest query result meets the alert’s configured condition and threshold.\n\nWhy the Other Options Are Not the Best Fit\n\n- Option A — Incorrect: `YES` is not a documented alert status in the listing.\n\n- Option C — Incorrect: `OK` means the condition was not met on the latest evaluation.\n\n- Option D — Incorrect: `SUCCESS` is not a documented alert status. A query can execute successfully while its alert evaluates to either `OK` or `TRIGGERED`.\n\nExam Trap\n\nA successful query run does not imply an `OK` alert. The status reports whether the alert condition was met, not merely whether the query ran.\n\nFoundation Concept\n\nAn alert evaluates a query result against a condition. Its displayed state describes the outcome of that evaluation; it can change when the next run produces a different value.\n\nReal-World Connection\n\nIf an operations alert checks whether delayed shipments exceed a threshold, it shows `TRIGGERED` while the latest measured value meets that condition. A later evaluation below the threshold changes its status to `OK`.\n\nMemory Hook\n\nCondition met: `TRIGGERED`; condition not met: `OK`.\n\n30-Second Exam Takeaway\n\nFor Databricks SQL alert status questions, evaluate the latest result against the configured condition. If it meets the threshold rule, choose `TRIGGERED`.\n\nOfficial References\n\n[Databricks — Manage alerts:](https://docs.databricks.com/aws/en/sql/user/alerts/manage)\n\nSupports: The Alerts listing status values and the meanings of `TRIGGERED` and `OK`.\n\n[Databricks — Databricks Certified Data Analyst Associate Exam Guide:](https://www.databricks.com/sites/default/files/2025-10/databricks-certified-data-analyst-associate-oct-2025.pdf)\n\nSupports: The domain objective covering Databricks SQL alerts and thresholds.",
+ "source_option_explanations": [
+  "Option A — Incorrect: `YES` is not a documented alert status in the listing.",
+  "Correct Answer\n\nB. `Status: TRIGGERED`\n\nExam Reasoning Explanation\n\nThe decisive fact is that the condition was met on the most recent evaluation. Databricks displays `TRIGGERED` for that result.\n\nKey Exam Clues\n\n- “Latest evaluation” — sequence signal: The listing reflects the most recent result.\n\n- “Satisfied the configured condition” — hard constraint: The alert has triggered.\n\nWhy This Is Correct\n\nDatabricks defines `TRIGGERED` as the status shown when the latest query result meets the alert’s configured condition and threshold.",
+  "Option C — Incorrect: `OK` means the condition was not met on the latest evaluation.",
+  "Option D — Incorrect: `SUCCESS` is not a documented alert status. A query can execute successfully while its alert evaluates to either `OK` or `TRIGGERED`."
+ ],
+ "references": [
+  "https://docs.databricks.com/aws/en/sql/user/alerts/manage"
+ ],
+ "source_url": "https://www.udemy.com/course/databricks-certified-data-analyst-associate-practice-tests-z/",
+ "explanation_ja": "回答後の英語原文解説を参照してください。",
+ "distractors_ja": [
+  "原文解説を参照してください。",
+  "原文解説を参照してください。",
+  "原文解説を参照してください。",
+  "原文解説を参照してください。"
+ ],
+ "validation": "添付の英語原文と正答キーを保持。日本語の全文訳は未収録。原資料に由来する旧UI・用語を含みます。"
+}

@@ -1,0 +1,26 @@
+{
+ "stem": "この語彙は何か？\ndata-validation",
+ "stem_ja": "「data-validation」の意味として最も適切なものを選んでください。",
+ "options": [
+  "Deltaテーブルをデータ基盤として使う",
+  "データを取り込み・変換する一連の処理",
+  "データ処理",
+  "データの妥当性確認"
+ ],
+ "options_ja": [
+  "Deltaテーブルをデータ基盤として使う",
+  "データを取り込み・変換する一連の処理",
+  "データ処理",
+  "データの妥当性確認"
+ ],
+ "explanation_ja": "data-validation ＝ データの妥当性確認。\nvalidは形式・条件に適合、correctは答えが正しい。",
+ "distractors_ja": [
+  "これは delta-backed の意味です。data-validation は「データの妥当性確認」です。",
+  "これは data-pipeline の意味です。data-validation は「データの妥当性確認」です。",
+  "これは data-processing の意味です。data-validation は「データの妥当性確認」です。",
+  "正解。data-validation は「データの妥当性確認」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "retired": true
+}

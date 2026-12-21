@@ -1,0 +1,32 @@
+{
+ "stem": "An upstream application delivers hourly Parquet files to date-partitioned directories. A nightly batch job reads the complete directory for the preceding day and appends the processed records to a Delta Lake table:\n\n```\n(\n    spark.read\n    .format(\"parquet\")\n    .load(f\"/mnt/raw_orders/{date}\")\n    .dropDuplicates([\"customer_id\", \"order_id\"])\n    .write\n    .mode(\"append\")\n    .saveAsTable(\"orders\")\n)\n```\n\nThe combination of `customer_id` and `order_id` uniquely identifies an order. However, duplicate order records can arrive several hours apart. What duplicate-handling behavior does this implementation provide?",
+ "options": [
+  "A. Every appended batch contains unique keys, and Spark automatically excludes keys already present in the target table.",
+  "B. Every appended batch contains unique keys, but duplicate keys can remain when the same keys were written by an earlier batch.",
+  "C. Every appended batch contains unique keys, and existing target records with matching keys are overwritten.",
+  "D. Deduplication compares the incoming batch with the complete target table, guaranteeing unique keys across the entire table."
+ ],
+ "stem_ja": "上流アプリケーションが、日付別ディレクトリーへ毎時のParquetファイルを届けます。夜間バッチは前日分のディレクトリー全体を読み、処理済みレコードをDeltaテーブルへ追記します。\n\n```\n(\n    spark.read\n    .format(\"parquet\")\n    .load(f\"/mnt/raw_orders/{date}\")\n    .dropDuplicates([\"customer_id\", \"order_id\"])\n    .write\n    .mode(\"append\")\n    .saveAsTable(\"orders\")\n)\n```\n\ncustomer_idとorder_idの組合せが注文を一意に識別します。ただし、重複した注文が数時間離れて届くことがあります。この実装の重複処理はどのように働きますか。",
+ "options_ja": [
+  "各追記バッチ内のキーは一意になり、既に対象表にあるキーもSparkが自動除外する。",
+  "各追記バッチ内のキーは一意になるが、以前のバッチが同じキーを書いていれば、対象表に重複が残り得る。",
+  "各追記バッチ内のキーは一意になり、一致する既存の対象行を上書きする。",
+  "入力バッチを対象表全体と比較するため、表全体のキーの一意性を保証する。"
+ ],
+ "explanation_ja": "dropDuplicatesが比較するのは、今回読んだDataFrameの中だけです。appendでは既存ターゲットのキーと照合しないため、別バッチ間の重複は防げません。同じ日次入力内で数時間離れた重複は除去できますが、別日にまたがるものなどは残り得ます。",
+ "distractors_ja": [
+  "今回のバッチ内は一意になりますが、既存ターゲットのキーは自動照合しません。",
+  "DataFrame内の重複除去と、appendのバッチ間非照合を正しく説明しています。",
+  "appendは既存の同一キー行を上書きする方式ではありません。",
+  "dropDuplicatesは対象表全体を暗黙に読み、比較する処理ではありません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/pyspark/reference/classes/dataframe/dropDuplicates",
+ "references": [
+  "https://docs.databricks.com/aws/en/pyspark/reference/classes/dataframe/dropDuplicates",
+  "https://docs.databricks.com/aws/en/delta/tutorial",
+  "https://docs.databricks.com/aws/en/delta/merge",
+  "https://www.databricks.com/sites/default/files/2026-07/databricks-certified-data-engineer-professional-exam-g"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

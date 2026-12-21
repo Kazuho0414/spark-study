@@ -1,0 +1,46 @@
+{
+ "stem": "A dashboard needs one row per shop, the count of all orders, and the sum of amount for paid orders only. The orders table may also contain unpaid orders. Which query preserves unpaid rows in the overall count while excluding them only from the paid sum? Assume every shop has at least one paid order.",
+ "options": [
+  "SELECT shop, COUNT(*) AS all_n, SUM(amount) AS paid_total FROM orders WHERE status = 'paid' GROUP BY shop",
+  "SELECT shop, COUNT(status = 'paid') AS all_n, SUM(amount) AS paid_total FROM orders GROUP BY shop",
+  "SELECT shop, COUNT(*) AS all_n, SUM(amount) FILTER (WHERE status = 'paid') AS paid_total FROM orders GROUP BY shop",
+  "SELECT shop, COUNT(*) AS all_n, SUM(amount) AS paid_total FROM orders GROUP BY shop HAVING status = 'paid'"
+ ],
+ "stem_ja": "A dashboard needs one row per shop, the count of all orders, and the sum of amount for paid orders only. The orders table may also contain unpaid orders. Which query preserves unpaid rows in the overall count while excluding them only from the paid sum? Assume every shop has at least one paid order.",
+ "options_ja": [
+  "SELECT shop, COUNT(*) AS all_n, SUM(amount) AS paid_total FROM orders WHERE status = 'paid' GROUP BY shop",
+  "SELECT shop, COUNT(status = 'paid') AS all_n, SUM(amount) AS paid_total FROM orders GROUP BY shop",
+  "SELECT shop, COUNT(*) AS all_n, SUM(amount) FILTER (WHERE status = 'paid') AS paid_total FROM orders GROUP BY shop",
+  "SELECT shop, COUNT(*) AS all_n, SUM(amount) AS paid_total FROM orders GROUP BY shop HAVING status = 'paid'"
+ ],
+ "explanation_ja": "aggregate FILTERは指定した集約だけの入力を絞る。COUNT(*)は全注文を数え、SUM(amount)だけpaidを集計する。WHEREでpaidを絞ると全注文数も減る。",
+ "distractors_ja": [
+  "WHEREで未払い注文を除くためall_nもpaidのみになる。",
+  "COUNT(boolean)はTRUEだけでなくFALSEも非NULLなら数え、SUMは全statusを合算する。",
+  "正解。全行のCOUNTとpaidのみのSUMを同時に計算する。",
+  "statusはGROUP BY項目でも集約でもなく、このHAVINGではショップ単位の条件を定義できない。"
+ ],
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/sql-ref-syntax-qry-select-groupby.html"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/sql-ref-syntax-qry-select-groupby.html",
+ "validation": "公式文書と選択肢の整合性を確認。実行未検証。",
+ "revision": null,
+ "images": [],
+ "feedback_ja": {
+  "stem": "ダッシュボードには、shopごとに1行、全注文の件数、支払済み注文だけのamountの合計が必要です。ordersテーブルには未払い注文も含まれる場合があります。未払い注文を全体件数には残し、支払済み金額の合計からだけ除外するクエリはどれですか？ 各shopには少なくとも1件の支払済み注文があるものとします。",
+  "options": [
+   "SELECT shop, COUNT(*) AS all_n, SUM(amount) AS paid_total FROM orders WHERE status = 'paid' GROUP BY shop",
+   "SELECT shop, COUNT(status = 'paid') AS all_n, SUM(amount) AS paid_total FROM orders GROUP BY shop",
+   "SELECT shop, COUNT(*) AS all_n, SUM(amount) FILTER (WHERE status = 'paid') AS paid_total FROM orders GROUP BY shop",
+   "SELECT shop, COUNT(*) AS all_n, SUM(amount) AS paid_total FROM orders GROUP BY shop HAVING status = 'paid'"
+  ],
+  "explanation": "集約のFILTERは、その集約だけの入力を絞ります。COUNT(*)は全注文を数え、SUMだけpaidを対象にできます。WHEREで絞ると、全注文数まで減ってしまいます。",
+  "reasons": [
+   "WHEREで未払い注文を除くためall_nもpaidのみになる。",
+   "COUNT(boolean)はTRUEだけでなくFALSEも非NULLなら数え、SUMは全statusを合算する。",
+   "全行のCOUNTとpaidのみのSUMを同時に計算する。",
+   "statusはグループ BY項目でも集約でもなく、このHAVINGではショップ単位の条件を定義できない。"
+  ]
+ }
+}

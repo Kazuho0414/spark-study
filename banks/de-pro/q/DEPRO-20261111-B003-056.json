@@ -1,0 +1,34 @@
+{
+ "stem": "A reporting pipeline requires dashboard data to be refreshed once every hour. The complete batch pipeline takes approximately 10 minutes to extract, transform, and load the data.\n\nAssuming normal startup and operating conditions, which configuration satisfies the hourly freshness requirement at the lowest compute cost?",
+ "options": [
+  "A. Trigger a job every time a new file arrives in the source directory.",
+  "B. Schedule the pipeline to run once per hour using a new jobs compute resource for each run.",
+  "C. Keep a Structured Streaming query running with a 60-minute processing-time trigger.",
+  "D. Schedule the pipeline hourly on a dedicated, continuously available interactive compute resource."
+ ],
+ "stem_ja": "レポート用パイプラインは、ダッシュボードのデータを毎時1回更新する必要があります。抽出・変換・ロードを含むバッチ全体の処理時間は約10分です。\n\n通常の起動・運用条件を仮定した場合、毎時更新の鮮度要件を最も低いコンピュート費用で満たす構成はどれですか。",
+ "options_ja": [
+  "ソースディレクトリーへ新しいファイルが来るたびにジョブを開始する。",
+  "毎時1回パイプラインを実行し、各実行で新しいジョブ用コンピュートを使う。",
+  "処理時間トリガーを60分にした構造化ストリーミングを、起動したままにする。",
+  "常時利用可能な専用の対話型コンピュート上で、毎時パイプラインを実行する。"
+ ],
+ "explanation_ja": "必要な処理は1時間に約10分だけなので、実行時に起動し終了後に停止するジョブ用コンピュートが候補内で効率的です。残りの時間に専用コンピュートを待機させる費用を避けられます。60分トリガーのストリームは待機中もコンピュートが動きます。ソースが更新されるたびに処理する必要もなく、「鮮度に合う頻度で起動して終了」が要点です。",
+ "distractors_ja": [
+  "毎時より頻繁な処理になり得ます。要求以上の起動や計算で費用が増える可能性があります。",
+  "必要な頻度でだけ計算し、終了後は停止するため、候補の中で不要な待機費用を抑えます。",
+  "トリガー待機中もクラスターを稼働させるため、処理が短い毎時バッチでは待機費用が生じます。",
+  "専用の対話型コンピュートを常時維持するため、約50分の未使用時間にも費用がかかります。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/jobs/compute",
+ "references": [
+  "https://docs.databricks.com/aws/en/jobs/compute",
+  "https://docs.databricks.com/aws/en/jobs/scheduled",
+  "https://docs.databricks.com/aws/en/compute/choose-compute",
+  "https://docs.databricks.com/aws/en/structured-streaming/triggers",
+  "https://docs.databricks.com/aws/en/jobs/file-arrival-triggers",
+  "https://docs.databricks.com/aws/en/jobs/run-classic-jobs"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

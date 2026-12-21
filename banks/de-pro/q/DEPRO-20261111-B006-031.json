@@ -1,0 +1,51 @@
+{
+ "stem": "An organization receives customer data through daily batch files from SFTP and real-time JSON events from Kafka. Its privacy policy requires PII—such as email addresses, phone numbers, and IP addresses—to be pseudonymized before it is stored in Databricks.\n\nThe same deterministic protection must be applied to both ingestion modes, while preserving auditability, transformation lineage, and analytical usability.\n\nWhich architecture best satisfies these requirements?",
+ "options": [
+  "A. Ingest the original PII using Lakeflow Spark Declarative Pipelines and apply Unity Catalog column masks only when users query the stored data.",
+  "B. Process batch data using notebooks and streaming data using SQL warehouses, then apply column masks to the Silver tables after the original data has been stored.",
+  "C. Use Lakeflow Spark Declarative Pipelines for both batch and streaming ingestion, define reusable deterministic PII-transformation logic, and apply it before writing records to the Bronze Delta tables.",
+  "D. Store unmasked PII in Bronze tables for lineage purposes and apply masking only to Gold reporting tables."
+ ],
+ "stem_ja": "組織は、日次SFTPバッチファイルとKafkaのリアルタイムJSONイベントから顧客データを受け取ります。プライバシーポリシーは、メールアドレス・電話番号・IPアドレスなどのPIIを、Databricksへ保存する前に仮名化するよう求めています。\n\n両取込み方式へ同じ決定的な保護を適用し、監査可能性、変換リネージ、分析への利用可能性を保つ必要があります。\n\n最もよく満たす構成はどれですか。",
+ "options_ja": [
+  "元のPIIをLakeflow Spark Declarative Pipelinesで取り込み、保存後にクエリする時だけUnity Catalog列マスクを適用する。",
+  "バッチはノートブック、ストリーミングはSQLウェアハウスで処理し、元データの保存後にSilverへ列マスクを付ける。",
+  "両方の取込みをLakeflow Spark Declarative Pipelinesで行い、再利用できる決定的PII変換を定義して、Bronze Deltaへ書く前に適用する。",
+  "リネージのためBronzeへ未加工PIIを保存し、Goldのレポートテーブルだけでマスクする。"
+ ],
+ "explanation_ja": "保存前の保護が要件なので、読取り時だけの列マスクでは遅すぎます。共通の変換をバッチ・ストリーミング両方へ適用し、Bronzeへ生の識別値を残さないCが適します。ただし決定的ハッシュなどは一般に仮名化で、再識別不能な完全匿名化を自動的に保証するものではありません。",
+ "distractors_ja": [
+  "元PIIを先に保存するため、保存前に保護するというポリシーに反します。",
+  "方式を分けたうえ保存後にマスクしており、共通処理・保存前の保護を満たしません。",
+  "保存直前に共通の決定的変換を適用し、両経路の統制と監査を統一できます。",
+  "Bronzeに生PIIが残るため、Goldだけのマスクでは指定ポリシーに対応できません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/data-governance/unity-catalog/abac/common-patterns",
+ "references": [
+  "https://docs.databricks.com/aws/en/data-governance/unity-catalog/abac/common-patterns",
+  "https://docs.databricks.com/aws/en/data-engineering/https://docs.databricks.com/aws/en/data-engineering/",
+  "https://docs.databricks.com/aws/en/ingestion",
+  "https://docs.databricks.com/aws/en/data-engineering/observability-best-practices",
+  "https://docs.databricks.com/aws/en/data-governance/unity-catalog/filters-and-masks/",
+  "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-ddl-column-mask"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。",
+ "revision": {
+  "id": "DEPRO-JA-20261111",
+  "reason": "決定的保護を匿名化と同一視しないよう、仮名化という正確な用語へ修正。",
+  "original_correct": [
+   "C"
+  ],
+  "original_stem": "An organization receives customer data through daily batch files from SFTP and real-time JSON events from Kafka. Its privacy policy requires PII—such as email addresses, phone numbers, and IP addresses—to be anonymized before it is stored in Databricks.\n\nThe same deterministic protection must be applied to both ingestion modes, while preserving auditability, transformation lineage, and analytical usability.\n\nWhich architecture best satisfies these requirements?",
+  "original_options": [
+   "A. Ingest the original PII using Lakeflow Spark Declarative Pipelines and apply Unity Catalog column masks only when users query the stored data.",
+   "B. Process batch data using notebooks and streaming data using SQL warehouses, then apply column masks to the Silver tables after the original data has been stored.",
+   "C. Use Lakeflow Spark Declarative Pipelines for both batch and streaming ingestion, define reusable deterministic PII-transformation logic, and apply it before writing records to the Bronze Delta tables.",
+   "D. Store unmasked PII in Bronze tables for lineage purposes and apply masking only to Gold reporting tables."
+  ],
+  "sources": [
+   "https://docs.databricks.com/aws/en/data-governance/unity-catalog/abac/common-patterns"
+  ]
+ }
+}

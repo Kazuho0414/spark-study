@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\noverride",
+ "stem_ja": "「override」の意味として最も適切なものを選んでください。",
+ "options": [
+  "無関係な文脈に注意を取られること",
+  "汚染する・誤情報が文脈を汚すこと",
+  "上書きする・既存の指示より優先する",
+  "版管理されたプロンプトの1つの版"
+ ],
+ "options_ja": [
+  "無関係な文脈に注意を取られること",
+  "汚染する・誤情報が文脈を汚すこと",
+  "上書きする・既存の指示より優先する",
+  "版管理されたプロンプトの1つの版"
+ ],
+ "explanation_ja": "override ＝ 上書きする・既存の指示より優先する。",
+ "distractors_ja": [
+  "これは context distraction の意味です。override は「上書きする・既存の指示より優先する」です。",
+  "これは poisoning の意味です。override は「上書きする・既存の指示より優先する」です。",
+  "正解。override は「上書きする・既存の指示より優先する」です。",
+  "これは prompt version の意味です。override は「上書きする・既存の指示より優先する」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

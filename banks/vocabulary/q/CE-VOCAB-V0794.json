@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nbinary",
+ "stem_ja": "「binary」の意味として最も適切なものを選んでください。",
+ "options": [
+  "単一の値・スカラー値",
+  "最小・最低限",
+  "早い段階の・早めに",
+  "二値の・2通りの値"
+ ],
+ "options_ja": [
+  "単一の値・スカラー値",
+  "最小・最低限",
+  "早い段階の・早めに",
+  "二値の・2通りの値"
+ ],
+ "explanation_ja": "binary ＝ 二値の・2通りの値。",
+ "distractors_ja": [
+  "これは scalar の意味です。binary は「二値の・2通りの値」です。",
+  "これは minimum の意味です。binary は「二値の・2通りの値」です。",
+  "これは early の意味です。binary は「二値の・2通りの値」です。",
+  "正解。binary は「二値の・2通りの値」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

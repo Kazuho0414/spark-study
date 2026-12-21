@@ -1,0 +1,33 @@
+{
+ "stem": "A data engineer is developing an application that must retrieve metadata for the most recent run of a Databricks job, including every recorded repair attempt. After obtaining the run’s unique identifier, which REST API request should the application send?",
+ "options": [
+  "A. Send `GET /api/2.2/jobs/runs/list` with the `run_id` and `include_history` query parameters.",
+  "B. Send `GET /api/2.2/jobs/runs/get` with the `run_id` and `include_history` query parameters.",
+  "C. Send `GET /api/2.2/jobs/runs/get` with the `job_id` and `include_history` query parameters.",
+  "D. Send `GET /api/2.2/jobs/runs/list` with the `job_id` and `include_history` query parameters."
+ ],
+ "stem_ja": "データエンジニアは、Databricksジョブの直近の実行について、記録済みの全修復試行を含むメタデータを取得するアプリケーションを開発しています。実行の一意識別子を取得した後、どのREST APIリクエストを送るべきですか。",
+ "options_ja": [
+  "run_idとinclude_historyをクエリパラメーターにしてGET /api/2.2/jobs/runs/listを送る。",
+  "run_idとinclude_historyをクエリパラメーターにしてGET /api/2.2/jobs/runs/getを送る。",
+  "job_idとinclude_historyをクエリパラメーターにしてGET /api/2.2/jobs/runs/getを送る。",
+  "job_idとinclude_historyをクエリパラメーターにしてGET /api/2.2/jobs/runs/listを送る。"
+ ],
+ "explanation_ja": "特定の実行の詳細はruns/getにrun_idを渡して取得します。修復履歴を含めるにはinclude_history=trueを指定します。job_idはジョブ定義、run_idはその実行を指すため、どのオブジェクトの情報が必要かを先に区別します。",
+ "distractors_ja": [
+  "runs/listは実行の一覧用です。1つの実行と修復履歴の詳細を取得する指定とは異なります。",
+  "実行をrun_idで特定し、include_historyで修復履歴も含められます。",
+  "runs/getで必須なのは対象実行のrun_idです。job_idでは実行を一意に特定できません。",
+  "ジョブの実行一覧と、特定実行の修復履歴取得を混同しています。"
+ ],
+ "source_url": "https://docs.databricks.com/api/workspace/jobs/getrun",
+ "references": [
+  "https://docs.databricks.com/api/workspace/jobs/getrun",
+  "https://docs.databricks.com/api/workspace/jobs/listruns",
+  "https://docs.databricks.com/aws/en/reference/jobs-api-2-2-updates?utm_source=chatgpt.com",
+  "https://docs.databricks.com/aws/en/reference/jobs-api-2-2-updates",
+  "https://docs.databricks.com/api/workspace/"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

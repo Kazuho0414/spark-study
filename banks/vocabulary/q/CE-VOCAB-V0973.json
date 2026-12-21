@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nsurvive",
+ "stem_ja": "「survive」の意味として最も適切なものを選んでください。",
+ "options": [
+  "仮定する・前提とする",
+  "失われず残る・再起動後も保持される",
+  "下流の・後続処理側の",
+  "より前の・以前の"
+ ],
+ "options_ja": [
+  "仮定する・前提とする",
+  "失われず残る・再起動後も保持される",
+  "下流の・後続処理側の",
+  "より前の・以前の"
+ ],
+ "explanation_ja": "survive ＝ 失われず残る・再起動後も保持される。",
+ "distractors_ja": [
+  "これは assumes の意味です。survive は「失われず残る・再起動後も保持される」です。",
+  "正解。survive は「失われず残る・再起動後も保持される」です。",
+  "これは downstream の意味です。survive は「失われず残る・再起動後も保持される」です。",
+  "これは earlier の意味です。survive は「失われず残る・再起動後も保持される」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

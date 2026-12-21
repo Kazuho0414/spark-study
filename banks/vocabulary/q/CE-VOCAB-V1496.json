@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nversus",
+ "stem_ja": "「versus」の意味として最も適切なものを選んでください。",
+ "options": [
+  "〜に関係なく",
+  "〜対〜・〜と比較して",
+  "シグナル・判断の手掛かり",
+  "〜を超えて・〜にわたって"
+ ],
+ "options_ja": [
+  "〜に関係なく",
+  "〜対〜・〜と比較して",
+  "シグナル・判断の手掛かり",
+  "〜を超えて・〜にわたって"
+ ],
+ "explanation_ja": "versus ＝ 〜対〜・〜と比較して。\n比較・代替・対照のどちらを選ぶ記述か確認する。",
+ "distractors_ja": [
+  "これは regardless の意味です。versus は「〜対〜・〜と比較して」です。",
+  "正解。versus は「〜対〜・〜と比較して」です。",
+  "これは signal の意味です。versus は「〜対〜・〜と比較して」です。",
+  "これは over の意味です。versus は「〜対〜・〜と比較して」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

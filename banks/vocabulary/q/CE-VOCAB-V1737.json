@@ -1,0 +1,26 @@
+{
+ "stem": "この語彙は何か？\nrarely-changing",
+ "stem_ja": "「rarely-changing」の意味として最も適切なものを選んでください。",
+ "options": [
+  "頻繁に更新される",
+  "変わりやすさ・更新頻度の高さ",
+  "構成・アーキテクチャ",
+  "ほとんど変更されない"
+ ],
+ "options_ja": [
+  "頻繁に更新される",
+  "変わりやすさ・更新頻度の高さ",
+  "構成・アーキテクチャ",
+  "ほとんど変更されない"
+ ],
+ "explanation_ja": "rarely-changing ＝ ほとんど変更されない。\n対象範囲・期間・処理時機・比較の条件を取り違えない。",
+ "distractors_ja": [
+  "元の「ほとんど変更されない」から対象・前後関係・条件などを変えた説明です。",
+  "これは volatility の意味です。rarely-changing は「ほとんど変更されない」です。",
+  "これは architecture の意味です。rarely-changing は「ほとんど変更されない」です。",
+  "正解。rarely-changing は「ほとんど変更されない」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "retired": true
+}

@@ -1,0 +1,46 @@
+{
+ "stem": "Which Spark configuration determines the number of tasks that can run concurrently on each executor?",
+ "options": [
+  "A.\nspark.executor.cores",
+  "B.\nspark.task.maxFailures",
+  "C.\nspark.driver.cores",
+  "D.\nspark.executor.memory"
+ ],
+ "explanation_ja": "同時task数はexecutor coresとtask当たりcores等で決まる。ここではtask.cpus=1の通常設定を想定。",
+ "distractors_ja": [
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/configuration.html#application-properties",
+ "source_explanation": "Correct Answer: A. spark.executor.cores\n\nExplanation:\n\nIn Apache Spark, the configuration `spark.executor.cores` specifies the number of CPU cores allocated to each executor. Since each Spark task typically requires one CPU core, this configuration effectively determines how many tasks an executor can run concurrently.\n\nExample:\n\n```\nspark.executor.cores=4\n```\n\nExecution behavior:\n\n- \nEach executor receives 4 CPU cores.\n\n- \nThe executor can run up to 4 tasks simultaneously.\n\n- \nAdditional tasks are queued until cores become available.\n\nThis configuration directly impacts parallelism and resource utilization in a Spark cluster.\n\nOfficial documentation:\n[https://spark.apache.org/docs/latest/configuration.html#application-properties](https://spark.apache.org/docs/latest/configuration.html#application-properties)\n\nWhy the other options are not the best choice:\n\nB. spark.task.maxFailures\nThis setting controls the maximum number of times a task can fail before Spark aborts the job. It does not affect how many tasks run concurrently.\n\nC. spark.driver.cores\nThis specifies the number of cores assigned to the driver program, not the executors that run the distributed tasks.\n\nD. spark.executor.memory\nThis configuration controls the amount of memory allocated to each executor, which affects memory-intensive workloads but does not determine the number of concurrent tasks.\n\nNeed-to-know foundational concept:\n\nSpark task concurrency is determined by the relationship between:\n\n- \nExecutor cores (`spark.executor.cores`)\n\n- \nNumber of executors (`spark.executor.instances`)\n\n- \nTotal cluster cores\n\nTotal concurrent tasks in a Spark application can be approximated as:\n\n```\nTotal parallel tasks ≈ executor_instances × executor_cores\n```\n\nThis configuration is critical for tuning parallel execution efficiency and cluster resource utilization.",
+ "source_option_explanations": [
+  "Correct Answer: A. spark.executor.cores\n\nExplanation:\n\nIn Apache Spark, the configuration `spark.executor.cores` specifies the number of CPU cores allocated to each executor. Since each Spark task typically requires one CPU core, this configuration effectively determines how many tasks an executor can run concurrently.\n\nExample:\n\n```\nspark.executor.cores=4\n```\n\nExecution behavior:\n\n- \nEach executor receives 4 CPU cores.\n\n- \nThe executor can run up to 4 tasks simultaneously.\n\n- \nAdditional tasks are queued until cores become available.",
+  "B. spark.task.maxFailures\nThis setting controls the maximum number of times a task can fail before Spark aborts the job. It does not affect how many tasks run concurrently.",
+  "C. spark.driver.cores\nThis specifies the number of cores assigned to the driver program, not the executors that run the distributed tasks.",
+  "D. spark.executor.memory\nThis configuration controls the amount of memory allocated to each executor, which affects memory-intensive workloads but does not determine the number of concurrent tasks."
+ ],
+ "references": [
+  "https://spark.apache.org/docs/latest/configuration.html#application-properties"
+ ],
+ "images": [],
+ "revision": null,
+ "validation": "設問・全選択肢を静的確認。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "各エグゼキューターで同時に実行できるタスクの数を決めるSparkの設定はどれですか。",
+  "options": [
+   "spark.executor.cores",
+   "spark.task.maxFailures",
+   "spark.driver.cores",
+   "spark.executor.memory"
+  ],
+  "explanation": "executorに割り当てるCPUコア数が基本の同時実行能力です。通常は1taskにつき1コアですが、厳密にはspark.task.cpusの要求数も影響します。",
+  "reasons": [
+   "executorのCPUコア数を指定する設定です。",
+   "taskが失敗できる回数の設定です。",
+   "driver側のCPU資源で、executorのtask数ではありません。",
+   "メモリ量の設定で、CPUの同時実行枠ではありません。"
+  ]
+ }
+}

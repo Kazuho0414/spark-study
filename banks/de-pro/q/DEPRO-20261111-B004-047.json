@@ -1,0 +1,33 @@
+{
+ "stem": "A development team creates shallow clones of Type 1 SCD Delta tables to prevent developers from modifying production data. Assume these are legacy Hive metastore or path-based Delta tables rather than Unity Catalog tables with clone-aware file tracking.\n\nAfter the source tables receive updates, `VACUUM` is executed. The development clones subsequently fail with missing-file errors.\n\nWhat caused the failure?",
+ "options": [
+  "A. Delta Lake cannot provide consistent clones for Type 1 SCD tables because their rows are overwritten.",
+  "B. Every `VACUUM` operation immediately invalidates all shallow clones, so shallow clones should never be queried repeatedly.",
+  "C. `VACUUM` compacted files without updating the clone, and running `REFRESH TABLE` will restore the files.",
+  "D. The shallow clone’s metadata still references source data files that `VACUUM` physically deleted."
+ ],
+ "stem_ja": "開発チームは、本番データを開発者が変更しないよう、SCD Type 1のDeltaテーブルの浅いクローンを作っています。クローン対応のファイル追跡を持つUnity Catalogではなく、旧Hive metastoreまたはパスベースのテーブルとします。\n\nソース更新後にVACUUMを実行すると、開発クローンがファイル不在エラーで失敗するようになりました。\n\n原因は何ですか。",
+ "options_ja": [
+  "Type 1は行を上書きするため、Delta Lakeでは一貫したクローンを提供できない。",
+  "どのVACUUMも直ちにすべての浅いクローンを無効にするため、繰り返し参照してはならない。",
+  "VACUUMがクローンを更新せずファイルをコンパクト化したためで、REFRESH TABLEでファイルが復元する。",
+  "クローンのメタデータが参照しているソースファイルを、VACUUMが物理削除した。"
+ ],
+ "explanation_ja": "この旧方式のSHALLOW CLONEは元データファイルをコピーせず参照します。ソース更新で元ファイルが不要となり、保持期限後にVACUUMで消えると、クローンが必要なファイルを失います。VACUUMは圧縮・コンパクションではありません。UCのクローン対応追跡がある場合とは条件を分けます。",
+ "distractors_ja": [
+  "Type 1でもクローンは可能です。問題は参照ファイルの物理削除です。",
+  "すべてのVACUUMが必ず直ちに全クローンを壊すわけではなく、参照する削除対象ファイルがあるかによります。",
+  "VACUUMは不要ファイルの削除であり、REFRESHは失われた物理ファイルを復元しません。",
+  "コピーを持たないクローンが、削除された元ファイルへ依存していたため失敗します。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/tables/operations/vacuum",
+ "references": [
+  "https://docs.databricks.com/aws/en/tables/operations/vacuum",
+  "https://docs.databricks.com/aws/en/tables/operations/clone",
+  "https://docs.databricks.com/aws/en/sql/language-manual/delta-clone",
+  "https://docs.databricks.com/aws/en/tables/operations/clone-unity-catalog",
+  "https://docs.delta.io/delta-utility/"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

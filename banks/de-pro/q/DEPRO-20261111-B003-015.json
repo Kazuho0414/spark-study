@@ -1,0 +1,32 @@
+{
+ "stem": "Two Structured Streaming DataFrames containing advertisement impressions and click events are joined using only their advertisement identifiers. Although event-time watermarks are configured, the query becomes progressively slower as it runs.\n\nWhich modification most effectively limits the join state while preserving the intended relationship between an impression and a subsequent click?",
+ "options": [
+  "A. Add a join condition requiring the click to occur between the impression time and one hour after the impression.",
+  "B. Require the click time plus three hours to be earlier than the impression time minus two hours.",
+  "C. Require the click and impression timestamps to be identical and change the join to a left outer join.",
+  "D. Allow clicks from any time after three hours before the impression and remove the watermarks."
+ ],
+ "stem_ja": "広告の表示イベントとクリックイベントを持つ2つの構造化ストリーミングDataFrameを、広告IDだけで結合しています。イベント時刻のウォーターマークを設定しているにもかかわらず、クエリは実行が続くほど遅くなります。\n\n表示と、その後のクリックの意図した関係を保ちつつ、結合状態を最も効果的に制限する変更はどれですか。",
+ "options_ja": [
+  "クリックが表示時刻からその1時間後までの間に発生する、という結合条件を追加する。",
+  "クリック時刻の3時間後が、表示時刻の2時間前より早いことを要求する。",
+  "クリックと表示のタイムスタンプが完全一致することを要求し、左外部結合へ変更する。",
+  "表示時刻の3時間前以降であれば、どの時刻のクリックも許容し、ウォーターマークを削除する。"
+ ],
+ "explanation_ja": "IDだけのストリーム間結合では、古い行が将来いつまで一致するかを確定できず、状態が増え続けます。両入力のウォーターマークに、有限のイベント時刻範囲を組み合わせることで、不要になった状態を破棄できます。表示から1時間以内という条件なら「表示後のクリック」の関係も保てます。「ウォーターマーク＋結合時間範囲」で考えます。",
+ "distractors_ja": [
+  "意味のある有限の時間範囲を設けるため、将来一致し得ない古い状態を破棄する判断ができます。",
+  "クリックが表示より5時間以上前であることを要求してしまい、表示後のクリックという関係に反します。",
+  "完全に同時刻という制限で本来の一致を失います。左外部結合への変更自体も状態増大の解決にはなりません。",
+  "上限のない時間範囲のままウォーターマークも外すため、状態を制限する要件を満たしません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/ldp/best-practices",
+ "references": [
+  "https://docs.databricks.com/aws/en/ldp/best-practices",
+  "https://docs.databricks.com/aws/en/structured-streaming/watermarks",
+  "https://docs.databricks.com/aws/en/ldp/stateful-processing",
+  "https://spark.apache.org/docs/latest/streaming/apis-on-dataframes-and-datasets.html"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

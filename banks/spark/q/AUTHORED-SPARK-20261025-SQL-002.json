@@ -1,0 +1,46 @@
+{
+ "stem": "An orders table contains region, status, and amount. An analyst needs one row per region whose total amount from completed orders exceeds 50000. Pending orders must not contribute to the total. Which query applies both filters at the correct stage in Spark SQL?",
+ "options": [
+  "SELECT region, SUM(amount) AS total FROM orders WHERE status = 'complete' GROUP BY region HAVING SUM(amount) > 50000",
+  "SELECT region, SUM(amount) AS total FROM orders WHERE SUM(amount) > 50000 GROUP BY region HAVING status = 'complete'",
+  "SELECT region, SUM(amount) AS total FROM orders WHERE status = 'complete' AND amount > 50000 GROUP BY region",
+  "SELECT region, SUM(amount) AS total FROM orders GROUP BY region, status HAVING SUM(amount) > 50000"
+ ],
+ "stem_ja": "An orders table contains region, status, and amount. An analyst needs one row per region whose total amount from completed orders exceeds 50000. Pending orders must not contribute to the total. Which query applies both filters at the correct stage in Spark SQL?",
+ "options_ja": [
+  "SELECT region, SUM(amount) AS total FROM orders WHERE status = 'complete' GROUP BY region HAVING SUM(amount) > 50000",
+  "SELECT region, SUM(amount) AS total FROM orders WHERE SUM(amount) > 50000 GROUP BY region HAVING status = 'complete'",
+  "SELECT region, SUM(amount) AS total FROM orders WHERE status = 'complete' AND amount > 50000 GROUP BY region",
+  "SELECT region, SUM(amount) AS total FROM orders GROUP BY region, status HAVING SUM(amount) > 50000"
+ ],
+ "explanation_ja": "WHEREでcompleteの明細を絞り、その後regionで集計し、HAVINGで集計値を判定する。個々の明細が50000を超える必要はない。",
+ "distractors_ja": [
+  "正解。行の状態条件と集約後の合計条件が正しい段階にある。",
+  "WHEREに集約関数は置けない。statusもregionごとの集約結果の単一値として定義されていない。",
+  "明細金額を先に除外し、合計が条件を満たす小額明細の集合を失う。",
+  "pendingも集計対象になり、regionとstatusごとに複数行を返す。"
+ ],
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/sql-ref-syntax-qry-select-having.html"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/sql-ref-syntax-qry-select-having.html",
+ "validation": "公式文書と選択肢の整合性を確認。実行未検証。",
+ "revision": null,
+ "images": [],
+ "feedback_ja": {
+  "stem": "ordersテーブルにはregion、status、amountがあります。アナリストは、完了した注文のamount合計が50000を超える地域について、地域ごとに1行を取得する必要があります。保留中の注文は合計に含めてはいけません。Spark SQLで、両方のフィルターを適切な段階で適用するクエリはどれですか？",
+  "options": [
+   "SELECT region, SUM(amount) AS total FROM orders WHERE status = 'complete' GROUP BY region HAVING SUM(amount) > 50000",
+   "SELECT region, SUM(amount) AS total FROM orders WHERE SUM(amount) > 50000 GROUP BY region HAVING status = 'complete'",
+   "SELECT region, SUM(amount) AS total FROM orders WHERE status = 'complete' AND amount > 50000 GROUP BY region",
+   "SELECT region, SUM(amount) AS total FROM orders GROUP BY region, status HAVING SUM(amount) > 50000"
+  ],
+  "explanation": "WHEREで完了済みの明細を絞り、GROUP BYで地域別に合計し、HAVINGで合計額を判定します。個々の注文が50000超である必要はありません。",
+  "reasons": [
+   "行の状態条件と集約後の合計条件が正しい段階にある。",
+   "WHEREに集約関数は置けない。statusもregionごとの集約結果の単一値として定義されていない。",
+   "明細金額を先に除外し、合計が条件を満たす小額明細の集合を失う。",
+   "pendingも集計対象になり、regionとstatusごとに複数行を返す。"
+  ]
+ }
+}

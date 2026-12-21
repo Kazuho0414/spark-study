@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nsnippet",
+ "stem_ja": "「snippet」の意味として最も適切なものを選んでください。",
+ "options": [
+  "技術設計や仕様に関する文書",
+  "資産・管理対象のデータや機能",
+  "短い抜粋・コードや文書の断片",
+  "項目・フィールド・現場"
+ ],
+ "options_ja": [
+  "技術設計や仕様に関する文書",
+  "資産・管理対象のデータや機能",
+  "短い抜粋・コードや文書の断片",
+  "項目・フィールド・現場"
+ ],
+ "explanation_ja": "snippet ＝ 短い抜粋・コードや文書の断片。",
+ "distractors_ja": [
+  "これは engineering-documentation の意味です。snippet は「短い抜粋・コードや文書の断片」です。",
+  "これは asset の意味です。snippet は「短い抜粋・コードや文書の断片」です。",
+  "正解。snippet は「短い抜粋・コードや文書の断片」です。",
+  "これは field の意味です。snippet は「短い抜粋・コードや文書の断片」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\ndefault",
+ "stem_ja": "「default」の意味として最も適切なものを選んでください。",
+ "options": [
+  "既定の・デフォルト",
+  "深さ・詳しさ",
+  "同一の・完全に同じ",
+  "回答の長さ"
+ ],
+ "options_ja": [
+  "既定の・デフォルト",
+  "深さ・詳しさ",
+  "同一の・完全に同じ",
+  "回答の長さ"
+ ],
+ "explanation_ja": "default ＝ 既定の・デフォルト。",
+ "distractors_ja": [
+  "正解。default は「既定の・デフォルト」です。",
+  "これは depth の意味です。default は「既定の・デフォルト」です。",
+  "これは identical の意味です。default は「既定の・デフォルト」です。",
+  "これは response-length の意味です。default は「既定の・デフォルト」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

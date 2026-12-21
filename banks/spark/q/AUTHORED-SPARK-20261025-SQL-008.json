@@ -1,0 +1,46 @@
+{
+ "stem": "An analyst runs SELECT COUNT(DISTINCT customer_id, channel) AS n FROM touchpoints. The input pairs are (1,'web'), (1,'web'), (1,NULL), (2,'app'), and (NULL,'app'). In Apache Spark 3.5.6, what value is returned? The question concerns the two-argument COUNT expression, not COUNT over a struct.",
+ "options": [
+  "3",
+  "4",
+  "5",
+  "2"
+ ],
+ "stem_ja": "An analyst runs SELECT COUNT(DISTINCT customer_id, channel) AS n FROM touchpoints. The input pairs are (1,'web'), (1,'web'), (1,NULL), (2,'app'), and (NULL,'app'). In Apache Spark 3.5.6, what value is returned? The question concerns the two-argument COUNT expression, not COUNT over a struct.",
+ "options_ja": [
+  "3",
+  "4",
+  "5",
+  "2"
+ ],
+ "explanation_ja": "複数引数のCOUNT(DISTINCT ...)は全引数が非NULLの一意な組合せを数える。有効な組は(1,web)と(2,app)の2つ。structを1引数にする場合と混同しない。",
+ "distractors_ja": [
+  "NULLを含む2組のどちらか一方だけを誤って数えた値。",
+  "NULLを含む一意な組も数えた値。",
+  "重複とNULLのいずれも除外していない。",
+  "正解。全引数が非NULLである一意な組は2つ。"
+ ],
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/sql-ref-functions-builtin.html"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/sql-ref-functions-builtin.html",
+ "validation": "公式文書と選択肢の整合性を確認。実行未検証。",
+ "revision": null,
+ "images": [],
+ "feedback_ja": {
+  "stem": "アナリストはSELECT COUNT(DISTINCT customer_id, channel) AS n FROM touchpointsを実行します。入力の組は(1,'web')、(1,'web')、(1,NULL)、(2,'app')、(NULL,'app')です。Apache Spark 3.5.6では、いくつが返されますか？ この問題は2引数のCOUNT式を対象とし、structに対するCOUNTではありません。",
+  "options": [
+   "3",
+   "4",
+   "5",
+   "2"
+  ],
+  "explanation": "複数引数のCOUNT(DISTINCT ...)は、全引数が非nullの一意な組み合わせを数えます。対象は(1,web)と(2,app)の2つです。structを1引数にする場合とは条件が異なります。",
+  "reasons": [
+   "NULLを含む2組のどちらか一方だけを誤って数えた値。",
+   "NULLを含む一意な組も数えた値。",
+   "重複とNULLのいずれも除外していない。",
+   "全引数が非NULLである一意な組は2つ。"
+  ]
+ }
+}

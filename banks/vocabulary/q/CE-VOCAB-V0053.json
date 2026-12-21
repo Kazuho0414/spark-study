@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nadd",
+ "stem_ja": "「add」の意味として最も適切なものを選んでください。",
+ "options": [
+  "追加する・追加の",
+  "拡大する・広げる",
+  "先へ・転送する",
+  "導出する・〜から得る"
+ ],
+ "options_ja": [
+  "追加する・追加の",
+  "拡大する・広げる",
+  "先へ・転送する",
+  "導出する・〜から得る"
+ ],
+ "explanation_ja": "add ＝ 追加する・追加の。",
+ "distractors_ja": [
+  "正解。add は「追加する・追加の」です。",
+  "これは expand の意味です。add は「追加する・追加の」です。",
+  "これは forward の意味です。add は「追加する・追加の」です。",
+  "これは derived の意味です。add は「追加する・追加の」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

@@ -1,0 +1,60 @@
+{
+ "stem": "A data scientist is analyzing a large dataset using Apache Spark and has written the following code:\n\n```\ndf = spark.read.schema(\"error_column STRING, timestamp STRING\").option(\"header\", True).csv(\"large_dataset.csv\")\n \nfiltered_df = df.filter(col(\"error_column\").contains(\"error\"))\n \nmapped_df = filtered_df.select(\n    split(col(\"timestamp\"), \" \").getItem(0).alias(\"date\"),\n    lit(1).alias(\"count\")\n)\n \nreduced_df = mapped_df.groupBy(\"date\").sum(\"count\")\n \nreduced_df.count()\nreduced_df.show()\n```\n\nAfter the DataFrame has been constructed, which listed step first executes the transformation pipeline that produces reduced_df?",
+ "options": [
+  "A.\nWhen the `filter` transformation is applied.",
+  "B.\nWhen the `count` action is executed.",
+  "C.\nWhen the `groupBy` transformation is applied.",
+  "D.\nWhen the `show` action is executed."
+ ],
+ "explanation_ja": "明示schemaでDataFrameを作った後、集計パイプラインを最初に実行するのはcount action。showもaction。",
+ "distractors_ja": [
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrameReader.csv.html",
+ "source_explanation": null,
+ "source_option_explanations": null,
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrameReader.csv.html",
+  "https://spark.apache.org/docs/3.5.6/rdd-programming-guide.html#rdd-operations",
+  "https://spark.apache.org/docs/latest/rdd-programming-guide.html#transformations-and-actions"
+ ],
+ "images": [],
+ "revision": {
+  "id": "20261025-r1",
+  "reason": "headerもschemaもないCSV読取では列名が成立しない。schemaを明示し、対象を後続の変換パイプラインの実行に限定。",
+  "sources": [
+   "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrameReader.csv.html",
+   "https://spark.apache.org/docs/3.5.6/rdd-programming-guide.html#rdd-operations"
+  ],
+  "original_stem": "A data scientist is analyzing a large dataset using Apache Spark and has written the following code:\n\n```\ndf = spark.read.csv(\"large_dataset.csv\")\n \nfiltered_df = df.filter(col(\"error_column\").contains(\"error\"))\n \nmapped_df = filtered_df.select(\n    split(col(\"timestamp\"), \" \").getItem(0).alias(\"date\"),\n    lit(1).alias(\"count\")\n)\n \nreduced_df = mapped_df.groupBy(\"date\").sum(\"count\")\n \nreduced_df.count()\nreduced_df.show()\n```\n\nAt which step will Spark actually start executing the computation on the dataset?",
+  "original_options": [
+   "A.\nWhen the `filter` transformation is applied.",
+   "B.\nWhen the `count` action is executed.",
+   "C.\nWhen the `groupBy` transformation is applied.",
+   "D.\nWhen the `show` action is executed."
+  ],
+  "original_correct": [
+   "B"
+  ]
+ },
+ "validation": "公式仕様に基づき訂正。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "データサイエンティストはApache Sparkで大規模なデータセットを分析しており、次のコードを作成しました。\n\n```\ndf = spark.read.schema(\"error_column STRING, timestamp STRING\").option(\"header\", True).csv(\"large_dataset.csv\")\n \nfiltered_df = df.filter(col(\"error_column\").contains(\"error\"))\n \nmapped_df = filtered_df.select(\n    split(col(\"timestamp\"), \" \").getItem(0).alias(\"date\"),\n    lit(1).alias(\"count\")\n)\n \nreduced_df = mapped_df.groupBy(\"date\").sum(\"count\")\n \nreduced_df.count()\nreduced_df.show()\n```\n\nDataFrameが構築された後、reduced_dfを生成する変換パイプラインを最初に実行するのは、選択肢のどのステップですか？",
+  "options": [
+   "`filter`変換が適用されるとき。",
+   "`count`アクションが実行されるとき。",
+   "`groupBy`変換が適用されるとき。",
+   "`show`アクションが実行されるとき。"
+  ],
+  "explanation": "DataFrame変換は計画を作り、最初のactionで実行します。このコードではcountがshowより先にあります。問題はDataFrame構築後のパイプライン実行時点を問っています。",
+  "reasons": [
+   "filterは変換で、定義だけでは計算を実行しません。",
+   "最初に呼ばれるactionなので、ここでパイプラインが動きます。",
+   "groupByの定義も遅延されます。",
+   "showもactionですが、countの方が先です。"
+  ]
+ }
+}

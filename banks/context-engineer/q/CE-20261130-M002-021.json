@@ -1,0 +1,30 @@
+{
+ "stem": "A developer's memory tools take actor_id as an argument that the model fills in from the chat.\n\nDuring testing, a user typed another customer's ID and received that customer's saved preferences from the Lakebase-backed memory store.\n\nWhat should change?",
+ "options": [
+  "File each customer's entries under a separate path prefix in the store",
+  "Set actor_id in the app's code from the verified identity of the user",
+  "Tell the model in its instructions to ignore IDs typed by users",
+  "Add a row filter on the store so each user sees only their own rows"
+ ],
+ "source_explanation": "In agent memory, actor_id says whose memory an entry is, and every list and search is scoped to one actor.\n\nBecause it is not an access control, the value must come from trusted application code that knows the verified user, so the model or a typed message cannot switch it to someone else.\n\nIn practice: bind the memory tools to the actor in code when you create them, and never expose actor_id as a tool argument.\n\nResources:\n• [Databricks Docs — Agent memory](https://docs.databricks.com/aws/en/agents/agent-memory/managed-memory)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://docs.databricks.com/aws/en/agents/agent-memory/managed-memory"
+ ],
+ "stem_ja": "開発者のメモリツールはactor_idを引数として受け取り、モデルがチャット内容から値を設定します。\n\nテスト中、ユーザーが別の顧客IDを入力すると、Lakebaseベースのメモリストアからその顧客の保存済みの好みが返されました。\n\n何を変更すべきですか？",
+ "options_ja": [
+  "各顧客の情報を、ストア内で別々のパスプレフィックスに保存する。",
+  "アプリケーションコードで、検証済みのユーザーIDからactor_idを設定する。",
+  "ユーザーが入力したIDを無視するようモデルに指示する。",
+  "各ユーザーが自分の行だけを見られるよう、ストアに行フィルターを追加する。"
+ ],
+ "explanation_ja": "顧客データを選ぶキーを、利用者の文章やモデルの判断で自由に変更できることが原因です。アプリが認証済みの本人情報からactor_idを固定してツールに渡します。「識別子の選択と認可は信頼できるコードで」が基本です。保存場所の分離やプロンプト上のお願いだけでは、他人のIDの指定を防げません。",
+ "distractors_ja": [
+  "場所を分けても、モデルが別顧客のパスを選べれば漏えいは続きます。",
+  "正解です。利用者が指定した文字列ではなく、認証した本人に取得対象を結び付けます。",
+  "指示は認可の強制手段になりません。",
+  "行制御は有用な防御ですが、設問で示された任意のactor_idを渡す原因を直接直すのはBです。"
+ ],
+ "validation": "提供されたMock Exam 2 問21。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

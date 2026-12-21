@@ -1,0 +1,32 @@
+{
+ "stem": "A data architect requires every newly created Delta table to be registered as a Unity Catalog external table rather than a managed table. Assume the required storage credentials, external locations, and privileges have already been configured.\n\nWhich table-creation practice ensures compliance?",
+ "options": [
+  "A. Specify a storage location only when creating the parent schema.",
+  "B. Mount external cloud object storage when configuring the workspace.",
+  "C. Specify an explicit `LOCATION` in every `CREATE TABLE` statement.",
+  "D. Add the `UNMANAGED` keyword to every `CREATE TABLE` statement."
+ ],
+ "stem_ja": "データアーキテクトは、新しく作るすべてのDeltaテーブルを、マネージドテーブルではなくUnity Catalogの外部テーブルとして登録するよう求めています。必要なストレージ認証情報、外部ロケーション、権限は既に設定済みとします。\n\nこの方針への準拠を保証するテーブル作成方法はどれですか。",
+ "options_ja": [
+  "親スキーマを作成するときにだけ、ストレージの場所を指定する。",
+  "ワークスペースを設定するときに外部クラウドオブジェクトストレージをマウントする。",
+  "すべてのCREATE TABLE文に明示的なLOCATIONを指定する。",
+  "すべてのCREATE TABLE文にUNMANAGEDキーワードを追加する。"
+ ],
+ "explanation_ja": "Unity Catalogでは、テーブルのCREATE TABLEに明示的な外部ストレージのLOCATIONを指定して外部テーブルを登録します。スキーマの保存先だけを決めたり、ストレージをマウントしたりしても、各テーブルの種類を外部にする保証にはなりません。「外部テーブルにする指定はテーブル自身のLOCATION」と覚えます。",
+ "distractors_ja": [
+  "親スキーマのロケーションは、配下の全テーブルを外部テーブルにする指定ではありません。",
+  "マウントの有無はテーブルの管理方式を決めません。UC外部テーブルの登録指定が必要です。",
+  "テーブルごとの明示的なLOCATIONが、外部ストレージを参照する外部テーブルの作成に対応します。",
+  "UNMANAGEDは、この用途で使用するCREATE TABLEの有効な指定ではありません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/tables/external",
+ "references": [
+  "https://docs.databricks.com/aws/en/tables/external",
+  "https://docs.databricks.com/aws/en/tables/types",
+  "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-ddl-create-table-using",
+  "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-external-locations"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

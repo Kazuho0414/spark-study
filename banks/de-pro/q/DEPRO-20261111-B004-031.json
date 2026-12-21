@@ -1,0 +1,32 @@
+{
+ "stem": "A data architect requires every Delta table in the lakehouse to be an external table, meaning the organization—not Databricks—controls the underlying storage location and data lifecycle.\n\nWhich approach ensures that a newly created Delta table is external?",
+ "options": [
+  "A. Specify a managed storage location when creating the schema.",
+  "B. Mount external cloud object storage in the workspace.",
+  "C. Specify an explicit cloud-storage path using the `LOCATION` clause when creating the Delta table.",
+  "D. Add the `UNMANAGED` keyword to the `CREATE TABLE` statement."
+ ],
+ "stem_ja": "データアーキテクトは、レイクハウスの全Deltaテーブルを外部テーブルにするよう求めています。元ストレージの場所とデータのライフサイクルを、Databricksではなく組織が管理するという意味です。\n\n新しいDeltaテーブルが外部になることを保証する方法はどれですか。",
+ "options_ja": [
+  "スキーマ作成時にマネージドストレージの場所を指定する。",
+  "外部クラウドオブジェクトストレージをワークスペースへマウントする。",
+  "Deltaテーブル作成時、LOCATION句で明示的なクラウドストレージパスを指定する。",
+  "CREATE TABLEにUNMANAGEDキーワードを追加する。"
+ ],
+ "explanation_ja": "テーブル作成時にLOCATIONで外部ストレージを明示すると、データの保存先を組織が管理する外部テーブルになります。スキーマの既定保存先だけを変えたり、マウントを作ったりしても、テーブル種別は決まりません。「外部の指定はテーブル自身のLOCATION」です。",
+ "distractors_ja": [
+  "マネージド保存先の指定では、配下テーブルを外部テーブルにする保証になりません。",
+  "マウントはアクセス経路であり、テーブルのデータ管理方式を外部へ変える指定ではありません。",
+  "テーブルの外部保存先を明示するため、外部テーブルとして登録できます。",
+  "この用途の有効なCREATE TABLE指定ではありません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-ddl-create-table-using",
+ "references": [
+  "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-ddl-create-table-using",
+  "https://docs.databricks.com/aws/en/data-governance/unity-catalog/managed-versus-external",
+  "https://docs.databricks.com/aws/en/connect/unity-catalog/cloud-storage",
+  "https://docs.databricks.com/aws/en/connect/unity-catalog/cloud-storage/manage-external-locations"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

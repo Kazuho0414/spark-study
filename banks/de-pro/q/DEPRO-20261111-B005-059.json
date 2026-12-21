@@ -1,0 +1,31 @@
+{
+ "stem": "A data engineering team wants to structure PySpark transformations as reusable functions that can be applied through `DataFrame.transform()`. Each transformation should accept a DataFrame, return a new DataFrame, and be independently verifiable with PySpark testing utilities.\n\nWhich implementation most clearly demonstrates this pattern?",
+ "options": [
+  "A.\n\n```\nclass TransformationPipeline:\n    def transform(self, input_df):\n        return input_df.withColumn(\n            \"value_upper\",\n            F.upper(F.col(\"value\"))\n        )\n \npipeline = TransformationPipeline()\n \nactual = pipeline.transform(test_input)\nassertDataFrameEqual(actual, expected)\n```",
+  "B.\n\n```\ndef transform_data(input_df):\n    # Apply unspecified transformation steps.\n    return output_df\n \ntest_input = spark.createDataFrame(\n    [(1, \"a\")],\n    [\"id\", \"value\"]\n)\n \nassertDataFrameEqual(\n    transform_data(test_input),\n    expected\n)\n```",
+  "C.\n\n```\ndef upper_transform(input_df):\n    return input_df.withColumn(\n        \"value_upper\",\n        F.upper(F.col(\"value\"))\n    )\n \nactual = test_input.transform(upper_transform)\n \nassertDataFrameEqual(actual, expected)\n```",
+  "D.\n\n```\ndef upper_value(input_df):\n    return input_df.withColumn(\n        \"value_upper\",\n        F.upper(F.col(\"value\"))\n    )\n \ndef filter_positive(input_df):\n    return input_df.filter(F.col(\"id\") > 0)\n \npipeline_df = (\n    df.transform(upper_value)\n      .transform(filter_positive)\n)\n```"
+ ],
+ "stem_ja": "データエンジニアリングチームは、PySpark変換をDataFrame.transform()から適用できる再利用可能な関数へ分けたいと考えています。各関数はDataFrameを受け取り、新しいDataFrameを返し、PySparkのテストユーティリティで個別に検証できる必要があります。\n\nこのパターンを最も明確に示す実装はどれですか。",
+ "options_ja": [
+  "```\nclass TransformationPipeline:\n    def transform(self, input_df):\n        return input_df.withColumn(\n            \"value_upper\",\n            F.upper(F.col(\"value\"))\n        )\n \npipeline = TransformationPipeline()\n \nactual = pipeline.transform(test_input)\nassertDataFrameEqual(actual, expected)\n```",
+  "```\ndef transform_data(input_df):\n    # Apply unspecified transformation steps.\n    return output_df\n \ntest_input = spark.createDataFrame(\n    [(1, \"a\")],\n    [\"id\", \"value\"]\n)\n \nassertDataFrameEqual(\n    transform_data(test_input),\n    expected\n)\n```",
+  "```\ndef upper_transform(input_df):\n    return input_df.withColumn(\n        \"value_upper\",\n        F.upper(F.col(\"value\"))\n    )\n \nactual = test_input.transform(upper_transform)\n \nassertDataFrameEqual(actual, expected)\n```",
+  "```\ndef upper_value(input_df):\n    return input_df.withColumn(\n        \"value_upper\",\n        F.upper(F.col(\"value\"))\n    )\n \ndef filter_positive(input_df):\n    return input_df.filter(F.col(\"id\") > 0)\n \npipeline_df = (\n    df.transform(upper_value)\n      .transform(filter_positive)\n)\n```"
+ ],
+ "explanation_ja": "独立した変換関数はDataFrameを受けてDataFrameを返します。test_input.transform(upper_transform)で適用し、assertDataFrameEqualで期待値と比較するCが、再利用と検証を両方示します。Dも変換の連結には適切ですが、この選択肢ではテストによる個別検証を示していません。",
+ "distractors_ja": [
+  "テストはありますが、独立した関数をDataFrame.transformへ渡すパターンを示していません。",
+  "変換内容が未定義でoutput_dfも作成されておらず、具体的に成立する実装ではありません。",
+  "関数の入力・出力、transformによる適用、期待結果との比較を具体的に示しています。",
+  "関数を連結する方法としては正しいですが、この例に個別のテスト検証は含まれていません。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.transform.html",
+ "references": [
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.transform.html",
+  "https://spark.apache.org/docs/latest/api/python/getting_started/testing_pyspark.html",
+  "https://spark.apache.org/docs/latest/api/python/reference/api/pyspark.testing.assertDataFrameEqual.html"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

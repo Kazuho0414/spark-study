@@ -1,0 +1,58 @@
+{
+ "stem": "Which command should be used to overwrite an existing JSON file when writing a DataFrame?",
+ "options": [
+  "A. df.write.mode(\"overwrite\").json(\"path/to/file\")",
+  "B. df.write.overwrite.json(\"path/to/file\")",
+  "C. df.write.json(\"path/to/file\", overwrite=True)",
+  "D. df.write.format(\"json\").save(\"path/to/file\", mode=\"overwrite\")"
+ ],
+ "explanation_ja": "modeチェーンとsaveのmode引数の両方でoverwriteを書ける。",
+ "distractors_ja": [
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrameWriter.save.html",
+ "source_explanation": null,
+ "source_option_explanations": null,
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrameWriter.save.html",
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrameWriter.mode.html"
+ ],
+ "images": [],
+ "revision": {
+  "id": "20261025-r1",
+  "reason": "saveのmode引数も有効なのでAとDが正解。",
+  "sources": [
+   "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrameWriter.save.html"
+  ],
+  "original_stem": "Which command should be used to overwrite an existing JSON file when writing a DataFrame?",
+  "original_options": [
+   "A. df.write.mode(\"overwrite\").json(\"path/to/file\")",
+   "B. df.write.overwrite.json(\"path/to/file\")",
+   "C. df.write.json(\"path/to/file\", overwrite=True)",
+   "D. df.write.format(\"json\").save(\"path/to/file\", mode=\"overwrite\")"
+  ],
+  "original_correct": [
+   "A"
+  ]
+ },
+ "validation": "公式仕様に基づき訂正。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "DataFrameを書き込む際、既存のJSONファイルを上書きするには、どのコマンドを使用すべきですか？",
+  "options": [
+   "df.write.mode(\"overwrite\").json(\"path/to/file\")",
+   "df.write.overwrite.json(\"path/to/file\")",
+   "df.write.json(\"path/to/file\", overwrite=True)",
+   "df.write.format(\"json\").save(\"path/to/file\", mode=\"overwrite\")"
+  ],
+  "explanation": "書込みモードはmode(\"overwrite\")、またはsaveのmode引数で指定できます。overwriteというwriterプロパティや、jsonのoverwrite=Trueではありません。",
+  "reasons": [
+   "モードを設定してからJSON出力する有効な構文です。",
+   "writerにoverwriteというこの形のプロパティはありません。",
+   "jsonメソッドの上書き指定はmodeで行います。",
+   "形式とsaveのmode引数を使う有効な構文です。"
+  ]
+ }
+}

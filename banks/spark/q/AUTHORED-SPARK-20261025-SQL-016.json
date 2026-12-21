@@ -1,0 +1,46 @@
+{
+ "stem": "A Parquet table named analytics.shipments is cached in Spark. An external process replaces files at the same existing table location without changing the schema or adding catalog partitions. Subsequent queries must invalidate stale cached data and metadata, while keeping the table definition. Which Spark SQL statement directly requests this refresh?",
+ "options": [
+  "REFRESH TABLE analytics.shipments",
+  "ANALYZE TABLE analytics.shipments COMPUTE STATISTICS",
+  "DESCRIBE TABLE analytics.shipments",
+  "DROP TABLE analytics.shipments"
+ ],
+ "stem_ja": "A Parquet table named analytics.shipments is cached in Spark. An external process replaces files at the same existing table location without changing the schema or adding catalog partitions. Subsequent queries must invalidate stale cached data and metadata, while keeping the table definition. Which Spark SQL statement directly requests this refresh?",
+ "options_ja": [
+  "REFRESH TABLE analytics.shipments",
+  "ANALYZE TABLE analytics.shipments COMPUTE STATISTICS",
+  "DESCRIBE TABLE analytics.shipments",
+  "DROP TABLE analytics.shipments"
+ ],
+ "explanation_ja": "REFRESH TABLEは対象table/viewのcached dataとmetadataを無効化し、次の実行で遅延的に再構築する。table定義の削除や統計計算とは用途が異なる。新しいpartition登録はこの問題の条件に含まない。",
+ "distractors_ja": [
+  "正解。table定義を保持し、staleなcacheを無効化する。",
+  "optimizer用の統計を収集する命令であり、cached dataとmetadataの無効化を直接指示するものではない。",
+  "metadataを表示するだけで、refreshを要求しない。",
+  "table定義を保持する条件に反する。"
+ ],
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/sql-ref-syntax-aux-cache-refresh-table.html"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/sql-ref-syntax-aux-cache-refresh-table.html",
+ "validation": "公式文書と選択肢の整合性を確認。実行未検証。",
+ "revision": null,
+ "images": [],
+ "feedback_ja": {
+  "stem": "analytics.shipmentsというParquetテーブルがSparkにキャッシュされています。外部プロセスが、スキーマの変更やカタログへのパーティション追加をせず、既存の同じテーブル保存先でファイルを置き換えました。テーブル定義は維持しながら、その後のクエリが古いキャッシュデータとメタデータを無効化する必要があります。この更新を直接要求するSpark SQL文はどれですか？",
+  "options": [
+   "REFRESH TABLE analytics.shipments",
+   "ANALYZE TABLE analytics.shipments COMPUTE STATISTICS",
+   "DESCRIBE TABLE analytics.shipments",
+   "DROP TABLE analytics.shipments"
+  ],
+  "explanation": "REFRESH TABLEは、対象の古いキャッシュデータとメタデータを無効化し、次に必要になったときに再構築させます。テーブル定義の削除や、サイズ統計の計算とは別の操作です。",
+  "reasons": [
+   "table定義を保持し、staleなcacheを無効化する。",
+   "optimizer用の統計を収集する命令であり、cached dataとmetadataの無効化を直接指示するものではない。",
+   "metadataを表示するだけで、refreshを要求しない。",
+   "table定義を保持する条件に反する。"
+  ]
+ }
+}

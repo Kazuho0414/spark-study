@@ -1,0 +1,30 @@
+{
+ "stem": "A wealth manager's portfolio-review agent works with an advisor through a long session.\n\nAt turn 12 it spotted two accounts with fee mismatches it could not explain and told the advisor it would return to them once the fee schedule loaded. After compaction it finishes the review and never mentions them. The summary lists every reviewed account and finding.\n\nWhich compaction prompt revision fixes this at low token cost?",
+ "options": [
+  "Keep a short list of open questions and promises made to the advisor until each is closed.",
+  "Keep the raw output of each tool call that returned an anomaly, beside the list of findings.",
+  "Keep the last ten turns verbatim next to the summary, so the latest exchanges stay in full.",
+  "Keep the full schema of every table the agent queried, so later checks can find the fee data."
+ ],
+ "source_explanation": "A summary built from findings keeps what was settled and drops what was left open, so a promise to come back to something disappears even though it was never kept.\n\nThe lost category is unresolved questions and commitments made to the user. A short open-items list, cleared as each one is closed, carries them across compaction for a few tokens.\n\nIn practice: ask the compaction prompt for what is still open, not only for what was found.\n\nResources:\n• [Anthropic Engineering — Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
+ ],
+ "stem_ja": "ある資産管理会社のポートフォリオレビューエージェントは、アドバイザーと長いセッションで作業する。\n\nターン12で、説明できない手数料の不一致がある二つのアカウントを見つけ、手数料表がロードされたら戻って確認すると伝えた。コンパクション後、エージェントはレビューを終え、その件に一度も触れない。要約にはレビュー済みのすべてのアカウントと所見が載っている。\n\n少ないトークン費用でこの問題を直すコンパクション指示の改訂はどれか？",
+ "options_ja": [
+  "未解決の質問とアドバイザーにした約束の短い一覧を、それぞれ解決するまで保持する。",
+  "所見の一覧とともに、異常を返した各ツール呼び出しの生出力を保持する。",
+  "最新のやり取りを全文のまま残すため、要約と並べて直近10ターンを逐語的に保持する。",
+  "後で手数料データを探せるよう、エージェントがクエリしたすべてのテーブルの完全なスキーマを保持する。"
+ ],
+ "explanation_ja": "要約は「何が分かったか」だけでなく、「何が未完了か」も残す必要がある。確認すると約束した不一致を短い未解決一覧にし、解決するまで持ち越す。全ツール出力や全スキーマを保持するより小さく、直近ターンだけを残す方法より長期の約束を確実に追跡できる。進捗と保留事項を分けて考える。",
+ "distractors_ja": [
+  "正解。未解決事項と約束を明示して、完了するまで圧縮で消さない。",
+  "生出力を残しても、再確認する約束自体が明示されないうえ費用が大きい。",
+  "約束が直近10ターンの外へ出れば、再び失う。",
+  "スキーマはデータ構造を示すが、何を確認し残したかは示さない。"
+ ],
+ "validation": "提供されたMock Exam 4 問31。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

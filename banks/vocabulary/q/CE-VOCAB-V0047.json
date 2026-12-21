@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nmodel",
+ "stem_ja": "「model」の意味として最も適切なものを選んでください。",
+ "options": [
+  "モード・方式",
+  "コード・プログラム・識別番号",
+  "〜すべきである",
+  "モデル・LLM"
+ ],
+ "options_ja": [
+  "モード・方式",
+  "コード・プログラム・識別番号",
+  "〜すべきである",
+  "モデル・LLM"
+ ],
+ "explanation_ja": "model ＝ モデル・LLM。",
+ "distractors_ja": [
+  "これは mode の意味です。model は「モデル・LLM」です。",
+  "これは code の意味です。model は「モデル・LLM」です。",
+  "これは should の意味です。model は「モデル・LLM」です。",
+  "正解。model は「モデル・LLM」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

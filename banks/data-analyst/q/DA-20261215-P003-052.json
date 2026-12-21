@@ -1,0 +1,29 @@
+{
+ "stem": "A Delta table has accumulated many small data files, making reads less efficient. Which action directly compacts those files?",
+ "options": [
+  "Run `VACUUM` to remove files from older table versions.",
+  "Run `OPTIMIZE` to consolidate small files into larger files.",
+  "Run `MERGE` to combine the small files.",
+  "Delete the table and recreate it with different settings."
+ ],
+ "source_explanation": "Correct Answer\n\nB. Run `OPTIMIZE` to consolidate small files into larger files.\n\nExam Reasoning Explanation\n\nThe requirement is to reduce the number of small files used by the current table. `OPTIMIZE` performs file compaction, so B directly addresses the problem.\n\nKey Exam Clues\n\n- “Delta table” — technical signal: Delta table maintenance commands apply.\n\n- “Many small data files” — hard constraint: the issue is file layout.\n\n- “Directly compacts” — decision signal: choose the command that rewrites small files into larger ones.\n\nWhy This Is Correct\n\n`OPTIMIZE table_name` rewrites the table’s data files into a more efficient layout without changing the rows returned by queries. On Unity Catalog managed tables, predictive optimization can also run `OPTIMIZE` automatically.\n\nWhy the Other Options Are Not the Best Fit\n\n- Option A — Different Use Case: `VACUUM` removes files no longer referenced by retained table versions. It does not compact the small files in the current version.\n\n- Option C — Different Use Case: `MERGE` inserts, updates, or deletes rows based on matching conditions; it is not the file-compaction command.\n\n- Option D — Technically Possible but Not Best: Rebuilding a table could change its file layout, but deleting it is unnecessary when `OPTIMIZE` directly addresses the issue.\n\nExam Trap\n\n`OPTIMIZE` and `VACUUM` both concern table files, but they act at different stages: `OPTIMIZE` rewrites the current layout; `VACUUM` later removes eligible old files.\n\nFoundation Concept\n\nFile compaction improves the physical layout of a table while preserving its logical data. Retention cleanup removes obsolete physical files after they are no longer needed.\n\nReal-World Connection\n\nAn engineer can run `OPTIMIZE` after frequent small writes to improve read performance. They should balance the benefit against the compute cost, or use predictive optimization where it is available for the managed table.\n\nMemory Hook\n\nSmall files in the current table: `OPTIMIZE`. Eligible old files: `VACUUM`.\n\n30-Second Exam Takeaway\n\nWhen the problem is too many small Delta files, select `OPTIMIZE`. Choose `VACUUM` only when the goal is to remove unreferenced files under the retention policy.\n\nOfficial References\n\n- [Databricks — Optimize data file layout:](https://docs.databricks.com/aws/en/tables/operations/optimize)\n\nSupports: `OPTIMIZE` syntax, file compaction, unchanged query results, and automatic optimization for managed tables.\n\n- [Databricks — Remove unused data files with vacuum:](https://docs.databricks.com/aws/en/tables/operations/vacuum)\n\nSupports: Why `VACUUM` removes eligible unreferenced files rather than compacting current files.\n\n- [Databricks — Certified Data Analyst Associate Exam Guide:](https://www.databricks.com/sites/default/files/2025-10/databricks-certified-data-analyst-associate-oct-2025.pdf)\n\nSupports: The Analyzing Queries domain’s focus on query performance and table layout optimization.",
+ "source_option_explanations": [
+  "Option A — Different Use Case: `VACUUM` removes files no longer referenced by retained table versions. It does not compact the small files in the current version.",
+  "Correct Answer\n\nB. Run `OPTIMIZE` to consolidate small files into larger files.\n\nExam Reasoning Explanation\n\nThe requirement is to reduce the number of small files used by the current table. `OPTIMIZE` performs file compaction, so B directly addresses the problem.\n\nKey Exam Clues\n\n- “Delta table” — technical signal: Delta table maintenance commands apply.\n\n- “Many small data files” — hard constraint: the issue is file layout.\n\n- “Directly compacts” — decision signal: choose the command that rewrites small files into larger ones.\n\nWhy This Is Correct\n\n`OPTIMIZE table_name` rewrites the table’s data files into a more efficient layout without changing the rows returned by queries. On Unity Catalog managed tables, predictive optimization can also run `OPTIMIZE` automatically.",
+  "Option C — Different Use Case: `MERGE` inserts, updates, or deletes rows based on matching conditions; it is not the file-compaction command.",
+  "Option D — Technically Possible but Not Best: Rebuilding a table could change its file layout, but deleting it is unnecessary when `OPTIMIZE` directly addresses the issue."
+ ],
+ "references": [
+  "https://docs.databricks.com/aws/en/tables/operations/optimize",
+  "https://docs.databricks.com/aws/en/tables/operations/vacuum"
+ ],
+ "source_url": "https://www.udemy.com/course/databricks-certified-data-analyst-associate-practice-tests-z/",
+ "explanation_ja": "回答後の英語原文解説を参照してください。",
+ "distractors_ja": [
+  "原文解説を参照してください。",
+  "原文解説を参照してください。",
+  "原文解説を参照してください。",
+  "原文解説を参照してください。"
+ ],
+ "validation": "添付の英語原文と正答キーを保持。日本語の全文訳は未収録。原資料に由来する旧UI・用語を含みます。"
+}

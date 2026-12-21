@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nverbosity",
+ "stem_ja": "「verbosity」の意味として最も適切なものを選んでください。",
+ "options": [
+  "たとえ〜でも",
+  "省く・記載しない",
+  "冗長さ・説明の詳しさ",
+  "飛ばす・実行しない"
+ ],
+ "options_ja": [
+  "たとえ〜でも",
+  "省く・記載しない",
+  "冗長さ・説明の詳しさ",
+  "飛ばす・実行しない"
+ ],
+ "explanation_ja": "verbosity ＝ 冗長さ・説明の詳しさ。",
+ "distractors_ja": [
+  "これは even if の意味です。verbosity は「冗長さ・説明の詳しさ」です。",
+  "これは omit の意味です。verbosity は「冗長さ・説明の詳しさ」です。",
+  "正解。verbosity は「冗長さ・説明の詳しさ」です。",
+  "これは skip の意味です。verbosity は「冗長さ・説明の詳しさ」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

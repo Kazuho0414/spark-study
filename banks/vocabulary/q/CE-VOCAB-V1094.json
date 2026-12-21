@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\npredicate",
+ "stem_ja": "「predicate」の意味として最も適切なものを選んでください。",
+ "options": [
+  "Postgresのテーブル",
+  "オンライン取引処理に向いたPostgres",
+  "即時の・直ちに",
+  "条件式・述語"
+ ],
+ "options_ja": [
+  "Postgresのテーブル",
+  "オンライン取引処理に向いたPostgres",
+  "即時の・直ちに",
+  "条件式・述語"
+ ],
+ "explanation_ja": "predicate ＝ 条件式・述語。\nIDによる厳密な照会と、意味による類似検索を区別する。",
+ "distractors_ja": [
+  "これは Postgres table の意味です。predicate は「条件式・述語」です。",
+  "これは OLTP Postgres の意味です。predicate は「条件式・述語」です。",
+  "これは immediate の意味です。predicate は「条件式・述語」です。",
+  "正解。predicate は「条件式・述語」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

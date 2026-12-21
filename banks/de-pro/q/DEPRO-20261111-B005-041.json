@@ -1,0 +1,32 @@
+{
+ "stem": "A data engineer must download PDF reports from a third-party REST API. The same download logic must run for ten report types, but the list of report types can change over time.\n\nBecause the API is slow and intermittently fails, the workflow must:\n\n- \nExecute downloads concurrently for scalable throughput.\n\n- \nTrack the status of each report-type download independently.\n\n- \nRetry or rerun only failed downloads when possible.\n\n- \nAvoid duplicating task definitions as the input list changes.\n\nWhich Lakeflow Jobs design best satisfies these requirements?",
+ "options": [
+  "A. Configure a `For each` task whose input is the list of report types and run a parameterized download task for every element.",
+  "B. Create ten separate notebook tasks, with one task permanently assigned to each report type.",
+  "C. Store ten download-status rows in a Delta table and call the third-party API from a Pandas UDF applied to those rows.",
+  "D. Place the report types in a notebook list, process them with a local loop, print each result, and run the notebook as one task."
+ ],
+ "stem_ja": "データエンジニアは、第三者のREST APIからPDFレポートを取得する必要があります。同じ取得処理を10種類のレポートに実行しますが、種類の一覧は今後変わる可能性があります。\n\nAPIは遅く、一時的に失敗するため、並列取得で処理量を拡張し、各種類の状態を個別追跡し、可能なら失敗分だけを再試行・再実行し、一覧の変更時にタスク定義を複製しない設計が必要です。\n\n最も適切なLakeflow Jobsの設計はどれですか。",
+ "options_ja": [
+  "レポート種類の一覧を入力とするFor eachタスクを作り、要素ごとにパラメータ化された取得タスクを実行する。",
+  "種類ごとに固定で割り当てた10個のノートブックタスクを作る。",
+  "Deltaテーブルの10行に取得状態を保存し、各行へ適用するPandas UDFから外部APIを呼び出す。",
+  "ノートブック内のリストをローカルループで処理し、結果をprintして1タスクとして実行する。"
+ ],
+ "explanation_ja": "For eachは、入力配列の各要素へ同じネストしたタスクを適用します。並列数を調整しながら、反復ごとの状態や失敗をジョブ側で管理でき、入力が増減してもタスク定義を複製する必要がありません。外部API呼出しをUDFへ隠すより、ワークフローの反復タスクとして見える形にします。",
+ "distractors_ja": [
+  "配列と共通タスクを分離し、並列実行・個別の状態追跡・失敗対応を行うための仕組みです。",
+  "種類が増減するたびに定義変更・複製が必要で、動的な一覧という条件に合いません。",
+  "Sparkの再実行で外部APIの副作用が重複し得るうえ、ジョブの種類別実行管理になりません。",
+  "1タスクにまとめると種類ごとの並列制御・独立した失敗追跡・再実行が難しくなります。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/jobs/tasks/for-each",
+ "references": [
+  "https://docs.databricks.com/aws/en/jobs/tasks/for-each",
+  "https://docs.databricks.com/aws/en/jobs/monitor",
+  "https://docs.databricks.com/aws/en/jobs/how-to/foreach-sql-lookup-tutorial",
+  "https://docs.databricks.com/aws/en/jobs/configure-task"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

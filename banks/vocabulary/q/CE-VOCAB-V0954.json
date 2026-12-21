@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nrewrite",
+ "stem_ja": "「rewrite」の意味として最も適切なものを選んでください。",
+ "options": [
+  "取得する・検索して取り出す",
+  "保持する・記憶して残す",
+  "理由・推論・推論する",
+  "書き直す・再生成する"
+ ],
+ "options_ja": [
+  "取得する・検索して取り出す",
+  "保持する・記憶して残す",
+  "理由・推論・推論する",
+  "書き直す・再生成する"
+ ],
+ "explanation_ja": "rewrite ＝ 書き直す・再生成する。",
+ "distractors_ja": [
+  "これは retrieve の意味です。rewrite は「書き直す・再生成する」です。",
+  "これは retain の意味です。rewrite は「書き直す・再生成する」です。",
+  "これは reasoning の意味です。rewrite は「書き直す・再生成する」です。",
+  "正解。rewrite は「書き直す・再生成する」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

@@ -1,0 +1,33 @@
+{
+ "stem": "A Spark SQL query is reading substantially more source data than expected. The data engineer suspects that the query’s predicates are not being pushed down to the data source.\n\nWhich Spark UI view provides the most direct evidence for confirming this diagnosis?",
+ "options": [
+  "A. Search the executor logs for the phrase `predicate push-down`.",
+  "B. Examine the Input metric in the Stage Details page.",
+  "C. Inspect the scan operator in the Query Details physical plan.",
+  "D. Examine column statistics in the Delta transaction log."
+ ],
+ "stem_ja": "Spark SQLクエリが、予想より大幅に多くのソースデータを読み取っています。データエンジニアは、述語がデータソースへプッシュダウンされていないと疑っています。\n\nこの診断を確かめる最も直接的な証拠を得られるSpark UIの表示はどれですか。",
+ "options_ja": [
+  "エグゼキューターログでpredicate push-downという語句を探す。",
+  "Stage DetailsページのInputメトリクスを見る。",
+  "Query Detailsの物理計画でスキャン演算子を調べる。",
+  "Deltaトランザクションログの列統計を見る。"
+ ],
+ "explanation_ja": "物理計画のスキャン演算子でPushedFilters、DataFilters、PartitionFiltersなどを確認します。これならどの条件が読取り側へ渡ったかを直接調べられます。読取り量のメトリクスは症状を示しますが、プッシュダウンの有無そのものの根拠とは区別します。",
+ "distractors_ja": [
+  "ログ内にその語句が必ず出る保証はなく、適用された条件を直接見る方法ではありません。",
+  "入力量が多いことは分かりますが、どの述語がプッシュダウンされたかは特定できません。",
+  "スキャンのPushedFilters等から、実際に読取りへ渡った条件を直接確認できます。",
+  "ファイル統計はスキッピングに関係しますが、クエリが述語を渡したかの直接的表示ではありません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/pyspark/reference/classes/dataframe/explain",
+ "references": [
+  "https://docs.databricks.com/aws/en/pyspark/reference/classes/dataframe/explain",
+  "https://docs.databricks.com/aws/en/compute/troubleshooting/debugging-spark-ui",
+  "https://docs.databricks.com/aws/en/optimizations/spark-ui-guide/?utm_source=chatgpt.com",
+  "https://docs.databricks.com/aws/en/optimizations/spark-ui-guide/",
+  "https://spark.apache.org/docs/latest/sql-performance-tuning.html"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

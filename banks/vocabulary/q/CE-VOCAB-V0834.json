@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nreorder",
+ "stem_ja": "「reorder」の意味として最も適切なものを選んでください。",
+ "options": [
+  "書き直す・再生成する",
+  "再発注する・順序を並べ直す",
+  "確保する・予約する・予約済みの",
+  "記録・レコード・記録する"
+ ],
+ "options_ja": [
+  "書き直す・再生成する",
+  "再発注する・順序を並べ直す",
+  "確保する・予約する・予約済みの",
+  "記録・レコード・記録する"
+ ],
+ "explanation_ja": "reorder ＝ 再発注する・順序を並べ直す。",
+ "distractors_ja": [
+  "これは rewrite の意味です。reorder は「再発注する・順序を並べ直す」です。",
+  "正解。reorder は「再発注する・順序を並べ直す」です。",
+  "これは reserved の意味です。reorder は「再発注する・順序を並べ直す」です。",
+  "これは record の意味です。reorder は「再発注する・順序を並べ直す」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

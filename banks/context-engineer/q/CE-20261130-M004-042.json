@@ -1,0 +1,31 @@
+{
+ "stem": "An airline operations agent connects to MCP servers that expose 120 tools. Each full tool definition averages 600 tokens, so loading all of them upfront costs about 72,000 tokens per session.\n\nThe team moves to staged discovery: a tool index with each tool's name and one-line description, about 25 tokens per tool, stays in context for the whole session, and a tool's full definition is added only when the agent selects that tool. A typical disruption-handling session selects three tools.\n\nA finance reviewer asks how many tool-definition tokens a typical session now carries, and why.\n\nWhich answer is accurate?",
+ "options": [
+  "About 72,000, because the index points to the same 120 definitions and the model still reads each one of them before it selects the three tools it calls.",
+  "About 1,800, because only the three selected definitions are loaded and the index is held by the MCP client rather than in the model's context window.",
+  "About 4,800, because the index for all 120 tools takes 3,000 tokens and three full definitions add 1,800, while the other 117 tools add only their short index lines.",
+  "About 3,000, because the index lists every tool and the agent builds each call from its one-line description without needing the tool's full definition."
+ ],
+ "source_explanation": "Staged discovery replaces a full definition for every tool with a short index entry, then adds full definitions only for the tools selected.\n\nHere that is 3,000 tokens of index plus 1,800 tokens for three definitions, about 4,800 instead of 72,000, because 117 tools never load more than their index line. The index does stay in context, and the selected tools still need their parameters, so neither part drops to zero.\n\nIn practice: estimate savings as index size plus the definitions a typical session selects, compared with the full catalog.\n\nResources:\n• [Anthropic Engineering — Introducing advanced tool use on the Claude Developer Platform](https://www.anthropic.com/engineering/advanced-tool-use)\n• [Anthropic Engineering — Code execution with MCP: Building more efficient agents](https://www.anthropic.com/engineering/code-execution-with-mcp)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://www.anthropic.com/engineering/advanced-tool-use",
+  "https://www.anthropic.com/engineering/code-execution-with-mcp"
+ ],
+ "stem_ja": "ある航空会社の運用エージェントは、120個のツールを公開するMCPサーバーへ接続する。完全なツール定義は平均600トークンで、すべてを先にロードするとセッション当たり約72,000トークンかかる。\n\nチームは段階的発見へ移行した。ツール名と一行の説明を含む索引は、ツール当たり約25トークンで、セッション全体を通してコンテキストに残る。完全な定義は、エージェントがそのツールを選んだときだけ追加する。典型的な運航障害対応セッションでは三つのツールを選ぶ。\n\n財務のレビュー担当者が、典型的なセッションで保持するツール定義のトークン数と理由を尋ねている。\n\n正確な回答はどれか？",
+ "options_ja": [
+  "約72,000。索引は同じ120個の定義を参照しており、モデルは三つを選ぶ前にすべての定義を読むためである。",
+  "約1,800。選んだ三つの定義だけがロードされ、索引はモデルのコンテキストウィンドウではなくMCPクライアントに保持されるためである。",
+  "約4,800。120ツール分の索引が3,000トークンで、三つの完全な定義が1,800を加え、残り117ツールは短い索引行だけを占めるためである。",
+  "約3,000。索引に全ツールが列挙され、完全な定義を使わず一行の説明から各呼び出しを組み立てるためである。"
+ ],
+ "explanation_ja": "索引もコンテキストに残るという条件を忘れない。索引は120×25＝3,000、選択した完全定義は3×600＝1,800で、合計4,800トークンとなる。残る117個は索引だけでよく、全72,000を読む必要はない。一方、選択したツールの引数などを知るため完全定義も必要なので、索引だけでは済まない。",
+ "distractors_ja": [
+  "選択前に全定義を読む方式ではなく、必要なものだけを追加する方式である。",
+  "索引がセッション全体のコンテキストに残るという条件を無視している。",
+  "正解。索引3,000と、選択した定義1,800を合計する。",
+  "選んだツールの完全な定義も追加するため、その1,800が必要である。"
+ ],
+ "validation": "提供されたMock Exam 4 問42。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

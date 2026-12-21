@@ -1,0 +1,30 @@
+{
+ "stem": "A retail analytics team built one agent that checks data freshness, writes SQL for twelve store regions, drafts a narrative and formats a slide outline. By the ninth region its context is full of earlier query results and output quality drops.\n\nWhich boundary placement failure is this?",
+ "options": [
+  "Boundaries drawn too finely, so frequent handoffs between agents compress away the details the next step needs.",
+  "Boundaries drawn along tools, so each specialist agent receives every region and builds up context from all of them.",
+  "A boundary that cuts one coupled step across two agents, which then pass the same state back and forth.",
+  "A boundary drawn too coarsely, so one agent holds many independent subtasks and its context keeps growing."
+ ],
+ "source_explanation": "When one agent owns many independent pieces of work, every query result it has seen stays in its context, and quality falls as the window fills. That is a boundary drawn too wide.\n\nThe regional analyses do not depend on each other, so each can run in its own sub-agent that returns a short result.\n\nIn practice: draw a boundary around work that can be done without seeing the rest.\n\nResources:\n• [Anthropic Engineering — Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)\n• [Drew Breunig — How to Fix Your Context](https://www.dbreunig.com/2025/06/26/how-to-fix-your-context.html)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
+ ],
+ "stem_ja": "小売分析チームは、データの鮮度を確認し、12の店舗地域についてSQLを書き、説明文を作り、スライド構成を整える1つのエージェントを構築しました。9番目の地域ではコンテキストが以前のクエリ結果で埋まり、出力品質が低下します。\n\nこれはどの境界設定の失敗ですか。",
+ "options_ja": [
+  "境界が細かすぎて、エージェント間の頻繁な引き継ぎにより、次のステップに必要な詳細が圧縮で消えること。",
+  "ツールに沿って境界を引いたため、各専門エージェントがすべての地域を受け取り、全地域のコンテキストを蓄積すること。",
+  "密接に結び付いた1つのステップを2つのエージェントへ分断し、同じ状態を相互に渡し続けること。",
+  "境界が粗すぎて、1つのエージェントが多くの独立したサブタスクを抱え、コンテキストが増大し続けること。"
+ ],
+ "explanation_ja": "地域ごとの分析が独立しているのに、1つのエージェントが全地域の結果を保持するため、後半で不要な過去情報が増えます。独立した地域分析を個別のサブエージェントへ分け、短い結果だけを統合役へ返す構成を検討します。境界は独立して完了できる作業に沿って引くことが基本です。",
+ "distractors_ja": [
+  "設問では複数エージェントへの細分化や頻繁な引き継ぎは行われていません。",
+  "ツール別の専門エージェントはなく、1つのエージェントにまとめられています。",
+  "2つのエージェント間で状態を往復する状況は示されていません。",
+  "独立した地域の処理を1つに抱え込み、不要な履歴が増える原因を説明しています。"
+ ],
+ "validation": "提供されたMock Exam 1 問34。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

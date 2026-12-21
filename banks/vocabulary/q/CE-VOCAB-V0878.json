@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\ndistinct",
+ "stem_ja": "「distinct」の意味として最も適切なものを選んでください。",
+ "options": [
+  "意図・ユーザーの目的",
+  "意味・意味に基づく・意味的に",
+  "冗長な・重複して不要な",
+  "異なる・明確に区別できる"
+ ],
+ "options_ja": [
+  "意図・ユーザーの目的",
+  "意味・意味に基づく・意味的に",
+  "冗長な・重複して不要な",
+  "異なる・明確に区別できる"
+ ],
+ "explanation_ja": "distinct ＝ 異なる・明確に区別できる。",
+ "distractors_ja": [
+  "これは intent の意味です。distinct は「異なる・明確に区別できる」です。",
+  "これは semantic の意味です。distinct は「異なる・明確に区別できる」です。",
+  "これは redundant の意味です。distinct は「異なる・明確に区別できる」です。",
+  "正解。distinct は「異なる・明確に区別できる」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

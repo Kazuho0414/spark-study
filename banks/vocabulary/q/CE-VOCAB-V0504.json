@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nunchanged",
+ "stem_ja": "「unchanged」の意味として最も適切なものを選んでください。",
+ "options": [
+  "変更のない・同じまま",
+  "影響を受けていない",
+  "文書化されていない・記載がない",
+  "中断のない・途切れず続く"
+ ],
+ "options_ja": [
+  "変更のない・同じまま",
+  "影響を受けていない",
+  "文書化されていない・記載がない",
+  "中断のない・途切れず続く"
+ ],
+ "explanation_ja": "unchanged ＝ 変更のない・同じまま。\n否定・限定・例外・必須条件を読み落とすと選択の向きが逆になる。",
+ "distractors_ja": [
+  "正解。unchanged は「変更のない・同じまま」です。",
+  "これは unaffected の意味です。unchanged は「変更のない・同じまま」です。",
+  "これは undocumented の意味です。unchanged は「変更のない・同じまま」です。",
+  "これは uninterrupted の意味です。unchanged は「変更のない・同じまま」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

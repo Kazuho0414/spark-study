@@ -1,0 +1,30 @@
+{
+ "stem": "An engineering firm's agent answers from long design standards.\n\nSmall 200-token chunks match narrow questions well, but answers miss conditions stated elsewhere in the same section, and 1,500-token chunks match poorly.\n\nWhich approach keeps precise matching and gives the model enough context?",
+ "options": [
+  "Match on the small chunks, then give the model the whole parent section of each matched chunk.",
+  "Use 1,500-token chunks only for questions longer than one sentence, and 200-token chunks for the rest.",
+  "Keep the 200-token chunks and raise num_results to 30, so more chunks of the section come back.",
+  "Keep the 200-token chunks and add a 50% overlap, so each chunk repeats half of its neighbour."
+ ],
+ "source_explanation": "Chunk size is a trade-off: small chunks match narrow questions precisely but lose their surroundings, while large chunks keep context but blur the match.\n\nSmall-to-big (parent-document) retrieval separates the two jobs: the small chunk is what gets embedded and matched, and its larger parent section is what goes into the prompt.\n\nIn practice: store a parent section ID on each small chunk so the agent can load the section once a chunk matches.\n\nResources:\n• [Databricks Docs — Build an unstructured data pipeline for RAG](https://docs.databricks.com/aws/en/agents/tutorials/ai-cookbook/quality-data-pipeline-rag)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://docs.databricks.com/aws/en/agents/tutorials/ai-cookbook/quality-data-pipeline-rag"
+ ],
+ "stem_ja": "あるエンジニアリング会社のエージェントは、長い設計標準を使って回答する。\n\n200トークンの小さいチャンクは限定的な質問によく一致するが、回答は同じ節の別の箇所にある条件を見落とす。一方、1,500トークンのチャンクでは一致の質が悪い。\n\n正確な一致を保ちつつ、十分なコンテキストをモデルに渡す方法はどれか？",
+ "options_ja": [
+  "小さいチャンクで一致を探し、一致した各チャンクの親の節全体をモデルへ渡す。",
+  "一文より長い質問にだけ1,500トークンのチャンクを使い、残りには200トークンのチャンクを使う。",
+  "200トークンのチャンクを維持して num_results を30に増やし、同じ節のチャンクがより多く返るようにする。",
+  "200トークンのチャンクを維持し、各チャンクが隣の半分を繰り返すよう50%のオーバーラップを加える。"
+ ],
+ "explanation_ja": "検索に適した単位と回答に必要な単位は同じとは限らない。小さいチャンクで狙いを絞り、ヒット後に親の節を展開するsmall-to-big方式なら、検索の精度と周辺条件の保持を両立できる。件数や重複を単純に増やすより、必要な条件が同じ節にあるという文書構造を利用する。",
+ "distractors_ja": [
+  "正解。細かな一致を入口にし、回答には条件を含む親の節を使う。",
+  "質問の文数と必要な周辺条件の範囲には直接の対応がない。",
+  "件数を増やしても同じ節の必要な条件がそろう保証はない。",
+  "近隣の一部は重なるが、節内の離れた条件までは補えない。"
+ ],
+ "validation": "提供されたMock Exam 4 問39。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

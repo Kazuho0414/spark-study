@@ -1,0 +1,31 @@
+{
+ "stem": "When is creating a user-defined function (UDF) the best choice for a data analyst?",
+ "options": [
+  "When query results must be limited to certain users",
+  "When logic must appear inside a subquery",
+  "When required custom logic is difficult to express with built-in functions",
+  "When simple logic needs to run faster at scale"
+ ],
+ "source_explanation": "Correct Answer\n\nC. When required custom logic is difficult to express with built-in functions\n\nExam Reasoning Explanation\n\nA UDF extends Databricks’ built-in capabilities with reusable custom logic. Databricks recommends one when the logic is difficult to express with built-in functions. [Databricks on AWS](https://docs.databricks.com/aws/en/udf)\n\nKey Exam Clues\n\n“Custom logic” and “built-in functions are insufficient” identify the reason to create a UDF.\n\nWhy This Is Correct\n\nA UDF lets the analyst define a function and call it from SQL queries when available functions do not adequately express the required calculation or transformation. [Databricks on AWS](https://docs.databricks.com/aws/en/udf)\n\nWhy the Other Options Are Not the Best Fit\n\n- A: Restricting what users can see is an access-control requirement. A UDF can implement a row filter or column mask, but it must be applied as part of the appropriate policy; restricting access alone does not make a standalone UDF the answer. [Databricks on AWS](https://docs.databricks.com/aws/en/data-governance/unity-catalog/filters-and-masks/manually-apply)\n\n- B: Logic being inside a subquery does not, by itself, require a UDF.\n\n- D: Built-in functions are generally better optimized for distributed processing, so a UDF is not the default way to speed up simple logic. [Databricks on AWS](https://docs.databricks.com/aws/en/udf)\n\nExam Trap\n\nA UDF may be used within an access policy, but creating the function alone does not restrict a query’s results to authorized users.\n\nFoundation Concept\n\nUse built-in functions when they meet the need. Create a UDF to encapsulate custom logic that those functions cannot readily express. [D](https://docs.databricks.com/aws/en/udf?utm_source=chatgpt.com)[atabricks on AWS](https://docs.databricks.com/aws/en/udf)\n\nReal-World Connection\n\nAn analyst might define a reusable function for a specialized validation rule used in several exploratory queries.\n\nMemory Hook\n\nBuilt-ins first; UDF for custom logic.\n\n30-Second Exam Takeaway\n\nChoose C. A UDF is appropriate when the needed logic is difficult to implement with built-in capabilities.\n\nOfficial References\n\n[Databricks — What are user-defined functions (UDFs)?](https://docs.databricks.com/aws/en/udf)\nSupports: When to use a UDF and the performance advantage of built-in functions.\n\n[Databricks — SQL and Python UDFs in Unity Catalog](https://docs.databricks.com/aws/en/udf/unity-catalog)\nSupports: Defining and calling reusable UDFs in SQL queries.\n\n[Databricks — Manually apply row filters and column masks](https://docs.databricks.com/aws/en/data-governance/unity-catalog/filters-and-masks/manually-apply)\nSupports: The qualified distinction for option A.\n\n[Databricks — Certified Data Analyst Associate Exam Guide](https://www.databricks.com/sites/default/files/2025-10/databricks-certified-data-analyst-associate-oct-2025.pdf)\nSupports: The assigned SQL queries exam domain.",
+ "source_option_explanations": [
+  "A: Restricting what users can see is an access-control requirement. A UDF can implement a row filter or column mask, but it must be applied as part of the appropriate policy; restricting access alone does not make a standalone UDF the answer. [Databricks on AWS](https://docs.databricks.com/aws/en/data-governance/unity-catalog/filters-and-masks/manually-apply)",
+  "B: Logic being inside a subquery does not, by itself, require a UDF.",
+  "Correct Answer\n\nC. When required custom logic is difficult to express with built-in functions\n\nExam Reasoning Explanation\n\nA UDF extends Databricks’ built-in capabilities with reusable custom logic. Databricks recommends one when the logic is difficult to express with built-in functions. [Databricks on AWS](https://docs.databricks.com/aws/en/udf)\n\nKey Exam Clues\n\n“Custom logic” and “built-in functions are insufficient” identify the reason to create a UDF.\n\nWhy This Is Correct\n\nA UDF lets the analyst define a function and call it from SQL queries when available functions do not adequately express the required calculation or transformation. [Databricks on AWS](https://docs.databricks.com/aws/en/udf)",
+  "D: Built-in functions are generally better optimized for distributed processing, so a UDF is not the default way to speed up simple logic. [Databricks on AWS](https://docs.databricks.com/aws/en/udf)"
+ ],
+ "references": [
+  "https://docs.databricks.com/aws/en/udf",
+  "https://docs.databricks.com/aws/en/data-governance/unity-catalog/filters-and-masks/manually-apply",
+  "https://docs.databricks.com/aws/en/udf?utm_source=chatgpt.com",
+  "https://docs.databricks.com/aws/en/udf/unity-catalog"
+ ],
+ "source_url": "https://www.udemy.com/course/databricks-certified-data-analyst-associate-practice-tests-z/",
+ "explanation_ja": "回答後の英語原文解説を参照してください。",
+ "distractors_ja": [
+  "原文解説を参照してください。",
+  "原文解説を参照してください。",
+  "原文解説を参照してください。",
+  "原文解説を参照してください。"
+ ],
+ "validation": "添付の英語原文と正答キーを保持。日本語の全文訳は未収録。原資料に由来する旧UI・用語を含みます。"
+}

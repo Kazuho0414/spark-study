@@ -1,0 +1,32 @@
+{
+ "stem": "A streaming video analytics platform writes billions of events each day to the Unity Catalog-managed Delta table `video_events`. Analysts frequently execute selective queries using columns such as `user_id`, `campaign_id`, and `region`.\n\nThe team currently runs manual `OPTIMIZE ... ZORDER BY` commands, but newly ingested data remains poorly organized until the next optimization. The team wants Databricks to select and maintain clustering keys automatically as query patterns change.\n\nWhich Delta Lake capability best satisfies these requirements?",
+ "options": [
+  "A. Enable optimized writes and automatic compaction.",
+  "B. Schedule `OPTIMIZE ... ZORDER BY` after every ingestion job.",
+  "C. Enable automatic liquid clustering with `CLUSTER BY AUTO` and predictive optimization.",
+  "D. Enable disk caching on the compute resources."
+ ],
+ "stem_ja": "動画分析プラットフォームは、Unity CatalogマネージドDeltaテーブルvideo_eventsへ毎日数十億のイベントを書き込みます。アナリストはuser_id、campaign_id、regionなどで選択性の高いクエリを頻繁に実行します。\n\n現在は手動でOPTIMIZE ... ZORDER BYを実行し、新規データは次の最適化まで配置が悪い状態です。クエリパターンの変化に合わせ、Databricksにキーを自動選択・維持させたいと考えています。\n\n最も適した機能はどれですか。",
+ "options_ja": [
+  "最適化書込みと自動圧縮を有効にする。",
+  "取込みのたびにOPTIMIZE ... ZORDER BYを定期実行する。",
+  "CLUSTER BY AUTOとPredictive Optimizationで自動リキッドクラスタリングを有効にする。",
+  "コンピュートのディスクキャッシュを有効にする。"
+ ],
+ "explanation_ja": "キーを自動選択して変化へ追随する要件は、CLUSTER BY AUTOです。Predictive Optimizationと組み合わせて維持します。最適化書込みや自動圧縮はファイルサイズに有効ですが、フィルター条件に応じたキーを自動選択する機能ではありません。",
+ "distractors_ja": [
+  "小ファイル問題の軽減には有効ですが、クエリパターンからキーを自動で選びません。",
+  "手動指定のZORDERを繰り返すだけで、キー選択の自動化を満たしません。",
+  "利用パターンに応じたキー選択と、管理された継続的な最適化を組み合わせられます。",
+  "読取り再利用には効いても、データ配置やクラスタリングキーを選択・維持しません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/delta/clustering",
+ "references": [
+  "https://docs.databricks.com/aws/en/delta/clustering",
+  "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-ddl-cluster-by",
+  "https://docs.databricks.com/aws/en/optimizations/predictive-optimization",
+  "https://docs.databricks.com/aws/en/lakehouse-architecture/performance-efficiency/best-practices"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

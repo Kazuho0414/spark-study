@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nrestore",
+ "stem_ja": "「restore」の意味として最も適切なものを選んでください。",
+ "options": [
+  "保存する・保存先・ストレージ",
+  "復元する・元へ戻す",
+  "状態・状態情報",
+  "保持する・記憶して残す"
+ ],
+ "options_ja": [
+  "保存する・保存先・ストレージ",
+  "復元する・元へ戻す",
+  "状態・状態情報",
+  "保持する・記憶して残す"
+ ],
+ "explanation_ja": "restore ＝ 復元する・元へ戻す。",
+ "distractors_ja": [
+  "これは store の意味です。restore は「復元する・元へ戻す」です。",
+  "正解。restore は「復元する・元へ戻す」です。",
+  "これは state の意味です。restore は「復元する・元へ戻す」です。",
+  "これは retain の意味です。restore は「復元する・元へ戻す」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

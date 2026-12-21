@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nmulti-agent",
+ "stem_ja": "「multi-agent」の意味として最も適切なものを選んでください。",
+ "options": [
+  "サブエージェント・委任を受ける下位エージェント",
+  "複数のエージェントが協働する",
+  "複数の手順からなる",
+  "対象・対象とする・狙った"
+ ],
+ "options_ja": [
+  "サブエージェント・委任を受ける下位エージェント",
+  "複数のエージェントが協働する",
+  "複数の手順からなる",
+  "対象・対象とする・狙った"
+ ],
+ "explanation_ja": "multi-agent ＝ 複数のエージェントが協働する。",
+ "distractors_ja": [
+  "これは sub-agent の意味です。multi-agent は「複数のエージェントが協働する」です。",
+  "正解。multi-agent は「複数のエージェントが協働する」です。",
+  "これは multi-step の意味です。multi-agent は「複数のエージェントが協働する」です。",
+  "これは target の意味です。multi-agent は「複数のエージェントが協働する」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

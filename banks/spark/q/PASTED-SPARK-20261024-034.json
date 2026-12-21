@@ -1,0 +1,52 @@
+{
+ "stem": "A data engineer is tuning a Spark application that performs the following sequence of operations:\n\n- \nReads data from distributed storage into a DataFrame.\n\n- \nApplies a filter transformation to remove unwanted records.\n\n- \nPerforms a join with another large DataFrame.\n\n- \nApplies groupBy and agg operations to aggregate the data.\n\n- \nWrites the final results to storage.\n\nWhich two statements correctly describe how Apache Spark builds the execution hierarchy for this application? (Choose two.)",
+ "options": [
+  "A.\nThe groupBy and agg operations may trigger a shuffle, which can create additional stages in the execution plan.",
+  "B.\nThe entire application will execute as a single job triggered by the write action.",
+  "C.\nThe DataFrame API removes all shuffle operations through automatic optimization.",
+  "D.\nThe join operation can cause a shuffle, resulting in a new stage in the execution plan.",
+  "E.\nThe filter and join transformations will run in the same stage because both are narrow transformations."
+ ],
+ "explanation_ja": "joinやgroupByのshuffleがstageの境界を作り得る。writeが1回でも常にjobが1個とは限らない。",
+ "distractors_ja": [
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/rdd-programming-guide.html#shuffle-operations",
+ "source_explanation": "Correct Answers: A and D\n\nExplanation:\n\nApache Spark executes applications using a hierarchy of jobs → stages → tasks. The DAG scheduler analyzes transformations and splits execution into stages based on shuffle boundaries. A shuffle occurs when data must move across partitions (for example, grouping or joining large datasets).\n\nTwo operations in the scenario are likely to trigger shuffles and therefore create new stages.\n\nA. The groupBy and agg operations may trigger a shuffle, which can create additional stages in the execution plan.\n\nOperations such as `groupBy()` followed by aggregations require Spark to redistribute data across partitions based on the grouping key. This redistribution is a shuffle operation.\n\nBecause shuffles break stage boundaries, Spark creates a new stage after the shuffle.\n\nDocumentation:\n[https://spark.apache.org/docs/latest/rdd-programming-guide.html#shuffle-operations](https://spark.apache.org/docs/latest/rdd-programming-guide.html#shuffle-operations)\n\nD. The join operation can cause a shuffle, resulting in a new stage in the execution plan.\n\nWhen joining two large DataFrames, Spark often performs a shuffle join (such as a sort-merge join). In this case, both datasets must be repartitioned based on the join key, which requires data movement across the cluster.\n\nThis shuffle introduces another stage boundary in the execution plan.\n\nDocumentation:\n[https://spark.apache.org/docs/latest/sql-performance-tuning.html#join-strategies](https://spark.apache.org/docs/latest/sql-performance-tuning.html#join-strategies)\n\nWhy the other options are not the best choice\n\nB. The entire application will execute as a single job triggered by the write action.\nWhile the write operation is an action that triggers execution, the job will be broken into multiple stages, not executed as a single stage.\n\nC. The DataFrame API removes all shuffle operations through automatic optimization.\nSpark’s Catalyst optimizer can optimize queries, but shuffle operations cannot be completely removed when required by operations such as joins or aggregations.\n\nE. The filter and join transformations will run in the same stage because both are narrow transformations.\n`filter()` is a narrow transformation, but joins between large datasets are wide transformations that typically trigger shuffles. Therefore, they do not necessarily run in the same stage.\n\nNeed-to-know foundational concept\n\nSpark transformations fall into two categories:\n\n- \nNarrow transformations\n\n- \nNo data movement between partitions\n\n- \nExamples: `filter`, `map`, `select`\n\n- \nWide transformations\n\n- \nRequire shuffle operations\n\n- \nExamples: `groupBy`, `join`, `reduceByKey`\n\nWide transformations create stage boundaries in the DAG, which is how Spark organizes distributed execution.",
+ "source_option_explanations": [
+  "A. The groupBy and agg operations may trigger a shuffle, which can create additional stages in the execution plan.\n\nOperations such as `groupBy()` followed by aggregations require Spark to redistribute data across partitions based on the grouping key. This redistribution is a shuffle operation.\n\nBecause shuffles break stage boundaries, Spark creates a new stage after the shuffle.",
+  "B. The entire application will execute as a single job triggered by the write action.\nWhile the write operation is an action that triggers execution, the job will be broken into multiple stages, not executed as a single stage.",
+  "C. The DataFrame API removes all shuffle operations through automatic optimization.\nSpark’s Catalyst optimizer can optimize queries, but shuffle operations cannot be completely removed when required by operations such as joins or aggregations.",
+  "D. The join operation can cause a shuffle, resulting in a new stage in the execution plan.\n\nWhen joining two large DataFrames, Spark often performs a shuffle join (such as a sort-merge join). In this case, both datasets must be repartitioned based on the join key, which requires data movement across the cluster.\n\nThis shuffle introduces another stage boundary in the execution plan.",
+  "E. The filter and join transformations will run in the same stage because both are narrow transformations.\n`filter()` is a narrow transformation, but joins between large datasets are wide transformations that typically trigger shuffles. Therefore, they do not necessarily run in the same stage."
+ ],
+ "references": [
+  "https://spark.apache.org/docs/latest/rdd-programming-guide.html#shuffle-operations",
+  "https://spark.apache.org/docs/latest/sql-performance-tuning.html#join-strategies"
+ ],
+ "images": [],
+ "revision": null,
+ "validation": "設問・全選択肢を静的確認。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "データエンジニアが、次の順に処理するSparkアプリケーションを調整しています。\n\n- 分散ストレージからDataFrameへデータを読む。\n- filter変換で不要なレコードを除く。\n- 別の大きなDataFrameと結合する。\n- groupByとaggでデータを集約する。\n- 最終結果をストレージへ書く。\n\nSparkがこのアプリケーションの実行階層を構築する方法について、正しい説明を2つ選んでください。",
+  "options": [
+   "groupByとaggはシャッフルを起こすことがあり、実行計画に追加のステージが作られる可能性がある。",
+   "アプリケーション全体は、書き込みアクションで開始される1つのジョブとして実行される。",
+   "DataFrame APIの自動最適化により、全てのシャッフル操作が除去される。",
+   "結合はシャッフルを起こすことがあり、その結果、実行計画に新しいステージができる。",
+   "filterとjoinは両方ともnarrow変換なので、同じステージで実行される。"
+  ],
+  "explanation": "キーごとにデータを集めるjoinや集約は、shuffleとstage境界を生む可能性があります。最適化やAQEもあるため、アプリ全体のjob数を一律に決め付けないことが大切です。",
+  "reasons": [
+   "集約のための再分散がstage境界になり得ます。",
+   "1つのactionが見えても、アプリ全体のjob数を常に1とは保証できません。",
+   "必要な再分散まで、すべて除去できるわけではありません。",
+   "特に大きい側同士のjoinでは再分散が必要になり得ます。",
+   "joinは常にnarrowという前提が誤りです。"
+  ]
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nfine-tune",
+ "stem_ja": "「fine-tune」の意味として最も適切なものを選んでください。",
+ "options": [
+  "調整し直す・再チューニングする",
+  "追加学習でモデルを調整する",
+  "増やす・増加する・ますます",
+  "収まる・適合する"
+ ],
+ "options_ja": [
+  "調整し直す・再チューニングする",
+  "追加学習でモデルを調整する",
+  "増やす・増加する・ますます",
+  "収まる・適合する"
+ ],
+ "explanation_ja": "fine-tune ＝ 追加学習でモデルを調整する。",
+ "distractors_ja": [
+  "これは re-tune の意味です。fine-tune は「追加学習でモデルを調整する」です。",
+  "正解。fine-tune は「追加学習でモデルを調整する」です。",
+  "これは increase の意味です。fine-tune は「追加学習でモデルを調整する」です。",
+  "これは fit の意味です。fine-tune は「追加学習でモデルを調整する」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

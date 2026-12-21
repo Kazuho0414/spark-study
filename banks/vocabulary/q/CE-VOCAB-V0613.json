@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nobligations",
+ "stem_ja": "「obligations」の意味として最も適切なものを選んでください。",
+ "options": [
+  "メモや覚え書きの生成",
+  "出典を示す・引用・出典参照",
+  "義務・契約上果たすべきこと",
+  "多くても・最大でも"
+ ],
+ "options_ja": [
+  "メモや覚え書きの生成",
+  "出典を示す・引用・出典参照",
+  "義務・契約上果たすべきこと",
+  "多くても・最大でも"
+ ],
+ "explanation_ja": "obligations ＝ 義務・契約上果たすべきこと。",
+ "distractors_ja": [
+  "これは memo-generation の意味です。obligations は「義務・契約上果たすべきこと」です。",
+  "これは citation の意味です。obligations は「義務・契約上果たすべきこと」です。",
+  "正解。obligations は「義務・契約上果たすべきこと」です。",
+  "これは at most の意味です。obligations は「義務・契約上果たすべきこと」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

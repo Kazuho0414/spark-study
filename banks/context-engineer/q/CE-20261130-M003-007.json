@@ -1,0 +1,31 @@
+{
+ "stem": "An insurance service agent must answer \"How many open claims does policy P-4471 have?\"\n\nIts Unity Catalog functions are `claim_counts_by_status(policy_number)`, which returns one row of counts per status, `list_claims(policy_number)`, `list_open_claims(region)` and `search_claim_documents(query)`.\n\nWhich function fits the task best?",
+ "options": [
+  "claim_counts_by_status, because it takes the policy number and returns the open count in one small row",
+  "list_claims, because it returns every claim on the policy with its status, so the agent can count the open ones",
+  "list_open_claims, because it returns only open claims, which is the exact subset of claims the question asks about",
+  "search_claim_documents, because it can search the claim files for the policy number and the word open"
+ ],
+ "source_explanation": "The best tool is the one whose job matches the request, whose inputs the agent already has and whose output is just what the answer needs. A name that echoes the question is not enough: list_open_claims sounds right but takes a region, so it cannot scope the answer to one policy.\n\nA function that returns the count for the policy directly beats one that returns every claim for the model to count, because it uses fewer tokens and leaves no arithmetic to the model.\n\nIn practice: check each candidate tool's inputs and outputs, not only its name.\n\nResources:\n• [Databricks Docs — Connect agents to structured data](https://docs.databricks.com/aws/en/agents/custom-agents/structured-retrieval-tools)\n• [Anthropic Engineering — Writing effective tools for agents — with agents](https://www.anthropic.com/engineering/writing-tools-for-agents)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://docs.databricks.com/aws/en/agents/custom-agents/structured-retrieval-tools",
+  "https://www.anthropic.com/engineering/writing-tools-for-agents"
+ ],
+ "stem_ja": "保険サービスのエージェントは、「保険契約P-4471には未処理の請求が何件ありますか」という質問に答える必要があります。\n\nUnity Catalog関数として、ステータスごとの件数を1行で返すclaim_counts_by_status(policy_number)、list_claims(policy_number)、list_open_claims(region)、search_claim_documents(query)があります。\n\nこのタスクに最も適した関数はどれですか。",
+ "options_ja": [
+  "claim_counts_by_status。保険契約番号を受け取り、未処理件数を1つの小さな行で返すためです。",
+  "list_claims。保険契約内のすべての請求をステータスとともに返すので、エージェントが未処理分を数えられるためです。",
+  "list_open_claims。質問が求めている請求の集合に一致する、未処理の請求だけを返すためです。",
+  "search_claim_documents。請求ファイル内で保険契約番号とopenという単語を検索できるためです。"
+ ],
+ "explanation_ja": "求めているのは、指定された契約の未処理件数という構造化された集計です。入力がpolicy_numberに一致し、必要な件数を小さく返す専用関数を使えば、大量の行をモデルに数えさせずに済みます。ツール名の近さより「必要な入力を受け取れるか」「必要な出力を直接返すか」を確認します。",
+ "distractors_ja": [
+  "入力と出力が質問に一致し、モデルに不要な明細や計算を渡しません。",
+  "取得量が増え、モデルによる件数計算の誤りも生じます。集計専用関数があるので不要です。",
+  "regionを受け取る関数に契約番号は渡せません。名前だけで選ばず引数の意味を確認します。",
+  "類似文書の件数は契約の未処理請求数と一致するとは限りません。正確な集計には構造化クエリを使います。"
+ ],
+ "validation": "提供されたMock Exam 3 問7。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

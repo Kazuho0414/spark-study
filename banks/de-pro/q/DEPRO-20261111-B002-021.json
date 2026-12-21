@@ -1,0 +1,36 @@
+{
+ "stem": "A US-based organization stores all production data in cloud object storage in a specific US region. A consulting team located in India will remotely develop data engineering pipelines in Databricks. Data-residency, security, and governance requirements have already been addressed.\n\nWhich consideration should primarily guide the Databricks workspace region?",
+ "options": [
+  "A. Databricks stores lakehouse data in HDFS on VM-attached disks, so the workspace must be deployed with those disks.",
+  "B. Databricks workspaces do not use regional infrastructure, so administrator convenience should determine the location.",
+  "C. Cross-region data access can increase network latency and data-transfer costs, so compute should generally be deployed in the same region as the data.",
+  "D. A developer’s workstation acts as the Spark driver, so the workspace should be deployed near the contractors.",
+  "E. Notebook code is always transmitted to compute over the public internet, making proximity to developers the most secure deployment model."
+ ],
+ "stem_ja": "米国の組織が、本番データをすべて米国内の特定リージョンのクラウドオブジェクトストレージへ保存しています。インドにいるコンサルティングチームが、Databricksでデータエンジニアリングパイプラインをリモート開発します。データ所在地、セキュリティ、ガバナンスの要件は既に対処済みです。\n\nDatabricksワークスペースのリージョンを決める際、主に考慮すべきことはどれですか。",
+ "options_ja": [
+  "DatabricksはLakehouseのデータをVM接続ディスク上のHDFSへ保存するため、そのディスクと一緒にワークスペースを配置する必要がある。",
+  "Databricksワークスペースはリージョンに依存したインフラを使わないため、管理者の利便性で場所を決める。",
+  "リージョンをまたぐデータアクセスは遅延と転送費用を増やす可能性があるため、通常はコンピュートをデータと同じリージョンへ配置する。",
+  "開発者の端末がSparkドライバーとして動くため、契約開発者の近くへワークスペースを配置する。",
+  "ノートブックのコードは常にパブリックインターネット経由でコンピュートへ送られるため、開発者の近くに配置するのが最も安全である。"
+ ],
+ "explanation_ja": "繰り返し大量に移動するのは開発者の画面操作よりデータです。コンピュートとデータを近づけると、リージョン間の通信遅延と転送費用を避けやすくなります。所在地などの制約が解決済みという前提では、「処理をデータの近くへ」が判断基準です。",
+ "distractors_ja": [
+  "Lakehouseの永続データをVMのHDFSへ保存するという前提が誤りです。",
+  "ワークスペースやコンピュートには、リージョンの配置があります。",
+  "大量のデータ移動を減らし、遅延とネットワーク費用を抑えます。",
+  "通常のDatabricks利用で、開発者端末がSparkドライバーになるわけではありません。",
+  "常に公開インターネットという断定は誤りで、距離だけで安全性も決まりません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/files/write-data",
+ "references": [
+  "https://docs.databricks.com/aws/en/files/write-data",
+  "https://docs.databricks.com/aws/en/lakehouse-architecture/deployment-guide/workspace-strategy",
+  "https://docs.databricks.com/aws/en/security/network/classic/privatelink",
+  "https://docs.databricks.com/aws/en/compute/configure",
+  "https://docs.databricks.com/aws/en/resources/databricks-geos"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nhighest-impact",
+ "stem_ja": "「highest-impact」の意味として最も適切なものを選んでください。",
+ "options": [
+  "影響・効果が最も大きい",
+  "Genieを基盤・手段として使う",
+  "標本・例・サンプリング",
+  "コメント・説明注記"
+ ],
+ "options_ja": [
+  "影響・効果が最も大きい",
+  "Genieを基盤・手段として使う",
+  "標本・例・サンプリング",
+  "コメント・説明注記"
+ ],
+ "explanation_ja": "highest-impact ＝ 影響・効果が最も大きい。\n比較・代替・対照のどちらを選ぶ記述か確認する。",
+ "distractors_ja": [
+  "正解。highest-impact は「影響・効果が最も大きい」です。",
+  "これは genie-based の意味です。highest-impact は「影響・効果が最も大きい」です。",
+  "これは sample の意味です。highest-impact は「影響・効果が最も大きい」です。",
+  "これは comment の意味です。highest-impact は「影響・効果が最も大きい」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

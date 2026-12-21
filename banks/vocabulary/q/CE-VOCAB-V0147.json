@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\ncombine",
+ "stem_ja": "「combine」の意味として最も適切なものを選んでください。",
+ "options": [
+  "分離する・別々の・別々に",
+  "含む・格納する",
+  "組み合わせる・統合したもの",
+  "覆う・対象を網羅する・網羅範囲"
+ ],
+ "options_ja": [
+  "分離する・別々の・別々に",
+  "含む・格納する",
+  "組み合わせる・統合したもの",
+  "覆う・対象を網羅する・網羅範囲"
+ ],
+ "explanation_ja": "combine ＝ 組み合わせる・統合したもの。\ncompose/decompose、combine/separateなど、統合と分解の向きを分ける。",
+ "distractors_ja": [
+  "これは separate の意味です。combine は「組み合わせる・統合したもの」です。",
+  "これは contain の意味です。combine は「組み合わせる・統合したもの」です。",
+  "正解。combine は「組み合わせる・統合したもの」です。",
+  "これは cover の意味です。combine は「組み合わせる・統合したもの」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

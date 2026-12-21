@@ -1,0 +1,52 @@
+{
+ "stem": "A data engineer is reviewing a Spark application that performs several transformations on a DataFrame, but observes that the job does not begin execution immediately after the transformations are defined.\n\nWhich two characteristics of Apache Spark’s execution model explain this behavior? (Choose two.)",
+ "options": [
+  "A.\nThe Spark engine requires manual intervention to begin executing transformations.",
+  "B.\nOnly actions trigger the execution of the transformation pipeline.",
+  "C.\nTransformations are executed immediately to construct the lineage graph.",
+  "D.\nThe Spark engine optimizes the execution plan during transformations, which delays execution.",
+  "E.\nTransformations are evaluated lazily."
+ ],
+ "explanation_ja": "transformationsはlazyでactionが実行を要求する。明示的な手動コンパイルは不要。",
+ "distractors_ja": [
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/rdd-programming-guide.html#actions",
+ "source_explanation": "Correct answers: B and E\n\nWhy these options are correct\n\nSpark follows a lazy evaluation execution model, meaning transformations are not executed immediately. Instead, Spark records them as a logical execution plan and only runs them when an action is invoked.\n\nOption B — Only actions trigger execution\n\nIn Spark, operations are divided into:\n\nTransformations\n\n- \n`filter`\n\n- \n`select`\n\n- \n`groupBy`\n\n- \n`map`\n\n- \n`join`\n\nThese operations do not execute immediately. Instead, they build a lineage graph (DAG) describing how to compute the final result.\n\nExecution only begins when an action is called.\n\nExamples of actions:\n\n```\ndf.count()\ndf.collect()\ndf.show()\ndf.write.parquet(...)\n```\n\nWhen an action is triggered, Spark:\n\n- \nBuilds the execution DAG\n\n- \nOptimizes the plan\n\n- \nSchedules tasks across the cluster\n\n- \nExecutes the job\n\nOfficial documentation:\n[https://spark.apache.org/docs/latest/rdd-programming-guide.html#actions](https://spark.apache.org/docs/latest/rdd-programming-guide.html#actions)\n\nThe Spark programming guide explains that actions trigger execution of transformations.\n\nOption E — Transformations are evaluated lazily\n\nSpark transformations use lazy evaluation, meaning the transformations are recorded but not executed immediately.\n\nExample:\n\n```\ndf2 = df.filter(\"age > 30\").select(\"name\")\n```\n\nAt this point:\n\n- \nNo computation occurs\n\n- \nSpark only records the logical plan\n\nExecution begins only when an action is called:\n\n```\ndf2.show()\n```\n\nLazy evaluation enables Spark to:\n\n- \nCombine transformations\n\n- \nEliminate unnecessary operations\n\n- \nOptimize execution plans\n\nOfficial documentation:\n[https://spark.apache.org/docs/latest/rdd-programming-guide.html#transformations](https://spark.apache.org/docs/latest/rdd-programming-guide.html#transformations)\n\nWhy the other options are not the best choice\n\nOption A\n\nSpark does not require manual intervention to start execution. Execution automatically begins when an action is called.\n\nOption C\n\nTransformations are not executed immediately to build the lineage graph. The lineage graph is constructed without executing the transformations.\n\nOption D\n\nSpark performs optimization using Catalyst optimizer and DAG scheduling, but this does not delay execution by itself. The primary reason execution does not start is lazy evaluation, not optimization during transformations.\n\nNeed-to-know foundational concept\n\nSpark operations fall into two categories:\n\nTransformations\n\n- \nLazy\n\n- \nBuild a lineage DAG\n\n- \nExamples: `map`, `filter`, `groupBy`, `join`\n\nActions\n\n- \nTrigger execution\n\n- \nReturn results or write data\n\n- \nExamples: `count`, `collect`, `show`, `write`\n\nExecution flow:\n\n```\nTransformations → DAG creation → Action → Job execution\n```\n\nLazy evaluation allows Spark to optimize execution plans and minimize unnecessary computation, which is a key reason Spark performs efficiently at scale.",
+ "source_option_explanations": [
+  "Option A\n\nSpark does not require manual intervention to start execution. Execution automatically begins when an action is called.",
+  "Option B — Only actions trigger execution\n\nIn Spark, operations are divided into:\n\nTransformations\n\n- \n`filter`\n\n- \n`select`\n\n- \n`groupBy`\n\n- \n`map`\n\n- \n`join`\n\nThese operations do not execute immediately. Instead, they build a lineage graph (DAG) describing how to compute the final result.\n\nExecution only begins when an action is called.\n\nExamples of actions:\n\n```\ndf.count()\ndf.collect()\ndf.show()\ndf.write.parquet(...)\n```\n\nWhen an action is triggered, Spark:\n\n- \nBuilds the execution DAG\n\n- \nOptimizes the plan\n\n- \nSchedules tasks across the cluster\n\n- \nExecutes the job",
+  "Option C\n\nTransformations are not executed immediately to build the lineage graph. The lineage graph is constructed without executing the transformations.",
+  "Option D\n\nSpark performs optimization using Catalyst optimizer and DAG scheduling, but this does not delay execution by itself. The primary reason execution does not start is lazy evaluation, not optimization during transformations.",
+  "Option E — Transformations are evaluated lazily\n\nSpark transformations use lazy evaluation, meaning the transformations are recorded but not executed immediately.\n\nExample:\n\n```\ndf2 = df.filter(\"age > 30\").select(\"name\")\n```\n\nAt this point:\n\n- \nNo computation occurs\n\n- \nSpark only records the logical plan\n\nExecution begins only when an action is called:\n\n```\ndf2.show()\n```\n\nLazy evaluation enables Spark to:\n\n- \nCombine transformations\n\n- \nEliminate unnecessary operations\n\n- \nOptimize execution plans"
+ ],
+ "references": [
+  "https://spark.apache.org/docs/latest/rdd-programming-guide.html#actions",
+  "https://spark.apache.org/docs/latest/rdd-programming-guide.html#transformations"
+ ],
+ "images": [],
+ "revision": null,
+ "validation": "設問・全選択肢を静的確認。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "データエンジニアは、DataFrameに複数の変換を行うSparkアプリケーションを確認していますが、変換を定義してもジョブが直ちには実行されないことに気付きました。\n\nこの動作を説明するApache Sparkの実行モデルの特徴はどれですか？（2つ選択）",
+  "options": [
+   "Sparkエンジンが変換の実行を開始するには、手動の操作が必要である。",
+   "変換パイプラインの実行を引き起こすのはアクションだけである。",
+   "変換は、リネージグラフを構築するために直ちに実行される。",
+   "Sparkエンジンが変換中に実行計画を最適化するため、実行が遅れる。",
+   "変換は遅延評価される。"
+  ],
+  "explanation": "変換では処理の計画を組み立て、結果が必要になるアクションで計算を実行します。『遅いから始まらない』のではなく、遅延評価という実行モデルです。",
+  "reasons": [
+   "通常のアクションを呼べばよく、手動でコンパイル・起動する手順は不要です。",
+   "showやcollectなどが、必要な計算を要求します。",
+   "依存関係は記録しますが、各変換の全データ処理を即実行はしません。",
+   "実行が始まらない本質的な理由を正しく表していません。",
+   "アクションまで処理を遅らせる性質を表します。"
+  ]
+ }
+}

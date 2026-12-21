@@ -1,0 +1,26 @@
+{
+ "stem": "この語彙は何か？\nrelevance-scoped",
+ "stem_ja": "「relevance-scoped」の意味として最も適切なものを選んでください。",
+ "options": [
+  "利用者が明示的に述べた",
+  "関連性に基づいて対象範囲を絞った",
+  "情報源に固有の",
+  "特定の契約に固有の"
+ ],
+ "options_ja": [
+  "利用者が明示的に述べた",
+  "関連性に基づいて対象範囲を絞った",
+  "情報源に固有の",
+  "特定の契約に固有の"
+ ],
+ "explanation_ja": "relevance-scoped ＝ 関連性に基づいて対象範囲を絞った。\naccurate/correctは正しさ、relevantは質問との関連性。もっともらしさとも分ける。",
+ "distractors_ja": [
+  "これは user-stated の意味です。relevance-scoped は「関連性に基づいて対象範囲を絞った」です。",
+  "正解。relevance-scoped は「関連性に基づいて対象範囲を絞った」です。",
+  "これは source-specific の意味です。relevance-scoped は「関連性に基づいて対象範囲を絞った」です。",
+  "これは contract-specific の意味です。relevance-scoped は「関連性に基づいて対象範囲を絞った」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "retired": true
+}

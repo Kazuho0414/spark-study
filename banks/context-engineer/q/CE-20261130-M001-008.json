@@ -1,0 +1,31 @@
+{
+ "stem": "An airline's maintenance assistant retrieves service-bulletin chunks from a Databricks AI Search index on a standard endpoint, using the default ANN query type with Databricks-computed embeddings.\n\nMLflow evaluation shows good results for questions such as \"why does the APU fail to start in cold weather\", but when technicians ask about a specific part number such as 3291-447-02, the top results are bulletins for parts with similar but different numbers.\n\nThe index is in sync with its source table, and every chunk already carries its part numbers in the text. Latency must stay within the current budget, and the team prefers a query-side change over rebuilding the index.\n\nWhich change most directly improves the retrieved context?",
+ "options": [
+  "Add a reranker with columns_to_rerank set to the chunk text, so the top candidates are rescored before they reach the agent.",
+  "Switch to a larger embedding model and rebuild the index, so the vectors separate part numbers that look alike more clearly.",
+  "Set query_type to hybrid, so BM25 keyword scoring on the exact part number is fused with the vector results.",
+  "Add a filter on a part_family column, so the search only returns bulletins from the family a technician names."
+ ],
+ "source_explanation": "Vector similarity finds chunks with similar meaning, so codes that look alike land close together and the exact part number is not guaranteed to win.\n\nSetting query_type to hybrid combines the vector results with BM25 keyword scoring through Reciprocal Rank Fusion, so a chunk that contains the exact string ranks high, while conceptual questions still benefit from embeddings. It is a query-side change, with no index rebuild.\n\nIn practice: start from hybrid search whenever users type IDs, codes or jargon, and evaluate before adding a reranker.\n\nResources:\n• [Databricks Docs — Query an AI Search index](https://docs.databricks.com/aws/en/vector-search/query-vector-search)\n• [Databricks Docs — AI Search retrieval quality guide](https://docs.databricks.com/aws/en/vector-search/vector-search-retrieval-quality)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://docs.databricks.com/aws/en/vector-search/query-vector-search",
+  "https://docs.databricks.com/aws/en/vector-search/vector-search-retrieval-quality"
+ ],
+ "stem_ja": "ある航空会社の整備アシスタントは、標準エンドポイント上のDatabricks AI Searchインデックスから整備通報のチャンクを取得する。Databricks計算の埋め込みと、既定のANNクエリ方式を使っている。\n\nMLflow評価では「寒い日にAPUが始動しない理由」のような質問は良好だが、技術者が3291-447-02のような特定部品番号を質問すると、似ているが異なる番号の部品の通報が上位に来る。\n\n索引は元テーブルと同期しており、各チャンクの本文には既に部品番号が含まれる。レイテンシは現行予算内に保つ必要があり、チームは再構築よりクエリ側の変更を望む。\n\n取得するコンテキストを最も直接改善する変更はどれか？",
+ "options_ja": [
+  "columns_to_rerankをチャンク本文に設定したリランカーを追加し、エージェントへ渡す前に上位候補を再スコアリングする。",
+  "より大きな埋め込みモデルへ切り替えて索引を再構築し、似た部品番号のベクトルを明確に分離する。",
+  "query_typeをhybridに設定し、正確な部品番号に対するBM25のキーワードスコアをベクトル検索結果と融合する。",
+  "part_family列にフィルターを加え、技術者が指定した部品系列の通報だけを返す。"
+ ],
+ "explanation_ja": "意味の近さだけでは、似た番号の部品を正確に区別しにくい。本文に番号が既にあるので、ハイブリッド検索で文字一致のキーワード評価をベクトル検索と組み合わせる。索引を作り直さずクエリ側で変更でき、概念的な質問にも対応を残せる。番号・コードの照合が重要なら、まず意味検索だけで十分かを確認する。",
+ "distractors_ja": [
+  "候補の再評価は有効な場合もあるが、まず正確な番号一致を検索に取り込む方が直接的である。",
+  "索引再構築を避けたいという条件に合わず、文字列一致を直接使う変更でもない。",
+  "正解。正確な部品番号のキーワード一致と意味による検索を併用する。",
+  "質問で部品系列が指定されるとは限らず、系列内で番号を取り違える問題も残る。"
+ ],
+ "validation": "提供されたMock Exam 1 問8。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

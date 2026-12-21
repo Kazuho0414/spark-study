@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nreflect",
+ "stem_ja": "「reflect」の意味として最も適切なものを選んでください。",
+ "options": [
+  "正しい・訂正する・正確性",
+  "反映する・示す",
+  "競合・矛盾する内容",
+  "実行する・実行処理"
+ ],
+ "options_ja": [
+  "正しい・訂正する・正確性",
+  "反映する・示す",
+  "競合・矛盾する内容",
+  "実行する・実行処理"
+ ],
+ "explanation_ja": "reflect ＝ 反映する・示す。",
+ "distractors_ja": [
+  "これは correct の意味です。reflect は「反映する・示す」です。",
+  "正解。reflect は「反映する・示す」です。",
+  "これは conflict の意味です。reflect は「反映する・示す」です。",
+  "これは execute の意味です。reflect は「反映する・示す」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nunderlying",
+ "stem_ja": "「underlying」の意味として最も適切なものを選んでください。",
+ "options": [
+  "進行中の・継続している",
+  "一意の・固有の・一意に",
+  "根本にある・背景にある",
+  "利用者・ユーザー"
+ ],
+ "options_ja": [
+  "進行中の・継続している",
+  "一意の・固有の・一意に",
+  "根本にある・背景にある",
+  "利用者・ユーザー"
+ ],
+ "explanation_ja": "underlying ＝ 根本にある・背景にある。",
+ "distractors_ja": [
+  "これは ongoing の意味です。underlying は「根本にある・背景にある」です。",
+  "これは uniquely の意味です。underlying は「根本にある・背景にある」です。",
+  "正解。underlying は「根本にある・背景にある」です。",
+  "これは user の意味です。underlying は「根本にある・背景にある」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

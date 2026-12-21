@@ -1,0 +1,26 @@
+{
+ "stem": "この語彙は何か？\nlow-volume",
+ "stem_ja": "「low-volume」の意味として最も適切なものを選んでください。",
+ "options": [
+  "失敗の影響が比較的小さい",
+  "誤りや失敗の影響が重大な",
+  "量が少ない・利用が少ない",
+  "低い・より低い・下げる"
+ ],
+ "options_ja": [
+  "失敗の影響が比較的小さい",
+  "誤りや失敗の影響が重大な",
+  "量が少ない・利用が少ない",
+  "低い・より低い・下げる"
+ ],
+ "explanation_ja": "low-volume ＝ 量が少ない・利用が少ない。\n比較・代替・対照のどちらを選ぶ記述か確認する。\nvolumeは量またはUC Volumes、tableは表またはDBテーブル。",
+ "distractors_ja": [
+  "これは low-stakes の意味です。low-volume は「量が少ない・利用が少ない」です。",
+  "これは high-stakes の意味です。low-volume は「量が少ない・利用が少ない」です。",
+  "正解。low-volume は「量が少ない・利用が少ない」です。",
+  "これは low の意味です。low-volume は「量が少ない・利用が少ない」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "retired": true
+}

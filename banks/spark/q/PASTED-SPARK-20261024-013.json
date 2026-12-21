@@ -1,0 +1,46 @@
+{
+ "stem": "A data analyst is working with a DataFrame named employees_df. They need to create a new column called tax, calculated as 10% of the salary, and remove the age column since it is no longer required.\n\nWhich code snippet correctly adds the tax column and drops the age column from the DataFrame?",
+ "options": [
+  "A. employees_df = employees_df.withColumn(\"tax\", employees_df.salary * 10).dropField(\"age\")",
+  "B. employees_df = employees_df.withColumn(\"tax\", employees_df.salary * 0.1).drop(\"age\")",
+  "C. employees_df = employees_df.withColumn(\"tax\", lit(0.1) * col(\"salary\")).dropField(\"age\")",
+  "D. employees_df = employees_df.withColumn(\"tax\", employees_df.salary * 10).drop(\"age\")"
+ ],
+ "explanation_ja": "withColumnでsalary×0.1を追加し、dropで不要列を落とす。dropFieldというDataFrameメソッドではない。",
+ "distractors_ja": [
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.withColumn.html",
+ "source_explanation": "Correct Answer: B. employees_df = employees_df.withColumn(\"tax\", employees_df.salary * 0.1).drop(\"age\")\n\nExplanation:\n\nIn Apache Spark DataFrame transformations:\n\n- \n`withColumn()` is used to create or replace a column.\n\n- \n`drop()` is used to remove a column from the DataFrame.\n\nTo compute 10% tax, the correct expression is:\n\n```\nsalary * 0.1\n```\n\nThe correct implementation is therefore:\n\n```\nemployees_df = employees_df.withColumn(\"tax\", employees_df.salary * 0.1).drop(\"age\")\n```\n\nExecution behavior:\n\n- \n`withColumn(\"tax\", employees_df.salary * 0.1)`\n\n- \nCreates a new column `tax`\n\n- \nComputes 10% of the `salary` column\n\n- \n`.drop(\"age\")`\n\n- \nRemoves the unnecessary `age` column from the DataFrame\n\nSpark DataFrames are immutable, meaning every transformation returns a new DataFrame, which is why the result must be reassigned to `employees_df`.\n\nOfficial documentation:\n[https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.withColumn.html](https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.withColumn.html)\n\nWhy the other options are not the best choice\n\nA.\n`employees_df.salary * 10` calculates 1000% of salary, not 10%.\nAdditionally, `dropField()` is not a valid method for removing a DataFrame column.\n\nC.\nWhile `lit(0.1) * col(\"salary\")` could technically work, the code still uses `dropField()`, which is not a valid DataFrame API method.\n\nD.\nThis option correctly drops the column using `drop(\"age\")`, but the tax calculation is incorrect because `salary * 10` represents 10 times the salary, not 10% of salary.\n\nNeed-to-know foundational concept\n\nTwo commonly used DataFrame column operations in Spark:\n\n- \nwithColumn()\n\n- \nAdds or modifies a column\n\n- \nUsed for derived columns and calculations\n\n- \ndrop()\n\n- \nRemoves one or more columns from a DataFrame\n\nBecause Spark transformations are immutable and lazy, these operations create a new logical plan that is executed only when an action is triggered.",
+ "source_option_explanations": [
+  "A.\n`employees_df.salary * 10` calculates 1000% of salary, not 10%.\nAdditionally, `dropField()` is not a valid method for removing a DataFrame column.",
+  "Correct Answer: B. employees_df = employees_df.withColumn(\"tax\", employees_df.salary * 0.1).drop(\"age\")\n\nExplanation:\n\nIn Apache Spark DataFrame transformations:\n\n- \n`withColumn()` is used to create or replace a column.\n\n- \n`drop()` is used to remove a column from the DataFrame.\n\nTo compute 10% tax, the correct expression is:\n\n```\nsalary * 0.1\n```\n\nThe correct implementation is therefore:\n\n```\nemployees_df = employees_df.withColumn(\"tax\", employees_df.salary * 0.1).drop(\"age\")\n```\n\nExecution behavior:\n\n- \n`withColumn(\"tax\", employees_df.salary * 0.1)`\n\n- \nCreates a new column `tax`\n\n- \nComputes 10% of the `salary` column\n\n- \n`.drop(\"age\")`\n\n- \nRemoves the unnecessary `age` column from the DataFrame",
+  "C.\nWhile `lit(0.1) * col(\"salary\")` could technically work, the code still uses `dropField()`, which is not a valid DataFrame API method.",
+  "D.\nThis option correctly drops the column using `drop(\"age\")`, but the tax calculation is incorrect because `salary * 10` represents 10 times the salary, not 10% of salary."
+ ],
+ "references": [
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.withColumn.html"
+ ],
+ "images": [],
+ "revision": null,
+ "validation": "設問・全選択肢を静的確認。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "データアナリストがemployees_dfというDataFrameを扱っています。salaryの10%として計算するtaxという新しい列を作り、不要になったage列を削除する必要があります。\n\ntax列を正しく追加し、age列をDataFrameから削除するコードはどれですか。",
+  "options": [
+   "employees_df = employees_df.withColumn(\"tax\", employees_df.salary * 10).dropField(\"age\")",
+   "employees_df = employees_df.withColumn(\"tax\", employees_df.salary * 0.1).drop(\"age\")",
+   "employees_df = employees_df.withColumn(\"tax\", lit(0.1) * col(\"salary\")).dropField(\"age\")",
+   "employees_df = employees_df.withColumn(\"tax\", employees_df.salary * 10).drop(\"age\")"
+  ],
+  "explanation": "10%は0.1倍です。列の追加・置換はwithColumn、DataFrameの列削除はdropを使います。計算式と削除APIを両方確認してください。",
+  "reasons": [
+   "10倍になっており、DataFrameのdropFieldも不適切です。",
+   "計算が10%で、列削除のメソッドも正しい組合せです。",
+   "計算式は正しいですが、列削除はdropを使います。",
+   "dropは正しくても、税額の計算が100倍大きくなります。"
+  ]
+ }
+}

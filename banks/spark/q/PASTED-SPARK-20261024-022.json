@@ -1,0 +1,58 @@
+{
+ "stem": "A data engineer wants to control the size of micro-batches when reading a file source with the Available-now micro-batch option in Spark Structured Streaming.\n\nWhich input-source option should the engineer use to control the batch size?",
+ "options": [
+  "A. maxExecutorsPerTrigger",
+  "B. maxCoresPerTrigger",
+  "C. maxBytesPerTrigger",
+  "D. maxFilesPerTrigger"
+ ],
+ "explanation_ja": "AvailableNowの処理量はソースオプションで調整する。ファイル入力ではmaxFilesPerTrigger。",
+ "distractors_ja": [
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/structured-streaming-programming-guide.html#input-sources",
+ "source_explanation": null,
+ "source_option_explanations": null,
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/structured-streaming-programming-guide.html#input-sources",
+  "https://spark.apache.org/docs/latest/structured-streaming-programming-guide.html"
+ ],
+ "images": [],
+ "revision": {
+  "id": "20261025-r1",
+  "reason": "maxFilesPerTriggerはファイル入力のソースオプション。trigger引数ではない。",
+  "sources": [
+   "https://spark.apache.org/docs/3.5.6/structured-streaming-programming-guide.html#input-sources"
+  ],
+  "original_stem": "A data engineer wants to control the size of micro-batches when using the Available-now micro-batch option in Spark Structured Streaming.\n\nWhich trigger configuration should the engineer use to control the batch size?",
+  "original_options": [
+   "A. maxExecutorsPerTrigger",
+   "B. maxCoresPerTrigger",
+   "C. maxBytesPerTrigger",
+   "D. maxFilesPerTrigger"
+  ],
+  "original_correct": [
+   "D"
+  ]
+ },
+ "validation": "公式仕様に基づき訂正。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "データエンジニアが、Spark Structured StreamingでファイルソースをAvailable-nowのマイクロバッチとして読み取る際、各マイクロバッチの大きさを制御したいと考えています。\n\nバッチの大きさを制御するために使用する入力ソースのオプションはどれですか。",
+  "options": [
+   "maxExecutorsPerTrigger",
+   "maxCoresPerTrigger",
+   "maxBytesPerTrigger",
+   "maxFilesPerTrigger"
+  ],
+  "explanation": "ファイルソースではmaxFilesPerTriggerで、1回に取り込む新規ファイル数を制限します。AvailableNowでも複数バッチに分割して処理できます。",
+  "reasons": [
+   "ファイル数を制御する標準optionではありません。",
+   "CPUコア数で入力ファイル量を制限するoptionではありません。",
+   "Spark 3.5のこのファイルソースで使う指定ではありません。",
+   "トリガー当たりのファイル数を制限する指定です。"
+  ]
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nrestrict",
+ "stem_ja": "「restrict」の意味として最も適切なものを選んでください。",
+ "options": [
+  "再起動する・再開する",
+  "正しい・訂正する・正確性",
+  "返す・返却する",
+  "制限する・制約・制限事項"
+ ],
+ "options_ja": [
+  "再起動する・再開する",
+  "正しい・訂正する・正確性",
+  "返す・返却する",
+  "制限する・制約・制限事項"
+ ],
+ "explanation_ja": "restrict ＝ 制限する・制約・制限事項。\n対象が全部・片方・1つだけか、条件を満たす範囲を確認する。",
+ "distractors_ja": [
+  "これは restart の意味です。restrict は「制限する・制約・制限事項」です。",
+  "これは correct の意味です。restrict は「制限する・制約・制限事項」です。",
+  "これは return の意味です。restrict は「制限する・制約・制限事項」です。",
+  "正解。restrict は「制限する・制約・制限事項」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

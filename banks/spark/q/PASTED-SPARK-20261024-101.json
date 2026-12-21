@@ -1,0 +1,46 @@
+{
+ "stem": "A DataFrame df contains the columns name, age, and salary. A developer needs to sort the DataFrame by age in ascending order and salary in descending order.\n\nWhich code snippet satisfies this requirement?",
+ "options": [
+  "A.\ndf.orderBy(col(\"age\").asc(), col(\"salary\").asc()).show()",
+  "B.\ndf.sort(\"age\", \"salary\", ascending=[True, True]).show()",
+  "C.\ndf.sort(\"age\", \"salary\", ascending=[False, True]).show()",
+  "D.\ndf.orderBy(\"age\", \"salary\", ascending=[True, False]).show()"
+ ],
+ "explanation_ja": "ascendingのリストを列順に対応させる。age昇順・salary降順はTrue,False。",
+ "distractors_ja": [
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.orderBy.html",
+ "source_explanation": "Correct answer: D\n\nWhy this option is correct\n\nThe requirement is:\n\n- \nSort by `age` in ascending order\n\n- \nSort by `salary` in descending order\n\nSpark allows sorting by multiple columns using `orderBy()` (or `sort()`) and specifying the ordering for each column using the `ascending` parameter.\n\nCorrect implementation:\n\n```\ndf.orderBy(\"age\", \"salary\", ascending=[True, False]).show()\n```\n\nExplanation:\n\n- \n`\"age\"` → sorted ascending (`True`)\n\n- \n`\"salary\"` → sorted descending (`False`)\n\nSpark applies the sorting sequentially:\n\n- \nRecords are first sorted by age (ascending).\n\n- \nFor rows with the same age, Spark sorts by salary (descending).\n\nOfficial documentation:\n[https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.orderBy.html](https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.orderBy.html)\n\nThe documentation confirms that `orderBy()` supports sorting by multiple columns with a list specifying ascending or descending order.\n\nWhy the other options are not the best choice\n\nOption A\n\n```\ndf.orderBy(col(\"age\").asc(), col(\"salary\").asc())\n```\n\nBoth columns are sorted ascending, which violates the requirement that salary must be descending.\n\nOption B\n\n```\ndf.sort(\"age\", \"salary\", ascending=[True, True])\n```\n\nThis also sorts both columns ascending, which again does not satisfy the requirement.\n\nOption C\n\n```\ndf.sort(\"age\", \"salary\", ascending=[False, True])\n```\n\nThis sorts:\n\n- \n`age` → descending\n\n- \n`salary` → ascending\n\nThis is the reverse of the required ordering.\n\nNeed-to-know foundational concept\n\nSpark supports multi-column sorting with flexible ordering.\n\nTwo common syntaxes:\n\nUsing ascending list\n\n```\ndf.orderBy(\"col1\", \"col2\", ascending=[True, False])\n```\n\nUsing column expressions\n\n```\ndf.orderBy(col(\"col1\").asc(), col(\"col2\").desc())\n```\n\nBoth approaches allow precise control over sorting behavior across multiple columns in distributed Spark DataFrames.",
+ "source_option_explanations": [
+  "Option A\n\n```\ndf.orderBy(col(\"age\").asc(), col(\"salary\").asc())\n```\n\nBoth columns are sorted ascending, which violates the requirement that salary must be descending.",
+  "Option B\n\n```\ndf.sort(\"age\", \"salary\", ascending=[True, True])\n```\n\nThis also sorts both columns ascending, which again does not satisfy the requirement.",
+  "Option C\n\n```\ndf.sort(\"age\", \"salary\", ascending=[False, True])\n```\n\nThis sorts:\n\n- \n`age` → descending\n\n- \n`salary` → ascending",
+  "Correct answer: D\n\nWhy this option is correct\n\nThe requirement is:\n\n- \nSort by `age` in ascending order\n\n- \nSort by `salary` in descending order\n\nSpark allows sorting by multiple columns using `orderBy()` (or `sort()`) and specifying the ordering for each column using the `ascending` parameter.\n\nCorrect implementation:\n\n```\ndf.orderBy(\"age\", \"salary\", ascending=[True, False]).show()\n```\n\nExplanation:\n\n- \n`\"age\"` → sorted ascending (`True`)\n\n- \n`\"salary\"` → sorted descending (`False`)\n\nSpark applies the sorting sequentially:\n\n- \nRecords are first sorted by age (ascending).\n\n- \nFor rows with the same age, Spark sorts by salary (descending)."
+ ],
+ "references": [
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.orderBy.html"
+ ],
+ "images": [],
+ "revision": null,
+ "validation": "設問・全選択肢を静的確認。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "DataFrame dfにはname、age、salaryという列があります。開発者はageを昇順、salaryを降順としてDataFrameを並べ替える必要があります。\n\nこの要件を満たすコードはどれですか？",
+  "options": [
+   "df.orderBy(col(\"age\").asc(), col(\"salary\").asc()).show()",
+   "df.sort(\"age\", \"salary\", ascending=[True, True]).show()",
+   "df.sort(\"age\", \"salary\", ascending=[False, True]).show()",
+   "df.orderBy(\"age\", \"salary\", ascending=[True, False]).show()"
+  ],
+  "explanation": "ascendingのリストは、指定した列の順番に対応します。ageはTrueで昇順、salaryはFalseで降順です。",
+  "reasons": [
+   "salaryも昇順になってしまいます。",
+   "両方とも昇順です。",
+   "ageが降順、salaryが昇順で、要件と逆です。",
+   "列ごとの昇順・降順が要件と一致します。"
+  ]
+ }
+}

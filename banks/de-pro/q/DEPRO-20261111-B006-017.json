@@ -1,0 +1,31 @@
+{
+ "stem": "A data engineer must process financial time-series data using PySpark. The calculation requires all rows for each stock symbol to be processed together in timestamp order while maintaining calculation state within that symbol. The solution should avoid external state management and remain parallelizable across stock symbols.\n\nWhich approach best satisfies these requirements?",
+ "options": [
+  "A. Use a scalar iterator Pandas UDF and persist state to a Delta table after every Arrow batch.",
+  "B. Use a grouped-aggregate Pandas UDF and pass intermediate state between UDF calls through broadcast variables.",
+  "C. Use a scalar Pandas UDF that groups the complete dataset internally and shares state through executor-level global variables.",
+  "D. Group the DataFrame by stock symbol and use `applyInPandas()`. Sort each group by timestamp inside the function and maintain state in local variables while processing that group."
+ ],
+ "stem_ja": "データエンジニアは、PySparkで金融時系列を処理する必要があります。銘柄ごとの全行を一緒に時刻順に処理し、その銘柄内で計算状態を維持します。外部の状態管理を避け、銘柄間では並列化できる必要があります。\n\n最もよく満たす方法はどれですか。",
+ "options_ja": [
+  "スカラーイテレーターPandas UDFを使い、Arrowバッチごとに状態をDeltaへ保存する。",
+  "グループ集計Pandas UDFを使い、ブロードキャスト変数で呼出し間の状態を渡す。",
+  "スカラーPandas UDF内で全データをグループ化し、エグゼキューターのグローバル変数で状態を共有する。",
+  "銘柄でgroupByしてapplyInPandas()を使い、関数内でグループを時刻順に並べ、ローカル変数で計算状態を維持する。"
+ ],
+ "explanation_ja": "groupBy(...).applyInPandasは、各キーのデータを一つのPandas処理へ渡し、キー間で並列化できます。グループ内の順序は保証されないため関数内で明示的にソートします。状態はその呼出し中のローカル変数で保てますが、巨大な1グループはメモリへ収まる必要があります。",
+ "distractors_ja": [
+  "外部のDeltaへ状態を書き出しており、外部状態管理を避ける要件に反します。",
+  "ブロードキャスト変数は読み取り用の共有値で、呼出し間の可変状態管理には使いません。",
+  "スカラーUDFで全体をまとめたり、プロセスのグローバル状態に依存したりする設計は不適切です。",
+  "銘柄ごとの全データを局所的に処理し、並びと状態を関数内で管理できます。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/pandas/pandas-function-apis",
+ "references": [
+  "https://docs.databricks.com/aws/en/pandas/pandas-function-apis",
+  "https://docs.databricks.com/aws/en/udf/pandas",
+  "https://docs.databricks.com/aws/en/udf"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

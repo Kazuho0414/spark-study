@@ -1,0 +1,32 @@
+{
+ "stem": "Data Modelling\n\nA standard SQL view is defined as follows:\n\n```\nCREATE VIEW recent_orders AS\nSELECT\n    u.user_id,\n    u.email,\n    o.order_id,\n    o.order_date\nFROM (\n    SELECT user_id, email\n    FROM users\n) u\nINNER JOIN (\n    SELECT user_id, order_id, order_date\n    FROM orders\n    WHERE order_date >= current_date() - 7\n) o\nON u.user_id = o.user_id;\n```\n\nBoth `users` and `orders` are Delta Lake tables.\n\nWhat happens when a user queries `recent_orders`?",
+ "options": [
+  "A. The join runs when the view is created, and its result is materialized in DBFS for subsequent queries.",
+  "B. The result is calculated and cached when the view is created, with the cache automatically updated when either source table changes.",
+  "C. The view query runs at execution time using the versions of the source tables that are valid when the query finishes.",
+  "D. The view query runs at execution time using consistent snapshots of the source tables established when the query starts."
+ ],
+ "stem_ja": "データモデリング\n\n標準SQLビューを次のように定義します。\n\n```\nCREATE VIEW recent_orders AS\nSELECT\n    u.user_id,\n    u.email,\n    o.order_id,\n    o.order_date\nFROM (\n    SELECT user_id, email\n    FROM users\n) u\nINNER JOIN (\n    SELECT user_id, order_id, order_date\n    FROM orders\n    WHERE order_date >= current_date() - 7\n) o\nON u.user_id = o.user_id;\n```\n\nusersとordersはどちらもDelta Lakeテーブルです。\n\nユーザーがrecent_ordersをクエリすると、どうなりますか。",
+ "options_ja": [
+  "ビュー作成時に結合を実行し、以後のクエリ用に結果をDBFSへ実体化する。",
+  "ビュー作成時に結果を計算・キャッシュし、どちらかのソースが変わるとキャッシュを自動更新する。",
+  "クエリ終了時点で有効なソーステーブルのバージョンを使い、クエリ実行時にビューの処理を行う。",
+  "クエリ開始時に確立したソーステーブルの一貫したスナップショットを使い、クエリ実行時にビューの処理を行う。"
+ ],
+ "explanation_ja": "標準ビューは結果の物理コピーではなく、SQL定義を保存します。参照された時点でフィルターと結合を実行し、Deltaの一貫したスナップショットを読みます。実行の途中でソースが更新されても、その新しい値が突然混ざるわけではありません。マテリアライズドビューと異なり、CREATE VIEWだけで結果を保存・自動更新することもありません。",
+ "distractors_ja": [
+  "標準ビューのCREATE VIEWでは結果を実体化しません。保存するのはクエリ定義です。",
+  "キャッシュの作成・自動更新は標準ビューの定義に含まれません。マテリアライズドビューとも区別します。",
+  "終了時の最新版を後から読み直す方式ではありません。処理中の整合した読取りを保ちます。",
+  "参照時にSQLを評価し、クエリのために確立した一貫したスナップショットを使います。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/data-engineering/tables-views",
+ "references": [
+  "https://docs.databricks.com/aws/en/data-engineering/tables-views",
+  "https://docs.databricks.com/aws/en/views/create-views",
+  "https://docs.databricks.com/aws/en/optimizations/isolation/",
+  "https://docs.delta.io/concurrency-control/"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

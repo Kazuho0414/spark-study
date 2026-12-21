@@ -1,0 +1,38 @@
+{
+ "stem": "The marketing team maintains an aggregate table in Unity Catalog and wants to share approved data with the sales organization. Some marketing columns are not approved for sales users, and the two teams use different names for several shared fields.\n\nWhich solution meets these requirements with the least operational complexity?",
+ "options": [
+  "A. Create a Unity Catalog view that selects only the approved columns and uses aliases to expose them according to the sales team’s naming conventions.",
+  "B. Create a new table using `DEEP CLONE` and rely on the clone to synchronize future changes automatically.",
+  "C. Use `CREATE TABLE AS SELECT` to create a sales table and schedule a production job to refresh it.",
+  "D. Modify the production pipeline to write the same aggregate data into a second table with the sales-specific schema.",
+  "E. Export the marketing results to CSV files and email them to the sales organization."
+ ],
+ "stem_ja": "マーケティングチームがUnity Catalogに集計テーブルを保持し、承認されたデータを営業部門へ共有したいと考えています。マーケティング専用の一部の列は営業ユーザーへの提供が承認されておらず、共有するいくつかの項目についても、2つのチームで使用する名前が異なります。\n\n運用上の複雑さを最小限にして、この要件を満たす方法はどれですか。",
+ "options_ja": [
+  "承認済みの列だけを選択し、営業チームの命名規則に合わせた別名を付けるUnity Catalogビューを作成する。",
+  "DEEP CLONEで新しいテーブルを作成し、その後の変更がクローンへ自動同期されることに依存する。",
+  "CREATE TABLE AS SELECTで営業用テーブルを作り、更新のための本番ジョブをスケジュールする。",
+  "営業専用のスキーマを持つ2つ目のテーブルへ同じ集計データを書き込むよう、本番パイプラインを変更する。",
+  "マーケティングの結果をCSVへエクスポートし、営業部門へメール送信する。"
+ ],
+ "explanation_ja": "必要な列の選択と別名の付与だけなら、ビューで十分です。元テーブルの現在のデータを参照し、別の物理コピーや同期ジョブを持たずに営業向けの形を提供できます。「列を隠す・名前を変える」は、まずビューで解決できるかを考えます。",
+ "distractors_ja": [
+  "列の限定と命名の調整を、物理データの重複なしで実現できます。",
+  "クローンは作成後のソース変更を自動追随しません。",
+  "実現可能でも、不要なデータコピーと更新ジョブが増えます。",
+  "本番処理と保存先が増え、ビューより運用が複雑になります。",
+  "鮮度やアクセス制御、配布管理の負担が増えます。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/views/create-views",
+ "references": [
+  "https://docs.databricks.com/aws/en/views/create-views",
+  "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-ddl-create-view",
+  "https://docs.databricks.com/aws/en/tables/operations/clone",
+  "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-ddl-create-table-using",
+  "https://docs.databricks.com/aws/en/data-governance/unity-catalog/access-control/privileges-reference",
+  "https://docs.databricks.com/aws/en/data-governance/unity-catalog/filters-and-masks",
+  "https://docs.databricks.com/aws/en/views/dynamic"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

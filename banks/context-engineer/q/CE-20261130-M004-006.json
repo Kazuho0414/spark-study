@@ -1,0 +1,30 @@
+{
+ "stem": "A clinic network's scheduling agent has a version 2 system prompt only 350 tokens longer than version 1, yet the MLflow trace token_usage shows input tokens per request up by about 2,400, with correctness unchanged.\n\nThe spans show seven LLM calls per trace in both versions, and their inputs hold the same messages and tool results apart from the system prompt.\n\nWhat explains the gap?",
+ "options": [
+  "Version 2 makes the model write longer answers, and each reply's output tokens are counted again as input on the next request.",
+  "Version 2 keeps more conversation history in context, so each request carries earlier turns that version 1 had trimmed.",
+  "The system prompt is sent with each of the seven LLM calls, so 350 extra tokens add up to about 2,400 per request.",
+  "Version 2 makes the agent call more retrieval tools, and the larger tool results drive the rise in its input tokens."
+ ],
+ "source_explanation": "MLflow records token usage per LLM call on each span and sums it at the trace level.\n\nIn an agent loop the system prompt goes into every call, so its cost is multiplied by the number of calls per request. A small prompt addition can therefore cost several times its size, which matters when judging whether it is worth keeping.\n\nIn practice: price a prompt change as its size times the LLM calls per trace.\n\nResources:\n• [MLflow Docs — Token Usage and Cost Tracking](https://mlflow.org/docs/latest/genai/tracing/token-usage-cost/)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://mlflow.org/docs/latest/genai/tracing/token-usage-cost/"
+ ],
+ "stem_ja": "ある診療所ネットワークの予約調整エージェントでは、バージョン2のシステムプロンプトはバージョン1より350トークン長いだけなのに、MLflowトレースの token_usage では依頼当たりの入力トークンが約2,400増えている。正確性は変わらない。\n\nスパンを見ると、両バージョンとも1トレースにつきLLM呼び出しは7回であり、システムプロンプト以外の入力メッセージとツール結果は同じである。\n\nこの差を説明するのはどれか？",
+ "options_ja": [
+  "バージョン2ではモデルの回答が長くなり、各回答の出力トークンが次の依頼で再び入力として数えられる。",
+  "バージョン2ではコンテキストにより多くの会話履歴を残すため、各依頼がバージョン1では削除された過去のターンも含む。",
+  "システムプロンプトは7回すべてのLLM呼び出しで送信されるため、追加の350トークンが依頼当たり合計約2,400になる。",
+  "バージョン2ではエージェントが検索ツールをより多く呼び出し、大きくなったツール結果が入力トークンの増加を招く。"
+ ],
+ "explanation_ja": "システムプロンプトの増加分は、依頼全体で一度だけとは限らない。7回のLLM呼び出しそれぞれに350トークンを加えると、350×7＝2,450トークンで観測値の約2,400と整合する。費用を比較するときはプロンプト単体の長さだけでなく、トレース内の呼び出し回数を掛けて考える。",
+ "distractors_ja": [
+  "入力の相違がシステムプロンプトだけという条件では、回答長の増加は根拠にならない。",
+  "履歴を含むほかの入力は同じと確認されている。",
+  "正解。繰り返し入力される追加分の合計で説明できる。",
+  "呼び出し数とツール結果は変わっていない。"
+ ],
+ "validation": "提供されたMock Exam 4 問6。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

@@ -1,0 +1,32 @@
+{
+ "stem": "A scheduled batch job reads Change Data Feed records from version `0` of the `bronze` Delta table, retains inserts and update postimages, and appends them to a history table:\n\n```\n.option(\"startingVersion\", 0)\n...\n.filter(\n    col(\"_change_type\").isin(\n        [\"update_postimage\", \"insert\"]\n    )\n)\n...\n.mode(\"append\")\n```\n\nWhat happens when this job runs repeatedly?",
+ "options": [
+  "A. Newer records are merged into the target, replacing rows with matching primary keys.",
+  "B. Every execution rereads and appends all available inserts and update postimages from version `0`, creating repeated duplicate history entries.",
+  "C. Each execution automatically continues from the previous run’s last processed version.",
+  "D. Each execution calculates only the changed fields between the original and current row values."
+ ],
+ "stem_ja": "定期バッチジョブがbronzeのDeltaテーブルのバージョン0から変更データフィードを読み、挿入と更新後イメージだけを残して履歴テーブルへ追記します。\n\n```\n.option(\"startingVersion\", 0)\n...\n.filter(\n    col(\"_change_type\").isin(\n        [\"update_postimage\", \"insert\"]\n    )\n)\n...\n.mode(\"append\")\n```\n\nこのジョブを繰り返し実行すると、どうなりますか。",
+ "options_ja": [
+  "新しいレコードを対象へMERGEし、主キーが一致する行を置き換える。",
+  "毎回、バージョン0以降の利用可能な挿入と更新後イメージをすべて再読取りして追記するため、履歴に重複が繰り返し発生する。",
+  "実行のたびに、前回最後に処理したバージョンから自動的に続行する。",
+  "実行のたびに、元の行と現在の行の間で変更されたフィールドだけを計算する。"
+ ],
+ "explanation_ja": "固定のstartingVersion=0を使うバッチ読取りには、前回どこまで処理したかを自動で進める機能はありません。変更履歴が保持されている限り、同じ変更を再読取りし、appendによって再度保存します。増分化には処理済みバージョンの管理や、チェックポイント付きのストリーミングが必要です。CDFの保持期限を超えると、古い開始版から読めず失敗する点にも注意します。",
+ "distractors_ja": [
+  "出力はappendです。主キーに基づく置換やMERGEは行っていません。",
+  "開始版を固定したバッチ読取りと追記の組合せにより、既読の変更も重複保存されます。",
+  "バッチCDFのstartingVersionは成功後に自動更新されません。進捗の永続化が別途必要です。",
+  "CDFは変更イベントの行を返します。元と現在の間の変更フィールドだけを毎回計算する機能ではありません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/tables/features/change-data-feed",
+ "references": [
+  "https://docs.databricks.com/aws/en/tables/features/change-data-feed",
+  "https://docs.databricks.com/aws/en/structured-streaming/delta-lake",
+  "https://docs.databricks.com/aws/en/structured-streaming/checkpoints",
+  "https://docs.databricks.com/aws/en/ldp/cdc"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

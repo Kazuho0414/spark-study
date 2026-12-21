@@ -1,0 +1,46 @@
+{
+ "stem": "A data scientist is analyzing user profile data to create features for a machine learning model. During exploratory analysis, the scientist discovers that some records contain NULL values in multiple fields, making those records unreliable for modeling.\n\nThe schema of the user profile table is as follows:\n\n```\nuser_id STRING\nusername STRING\nfull_name STRING\ndate_of_birth DATE\nprimary_email STRING\ncreated_ts TIMESTAMP\nupdated_ts TIMESTAMP\nlast_login_ts TIMESTAMP\n```\n\nThe data scientist decides that any record containing a NULL value in any column should be removed before further processing.\n\nWhich Spark code snippet satisfies this requirement?",
+ "options": [
+  "A.\nfiltered_df = users_raw_df.na.drop(thresh=0)",
+  "B.\nfiltered_df = users_raw_df.na.drop(how='all')",
+  "C.\nfiltered_df = users_raw_df.na.drop(how='any')",
+  "D.\nfiltered_df = users_raw_df.na.drop(how='all', thresh=None)"
+ ],
+ "explanation_ja": "na.drop(how=any)はどれかの列がNULLの行を除く。allは全列NULLのみ。",
+ "distractors_ja": [
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrameNaFunctions.drop.html",
+ "source_explanation": "Correct Answer: C. filtered_df = users_raw_df.na.drop(how='any')\n\nExplanation:\n\nThe requirement is to remove any record that contains a NULL value in any column. In PySpark, the `DataFrameNaFunctions.drop()` method (accessible through `.na.drop()`) is used to remove rows containing null values.\n\nThe parameter `how='any'` specifies that if any column in the row contains NULL, that row should be removed.\n\nCorrect implementation:\n\n```\nfiltered_df = users_raw_df.na.drop(how='any')\n```\n\nExecution behavior:\n\n- \nSpark scans each row of the DataFrame.\n\n- \nIf any column contains NULL, that row is removed.\n\n- \nOnly rows with complete data across all columns remain.\n\nThis approach ensures that all unreliable records containing missing values are removed before feature engineering or model training.\n\nOfficial documentation:\n[https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrameNaFunctions.drop.html](https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrameNaFunctions.drop.html)\n\nWhy the other options are not the best choice\n\nA. `users_raw_df.na.drop(thresh=0)`\n`thresh` specifies the minimum number of non-null values required to keep a row. With `thresh=0`, every row meets the condition, so no rows would be removed.\n\nB. `users_raw_df.na.drop(how='all')`\nThis removes rows only if all columns are NULL. Rows containing partial NULL values would still remain.\n\nD. `users_raw_df.na.drop(how='all', thresh=None)`\nThis effectively behaves the same as option B and removes rows only when all columns are NULL, which does not satisfy the requirement.\n\nNeed-to-know foundational concept\n\nSpark provides two main approaches for handling missing values:\n\n- \ndropna() / na.drop()\n\n- \nRemoves rows containing NULL values\n\n- \nSupports parameters like `how`, `subset`, and `thresh`\n\n- \nfillna() / na.fill()\n\n- \nReplaces NULL values with specified defaults\n\nFor machine learning pipelines, removing rows with missing values using `how='any'` is often used when complete feature records are required.",
+ "source_option_explanations": [
+  "A. `users_raw_df.na.drop(thresh=0)`\n`thresh` specifies the minimum number of non-null values required to keep a row. With `thresh=0`, every row meets the condition, so no rows would be removed.",
+  "B. `users_raw_df.na.drop(how='all')`\nThis removes rows only if all columns are NULL. Rows containing partial NULL values would still remain.",
+  "Correct Answer: C. filtered_df = users_raw_df.na.drop(how='any')\n\nExplanation:\n\nThe requirement is to remove any record that contains a NULL value in any column. In PySpark, the `DataFrameNaFunctions.drop()` method (accessible through `.na.drop()`) is used to remove rows containing null values.\n\nThe parameter `how='any'` specifies that if any column in the row contains NULL, that row should be removed.\n\nCorrect implementation:\n\n```\nfiltered_df = users_raw_df.na.drop(how='any')\n```\n\nExecution behavior:\n\n- \nSpark scans each row of the DataFrame.\n\n- \nIf any column contains NULL, that row is removed.\n\n- \nOnly rows with complete data across all columns remain.",
+  "D. `users_raw_df.na.drop(how='all', thresh=None)`\nThis effectively behaves the same as option B and removes rows only when all columns are NULL, which does not satisfy the requirement."
+ ],
+ "references": [
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrameNaFunctions.drop.html"
+ ],
+ "images": [],
+ "revision": null,
+ "validation": "設問・全選択肢を静的確認。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "データサイエンティストが、機械学習モデルの特徴量を作るためにユーザープロフィールを分析しています。探索的分析の中で、複数フィールドにnullを含むレコードがあり、モデリングに信頼して使えないことが分かりました。\n\nプロフィールテーブルのスキーマは次のとおりです。\n\n```\nuser_id STRING\nusername STRING\nfull_name STRING\ndate_of_birth DATE\nprimary_email STRING\ncreated_ts TIMESTAMP\nupdated_ts TIMESTAMP\nlast_login_ts TIMESTAMP\n```\n\n後続処理の前に、どれか1列でもnullを含むレコードは全て削除することにしました。\n\nこの要件を満たすSparkコードはどれですか。",
+  "options": [
+   "filtered_df = users_raw_df.na.drop(thresh=0)",
+   "filtered_df = users_raw_df.na.drop(how='all')",
+   "filtered_df = users_raw_df.na.drop(how='any')",
+   "filtered_df = users_raw_df.na.drop(how='all', thresh=None)"
+  ],
+  "explanation": "anyは「どれか1つでも欠損」、allは「全部が欠損」です。今回は列を限定せず、1か所でもNULLのある行を削除します。",
+  "reasons": [
+   "必要な非欠損値を0個にすると、欠損行を除く条件になりません。",
+   "全列が欠損の行だけを削除するため不十分です。",
+   "どれかの列にNULLがあれば、その行を削除します。",
+   "thresh=Noneではhow=\"all\"の条件が使われます。"
+  ]
+ }
+}

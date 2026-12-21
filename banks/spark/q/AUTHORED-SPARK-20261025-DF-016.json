@@ -1,0 +1,47 @@
+{
+ "stem": "A batch DataFrame inventory contains non-null numeric price and stock columns. The engineer must keep rows where price is at least 100 and stock is greater than zero. The code must build a PySpark Column predicate rather than evaluate a Python Boolean. Assume F is imported. Which expression correctly applies both conditions?",
+ "options": [
+  "inventory.filter((F.col(\"price\") >= 100) or (F.col(\"stock\") > 0))",
+  "inventory.filter((F.col(\"price\") >= 100) | (F.col(\"stock\") > 0))",
+  "inventory.filter((F.col(\"price\") > 100) & (F.col(\"stock\") >= 0))",
+  "inventory.filter((F.col(\"price\") >= 100) & (F.col(\"stock\") > 0))"
+ ],
+ "stem_ja": "A batch DataFrame inventory contains non-null numeric price and stock columns. The engineer must keep rows where price is at least 100 and stock is greater than zero. The code must build a PySpark Column predicate rather than evaluate a Python Boolean. Assume F is imported. Which expression correctly applies both conditions?",
+ "options_ja": [
+  "inventory.filter((F.col(\"price\") >= 100) or (F.col(\"stock\") > 0))",
+  "inventory.filter((F.col(\"price\") >= 100) | (F.col(\"stock\") > 0))",
+  "inventory.filter((F.col(\"price\") > 100) & (F.col(\"stock\") >= 0))",
+  "inventory.filter((F.col(\"price\") >= 100) & (F.col(\"stock\") > 0))"
+ ],
+ "explanation_ja": "Column条件をANDするには各比較を括弧で囲み&で結ぶ。Pythonのand/orはColumnをPython boolとして評価しようとするため使わない。",
+ "distractors_ja": [
+  "PythonのorはColumn predicateの演算子ではない。",
+  "|はORとなり片方だけを満たす行も残す。",
+  "price=100を除外しstock=0を残すため境界が異なる。",
+  "正答。両比較を&で結び境界条件も要件通り。"
+ ],
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.filter.html",
+  "https://spark.apache.org/docs/3.5.6/api/python/_modules/pyspark/sql/column.html"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.filter.html",
+ "validation": "公式文書と選択肢の整合性を確認。実行未検証。",
+ "revision": null,
+ "images": [],
+ "feedback_ja": {
+  "stem": "バッチDataFrame inventoryには、非NULLの数値列priceとstockがあります。priceが100以上、かつstockが0より大きい行を残す必要があります。PythonのBooleanを評価するのではなく、PySparkのColumn条件式を作成しなければなりません。Fはインポート済みとします。両方の条件を正しく適用する式はどれですか？",
+  "options": [
+   "inventory.filter((F.col(\"price\") >= 100) or (F.col(\"stock\") > 0))",
+   "inventory.filter((F.col(\"price\") >= 100) | (F.col(\"stock\") > 0))",
+   "inventory.filter((F.col(\"price\") > 100) & (F.col(\"stock\") >= 0))",
+   "inventory.filter((F.col(\"price\") >= 100) & (F.col(\"stock\") > 0))"
+  ],
+  "explanation": "Column条件のANDは、比較式をそれぞれ括弧で囲み&で結びます。Pythonのand/orでは、ColumnをPythonの真偽値として評価しようとするため使えません。",
+  "reasons": [
+   "PythonのorはColumn predicateの演算子ではない。",
+   "|はORとなり片方だけを満たす行も残す。",
+   "price=100を除外しstock=0を残すため境界が異なる。",
+   "両比較を&で結び境界条件も要件通り。"
+  ]
+ }
+}

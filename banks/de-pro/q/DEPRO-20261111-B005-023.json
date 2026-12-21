@@ -1,0 +1,34 @@
+{
+ "stem": "A data engineering team incrementally ingests semi-structured JSON files from cloud storage. Some records contain missing mandatory values, incompatible data types, corrupt JSON, or unexpected nested fields.\n\nValid records must continue into a Bronze Delta table, while invalid records must be preserved in a separate quarantine table for investigation and reprocessing. A bad record must not terminate the complete ingestion workload or disappear silently.\n\nWhich implementation best satisfies these requirements?",
+ "options": [
+  "A. Use `foreachBatch()`, surround each micro-batch with `try/except`, and send an entire failed batch to quarantine.",
+  "B. Disable fail-fast processing and allow Auto Loader to ignore invalid records while evolving the schema.",
+  "C. Filter out records containing null values and use pipeline audit logs as the only record of rejected data.",
+  "D. Combine Auto Loader with Lakeflow Spark Declarative Pipelines expectations and explicit record-level routing into valid and quarantine tables."
+ ],
+ "stem_ja": "データエンジニアリングチームは、クラウドストレージの半構造化JSONファイルを増分取込みしています。一部のレコードには、必須値の欠落、型の不一致、不正なJSON、想定外のネストしたフィールドがあります。\n\n有効なレコードはBronze Deltaテーブルへ流し、不正レコードは調査・再処理用の隔離テーブルに残す必要があります。1件の不正データで取込み全体を停止したり、黙って捨てたりしてはいけません。\n\n最もよく満たす実装はどれですか。",
+ "options_ja": [
+  "foreachBatch()の各マイクロバッチをtry/exceptで囲み、失敗したバッチ全体を隔離する。",
+  "fail-fast処理を無効化し、スキーマを進化させながらAuto Loaderに不正レコードを無視させる。",
+  "NULLを含むレコードを除外し、拒否データの記録はパイプライン監査ログだけに残す。",
+  "Auto LoaderとLakeflow Spark Declarative Pipelinesの期待値を組み合わせ、レコード単位で有効・隔離テーブルへ明示的に振り分ける。"
+ ],
+ "explanation_ja": "必要なのは「停止せず、捨てず、レコード単位で分ける」仕組みです。Auto Loaderの救済データや不正レコードの扱いを設定し、期待値などで検証した結果から有効系・隔離系へ振り分けます。期待値を設定するだけで全種類の不正JSONが自動隔離されるわけではなく、明示的な保存経路が重要です。",
+ "distractors_ja": [
+  "正常な行までバッチ全体で隔離するため、レコード単位で処理を継続する要件に合いません。",
+  "不正レコードを無視すると、調査・再処理のためのデータ保存要件を満たしません。",
+  "NULL以外の不正を扱えず、ログだけでは元レコードを再処理用に十分保持できません。",
+  "入力の救済・検証と明示的な振分けを組み合わせ、正常処理と不正データ保持を両立できます。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/ldp/expectations",
+ "references": [
+  "https://docs.databricks.com/aws/en/ldp/expectations",
+  "https://docs.databricks.com/aws/en/ldp/expectation-patterns",
+  "https://docs.databricks.com/aws/en/ldp/best-practices",
+  "https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/best-practices",
+  "https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/schema",
+  "https://docs.databricks.com/aws/en/ldp/developer/ldp-python-ref-expectations"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

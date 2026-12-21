@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\ntoken budget",
+ "stem_ja": "「token budget」の意味として最も適切なものを選んでください。",
+ "options": [
+  "トークン量の予算・上限",
+  "一度にモデルが扱える文脈の容量",
+  "トークン量に応じたコスト",
+  "モデルがテキストを分割して処理する単位"
+ ],
+ "options_ja": [
+  "トークン量の予算・上限",
+  "一度にモデルが扱える文脈の容量",
+  "トークン量に応じたコスト",
+  "モデルがテキストを分割して処理する単位"
+ ],
+ "explanation_ja": "token budget ＝ トークン量の予算・上限。\nwindowは扱える範囲、budgetは割当、tokenは計数単位。語数や全実行量と分ける。",
+ "distractors_ja": [
+  "正解。token budget は「トークン量の予算・上限」です。",
+  "これは context window の意味です。token budget は「トークン量の予算・上限」です。",
+  "これは token-cost の意味です。token budget は「トークン量の予算・上限」です。",
+  "これは token の意味です。token budget は「トークン量の予算・上限」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

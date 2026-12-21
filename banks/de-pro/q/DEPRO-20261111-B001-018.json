@@ -1,0 +1,35 @@
+{
+ "stem": "A company must connect Databricks workloads to an external database through a custom JDBC integration. The database has separate login credentials for each organizational team, and corresponding user groups already exist in the Databricks workspace.\n\nThe credentials will be stored in Databricks-backed workspace secret scopes and retrieved through `dbutils.secrets`. Which configuration follows the principle of least privilege?",
+ "options": [
+  "A. Grant each team `MANAGE` on the individual secret keys containing its credentials.",
+  "B. Grant each team `READ` on the individual secret keys containing its credentials.",
+  "C. Create a separate secret scope containing only each team’s required credentials and grant that team `READ` on the scope.",
+  "D. Create a separate secret scope for each team and grant that team `MANAGE` on the scope.",
+  "E. Make every user a workspace administrator so no secret-scope ACLs are required."
+ ],
+ "stem_ja": "企業はカスタムJDBC連携を通じて、Databricksのワークロードを外部データベースへ接続する必要があります。そのデータベースには組織内の各チーム用のログイン認証情報があり、対応するユーザーグループはDatabricksワークスペースに既に存在します。\n\n認証情報をDatabricks-backedのワークスペースシークレットスコープへ保存し、`dbutils.secrets`で取得します。最小権限の原則に従う設定はどれですか。",
+ "options_ja": [
+  "各チームに、そのチームの認証情報を含む個々のシークレットキーへのMANAGE権限を付与する。",
+  "各チームに、そのチームの認証情報を含む個々のシークレットキーへのREAD権限を付与する。",
+  "各チームが必要とする認証情報だけを含む個別のシークレットスコープを作成し、そのチームにスコープへのREAD権限を付与する。",
+  "チームごとに個別のシークレットスコープを作成し、そのチームにスコープへのMANAGE権限を付与する。",
+  "シークレットスコープのACLが不要になるよう、全ユーザーをワークスペース管理者にする。"
+ ],
+ "explanation_ja": "Databricks-backedシークレットのACLは、キー単位ではなくスコープ単位で設定します。スコープを読める人は、その中のシークレットを読めるため、チームごとに必要な認証情報だけを分けて格納します。取得だけならREADで十分で、MANAGEは過剰です。",
+ "distractors_ja": [
+  "この方式のACLは個々のキー単位ではなく、スコープに対して設定します。",
+  "READという権限は適切でも、キー単位の付与という設定対象が誤りです。",
+  "スコープの分離と、必要最小限のREAD権限を組み合わせています。",
+  "MANAGEは権限管理まで許可するため、認証情報の取得には過剰です。",
+  "管理者権限を全員に与える方法は、最小権限の原則に反します。"
+ ],
+ "source_url": "https://docs.databricks.com/api/secrets/v1/secret-acl",
+ "references": [
+  "https://docs.databricks.com/api/secrets/v1/secret-acl",
+  "https://docs.databricks.com/aws/en/security/secrets/",
+  "https://docs.databricks.com/aws/en/security/secrets/example-secret-workflow",
+  "https://docs.databricks.com/aws/en/security/secrets/unity-catalog-secrets"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

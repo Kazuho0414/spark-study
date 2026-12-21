@@ -1,0 +1,34 @@
+{
+ "stem": "Which Python variable stores the list of locations searched when the interpreter attempts to find and import a module?",
+ "options": [
+  "A. `importlib.resource_path`",
+  "B. `sys.path`",
+  "C. `os.path`",
+  "D. `pypi.path`",
+  "E. `pylib.source`"
+ ],
+ "stem_ja": "Pythonインタープリターがモジュールを探してインポートするとき、検索する場所の一覧を保持する変数はどれですか。",
+ "options_ja": [
+  "`importlib.resource_path`",
+  "`sys.path`",
+  "`os.path`",
+  "`pypi.path`",
+  "`pylib.source`"
+ ],
+ "explanation_ja": "`sys.path`は、Pythonがimport対象のモジュールを探す場所のリストです。ファイルパスを操作するos.pathと混同しないようにします。「importの検索順序はsys.path」と覚えれば、モジュールが見つからない場合の確認先も分かります。",
+ "distractors_ja": [
+  "importlib.resource_pathという変数が、通常のモジュール検索一覧を保持するわけではありません。",
+  "Pythonのモジュール検索先を順番に保持するリストです。",
+  "os.pathはパス操作のためのモジュールで、検索先のリストではありません。",
+  "PyPIはパッケージ索引であり、この標準の検索パス変数はありません。",
+  "pylib.sourceという標準のモジュール検索変数はありません。"
+ ],
+ "source_url": "https://docs.python.org/3/library/sys.html#sys.path",
+ "references": [
+  "https://docs.python.org/3/library/sys.html#sys.path",
+  "https://docs.python.org/3/library/os.path.html",
+  "https://docs.python.org/3/library/importlib.resources.html"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

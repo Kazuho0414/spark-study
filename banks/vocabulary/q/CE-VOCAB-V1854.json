@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\ncontext distraction",
+ "stem_ja": "「context distraction」の意味として最も適切なものを選んでください。",
+ "options": [
+  "文脈内の情報や指示が衝突している状態",
+  "無関係な文脈に注意を取られること",
+  "誤った情報が文脈に入り後続の判断を汚すこと",
+  "文脈を短くして容量を減らすこと"
+ ],
+ "options_ja": [
+  "文脈内の情報や指示が衝突している状態",
+  "無関係な文脈に注意を取られること",
+  "誤った情報が文脈に入り後続の判断を汚すこと",
+  "文脈を短くして容量を減らすこと"
+ ],
+ "explanation_ja": "context distraction ＝ 無関係な文脈に注意を取られること。\ncontextは今回渡す文脈、historyは履歴、memoryは選び保存・再取得する記憶。",
+ "distractors_ja": [
+  "これは context clash の意味です。context distraction は「無関係な文脈に注意を取られること」です。",
+  "正解。context distraction は「無関係な文脈に注意を取られること」です。",
+  "これは context poisoning の意味です。context distraction は「無関係な文脈に注意を取られること」です。",
+  "これは context compression の意味です。context distraction は「無関係な文脈に注意を取られること」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

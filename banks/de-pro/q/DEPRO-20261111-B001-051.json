@@ -1,0 +1,39 @@
+{
+ "stem": "The Databricks CLI is installed and authenticated correctly. A data engineer needs to upload a custom Python wheel from the local filesystem to a Unity Catalog volume so that it can be added as a dependent library for a production Lakeflow Job.\n\nWhich Databricks CLI command group should be used?",
+ "options": [
+  "A. `configure`",
+  "B. `fs`",
+  "C. `jobs`",
+  "D. `libraries`",
+  "E. `workspace`"
+ ],
+ "stem_ja": "Databricks CLIは正しくインストール・認証されています。データエンジニアは、カスタムPythonホイールをローカルファイルシステムからUnity Catalogボリュームへアップロードし、本番のLakeflow Jobの依存ライブラリとして追加する必要があります。\n\nどのDatabricks CLIコマンドグループを使いますか。",
+ "options_ja": [
+  "`configure`",
+  "`fs`",
+  "`jobs`",
+  "`libraries`",
+  "`workspace`"
+ ],
+ "explanation_ja": "ファイル自体をローカルからボリュームへコピーする操作は`fs cp`です。ライブラリとしてジョブへ設定する操作と、ホイールファイルを保存先へ転送する操作を分けます。fsは旧DBFSだけでなく、Unity Catalogボリュームへのファイル操作にも使います。",
+ "distractors_ja": [
+  "configureはCLIの認証などの設定であり、ファイル転送ではありません。",
+  "fsグループのcpで、ローカルとボリューム間のファイルをコピーできます。",
+  "jobsはジョブ定義や実行の管理であり、ローカルファイル転送のコマンドではありません。",
+  "ライブラリの導入管理と、その元になるファイルの転送は別です。",
+  "workspaceはワークスペースの資産を扱い、ボリュームへのコピーはfsです。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/dev-tools/cli/configure-commands",
+ "references": [
+  "https://docs.databricks.com/aws/en/dev-tools/cli/configure-commands",
+  "https://docs.databricks.com/aws/en/dev-tools/cli/reference/fs-commands",
+  "https://docs.databricks.com/aws/en/libraries/volume-libraries",
+  "https://docs.databricks.com/aws/en/dev-tools/cli/reference/jobs-commands",
+  "https://docs.databricks.com/aws/en/dev-tools/cli/reference/workspace-commands",
+  "https://docs.databricks.com/aws/en/dbfs/mounts",
+  "https://docs.databricks.com/aws/en/libraries/volume-libraries?utm_source=chatgpt.com",
+  "https://docs.databricks.com/aws/en/libraries/"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

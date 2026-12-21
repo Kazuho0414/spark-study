@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nresponse-length",
+ "stem_ja": "「response-length」の意味として最も適切なものを選んでください。",
+ "options": [
+  "深さ・詳しさ",
+  "制限のない",
+  "責任がある・担当責務",
+  "回答の長さ"
+ ],
+ "options_ja": [
+  "深さ・詳しさ",
+  "制限のない",
+  "責任がある・担当責務",
+  "回答の長さ"
+ ],
+ "explanation_ja": "response-length ＝ 回答の長さ。",
+ "distractors_ja": [
+  "これは depth の意味です。response-length は「回答の長さ」です。",
+  "これは unrestricted の意味です。response-length は「回答の長さ」です。",
+  "これは responsible の意味です。response-length は「回答の長さ」です。",
+  "正解。response-length は「回答の長さ」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

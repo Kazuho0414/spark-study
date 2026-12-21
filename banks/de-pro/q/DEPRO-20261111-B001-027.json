@@ -1,0 +1,37 @@
+{
+ "stem": "A Lakeflow Job contains three notebook tasks:\n\n- \nTask A has no dependencies.\n\n- \nTasks B and C both depend on Task A.\n\n- \nTasks B and C use the default Run if: All succeeded condition.\n\nDuring a scheduled run, Task A fails after beginning execution. What is the resulting behavior?",
+ "options": [
+  "A. The complete job DAG acts as one transaction, so no task can commit changes until every task succeeds.",
+  "B. Tasks B and C run despite Task A’s failure, while all changes made by Task A are automatically rolled back.",
+  "C. The failure rolls back every transaction previously committed during the job run.",
+  "D. Tasks B and C are skipped because their dependency failed; operations successfully committed by Task A before its failure may remain.",
+  "E. Tasks B and C are skipped, and Task A cannot leave any committed changes because the task failed."
+ ],
+ "stem_ja": "Lakeflow Jobに次の3つのノートブックタスクがあります。\n\n- タスクAには依存関係がない。\n- タスクBとCは、いずれもタスクAに依存する。\n- タスクBとCは既定のRun if: All succeeded条件を使用する。\n\nスケジュール実行中、タスクAが開始後に失敗しました。その結果として正しいものはどれですか。",
+ "options_ja": [
+  "ジョブのDAG全体が1つのトランザクションとして動作するため、全タスクが成功するまで、どのタスクも変更をコミットできない。",
+  "タスクAの失敗にかかわらずBとCは実行され、Aによる変更はすべて自動的にロールバックされる。",
+  "失敗により、そのジョブ実行中に過去にコミットしたすべてのトランザクションがロールバックされる。",
+  "依存先が失敗したためBとCはスキップされる。Aが失敗する前に正常にコミットした操作の変更は残る可能性がある。",
+  "BとCはスキップされ、Aも失敗したタスクなので、コミット済みの変更を一切残せない。"
+ ],
+ "explanation_ja": "All succeededでは、依存先Aが失敗するとBとCは実行条件を満たしません。ただしジョブDAG全体が1つのトランザクションになるわけではありません。Aの途中で成功してコミットした書き込みは残り得ます。「タスクの成否」と「個々の書き込みのコミット」を分けて考えます。",
+ "distractors_ja": [
+  "DAGの実行順序は制御しますが、全体を自動的に1トランザクションにはしません。",
+  "既定の依存条件では後続を実行せず、過去のコミットも一括で戻しません。",
+  "ジョブの失敗だけを理由に、それ以前の独立したコミットは取り消されません。",
+  "後続の実行条件と、既にコミットした変更の保持を正しく区別しています。",
+  "タスク終了が失敗でも、途中で完了した独立の書き込みは残る場合があります。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/jobs/control-flow",
+ "references": [
+  "https://docs.databricks.com/aws/en/jobs/control-flow",
+  "https://docs.databricks.com/api/jobs/v2/run",
+  "https://docs.databricks.com/aws/en/lakehouse/acid",
+  "https://docs.databricks.com/aws/en/jobs/repair-job-failures",
+  "https://docs.databricks.com/aws/en/jobs/run-if",
+  "https://docs.databricks.com/aws/en/transactions/"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

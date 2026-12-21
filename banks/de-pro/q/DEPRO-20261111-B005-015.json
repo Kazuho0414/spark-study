@@ -1,0 +1,33 @@
+{
+ "stem": "A data engineer uses Auto Loader to incrementally ingest JSON files from cloud object storage. File sizes vary significantly, and an occasional large arrival can produce an oversized micro-batch.\n\nThe team wants Auto Loader to process approximately 1 GB per micro-batch based on incoming data volume rather than file count.\n\nWhich configuration should be used?",
+ "options": [
+  "A. Set `cloudFiles.maxBytesPerTrigger` to `1g`.",
+  "B. Set `cloudFiles.maxSizePerTrigger` to `1g`.",
+  "C. Estimate the average file size and configure `cloudFiles.maxFilesPerTrigger` to approximate 1 GB.",
+  "D. Set `cloudFiles.maxPartitionBytes` to `1g`."
+ ],
+ "stem_ja": "データエンジニアは、Auto LoaderでクラウドオブジェクトストレージのJSONファイルを増分取込みしています。ファイルサイズの差が大きく、ときどき大きなファイルが届くことでマイクロバッチが過大になります。\n\nファイル数ではなく入力データ量を基準に、マイクロバッチあたり約1GBを処理したいと考えています。\n\n設定すべき項目はどれですか。",
+ "options_ja": [
+  "cloudFiles.maxBytesPerTriggerを1gにする。",
+  "cloudFiles.maxSizePerTriggerを1gにする。",
+  "平均ファイルサイズから推定し、cloudFiles.maxFilesPerTriggerで約1GBになるようにする。",
+  "cloudFiles.maxPartitionBytesを1gにする。"
+ ],
+ "explanation_ja": "1回のトリガーで読む量をバイト数で調整する設定はcloudFiles.maxBytesPerTriggerです。これはソフトリミットなので、大きなファイルを含むバッチでは指定量を超えることがあります。ファイルのサイズ差が大きい設問では、ファイル数を指定するmaxFilesPerTriggerより、データ量を直接指定する設定を選びます。",
+ "distractors_ja": [
+  "バイト量を基準に読取り量を調整する正しいオプションです。ただし厳密な上限ではありません。",
+  "この名前はAuto Loaderの対応する設定項目ではありません。Bytesという名称を覚えます。",
+  "サイズ差が大きい場合、ファイル数ではバッチのデータ量を安定して調整できません。",
+  "提示された名前ではAuto Loaderのトリガー単位の入力量を制御できません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/structured-streaming/batch-size",
+ "references": [
+  "https://docs.databricks.com/aws/en/structured-streaming/batch-size",
+  "https://docs.databricks.com/aws/en/spark/api-options",
+  "https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/production",
+  "https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/options",
+  "https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

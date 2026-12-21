@@ -1,0 +1,46 @@
+{
+ "stem": "An application uses dynamic allocation with an external shuffle service. An executor has finished writing shuffle map-output files and is later removed while other tasks may still need those files. What is the key architectural purpose of the external shuffle service in this situation?",
+ "options": [
+  "It makes all cached Python objects permanently available after the application ends.",
+  "It can continue serving the executor shuffle files independently of that executor process.",
+  "It replaces the driver and schedules every downstream task.",
+  "It copies every output record into the metastore before the executor exits."
+ ],
+ "stem_ja": "An application uses dynamic allocation with an external shuffle service. An executor has finished writing shuffle map-output files and is later removed while other tasks may still need those files. What is the key architectural purpose of the external shuffle service in this situation?",
+ "options_ja": [
+  "It makes all cached Python objects permanently available after the application ends.",
+  "It can continue serving the executor shuffle files independently of that executor process.",
+  "It replaces the driver and schedules every downstream task.",
+  "It copies every output record into the metastore before the executor exits."
+ ],
+ "explanation_ja": "external shuffle serviceはexecutorの寿命と独立したprocessでshuffle fileを提供する。通常の任意のcacheやapplication全体を永続化する機能ではない。",
+ "distractors_ja": [
+  "全てのPython objectやapplication終了後cacheを永久保持するものではない。",
+  "正答。executor削除後もshuffle fileをserveできる構成にする。",
+  "task schedulingはdriverの役割。",
+  "metastoreへ全レコードを保存する方式ではない。"
+ ],
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/job-scheduling.html#graceful-decommission-of-executors"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/job-scheduling.html#graceful-decommission-of-executors",
+ "validation": "公式文書と選択肢の整合性を確認。実行未検証。",
+ "revision": null,
+ "images": [],
+ "feedback_ja": {
+  "stem": "アプリケーションは、外部シャッフルサービスと動的割り当てを使用しています。あるExecutorがシャッフルのmap出力ファイルを書き終え、そのファイルが他のタスクでまだ必要になる可能性がある時点で削除されました。この状況での外部シャッフルサービスの、構成上の主な目的は何ですか？",
+  "options": [
+   "アプリケーション終了後も、キャッシュされたすべてのPythonオブジェクトを永久に利用可能にする。",
+   "そのExecutorのプロセスとは独立して、Executorが作成したシャッフルファイルの提供を続けられるようにする。",
+   "Driverを置き換え、すべての後続タスクをスケジュールする。",
+   "Executorが終了する前に、すべての出力レコードをメタストアにコピーする。"
+  ],
+  "explanation": "外部シャッフルサービスは、エグゼキューターと独立してシャッフルファイルを提供します。エグゼキューターの削除後にも、後続のタスクが必要な出力を読めるようにします。",
+  "reasons": [
+   "全てのPython objectやアプリケーション終了後cacheを永久保持するものではない。",
+   "エグゼキューター削除後もshuffle fileをserveできる構成にする。",
+   "タスク schedulingはドライバーの役割。",
+   "metastoreへ全レコードを保存する方式ではない。"
+  ]
+ }
+}

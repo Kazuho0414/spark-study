@@ -1,0 +1,30 @@
+{
+ "stem": "A software company's HR-policy agent retrieves the top 10 chunks from a Databricks AI Search index for each question.\n\nThe handbook is stored in four regional folders, so a trace shows 7 of the 10 chunks are near-identical copies of one passage, about 9k of the 12k tokens in context. Employees report that answers miss the one chunk holding the exception they asked about.\n\nWhich change most likely improves the agent's focus?",
+ "options": [
+  "Raise the number of retrieved chunks from 10 to 20 so that the chunk holding the exception has more chances to appear.",
+  "Add a reranking step that orders the 10 chunks by relevance before they are injected into the agent's context.",
+  "Drop near-duplicate chunks from the retrieved set before injection, so the context holds distinct passages.",
+  "Summarize the 10 chunks into one short paragraph before injection so the passage takes fewer tokens in context."
+ ],
+ "source_explanation": "The attention budget is spent on what is in context, and here most of it goes to seven copies of the same passage, so the chunk with the exception gets little weight.\n\nPruning the context, removing information the task does not need before it reaches the model, is the direct fix; cleaning the duplicate copies out of the source folders stops them coming back.\n\nIn practice: check the retrieved set in the trace for repeats before you raise top-k or add more steps.\n\nResources:\n• [Drew Breunig — How to Fix Your Context](https://www.dbreunig.com/2025/06/26/how-to-fix-your-context.html)\n• [Anthropic Engineering — Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
+ ],
+ "stem_ja": "ソフトウェア企業の人事規定エージェントは、質問ごとにDatabricks AI Searchインデックスから上位10チャンクを取得します。\n\nハンドブックが4つの地域別フォルダーに保存されているため、トレースでは10件中7件がほぼ同じ文章のコピーで、入力の12,000トークン中約9,000トークンを占めています。従業員は、質問した例外を説明する1件のチャンクが回答で見落とされると報告しています。\n\nエージェントの注意を改善する可能性が最も高い変更はどれですか？",
+ "options_ja": [
+  "例外を含むチャンクが現れる機会を増やすため、検索件数を10から20へ増やす。",
+  "入力へ挿入する前に10件を関連度順に並べる、再ランキングを追加する。",
+  "取得結果からほぼ重複するチャンクを挿入前に削除し、異なる文章を入力に残す。",
+  "10件を1つの短い段落へ要約してから挿入し、文章の入力トークンを減らす。"
+ ],
+ "explanation_ja": "関連する情報がすでにあっても、同じ文章が何度も入ると注意を圧迫します。まず重複を除き、異なる根拠を読みやすく残します。「件数を増やす前に、中身の重複を確認」がポイントです。単なる並べ替えでは複製が残り、全体の要約では質問に必要な例外まで落ちるおそれがあります。",
+ "distractors_ja": [
+  "重複した結果がさらに増え、入力を圧迫する可能性があります。",
+  "順序は変わっても、7つの類似コピーが残ります。",
+  "正解です。根拠の多様性を保ち、不要な複製だけを取り除けます。",
+  "重要な例外を要約で失う可能性があり、重複除去より間接的です。"
+ ],
+ "validation": "提供されたMock Exam 1 問17。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

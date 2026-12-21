@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nmetadata",
+ "stem_ja": "「metadata」の意味として最も適切なものを選んでください。",
+ "options": [
+  "コンテキスト・判断に渡す文脈情報",
+  "履歴・過去の",
+  "記憶・メモリー",
+  "メタデータ・データの意味や属性情報"
+ ],
+ "options_ja": [
+  "コンテキスト・判断に渡す文脈情報",
+  "履歴・過去の",
+  "記憶・メモリー",
+  "メタデータ・データの意味や属性情報"
+ ],
+ "explanation_ja": "metadata ＝ メタデータ・データの意味や属性情報。\nschemaは構造仕様、metadataは意味・属性情報、contentは実際の内容。",
+ "distractors_ja": [
+  "これは context の意味です。metadata は「メタデータ・データの意味や属性情報」です。",
+  "これは history の意味です。metadata は「メタデータ・データの意味や属性情報」です。",
+  "これは memory の意味です。metadata は「メタデータ・データの意味や属性情報」です。",
+  "正解。metadata は「メタデータ・データの意味や属性情報」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

@@ -1,0 +1,33 @@
+{
+ "stem": "An energy utility's coordinating agent spends a long session with a grid planner before dispatching sub-agents to model substation upgrades.\n\nThe sub-agents return plans that use a transformer vendor the planner rejected in turn 4 and that ignore the planner's limit of two planned outages per quarter.\n\nEach sub-agent received only a one-line task message. The coordinator's trace holds 40 turns, including 80,000 tokens of raw load-flow output and two upgrade options the coordinator explored and abandoned. Sub-agent window sizes must stay as they are.\n\nWhich TWO items from the coordinator's trace should be distilled into each dispatch brief? Select TWO.",
+ "options": [
+  "The raw load-flow outputs from the coordinator's analysis, so each sub-agent can check the network figures behind the plan.",
+  "The planner's decision to reject the transformer vendor, with its reason, so sub-agents do not reopen a settled choice.",
+  "The two abandoned upgrade options and their reasoning, so each sub-agent can see which paths the coordinator already explored.",
+  "The planner's limit of two planned outages per quarter, stated as a hard constraint that every plan must meet.",
+  "The coordinator's full list of registered tools and their schemas, so each sub-agent can call any tool the coordinator used."
+ ],
+ "source_explanation": "The fix for task-message-only dispatch is not to forward the whole trace, but to pass the parts of it that change what the sub-agent should do: decisions already made with the user and constraints the result must meet. Both failures in the plans map to exactly those two items.\n\nRaw tool output, abandoned options and tool catalogs are large and either recoverable on demand or irrelevant, so they would grow each input without fixing anything.\n\nIn practice: build each brief from settled decisions, hard constraints, the objective and the output format, and leave bulky data behind a tool.\n\nResources:\n• [Anthropic Engineering — How we built our multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system)\n• [Drew Breunig — How to Fix Your Context](https://www.dbreunig.com/2025/06/26/how-to-fix-your-context.html)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://www.anthropic.com/engineering/multi-agent-research-system"
+ ],
+ "stem_ja": "電力会社の調整エージェントは、送電網の計画担当者と長時間のセッションで作業した後、変電所の改修をモデル化するサブエージェントを派遣します。\n\n返ってきた案は、担当者がターン4で却下した変圧器ベンダーを使い、計画停電は四半期あたり2回までという担当者の制限も無視しています。\n\n各サブエージェントが受け取ったのは1行のタスクメッセージだけでした。コーディネーターのトレースは40ターンあり、80,000トークンの潮流計算の生出力と、探索後に放棄した2つの改修案を含みます。サブエージェントのウィンドウサイズは変更できません。\n\nコーディネーターのトレースから、各派遣時の指示に抽出して含めるべき2つはどれですか。2つ選択してください。",
+ "options_ja": [
+  "各サブエージェントが計画の根拠となる系統の数値を確認できるように、コーディネーターの分析から潮流計算の生出力を含めます。",
+  "確定済みの選択を再検討しないように、変圧器ベンダーを却下した担当者の判断と、その理由を含めます。",
+  "コーディネーターがすでに探索した経路を分かるように、放棄した2つの改修案とその推論を含めます。",
+  "すべての計画が満たす必須制約として、計画停電は四半期あたり2回までという担当者の制限を明記します。",
+  "コーディネーターが使った任意のツールを呼べるように、登録ツールとスキーマの完全な一覧を含めます。"
+ ],
+ "explanation_ja": "サブエージェントが知らない確定事項と必須制約が、2つの失敗にそれぞれ対応しています。派遣文には目的に加え、合意済みの判断・却下理由・守るべき条件を短く抽出します。巨大なトレースを丸ごと転送せず、必要な生データはツールで取得できるようにすることで、限られた入力を有効に使えます。",
+ "distractors_ja": [
+  "8万トークンの生出力を全員に渡す必要はありません。今回の2つの誤りを直接防ぐ情報でもありません。",
+  "ユーザーと確定した除外判断と理由を渡し、却下済みのベンダーを再採用しないようにします。",
+  "放棄案が有用な場合はありますが、この設問の2つの失敗を直接直す優先情報は判断と停電制約です。",
+  "明示されなければ守れない必須条件です。すべての案へ適用することも伝えます。",
+  "全ツールの一覧は入力を増やします。担当作業に必要なツールだけを与えれば十分です。"
+ ],
+ "validation": "提供されたMock Exam 3 問41。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

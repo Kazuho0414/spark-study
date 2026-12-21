@@ -1,0 +1,31 @@
+{
+ "stem": "A Structured Streaming pipeline must calculate average temperature and humidity for each device using non-overlapping five-minute event-time windows. It must tolerate events arriving up to 10 minutes late.\n\nWhich method correctly completes the pipeline before `groupBy()`?",
+ "options": [
+  "A. `withWatermark(\"event_time\", \"10 minutes\")`",
+  "B. `awaitArrival(\"event_time\", \"10 minutes\")`",
+  "C. `await(\"event_time + '10 minutes'\")`",
+  "D. `slidingWindow(\"event_time\", \"10 minutes\")`"
+ ],
+ "stem_ja": "構造化ストリーミングのパイプラインで、イベント時刻の重ならない5分窓ごとに、デバイス別の平均温度と湿度を計算する必要があります。10分まで遅れて届くイベントに対応する必要があります。\n\ngroupBy()の前にパイプラインへ入れる、正しいメソッドはどれですか。",
+ "options_ja": [
+  "`withWatermark(\"event_time\", \"10 minutes\")`",
+  "`awaitArrival(\"event_time\", \"10 minutes\")`",
+  "`await(\"event_time + '10 minutes'\")`",
+  "`slidingWindow(\"event_time\", \"10 minutes\")`"
+ ],
+ "explanation_ja": "遅延許容を表す設定はwithWatermarkです。event_timeに10分の遅延を指定し、別途windowで5分の集計窓を作ります。10分は全行を待たせる処理時間ではなく、観測したイベント時刻の進行に対する遅延幅です。「5分は集計、10分は遅延許容」と分けます。",
+ "distractors_ja": [
+  "対象のイベント時刻列と遅延許容幅を指定する正しいメソッドです。",
+  "この用途の構造化ストリーミングAPIではありません。",
+  "awaitでイベント時刻の遅延許容を設定する構文ではありません。",
+  "5分窓と10分の遅延許容を混同しています。この形のAPIも適切ではありません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/structured-streaming/watermarks",
+ "references": [
+  "https://docs.databricks.com/aws/en/structured-streaming/watermarks",
+  "https://docs.databricks.com/aws/en/pyspark/reference/classes/dataframe/withWatermark",
+  "https://spark.apache.org/docs/3.5.8/structured-streaming-programming-guide.html"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

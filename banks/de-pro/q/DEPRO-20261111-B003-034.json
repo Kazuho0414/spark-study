@@ -1,0 +1,32 @@
+{
+ "stem": "A production Structured Streaming workload frequently executes empty micro-batches, generating excessive cloud-storage API charges. The default trigger is being used, and available records must be processed within ten minutes.\n\nWhich adjustment best reduces storage API costs while preserving the existing continuously running streaming architecture?",
+ "options": [
+  "A. Set the trigger interval to three seconds because the default trigger processes batches that are too large.",
+  "B. Replace continuous execution with a scheduled `AvailableNow` job that starts exactly every ten minutes.",
+  "C. Set a processing-time trigger close to—but safely below—ten minutes so Spark checks the source less frequently.",
+  "D. Set the trigger interval to 500 milliseconds so the source is not queried too frequently."
+ ],
+ "stem_ja": "本番の構造化ストリーミングが空のマイクロバッチを頻繁に実行し、クラウドストレージAPIの費用が過大になっています。既定のトリガーを使用しており、利用可能なレコードは10分以内に処理する必要があります。\n\n既存の継続実行型ストリーミング構成を維持しながら、ストレージAPI費用を最もよく減らす変更はどれですか。",
+ "options_ja": [
+  "既定トリガーではバッチが大きすぎるため、トリガー間隔を3秒にする。",
+  "継続実行をやめ、ちょうど10分ごとに開始するAvailableNowジョブへ置き換える。",
+  "処理時間トリガーを10分に近いが安全に短い間隔にし、Sparkがソースを確認する頻度を減らす。",
+  "ソースを頻繁に問い合わせないよう、トリガー間隔を500ミリ秒にする。"
+ ],
+ "explanation_ja": "既定では新データをできるだけ早く確認するため、空バッチでもストレージへの確認が多くなり得ます。許容遅延に余裕があるならprocessingTimeの間隔を延ばします。ただし待機に加えて処理時間もかかるので、10分ちょうどではなく安全な余裕を残します。AvailableNowへの変更は、継続実行型を保つという条件から外れます。",
+ "distractors_ja": [
+  "3秒は10分の許容幅を生かせず、既定でバッチが大きすぎるという原因説明も適切ではありません。",
+  "費用削減に使える方式ですが、継続実行という指定を変更し、開始・処理時間も含む10分以内を保証しません。",
+  "確認頻度を落としつつ、処理時間を含めて10分以内に収める余裕を残せます。",
+  "500ミリ秒は非常に短い間隔で、不要なソース確認を十分に減らす設定ではありません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/structured-streaming/triggers",
+ "references": [
+  "https://docs.databricks.com/aws/en/structured-streaming/triggers",
+  "https://docs.databricks.com/aws/en/pyspark/reference/classes/datastreamwriter/trigger",
+  "https://docs.databricks.com/aws/en/structured-streaming/batch-size",
+  "https://docs.databricks.com/aws/en/compute/cluster-config-best-practices"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

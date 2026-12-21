@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\ncosine-based",
+ "stem_ja": "「cosine-based」の意味として最も適切なものを選んでください。",
+ "options": [
+  "埋め込む・埋め込みベクトル",
+  "埋め込みベクトルに基づく",
+  "コサイン類似度に基づく",
+  "検索・取得して渡したコンテキスト"
+ ],
+ "options_ja": [
+  "埋め込む・埋め込みベクトル",
+  "埋め込みベクトルに基づく",
+  "コサイン類似度に基づく",
+  "検索・取得して渡したコンテキスト"
+ ],
+ "explanation_ja": "cosine-based ＝ コサイン類似度に基づく。",
+ "distractors_ja": [
+  "これは embed の意味です。cosine-based は「コサイン類似度に基づく」です。",
+  "これは embedding-based の意味です。cosine-based は「コサイン類似度に基づく」です。",
+  "正解。cosine-based は「コサイン類似度に基づく」です。",
+  "これは retrieved-context の意味です。cosine-based は「コサイン類似度に基づく」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

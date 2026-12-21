@@ -1,0 +1,35 @@
+{
+ "stem": "A hospital network's revenue-cycle team tests a Genie Agent (formerly Genie space) built on two Unity Catalog tables, claims and claim_lines. Neither table has a description.\n\nTwo failures repeat in the benchmark run:\n\n```\nQ: How many claims were denied in June?\nSQL: SELECT COUNT(*) FROM claim_lines WHERE denial_flag = 'Y' ...\nResult: 18,420   (finance report: 6,115)\n\nQ: Which payers have the most pending claims?\nSQL: ... WHERE legacy_status = 'PENDING' ...\nResult: 0 rows\n```\n\nThe claim_lines table holds one row per billed line item, while claims holds one row per claim. The legacy_status column has been left NULL since a migration, and the live status is in claim_status. Both tables are shared with other teams, so no columns can be dropped or renamed.\n\nWhich TWO changes most directly fix these failures? Select TWO.",
+ "options": [
+  "Add Unity Catalog table comments stating each table's grain, one row per claim in claims and one row per billed line in claim_lines.",
+  "Turn on entity matching for legacy_status and claim_status, so Genie maps words like pending to the exact values in each column.",
+  "Add common questions about denied and pending claims to the Genie Agent, so analysts see phrasings that Genie is expected to answer.",
+  "Hide the legacy_status column in the Genie Agent, so Genie no longer sees it in context while the column stays in the table.",
+  "Add synonyms such as denied claim and claim count to the claim_id column in the Genie Agent, so Genie links those words to the key."
+ ],
+ "source_explanation": "The two failures come from two different metadata gaps.\n\nWithout table descriptions, Genie cannot tell that claim_lines holds line items, so it counts lines instead of claims; a Unity Catalog comment that states each table's grain fixes that for every consumer.\n\nThe second failure is a confusing column: legacy_status looks like the status field but is empty, and hiding it removes it from Genie's context without dropping it from the shared table.\n\nIn practice: state the grain in every table description and hide columns that are stale or easy to confuse.\n\nResources:\n• [Databricks Docs — Tune Genie Agent quality](https://docs.databricks.com/aws/en/genie-agents/tune-quality)\n• [Databricks Docs — Genie Agents concepts](https://docs.databricks.com/aws/en/genie-agents/concepts)\n• [Databricks Docs — Curate an effective Genie Agent](https://docs.databricks.com/aws/en/genie-agents/best-practices)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://docs.databricks.com/aws/en/genie-agents/tune-quality",
+  "https://docs.databricks.com/aws/en/genie-agents/concepts",
+  "https://docs.databricks.com/aws/en/genie-agents/best-practices"
+ ],
+ "stem_ja": "ある病院ネットワークの収益サイクル担当チームは、Unity Catalogの claims と claim_lines という二つのテーブルを使うGenie Agent（旧称Genie space）をテストしている。両テーブルとも説明がない。\n\nベンチマークでは次の二つの失敗が繰り返される。\n\n```\n質問：6月に却下された請求は何件か？\nSQL: SELECT COUNT(*) FROM claim_lines WHERE denial_flag = 'Y' ...\n結果：18,420（財務レポート：6,115）\n\n質問：保留中の請求が最も多い支払者はどれか？\nSQL: ... WHERE legacy_status = 'PENDING' ...\n結果：0行\n```\n\nclaim_lines は請求明細1件につき1行、claims は請求1件につき1行を持つ。legacy_status は移行後ずっとNULLで、現在の状態は claim_status にある。両表はほかのチームと共有しているため、列を削除したり名前を変えたりできない。\n\nこれらの失敗を最も直接直す変更はどれか？二つ選べ。",
+ "options_ja": [
+  "Unity Catalogのテーブルコメントに、claimsは請求1件1行、claim_linesは請求明細1件1行という、それぞれの粒度を明記する。",
+  "legacy_status と claim_status でエンティティマッチングを有効にし、「保留」などの語を各列の正確な値へ対応付ける。",
+  "却下・保留中の請求についてよくある質問をGenie Agentへ追加し、回答すべき質問の言い回しをアナリストに示す。",
+  "Genie Agent内で legacy_status 列を非表示にし、テーブル内には残したままGenieのコンテキストから見えなくする。",
+  "Genie Agentの claim_id 列に「却下された請求」「請求件数」などの同義語を追加し、その語をキーへ結び付ける。"
+ ],
+ "explanation_ja": "一つ目は請求と明細の粒度を取り違え、二つ目は廃止された空の列を使っている。表コメントで一行の意味を伝え、Genieだけでlegacy_statusを隠せば、共有表を変更せずに誤用を減らせる。値の言い換えや質問例を増やす前に、数える単位と使用可能な列を正しく見せることが重要。",
+ "distractors_ja": [
+  "正解。一行の単位を明示すれば、請求件数と明細件数の混同を防ぎやすい。",
+  "NULLの旧列に値のマッチングを加えても、現在の状態は取得できない。",
+  "質問の見本だけでは粒度の違いと廃止列の問題を直接修正できない。",
+  "正解。ほかの利用者向けに列を残しつつ、Genieによる誤使用を防ぐ。",
+  "同義語は語の対応を補助するが、誤った表の粒度や廃止列を解決しない。"
+ ],
+ "validation": "提供されたMock Exam 4 問33。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

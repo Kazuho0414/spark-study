@@ -1,0 +1,30 @@
+{
+ "stem": "A support agent resolves user intent with one LLM prompt before retrieval. The team splits it into separate intent classification, entity extraction and query rewriting calls, still before retrieval.\n\nWhat trade-off should they expect?",
+ "options": [
+  "Lower latency per request, at the cost of less precise retrieval queries",
+  "Fewer tokens per request, since each call reads a shorter prompt overall",
+  "Finer control and often better results, at the cost of more latency",
+  "No retriever changes needed, since the rewritten query fixes intent alone"
+ ],
+ "source_explanation": "Query understanding can run as one well-crafted prompt or as a chain of smaller calls, such as classifying intent, extracting entities and then rewriting the query. Splitting it gives each step a narrower job, which Databricks notes can lead to better results and more control, but every extra call adds latency before retrieval can start.\n\nIn practice: start with one prompt and split it only where traces show a specific step, such as entity extraction, getting it wrong.\n\nResources:\n• [Databricks Docs — Improve RAG chain quality](https://docs.databricks.com/aws/en/agents/tutorials/ai-cookbook/quality-rag-chain)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://docs.databricks.com/aws/en/agents/tutorials/ai-cookbook/quality-rag-chain"
+ ],
+ "stem_ja": "カスタマーサポートのエージェントは、検索前に1回のLLM呼び出しでプロンプトを処理していました。チームはこれを、検索前に順番に実行する、意図分類、エンティティ抽出、クエリ書き換えの3つの処理へ分割しました。\n\nこの変更で予想されるトレードオフはどれですか。",
+ "options_ja": [
+  "各処理の範囲が狭まるため遅延は低下しますが、検索の精度は低下します。",
+  "各プロンプトが短くなるため、全体のトークン使用量は必ず減少します。",
+  "各段階を細かく制御しやすくなり、結果が改善することがありますが、通常は遅延が増加します。",
+  "意図分類の問題はクエリ書き換えだけで解決されるため、検索器の変更は不要になります。"
+ ],
+ "explanation_ja": "処理を分割すると、意図分類や抽出の出力を検証し、段階別に改善しやすくなります。一方、検索前の逐次的なモデル呼び出しが増えるため、待ち時間や総トークン数は増える可能性があります。分割による品質向上は実測し、応答時間の制約と釣り合うか判断します。",
+ "distractors_ja": [
+  "個々の処理が短くても、逐次呼び出しの往復が追加されるため、全体の遅延が下がるとは限りません。",
+  "複数回の指示や中間出力も加わります。短いプロンプトに分けたことだけでは総量の削減を保証できません。",
+  "段階別の制御と検証がしやすくなる代わりに、追加の呼び出し時間を負担します。",
+  "クエリ書き換えは意図分類や検索構成の問題をすべて解決するものではありません。"
+ ],
+ "validation": "提供されたMock Exam 3 問9。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

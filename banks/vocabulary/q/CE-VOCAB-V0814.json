@@ -1,0 +1,26 @@
+{
+ "stem": "この語彙は何か？\ninsufficient",
+ "stem_ja": "「insufficient」の意味として最も適切なものを選んでください。",
+ "options": [
+  "不要な",
+  "利用できない・使用不可の",
+  "誤った・誤って",
+  "不十分な"
+ ],
+ "options_ja": [
+  "不要な",
+  "利用できない・使用不可の",
+  "誤った・誤って",
+  "不十分な"
+ ],
+ "explanation_ja": "insufficient ＝ 不十分な。\n否定・限定・例外・必須条件を読み落とすと選択の向きが逆になる。",
+ "distractors_ja": [
+  "これは unnecessary の意味です。insufficient は「不十分な」です。",
+  "これは unavailable の意味です。insufficient は「不十分な」です。",
+  "これは incorrect の意味です。insufficient は「不十分な」です。",
+  "正解。insufficient は「不十分な」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "retired": true
+}

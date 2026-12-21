@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\ncatalog",
+ "stem_ja": "「catalog」の意味として最も適切なものを選んでください。",
+ "options": [
+  "保管用に退避する・アーカイブ",
+  "キャッシュ・取得済みデータを一時保持する",
+  "カタログ・管理対象の登録簿",
+  "チェックポイント・再開用の状態保存点"
+ ],
+ "options_ja": [
+  "保管用に退避する・アーカイブ",
+  "キャッシュ・取得済みデータを一時保持する",
+  "カタログ・管理対象の登録簿",
+  "チェックポイント・再開用の状態保存点"
+ ],
+ "explanation_ja": "catalog ＝ カタログ・管理対象の登録簿。\nsourceは情報源、document/corpusは文書、indexは検索用構造。",
+ "distractors_ja": [
+  "これは archive の意味です。catalog は「カタログ・管理対象の登録簿」です。",
+  "これは cache の意味です。catalog は「カタログ・管理対象の登録簿」です。",
+  "正解。catalog は「カタログ・管理対象の登録簿」です。",
+  "これは checkpoint の意味です。catalog は「カタログ・管理対象の登録簿」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

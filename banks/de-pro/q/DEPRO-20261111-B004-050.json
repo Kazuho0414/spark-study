@@ -1,0 +1,32 @@
+{
+ "stem": "A batch inference process produces a DataFrame named `preds` containing customer predictions and the current processing date. Predictions run no more than once daily and must be retained in a Delta table for comparisons across multiple days.\n\nWhich write operation satisfies these requirements with the least unnecessary compute overhead?",
+ "options": [
+  "A. `preds.write.mode(\"append\").saveAsTable(\"churn_preds\")`",
+  "B. `preds.write.format(\"delta\").save(\"/preds/churn_preds\")`",
+  "C.\n\n```\npreds.writeStream \\\n    .outputMode(\"append\") \\\n    .option(\"checkpointPath\", \"/_checkpoints/churn_preds\") \\\n    .table(\"churn_preds\")\n```",
+  "D.\n\n```\npreds.write \\\n    .format(\"delta\") \\\n    .mode(\"overwrite\") \\\n    .saveAsTable(\"churn_preds\")\n```"
+ ],
+ "stem_ja": "バッチ推論が、顧客予測と現在の処理日を持つpredsというDataFrameを作ります。予測は多くても1日1回で、複数日の比較用にDeltaテーブルへ残す必要があります。\n\n不要なコンピュート負荷を最小にして要件を満たす書込みはどれですか。",
+ "options_ja": [
+  "`preds.write.mode(\"append\").saveAsTable(\"churn_preds\")`",
+  "`preds.write.format(\"delta\").save(\"/preds/churn_preds\")`",
+  "```\npreds.writeStream \\\n    .outputMode(\"append\") \\\n    .option(\"checkpointPath\", \"/_checkpoints/churn_preds\") \\\n    .table(\"churn_preds\")\n```",
+  "```\npreds.write \\\n    .format(\"delta\") \\\n    .mode(\"overwrite\") \\\n    .saveAsTable(\"churn_preds\")\n```"
+ ],
+ "explanation_ja": "日次のバッチ結果をappendで既存テーブルへ加えれば、過去の予測を残せます。overwriteは過去日を消し、writeStreamはバッチDataFrameへ使えません。Databricksの既定のテーブル形式がDeltaである前提でsaveAsTableを選びます。",
+ "distractors_ja": [
+  "日次結果を過去分へ追記し、登録済みテーブルとして比較できるため適切です。",
+  "既定では既存パスがあれば失敗し、過去日へ継続追記する指定もありません。",
+  "バッチDataFrameにwriteStreamは使えず、checkpointPathも正しいcheckpointLocationとは異なります。",
+  "上書きでは以前の予測を失い、複数日を比較する要件を満たしません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/delta/tutorial",
+ "references": [
+  "https://docs.databricks.com/aws/en/delta/tutorial",
+  "https://docs.databricks.com/aws/en/pyspark/reference/classes/dataframewriter",
+  "https://docs.databricks.com/aws/en/getting-started/dataframes",
+  "https://docs.databricks.com/aws/en/structured-streaming/delta-lake"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

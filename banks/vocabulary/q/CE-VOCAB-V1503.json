@@ -1,0 +1,26 @@
+{
+ "stem": "この語彙は何か？\nvolatility",
+ "stem_ja": "「volatility」の意味として最も適切なものを選んでください。",
+ "options": [
+  "ほとんど変更されない",
+  "変わりやすさ・更新頻度の高さ",
+  "構成・アーキテクチャ",
+  "古くなった・最新ではない・陳腐化"
+ ],
+ "options_ja": [
+  "ほとんど変更されない",
+  "変わりやすさ・更新頻度の高さ",
+  "構成・アーキテクチャ",
+  "古くなった・最新ではない・陳腐化"
+ ],
+ "explanation_ja": "volatility ＝ 変わりやすさ・更新頻度の高さ。\n情報の時点・更新頻度・保持期間が要件に合うか確認する。",
+ "distractors_ja": [
+  "これは rarely-changing の意味です。volatility は「変わりやすさ・更新頻度の高さ」です。",
+  "正解。volatility は「変わりやすさ・更新頻度の高さ」です。",
+  "これは architecture の意味です。volatility は「変わりやすさ・更新頻度の高さ」です。",
+  "これは stale の意味です。volatility は「変わりやすさ・更新頻度の高さ」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "retired": true
+}

@@ -1,0 +1,38 @@
+{
+ "stem": "A data engineering team processes customer “right to be forgotten” requests by deleting customer records from Delta Lake tables. All tables use the default data-retention settings.\n\nThe deletion job runs every Sunday at 1:00 a.m. and finishes within one hour. A separate maintenance job runs `VACUUM` on every Delta table each Monday at 3:00 a.m.\n\nAssume that:\n\n- \nAll deletion logic is correctly propagated through the lakehouse.\n\n- \nAny required `REORG TABLE ... APPLY (PURGE)` operation for tables using deletion vectors is completed.\n\n- \nNo additional `VACUUM` operation runs through predictive optimization.\n\nThe compliance officer is concerned that Delta Lake time travel might allow deleted records to remain accessible.\n\nWhich statement correctly addresses this concern?",
+ "options": [
+  "A. Because `VACUUM` permanently deletes files containing deleted records, the records remain recoverable for only about 24 hours.",
+  "B. Because the default data-retention threshold is 24 hours, the next Monday `VACUUM` permanently removes the files.",
+  "C. Because Delta Lake time travel provides unlimited table history, administrators can always recover deleted records.",
+  "D. Because Delta Lake `DELETE` operations provide ACID guarantees, the underlying data is physically removed immediately when the deletion transaction completes.",
+  "E. Because the default deleted-file retention threshold is seven days, the first Monday `VACUUM` cannot remove the files. They become eligible for physical removal by the `VACUUM` job running approximately eight days after the Sunday deletion."
+ ],
+ "stem_ja": "データエンジニアリングチームが、顧客の「忘れられる権利」の要求に応じ、Delta Lakeテーブルから顧客レコードを削除しています。全テーブルは既定のデータ保持設定です。\n\n削除ジョブは毎週日曜日の午前1時に開始し、1時間以内に完了します。別の保守ジョブが、毎週月曜日の午前3時に、すべてのDeltaテーブルへVACUUMを実行します。\n\n次を前提とします。\n\n- 削除ロジックはLakehouse全体へ正しく反映されている。\n- 削除ベクトルを使うテーブルで必要なREORG TABLE ... APPLY (PURGE)も完了している。\n- 予測的最適化による追加のVACUUMは実行されない。\n\nコンプライアンス担当者は、タイムトラベルで削除済みレコードを読める可能性を心配しています。この懸念を正しく説明するものはどれですか。",
+ "options_ja": [
+  "VACUUMが削除レコードを含むファイルを完全削除するため、復旧可能なのは約24時間だけである。",
+  "既定の保持閾値は24時間なので、次の月曜日のVACUUMでファイルが完全削除される。",
+  "タイムトラベルには無制限のテーブル履歴があるため、管理者はいつでも削除済みレコードを復旧できる。",
+  "Delta DELETEはACIDを保証するため、削除トランザクション完了直後に物理データも消去される。",
+  "既定の削除済みファイルの保持閾値は7日なので、最初の月曜日のVACUUMでは削除できない。日曜の削除から約8日後、翌週月曜日のVACUUMで物理削除の対象になる。"
+ ],
+ "explanation_ja": "翌日の月曜日では、不要になったファイルが7日の保持期間を満たしません。そのため、次の週の月曜日、削除から約8日後のVACUUMが削除機会になります。「DELETE完了」「保持期間経過」「次回VACUUM」の3段階を時系列で確認します。",
+ "distractors_ja": [
+  "最初のVACUUM時点では7日の保持条件を満たさず、24時間では終わりません。",
+  "既定のファイル保持閾値は24時間ではなく7日です。",
+  "必要ファイルがVACUUMで削除されると、過去版の復旧はできません。",
+  "ACIDの保証は、過去の物理ファイルを即時消去するという意味ではありません。",
+  "保持閾値と、週1回のVACUUMの実行時刻を正しく組み合わせています。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/delta/vacuum",
+ "references": [
+  "https://docs.databricks.com/aws/en/delta/vacuum",
+  "https://docs.databricks.com/aws/en/tables/table-properties?utm_source=chatgpt.com",
+  "https://docs.databricks.com/aws/en/tables/table-properties",
+  "https://docs.databricks.com/aws/en/tables/history",
+  "https://docs.databricks.com/aws/en/ldp/gdpr",
+  "https://docs.databricks.com/aws/en/tables/features/deletion-vectors",
+  "https://docs.databricks.com/aws/en/optimizations/predictive-optimization"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

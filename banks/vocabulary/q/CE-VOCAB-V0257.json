@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nindependent",
+ "stem_ja": "「independent」の意味として最も適切なものを選んでください。",
+ "options": [
+  "独立した・互いに独立に",
+  "不完全な・一部が欠けた",
+  "インシデント・障害案件",
+  "決める・判断・意思決定"
+ ],
+ "options_ja": [
+  "独立した・互いに独立に",
+  "不完全な・一部が欠けた",
+  "インシデント・障害案件",
+  "決める・判断・意思決定"
+ ],
+ "explanation_ja": "independent ＝ 独立した・互いに独立に。\n処理順序・継続・依存する入力を取り違えない。",
+ "distractors_ja": [
+  "正解。independent は「独立した・互いに独立に」です。",
+  "これは incomplete の意味です。independent は「独立した・互いに独立に」です。",
+  "これは incident の意味です。independent は「独立した・互いに独立に」です。",
+  "これは decision の意味です。independent は「独立した・互いに独立に」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

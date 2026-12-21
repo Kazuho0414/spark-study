@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nquery",
+ "stem_ja": "「query」の意味として最も適切なものを選んでください。",
+ "options": [
+  "推論する・推測・モデルの推論実行",
+  "指示する・指示",
+  "呼び出す・呼び出し実行",
+  "問い合わせ・クエリ・照会可能な"
+ ],
+ "options_ja": [
+  "推論する・推測・モデルの推論実行",
+  "指示する・指示",
+  "呼び出す・呼び出し実行",
+  "問い合わせ・クエリ・照会可能な"
+ ],
+ "explanation_ja": "query ＝ 問い合わせ・クエリ・照会可能な。\nsemantic/vector検索、keyword/full-text検索、hybrid検索の役割を区別する。",
+ "distractors_ja": [
+  "これは infer の意味です。query は「問い合わせ・クエリ・照会可能な」です。",
+  "これは instruct の意味です。query は「問い合わせ・クエリ・照会可能な」です。",
+  "これは invoke の意味です。query は「問い合わせ・クエリ・照会可能な」です。",
+  "正解。query は「問い合わせ・クエリ・照会可能な」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

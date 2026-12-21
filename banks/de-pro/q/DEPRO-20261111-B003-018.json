@@ -1,0 +1,32 @@
+{
+ "stem": "A Delta Lake table enforces a `CHECK` constraint requiring latitude values from −90 through 90 and longitude values from −180 through 180. A batch insert contains several valid rows and one row with:\n\n```\nlatitude  = 45.50\nlongitude = 212.67\n```\n\nWhat happens when the batch is written?",
+ "options": [
+  "A. Valid rows are committed, while the invalid row is skipped with a warning.",
+  "B. The complete write transaction fails, and no rows from the batch are committed.",
+  "C. Valid rows are committed, while the invalid row is automatically redirected to a quarantine table.",
+  "D. Every row is committed, with violations recorded in a `valid_coordinates` Boolean column."
+ ],
+ "stem_ja": "Delta Lakeテーブルで、緯度を−90から90、経度を−180から180までに制限するCHECK制約を強制しています。バッチ挿入には複数の有効な行と、次の値を持つ1行が含まれます。\n\n```\nlatitude  = 45.50\nlongitude = 212.67\n```\n\nこのバッチを書き込むとどうなりますか。",
+ "options_ja": [
+  "有効な行はコミットされ、不正な行だけが警告とともにスキップされる。",
+  "書込みトランザクション全体が失敗し、そのバッチの行は1件もコミットされない。",
+  "有効な行はコミットされ、不正な行だけが自動的に隔離テーブルへ送られる。",
+  "すべての行がコミットされ、違反がvalid_coordinatesというBoolean列へ記録される。"
+ ],
+ "explanation_ja": "経度212.67は上限180を超え、CHECK制約に違反します。Deltaの強制制約に違反する行が1つでもあれば、その書込みトランザクションは失敗します。原子性があるため、同じバッチの有効な行だけを部分的にコミットすることもありません。「CHECK違反は全書込み失敗」であり、ドロップや隔離は別途設計する処理です。",
+ "distractors_ja": [
+  "CHECK違反は行単位のスキップではなくトランザクション失敗になります。",
+  "違反によって書込み全体が失敗するため、正常行を含めてこのバッチはコミットされません。",
+  "自動隔離はCHECK制約の標準動作ではありません。必要なら明示的な処理を用意します。",
+  "CHECK制約は違反フラグを付けて保存する仕組みではなく、不正な書込みを拒否します。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/tables/constraints",
+ "references": [
+  "https://docs.databricks.com/aws/en/tables/constraints",
+  "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-ddl-alter-table-add-constraint",
+  "https://docs.databricks.com/aws/en/transform/validate",
+  "https://docs.delta.io/delta-constraints"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

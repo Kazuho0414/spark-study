@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nmanifests",
+ "stem_ja": "「manifests」の意味として最も適切なものを選んでください。",
+ "options": [
+  "構成や一覧を定義した情報・マニフェスト",
+  "関数の引数・戻り値の仕様・署名",
+  "インターフェース・接続仕様",
+  "認識している・認識・把握"
+ ],
+ "options_ja": [
+  "構成や一覧を定義した情報・マニフェスト",
+  "関数の引数・戻り値の仕様・署名",
+  "インターフェース・接続仕様",
+  "認識している・認識・把握"
+ ],
+ "explanation_ja": "manifests ＝ 構成や一覧を定義した情報・マニフェスト。",
+ "distractors_ja": [
+  "正解。manifests は「構成や一覧を定義した情報・マニフェスト」です。",
+  "これは signature の意味です。manifests は「構成や一覧を定義した情報・マニフェスト」です。",
+  "これは interface の意味です。manifests は「構成や一覧を定義した情報・マニフェスト」です。",
+  "これは aware の意味です。manifests は「構成や一覧を定義した情報・マニフェスト」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

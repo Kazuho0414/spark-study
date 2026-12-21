@@ -1,0 +1,31 @@
+{
+ "stem": "An energy utility's outage-planning agent uses extended thinking to schedule crew work against about 30 constraints: permits, crew hours, equipment and weather windows.\n\nThe team raised the thinking budget twice, hoping for more accuracy, and then ran an MLflow evaluation over 200 planning tasks:\n\n```\nbudget_tokens  max_tokens  plans correct  p95 latency  truncated\n 4,000          16,000      71%            18 s         0%\n12,000          16,000      86%            41 s         0%\n15,500          16,000      87%            63 s         14%\n```\n\nTruncated runs stopped before the final plan was written. The planner must answer within 60 seconds, every plan must be complete, and within those limits the team wants the most correct plans. Each plan goes to field crews at 5 a.m., so a late or partial plan delays repairs.\n\nWhich configuration should the team select, and why?",
+ "options": [
+  "The 12,000 budget, because accuracy flattens above it while latency keeps rising, and it leaves output room for the plan.",
+  "The 15,500 budget with max_tokens raised to 32,000, so the plans are no longer cut off and the top accuracy is kept.",
+  "The 4,000 budget, since it has the lowest latency and no truncation, which leaves the most headroom under 60 seconds.",
+  "Standard mode with the 30 constraints given as few-shot examples, so that no reasoning tokens compete with the final plan."
+ ],
+ "source_explanation": "Accuracy grows with the thinking budget but with diminishing returns, while latency keeps climbing, so the right budget is the point an evaluation shows the gains flattening within the latency limit.\n\nThe budget also shares the output allowance with the answer: on Databricks, budget_tokens must be below max_tokens, and a budget close to it leaves too little room for the plan.\n\nIn practice: sweep a few budgets in an MLflow evaluation and pick the smallest one near the accuracy plateau that meets the latency target.\n\nResources:\n• [Databricks Docs — Query reasoning models](https://docs.databricks.com/aws/en/machine-learning/model-serving/query-reason-models)\n• [Anthropic Engineering — Claude's extended thinking](https://www.anthropic.com/news/visible-extended-thinking)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://docs.databricks.com/aws/en/machine-learning/model-serving/query-reason-models",
+  "https://www.anthropic.com/news/visible-extended-thinking"
+ ],
+ "stem_ja": "ある電力会社の停電計画エージェントは、許可、作業員の勤務時間、機材、天候の作業可能時間帯など約30個の制約に従って作業を計画するため、拡張思考を使う。\n\nチームは正確性の改善を期待して思考予算を二度増やし、200件の計画タスクをMLflowで評価した。\n\n```\nbudget_tokens  max_tokens  計画の正解率  p95レイテンシ  途中終了率\n 4,000          16,000      71%           18秒           0%\n12,000          16,000      86%           41秒           0%\n15,500          16,000      87%           63秒          14%\n```\n\n途中終了した実行では、最終計画の記述前に処理が止まった。計画システムは60秒以内に応答し、すべての計画が完全である必要があり、その条件内で正しい計画を最大限増やしたい。各計画は午前5時に現場の作業員へ渡されるため、遅い計画や不完全な計画は修理を遅らせる。\n\nチームはどの構成を、どの理由で選ぶべきか？",
+ "options_ja": [
+  "予算12,000を選ぶ。それを超えると正確性の伸びは鈍る一方、レイテンシは増え続け、12,000なら計画を書き出す出力余力も残るためである。",
+  "予算15,500を選び、max_tokens を32,000に増やす。計画の途中終了を解消し、最高の正確性を維持できるためである。",
+  "予算4,000を選ぶ。レイテンシが最も低く途中終了もないため、60秒の制限に対する余裕が最大になるからである。",
+  "30個の制約を少数例として与えた標準モードを選ぶ。最終計画と競合する推論トークンが不要になるためである。"
+ ],
+ "explanation_ja": "提示された測定では12,000が正確性86%、p95が41秒、途中終了0%で最もよい折り合いとなる。15,500は正確性が1ポイント上がるだけで、63秒と途中終了が問題になる。思考に予算を使い切らず最終回答の余力を残す。ただしp95は全件60秒以内を保証する指標ではなく、厳密な期限には追加検証が必要。",
+ "distractors_ja": [
+  "正解。測定された候補の中で、品質・時間・出力余力のバランスが最もよい。",
+  "出力余力は増やせても、既に63秒のp95が60秒未満になる根拠はない。",
+  "条件内で正確性を最大にしたいので、86%の候補があるのに71%を選ぶ理由は弱い。",
+  "標準モードで制約を満たせるという評価結果がない。"
+ ],
+ "validation": "提供されたMock Exam 4 問10。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。原問の全件60秒以内という厳密条件はp95レイテンシだけでは検証できない。選択肢Aは提示された測定候補の相対的な最適解として維持し、解説で保証の限界を明示。"
+}

@@ -1,0 +1,32 @@
+{
+ "stem": "How long does Databricks retain Lakeflow Jobs run history, and what can be done before that history expires?",
+ "options": [
+  "A. Run history remains available until the user exports or manually deletes it.",
+  "B. Run history is retained for 30 days, during which logs can be delivered to DBFS or cloud object storage.",
+  "C. Run history is retained for up to 60 days, during which notebook run results can be exported to HTML.",
+  "D. Run history is retained for 60 days and is then automatically archived."
+ ],
+ "stem_ja": "DatabricksはLakeflow Jobsの実行履歴をどのくらい保持し、その履歴が期限切れになる前に何ができますか。",
+ "options_ja": [
+  "ユーザーがエクスポートまたは手動削除するまで実行履歴を保持する。",
+  "実行履歴は30日間保持され、その間にログをDBFSまたはクラウドオブジェクトストレージへ配信できる。",
+  "実行履歴は最大60日間保持され、その間にノートブックの実行結果をHTMLへエクスポートできる。",
+  "実行履歴は60日間保持され、その後、自動的にアーカイブされる。"
+ ],
+ "explanation_ja": "Jobsの実行履歴は最大60日間です。長く残したいノートブックの実行結果は、期限内にHTMLとしてエクスポートします。履歴の期限が来ると自動的に長期アーカイブへ移るわけではありません。コンピュートログを外部へ配信する設定も、Jobs画面の実行履歴保持期間を延長するものではない点を区別します。",
+ "distractors_ja": [
+  "実行履歴は手動で削除するまで無期限に残るわけではありません。保持期限があります。",
+  "30日という期間が違います。外部へのログ配信とJobsの実行履歴保持は別の仕組みです。",
+  "60日という保持期間と、期限前にノートブックの結果をHTML保存する方法を正しく組み合わせています。",
+  "期限後の自動アーカイブは保証されません。必要な結果は期限前に自分で保存します。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/jobs/monitor",
+ "references": [
+  "https://docs.databricks.com/aws/en/jobs/monitor",
+  "https://docs.databricks.com/api/jobs/v2/get-run",
+  "https://docs.databricks.com/aws/en/reference/jobs-2.0-api",
+  "https://www.databricks.com/sites/default/files/2026-07/databricks-certified-data-engineer-professional-exam-guide-july-3-2026.pdf"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

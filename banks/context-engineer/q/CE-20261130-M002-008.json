@@ -1,0 +1,30 @@
+{
+ "stem": "A hospital's operations agent writes SQL against the Unity Catalog table main.ops.bed_census to answer staffing questions.\n\nTraces show it picks the right table but invents columns such as ward_name and occupied_beds; the real columns are unit_code, beds_in_use and census_ts.\n\nThe catalog holds 600 tables, and the team wants a small context.\n\nWhich context element should the agent get?",
+ "options": [
+  "The column names, types and comments of the chosen table, read from Unity Catalog by a tool once the agent has picked that table.",
+  "The table definitions of all 600 tables pasted into the system prompt, so every column is visible for each question.",
+  "Five worked SQL examples from other operations tables, so the agent learns the naming style the team uses.",
+  "Top-five passages from the hospital's data wiki about bed census reporting, retrieved by similarity search."
+ ],
+ "source_explanation": "An agent that writes SQL needs the exact schema of the table it queries, and Unity Catalog holds the column names, types and comments.\n\nBecause the agent already finds the right table, the cheapest fix is to fetch just that table's columns at the moment it needs them, instead of loading the whole catalog up front. This is just-in-time context: the agent keeps a light reference (the table name) and loads the detail through a tool.\n\nIn practice: give a SQL agent a tool that describes a table, and keep full catalog dumps out of the prompt.\n\nResources:\n• [Anthropic Engineering — Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
+ ],
+ "stem_ja": "病院の運営エージェントは、人員配置の質問に答えるため、Unity Catalogテーブルmain.ops.bed_censusに対するSQLを作成します。\n\nトレースではテーブル自体は正しく選択していますが、ward_nameやoccupied_bedsなど、存在しない列を作り出しています。実際の列はunit_code、beds_in_use、census_tsです。\n\nカタログには600テーブルがあり、チームはコンテキストを小さく保ちたいと考えています。\n\nエージェントにはどの情報を渡すべきですか？",
+ "options_ja": [
+  "エージェントがテーブルを選んだ後、ツールでUnity Catalogから取得した、そのテーブルの列名・型・コメント。",
+  "質問ごとにすべての列を見られるよう、システムプロンプトに貼り付けた600テーブルすべての定義。",
+  "チームの命名規則を学べるようにした、他の運営テーブルのSQL完成例5件。",
+  "類似度検索で取得した、病床数の報告に関する病院のデータWikiの上位5件の文章。"
+ ],
+ "explanation_ja": "正しいテーブルを選べても、実際の列定義がなければSQLで列を推測することがあります。選択済みテーブルのスキーマを必要時に取得すれば、正確さと小さい入力を両立できます。「テーブル発見の次は、そのテーブルの列を確認」が基本です。他テーブルの例や一般文書は実スキーマの代用にはなりません。",
+ "distractors_ja": [
+  "正解です。失敗原因に直接必要な情報だけを取得できます。",
+  "599件分の不要な定義まで入力し、容量と注意を浪費します。",
+  "他テーブルの命名例から、対象テーブルの実在列を確定できません。",
+  "一般的な説明より、実際の列名・型を持つカタログ定義が適切です。"
+ ],
+ "validation": "提供されたMock Exam 2 問8。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

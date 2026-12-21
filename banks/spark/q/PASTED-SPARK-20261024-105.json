@@ -1,0 +1,46 @@
+{
+ "stem": "Given a DataFrame df that currently has 10 partitions, consider the following code:\n\n`result = df.coalesce(20)`\n\nAfter executing this statement, how many partitions will the resulting DataFrame contain?",
+ "options": [
+  "A. 10",
+  "B. The number of partitions will match the number of cluster executors.",
+  "C. 1",
+  "D. 20"
+ ],
+ "explanation_ja": "coalesceはpartition数を増やさないので既存10のまま。",
+ "distractors_ja": [
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.coalesce.html",
+ "source_explanation": "Correct answer: A\n\nWhy this option is correct\n\nThe `coalesce()` transformation in Spark is used to reduce the number of partitions without performing a full shuffle. It is designed to decrease partitions efficiently, not increase them.\n\nWhen `coalesce(n)` is called with a value greater than the current number of partitions, Spark does not increase the number of partitions. Instead, the DataFrame keeps the existing partition count.\n\nGiven:\n\n```\nCurrent partitions = 10\nRequested partitions = 20\n```\n\nCode:\n\n```\nresult = df.coalesce(20)\n```\n\nBecause `coalesce()` cannot increase partitions, the resulting DataFrame will still contain:\n\n```\n10 partitions\n```\n\nTo increase partitions, Spark requires a shuffle operation, which is done using `repartition()`.\n\nExample:\n\n```\ndf.repartition(20)\n```\n\nOfficial documentation:\n[https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.coalesce.html](https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.coalesce.html)\n\nThe documentation explains that `coalesce()` reduces the number of partitions and avoids a full shuffle when possible.\n\nWhy the other options are not the best choice\n\nOption B\n\nThe number of partitions in a DataFrame is not automatically tied to the number of executors. Spark scheduling uses partitions to create tasks, but partition count is determined by transformations such as `repartition()`, `coalesce()`, or shuffle operations.\n\nOption C\n\n`coalesce(1)` would produce one partition, but the code explicitly requests `coalesce(20)`, so this option is unrelated to the scenario.\n\nOption D\n\nThis would only occur if `repartition(20)` were used. `repartition()` performs a shuffle and can increase or decrease partitions, whereas `coalesce()` cannot increase them.\n\nNeed-to-know foundational concept\n\nSpark provides two primary APIs for partition control:\n\nCoalesce (narrow transformation)\n\n```\ndf.coalesce(n)\n```\n\n- \nEfficient for reducing partitions\n\n- \nAvoids shuffle\n\n- \nCannot increase partitions\n\nRepartition (wide transformation)\n\n```\ndf.repartition(n)\n```\n\n- \nCan increase or decrease partitions\n\n- \nRequires shuffle\n\n- \nUsed when higher parallelism is needed\n\nUnderstanding the difference between coalesce vs repartition is essential for tuning Spark job performance and resource utilization.",
+ "source_option_explanations": [
+  "Correct answer: A\n\nWhy this option is correct\n\nThe `coalesce()` transformation in Spark is used to reduce the number of partitions without performing a full shuffle. It is designed to decrease partitions efficiently, not increase them.\n\nWhen `coalesce(n)` is called with a value greater than the current number of partitions, Spark does not increase the number of partitions. Instead, the DataFrame keeps the existing partition count.\n\nGiven:\n\n```\nCurrent partitions = 10\nRequested partitions = 20\n```\n\nCode:\n\n```\nresult = df.coalesce(20)\n```\n\nBecause `coalesce()` cannot increase partitions, the resulting DataFrame will still contain:\n\n```\n10 partitions\n```\n\nTo increase partitions, Spark requires a shuffle operation, which is done using `repartition()`.\n\nExample:\n\n```\ndf.repartition(20)\n```",
+  "Option B\n\nThe number of partitions in a DataFrame is not automatically tied to the number of executors. Spark scheduling uses partitions to create tasks, but partition count is determined by transformations such as `repartition()`, `coalesce()`, or shuffle operations.",
+  "Option C\n\n`coalesce(1)` would produce one partition, but the code explicitly requests `coalesce(20)`, so this option is unrelated to the scenario.",
+  "Option D\n\nThis would only occur if `repartition(20)` were used. `repartition()` performs a shuffle and can increase or decrease partitions, whereas `coalesce()` cannot increase them."
+ ],
+ "references": [
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.coalesce.html"
+ ],
+ "images": [],
+ "revision": null,
+ "validation": "設問・全選択肢を静的確認。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "現在10個のパーティションを持つDataFrame dfについて、次のコードを考えます。\n\n`result = df.coalesce(20)`\n\nこの文を実行した後、結果のDataFrameのパーティション数はいくつになりますか？",
+  "options": [
+   "10",
+   "クラスターのExecutor数と同じになる。",
+   "1",
+   "20"
+  ],
+  "explanation": "coalesceは、シャッフルせずに既存パーティションをまとめる操作であり、数を増やせません。増やす場合はrepartitionを使います。",
+  "reasons": [
+   "指定値が現在より大きいため、元の10のままです。",
+   "エグゼキューター数へ自動的に合わせる操作ではありません。",
+   "coalesce(1)を指定した場合とは異なります。",
+   "coalesceでは10から20へ増やせません。"
+  ]
+ }
+}

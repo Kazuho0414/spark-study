@@ -1,0 +1,30 @@
+{
+ "stem": "An analyst is preparing training material about Databricks Query History. Which statement should they remove because it is incorrect?",
+ "options": [
+  "Query History can help investigate slow queries.",
+  "Query History provides access to execution plans for queries that have run.",
+  "Query History can help debug query issues.",
+  "Query History automates query execution across multiple SQL warehouses."
+ ],
+ "source_explanation": "Correct Answer: D\n\nExam Reasoning Explanation\n\nQuery History records and exposes details about query runs. It supports investigation; it does not configure automated execution.\n\nKey Exam Clues\n\nThe question asks for the incorrect statement. “Automates query execution” describes scheduling, while “Query History” describes reviewing runs.\n\nWhy This Is Correct\n\nD assigns a scheduling function to Query History. Scheduled execution is configured for a query in the SQL editor, where a SQL warehouse can be selected.\n\nWhy the Other Options Are Not the Best Fit\n\n- A: Duration and operator metrics help identify performance bottlenecks.\n\n- B: A query’s execution plan is available through its Query Profile, accessible from Query History.\n\n- C: Databricks explicitly describes Query History as useful for debugging query issues.\n\nExam Trap\n\nDo not confuse viewing queries that ran on different warehouses with scheduling queries to run on those warehouses.\n\nFoundation Concept\n\nQuery History answers “What ran, and how did it perform?” Query scheduling answers “When should this query run?”\n\nReal-World Connection\n\nIf a report query becomes slow, an analyst can open its run in Query History and inspect the Query Profile. To refresh that report automatically, the analyst configures a schedule.\n\nMemory Hook\n\nHistory investigates; schedules execute.\n\n30-Second Exam Takeaway\n\nChoose D. Query History helps inspect and troubleshoot runs, but does not automate them.\n\nOfficial References\n\n- [Databricks — Query history](https://docs.databricks.com/aws/en/sql/user/queries/query-history). Documents debugging, query details, and access to Query Profile.\n\n- [Databricks — Query profile](https://docs.databricks.com/aws/en/sql/user/queries/query-profile). Documents execution details and performance troubleshooting.\n\n- [Databricks — Schedule a query](https://docs.databricks.com/aws/en/sql/user/queries/schedule-query). Documents automated execution and SQL warehouse selection in the SQL editor.\n\n- [Databricks — Certified Data Analyst Associate Exam Guide.](https://www.databricks.com/sites/default/files/2025-10/databricks-certified-data-analyst-associate-oct-2025.pdf) Places Query History in the Analyzing Queries domain.",
+ "source_option_explanations": [
+  "A: Duration and operator metrics help identify performance bottlenecks.",
+  "B: A query’s execution plan is available through its Query Profile, accessible from Query History.",
+  "C: Databricks explicitly describes Query History as useful for debugging query issues.",
+  "Correct Answer: D\n\nExam Reasoning Explanation\n\nQuery History records and exposes details about query runs. It supports investigation; it does not configure automated execution.\n\nKey Exam Clues\n\nThe question asks for the incorrect statement. “Automates query execution” describes scheduling, while “Query History” describes reviewing runs.\n\nWhy This Is Correct\n\nD assigns a scheduling function to Query History. Scheduled execution is configured for a query in the SQL editor, where a SQL warehouse can be selected."
+ ],
+ "references": [
+  "https://docs.databricks.com/aws/en/sql/user/queries/query-history",
+  "https://docs.databricks.com/aws/en/sql/user/queries/query-profile",
+  "https://docs.databricks.com/aws/en/sql/user/queries/schedule-query"
+ ],
+ "source_url": "https://www.udemy.com/course/databricks-certified-data-analyst-associate-practice-tests-z/",
+ "explanation_ja": "回答後の英語原文解説を参照してください。",
+ "distractors_ja": [
+  "原文解説を参照してください。",
+  "原文解説を参照してください。",
+  "原文解説を参照してください。",
+  "原文解説を参照してください。"
+ ],
+ "validation": "添付の英語原文と正答キーを保持。日本語の全文訳は未収録。原資料に由来する旧UI・用語を含みます。"
+}

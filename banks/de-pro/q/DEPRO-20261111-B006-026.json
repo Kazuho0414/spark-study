@@ -1,0 +1,50 @@
+{
+ "stem": "A data engineer must pseudonymize an email-address column. Every non-null result should have the same length, while the transformation must be deterministic and produce a fixed-length cryptographic hash of the email value.\n\nWhich Databricks SQL expression best satisfies these requirements?",
+ "options": [
+  "A. `hash(email)`",
+  "B. `mask(email, '?')`",
+  "C. `sha1('email')`",
+  "D. `sha2(email, 0)`"
+ ],
+ "stem_ja": "メールアドレス列を仮名化する必要があります。NULL以外の結果は同じ長さとし、メールの値から決定的な固定長の暗号学的ハッシュを得る必要があります。\n\n要件を最もよく満たすDatabricks SQL式はどれですか。",
+ "options_ja": [
+  "`hash(email)`",
+  "`mask(email, '?')`",
+  "`sha1('email')`",
+  "`sha2(email, 0)`"
+ ],
+ "explanation_ja": "sha2(email, 0)の0はSHA-256を意味し、通常64文字の16進表現を返します。同じ入力には同じ結果を返すため、決定的な仮名に適します。ただしハッシュ衝突が数学的に不可能なわけではなく、メールのハッシュ化は完全匿名化でもありません。引用符付きのemailは列ではなく定数です。",
+ "distractors_ja": [
+  "hashは整数を返し、その文字列表現の長さは一定ではありません。暗号学的ハッシュでもありません。",
+  "文字種に基づくマスキングであり、入力の長さを固定長の識別子へ変換する機能ではありません。",
+  "引用符によりemailという定数をハッシュし、全行で同じ結果になってしまいます。",
+  "0はSHA-256を指定し、列の値から固定長の決定的なハッシュを作れます。"
+ ],
+ "source_url": "https://docs.databricks.com/gcp/ja/sql/language-manual/functions/sha2",
+ "references": [
+  "https://docs.databricks.com/gcp/ja/sql/language-manual/functions/sha2",
+  "https://docs.databricks.com/aws/en/sql/language-manual/functions/sha2",
+  "https://docs.databricks.com/aws/en/sql/language-manual/functions/sha1",
+  "https://docs.databricks.com/aws/en/sql/language-manual/functions/hash",
+  "https://docs.databricks.com/aws/en/sql/language-manual/functions/mask"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。",
+ "revision": {
+  "id": "DEPRO-JA-20261111",
+  "reason": "異なる入力なら必ず異なる出力という保証を取り除き、決定的な固定長暗号学的ハッシュという要件へ明確化。",
+  "original_correct": [
+   "D"
+  ],
+  "original_stem": "A data engineer must pseudonymize an email-address column. Every non-null result should have the same length, while different email values should produce different deterministic outputs.\n\nWhich Databricks SQL expression best satisfies these requirements?",
+  "original_options": [
+   "A. `hash(email)`",
+   "B. `mask(email, '?')`",
+   "C. `sha1('email')`",
+   "D. `sha2(email, 0)`"
+  ],
+  "sources": [
+   "https://docs.databricks.com/gcp/ja/sql/language-manual/functions/sha2"
+  ]
+ }
+}

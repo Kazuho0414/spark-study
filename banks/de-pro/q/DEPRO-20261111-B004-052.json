@@ -1,0 +1,33 @@
+{
+ "stem": "A notebook task receives a batch date as a key-value parameter named `date` when its Lakeflow Job is triggered through the Jobs API. The notebook must retrieve this value and use it in a Parquet source path.\n\nWhich code correctly accesses the parameter?",
+ "options": [
+  "A.\n\n```\ndate = spark.conf.get(\"date\")\n```",
+  "B.\n\n```\nimport sys\ndate = sys.argv[1]\n```",
+  "C.\n\n```\ndate = dbutils.notebooks.getParam(\"date\")\n```",
+  "D.\n\n```\ndbutils.widgets.text(\"date\", \"null\")\ndate = dbutils.widgets.get(\"date\")\n```"
+ ],
+ "stem_ja": "Lakeflow JobがJobs APIから開始される際、ノートブックタスクがdateというキーと値のパラメーターでバッチ日付を受け取ります。ノートブックはその値を取得し、Parquetソースのパスへ使う必要があります。\n\nパラメーターへ正しくアクセスするコードはどれですか。",
+ "options_ja": [
+  "```\ndate = spark.conf.get(\"date\")\n```",
+  "```\nimport sys\ndate = sys.argv[1]\n```",
+  "```\ndate = dbutils.notebooks.getParam(\"date\")\n```",
+  "```\ndbutils.widgets.text(\"date\", \"null\")\ndate = dbutils.widgets.get(\"date\")\n```"
+ ],
+ "explanation_ja": "ノートブックタスクのキーと値のパラメーターはwidgets経由で取得します。textで対話実行時の既定値を定義し、get(\"date\")で渡された値を読みます。Spark設定のspark.confや、スクリプト用のsys.argvとは別の受け取り口です。",
+ "distractors_ja": [
+  "これはSpark設定の取得であり、ノートブックのタスクパラメーター取得APIではありません。",
+  "sys.argvは通常のPythonスクリプト引数で、このノートブックのキーと値パラメーターとは異なります。",
+  "この形のdbutils.notebooks.getParamは有効な取得メソッドではありません。",
+  "widgetsで同名のキーを取得し、Python変数dateへ代入できます。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/jobs/parameters",
+ "references": [
+  "https://docs.databricks.com/aws/en/jobs/parameters",
+  "https://docs.databricks.com/aws/en/notebooks/notebook-workflows",
+  "https://docs.databricks.com/aws/en/jobs/job-parameters",
+  "https://docs.databricks.com/aws/en/dev-tools/databricks-utils#dbutils-widgets",
+  "https://docs.databricks.com/api/workspace/jobs"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

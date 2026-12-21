@@ -1,0 +1,26 @@
+{
+ "stem": "この語彙は何か？\nreasoning-mode",
+ "stem_ja": "「reasoning-mode」の意味として最も適切なものを選んでください。",
+ "options": [
+  "理由・推論・推論する",
+  "圧縮する・圧縮処理",
+  "ツールを使って外部の処理を実行すること",
+  "推論の方式・思考量の設定"
+ ],
+ "options_ja": [
+  "理由・推論・推論する",
+  "圧縮する・圧縮処理",
+  "ツールを使って外部の処理を実行すること",
+  "推論の方式・思考量の設定"
+ ],
+ "explanation_ja": "reasoning-mode ＝ 推論の方式・思考量の設定。\nquery/lookupは照会、inferenceは推論実行、reasoningは判断過程。",
+ "distractors_ja": [
+  "これは reasoning の意味です。reasoning-mode は「推論の方式・思考量の設定」です。",
+  "これは compressing の意味です。reasoning-mode は「推論の方式・思考量の設定」です。",
+  "これは tool use の意味です。reasoning-mode は「推論の方式・思考量の設定」です。",
+  "正解。reasoning-mode は「推論の方式・思考量の設定」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "retired": true
+}

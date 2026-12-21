@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nreconciliation",
+ "stem_ja": "「reconciliation」の意味として最も適切なものを選んでください。",
+ "options": [
+  "規制する・規制上の・規制当局",
+  "会話・対話・会話に関する",
+  "記録・レコード・記録する",
+  "照合して整合させる・突き合わせ"
+ ],
+ "options_ja": [
+  "規制する・規制上の・規制当局",
+  "会話・対話・会話に関する",
+  "記録・レコード・記録する",
+  "照合して整合させる・突き合わせ"
+ ],
+ "explanation_ja": "reconciliation ＝ 照合して整合させる・突き合わせ。",
+ "distractors_ja": [
+  "これは regulatory の意味です。reconciliation は「照合して整合させる・突き合わせ」です。",
+  "これは conversation の意味です。reconciliation は「照合して整合させる・突き合わせ」です。",
+  "これは record の意味です。reconciliation は「照合して整合させる・突き合わせ」です。",
+  "正解。reconciliation は「照合して整合させる・突き合わせ」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

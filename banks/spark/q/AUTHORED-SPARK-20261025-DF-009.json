@@ -1,0 +1,46 @@
+{
+ "stem": "A daily ingestion job sometimes receives no records. The reporting code must still produce a single summary row, and the developer wants to predict its values before deciding how to display missing totals:\n\n```python\nempty = spark.createDataFrame([], \"amount DOUBLE\")\nsummary = empty.agg(\n    F.count(\"*\").alias(\"row_count\"),\n    F.sum(\"amount\").alias(\"total\")\n)\n```\n\nNo `groupBy` keys or NULL replacement functions are used. What does `summary` contain in Spark 3.5.6?",
+ "options": [
+  "One row with (row_count=0, total=NULL).",
+  "One row with (row_count=NULL, total=NULL).",
+  "No rows, because the input is empty.",
+  "One row with (row_count=0, total=0.0)."
+ ],
+ "stem_ja": "A daily ingestion job sometimes receives no records. The reporting code must still produce a single summary row, and the developer wants to predict its values before deciding how to display missing totals:\n\n```python\nempty = spark.createDataFrame([], \"amount DOUBLE\")\nsummary = empty.agg(\n    F.count(\"*\").alias(\"row_count\"),\n    F.sum(\"amount\").alias(\"total\")\n)\n```\n\nNo `groupBy` keys or NULL replacement functions are used. What does `summary` contain in Spark 3.5.6?",
+ "options_ja": [
+  "One row with (row_count=0, total=NULL).",
+  "One row with (row_count=NULL, total=NULL).",
+  "No rows, because the input is empty.",
+  "One row with (row_count=0, total=0.0)."
+ ],
+ "explanation_ja": "group keyなしの全体集約は空入力でも集約結果1行を返す。COUNT(*)は0、SUMは空集合に対してNULL。業務表示上0が必要なら別途補完する。",
+ "distractors_ja": [
+  "正答。行数0と集計対象なしのNULLは異なる。",
+  "COUNT(*)は空集合でNULLではなく0。",
+  "全体集約は空入力でも1行の結果を返す。",
+  "SUMの空集合結果は自動的に0にはならない。"
+ ],
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/sql-ref-null-semantics.html"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/sql-ref-null-semantics.html",
+ "validation": "公式文書と選択肢の整合性を確認。実行未検証。",
+ "revision": null,
+ "images": [],
+ "feedback_ja": {
+  "stem": "日次の取り込みジョブでは、レコードが1件も届かない場合があります。それでもレポート用コードは1行の集計結果を出力する必要があります。開発者は、欠損した合計値の表示方法を決める前に、結果の値を知りたいと考えています。\n\n```python\nempty = spark.createDataFrame([], \"amount DOUBLE\")\nsummary = empty.agg(\n    F.count(\"*\").alias(\"row_count\"),\n    F.sum(\"amount\").alias(\"total\")\n)\n```\n\ngroupByのキーや、NULLを置き換える関数は使用しません。Spark 3.5.6でsummaryには何が含まれますか？",
+  "options": [
+   "(row_count=0, total=NULL)の1行。",
+   "(row_count=NULL, total=NULL)の1行。",
+   "入力が空なので、0行。",
+   "(row_count=0, total=0.0)の1行。"
+  ],
+  "explanation": "キーなしの全体集約は、空入力でも1行を返します。COUNT(*)は0ですが、SUMはnullです。業務表示で合計0が必要なら、別途nullを補完します。",
+  "reasons": [
+   "行数0と集計対象なしのNULLは異なる。",
+   "COUNT(*)は空集合でNULLではなく0。",
+   "全体集約は空入力でも1行の結果を返す。",
+   "SUMの空集合結果は自動的に0にはならない。"
+  ]
+ }
+}

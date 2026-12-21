@@ -1,0 +1,46 @@
+{
+ "stem": "A data engineer needs to write a Spark job that creates a new managed table containing finance data. If the table already exists, the job must fail immediately without modifying any existing data.\n\nWhich save mode and method should the data engineer use?",
+ "options": [
+  "A.\nUse `saveAsTable` with mode `ErrorIfExists`",
+  "B.\nUse `saveAsTable` with mode `Overwrite`",
+  "C.\nUse `save` with mode `Ignore`",
+  "D.\nUse `save` with mode `ErrorIfExists`"
+ ],
+ "explanation_ja": "存在時に失敗するsaveAsTableのErrorIfExistsモードを使う。",
+ "distractors_ja": [
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/sql-data-sources-load-save-functions.html",
+ "source_explanation": "Correct Answer: A\n\nWhy the correct option is correct\n\nWhen creating a managed table in Spark, the typical method used is `saveAsTable()`. This method creates a table in the metastore and stores the underlying data in Spark-managed storage.\n\nIf the requirement is:\n\n- \ncreate the table\n\n- \nfail immediately if the table already exists\n\n- \ndo not modify existing data\n\nthe correct save mode is `ErrorIfExists`.\n\nExample:\n\n```\ndf.write.mode(\"errorifexists\").saveAsTable(\"finance_table\")\n```\n\nBehavior of `ErrorIfExists`:\n\n- \nIf the table does not exist, Spark creates the managed table.\n\n- \nIf the table already exists, Spark throws an error and stops the job immediately.\n\n- \nNo existing data is modified.\n\nThis exactly satisfies the requirement of protecting existing data and failing fast.\n\nRelevant documentation:\n[https://spark.apache.org/docs/latest/sql-data-sources-load-save-functions.html](https://spark.apache.org/docs/latest/sql-data-sources-load-save-functions.html)\n\nNeed-to-know foundational concept\n\nSpark supports four main SaveModes when writing data:\n\n- \n`ErrorIfExists` (default) → fail if the table already exists\n\n- \n`Overwrite` → replace existing data\n\n- \n`Append` → add new records to existing data\n\n- \n`Ignore` → skip the write if the table exists\n\nWhen working with managed tables, `saveAsTable()` should be used instead of `save()` because it:\n\n- \nregisters the table in the Spark metastore\n\n- \nmanages the table lifecycle\n\n- \nallows querying via SQL\n\nWhy the other options are not the best choice\n\nB.\n`mode(\"Overwrite\")` would replace the existing table data if the table already exists. This directly violates the requirement that existing data must not be modified.\n\nC.\n`save()` writes files to a filesystem path, not to a managed table in the Spark metastore. Additionally, `mode(\"Ignore\")` would silently skip the write if the table exists rather than failing the job.\n\nD.\n`save()` does not create a managed table. It writes data to a storage path instead of registering a table in the metastore. Therefore, it does not satisfy the requirement to create a managed table.",
+ "source_option_explanations": [
+  "Correct Answer: A\n\nWhy the correct option is correct\n\nWhen creating a managed table in Spark, the typical method used is `saveAsTable()`. This method creates a table in the metastore and stores the underlying data in Spark-managed storage.\n\nIf the requirement is:\n\n- \ncreate the table\n\n- \nfail immediately if the table already exists\n\n- \ndo not modify existing data\n\nthe correct save mode is `ErrorIfExists`.\n\nExample:\n\n```\ndf.write.mode(\"errorifexists\").saveAsTable(\"finance_table\")\n```\n\nBehavior of `ErrorIfExists`:\n\n- \nIf the table does not exist, Spark creates the managed table.\n\n- \nIf the table already exists, Spark throws an error and stops the job immediately.\n\n- \nNo existing data is modified.",
+  "B.\n`mode(\"Overwrite\")` would replace the existing table data if the table already exists. This directly violates the requirement that existing data must not be modified.",
+  "C.\n`save()` writes files to a filesystem path, not to a managed table in the Spark metastore. Additionally, `mode(\"Ignore\")` would silently skip the write if the table exists rather than failing the job.",
+  "D.\n`save()` does not create a managed table. It writes data to a storage path instead of registering a table in the metastore. Therefore, it does not satisfy the requirement to create a managed table."
+ ],
+ "references": [
+  "https://spark.apache.org/docs/latest/sql-data-sources-load-save-functions.html"
+ ],
+ "images": [],
+ "revision": null,
+ "validation": "設問・全選択肢を静的確認。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "データエンジニアは、財務データを含む新しい管理テーブルを作成するSparkジョブを書く必要があります。テーブルがすでに存在する場合、既存データを一切変更せず、ジョブを直ちに失敗させなければなりません。\n\nどの保存モードとメソッドを使用すべきですか？",
+  "options": [
+   "`saveAsTable`を`ErrorIfExists`モードで使用する。",
+   "`saveAsTable`を`Overwrite`モードで使用する。",
+   "`save`を`Ignore`モードで使用する。",
+   "`save`を`ErrorIfExists`モードで使用する。"
+  ],
+  "explanation": "テーブル名として登録するにはsaveAsTableを使います。同名テーブルがあるときに失敗させる指定はerrorまたはerrorifexistsです。",
+  "reasons": [
+   "テーブル登録と既存時のエラーという両方の条件を満たします。",
+   "既存テーブルを上書きしてしまいます。",
+   "存在してもエラーにせず、saveは通常パスへの保存です。",
+   "financeをパスとして扱う保存であり、管理テーブルの作成ではありません。"
+  ]
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "stem": "この語彙は何か？\ndata-access",
+ "stem_ja": "「data-access」の意味として最も適切なものを選んでください。",
+ "options": [
+  "データへのアクセス・利用権限",
+  "表面化する・必要な情報を見せる",
+  "資産・管理対象のデータや機能",
+  "データ処理"
+ ],
+ "options_ja": [
+  "データへのアクセス・利用権限",
+  "表面化する・必要な情報を見せる",
+  "資産・管理対象のデータや機能",
+  "データ処理"
+ ],
+ "explanation_ja": "data-access ＝ データへのアクセス・利用権限。\ngrantは許可する／権限の付与。accessはアクセス行為または権限。",
+ "distractors_ja": [
+  "正解。data-access は「データへのアクセス・利用権限」です。",
+  "これは surface の意味です。data-access は「データへのアクセス・利用権限」です。",
+  "これは asset の意味です。data-access は「データへのアクセス・利用権限」です。",
+  "これは data-processing の意味です。data-access は「データへのアクセス・利用権限」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "retired": true
+}

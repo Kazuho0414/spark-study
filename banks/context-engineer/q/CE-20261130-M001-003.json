@@ -1,0 +1,32 @@
+{
+ "stem": "A regional power utility runs a customer support agent on Databricks. Before each model call, the app embeds the user's message, retrieves the top 8 chunks from a Databricks AI Search index and places them in the prompt. The index holds two sources: tariff and safety policy documents that change a few times a year, and a feeder outage table that field crews update every minute.\n\nCustomers now often ask questions such as \"How many homes on feeder F-221 are still without power, and when is the crew due?\" Traces show the agent quoting outage chunks that are hours old and guessing counts from the few rows that happened to be retrieved. Policy answers must stay as fast as they are today.\n\nWhich retrieval design fits this use case?",
+ "options": [
+  "Keep pre-inference retrieval for the slow-changing policy documents, and give the agent a just-in-time tool, such as a Unity Catalog SQL function, that queries the outage Delta table when a question needs live counts.",
+  "Switch the AI Search index to continuous sync so outage rows reach the index within seconds, and raise num_results so that more feeder rows are retrieved into each prompt before the model call.",
+  "Move both sources to just-in-time tools, so the agent calls a search tool for the policy text and a SQL tool for the outage data on every turn before it answers.",
+  "Load the full outage table into the system prompt at the start of each session, and keep the top 8 policy chunks from the AI Search index in every prompt as today."
+ ],
+ "source_explanation": "Pre-inference retrieval embeds the question and loads matching chunks before the model runs: fast, and a good fit for content that changes rarely. Just-in-time retrieval lets the agent call a tool, such as a SQL function over a Delta table, at the moment it needs the data, so it reads the current rows and can aggregate them exactly.\n\nA hybrid design keeps the fast path for stable documents and adds a tool only where freshness or computation matters.\n\nIn practice: split sources by how often they change and whether the answer is a lookup or a calculation, then pick the retrieval mode per source.\n\nResources:\n• [Anthropic Engineering — Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)\n• [Databricks Docs — Create agent tools using Unity Catalog functions](https://docs.databricks.com/aws/en/agents/custom-agents/create-custom-tool)\n• [Databricks Docs — Create AI Search endpoints and indexes](https://docs.databricks.com/aws/en/vector-search/create-vector-search)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+  "https://docs.databricks.com/aws/en/agents/custom-agents/create-custom-tool",
+  "https://docs.databricks.com/aws/en/vector-search/create-vector-search"
+ ],
+ "stem_ja": "ある地域電力会社はDatabricks上で顧客サポートエージェントを運用する。各モデル呼び出しの前にユーザーのメッセージを埋め込み、Databricks AI Searchインデックスから上位8チャンクを取得してプロンプトへ入れる。索引には、年に数回だけ変わる料金・安全方針文書と、現場の作業員が毎分更新するフィーダー停電テーブルの二つの情報源がある。\n\n顧客は「フィーダーF-221でまだ停電中の住宅は何戸で、作業員の到着予定はいつか？」などと頻繁に質問する。トレースでは数時間前の停電チャンクを引用し、たまたま取得した少数行から戸数を推測している。方針の質問への回答速度は現在のまま維持しなければならない。\n\nこの用途に合う取得設計はどれか？",
+ "options_ja": [
+  "変化の少ない方針文書は推論前の取得を維持し、現在の件数が必要な質問には停電Deltaテーブルを照会するUnity Catalog SQL関数などの、必要時取得ツールを与える。",
+  "AI SearchをContinuous同期へ切り替えて数秒で停電行を反映し、num_resultsを増やして各モデル呼び出し前により多くのフィーダー行を取得する。",
+  "両情報源を必要時取得ツールへ移し、毎ターン回答前に方針文書の検索ツールと停電データのSQLツールを呼ぶ。",
+  "セッション開始時に停電テーブル全体をシステムプロンプトへロードし、方針文書は今までどおりAI Searchから上位8チャンクを各プロンプトへ入れる。"
+ ],
+ "explanation_ja": "方針文書の検索と、現在の停電件数の計算は性質が違う。更新が少ない文書は速い推論前取得を維持し、鮮度と正確な集計が必要な値だけ現在のDeltaテーブルから必要時に照会する。類似検索の上位数行を増やしても、全対象を集計した正確な件数になるとは限らない。情報源ごとに役割を分ける。",
+ "distractors_ja": [
+  "正解。安定文書の速さを維持しつつ、現在値は正確な照会で取得できる。",
+  "同期の改善だけでは、少数の類似行から正確な全件集計を行う問題は解消しない。",
+  "方針の質問にも追加のツール判断や呼び出しを入れ、速度維持の条件に対して不要な変更がある。",
+  "変化する表を開始時に固定し、しかも全件入力するため鮮度と負荷の両方に問題がある。"
+ ],
+ "validation": "提供されたMock Exam 1 問3。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

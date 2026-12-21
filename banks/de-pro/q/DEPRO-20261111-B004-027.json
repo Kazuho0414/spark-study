@@ -1,0 +1,32 @@
+{
+ "stem": "Assume a Unity Catalog external Delta table—or another Delta table not using predictive optimization—retains the default data-skipping statistics configuration.\n\nWhich statement about Delta Lake is correct?",
+ "options": [
+  "A. Standard views continuously cache the latest versions of their source tables.",
+  "B. Primary-key and foreign-key constraints prevent duplicate or invalid key values from being written.",
+  "C. Delta Lake collects file-level statistics for the first 32 schema columns by default and uses those statistics for data skipping.",
+  "D. `ZORDER BY` supports only numeric columns."
+ ],
+ "stem_ja": "Unity Catalogの外部Deltaテーブル、または予測最適化を使わない別のDeltaテーブルが、既定のデータスキッピング統計設定を維持しているとします。\n\nDelta Lakeについて正しい記述はどれですか。",
+ "options_ja": [
+  "標準ビューはソーステーブルの最新版を継続的にキャッシュする。",
+  "主キーと外部キーの制約が、重複キーや不正なキーの書込みを防ぐ。",
+  "Delta Lakeは既定でスキーマの先頭32列のファイル単位統計を収集し、データスキッピングに使う。",
+  "ZORDER BYは数値列だけに対応する。"
+ ],
+ "explanation_ja": "指定された既定設定では、先頭32列の最小値・最大値等の統計を使って無関係なファイルを省きます。予測最適化を使うマネージドテーブルの統計選択とは分けて考えます。主キーや外部キーは情報用であり、重複や参照不整合を自動拒否する保証ではありません。",
+ "distractors_ja": [
+  "標準ビューはクエリ定義を保存するもので、最新結果を常時自動キャッシュする機能ではありません。",
+  "主キー・外部キーは非強制の情報用制約で、不正キーを自動拒否しません。",
+  "設問の統計設定に対応する収集範囲と、ファイルスキッピングの使い方です。",
+  "ZORDERは数値だけに限定されず、対象型と利用条件を確認して選びます。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/tables/data-skipping",
+ "references": [
+  "https://docs.databricks.com/aws/en/tables/data-skipping",
+  "https://docs.databricks.com/aws/en/tables/constraints",
+  "https://docs.databricks.com/aws/en/delta/clustering",
+  "https://docs.databricks.com/aws/en/views/"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

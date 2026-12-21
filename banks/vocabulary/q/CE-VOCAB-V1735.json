@@ -1,0 +1,26 @@
+{
+ "stem": "この語彙は何か？\nmid-session",
+ "stem_ja": "「mid-session」の意味として最も適切なものを選んでください。",
+ "options": [
+  "セッションの途中",
+  "1回の対話ターンだけの",
+  "以前のセッション",
+  "現在の対話ターン"
+ ],
+ "options_ja": [
+  "セッションの途中",
+  "1回の対話ターンだけの",
+  "以前のセッション",
+  "現在の対話ターン"
+ ],
+ "explanation_ja": "mid-session ＝ セッションの途中。",
+ "distractors_ja": [
+  "正解。mid-session は「セッションの途中」です。",
+  "これは single-turn の意味です。mid-session は「セッションの途中」です。",
+  "これは prior-session の意味です。mid-session は「セッションの途中」です。",
+  "これは current-turn の意味です。mid-session は「セッションの途中」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "retired": true
+}

@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nrange",
+ "stem_ja": "「range」の意味として最も適切なものを選んでください。",
+ "options": [
+  "範囲",
+  "上限・境界・結び付けられた",
+  "境界・区切り",
+  "予算・使えるトークンや時間の上限"
+ ],
+ "options_ja": [
+  "範囲",
+  "上限・境界・結び付けられた",
+  "境界・区切り",
+  "予算・使えるトークンや時間の上限"
+ ],
+ "explanation_ja": "range ＝ 範囲。",
+ "distractors_ja": [
+  "正解。range は「範囲」です。",
+  "これは bound の意味です。range は「範囲」です。",
+  "これは boundary の意味です。range は「範囲」です。",
+  "これは budget の意味です。range は「範囲」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

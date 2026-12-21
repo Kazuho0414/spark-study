@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\ntable-level",
+ "stem_ja": "「table-level」の意味として最も適切なものを選んでください。",
+ "options": [
+  "スキーマ単位の",
+  "テーブル単位の",
+  "状態情報の単位での",
+  "ページ単位の"
+ ],
+ "options_ja": [
+  "スキーマ単位の",
+  "テーブル単位の",
+  "状態情報の単位での",
+  "ページ単位の"
+ ],
+ "explanation_ja": "table-level ＝ テーブル単位の。\nsourceは情報源、document/corpusは文書、indexは検索用構造。",
+ "distractors_ja": [
+  "これは schema-level の意味です。table-level は「テーブル単位の」です。",
+  "正解。table-level は「テーブル単位の」です。",
+  "これは state-level の意味です。table-level は「テーブル単位の」です。",
+  "これは page-level の意味です。table-level は「テーブル単位の」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

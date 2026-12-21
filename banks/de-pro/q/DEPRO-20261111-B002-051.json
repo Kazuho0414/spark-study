@@ -1,0 +1,35 @@
+{
+ "stem": "An order-processing system places hourly Parquet deliveries in directories organized by processing date. Every night, a batch job reads the complete directory for the preceding day, represented by the `date` variable:\n\n```\n(\n    spark.read\n    .format(\"parquet\")\n    .load(f\"/mnt/raw_orders/{date}\")\n    .dropDuplicates([\"customer_id\", \"order_id\"])\n    .write\n    .mode(\"append\")\n    .saveAsTable(\"orders\")\n)\n```\n\nTogether, `customer_id` and `order_id` form the business key for an order. The source can deliver the same order more than once, including duplicates arriving in different hourly deliveries.\n\nWhich statement accurately describes the resulting data?",
+ "options": [
+  "A. Every write contains unique keys, and only keys absent from `orders` are appended.",
+  "B. Duplicate keys are removed from the DataFrame processed by the current run, but matching keys already stored in `orders` can result in duplicates.",
+  "C. Duplicate keys are removed from the current DataFrame, and existing rows with matching keys in `orders` are automatically replaced.",
+  "D. Duplicate keys are removed from the current DataFrame, and the write fails whenever a matching key is already present in `orders`.",
+  "E. Duplicate keys are removed by comparing the incoming DataFrame with the complete contents of `orders`, thereby preserving global uniqueness."
+ ],
+ "stem_ja": "注文処理システムが、処理日ごとに整理したディレクトリへ、1時間ごとのParquetデータを配信します。毎晩、date変数で表される前日分のディレクトリ全体を、バッチジョブが読み取ります。\n\n```\n(\n    spark.read\n    .format(\"parquet\")\n    .load(f\"/mnt/raw_orders/{date}\")\n    .dropDuplicates([\"customer_id\", \"order_id\"])\n    .write\n    .mode(\"append\")\n    .saveAsTable(\"orders\")\n)\n```\n\ncustomer_idとorder_idの組合せが、注文の業務キーです。ソースは同じ注文を複数回配信することがあり、異なる時間帯の配信に重複が含まれる場合もあります。\n\n結果のデータを正しく説明するものはどれですか。",
+ "options_ja": [
+  "各書き込み内のキーは一意になり、ordersにないキーだけが追記される。",
+  "現在の実行で処理するDataFrame内の重複キーは除かれるが、ordersに同じキーが既にある場合は重複が生じ得る。",
+  "現在のDataFrame内の重複キーを除き、orders内の同じキーの既存行は自動的に置き換えられる。",
+  "現在のDataFrame内の重複キーを除き、ordersに同じキーが存在すると書き込みが失敗する。",
+  "入力DataFrameとorders全体を比較して重複を除くため、全体の一意性が保持される。"
+ ],
+ "explanation_ja": "dropDuplicatesは、今回読んだDataFrameの中だけを対象にします。前日ディレクトリ内の複数の時間帯にある重複は除けますが、既に出力先へ保存した行とは照合しません。過去の出力との重複も防ぐなら、キーを使った挿入専用MERGEなどが必要です。",
+ "distractors_ja": [
+  "出力先に存在するキーの照合は行っていません。",
+  "入力内の除去と、出力先との照合が別であることを正しく示しています。",
+  "appendは、キーが同じ既存行を自動更新しません。",
+  "宣言したキーを理由に、appendが自動的に重複を拒否するわけではありません。",
+  "dropDuplicatesは、別テーブルの全内容まで自動比較しません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/pyspark/reference/classes/dataframe/dropDuplicates",
+ "references": [
+  "https://docs.databricks.com/aws/en/pyspark/reference/classes/dataframe/dropDuplicates",
+  "https://docs.databricks.com/aws/en/pyspark/reference/classes/dataframewriter/mode",
+  "https://docs.databricks.com/aws/en/delta/merge",
+  "https://www.databricks.com/sites/default/files/2026-07/databricks-certified-data-engineer-professional-exam-guide"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

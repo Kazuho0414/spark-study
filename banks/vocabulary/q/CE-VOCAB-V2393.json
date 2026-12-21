@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nstorage-optimized",
+ "stem_ja": "「storage-optimized」の意味として最も適切なものを選んでください。",
+ "options": [
+  "保存容量や少量データの保持に最適化された",
+  "保存容量や大量データの保持に最適化された",
+  "容量や処理可能な範囲を使い切る・飽和する",
+  "状態情報の単位での"
+ ],
+ "options_ja": [
+  "保存容量や少量データの保持に最適化された",
+  "保存容量や大量データの保持に最適化された",
+  "容量や処理可能な範囲を使い切る・飽和する",
+  "状態情報の単位での"
+ ],
+ "explanation_ja": "storage-optimized ＝ 保存容量や大量データの保持に最適化された。\nstoreは保存先・保存、cacheは再利用用の一時保持、archiveは参照用の保管。",
+ "distractors_ja": [
+  "元の「保存容量や大量データの保持に最適化された」から対象・前後関係・条件などを変えた説明です。",
+  "正解。storage-optimized は「保存容量や大量データの保持に最適化された」です。",
+  "これは saturated の意味です。storage-optimized は「保存容量や大量データの保持に最適化された」です。",
+  "これは state-level の意味です。storage-optimized は「保存容量や大量データの保持に最適化された」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

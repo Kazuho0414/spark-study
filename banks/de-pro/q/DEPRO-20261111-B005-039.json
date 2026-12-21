@@ -1,0 +1,33 @@
+{
+ "stem": "A data engineer must deploy a Databricks project that depends on public Python packages and internally developed `.whl` and `.tar.gz` packages stored in S3. The dependencies must be consistently available to interactive and automated job compute in a Unity Catalog-enabled workspace that does not permit internet access.\n\nWhich dependency-management approach provides the best reproducibility, governance, and security?",
+ "options": [
+  "A. Use a cluster init script to install every dependency from the cluster’s local filesystem.",
+  "B. Manually install the packages on an interactive cluster’s driver and export the environment with `%conda` for use on job clusters.",
+  "C. Package the project as a Python wheel, place the project wheel and approved dependencies in Workspace Files or a Unity Catalog volume, and declare their installation through cluster libraries or a version-controlled requirements file in a Declarative Automation Bundle.",
+  "D. Add `%pip install` commands to every notebook and install packages directly from PyPI and S3."
+ ],
+ "stem_ja": "データエンジニアは、公開PythonパッケージとS3に保存された社内開発の.whl・.tar.gzに依存するDatabricksプロジェクトをデプロイします。Unity Catalog有効・インターネット接続不可のワークスペースで、対話用と自動ジョブ用の両コンピュートに依存関係を一貫して用意する必要があります。\n\n再現性・統制・安全性が最も高い依存管理の方法はどれですか。",
+ "options_ja": [
+  "クラスター初期化スクリプトを使い、全依存関係をクラスターのローカルファイルシステムからインストールする。",
+  "対話クラスターのドライバーへ手動インストールし、%condaで環境をエクスポートしてジョブクラスターで使う。",
+  "プロジェクトをPython wheelにし、承認済み依存関係とともにWorkspace FilesまたはUnity Catalogボリュームへ置き、クラスターライブラリやバージョン管理したバンドル内requirementsファイルでインストールを宣言する。",
+  "全ノートブックへ%pip installを書き、PyPIとS3から直接インストールする。"
+ ],
+ "explanation_ja": "閉域環境では、必要な公開パッケージも事前に承認してアクセス可能な保管先へ用意します。プロジェクトと依存関係の版を固定し、宣言的にインストールすることで対話・ジョブの差を減らせます。手作業で構成したドライバー環境や、インターネット経由のPyPI取得に依存しないことが重要です。",
+ "distractors_ja": [
+  "ローカルファイルが全ノード・新規クラスターにそろう保証がなく、再現性と一元管理が弱い方法です。",
+  "ドライバーへの手動導入と旧式の%conda依存では、ジョブを含む一貫した環境を管理できません。",
+  "承認済み成果物・固定依存・宣言的な導入を組み合わせ、閉域でも環境を再現できます。",
+  "ノートブックごとの重複管理が生じ、インターネット不可の環境からPyPIを直接使うこともできません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/dev-tools/bundles/library-dependencies",
+ "references": [
+  "https://docs.databricks.com/aws/en/dev-tools/bundles/library-dependencies",
+  "https://docs.databricks.com/aws/en/libraries/",
+  "https://docs.databricks.com/aws/en/libraries/volume-libraries",
+  "https://docs.databricks.com/aws/en/libraries/cluster-libraries",
+  "https://docs.databricks.com/aws/en/volumes/privileges"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

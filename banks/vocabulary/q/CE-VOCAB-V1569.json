@@ -1,0 +1,26 @@
+{
+ "stem": "この語彙は何か？\nformatting-examples",
+ "stem_ja": "「formatting-examples」の意味として最も適切なものを選んでください。",
+ "options": [
+  "内容・コンテンツ",
+  "そのまま・変更を加えずに",
+  "出力の書式を示す実例",
+  "結果・達成した成果"
+ ],
+ "options_ja": [
+  "内容・コンテンツ",
+  "そのまま・変更を加えずに",
+  "出力の書式を示す実例",
+  "結果・達成した成果"
+ ],
+ "explanation_ja": "formatting-examples ＝ 出力の書式を示す実例。\nschemaは構造仕様、metadataは意味・属性情報、contentは実際の内容。",
+ "distractors_ja": [
+  "これは content の意味です。formatting-examples は「出力の書式を示す実例」です。",
+  "これは as-is の意味です。formatting-examples は「出力の書式を示す実例」です。",
+  "正解。formatting-examples は「出力の書式を示す実例」です。",
+  "これは outcome の意味です。formatting-examples は「出力の書式を示す実例」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "retired": true
+}

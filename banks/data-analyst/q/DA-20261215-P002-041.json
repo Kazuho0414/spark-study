@@ -1,0 +1,31 @@
+{
+ "stem": "A `sales` table contains `product_id`, `sale_date`, and `sale_amount`. An analyst needs the total sales for each product on each date, with exactly one result row per product-date pair. Their window-function query repeats rows. Which query gives the required result?",
+ "options": [
+  "```sql\nSELECT product_id, sale_date, sale_amount,\n       SUM(sale_amount) OVER (\n         PARTITION BY product_id ORDER BY sale_date\n       ) AS daily_total\nFROM sales\nORDER BY product_id, sale_date;\n```",
+  "```sql\nSELECT product_id, sale_date, sale_amount,\n       SUM(sale_amount) OVER (\n         ORDER BY product_id, sale_date\n       ) AS daily_total\nFROM sales\nORDER BY product_id, sale_date;\n```",
+  "```sql\nSELECT product_id, sale_date, sale_amount,\n       ROW_NUMBER() OVER (\n         PARTITION BY product_id ORDER BY sale_date\n       ) AS row_num\nFROM sales\nORDER BY product_id, sale_date;\n```",
+  "```sql\nSELECT product_id, sale_date,\n       SUM(sale_amount) AS daily_total\nFROM sales\nGROUP BY product_id, sale_date\nORDER BY product_id, sale_date;\n```"
+ ],
+ "source_explanation": "Correct Answer: D\n\nExam Reasoning Explanation\n\n`GROUP BY product_id, sale_date` combines all sales for each product-date pair into one group. `SUM(sale_amount)` then returns one total for that group.\n\nKey Exam Clues\n\nThe requirement says exactly one row per product per day. That calls for grouping at the product-date level.\n\nWhy This Is Correct\n\nD groups by both required dimensions, sums the sales amounts, and returns no individual sale rows.\n\nWhy the Other Options Are Not the Best Fit\n\n- A: Its window calculation retains the original rows and orders values across dates.\n\n- B: Its window calculation also retains the original rows and does not partition totals by product and date.\n\n- C: `ROW_NUMBER()` numbers rows; it neither sums sales nor collapses them into groups.\n\nExam Trap\n\nA window function can calculate a value across related rows, but it does not by itself reduce those rows to one per group.\n\nFoundation Concept\n\nUse `GROUP BY` when the output needs one row per group. Use a window function when individual rows must remain visible alongside a calculation.\n\nReal-World Connection\n\nA daily product-sales report can use D directly if `sale_date` is a date. If it contains timestamps, first convert them to dates so sales at different times on the same day group together.\n\nMemory Hook\n\nOne row per group → `GROUP BY`.\n\n30-Second Exam Takeaway\n\nChoose D: group by product and date, then sum `sale_amount`.\n\nOfficial References\n\n[Databricks — GROUP BY clause.](https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-qry-select-groupby) Documents grouping rows and calculating aggregates for each group.\n\n[Databricks — sum aggregate function.](https://docs.databricks.com/aws/en/sql/language-manual/functions/sum)Documents summing values within a group.\n\n[Databricks — Window functions.](https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-window-functions) Documents calculations over groups of rows while retaining query rows.\n\n[Databricks — row_number ranking window function.](https://docs.databricks.com/aws/en/sql/language-manual/functions/row_number) Documents row numbering rather than aggregation.",
+ "source_option_explanations": [
+  "A: Its window calculation retains the original rows and orders values across dates.",
+  "B: Its window calculation also retains the original rows and does not partition totals by product and date.",
+  "C: `ROW_NUMBER()` numbers rows; it neither sums sales nor collapses them into groups.",
+  "Correct Answer: D\n\nExam Reasoning Explanation\n\n`GROUP BY product_id, sale_date` combines all sales for each product-date pair into one group. `SUM(sale_amount)` then returns one total for that group.\n\nKey Exam Clues\n\nThe requirement says exactly one row per product per day. That calls for grouping at the product-date level.\n\nWhy This Is Correct\n\nD groups by both required dimensions, sums the sales amounts, and returns no individual sale rows."
+ ],
+ "references": [
+  "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-qry-select-groupby",
+  "https://docs.databricks.com/aws/en/sql/language-manual/functions/sum",
+  "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-window-functions",
+  "https://docs.databricks.com/aws/en/sql/language-manual/functions/row_number"
+ ],
+ "source_url": "https://www.udemy.com/course/databricks-certified-data-analyst-associate-practice-tests-z/",
+ "explanation_ja": "回答後の英語原文解説を参照してください。",
+ "distractors_ja": [
+  "原文解説を参照してください。",
+  "原文解説を参照してください。",
+  "原文解説を参照してください。",
+  "原文解説を参照してください。"
+ ],
+ "validation": "添付の英語原文と正答キーを保持。日本語の全文訳は未収録。原資料に由来する旧UI・用語を含みます。"
+}

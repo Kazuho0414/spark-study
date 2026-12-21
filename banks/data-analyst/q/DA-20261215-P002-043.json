@@ -1,0 +1,29 @@
+{
+ "stem": "An analyst has built a Databricks dashboard for daily sales and store performance. Area managers need updated results without manually refreshing it. Which approach should the analyst use?",
+ "options": [
+  "Install a browser extension that reloads the dashboard tab periodically.",
+  "Export a PDF of the dashboard the previous night.",
+  "Configure the dashboard’s built-in schedule to refresh it at regular intervals.",
+  "Ask managers to click Refresh whenever they need current results."
+ ],
+ "source_explanation": "Correct Answer: C\n\nExam Reasoning Explanation\n\nA dashboard schedule runs its dataset queries at the chosen interval and refreshes the results used by the dashboard.\n\nKey Exam Clues\n\nThe managers need automatic, regular updates with no manual action.\n\nWhy This Is Correct\n\nC uses Databricks’ built-in scheduling feature. The analyst can set a refresh frequency and start time from the dashboard’s Schedule control.\n\nWhy the Other Options Are Not the Best Fit\n\n- A: Reloading a browser tab is not a dashboard data-refresh schedule.\n\n- B: A PDF is a snapshot and will not update as sales data changes.\n\n- D: Pressing Refresh requires the manual action the analyst wants to avoid.\n\nExam Trap\n\nRefreshing a browser page and scheduling a dashboard data update are different actions. The schedule reruns the dashboard’s dataset logic.\n\nFoundation Concept\n\nScheduled dashboard updates refresh query results at a defined cadence. Subscriptions can separately send stakeholders snapshots after a scheduled run.\n\nReal-World Connection\n\nThe analyst could schedule the sales dashboard to update after the daily sales data has been loaded, so managers see the new figures when they open it.\n\nMemory Hook\n\nFresh dashboard data → dashboard Schedule.\n\n30-Second Exam Takeaway\n\nChoose C: use the dashboard’s built-in refresh schedule.\n\nOfficial References\n\n[Databricks — Manage scheduled dashboard updates and subscriptions.](https://docs.databricks.com/aws/en/dashboards/share/schedule-subscribe)Documents periodic dataset runs and the dashboard Schedule control.\n\n[Databricks — Dataset optimization and caching.](https://docs.databricks.com/aws/en/dashboards/caching) Explains how scheduled updates refresh dashboard results and caches.\n\n[Databricks — Certified Data Analyst Associate Exam Guide.](https://www.databricks.com/sites/default/files/2025-10/databricks-certified-data-analyst-associate-oct-2025.pdf)Includes scheduling automatic dashboard refreshes in this domain.",
+ "source_option_explanations": [
+  "A: Reloading a browser tab is not a dashboard data-refresh schedule.",
+  "B: A PDF is a snapshot and will not update as sales data changes.",
+  "Correct Answer: C\n\nExam Reasoning Explanation\n\nA dashboard schedule runs its dataset queries at the chosen interval and refreshes the results used by the dashboard.\n\nKey Exam Clues\n\nThe managers need automatic, regular updates with no manual action.\n\nWhy This Is Correct\n\nC uses Databricks’ built-in scheduling feature. The analyst can set a refresh frequency and start time from the dashboard’s Schedule control.",
+  "D: Pressing Refresh requires the manual action the analyst wants to avoid."
+ ],
+ "references": [
+  "https://docs.databricks.com/aws/en/dashboards/share/schedule-subscribe",
+  "https://docs.databricks.com/aws/en/dashboards/caching"
+ ],
+ "source_url": "https://www.udemy.com/course/databricks-certified-data-analyst-associate-practice-tests-z/",
+ "explanation_ja": "回答後の英語原文解説を参照してください。",
+ "distractors_ja": [
+  "原文解説を参照してください。",
+  "原文解説を参照してください。",
+  "原文解説を参照してください。",
+  "原文解説を参照してください。"
+ ],
+ "validation": "添付の英語原文と正答キーを保持。日本語の全文訳は未収録。原資料に由来する旧UI・用語を含みます。"
+}

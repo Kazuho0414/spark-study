@@ -1,0 +1,49 @@
+{
+ "stem": "A batch PySpark workload reads the current contents of the `accounts`, `orders`, and `items` tables, joins them, and writes the enriched results using:\n\n```\nfinalDF.write \\\n    .mode(\"overwrite\") \\\n    .saveAsTable(\"enriched_itemized_orders_by_account\")\n```\n\nWhat happens when the code executes?",
+ "options": [
+  "A. Only changed target rows are updated using `accountID` as a primary key.",
+  "B. The target table is completely overwritten with joined results calculated from the current snapshots of all three source tables.",
+  "C. The transformations remain unevaluated until someone queries the target table.",
+  "D. New source records are automatically detected and selectively processed before the target is overwritten."
+ ],
+ "stem_ja": "バッチのPySparkワークロードがaccounts、orders、itemsの各テーブルの現在の内容を読み、結合し、次のコードで補完済みの結果を書き込みます。\n\n```\nfinalDF.write \\\n    .mode(\"overwrite\") \\\n    .saveAsTable(\"enriched_itemized_orders_by_account\")\n```\n\nこのコードを実行するとどうなりますか。",
+ "options_ja": [
+  "accountIDを主キーとして、変更された対象行だけを更新する。",
+  "3つすべてのソーステーブルの現在のスナップショットから結合結果を計算し、対象テーブル全体を上書きする。",
+  "誰かが対象テーブルをクエリするまで、変換は評価されないままとなる。",
+  "対象を上書きする前に、新しいソースレコードを自動検出し、選択的に処理する。"
+ ],
+ "explanation_ja": "バッチの結合結果を計算し、overwriteで対象テーブルの現在の内容を置き換えます。saveAsTableによる書込みはアクションなので、その時点で遅延評価の計画が実行されます。主キー単位の更新や変更分の自動検出はありません。「readはバッチ、overwriteは全置換」をコードから読み取ります。",
+ "distractors_ja": [
+  "overwriteに主キー単位の更新機能はありません。行ごとの更新にはMERGEなどの明示的な処理が必要です。",
+  "現在の3表をバッチで読み、その結合結果で対象テーブルを上書きするコードです。",
+  "書込み自体がアクションです。後で対象をクエリするまで処理が保留されるわけではありません。",
+  "通常のバッチ読取りには、変更分だけを自動検出する機能はありません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/pyspark/reference/classes/dataframewriter",
+ "references": [
+  "https://docs.databricks.com/aws/en/pyspark/reference/classes/dataframewriter",
+  "https://docs.databricks.com/aws/en/pyspark",
+  "https://docs.databricks.com/aws/en/pyspark/reference/classes/dataframewriter/mode",
+  "https://docs.databricks.com/aws/en/optimizations/isolation"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。",
+ "revision": {
+  "id": "DEPRO-JA-20261111",
+  "reason": "DataFrameWriterに存在しない.tableを、テーブル保存用の.saveAsTableへ最小修正。",
+  "original_correct": [
+   "B"
+  ],
+  "original_stem": "A batch PySpark workload reads the current contents of the `accounts`, `orders`, and `items` tables, joins them, and writes the enriched results using:\n\n```\nfinalDF.write \\\n    .mode(\"overwrite\") \\\n    .table(\"enriched_itemized_orders_by_account\")\n```\n\nWhat happens when the code executes?",
+  "original_options": [
+   "A. Only changed target rows are updated using `accountID` as a primary key.",
+   "B. The target table is completely overwritten with joined results calculated from the current snapshots of all three source tables.",
+   "C. The transformations remain unevaluated until someone queries the target table.",
+   "D. New source records are automatically detected and selectively processed before the target is overwritten."
+  ],
+  "sources": [
+   "https://docs.databricks.com/aws/en/pyspark/reference/classes/dataframewriter"
+  ]
+ }
+}

@@ -1,0 +1,61 @@
+{
+ "stem": "Consider the following code snippet from `my_spark_app.py`:\n\n```\nfrom pyspark.sql import SparkSession\nfrom pyspark.sql.functions import lit\nspark = SparkSession.builder.appName(\"CoreComponentsExample\").getOrCreate()\ndata = [(\"Alice\", 34), (\"Bob\", 36), (\"Cathy\", 31)]\ncolumns = [\"Name\", \"Age\"]\n \ndf = spark.createDataFrame(data, columns).withColumn(\"Status\", lit(\"Pass\"))\ndf_filtered = df.filter(df.Age > 35)\ndf_filtered.show()\n \nspark.stop()\n```\n\nWhat is the primary role of the Spark driver node in this application?",
+ "options": [
+  "A.\nThe driver coordinates execution by converting actions into tasks and distributing them to worker nodes.",
+  "B.\nThe driver node only provides the user interface used to monitor the Spark application.",
+  "C.\nThe driver node stores the DataFrame data and performs all computations locally.",
+  "D.\nThe driver node stores the final output after worker nodes complete their computations."
+ ],
+ "explanation_ja": "driverがアプリの制御・計画・task配布を担当する。withColumnの定数はlitで包む。",
+ "distractors_ja": [
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.withColumn.html",
+ "source_explanation": null,
+ "source_option_explanations": null,
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.withColumn.html",
+  "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.functions.lit.html",
+  "https://spark.apache.org/docs/latest/cluster-overview.html",
+  "https://spark.apache.org/docs/latest/web-ui.html"
+ ],
+ "images": [],
+ "revision": {
+  "id": "20261025-r1",
+  "reason": "withColumnの第2引数はColumnが必要。litをimportして文字列リテラルをColumn化する。",
+  "sources": [
+   "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.withColumn.html",
+   "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.functions.lit.html"
+  ],
+  "original_stem": "Consider the following code snippet from `my_spark_app.py`:\n\n```\nfrom pyspark.sql import SparkSession\nspark = SparkSession.builder.appName(\"CoreComponentsExample\").getOrCreate()\ndata = [(\"Alice\", 34), (\"Bob\", 36), (\"Cathy\", 31)]\ncolumns = [\"Name\", \"Age\"]\n \ndf = spark.createDataFrame(data, columns).withColumn(\"Status\", \"Pass\")\ndf_filtered = df.filter(df.Age > 35)\ndf_filtered.show()\n \nspark.stop()\n```\n\nWhat is the primary role of the Spark driver node in this application?",
+  "original_options": [
+   "A.\nThe driver coordinates execution by converting actions into tasks and distributing them to worker nodes.",
+   "B.\nThe driver node only provides the user interface used to monitor the Spark application.",
+   "C.\nThe driver node stores the DataFrame data and performs all computations locally.",
+   "D.\nThe driver node stores the final output after worker nodes complete their computations."
+  ],
+  "original_correct": [
+   "A"
+  ]
+ },
+ "validation": "公式仕様に基づき訂正。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "`my_spark_app.py`の次のコードを考えます。\n\n```\nfrom pyspark.sql import SparkSession\nfrom pyspark.sql.functions import lit\nspark = SparkSession.builder.appName(\"CoreComponentsExample\").getOrCreate()\ndata = [(\"Alice\", 34), (\"Bob\", 36), (\"Cathy\", 31)]\ncolumns = [\"Name\", \"Age\"]\n \ndf = spark.createDataFrame(data, columns).withColumn(\"Status\", lit(\"Pass\"))\ndf_filtered = df.filter(df.Age > 35)\ndf_filtered.show()\n \nspark.stop()\n```\n\nこのアプリケーションにおけるSpark Driverノードの主な役割は何ですか？",
+  "options": [
+   "アクションをタスクに変換してWorkerノードに配布し、実行を調整する。",
+   "Sparkアプリケーションの監視に使うユーザーインターフェースだけを提供する。",
+   "DataFrameのデータを保存し、すべての計算をローカルで実行する。",
+   "Workerノードが計算を終えた後、最終出力を保存する。"
+  ],
+  "explanation": "ドライバーはアプリケーションの制御役です。showなどのアクションを受けて実行を調整し、エグゼキューターへタスクを割り当てます。",
+  "reasons": [
+   "計画・スケジューリング・実行調整という中心的な役割です。",
+   "UIも提供しますが、それだけが役割ではありません。",
+   "分散計算のデータ処理は主にエグゼキューターが行います。",
+   "すべての出力をドライバーへ保存するとは限りません。"
+  ]
+ }
+}

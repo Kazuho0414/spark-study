@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\ncase",
+ "stem_ja": "「case」の意味として最も適切なものを選んでください。",
+ "options": [
+  "事例・案件・調査対象",
+  "引き起こす・原因",
+  "条項・節",
+  "分類する・分類"
+ ],
+ "options_ja": [
+  "事例・案件・調査対象",
+  "引き起こす・原因",
+  "条項・節",
+  "分類する・分類"
+ ],
+ "explanation_ja": "case ＝ 事例・案件・調査対象。\ncase＝場合／調査案件、claim＝主張／保険金請求。業務の文脈で読む。",
+ "distractors_ja": [
+  "正解。case は「事例・案件・調査対象」です。",
+  "これは cause の意味です。case は「事例・案件・調査対象」です。",
+  "これは clause の意味です。case は「事例・案件・調査対象」です。",
+  "これは classify の意味です。case は「事例・案件・調査対象」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

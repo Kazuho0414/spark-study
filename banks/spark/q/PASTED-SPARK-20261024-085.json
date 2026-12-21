@@ -1,0 +1,48 @@
+{
+ "stem": "A Data Analyst is working with a DataFrame named employees_df and wants to retrieve employees who have five or more years of tenure so they can be recognized.\n\nWhich code snippet correctly filters the DataFrame and displays the employees who meet this condition?",
+ "options": [
+  "A.\nemployees_df.filter(employees_df.tenure >= 5).show()",
+  "B.\nemployees_df.where(employees_df.tenure >= 5)",
+  "C.\nfilter(employees_df.tenure >= 5)",
+  "D.\nemployees_df.filter(employees_df.tenure >= 5).collect()"
+ ],
+ "explanation_ja": "条件に合う行をfilterしshowで表示する。whereだけでは結果を表示しない。",
+ "distractors_ja": [
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.filter.html",
+ "source_explanation": "Correct answer: A\n\nWhy this option is correct\n\nIn PySpark, the `DataFrame.filter()` method is used to return rows that satisfy a given condition. After filtering, the `show()` method is commonly used to display the resulting rows in a readable tabular format in the console.\n\nThe correct code:\n\n```\nemployees_df.filter(employees_df.tenure >= 5).show()\n```\n\nExplanation:\n\n- \n`employees_df.filter(...)` applies the condition to the DataFrame.\n\n- \n`employees_df.tenure >= 5` selects employees with five or more years of tenure.\n\n- \n`.show()` prints the filtered results.\n\nThis satisfies both requirements:\n\n- \nFilter employees with tenure ≥ 5\n\n- \nDisplay the resulting records\n\nOfficial documentation:\n[https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.filter.html](https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.filter.html)\n\nThe documentation states that `filter()` returns a new DataFrame containing rows that satisfy the given condition, and `show()` displays those rows.\n\nWhy the other options are not the best choice\n\nOption B\n\n```\nemployees_df.where(employees_df.tenure >= 5)\n```\n\n`where()` is actually an alias of `filter()`, so the filtering logic is correct. However, this code does not display the results. It simply returns a new DataFrame. Since the question explicitly requires displaying the employees, the code is incomplete without `.show()`.\n\nDocumentation:\n[https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.where.html](https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.where.html)\n\nOption C\n\n```\nfilter(employees_df.tenure >= 5)\n```\n\nThis is incorrect because:\n\n- \n`filter()` is not called on the DataFrame.\n\n- \nPySpark filtering must be applied through `DataFrame.filter()` or `DataFrame.where()`.\n\n- \nThis code would raise an error because it lacks the DataFrame context.\n\nOption D\n\n```\nemployees_df.filter(employees_df.tenure >= 5).collect()\n```\n\nWhile this code does correctly filter the records, `collect()` returns all rows to the driver as a Python list, which is not intended for simply displaying results.\n\nKey issues:\n\n- \n`collect()` is not meant for display.\n\n- \nIt can cause memory issues if the dataset is large.\n\n- \nIn Spark workflows, `show()` is the standard method for displaying results safely.\n\nDocumentation:\n[https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.collect.html](https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.collect.html)\n\nNeed-to-know foundational concept\n\nIn Spark DataFrames:\n\n- \nTransformations (e.g., `filter`, `select`, `where`) define logical operations and produce new DataFrames.\n\n- \nActions (e.g., `show`, `collect`, `count`) trigger execution of the computation.\n\nHere:\n\n- \n`filter()` defines the filtering transformation.\n\n- \n`show()` is the action that executes the query plan and prints the results.\n\nUnderstanding the distinction between transformations and actions is fundamental for Spark performance and correct code behavior.",
+ "source_option_explanations": [
+  "Correct answer: A\n\nWhy this option is correct\n\nIn PySpark, the `DataFrame.filter()` method is used to return rows that satisfy a given condition. After filtering, the `show()` method is commonly used to display the resulting rows in a readable tabular format in the console.\n\nThe correct code:\n\n```\nemployees_df.filter(employees_df.tenure >= 5).show()\n```\n\nExplanation:\n\n- \n`employees_df.filter(...)` applies the condition to the DataFrame.\n\n- \n`employees_df.tenure >= 5` selects employees with five or more years of tenure.\n\n- \n`.show()` prints the filtered results.",
+  "Option B\n\n```\nemployees_df.where(employees_df.tenure >= 5)\n```\n\n`where()` is actually an alias of `filter()`, so the filtering logic is correct. However, this code does not display the results. It simply returns a new DataFrame. Since the question explicitly requires displaying the employees, the code is incomplete without `.show()`.",
+  "Option C\n\n```\nfilter(employees_df.tenure >= 5)\n```\n\nThis is incorrect because:\n\n- \n`filter()` is not called on the DataFrame.\n\n- \nPySpark filtering must be applied through `DataFrame.filter()` or `DataFrame.where()`.\n\n- \nThis code would raise an error because it lacks the DataFrame context.",
+  "Option D\n\n```\nemployees_df.filter(employees_df.tenure >= 5).collect()\n```\n\nWhile this code does correctly filter the records, `collect()` returns all rows to the driver as a Python list, which is not intended for simply displaying results."
+ ],
+ "references": [
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.filter.html",
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.where.html",
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.collect.html"
+ ],
+ "images": [],
+ "revision": null,
+ "validation": "設問・全選択肢を静的確認。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "データアナリストはemployees_dfというDataFrameを扱っており、勤続5年以上の従業員を表彰するため、該当する従業員を取得したいと考えています。\n\nこの条件を満たす従業員にDataFrameを正しく絞り込み、表示するコードはどれですか？",
+  "options": [
+   "employees_df.filter(employees_df.tenure >= 5).show()",
+   "employees_df.where(employees_df.tenure >= 5)",
+   "filter(employees_df.tenure >= 5)",
+   "employees_df.filter(employees_df.tenure >= 5).collect()"
+  ],
+  "explanation": "filterとwhereは条件に合うDataFrameを作る変換です。表として画面に表示するには、アクションのshowを呼びます。",
+  "reasons": [
+   "条件の抽出と表示を両方行います。",
+   "変換を定義するだけで、表示を実行していません。",
+   "設問のDataFrameを処理する正しい呼び方になっていません。",
+   "collectはRowのリストをドライバーへ返す操作で、showによる表の表示とは異なります。"
+  ]
+ }
+}

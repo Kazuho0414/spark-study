@@ -1,0 +1,46 @@
+{
+ "stem": "A PySpark application imports a custom pure-Python package named pricing_rules inside task functions. The package is installed on the submission machine but is absent on every executor. The engineer has pricing_rules.zip containing the package and wants to distribute it with the application. Which spark-submit option is appropriate?",
+ "options": [
+  "--executor-cores pricing_rules.zip",
+  "--py-files pricing_rules.zip",
+  "--driver-memory pricing_rules.zip",
+  "--name pricing_rules.zip"
+ ],
+ "stem_ja": "A PySpark application imports a custom pure-Python package named pricing_rules inside task functions. The package is installed on the submission machine but is absent on every executor. The engineer has pricing_rules.zip containing the package and wants to distribute it with the application. Which spark-submit option is appropriate?",
+ "options_ja": [
+  "--executor-cores pricing_rules.zip",
+  "--py-files pricing_rules.zip",
+  "--driver-memory pricing_rules.zip",
+  "--name pricing_rules.zip"
+ ],
+ "explanation_ja": "pure-Pythonの.py/.zip/.eggは--py-filesでapplicationと一緒に配布できる。driverにだけ存在するpackageが全executorへ自動installされるわけではない。",
+ "distractors_ja": [
+  "executor-coresはCPU数を指定する。",
+  "正答。Python code archiveをexecutorへ配布する指定。",
+  "driver-memoryはheap量を指定する。",
+  "nameはapplication表示名でありcodeを配布しない。"
+ ],
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/submitting-applications.html#bundling-your-applications-dependencies"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/submitting-applications.html#bundling-your-applications-dependencies",
+ "validation": "公式文書と選択肢の整合性を確認。実行未検証。",
+ "revision": null,
+ "images": [],
+ "feedback_ja": {
+  "stem": "PySparkアプリケーションは、タスク関数内でpricing_rulesという独自の純Pythonパッケージをインポートします。このパッケージは投入元のマシンにはインストールされていますが、どのExecutorにもありません。エンジニアはパッケージを含むpricing_rules.zipを持っており、アプリケーションとともに配布したいと考えています。適切なspark-submitオプションはどれですか？",
+  "options": [
+   "--executor-cores pricing_rules.zip",
+   "--py-files pricing_rules.zip",
+   "--driver-memory pricing_rules.zip",
+   "--name pricing_rules.zip"
+  ],
+  "explanation": "純Pythonの.py・.zip・.eggは、--py-filesでアプリケーションと一緒に配布できます。送信元にインストール済みでも、リモートの実行環境へ自動で導入されるとは限りません。",
+  "reasons": [
+   "executor-coresはCPU数を指定する。",
+   "Python code archiveをエグゼキューターへ配布する指定。",
+   "driver-memoryはheap量を指定する。",
+   "nameはアプリケーション表示名でありcodeを配布しない。"
+  ]
+ }
+}

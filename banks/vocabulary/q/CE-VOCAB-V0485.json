@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nconditions",
+ "stem_ja": "「conditions」の意味として最も適切なものを選んでください。",
+ "options": [
+  "回復する・復元する",
+  "文脈内の情報や指示が衝突している状態",
+  "条件・状態",
+  "チェックポイント・再開用の状態保存点"
+ ],
+ "options_ja": [
+  "回復する・復元する",
+  "文脈内の情報や指示が衝突している状態",
+  "条件・状態",
+  "チェックポイント・再開用の状態保存点"
+ ],
+ "explanation_ja": "conditions ＝ 条件・状態。",
+ "distractors_ja": [
+  "これは recover の意味です。conditions は「条件・状態」です。",
+  "これは context clash の意味です。conditions は「条件・状態」です。",
+  "正解。conditions は「条件・状態」です。",
+  "これは checkpoint の意味です。conditions は「条件・状態」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

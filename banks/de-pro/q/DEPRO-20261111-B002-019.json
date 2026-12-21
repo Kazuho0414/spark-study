@@ -1,0 +1,38 @@
+{
+ "stem": "Which statement accurately describes data storage and query optimization for Delta Lake tables on Databricks?",
+ "options": [
+  "A. Parquet compresses data row by row, and string values are compressed only when individual characters repeat.",
+  "B. For Unity Catalog external Delta tables, data-skipping statistics are collected by default for the first 32 schema columns and used to skip irrelevant files when queries apply filters.",
+  "C. Standard views continuously maintain cached results containing the latest versions of their source tables.",
+  "D. Primary-key and foreign-key constraints are enforced to prevent duplicate or invalid values from entering Delta tables.",
+  "E. `ZORDER BY` can be applied only to columns containing numeric values."
+ ],
+ "stem_ja": "Databricks上のDelta Lakeテーブルのデータ保存とクエリ最適化について、正しい説明はどれですか。",
+ "options_ja": [
+  "Parquetは行単位で圧縮し、文字列は個々の文字が繰り返されるときだけ圧縮される。",
+  "Unity Catalogの外部Deltaテーブルでは、既定でスキーマの先頭32列のデータスキッピング統計を収集し、フィルター付きクエリで不要なファイルを読み飛ばす。",
+  "通常のビューは、ソーステーブルの最新バージョンを含むキャッシュ結果を継続的に維持する。",
+  "主キーと外部キー制約を強制し、重複値や不正な値がDeltaテーブルへ入るのを防ぐ。",
+  "ZORDER BYは、数値を含む列にしか適用できない。"
+ ],
+ "explanation_ja": "外部Deltaテーブルの既定では先頭32列が統計の対象です。ファイルごとの最小・最大などを使い、条件に一致し得ないファイルを読み飛ばします。管理テーブルでは予測的最適化による統計管理などもあるため、「常に全テーブルが32列限定」と一般化しないことが重要です。",
+ "distractors_ja": [
+  "Parquetは列指向であり、文字の反復だけに限る圧縮ではありません。",
+  "外部Deltaテーブルの既定統計と、データスキッピングの役割を説明しています。",
+  "通常のビューはクエリ定義であり、結果を継続保存するものではありません。",
+  "主キー・外部キーは情報用で、通常はデータを自動拒否しません。",
+  "ZORDER BYは数値列だけに限定されません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/query/formats/parquet",
+ "references": [
+  "https://docs.databricks.com/aws/en/query/formats/parquet",
+  "https://docs.databricks.com/aws/en/tables/data-skipping?utm_source=chatgpt.com",
+  "https://docs.databricks.com/aws/en/tables/data-skipping",
+  "https://docs.databricks.com/aws/en/data-engineering/tables-views",
+  "https://docs.databricks.com/aws/en/tables/constraints",
+  "https://docs.databricks.com/aws/en/delta/",
+  "https://docs.databricks.com/aws/en/ldp/concepts/materialized-views"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

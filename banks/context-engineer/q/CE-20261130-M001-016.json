@@ -1,0 +1,31 @@
+{
+ "stem": "A pharma company's medical-information agent was evaluated in MLflow on the same 300-question dataset with two system prompt versions from the prompt registry.\n\nVersion 2 adds a 3,200-token appendix of product monographs, which the retrieval tool already returns when needed.\n\nWhich conclusion should the engineer draw?\n\n```\nversion  avg_input_tokens  correctness  retrieval_groundedness\nv1       4,100             0.89         0.93\nv2       7,300             0.90         0.93\n```",
+ "options": [
+  "Keep v1, since the appendix nearly doubles input tokens for a one-point gain, and it repeats what retrieval already returns.",
+  "Promote v2, since correctness is higher and groundedness is unchanged, so the extra input tokens buy a measurable improvement.",
+  "Promote v2 but move the appendix to the end of the prompt, since its position rather than its size drives the token increase.",
+  "Keep v1 and cut its retrieval to fewer chunks, since the results show retrieved context is what drives the token cost."
+ ],
+ "source_explanation": "Comparing two prompt versions on the same dataset and judges isolates the effect of the change.\n\nHere the extra element is a static appendix that repeats content the agent already retrieves on demand, and it raises input tokens by about 78% for a gain of about three questions in 300. That does not justify the cost.\n\nIn practice: before promoting a longer prompt, name the element that adds the tokens and check that it moves a score you care about.\n\nResources:\n• [Databricks Docs — Tutorial: Evaluate and improve an agent](https://docs.databricks.com/aws/en/mlflow3/genai/eval-monitor/evaluate-app)\n• [Databricks Docs — Prompt Registry](https://docs.databricks.com/aws/en/mlflow3/genai/prompt-version-mgmt/prompt-registry/)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://docs.databricks.com/aws/en/mlflow3/genai/eval-monitor/evaluate-app",
+  "https://docs.databricks.com/aws/en/mlflow3/genai/prompt-version-mgmt/prompt-registry/"
+ ],
+ "stem_ja": "製薬会社の医薬品情報エージェントを、プロンプトレジストリ内の2つのシステムプロンプト版について、同じ300問のデータセットを使いMLflowで評価しました。\n\nバージョン2では、必要なときに検索ツールからすでに返される製品モノグラフを、3,200トークンの付録として追加しています。\n\nエンジニアはどの結論を出すべきですか？\n\n```\nversion  avg_input_tokens  correctness  retrieval_groundedness\nv1       4,100             0.89         0.93\nv2       7,300             0.90         0.93\n```",
+ "options_ja": [
+  "付録は検索で返される内容と重複し、1ポイントの向上に対し入力をほぼ倍増させるため、v1を維持する。",
+  "正確さが上がり根拠への準拠度も変わらないので、追加トークンで測定可能な改善を得られるv2を採用する。",
+  "入力増加の原因は付録の大きさより位置にあるため、付録をプロンプト末尾へ移してv2を採用する。",
+  "検索したコンテキストが費用の原因だと結果から分かるため、v1を維持して検索チャンク数を減らす。"
+ ],
+ "explanation_ja": "同じ評価条件で、何を追加し、何がどれだけ改善したかを確認します。付録は必要時に取得できる内容と重複し、入力は約78%増えたのに正答率の改善は1ポイント、300問なら約3問分です。この設問では重複した常時入力を避けるv1が妥当です。入力の長さだけでなく、増加分に見合う成果を評価しましょう。",
+ "distractors_ja": [
+  "正解です。必要時取得と重複する大きな付録に対し、改善が小さい結果です。",
+  "改善はありますが、費用増加と重複の大きさを評価していません。",
+  "同じ付録を移動しても、トークン数自体は減りません。",
+  "増えた要素は付録です。検索件数を減らす根拠は示されていません。"
+ ],
+ "validation": "提供されたMock Exam 1 問16。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

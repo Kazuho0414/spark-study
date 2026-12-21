@@ -1,0 +1,31 @@
+{
+ "stem": "A meal-kit company's recipe assistant uses recall and remember tools against a Lakebase-backed memory store. Each customer's allergies are saved under the path /preferences/allergies/ and must shape every recipe suggestion.\n\nMLflow traces show the model often answers without calling recall, and several suggestions contained a stored allergen.\n\nWhich change makes the allergies reliably present?",
+ "options": [
+  "Rewrite the remember tool's description so the model saves each allergy again whenever a customer repeats it in a new conversation.",
+  "At session start, list the customer's entries under the allergies path prefix and add them to the instructions, so every suggestion sees them without a tool call.",
+  "Create a memory pipeline on a daily schedule so allergies that customers mention in conversations are distilled into the memory store.",
+  "Raise the limit on the recall tool so that, whenever the model does call it, every allergy entry for that customer comes back."
+ ],
+ "source_explanation": "Dynamic recall depends on the model choosing to call the tool, which is fine for optional context but risky for facts that must apply on every turn.\n\nAgent memory lets your code list an actor's entries filtered by a path prefix, so the app can load the allergy entries once at session start and place them in the instructions, a static load that does not depend on the model.\n\nIn practice: keep must-apply memories static and leave the long tail of optional memories to the recall tool.\n\nResources:\n• [Databricks Docs — Agent memory](https://docs.databricks.com/aws/en/agents/agent-memory/managed-memory)\n• [Databricks Docs — Tutorial: Add sessions and memory to an existing agent](https://docs.databricks.com/aws/en/agents/agent-memory/existing-agent-tutorial)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://docs.databricks.com/aws/en/agents/agent-memory/managed-memory",
+  "https://docs.databricks.com/aws/en/agents/agent-memory/existing-agent-tutorial"
+ ],
+ "stem_ja": "あるミールキット会社のレシピアシスタントは、Lakebaseを基盤にしたmemory storeに対してrecallとrememberツールを使う。顧客ごとのアレルギーは /preferences/allergies/ というパスの下に保存され、すべてのレシピ提案へ反映しなければならない。\n\nMLflowトレースでは、モデルがrecallを呼ばずに回答することが多く、保存済みのアレルゲンを含む提案がいくつか見つかった。\n\nアレルギーを確実にコンテキストに含める変更はどれか？",
+ "options_ja": [
+  "顧客が新しい会話でアレルギーを再び伝えるたびに、それを保存し直すようrememberツールの説明を書き換える。",
+  "セッション開始時に、その顧客のアレルギーパスの接頭辞に該当するエントリを一覧取得して指示へ追加し、ツール呼び出しなしでも各提案から見えるようにする。",
+  "毎日実行するメモリパイプラインを作り、会話で顧客が伝えたアレルギーをmemory storeへ抽出する。",
+  "モデルがrecallを呼んだときには顧客のアレルギーがすべて返るよう、recallツールの取得上限を増やす。"
+ ],
+ "explanation_ja": "情報は保存済みでも、モデルが想起ツールを呼ばなければ使えない。必ず守るべきアレルギーは、アプリ側で顧客に対応するパスから取得し、セッション開始時の指示に入れる。保存・抽出の強化と、回答時に必ず存在させる取得設計を区別する。任意のツール選択に安全上重要な制約を委ねない。",
+ "distractors_ja": [
+  "問題は保存不足ではなく、保存した情報を回答前に取得しないことである。",
+  "正解。モデルの任意の判断に依存せず、開始時に必要な制約を渡す。",
+  "抽出してもrecallを呼ばない問題は残る。",
+  "recall自体が呼ばれないときには、取得上限を増やしても効果がない。"
+ ],
+ "validation": "提供されたMock Exam 4 問25。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

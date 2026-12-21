@@ -1,0 +1,63 @@
+{
+ "stem": "Which of the following Spark execution/deployment modes runs the driver and tasks locally on a single machine, without a separate distributed cluster?",
+ "options": [
+  "A.\nStandard mode",
+  "B.\nCluster mode",
+  "C.\nLocal mode",
+  "D.\nAll of these responses require executors to run on a single worker node.",
+  "E.\nClient mode"
+ ],
+ "explanation_ja": "local modeではdriverとtaskを単一マシンで動かす。別々のworkerノードを必要としない。",
+ "distractors_ja": [
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/submitting-applications.html#master-urls",
+ "source_explanation": null,
+ "source_option_explanations": null,
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/submitting-applications.html#master-urls",
+  "https://spark.apache.org/docs/latest/submitting-applications.html"
+ ],
+ "images": [],
+ "revision": {
+  "id": "20261025-r1",
+  "reason": "local modeはdriverとtaskを単一マシンの同一プロセスで実行するモード。worker上に独立executorsが必要という誤解を修正。",
+  "sources": [
+   "https://spark.apache.org/docs/3.5.6/submitting-applications.html#master-urls"
+  ],
+  "original_stem": "Which of the following Spark execution/deployment modes requires that all executors run on a single worker node?",
+  "original_options": [
+   "A.\nStandard mode",
+   "B.\nCluster mode",
+   "C.\nLocal mode",
+   "D.\nAll of these responses require executors to run on a single worker node.",
+   "E.\nClient mode"
+  ],
+  "original_correct": [
+   "C"
+  ]
+ },
+ "validation": "公式仕様に基づき訂正。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "別の分散クラスターを使わず、1台のマシン上でDriverとタスクをローカルに実行するSparkの実行・デプロイモードはどれですか？",
+  "options": [
+   "スタンダードモード。",
+   "クラスターモード。",
+   "ローカルモード。",
+   "どの選択肢でも、Executorは1台のWorkerノード上で実行する必要がある。",
+   "クライアントモード。"
+  ],
+  "explanation": "localモードでは、1台のマシン内でSparkを実行します。clientとclusterは主にドライバーの配置の違いで、単一マシン実行を意味しません。",
+  "reasons": [
+   "この分類の正式な実行モード名ではありません。",
+   "ドライバーをクラスター側へ配置するモードです。",
+   "単一マシンでの実行という条件に一致します。",
+   "分散クラスターでは複数ワーカーを使用できます。",
+   "ドライバーがクライアント上で動くという意味で、タスクは分散実行できます。"
+  ]
+ }
+}

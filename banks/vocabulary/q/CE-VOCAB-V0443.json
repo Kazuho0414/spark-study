@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\ncapabilities",
+ "stem_ja": "「capabilities」の意味として最も適切なものを選んでください。",
+ "options": [
+  "候補・候補結果",
+  "能力がある・機能・実行能力",
+  "構成要素・コンポーネント",
+  "上位担当へ引き継ぐ・対応を強める"
+ ],
+ "options_ja": [
+  "候補・候補結果",
+  "能力がある・機能・実行能力",
+  "構成要素・コンポーネント",
+  "上位担当へ引き継ぐ・対応を強める"
+ ],
+ "explanation_ja": "capabilities ＝ 能力がある・機能・実行能力。",
+ "distractors_ja": [
+  "これは candidate の意味です。capabilities は「能力がある・機能・実行能力」です。",
+  "正解。capabilities は「能力がある・機能・実行能力」です。",
+  "これは component の意味です。capabilities は「能力がある・機能・実行能力」です。",
+  "これは escalation の意味です。capabilities は「能力がある・機能・実行能力」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

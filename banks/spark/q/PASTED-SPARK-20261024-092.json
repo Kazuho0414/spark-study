@@ -1,0 +1,64 @@
+{
+ "stem": "A data engineer is running a Spark job to process 1 TB of data stored in a distributed storage system such as S3 or ADLS. The Spark cluster consists of 10 nodes, each providing 16 CPU cores. When reviewing the Spark UI, the engineer observes the following:\n\n• On the Executors page, the number of Active Tasks is much lower than the total available cores.\n• On the Stages page, the small number of tasks each read large input partitions and some tasks spill to disk.\n• On the Jobs page, the total number of tasks is significantly smaller than the number of available CPUs.\n\nWhich approach provides a data-volume-based initial partition estimate to benchmark and tune, rather than assuming a fixed or CPU-only count is always optimal?",
+ "options": [
+  "A.\nConfigure the number of partitions to match the total number of CPUs in the cluster to maximize parallel processing.",
+  "B.\nSet a fixed partition count, such as 200, to maintain consistency across different jobs.",
+  "C.\nSet the number of partitions equal to the number of cluster nodes to evenly distribute data across the nodes.",
+  "D.\nDetermine the number of partitions by dividing the dataset size (1 TB) by an appropriate partition size, such as 128 MB."
+ ],
+ "explanation_ja": "Dはデータ量を目標partitionサイズで割る初期見積り。128MBなどの値や算出partition数が常に最適とは限らない。task時間、spill、並列度、source/処理内容を実測して調整する。",
+ "distractors_ja": [
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/sql-performance-tuning.html",
+ "source_explanation": "Correct answer: D\n\nWhy this option is correct\n\nIn Spark, optimal partitioning is typically determined by the size of the dataset and the desired partition size, not simply by CPU count or number of nodes.\n\nA common best practice is to create partitions that are approximately 128 MB to 256 MB in size. This size balances:\n\n- \nEfficient disk and network throughput\n\n- \nParallel processing\n\n- \nReasonable task scheduling overhead\n\nFor the dataset in this scenario:\n\nDataset size:\n\n```\n1 TB ≈ 1024 GB\n```\n\nUsing a 128 MB partition size:\n\n```\n1 TB / 128 MB ≈ 8192 partitions\n```\n\nThis produces thousands of tasks, allowing Spark to:\n\n- \nFully utilize available executors\n\n- \nMaintain high parallelism\n\n- \nAvoid tasks that are too small or too large\n\nSince the Spark UI shows very few tasks relative to the available cores, the dataset is currently under-partitioned, causing low cluster utilization.\n\nDetermining partitions based on data size divided by an optimal partition size is the recommended approach.\n\nOfficial documentation:\n[https://spark.apache.org/docs/latest/sql-performance-tuning.html](https://spark.apache.org/docs/latest/sql-performance-tuning.html)\n\nThe Spark performance tuning guide explains that partition sizing should generally target 100–200 MB per partition for efficient distributed processing.\n\nWhy the other options are not the best choice\n\nOption A — Match partitions to total CPUs\n\nThe cluster has:\n\n```\n10 nodes × 16 cores = 160 cores\n```\n\nSetting partitions to 160 would create only 160 tasks, which is extremely small for processing 1 TB of data. This would lead to very large partitions and long-running tasks, limiting scalability.\n\nOption B — Fixed partition count (e.g., 200)\n\nUsing a fixed partition number across all jobs ignores dataset size variability. For large datasets like 1 TB, 200 partitions would still produce partitions that are far too large, resulting in inefficient processing.\n\nOption C — Number of partitions equal to nodes\n\nSetting partitions equal to 10 nodes would create only 10 tasks, which would drastically underutilize the cluster. Each partition would contain about 100 GB of data, causing severe performance bottlenecks.\n\nNeed-to-know foundational concept\n\nSpark parallelism depends on partition count, not cluster size alone.\n\nA widely accepted rule for partition sizing:\n\n```\nPartition count ≈ Dataset size / Ideal partition size\n```\n\nTypical recommended partition size:\n\n```\n128 MB – 256 MB per partition\n```\n\nBenefits of proper partition sizing:\n\n- \nMaximizes parallelism\n\n- \nImproves cluster utilization\n\n- \nPrevents straggler tasks\n\n- \nReduces memory pressure per executor\n\nThis data-driven partitioning strategy is a fundamental Spark performance tuning practice when processing large-scale distributed datasets.",
+ "source_option_explanations": [
+  "Option A — Match partitions to total CPUs\n\nThe cluster has:\n\n```\n10 nodes × 16 cores = 160 cores\n```\n\nSetting partitions to 160 would create only 160 tasks, which is extremely small for processing 1 TB of data. This would lead to very large partitions and long-running tasks, limiting scalability.",
+  "Option B — Fixed partition count (e.g., 200)\n\nUsing a fixed partition number across all jobs ignores dataset size variability. For large datasets like 1 TB, 200 partitions would still produce partitions that are far too large, resulting in inefficient processing.",
+  "Option C — Number of partitions equal to nodes\n\nSetting partitions equal to 10 nodes would create only 10 tasks, which would drastically underutilize the cluster. Each partition would contain about 100 GB of data, causing severe performance bottlenecks.",
+  "Correct answer: D\n\nWhy this option is correct\n\nIn Spark, optimal partitioning is typically determined by the size of the dataset and the desired partition size, not simply by CPU count or number of nodes.\n\nA common best practice is to create partitions that are approximately 128 MB to 256 MB in size. This size balances:\n\n- \nEfficient disk and network throughput\n\n- \nParallel processing\n\n- \nReasonable task scheduling overhead\n\nFor the dataset in this scenario:\n\nDataset size:\n\n```\n1 TB ≈ 1024 GB\n```\n\nUsing a 128 MB partition size:\n\n```\n1 TB / 128 MB ≈ 8192 partitions\n```\n\nThis produces thousands of tasks, allowing Spark to:\n\n- \nFully utilize available executors\n\n- \nMaintain high parallelism\n\n- \nAvoid tasks that are too small or too large\n\nSince the Spark UI shows very few tasks relative to the available cores, the dataset is currently under-partitioned, causing low cluster utilization.\n\nDetermining partitions based on data size divided by an optimal partition size is the recommended approach."
+ ],
+ "references": [
+  "https://spark.apache.org/docs/latest/sql-performance-tuning.html",
+  "https://spark.apache.org/docs/3.5.6/tuning.html#level-of-parallelism"
+ ],
+ "images": [],
+ "revision": {
+  "id": "20261025-preserve147-r1",
+  "reason": "少数の巨大taskと多数の短小taskという矛盾した症状を修正。128MBなどは最適値の保証ではなく実測前の初期見積りと明記。選択肢は保持。",
+  "sources": [
+   "https://spark.apache.org/docs/3.5.6/tuning.html#level-of-parallelism"
+  ],
+  "original_stem": "A data engineer is running a Spark job to process 1 TB of data stored in a distributed storage system such as S3 or ADLS. The Spark cluster consists of 10 nodes, each providing 16 CPU cores. When reviewing the Spark UI, the engineer observes the following:\n\n• On the Executors page, the number of Active Tasks is much lower than the total available cores.\n• On the Stages page, many tasks are finishing within milliseconds.\n• On the Jobs page, the total number of tasks is significantly smaller than the number of available CPUs.\n\nWhich approach should the engineer use to adjust partitioning for optimal resource utilization?",
+  "original_options": [
+   "A.\nConfigure the number of partitions to match the total number of CPUs in the cluster to maximize parallel processing.",
+   "B.\nSet a fixed partition count, such as 200, to maintain consistency across different jobs.",
+   "C.\nSet the number of partitions equal to the number of cluster nodes to evenly distribute data across the nodes.",
+   "D.\nDetermine the number of partitions by dividing the dataset size (1 TB) by an appropriate partition size, such as 128 MB."
+  ],
+  "original_correct": [
+   "D"
+  ],
+  "previous_revision": null
+ },
+ "validation": "設問・全選択肢を静的確認。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "データエンジニアは、S3やADLSなどの分散ストレージシステムに保存された1 TBのデータを処理するSparkジョブを実行しています。Sparkクラスターは10ノードで構成され、各ノードには16個のCPUコアがあります。Spark UIを確認すると、次のことが分かりました。\n\n- Executorsページでは、Active Tasksの数が利用可能なコアの総数より大幅に少ない。\n- Stagesページでは、少数のタスクがそれぞれ大きな入力パーティションを読み込み、一部のタスクでディスクへのスピルが発生している。\n- Jobsページでは、タスク総数が利用可能なCPU数より大幅に少ない。\n\n固定数やCPU数だけで決めた値が常に最適だと仮定せず、データ量に基づく初期パーティション数を見積もり、測定と調整を始める方法はどれですか？",
+  "options": [
+   "並列処理を最大限に行うため、パーティション数をクラスター全体のCPU数と同じに設定する。",
+   "異なるジョブ間で一貫性を保つため、200などの固定のパーティション数を設定する。",
+   "ノード間で均等にデータを分配するため、パーティション数をクラスターノード数と同じに設定する。",
+   "データセットのサイズ（1 TB）を128 MBなどの適切なパーティションサイズで割り、パーティション数を決める。"
+  ],
+  "explanation": "まずデータ量÷目標サイズで数を見積もり、タスク時間・spill・並列度を実測して調整します。128MBやコア数だけで最適値が決まるわけではありません。",
+  "reasons": [
+   "コア数は並列度の参考ですが、パーティションの大きさを考慮していません。",
+   "データ量や処理内容が変わるため、固定値が常に最適とは限りません。",
+   "ノードごとに1タスク相当では、多くのコアを活用できません。",
+   "データ量に基づく初期見積もりになり、実測調整の出発点になります。"
+  ]
+ }
+}

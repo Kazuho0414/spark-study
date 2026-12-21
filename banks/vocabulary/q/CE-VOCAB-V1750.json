@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\ncontext-propagation",
+ "stem_ja": "「context-propagation」の意味として最も適切なものを選んでください。",
+ "options": [
+  "伝播する・後続へ引き継ぐ",
+  "後続や別エージェントへ文脈を引き継ぐこと",
+  "取得や生成の後で行う追加処理",
+  "長期間・多段階にわたる"
+ ],
+ "options_ja": [
+  "伝播する・後続へ引き継ぐ",
+  "後続や別エージェントへ文脈を引き継ぐこと",
+  "取得や生成の後で行う追加処理",
+  "長期間・多段階にわたる"
+ ],
+ "explanation_ja": "context-propagation ＝ 後続や別エージェントへ文脈を引き継ぐこと。\ncontextは今回渡す文脈、historyは履歴、memoryは選び保存・再取得する記憶。",
+ "distractors_ja": [
+  "これは propagate の意味です。context-propagation は「後続や別エージェントへ文脈を引き継ぐこと」です。",
+  "正解。context-propagation は「後続や別エージェントへ文脈を引き継ぐこと」です。",
+  "これは post-processing の意味です。context-propagation は「後続や別エージェントへ文脈を引き継ぐこと」です。",
+  "これは long-horizon の意味です。context-propagation は「後続や別エージェントへ文脈を引き継ぐこと」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

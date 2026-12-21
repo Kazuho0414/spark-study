@@ -1,0 +1,38 @@
+{
+ "stem": "A streaming pipeline ingests records from five Kafka topics. During ingestion, the pipeline adds an `ingested_at TIMESTAMP` column. Only records from the `registration` topic contain personally identifiable information (PII).\n\nThe company must:\n\n- \nRestrict PII access to authorized principals.\n\n- \nRetain registration records for only 14 days.\n\n- \nRetain all non-PII records indefinitely.\n\nWhich solution best meets these requirements?",
+ "options": [
+  "A. Delete all records every 14 days and use Delta Lake time travel to preserve non-PII records.",
+  "B. Partition one table by `topic` and apply cloud-storage ACLs directly to the `topic=registration` directory.",
+  "C. Take no additional precautions because PII encoded as binary is not sensitive.",
+  "D. Select separate storage containers using the Kafka `partition` value and rely exclusively on storage ACLs.",
+  "E. Route registration records to a dedicated Unity Catalog managed table and other topics to a separate non-PII table. Grant least-privilege access to the PII table and apply an ingestion-time retention policy configured to meet the 14-day deletion requirement."
+ ],
+ "stem_ja": "ストリーミングパイプラインが5つのKafkaトピックからレコードを取り込み、取り込み時に`ingested_at TIMESTAMP`列を追加します。個人を特定できる情報（PII）を含むのは、`registration`トピックのレコードだけです。\n\n企業には次の要件があります。\n\n- PIIへのアクセスを、認可されたプリンシパルに限定する。\n- registrationのレコードは14日間だけ保持する。\n- PII以外のレコードは無期限に保持する。\n\n要件を最もよく満たす方法はどれですか。",
+ "options_ja": [
+  "14日ごとに全レコードを削除し、PII以外のレコードはDelta Lakeのタイムトラベルで保持する。",
+  "1つのテーブルをtopicでパーティション分割し、topic=registrationのディレクトリへクラウドストレージのACLを直接適用する。",
+  "バイナリとしてエンコードされたPIIは機密ではないため、追加対策を行わない。",
+  "Kafkaのpartition値で保存先コンテナーを分け、ストレージACLだけに依存する。",
+  "registrationを専用のUnity Catalog管理テーブルへ、他のトピックを別の非PIIテーブルへ振り分ける。PIIテーブルへ最小権限のアクセスを付与し、取り込み時刻に基づいて14日間の削除要件を満たす保持ポリシーを適用する。"
+ ],
+ "explanation_ja": "アクセス制御と保持期間が異なるデータは、テーブルを分けると管理しやすくなります。PII側だけに最小権限とingested_at基準の期限を設定し、非PII側は無期限に保持します。物理消去が必要なら、論理削除だけでなく、古いファイルの保持期間やパージ・VACUUMも14日の要件に合わせます。",
+ "distractors_ja": [
+  "非PIIも削除してしまい、タイムトラベルを無期限アーカイブの代わりにできません。",
+  "同一テーブルのパーティションディレクトリACLで、Unity Catalogの表単位管理を代替しません。",
+  "エンコードは匿名化ではなく、PIIの保護が引き続き必要です。",
+  "KafkaのpartitionはトピックによるPII区分と一致するとは限りません。",
+  "アクセスと保持の境界を分け、PII側だけに適切な制御を適用できます。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/tables/partitions?utm_source=chatgpt.com",
+ "references": [
+  "https://docs.databricks.com/aws/en/tables/partitions?utm_source=chatgpt.com",
+  "https://docs.databricks.com/aws/en/tables/partitions",
+  "https://docs.databricks.com/aws/en/data-governance/unity-catalog/access-control/privileges-reference",
+  "https://docs.databricks.com/aws/en/tables/operations/auto-ttl",
+  "https://docs.databricks.com/aws/en/data-governance/unity-catalog/filters-and-masks",
+  "https://docs.databricks.com/aws/en/tables/operations/vacuum",
+  "https://docs.databricks.com/aws/en/data-governance/unity-catalog/access-control/privileges-reference?utm_source=chatgpt.com"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

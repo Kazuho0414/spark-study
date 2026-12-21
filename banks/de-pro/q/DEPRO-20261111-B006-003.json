@@ -1,0 +1,32 @@
+{
+ "stem": "A data engineer uses expectations in a Lakeflow Spark Declarative Pipeline to validate streaming sensor readings. At present, readings of 120 or higher generate warnings but are still written to the Silver table.\n\nThe pipeline must now produce two mutually exclusive outputs:\n\n- \n`silver_sensor_readings` containing only readings below 120\n\n- \n`quarantine_sensor_readings` containing only readings of 120 or higher\n\nWhich implementation meets these requirements?",
+ "options": [
+  "```\nA.\n \n@dp.table\n@dp.expect(\n    \"valid_sensor_reading\",\n    \"reading < 120\"\n)\ndef silver_sensor_readings():\n    return spark.readStream.table(\n        \"bronze_sensor_readings\"\n    )\n \n@dp.table\n@dp.expect(\n    \"quarantine_candidate\",\n    \"reading >= 120\"\n)\ndef quarantine_sensor_readings():\n    return spark.readStream.table(\n        \"bronze_sensor_readings\"\n    )\n```",
+  "```\nB.\n \n@dp.table\n@dp.expect_or_drop(\n    \"valid_sensor_reading\",\n    \"reading < 120\"\n)\ndef silver_sensor_readings():\n    return spark.readStream.table(\n        \"bronze_sensor_readings\"\n    )\n \n@dp.table\n@dp.expect(\n    \"valid_sensor_reading\",\n    \"reading < 120\"\n)\ndef quarantine_sensor_readings():\n    return spark.readStream.table(\n        \"bronze_sensor_readings\"\n    )\n```",
+  "```\nC.\n \n@dp.table\n@dp.expect_or_drop(\n    \"valid_sensor_reading\",\n    \"reading < 120\"\n)\ndef silver_sensor_readings():\n    return spark.readStream.table(\n        \"bronze_sensor_readings\"\n    )\n \n@dp.table\n@dp.expect(\n    \"quarantine_candidate\",\n    \"reading >= 120\"\n)\ndef quarantine_sensor_readings():\n    return spark.readStream.table(\n        \"bronze_sensor_readings\"\n    )\n```",
+  "```\nD.\n \n@dp.table\n@dp.expect_or_drop(\n    \"valid_sensor_reading\",\n    \"reading < 120\"\n)\ndef silver_sensor_readings():\n    return spark.readStream.table(\n        \"bronze_sensor_readings\"\n    )\n \n@dp.table\n@dp.expect_or_drop(\n    \"quarantine_candidate\",\n    \"reading >= 120\"\n)\ndef quarantine_sensor_readings():\n    return spark.readStream.table(\n        \"bronze_sensor_readings\"\n    )\n```"
+ ],
+ "stem_ja": "データエンジニアは、Lakeflow Spark Declarative Pipelineの期待値でストリーミングのセンサー値を検証しています。現在は120以上の値で警告が出ますが、その行もSilverへ書き込まれます。\n\n今後は、silver_sensor_readingsには120未満だけ、quarantine_sensor_readingsには120以上だけを入れ、互いに重複しない2出力にする必要があります。\n\n要件を満たす実装はどれですか。",
+ "options_ja": [
+  "```\nA.\n \n@dp.table\n@dp.expect(\n    \"valid_sensor_reading\",\n    \"reading < 120\"\n)\ndef silver_sensor_readings():\n    return spark.readStream.table(\n        \"bronze_sensor_readings\"\n    )\n \n@dp.table\n@dp.expect(\n    \"quarantine_candidate\",\n    \"reading >= 120\"\n)\ndef quarantine_sensor_readings():\n    return spark.readStream.table(\n        \"bronze_sensor_readings\"\n    )\n```",
+  "```\nB.\n \n@dp.table\n@dp.expect_or_drop(\n    \"valid_sensor_reading\",\n    \"reading < 120\"\n)\ndef silver_sensor_readings():\n    return spark.readStream.table(\n        \"bronze_sensor_readings\"\n    )\n \n@dp.table\n@dp.expect(\n    \"valid_sensor_reading\",\n    \"reading < 120\"\n)\ndef quarantine_sensor_readings():\n    return spark.readStream.table(\n        \"bronze_sensor_readings\"\n    )\n```",
+  "```\nC.\n \n@dp.table\n@dp.expect_or_drop(\n    \"valid_sensor_reading\",\n    \"reading < 120\"\n)\ndef silver_sensor_readings():\n    return spark.readStream.table(\n        \"bronze_sensor_readings\"\n    )\n \n@dp.table\n@dp.expect(\n    \"quarantine_candidate\",\n    \"reading >= 120\"\n)\ndef quarantine_sensor_readings():\n    return spark.readStream.table(\n        \"bronze_sensor_readings\"\n    )\n```",
+  "```\nD.\n \n@dp.table\n@dp.expect_or_drop(\n    \"valid_sensor_reading\",\n    \"reading < 120\"\n)\ndef silver_sensor_readings():\n    return spark.readStream.table(\n        \"bronze_sensor_readings\"\n    )\n \n@dp.table\n@dp.expect_or_drop(\n    \"quarantine_candidate\",\n    \"reading >= 120\"\n)\ndef quarantine_sensor_readings():\n    return spark.readStream.table(\n        \"bronze_sensor_readings\"\n    )\n```"
+ ],
+ "explanation_ja": "expectは違反を記録しても行を残します。両方の出力を排他的にするには、それぞれの出力条件にexpect_or_dropを使い、条件外の行を除きます。Silverはreading < 120、隔離側はreading >= 120です。「警告だけでは振分けにならない」がこの問題の要点です。",
+ "distractors_ja": [
+  "両方ともexpectなので全入力を残し、2出力に正常・不正が混在します。",
+  "Silverは正しく絞りますが、隔離側がexpectなので正常行も残ってしまいます。",
+  "隔離側で逆条件を検査してもexpectだけでは除外されず、全行が残ります。",
+  "両出力で相補的な条件をexpect_or_dropに設定し、正常・不正を分離します。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/ldp/expectations",
+ "references": [
+  "https://docs.databricks.com/aws/en/ldp/expectations",
+  "https://docs.databricks.com/aws/en/ldp/expectation-patterns",
+  "https://docs.databricks.com/aws/en/ldp/developer/python-ref",
+  "https://docs.databricks.com/aws/en/ldp/concepts/where-is-dlt"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

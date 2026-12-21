@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nhandoff",
+ "stem_ja": "「handoff」の意味として最も適切なものを選んでください。",
+ "options": [
+  "対象範囲が広く設定された",
+  "〜よりも（比較対象を示す）",
+  "担当間の引き継ぎ",
+  "利用開始・導入時の手続き"
+ ],
+ "options_ja": [
+  "対象範囲が広く設定された",
+  "〜よりも（比較対象を示す）",
+  "担当間の引き継ぎ",
+  "利用開始・導入時の手続き"
+ ],
+ "explanation_ja": "handoff ＝ 担当間の引き継ぎ。",
+ "distractors_ja": [
+  "これは broadly-scoped の意味です。handoff は「担当間の引き継ぎ」です。",
+  "これは than の意味です。handoff は「担当間の引き継ぎ」です。",
+  "正解。handoff は「担当間の引き継ぎ」です。",
+  "これは onboarding の意味です。handoff は「担当間の引き継ぎ」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

@@ -1,0 +1,46 @@
+{
+ "stem": "What is the primary benefit of Adaptive Query Execution (AQE) in Apache Spark?",
+ "options": [
+  "A.\nIt allows Spark to optimize the query plan before execution but does not make adjustments during runtime.",
+  "B.\nIt enables Spark to dynamically adjust the query plan during runtime, addressing data skew, optimizing join strategies, and improving overall query performance.",
+  "C.\nIt improves query execution by parallelizing tasks but does not change strategies based on runtime metrics such as data skew.",
+  "D.\nIt automatically distributes tasks across cluster nodes but does not modify the query plan during execution."
+ ],
+ "explanation_ja": "AQEはruntime統計を使いjoin戦略やpartition構成を調整する。",
+ "distractors_ja": [
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/sql-performance-tuning.html#adaptive-query-execution",
+ "source_explanation": "Correct Answer: B. It enables Spark to dynamically adjust the query plan during runtime, addressing data skew, optimizing join strategies, and improving overall query performance.\n\nExplanation:\n\nAdaptive Query Execution (AQE) is a Spark optimization framework that allows Spark to modify the physical execution plan during runtime based on actual statistics collected while the query is executing.\n\nTraditional Spark query planning occurs before execution, using estimated statistics. AQE improves this by allowing Spark to adapt the execution plan dynamically when real runtime information becomes available.\n\nKey optimizations performed by AQE include:\n\n- \nDynamic join strategy selection\n\n- \nExample: converting a Sort-Merge Join into a Broadcast Join if a dataset is smaller than expected.\n\n- \nHandling data skew\n\n- \nSplitting skewed partitions so that large partitions do not slow down specific tasks.\n\n- \nShuffle partition coalescing\n\n- \nReducing the number of shuffle partitions when the data volume is smaller than expected.\n\nExample configuration:\n\n```\nspark.conf.set(\"spark.sql.adaptive.enabled\", \"true\")\n```\n\nWith AQE enabled, Spark can improve performance automatically without requiring manual tuning.\n\nOfficial documentation:\n[https://spark.apache.org/docs/latest/sql-performance-tuning.html#adaptive-query-execution](https://spark.apache.org/docs/latest/sql-performance-tuning.html#adaptive-query-execution)\n\nWhy the other options are not the best choice:\n\nA. It allows Spark to optimize the query plan before execution but does not make adjustments during runtime.\nThis describes static query optimization, not AQE. AQE specifically performs runtime adjustments.\n\nC. It improves query execution by parallelizing tasks but does not change strategies based on runtime metrics such as data skew.\nParallel execution is a general feature of Spark, but AQE specifically uses runtime statistics to modify execution strategies.\n\nD. It automatically distributes tasks across cluster nodes but does not modify the query plan during execution.\nTask distribution across nodes is part of Spark’s scheduling system, not AQE. AQE explicitly modifies the query plan during execution.\n\nNeed-to-know foundational concept:\n\nBefore AQE, Spark generated a static physical execution plan before execution began. With AQE enabled, Spark can re-optimize the plan during runtime using real metrics such as partition sizes and shuffle statistics, leading to improved performance for joins, aggregations, and skewed datasets.",
+ "source_option_explanations": [
+  "A. It allows Spark to optimize the query plan before execution but does not make adjustments during runtime.\nThis describes static query optimization, not AQE. AQE specifically performs runtime adjustments.",
+  "Correct Answer: B. It enables Spark to dynamically adjust the query plan during runtime, addressing data skew, optimizing join strategies, and improving overall query performance.\n\nExplanation:\n\nAdaptive Query Execution (AQE) is a Spark optimization framework that allows Spark to modify the physical execution plan during runtime based on actual statistics collected while the query is executing.\n\nTraditional Spark query planning occurs before execution, using estimated statistics. AQE improves this by allowing Spark to adapt the execution plan dynamically when real runtime information becomes available.\n\nKey optimizations performed by AQE include:\n\n- \nDynamic join strategy selection\n\n- \nExample: converting a Sort-Merge Join into a Broadcast Join if a dataset is smaller than expected.\n\n- \nHandling data skew\n\n- \nSplitting skewed partitions so that large partitions do not slow down specific tasks.\n\n- \nShuffle partition coalescing\n\n- \nReducing the number of shuffle partitions when the data volume is smaller than expected.\n\nExample configuration:",
+  "C. It improves query execution by parallelizing tasks but does not change strategies based on runtime metrics such as data skew.\nParallel execution is a general feature of Spark, but AQE specifically uses runtime statistics to modify execution strategies.",
+  "D. It automatically distributes tasks across cluster nodes but does not modify the query plan during execution."
+ ],
+ "references": [
+  "https://spark.apache.org/docs/latest/sql-performance-tuning.html#adaptive-query-execution"
+ ],
+ "images": [],
+ "revision": null,
+ "validation": "設問・全選択肢を静的確認。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "Apache SparkでAdaptive Query Execution（AQE）を使う主な利点は何ですか。",
+  "options": [
+   "実行前にSparkがクエリ計画を最適化できるが、実行中には調整しない。",
+   "実行中にクエリ計画を動的に調整し、データの偏りへの対処、結合戦略の最適化、クエリ全体の性能改善を行える。",
+   "タスクを並列化してクエリ実行を改善するが、データの偏りなど実行時の指標に応じて戦略を変えない。",
+   "クラスターのノード間へタスクを自動配分するが、実行中のクエリ計画は変更しない。"
+  ],
+  "explanation": "AQEの要点は「実行中に分かった情報を使う」ことです。実際のデータサイズなどを基に、join戦略やshuffle後の処理を調整できます。",
+  "reasons": [
+   "実行中にも調整する点がAQEの特徴です。",
+   "実行時の状態に合わせて計画を改善する説明です。",
+   "並列化だけでなく、実行時の計画変更も行います。",
+   "単なるスケジューリングの説明にとどまっています。"
+  ]
+ }
+}

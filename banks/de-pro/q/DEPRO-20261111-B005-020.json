@@ -1,0 +1,33 @@
+{
+ "stem": "A data engineering team is building a Delta Lake pipeline in which existing records must remain immutable. The pipeline may insert new records, but it must reject operations that update or delete records already stored in the table.\n\nWhich Delta Lake capability should be configured?",
+ "options": [
+  "A. Enable the `delta.appendOnly` table property.",
+  "B. Schedule the Delta Lake `VACUUM` command.",
+  "C. Run the Delta Lake `OPTIMIZE` command.",
+  "D. Enable Delta Lake time-travel queries."
+ ],
+ "stem_ja": "データエンジニアリングチームは、既存レコードを変更不可にするDelta Lakeパイプラインを作っています。新しいレコードの挿入は許可しますが、既に保存されたレコードを更新・削除する操作は拒否する必要があります。\n\n設定すべきDelta Lakeの機能はどれですか。",
+ "options_ja": [
+  "delta.appendOnlyテーブルプロパティを有効にする。",
+  "VACUUMコマンドを定期実行する。",
+  "OPTIMIZEコマンドを実行する。",
+  "タイムトラベルクエリを有効にする。"
+ ],
+ "explanation_ja": "delta.appendOnlyをtrueにすると、既存データを変更するUPDATEやDELETEを許さず、追記専用にできます。VACUUMは不要ファイルの削除、OPTIMIZEはファイル配置の最適化、タイムトラベルは過去版の参照です。「変更を防ぐ設定」と「変更後の保守・参照」を混同しないでください。",
+ "distractors_ja": [
+  "既存レコードの更新・削除を禁止し、新規の追記を許す要件に対応します。",
+  "不要になった物理ファイルを削除する保守処理であり、更新や削除の実行を禁止しません。",
+  "データファイルを最適化する操作であり、既存レコードの変更禁止を設定するものではありません。",
+  "過去版を読む機能であり、現在のレコードが更新・削除されることを防ぎません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/tables/table-properties",
+ "references": [
+  "https://docs.databricks.com/aws/en/tables/table-properties",
+  "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-ddl-tblproperties",
+  "https://docs.databricks.com/aws/en/delta/vacuum",
+  "https://docs.databricks.com/aws/en/delta/optimize",
+  "https://docs.databricks.com/aws/en/tables/history"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

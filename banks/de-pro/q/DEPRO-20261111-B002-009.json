@@ -1,0 +1,35 @@
+{
+ "stem": "A production Databricks cluster contains one driver node and three worker nodes, all using the same virtual-machine type. When reviewing the native compute metrics UI, which observation most strongly indicates a bottleneck caused by code running only on the driver?",
+ "options": [
+  "A. The five-minute load average remains consistently flat.",
+  "B. Network bytes received never exceed 80 MB per second.",
+  "C. Total filesystem capacity remains constant.",
+  "D. Network I/O does not exhibit any spikes.",
+  "E. Average CPU utilization across the entire cluster remains near 25%."
+ ],
+ "stem_ja": "本番のDatabricksクラスターに、同じVMタイプのドライバーノード1台とワーカーノード3台があります。標準のコンピュートメトリクスUIで、ドライバー上だけで実行されるコードがボトルネックになっていることを最も強く示す観測結果はどれですか。",
+ "options_ja": [
+  "5分間のロードアベレージが、一貫して横ばいである。",
+  "ネットワーク受信量が毎秒80 MBを超えない。",
+  "ファイルシステム全体の容量が一定である。",
+  "ネットワークI/Oに急増が見られない。",
+  "クラスター全体の平均CPU使用率が約25%で推移する。"
+ ],
+ "explanation_ja": "同じ規模の4ノード中、ドライバー1台だけがCPUを使い切ると、全体平均は約1/4＝25%になります。選択肢の中では、単一ノード実行を疑う最も直接的な手掛かりです。ただし25%だけで断定せず、実際にはドライバーとワーカーの個別メトリクスを比較します。",
+ "distractors_ja": [
+  "横ばいでも値が不明で、どのノードが働いているかは分かりません。",
+  "任意の通信量の上限だけで、ドライバー集中とは判断できません。",
+  "総容量は、コードの実行場所やCPUの稼働度を示しません。",
+  "通信スパイクの不在だけでは、ドライバーだけの実行とは特定できません。",
+  "4台中1台だけを使う場合と整合するため、個別利用率を調べる手掛かりになります。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/compute/cluster-metrics",
+ "references": [
+  "https://docs.databricks.com/aws/en/compute/cluster-metrics",
+  "https://docs.databricks.com/aws/en/admin/system-tables/compute",
+  "https://docs.databricks.com/aws/en/release-notes/product/2023/april",
+  "https://www.databricks.com/sites/default/files/2026-07/databricks-certified-data-engineer-professional-exam-guide-july-3-2026.pdf"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

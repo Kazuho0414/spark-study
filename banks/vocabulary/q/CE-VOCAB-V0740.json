@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nstrict",
+ "stem_ja": "「strict」の意味として最も適切なものを選んでください。",
+ "options": [
+  "制限のない",
+  "厳格な・厳密に",
+  "〜以来・〜なので",
+  "トレース・実行過程の記録"
+ ],
+ "options_ja": [
+  "制限のない",
+  "厳格な・厳密に",
+  "〜以来・〜なので",
+  "トレース・実行過程の記録"
+ ],
+ "explanation_ja": "strict ＝ 厳格な・厳密に。",
+ "distractors_ja": [
+  "これは unrestricted の意味です。strict は「厳格な・厳密に」です。",
+  "正解。strict は「厳格な・厳密に」です。",
+  "これは since の意味です。strict は「厳格な・厳密に」です。",
+  "これは trace の意味です。strict は「厳格な・厳密に」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

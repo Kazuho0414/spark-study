@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nfew-shot",
+ "stem_ja": "「few-shot」の意味として最も適切なものを選んでください。",
+ "options": [
+  "実例で示す・実演する",
+  "確保する・予約する・予約済みの",
+  "動作する・振る舞い・行動上の",
+  "少数の実例を使って行動を示す"
+ ],
+ "options_ja": [
+  "実例で示す・実演する",
+  "確保する・予約する・予約済みの",
+  "動作する・振る舞い・行動上の",
+  "少数の実例を使って行動を示す"
+ ],
+ "explanation_ja": "few-shot ＝ 少数の実例を使って行動を示す。",
+ "distractors_ja": [
+  "これは demonstrate の意味です。few-shot は「少数の実例を使って行動を示す」です。",
+  "これは reserved の意味です。few-shot は「少数の実例を使って行動を示す」です。",
+  "これは behavior の意味です。few-shot は「少数の実例を使って行動を示す」です。",
+  "正解。few-shot は「少数の実例を使って行動を示す」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

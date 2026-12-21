@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nUnity Catalog function",
+ "stem_ja": "「Unity Catalog function」の意味として最も適切なものを選んでください。",
+ "options": [
+  "カタログ・管理対象の登録簿",
+  "Unity Catalogで管理する呼び出し可能な関数",
+  "Unity Catalogなどで統制される",
+  "依頼をどこへ振り分けるかの判断規則"
+ ],
+ "options_ja": [
+  "カタログ・管理対象の登録簿",
+  "Unity Catalogで管理する呼び出し可能な関数",
+  "Unity Catalogなどで統制される",
+  "依頼をどこへ振り分けるかの判断規則"
+ ],
+ "explanation_ja": "Unity Catalog function ＝ Unity Catalogで管理する呼び出し可能な関数。\nsourceは情報源、document/corpusは文書、indexは検索用構造。",
+ "distractors_ja": [
+  "これは catalog の意味です。Unity Catalog function は「Unity Catalogで管理する呼び出し可能な関数」です。",
+  "正解。Unity Catalog function は「Unity Catalogで管理する呼び出し可能な関数」です。",
+  "これは catalog-governed の意味です。Unity Catalog function は「Unity Catalogで管理する呼び出し可能な関数」です。",
+  "これは routing logic の意味です。Unity Catalog function は「Unity Catalogで管理する呼び出し可能な関数」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

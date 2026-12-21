@@ -1,0 +1,32 @@
+{
+ "stem": "A data engineer is developing a Lakeflow Spark Declarative Pipeline that ingests streaming bicycle telemetry containing latitude and longitude values. Downstream consumers must be able to process valid records separately from records with missing coordinates, while retaining both categories.\n\nThe pipeline begins with:\n\n```\nfrom pyspark import pipelines as dp\nfrom pyspark.sql.functions import expr\n \nrules = {\n    \"valid_lat\": \"lat IS NOT NULL\",\n    \"valid_long\": \"long IS NOT NULL\"\n}\n \nquarantine_rules = \"NOT({})\".format(\n    \" AND \".join(rules.values())\n)\n \n@dp.temporary_view\ndef raw_trips_data():\n    return spark.readStream.table(\n        \"ride_and_go.telemetry.trips\"\n    )\n```\n\nWhich implementation creates a classified streaming table containing both valid and invalid records?",
+ "options": [
+  "A.\n\n```\n@dp.table(name=\"trips_data_quarantine\")\ndef trips_data_quarantine():\n    return (\n        spark.readStream.table(\"raw_trips_data\")\n        .filter(expr(quarantine_rules))\n    )\n```",
+  "B.\n\n```\n@dp.table\n@dp.expect_all_or_drop(rules)\ndef trips_data_quarantine():\n    return spark.readStream.table(\"raw_trips_data\")\n```",
+  "C.\n\n```\n@dp.table(partition_cols=[\"is_quarantined\"])\n@dp.expect_all(rules)\ndef trips_data_quarantine():\n    return (\n        spark.readStream.table(\"raw_trips_data\")\n        .withColumn(\n            \"is_quarantined\",\n            expr(quarantine_rules)\n        )\n    )\n```",
+  "D.\n\n```\n@dp.temporary_view\n@dp.expect_or_drop(\n    \"lat_long_present\",\n    \"lat IS NOT NULL AND long IS NOT NULL\"\n)\ndef trips_data_quarantine():\n    return spark.readStream.table(\n        \"ride_and_go.telemetry.trips\"\n    )\n```"
+ ],
+ "stem_ja": "データエンジニアは、緯度・経度を含む自転車の遠隔測定データを取り込むLakeflow Spark Declarative Pipelineを開発しています。下流では、正常レコードと座標欠落レコードを別々に処理でき、両方を保持する必要があります。\n\nパイプラインの冒頭は次のとおりです。\n\n```\nfrom pyspark import pipelines as dp\nfrom pyspark.sql.functions import expr\n \nrules = {\n    \"valid_lat\": \"lat IS NOT NULL\",\n    \"valid_long\": \"long IS NOT NULL\"\n}\n \nquarantine_rules = \"NOT({})\".format(\n    \" AND \".join(rules.values())\n)\n \n@dp.temporary_view\ndef raw_trips_data():\n    return spark.readStream.table(\n        \"ride_and_go.telemetry.trips\"\n    )\n```\n\n正常・不正の両方を分類付きで含むストリーミングテーブルを作る実装はどれですか。",
+ "options_ja": [
+  "```\n@dp.table(name=\"trips_data_quarantine\")\ndef trips_data_quarantine():\n    return (\n        spark.readStream.table(\"raw_trips_data\")\n        .filter(expr(quarantine_rules))\n    )\n```",
+  "```\n@dp.table\n@dp.expect_all_or_drop(rules)\ndef trips_data_quarantine():\n    return spark.readStream.table(\"raw_trips_data\")\n```",
+  "```\n@dp.table(partition_cols=[\"is_quarantined\"])\n@dp.expect_all(rules)\ndef trips_data_quarantine():\n    return (\n        spark.readStream.table(\"raw_trips_data\")\n        .withColumn(\n            \"is_quarantined\",\n            expr(quarantine_rules)\n        )\n    )\n```",
+  "```\n@dp.temporary_view\n@dp.expect_or_drop(\n    \"lat_long_present\",\n    \"lat IS NOT NULL AND long IS NOT NULL\"\n)\ndef trips_data_quarantine():\n    return spark.readStream.table(\n        \"ride_and_go.telemetry.trips\"\n    )\n```"
+ ],
+ "explanation_ja": "expect_allは違反の数を記録しますが行を捨てません。is_quarantined列へルール違反を示すBoolean値を付ければ、正常・不正の両方を保持して下流で分けられます。expect_all_or_dropや不正側だけのfilterでは、どちらか一方が失われます。「分類する」と「削除する」を区別します。",
+ "distractors_ja": [
+  "不正条件に合う行だけを残すため、正常・不正の両方を含むテーブルになりません。",
+  "expect_all_or_dropが不正行を削除するため、調査用に両方を保持できません。",
+  "違反を計測しつつ全行を保持し、is_quarantinedで正常・不正を区別できます。",
+  "不正行をdropするうえ、一時ビューであり、求める分類付きストリーミングテーブルではありません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/ldp/expectation-patterns",
+ "references": [
+  "https://docs.databricks.com/aws/en/ldp/expectation-patterns",
+  "https://docs.databricks.com/aws/en/ldp/expectations",
+  "https://docs.databricks.com/aws/en/ldp/developer/python-ref",
+  "https://docs.databricks.com/aws/en/ldp/concepts/where-is-dlt"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

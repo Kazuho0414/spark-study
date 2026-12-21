@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nmost directly",
+ "stem_ja": "「most directly」の意味として最も適切なものを選んでください。",
+ "options": [
+  "最も間接的に",
+  "同程度にすべての方法で",
+  "最も時間をかけて",
+  "最も直接的に"
+ ],
+ "options_ja": [
+  "最も間接的に",
+  "同程度にすべての方法で",
+  "最も時間をかけて",
+  "最も直接的に"
+ ],
+ "explanation_ja": "most directly ＝ 最も直接的に。\n比較級・最上級・上限と下限の向きを区別する。語形欄のmore/most、less/leastも確認。",
+ "distractors_ja": [
+  "この説明ではありません。「最も直接的に」という意味を押さえます。",
+  "この説明ではありません。「最も直接的に」という意味を押さえます。",
+  "この説明ではありません。「最も直接的に」という意味を押さえます。",
+  "正解。most directly は「最も直接的に」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

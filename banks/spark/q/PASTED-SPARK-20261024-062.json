@@ -1,0 +1,46 @@
+{
+ "stem": "A data engineer needs to create a Streaming DataFrame that reads messages from a Kafka topic named `feed`.\n\nThe following code is used:\n\n```\n1. spark\n2. .readStream\n3. .format(\"kafka\")\n4. .option(\"kafka.bootstrap.servers\", \"host1:port1,host2:port2\")\n5. ._____________\n6. .load()\n```\n\nWhich code fragment should be added on line 5 to subscribe to the Kafka topic?",
+ "options": [
+  "A.\n.option(\"subscribe\", \"feed\")",
+  "B.\n.option(\"subscribe.topic\", \"feed\")",
+  "C.\n.option(\"kafka.topic\", \"feed\")",
+  "D.\n.option(\"topic\", \"feed\")"
+ ],
+ "explanation_ja": "Kafkaの購読topicはsubscribeオプション。kafka.topicというキーではない。",
+ "distractors_ja": [
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/structured-streaming-kafka-integration.html",
+ "source_explanation": "Correct Answer: A. `.option(\"subscribe\", \"feed\")`\n\nExplanation:\n\nWhen using Spark Structured Streaming with Kafka, the Kafka data source requires specifying which topic(s) the streaming query should read from. This is done using the `subscribe` option.\n\nCorrect code:\n\n```\nspark \\\n.readStream \\\n.format(\"kafka\") \\\n.option(\"kafka.bootstrap.servers\", \"host1:port1,host2:port2\") \\\n.option(\"subscribe\", \"feed\") \\\n.load()\n```\n\nExecution behavior:\n\n- \n`format(\"kafka\")` tells Spark to use the Kafka connector.\n\n- \n`kafka.bootstrap.servers` specifies the Kafka brokers.\n\n- \n`subscribe` tells Spark which topic to read messages from.\n\n- \n`readStream` creates a Streaming DataFrame.\n\nSpark will continuously read messages from the Kafka topic `feed` and process them as streaming data.\n\nOfficial documentation:\n[https://spark.apache.org/docs/latest/structured-streaming-kafka-integration.html](https://spark.apache.org/docs/latest/structured-streaming-kafka-integration.html)\n\nWhy the other options are not suitable:\n\nB. `.option(\"subscribe.topic\", \"feed\")`\nThis is not a valid Kafka option in Spark. Spark expects the key to be exactly `\"subscribe\"`.\n\nC. `.option(\"kafka.topic\", \"feed\")`\nSpark’s Kafka connector does not recognize `kafka.topic` as a configuration option.\n\nD. `.option(\"topic\", \"feed\")`\n`topic` alone is not supported by Spark’s Kafka source configuration.\n\nNeed-to-know foundational concept:\n\nSpark Kafka integration supports three primary ways to specify topics:\n\n- \nSubscribe to specific topics\n\n```\n.option(\"subscribe\", \"topic1\")\n```\n\n- \nSubscribe to multiple topics\n\n```\n.option(\"subscribe\", \"topic1,topic2\")\n```\n\n- \nSubscribe using a pattern\n\n```\n.option(\"subscribePattern\", \"topic.*\")\n```\n\nThese options allow Spark Structured Streaming to continuously consume messages from Kafka topics.",
+ "source_option_explanations": [
+  "Correct Answer: A. `.option(\"subscribe\", \"feed\")`\n\nExplanation:\n\nWhen using Spark Structured Streaming with Kafka, the Kafka data source requires specifying which topic(s) the streaming query should read from. This is done using the `subscribe` option.\n\nCorrect code:\n\n```\nspark \\\n.readStream \\\n.format(\"kafka\") \\\n.option(\"kafka.bootstrap.servers\", \"host1:port1,host2:port2\") \\\n.option(\"subscribe\", \"feed\") \\\n.load()\n```\n\nExecution behavior:\n\n- \n`format(\"kafka\")` tells Spark to use the Kafka connector.\n\n- \n`kafka.bootstrap.servers` specifies the Kafka brokers.\n\n- \n`subscribe` tells Spark which topic to read messages from.\n\n- \n`readStream` creates a Streaming DataFrame.",
+  "B. `.option(\"subscribe.topic\", \"feed\")`\nThis is not a valid Kafka option in Spark. Spark expects the key to be exactly `\"subscribe\"`.",
+  "C. `.option(\"kafka.topic\", \"feed\")`\nSpark’s Kafka connector does not recognize `kafka.topic` as a configuration option.",
+  "D. `.option(\"topic\", \"feed\")`\n`topic` alone is not supported by Spark’s Kafka source configuration."
+ ],
+ "references": [
+  "https://spark.apache.org/docs/latest/structured-streaming-kafka-integration.html"
+ ],
+ "images": [],
+ "revision": null,
+ "validation": "設問・全選択肢を静的確認。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "データエンジニアは、`feed`という名前のKafkaトピックからメッセージを読み取るStreaming DataFrameを作成する必要があります。\n\n使用するコードは次のとおりです。\n\n```\n1. spark\n2. .readStream\n3. .format(\"kafka\")\n4. .option(\"kafka.bootstrap.servers\", \"host1:port1,host2:port2\")\n5. ._____________\n6. .load()\n```\n\nこのKafkaトピックを購読するには、5行目にどのコード片を追加すべきですか？",
+  "options": [
+   ".option(\"subscribe\", \"feed\")",
+   ".option(\"subscribe.topic\", \"feed\")",
+   ".option(\"kafka.topic\", \"feed\")",
+   ".option(\"topic\", \"feed\")"
+  ],
+  "explanation": "Kafkaソースでトピック名を購読する設定はsubscribeです。接続先を指定するkafka.bootstrap.serversと、購読対象の指定を区別します。",
+  "reasons": [
+   "Kafkaの読み取りで使用する正しい購読設定です。",
+   "この名前の購読オプションはありません。",
+   "Kafkaソースのトピック購読に使うキーではありません。",
+   "topicは主にKafkaへの書き込み先を指定するときの設定です。"
+  ]
+ }
+}

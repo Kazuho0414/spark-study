@@ -1,0 +1,31 @@
+{
+ "stem": "A curator at a regional grocery chain is validating a Genie Agent (formerly Genie space) for the finance team before rollout. The Genie Agent holds four tables with reviewed column descriptions. The general instructions contain one paragraph: \"Net sales means gross sales minus returns and loyalty discounts, excluding gift card sales.\"\n\nBenchmark results show \"net sales by store last week\" rated Good, but \"what did store 112 net after returns in May\" and \"net sales trend for bakery\" rated Bad: the generated SQL subtracts returns but forgets the loyalty discounts or keeps gift cards.\n\nThe finance lead wants the same definition applied to every question, including phrasings nobody has tested yet, and one place to update it when the definition changes.\n\nWhich change should the curator make?",
+ "options": [
+  "Add an example SQL query for each Bad benchmark phrasing, each computing net sales with returns, loyalty discounts and gift cards handled, so Genie matches similar prompts.",
+  "Define net sales as a SQL expression measure in the knowledge store, with synonyms such as net and net after returns, and remove the paragraph.",
+  "Move the net sales paragraph to the end of the general instructions under its own heading, repeat it in capitals, and add both failing phrasings to it.",
+  "Add a description and synonyms to the gross_sales column saying it must be reduced by returns and loyalty discounts and that gift cards are excluded."
+ ],
+ "source_explanation": "Genie's curation guidance ranks SQL expressions above text instructions for business terms, because Genie applies the structured definition exactly instead of interpreting a paragraph.\n\nA measure with synonyms covers phrasings no one has tested, and removing the old paragraph avoids two definitions that could conflict. Example SQL queries are better kept for complex, multi-part questions.\n\nIn practice: define each KPI once as a SQL expression and keep text instructions for behaviour that SQL cannot express.\n\nResources:\n• [Databricks Docs — Tune Genie Agent quality](https://docs.databricks.com/aws/en/genie-agents/tune-quality)\n• [Databricks Docs — Curate an effective Genie Agent](https://docs.databricks.com/aws/en/genie/best-practices)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://docs.databricks.com/aws/en/genie-agents/tune-quality",
+  "https://docs.databricks.com/aws/en/genie/best-practices"
+ ],
+ "stem_ja": "地域の食料品チェーンの設定担当者は、公開前に財務チーム用のGenie Agent（旧Genie space）を検証しています。列説明をレビュー済みの4テーブルを持ち、一般指示に「純売上は総売上から返品と会員割引を差し引き、ギフトカード売上は除外する」という1段落があります。\n\nベンチマークでは「先週の店舗別純売上」はGoodですが、「112店が5月に返品後いくら得たか」「ベーカリーの純売上推移」はBadです。生成SQLは返品を引きますが、会員割引を忘れるか、ギフトカードを含めます。\n\n財務責任者は、未検証の言い方を含む全質問で同じ定義を使い、定義変更時の更新場所も1か所にしたいと考えています。\n\n何を変更すべきですか？",
+ "options_ja": [
+  "Badになった各表現について、返品・会員割引・ギフトカードを正しく処理するSQL例を追加し、似た依頼で使わせる。",
+  "knowledge storeで純売上をSQL式のメジャーとして定義し、netやnet after returnsなどの同義語を付け、元の段落を削除する。",
+  "純売上の段落を一般指示の末尾の独立見出しへ移し、大文字で繰り返し、失敗した2つの表現を追加する。",
+  "gross_sales列に、返品と会員割引を差し引き、ギフトカードを除くという説明と同義語を追加する。"
+ ],
+ "explanation_ja": "毎回同じ計算をする業務指標は、文章の解釈に任せず、再利用できるSQL式として定義します。同義語で言い換えを対応させ、重複する古い文章は外して更新を一元化します。「KPIの計算はSQL式、行動の指定は文章」が目安です。設問ごとに例を増やすより、共通の意味を一度定義する方が安定します。",
+ "distractors_ja": [
+  "既知の質問には効きますが、定義の一元化や未知の表現への対応が弱くなります。",
+  "正解です。計算と呼び方を構造化し、共通の定義を使えます。",
+  "文章の強調や位置変更だけでは、計算を正確に適用する問題を解決しません。",
+  "gross_salesの説明に純売上の計算を混ぜるより、別の指標として定義すべきです。"
+ ],
+ "validation": "提供されたMock Exam 1 問27。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

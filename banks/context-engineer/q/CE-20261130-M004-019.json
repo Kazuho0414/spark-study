@@ -1,0 +1,30 @@
+{
+ "stem": "A national supermarket chain runs two sub-agents in parallel under a coordinator: a pricing agent that plans next week's promotions and a range agent that decides which products to delist. Both read the same sales tables.\n\nIn last week's cycle, the pricing agent scheduled a two-for-one promotion on a yogurt line that the range agent delisted in the same run, and stores received both instructions.\n\nReviewing the MLflow traces, the engineer finds that each agent's context holds no contradictory facts and no tool errors, and that each agent's reasoning is sound given what it saw. Neither trace mentions the other agent's decisions.\n\nWhich diagnosis and change fit the conflict?",
+ "options": [
+  "Context clash, because the sales tables gave each agent contradictory figures inside its own context, and each resolved them differently; giving both agents one reconciled sales view removes the clash between them.",
+  "Missing cross-agent visibility, because each agent made a sound decision without seeing the other's, so their actions conflict; showing delisting decisions to the pricing agent before it plans fixes it.",
+  "Context poisoning, because an early wrong forecast entered the pricing agent's context and was reused in later steps; validating forecasts before they reach its context stops the bad promotion going out.",
+  "Context confusion, because the range agent's context held extra promotion data that it used to make a weak delisting call; scoping its tools to delisting data stops it acting on that noise."
+ ],
+ "source_explanation": "Poisoning, distraction, confusion and clash all describe problems inside a single context, and each leaves a mark in that agent's trace.\n\nHere both traces are clean and both decisions are reasonable on their own, so the failure lies between the agents: parallel work made two decisions that depend on each other, and neither agent could see the other's. The fix is to share the decision that the other agent depends on, before it acts.\n\nIn practice: when two parallel agents can act on the same entity, make one agent's decisions part of the other's context or run them in order.\n\nResources:\n• [Drew Breunig — How Long Contexts Fail](https://www.dbreunig.com/2025/06/22/how-contexts-fail-and-how-to-fix-them.html)\n• [Anthropic Engineering — How we built our multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://www.anthropic.com/engineering/multi-agent-research-system"
+ ],
+ "stem_ja": "ある全国展開のスーパーは、コーディネーターの下で二つのサブエージェントを並列実行する。価格エージェントは翌週の販促を計画し、品ぞろえエージェントは販売終了にする商品を決める。両者は同じ売上テーブルを読む。\n\n先週、価格エージェントは、同じ実行で品ぞろえエージェントが販売終了にしたヨーグルト商品について「二つ買えば一つ分の価格」の販促を予定し、店舗には両方の指示が届いた。\n\nMLflowトレースを調べると、各エージェント自身のコンテキストには矛盾する事実もツールエラーもなく、見えていた情報に基づく推論はそれぞれ妥当だった。どちらのトレースにも、もう一方の決定は記載されていない。\n\nこの衝突に合う診断と変更はどれか？",
+ "options_ja": [
+  "Context clashである。売上テーブルが各エージェント自身のコンテキスト内に矛盾する数値を与え、異なる解決をした。両者に整合済みの同じ売上ビューを渡せば解消する。",
+  "エージェント間の可視性が欠けている。互いの決定を見ないまま妥当な判断を行った結果、行動が衝突した。価格計画の前に販売終了の決定を価格エージェントへ見せる。",
+  "Context poisoningである。初期の誤った予測が価格エージェントのコンテキストに入り、後の処理で再利用された。予測を入力前に検証すれば不適切な販促を防げる。",
+  "Context confusionである。品ぞろえエージェントが余分な販促データを利用して不適切な販売終了判断を行った。ツールを販売終了用データに限定すれば防げる。"
+ ],
+ "explanation_ja": "各エージェントの内部では正しくても、互いの決定が見えなければ全体の行動は衝突する。今回は誤データや内部矛盾ではなく、販売終了と販促の依存関係を共有していないことが原因。先に販売終了を確定し、その結果を価格計画へ渡すなど、判断の順序と可視性を設計する。",
+ "distractors_ja": [
+  "各コンテキスト内には矛盾する事実がないという観測に反する。",
+  "正解。片方の決定をもう片方の判断条件として伝える必要がある。",
+  "誤った予測やその再利用は示されていない。",
+  "品ぞろえ判断自体は見えた情報に対して妥当で、余分な販促データも示されていない。"
+ ],
+ "validation": "提供されたMock Exam 4 問19。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

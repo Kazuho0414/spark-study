@@ -1,0 +1,29 @@
+{
+ "stem": "Which resource provides compute for Databricks SQL queries?",
+ "options": [
+  "General-purpose clusters",
+  "Single-node clusters",
+  "SQL warehouses",
+  "Connected business intelligence tools"
+ ],
+ "source_explanation": "Correct Answer\n\nC. SQL warehouses\n\nExam Reasoning Explanation\n\nThe question asks what executes Databricks SQL queries. Databricks identifies SQL warehouses as the compute resource used by the SQL editor, Databricks SQL queries, dashboards, and SQL alerts.\n\nKey Exam Clues\n\n- “Compute” — technical signal: Identifies the resource that runs the query.\n\n- “Databricks SQL” — technical signal: Points to its SQL warehouse compute.\n\nWhy This Is Correct\n\nA SQL warehouse supplies the compute that executes SQL statements and returns their results. Databricks explicitly describes it as a compute resource for querying data.\n\nWhy the Other Options Are Not the Best Fit\n\n- Option A — Different use case: General-purpose clusters can run other Databricks workloads, but they are not the compute resource identified for Databricks SQL queries.\n\n- Option B — Different use case: A single-node cluster is a cluster configuration, not a SQL warehouse.\n\n- Option D — Incorrect: A connected BI tool submits or displays queries; it does not supply the Databricks SQL compute that executes them.\n\nExam Trap\n\nDo not confuse the interface used to submit a query with the compute that runs it. A BI application may connect to Databricks SQL, but the query runs on a SQL warehouse.\n\nFoundation Concept\n\nSQL editors and BI tools are ways to interact with data. A compute resource performs the work needed to execute the query.\n\nReal-World Connection\n\nWhen analysts connect a BI report to Databricks SQL, they select a SQL warehouse to process the report’s queries. Warehouse configuration can then affect query performance and compute cost.\n\nMemory Hook\n\nDatabricks SQL runs on a SQL warehouse.\n\n30-Second Exam Takeaway\n\nIf the question asks for the compute resource behind Databricks SQL, choose SQL warehouses, regardless of whether the query comes from the SQL editor or a BI tool.\n\nOfficial References\n\n[Databricks — Connect to a SQL warehouse](https://docs.databricks.com/aws/en/compute/sql-warehouse):\n\nSupports: The definition of a SQL warehouse as a compute resource for querying data.\n\n[Databricks — Query data](https://docs.databricks.com/aws/en/query):\n\nSupports: The interfaces that use SQL warehouses for compute, including Databricks SQL queries and dashboards.\n\n[Databricks — Certified Data Analyst Associate exam guide](https://www.databricks.com/sites/default/files/2025-10/databricks-certified-data-analyst-associate-oct-2025.pdf):\n\nSupports: The official objective covering the role of SQL warehouses in query execution.",
+ "source_option_explanations": [
+  "Option A — Different use case: General-purpose clusters can run other Databricks workloads, but they are not the compute resource identified for Databricks SQL queries.",
+  "Option B — Different use case: A single-node cluster is a cluster configuration, not a SQL warehouse.",
+  "Correct Answer\n\nC. SQL warehouses\n\nExam Reasoning Explanation\n\nThe question asks what executes Databricks SQL queries. Databricks identifies SQL warehouses as the compute resource used by the SQL editor, Databricks SQL queries, dashboards, and SQL alerts.\n\nKey Exam Clues\n\n- “Compute” — technical signal: Identifies the resource that runs the query.\n\n- “Databricks SQL” — technical signal: Points to its SQL warehouse compute.\n\nWhy This Is Correct\n\nA SQL warehouse supplies the compute that executes SQL statements and returns their results. Databricks explicitly describes it as a compute resource for querying data.",
+  "Option D — Incorrect: A connected BI tool submits or displays queries; it does not supply the Databricks SQL compute that executes them."
+ ],
+ "references": [
+  "https://docs.databricks.com/aws/en/compute/sql-warehouse",
+  "https://docs.databricks.com/aws/en/query"
+ ],
+ "source_url": "https://www.udemy.com/course/databricks-certified-data-analyst-associate-practice-tests-z/",
+ "explanation_ja": "回答後の英語原文解説を参照してください。",
+ "distractors_ja": [
+  "原文解説を参照してください。",
+  "原文解説を参照してください。",
+  "原文解説を参照してください。",
+  "原文解説を参照してください。"
+ ],
+ "validation": "添付の英語原文と正答キーを保持。日本語の全文訳は未収録。原資料に由来する旧UI・用語を含みます。"
+}

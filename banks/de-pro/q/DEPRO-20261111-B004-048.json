@@ -1,0 +1,31 @@
+{
+ "stem": "A Delta table containing weather observations is partitioned by date. A query filters on the non-partition column latitude:\n\nWHERE latitude > 66.3\n\nWhich metadata does Delta Lake use to determine which data files might contain matching records?",
+ "options": [
+  "A. Cached records stored in an operational database",
+  "B. Minimum and maximum values read from every Parquet file footer",
+  "C. Column statistics stored in the Hive metastore",
+  "D. File-level minimum and maximum statistics recorded in the Delta transaction log"
+ ],
+ "stem_ja": "天気観測のDeltaテーブルがdateでパーティション分割されています。クエリは非パーティション列latitudeに次の条件を付けます。\n\nWHERE latitude > 66.3\n\n一致レコードを含む可能性のあるファイルを特定するため、Delta Lakeはどのメタデータを使いますか。",
+ "options_ja": [
+  "運用データベースへ保存したキャッシュ済みレコード。",
+  "すべてのParquetファイルのフッターから読む最小値・最大値。",
+  "Hive metastoreに保存した列統計。",
+  "Deltaログに記録した、ファイル単位の最小値・最大値統計。"
+ ],
+ "explanation_ja": "latitudeのファイル単位統計と66.3を比較し、一致し得ないファイルを除外します。dateの条件がなくても、非パーティション列の統計でスキッピングできます。データファイルのフッターを毎回すべて開くのではなく、Deltaログのメタデータを使う点が識別の鍵です。",
+ "distractors_ja": [
+  "Deltaのファイル候補判定を、別運用データベースの全レコードキャッシュで行うわけではありません。",
+  "統計はDeltaログ側へ記録されており、すべてのフッターを毎回読む必要はありません。",
+  "ここで使うファイルごとの範囲統計は、Hive metastoreの列統計ではありません。",
+  "非パーティション列でも、Deltaログ内のファイル統計で不要な読取りを避けられます。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/tables/data-skipping",
+ "references": [
+  "https://docs.databricks.com/aws/en/tables/data-skipping",
+  "https://docs.databricks.com/aws/en/delta",
+  "https://github.com/delta-io/delta/blob/master/PROTOCOL.md"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

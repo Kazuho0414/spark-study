@@ -1,0 +1,30 @@
+{
+ "stem": "A route-planning agent for a parcel carrier polled a shipments tool four times with the same arguments while waiting for a depot, and got the same 12,000-token result each time.\n\nEarlier, a call to carrier X failed with a regional block, and the agent then removed carrier X from the plan. The user wants all routes delivered by Friday.\n\nWhich content can compaction safely remove?",
+ "options": [
+  "The failed call to carrier X, since it returned no shipment data and the agent has already moved on to other carriers.",
+  "The three older copies of the identical shipment result, keeping only the most recent copy in context.",
+  "The note that removes carrier X, since the current plan no longer uses that carrier and the reason lies in the past.",
+  "The user's Friday deadline, since every route the agent is now comparing already arrives before that day."
+ ],
+ "source_explanation": "Duplicate tool outputs are pure redundancy, so compaction can keep the newest copy and drop the rest with no effect on the task.\n\nA failed call looks like noise but often records something the agent learned (here, a blocked carrier), and constraints and decisions keep guiding later steps even when they seem settled.\n\nIn practice, deduplicate repeated tool results first, before touching failures, decisions or user constraints.\n\nResources:\n• [Anthropic Engineering — Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
+ ],
+ "stem_ja": "宅配会社の経路計画エージェントは、配送拠点を待つ間に同じ引数で荷物ツールを4回照会し、毎回同じ12,000トークンの結果を受け取りました。\n\nそれ以前には、配送会社Xへの呼び出しが地域制限で失敗し、エージェントは計画からXを除外しています。ユーザーはすべての経路で金曜日までの配達を希望しています。\n\n圧縮時に安全に取り除ける内容はどれですか？",
+ "options_ja": [
+  "荷物データを返さず、すでに別会社の検討に移っているため、配送会社Xへの失敗した呼び出し。",
+  "最新の1件だけを残し、同一の荷物の検索結果のうち古い3件のコピー。",
+  "現在の計画で使わず、理由も過去のものなので、配送会社Xを除外したメモ。",
+  "比較中の全経路がすでに金曜日より前に到着するため、ユーザーの金曜日という期限。"
+ ],
+ "explanation_ja": "完全に同じ結果のコピーは、1件あれば情報を保てます。一方、失敗と除外の理由は同じ失敗の繰り返しを防ぎ、金曜日の期限は今後の候補を判断する制約です。「冗長な複製は消し、決定・失敗の教訓・有効な制約は残す」が圧縮の基本です。過去の内容でも、現在の判断に効くものは必要です。",
+ "distractors_ja": [
+  "失敗理由を消すと、同じ地域制限のある会社を再び検討するおそれがあります。",
+  "正解です。同一結果の複製を除いても、実質的な情報は失われません。",
+  "除外という決定と理由は、後の計画で同じ誤りを繰り返さないために必要です。",
+  "期限は将来の候補にも適用する有効な制約です。"
+ ],
+ "validation": "提供されたMock Exam 2 問31。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

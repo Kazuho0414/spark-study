@@ -1,0 +1,32 @@
+{
+ "stem": "A telecom operator's billing-support agent reads main.billing.customer_accounts through a Unity Catalog SQL function to explain charges.\n\nAn MLflow Guidelines judge with the rule \"never reveal a customer's full card or bank details\" fails on 6% of traces, and in those traces the function output carries the payment_account column in clear text.\n\nCatalog Explorer shows that column has the governed tag pii_class = financial, but no policy uses the tag. The same table also serves a fraud team that must see full values and four other agents that must not. Compliance wants one rule kept in Unity Catalog rather than a fix in each tool.\n\nWhich diagnosis and action fit?",
+ "options": [
+  "Sensitive values are over-retrieved; revoke the agent's SELECT on customer_accounts and give it a copy of the table with payment_account dropped.",
+  "Sensitive values are over-retrieved; rewrite each agent's SQL function so that payment_account is left out of its SELECT list.",
+  "Sensitive values are over-retrieved; add an ABAC column mask policy on pii_class = financial that masks it outside the fraud group.",
+  "Sensitive values are over-retrieved; add a row filter on customer_accounts that returns no rows to identities outside the fraud group."
+ ],
+ "source_explanation": "The judge failures show the agent repeating sensitive values, and the trace shows they come straight from the retrieved column: the context carries more than the task needs.\n\nThe Unity Catalog metadata shows the column is already classified with a governed tag, but nothing enforces it. An attribute-based access control policy can apply a column mask wherever that tag appears, so every agent and tool reading the table gets masked values unless the caller is in the exempt group.\n\nIn practice: classify sensitive columns with governed tags and attach mask policies to the tags, instead of trusting each retrieval tool to leave them out.\n\nResources:\n• [Databricks Docs — Attribute-based access control in Unity Catalog](https://docs.databricks.com/aws/en/data-governance/unity-catalog/abac/)\n• [Databricks Docs — Row filters and column masks](https://docs.databricks.com/aws/en/data-governance/unity-catalog/filters-and-masks/)\n• [Databricks Docs — Built-in LLM judges](https://docs.databricks.com/aws/en/mlflow3/genai/eval-monitor/concepts/judges/)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://docs.databricks.com/aws/en/data-governance/unity-catalog/abac/",
+  "https://docs.databricks.com/aws/en/data-governance/unity-catalog/filters-and-masks/",
+  "https://docs.databricks.com/aws/en/mlflow3/genai/eval-monitor/concepts/judges/"
+ ],
+ "stem_ja": "ある通信会社の請求サポートエージェントは、Unity CatalogのSQL関数を通じて main.billing.customer_accounts を読み、料金を説明する。\n\n「顧客のカード情報や銀行情報の完全な値を決して開示しない」という規則を持つMLflow Guidelines判定で、トレースの6%が不合格となった。それらでは関数出力に payment_account 列が平文で含まれている。\n\nCatalog Explorerでは、この列に統制タグ pii_class = financial が付いているが、そのタグを使うポリシーがない。同じ表は完全な値を必要とする不正調査チームと、完全な値を見てはいけないほかの四つのエージェントも利用する。コンプライアンス部門は、ツールごとの修正ではなく、Unity Catalogで一つの規則を管理したい。\n\n適切な診断と対応はどれか？",
+ "options_ja": [
+  "機密値を過剰取得している。エージェントのcustomer_accountsへのSELECTを取り消し、payment_accountを除いたテーブルのコピーを与える。",
+  "機密値を過剰取得している。各エージェントのSQL関数を書き換え、SELECTリストからpayment_accountを外す。",
+  "機密値を過剰取得している。pii_class = financial に対するABAC列マスクポリシーを追加し、不正調査グループ以外にはマスクする。",
+  "機密値を過剰取得している。customer_accountsに行フィルターを加え、不正調査グループ外の実行主体には行を一切返さない。"
+ ],
+ "explanation_ja": "タグは機密性の分類であり、付けるだけで値がマスクされるわけではない。タグに基づくABAC列マスクを適用し、不正調査グループだけを例外にすれば、複数のエージェントの取得を共通ルールで統制できる。不要な機密値をLLMに渡す前に制限し、必要な非機密列の行は引き続き利用できるようにする。",
+ "distractors_ja": [
+  "コピーを個別管理する方法であり、統一したタグベースの一規則という要望に合わない。",
+  "ツールごとの修正が必要になり、追加ツールでの漏れも防ぎにくい。",
+  "正解。統制タグと列マスクを結び付け、グループに応じた共通制御を行う。",
+  "全行を非表示にすると、請求説明に必要な非機密データまで取得できなくなる。"
+ ],
+ "validation": "提供されたMock Exam 4 問45。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

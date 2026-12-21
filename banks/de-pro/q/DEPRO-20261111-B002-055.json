@@ -1,0 +1,37 @@
+{
+ "stem": "A production Structured Streaming workload is being configured using classic Lakeflow Jobs settings rather than a Continuous schedule.\n\nWhich configuration provides automatic recovery from failures, prevents overlapping streaming runs, and uses cost-efficient production compute?",
+ "options": [
+  "A. Compute: New jobs compute\nRetries: Unlimited\nMaximum concurrent runs: Unlimited",
+  "B. Compute: New jobs compute\nRetries: None\nMaximum concurrent runs: 1",
+  "C. Compute: Existing all-purpose compute\nRetries: Unlimited\nMaximum concurrent runs: 1",
+  "D. Compute: New jobs compute\nRetries: Unlimited\nMaximum concurrent runs: 1",
+  "E. Compute: Existing all-purpose compute\nRetries: None\nMaximum concurrent runs: 1"
+ ],
+ "stem_ja": "本番の構造化ストリーミング処理を、Continuousスケジュールではなく、従来型のLakeflow Jobs設定で構成しています。\n\n失敗からの自動復旧、重複するストリーミング実行の防止、費用効率のよい本番コンピュートを満たす設定はどれですか。",
+ "options_ja": [
+  "コンピュート：新しいジョブコンピュート\n再試行：無制限\n最大同時実行数：無制限",
+  "コンピュート：新しいジョブコンピュート\n再試行：なし\n最大同時実行数：1",
+  "コンピュート：既存の汎用コンピュート\n再試行：無制限\n最大同時実行数：1",
+  "コンピュート：新しいジョブコンピュート\n再試行：無制限\n最大同時実行数：1",
+  "コンピュート：既存の汎用コンピュート\n再試行：なし\n最大同時実行数：1"
+ ],
+ "explanation_ja": "本番用にジョブコンピュートを使い、失敗時は再試行し、同時実行数は1にします。復旧時には同じ永続チェックポイントから再開します。「ジョブ用資源」「再試行あり」「1クエリを重ねない」の3条件を、選択肢ごとに確認します。",
+ "distractors_ja": [
+  "同時実行を無制限にすると、同じストリーミング処理が重なる危険があります。",
+  "失敗時の再試行がなく、自動復旧の要件を満たしません。",
+  "復旧と重複防止は満たしますが、本番の費用効率ではジョブコンピュートが適します。",
+  "資源・復旧・重複防止の3条件をすべて満たします。",
+  "再試行がなく、汎用コンピュートを使うため、他候補より要件への適合が弱くなります。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/jobs/triggers",
+ "references": [
+  "https://docs.databricks.com/aws/en/jobs/triggers",
+  "https://docs.databricks.com/aws/en/structured-streaming/production",
+  "https://docs.databricks.com/aws/en/jobs/compute",
+  "https://docs.databricks.com/aws/en/jobs/continuous",
+  "https://docs.databricks.com/aws/en/jobs/configure-task",
+  "https://docs.databricks.com/aws/en/cheat-sheet/jobs"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

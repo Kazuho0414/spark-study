@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nboundary-placement",
+ "stem_ja": "「boundary-placement」の意味として最も適切なものを選んでください。",
+ "options": [
+  "対象範囲が広く設定された",
+  "分割の境界を置く位置の決め方",
+  "利用開始・導入時の手続き",
+  "適度に範囲を絞った"
+ ],
+ "options_ja": [
+  "対象範囲が広く設定された",
+  "分割の境界を置く位置の決め方",
+  "利用開始・導入時の手続き",
+  "適度に範囲を絞った"
+ ],
+ "explanation_ja": "boundary-placement ＝ 分割の境界を置く位置の決め方。",
+ "distractors_ja": [
+  "これは broadly-scoped の意味です。boundary-placement は「分割の境界を置く位置の決め方」です。",
+  "正解。boundary-placement は「分割の境界を置く位置の決め方」です。",
+  "これは onboarding の意味です。boundary-placement は「分割の境界を置く位置の決め方」です。",
+  "これは moderately-scoped の意味です。boundary-placement は「分割の境界を置く位置の決め方」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

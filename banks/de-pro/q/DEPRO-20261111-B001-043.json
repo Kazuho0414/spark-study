@@ -1,0 +1,35 @@
+{
+ "stem": "A pipeline can receive late-arriving duplicate records. Before writing each batch, the engineer deduplicates the incoming batch using a stable unique key.\n\nWhich approach also prevents records already present in the target Delta table from being inserted again?\n\n- \nA. Set the configuration `delta.deduplicate = true`.\n\n- \nB. Run `VACUUM` after processing each batch.\n\n- \nC. Perform an insert-only `MERGE` using the unique key as the matching condition.\n\n- \nD. Perform a full outer join and overwrite the entire target table.\n\n- \nE. Rely on Delta schema enforcement or a declared unique constraint.",
+ "options": [
+  "A. Set the configuration `delta.deduplicate = true`.",
+  "B. Run `VACUUM` after processing each batch.",
+  "C. Perform an insert-only `MERGE` using the unique key as the matching condition.",
+  "D. Perform a full outer join and overwrite the entire target table.",
+  "E. Rely on Delta schema enforcement or a declared unique constraint."
+ ],
+ "stem_ja": "パイプラインに遅れて到着する重複レコードがあります。エンジニアは各バッチを書き込む前に、安定した一意キーを使って入力バッチ内の重複を除去しています。\n\n出力先Deltaテーブルに既に存在するレコードも、再び挿入されないようにする方法はどれですか。\n\n- A. `delta.deduplicate = true`を設定する。\n- B. 各バッチの処理後に`VACUUM`を実行する。\n- C. 一意キーを照合条件にして、挿入専用の`MERGE`を実行する。\n- D. 完全外部結合を実行し、出力先全体を上書きする。\n- E. Deltaのスキーマ強制、または宣言した一意性制約に依存する。",
+ "options_ja": [
+  "delta.deduplicate = trueを設定する。",
+  "各バッチの処理後にVACUUMを実行する。",
+  "一意キーを照合条件にして、挿入専用のMERGEを実行する。",
+  "完全外部結合を実行し、出力先テーブル全体を上書きする。",
+  "Deltaのスキーマ強制、または宣言した一意性制約に依存する。"
+ ],
+ "explanation_ja": "バッチ内の重複除去だけでは、以前のバッチで書いた行との重複を防げません。挿入専用MERGEなら、キーが既存行に一致する場合は何もせず、一致しない行だけを挿入できます。「入力内をdedupe、その後で出力先とMERGE」の2段階で考えます。",
+ "distractors_ja": [
+  "この設定でDeltaの行重複を自動除去する機能はありません。",
+  "VACUUMは不要なファイルを削除するもので、行の重複除去ではありません。",
+  "既存キーと照合し、未登録の行だけを挿入できます。",
+  "完全外部結合だけでは重複を解決せず、全体上書きも不要です。",
+  "スキーマは型・列の検証であり、情報用の一意性制約も重複を自動拒否しません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/tables/operations/vacuum",
+ "references": [
+  "https://docs.databricks.com/aws/en/tables/operations/vacuum",
+  "https://docs.databricks.com/aws/en/structured-streaming/foreach",
+  "https://docs.databricks.com/aws/en/tables/constraints",
+  "https://docs.databricks.com/aws/en/delta/merge"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

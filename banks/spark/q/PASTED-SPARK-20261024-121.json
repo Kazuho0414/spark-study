@@ -1,0 +1,68 @@
+{
+ "stem": "Which of the following code snippets returns a DataFrame sorted in ascending order, ensuring that missing (null) values appear first, based on the column sqft?",
+ "options": [
+  "A.\nstoresDF.orderBy(col(\"sqft\").asc_nulls_last())",
+  "B.\nstoresDF.orderBy(asc_nulls_first(col(\"sqft\")))",
+  "C.\nstoresDF.orderBy(col(\"sqft\").asc().nulls_first())",
+  "D.\nstoresDF.orderBy(col(\"sqft\").asc_nulls_first())",
+  "E.\nstoresDF.orderBy(col(\"sqft\").nulls_first())"
+ ],
+ "explanation_ja": "関数版とColumnメソッド版のasc_nulls_firstはいずれも使える。",
+ "distractors_ja": [
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.functions.asc_nulls_first.html",
+ "source_explanation": null,
+ "source_option_explanations": null,
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.functions.asc_nulls_first.html",
+  "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.Column.asc_nulls_first.html",
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.Column.asc_nulls_first.html",
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.Column.asc_nulls_last.html",
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/column.html",
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.orderBy.html"
+ ],
+ "images": [],
+ "revision": {
+  "id": "20261025-r1",
+  "reason": "asc_nulls_first関数とColumnメソッドのどちらも有効。BとDが正解。",
+  "sources": [
+   "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.functions.asc_nulls_first.html",
+   "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.Column.asc_nulls_first.html"
+  ],
+  "original_stem": "Which of the following code snippets returns a DataFrame sorted in ascending order, ensuring that missing (null) values appear first, based on the column sqft?",
+  "original_options": [
+   "A.\nstoresDF.orderBy(col(\"sqft\").asc_nulls_last())",
+   "B.\nstoresDF.orderBy(asc_nulls_first(col(\"sqft\")))",
+   "C.\nstoresDF.orderBy(col(\"sqft\").asc().nulls_first())",
+   "D.\nstoresDF.orderBy(col(\"sqft\").asc_nulls_first())",
+   "E.\nstoresDF.orderBy(col(\"sqft\").nulls_first())"
+  ],
+  "original_correct": [
+   "D"
+  ]
+ },
+ "validation": "公式仕様に基づき訂正。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "sqft列を基準に昇順で並べ替え、欠損値（null）が先頭に来るようにしたDataFrameを返すコードはどれですか？",
+  "options": [
+   "storesDF.orderBy(col(\"sqft\").asc_nulls_last())",
+   "storesDF.orderBy(asc_nulls_first(col(\"sqft\")))",
+   "storesDF.orderBy(col(\"sqft\").asc().nulls_first())",
+   "storesDF.orderBy(col(\"sqft\").asc_nulls_first())",
+   "storesDF.orderBy(col(\"sqft\").nulls_first())"
+  ],
+  "explanation": "asc_nulls_firstには関数版とColumnメソッド版があります。昇順・降順と、nullを先頭・末尾のどちらに置くかをまとめて指定します。",
+  "reasons": [
+   "nullを末尾にするため、要件と逆です。",
+   "関数版の有効な書き方です。",
+   "asc()にnulls_first()をつなげるAPIではありません。",
+   "Columnメソッド版の有効な書き方です。",
+   "nulls_first単独というColumnメソッドはありません。"
+  ]
+ }
+}

@@ -1,0 +1,33 @@
+{
+ "stem": "A Structured Streaming query joins each incoming micro-batch with a Delta table read as a static DataFrame. Which statement correctly describes the join’s behavior?",
+ "options": [
+  "A. Each micro-batch joins its streaming records with the latest valid version of the static Delta table available when that micro-batch is processed.",
+  "B. Every micro-batch uses the Delta table version that was current when the streaming query was initially started.",
+  "C. The checkpoint maintains join state for every unique key appearing on both sides of the join.",
+  "D. Structured Streaming cannot join a stream with a static Delta table because their consistency models are incompatible.",
+  "E. The checkpoint tracks and incrementally applies updates made to the static Delta table."
+ ],
+ "stem_ja": "構造化ストリーミングクエリが、各マイクロバッチの受信レコードと、静的DataFrameとして読み取るDeltaテーブルを結合します。この結合の動作を正しく説明するものはどれですか。",
+ "options_ja": [
+  "各マイクロバッチのストリーミングレコードは、そのバッチの処理時に利用可能な、静的Deltaテーブルの最新の有効バージョンと結合される。",
+  "すべてのマイクロバッチが、ストリーミングクエリの開始時点で最新だったDeltaバージョンを使う。",
+  "結合の両側に現れるすべての一意キーについて、チェックポイントが結合状態を保持する。",
+  "整合性モデルに互換性がないため、ストリームと静的Deltaテーブルを結合できない。",
+  "チェックポイントが静的Deltaテーブルの更新を追跡し、増分適用する。"
+ ],
+ "explanation_ja": "Databricksのストリーム・静的Delta結合では、各マイクロバッチがその時点の最新スナップショットを参照します。ストリーム同士の結合のように、両側のキーを状態として保持する方式ではありません。静的側の変更だけで、過去に出力した行が再処理されるわけでもありません。",
+ "distractors_ja": [
+  "各バッチで利用できる静的Deltaの最新データを結合する動作です。",
+  "Deltaのスナップショットが開始時点へ永久固定される説明ではありません。",
+  "ストリーム・静的結合は通常ステートレスで、両側全キーを保持しません。",
+  "ストリームと静的Deltaテーブルの結合はサポートされています。",
+  "静的側の変更履歴を、ストリーミングの入力進捗として処理する機能ではありません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/structured-streaming/delta-lake",
+ "references": [
+  "https://docs.databricks.com/aws/en/structured-streaming/delta-lake",
+  "https://docs.databricks.com/aws/en/structured-streaming/checkpoints"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

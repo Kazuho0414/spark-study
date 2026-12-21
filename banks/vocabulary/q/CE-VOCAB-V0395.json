@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nmaterial",
+ "stem_ja": "「material」の意味として最も適切なものを選んでください。",
+ "options": [
+  "資料・重要な・実質的な",
+  "部分的な・一部だけの",
+  "意味・意味に基づく・意味的に",
+  "潜在的な・可能性のある"
+ ],
+ "options_ja": [
+  "資料・重要な・実質的な",
+  "部分的な・一部だけの",
+  "意味・意味に基づく・意味的に",
+  "潜在的な・可能性のある"
+ ],
+ "explanation_ja": "material ＝ 資料・重要な・実質的な。",
+ "distractors_ja": [
+  "正解。material は「資料・重要な・実質的な」です。",
+  "これは partial の意味です。material は「資料・重要な・実質的な」です。",
+  "これは semantic の意味です。material は「資料・重要な・実質的な」です。",
+  "これは potential の意味です。material は「資料・重要な・実質的な」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

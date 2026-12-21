@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nvalid",
+ "stem_ja": "「valid」の意味として最も適切なものを選んでください。",
+ "options": [
+  "リアルタイムの・稼働中の",
+  "利用できない・使用不可の",
+  "部分的な・一部だけの",
+  "有効な・妥当な"
+ ],
+ "options_ja": [
+  "リアルタイムの・稼働中の",
+  "利用できない・使用不可の",
+  "部分的な・一部だけの",
+  "有効な・妥当な"
+ ],
+ "explanation_ja": "valid ＝ 有効な・妥当な。\nvalidは形式・条件に適合、correctは答えが正しい。",
+ "distractors_ja": [
+  "これは live の意味です。valid は「有効な・妥当な」です。",
+  "これは unavailable の意味です。valid は「有効な・妥当な」です。",
+  "これは partial の意味です。valid は「有効な・妥当な」です。",
+  "正解。valid は「有効な・妥当な」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

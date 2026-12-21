@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nsynthesize",
+ "stem_ja": "「synthesize」の意味として最も適切なものを選んでください。",
+ "options": [
+  "統合する・情報をまとめて結論を作る",
+  "要約する・要約",
+  "抽出する・抽出",
+  "振り分ける・経路・ルーティング"
+ ],
+ "options_ja": [
+  "統合する・情報をまとめて結論を作る",
+  "要約する・要約",
+  "抽出する・抽出",
+  "振り分ける・経路・ルーティング"
+ ],
+ "explanation_ja": "synthesize ＝ 統合する・情報をまとめて結論を作る。\nrouteは振分け、orchestrateは全体統括、synthesizeは結果の統合。",
+ "distractors_ja": [
+  "正解。synthesize は「統合する・情報をまとめて結論を作る」です。",
+  "これは summarize の意味です。synthesize は「統合する・情報をまとめて結論を作る」です。",
+  "これは extract の意味です。synthesize は「統合する・情報をまとめて結論を作る」です。",
+  "これは route の意味です。synthesize は「統合する・情報をまとめて結論を作る」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

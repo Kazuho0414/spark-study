@@ -1,0 +1,31 @@
+{
+ "stem": "A Lakeflow Spark Declarative Pipelines pipeline—formerly Delta Live Tables—contains these streaming tables:\n\n- \n`raw_iot` ingests measurements from heart-rate devices.\n\n- \n`bpm_stats` incrementally calculates user statistics from `raw_iot`.\n\nThe data engineer must preserve records that were manually deleted or updated in `raw_iot` while allowing `bpm_stats` to be recomputed during a pipeline update.\n\nWhich configuration satisfies this requirement?",
+ "options": [
+  "A. Set `pipelines.reset.allowed` to `false` on `raw_iot`.",
+  "B. Set `skipChangeCommits` to `true` on `raw_iot`.",
+  "C. Set `pipelines.reset.allowed` to `false` on `bpm_stats`.",
+  "D. Set `skipChangeCommits` to `true` on `bpm_stats`."
+ ],
+ "stem_ja": "Lakeflow Spark Declarative Pipelines（旧Delta Live Tables）のパイプラインに、次のストリーミングテーブルがあります。\n\n- raw_iotは心拍数デバイスから計測値を取り込みます。\n- bpm_statsはraw_iotからユーザー統計を増分計算します。\n\nデータエンジニアは、raw_iotで手動削除・更新した状態を維持しつつ、パイプライン更新時にbpm_statsを再計算できるようにする必要があります。\n\n要件を満たす設定はどれですか。",
+ "options_ja": [
+  "raw_iotのpipelines.reset.allowedをfalseにする。",
+  "raw_iotのskipChangeCommitsをtrueにする。",
+  "bpm_statsのpipelines.reset.allowedをfalseにする。",
+  "bpm_statsのskipChangeCommitsをtrueにする。"
+ ],
+ "explanation_ja": "手動で変更した上流テーブルをフルリフレッシュで作り直すと、その変更が失われ得ます。raw_iotのpipelines.reset.allowedをfalseにしてリセットから保護し、下流のbpm_statsは再計算可能なままにします。skipChangeCommitsは変更コミットの読取り方を制御するオプションであり、上流テーブル自身のリセット禁止とは役割が違います。",
+ "distractors_ja": [
+  "手動更新・削除の状態を残したい上流テーブルのリセットを防ぎ、下流の再計算は妨げません。",
+  "変更コミットをスキップする読取り設定と、テーブルをフルリフレッシュから保護する設定は別です。",
+  "保護する対象が下流になっています。上流の手動変更を守る要件に対応しません。",
+  "下流の読取りで変更コミットを無視しても、raw_iotのリセットによる手動変更の消失は防げません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/ldp/transform#retain-manual-deletes-or-updates",
+ "references": [
+  "https://docs.databricks.com/aws/en/ldp/transform#retain-manual-deletes-or-updates",
+  "https://docs.databricks.com/aws/en/ldp/concepts/refresh",
+  "https://docs.databricks.com/aws/en/structured-streaming/delta-lake#handle-changes-to-source-delta-lake-tables"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

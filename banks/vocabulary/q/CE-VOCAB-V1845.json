@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nconversation history",
+ "stem_ja": "「conversation history」の意味として最も適切なものを選んでください。",
+ "options": [
+  "記憶を永続的に保存する仕組み",
+  "会話履歴",
+  "セッション内で保持する状態",
+  "会話の逐語記録・全文記録"
+ ],
+ "options_ja": [
+  "記憶を永続的に保存する仕組み",
+  "会話履歴",
+  "セッション内で保持する状態",
+  "会話の逐語記録・全文記録"
+ ],
+ "explanation_ja": "conversation history ＝ 会話履歴。\ncontextは今回渡す文脈、historyは履歴、memoryは選び保存・再取得する記憶。",
+ "distractors_ja": [
+  "これは memory store の意味です。conversation history は「会話履歴」です。",
+  "正解。conversation history は「会話履歴」です。",
+  "これは session state の意味です。conversation history は「会話履歴」です。",
+  "これは conversation transcript の意味です。conversation history は「会話履歴」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

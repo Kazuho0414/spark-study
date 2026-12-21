@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\ncoordinator",
+ "stem_ja": "「coordinator」の意味として最も適切なものを選んでください。",
+ "options": [
+  "評価者・判定する・判断",
+  "調整する・統括役・調整役",
+  "振り分ける・経路・ルーティング",
+  "統合する・情報をまとめて結論を作る"
+ ],
+ "options_ja": [
+  "評価者・判定する・判断",
+  "調整する・統括役・調整役",
+  "振り分ける・経路・ルーティング",
+  "統合する・情報をまとめて結論を作る"
+ ],
+ "explanation_ja": "coordinator ＝ 調整する・統括役・調整役。\nrouteは振分け、orchestrateは全体統括、synthesizeは結果の統合。",
+ "distractors_ja": [
+  "これは judge の意味です。coordinator は「調整する・統括役・調整役」です。",
+  "正解。coordinator は「調整する・統括役・調整役」です。",
+  "これは route の意味です。coordinator は「調整する・統括役・調整役」です。",
+  "これは synthesize の意味です。coordinator は「調整する・統括役・調整役」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

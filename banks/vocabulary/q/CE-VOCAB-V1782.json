@@ -1,0 +1,26 @@
+{
+ "stem": "この語彙は何か？\nrecall-testing",
+ "stem_ja": "「recall-testing」の意味として最も適切なものを選んでください。",
+ "options": [
+  "取得して記録する・捉える",
+  "全文の・キーワードによる全文検索",
+  "検索に使うインデックス",
+  "情報を保持・再取得できるかの検証"
+ ],
+ "options_ja": [
+  "取得して記録する・捉える",
+  "全文の・キーワードによる全文検索",
+  "検索に使うインデックス",
+  "情報を保持・再取得できるかの検証"
+ ],
+ "explanation_ja": "recall-testing ＝ 情報を保持・再取得できるかの検証。\nrecallは記憶の取得と評価の再現率、precisionは適合率。文脈で意味を分ける。",
+ "distractors_ja": [
+  "これは capture の意味です。recall-testing は「情報を保持・再取得できるかの検証」です。",
+  "これは full-text の意味です。recall-testing は「情報を保持・再取得できるかの検証」です。",
+  "これは retrieval-index の意味です。recall-testing は「情報を保持・再取得できるかの検証」です。",
+  "正解。recall-testing は「情報を保持・再取得できるかの検証」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "retired": true
+}

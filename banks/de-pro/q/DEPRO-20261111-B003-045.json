@@ -1,0 +1,33 @@
+{
+ "stem": "An hourly batch pipeline appends account records to a historical Delta Lake table named `account_history`. The table contains millions of users, while each hourly batch contains only tens of thousands of records.\n\nThe `account_current` table is a Type 1 table that must contain the latest record for every `user_id`. The `user_id` column is the unique business key, and `last_updated` identifies the most recent version of a record.\n\nWhich implementation updates `account_current` most efficiently?",
+ "options": [
+  "A. Filter `account_history` for the latest hour, deduplicate by `username`, and merge into `account_current` using `username`.",
+  "B. Configure Auto Loader to monitor the storage directory of `account_history` and use an AvailableNow trigger to update `account_current`.",
+  "C. Scan the entire `account_history` table hourly, select the maximum `last_updated` value for every `user_id`, and overwrite `account_current`.",
+  "D. Filter `account_history` for the newly processed hour, select the record with the greatest `last_updated` value for each `user_id`, and merge those records into `account_current` using `user_id`."
+ ],
+ "stem_ja": "毎時のバッチパイプラインが、account_historyという履歴Delta Lakeテーブルへアカウントレコードを追記します。履歴には数百万のユーザーがいますが、各時間のバッチは数万レコードだけです。\n\naccount_currentは、user_idごとに最新レコードを持つSCD Type 1テーブルです。user_idは一意な業務キーで、last_updatedがレコードの最新バージョンを示します。\n\naccount_currentを最も効率よく更新する実装はどれですか。",
+ "options_ja": [
+  "account_historyを直近1時間で絞り、usernameで重複除去し、usernameをキーとしてaccount_currentへMERGEする。",
+  "Auto Loaderでaccount_historyの保存ディレクトリーを監視し、AvailableNowトリガーでaccount_currentを更新する。",
+  "毎時、account_history全体を走査し、user_idごとにlast_updatedの最大値を選び、account_currentを上書きする。",
+  "account_historyを新しく処理した時間帯で絞り、user_idごとにlast_updatedが最大の行を選び、user_idをキーとしてaccount_currentへMERGEする。"
+ ],
+ "explanation_ja": "数百万ユーザーの全履歴ではなく、今回追加した数万件へ処理を限定します。その中でuser_idごとの最新をlast_updatedで選び、同じuser_idをキーにMERGEします。これにより既存行を更新し、新規ユーザーを挿入できます。usernameは一意キーとして指定されていません。「処理範囲は今回分、行の選択は更新時刻、照合キーはuser_id」です。",
+ "distractors_ja": [
+  "明示された一意キーはuser_idです。usernameでの重複除去と照合では別ユーザーを混同し得ます。",
+  "Deltaテーブルの内部データファイル監視を、トランザクションを理解するDeltaソース読取りの代替にはできません。",
+  "正しい最新状態を作れても、全履歴の走査と対象の全件上書きが毎時必要で効率が劣ります。",
+  "新規バッチだけを対象に、正しいキーと更新時刻で最新状態へ反映するため最も効率的です。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/delta/merge",
+ "references": [
+  "https://docs.databricks.com/aws/en/delta/merge",
+  "https://docs.databricks.com/aws/en/sql/language-manual/functions/row_number?utm_source=chatgpt.com",
+  "https://docs.databricks.com/aws/en/sql/language-manual/functions/row_number",
+  "https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader",
+  "https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

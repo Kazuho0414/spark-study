@@ -1,0 +1,35 @@
+{
+ "stem": "Which statement correctly describes the default file-detection and processing behavior of Databricks Auto Loader?",
+ "options": [
+  "A. Cloud-provider notification and queue services identify arriving files, while the target dynamically queries every valid source file.",
+  "B. Directory listing identifies new files, while the target dynamically queries every valid source file without tracking ingestion state.",
+  "C. Webhooks start a Databricks job whenever files arrive, and inferred rules automatically merge the records into the target.",
+  "D. Directory listing identifies new files, and Auto Loader incrementally processes each discovered file exactly once when writing to Delta Lake.",
+  "E. Cloud-provider notification and queue services identify new files, and Auto Loader incrementally processes each discovered file exactly once."
+ ],
+ "stem_ja": "Databricks Auto Loaderの、既定のファイル検出方法と処理動作を正しく説明しているものはどれですか。",
+ "options_ja": [
+  "クラウドプロバイダーの通知・キューサービスで到着ファイルを検出し、出力先が有効なソースファイルすべてを動的にクエリする。",
+  "ディレクトリ一覧で新しいファイルを検出し、取り込み状態を追跡せず、出力先が有効なソースファイルすべてを動的にクエリする。",
+  "ファイル到着時にWebhookでDatabricksジョブを開始し、推論した規則によってレコードを出力先へ自動的にマージする。",
+  "ディレクトリ一覧で新しいファイルを検出し、Delta Lakeへ書き込むとき、検出した各ファイルを増分処理してexactly-onceを保証する。",
+  "クラウドプロバイダーの通知・キューサービスで新しいファイルを検出し、検出した各ファイルを増分処理してexactly-onceを保証する。"
+ ],
+ "explanation_ja": "問われているのは推奨設定ではなく「既定」です。Auto Loaderは既定でディレクトリ一覧を使って新規ファイルを検出し、チェックポイントに取り込み状態を保存します。Deltaへの書き込みではexactly-once処理を実現します。通知モードは利用できますが、既定との区別が必要です。",
+ "distractors_ja": [
+  "通知モードは既定ではなく、出力先も単なるソースの動的参照ではありません。",
+  "Auto Loaderは処理済みファイルの状態を追跡しながら増分処理します。",
+  "Webhook起動や、推論だけによる自動MERGEはAuto Loaderの既定動作ではありません。",
+  "既定の検出方式と、Deltaへの増分処理の保証を正しく説明しています。",
+  "通知モードでも増分処理できますが、設問の「既定」には合いません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/file-detection-modes",
+ "references": [
+  "https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/file-detection-modes",
+  "https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/file-notification-mode",
+  "https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/directory-listing-mode",
+  "https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\ndomain",
+ "stem_ja": "「domain」の意味として最も適切なものを選んでください。",
+ "options": [
+  "エンドポイント・呼び出し先",
+  "分野・業務領域・ドメイン",
+  "割り当てる・割り当て事項",
+  "省く・記載しない"
+ ],
+ "options_ja": [
+  "エンドポイント・呼び出し先",
+  "分野・業務領域・ドメイン",
+  "割り当てる・割り当て事項",
+  "省く・記載しない"
+ ],
+ "explanation_ja": "domain ＝ 分野・業務領域・ドメイン。",
+ "distractors_ja": [
+  "これは endpoint の意味です。domain は「分野・業務領域・ドメイン」です。",
+  "正解。domain は「分野・業務領域・ドメイン」です。",
+  "これは assign の意味です。domain は「分野・業務領域・ドメイン」です。",
+  "これは omit の意味です。domain は「分野・業務領域・ドメイン」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

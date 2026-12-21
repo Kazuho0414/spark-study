@@ -1,0 +1,29 @@
+{
+ "stem": "An analyst needs one query that identifies both customers who placed an order during the past year and customers who did not. The `customers` table has one row per customer. Which join should place `customers` on the left and retain both groups?",
+ "options": [
+  "Left semi join",
+  "Left join",
+  "Middle join",
+  "Left anti join"
+ ],
+ "source_explanation": "Correct Answer\n\nB. Left join\n\nExam Reasoning Explanation\n\nA left join retains every customer. It attaches matching orders and supplies `NULL` values from `orders` when no order matches. This lets one query identify both groups. [Databricks on AWS](https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-qry-select-join)\n\nKey Exam Clues\n\nThe analyst needs customers with and without recent orders in the same result. Neither group can be excluded by the join.\n\nWhy This Is Correct\n\nPlace the past-year date condition in the join’s `ON` clause. Then classify customers by whether a recent order matched. If a customer has several orders, aggregate by customer ID to return one row per customer.\n\n```sql\nSELECT c.customer_id,\n       CASE WHEN COUNT(o.customer_id) > 0\n            THEN 'Ordered in past year'\n            ELSE 'No order in past year'\n       END AS order_status\nFROM customers AS c\nLEFT JOIN orders AS o\n  ON c.customer_id = o.customer_id\n AND o.order_date >= add_months(current_date(), -12)\n AND o.order_date <= current_date()\nGROUP BY c.customer_id;\n```\n\nWhy the Other Options Are Not the Best Fit\n\n- A. Left semi join: Returns only customers with a matching order.\n\n- C. Middle join: Is not a Databricks SQL join type.\n\n- D. Left anti join: Returns only customers without a matching order. [Databricks on AWS](https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-qry-select-join)\n\nExam Trap\n\nPutting the order-date condition in a `WHERE` clause can remove customers whose `orders` columns are `NULL`. Keep that condition in `ON` when you need to retain customers without recent orders. [Databricks on AWS](https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-qry-select-join)\n\nFoundation Concept\n\nA left join preserves all rows from its left table. Semi and anti joins select only the matching and nonmatching left-side rows, respectively. [Databricks on AWS](https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-qry-select-join)\n\nReal-World Connection\n\nA customer-retention report can use this result to distinguish recently active customers from those who may need re-engagement.\n\nMemory Hook\n\nBoth groups → left join. Matches only → semi. Nonmatches only → anti.\n\n30-Second Exam Takeaway\n\nChoose B. Put `customers` on the left, restrict recent orders in `ON`, and check whether each customer has a match.\n\nOfficial References\n\n[Databricks — JOIN](https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-qry-select-join)\nSupports: Left, semi, and anti join behavior and valid join types.\n\n[Databricks — WHERE clause](https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-qry-select-where)\nSupports: How a `WHERE` condition filters rows after the `FROM` clause.\n\n[Databricks — Certified Data Analyst Associate Exam Guide](https://www.databricks.com/sites/default/files/2025-10/databricks-certified-data-analyst-associate-oct-2025.pdf)\nSupports: The exam objective covering SQL join types.",
+ "source_option_explanations": [
+  "A. Left semi join: Returns only customers with a matching order.",
+  "Correct Answer\n\nB. Left join\n\nExam Reasoning Explanation\n\nA left join retains every customer. It attaches matching orders and supplies `NULL` values from `orders` when no order matches. This lets one query identify both groups. [Databricks on AWS](https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-qry-select-join)\n\nKey Exam Clues\n\nThe analyst needs customers with and without recent orders in the same result. Neither group can be excluded by the join.\n\nWhy This Is Correct\n\nPlace the past-year date condition in the join’s `ON` clause. Then classify customers by whether a recent order matched. If a customer has several orders, aggregate by customer ID to return one row per customer.\n\n```sql\nSELECT c.customer_id,\n       CASE WHEN COUNT(o.customer_id) > 0\n            THEN 'Ordered in past year'\n            ELSE 'No order in past year'\n       END AS order_status\nFROM customers AS c\nLEFT JOIN orders AS o\n  ON c.customer_id = o.customer_id\n AND o.order_date >= add_months(current_date(), -12)\n AND o.order_date <= current_date()\nGROUP BY c.customer_id;\n```",
+  "C. Middle join: Is not a Databricks SQL join type.",
+  "D. Left anti join: Returns only customers without a matching order. [Databricks on AWS](https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-qry-select-join)"
+ ],
+ "references": [
+  "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-qry-select-join",
+  "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-qry-select-where"
+ ],
+ "source_url": "https://www.udemy.com/course/databricks-certified-data-analyst-associate-practice-tests-z/",
+ "explanation_ja": "回答後の英語原文解説を参照してください。",
+ "distractors_ja": [
+  "原文解説を参照してください。",
+  "原文解説を参照してください。",
+  "原文解説を参照してください。",
+  "原文解説を参照してください。"
+ ],
+ "validation": "添付の英語原文と正答キーを保持。日本語の全文訳は未収録。原資料に由来する旧UI・用語を含みます。"
+}

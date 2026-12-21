@@ -1,0 +1,64 @@
+{
+ "stem": "The code block below contains an error. It is intended to read a CSV file from filePath into a DataFrame using the predefined schema schema.\n\nCode block:\n\n```\nspark.read.schema(\"schema\").csv(filePath)\n```\n\nWhat is the error in this code?",
+ "options": [
+  "A. The literal \"schema\" is not the predefined schema variable or a valid DDL schema here. Pass the variable as `schema`; valid DDL-formatted strings are also supported.",
+  "B.\n`DataFrameReader` does not support the `csv()` method, so it should be replaced with `load()`.",
+  "C.\n`spark.read` must be followed by parentheses to return a `DataFrameReader` object.",
+  "D.\nThere is no `read` property on `spark`; `spark` should be replaced with `DataFrame`.",
+  "E.\nThe `schema()` method of `read` expects a column, not a string, so the argument should be `col(\"schema\")`."
+ ],
+ "explanation_ja": "schema変数と文字列schemaは別物。schema API自体はDDL文字列を許す。",
+ "distractors_ja": [
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrameReader.schema.html",
+ "source_explanation": null,
+ "source_option_explanations": null,
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrameReader.schema.html",
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrameReader.schema.html",
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrameReader.csv.html"
+ ],
+ "images": [],
+ "revision": {
+  "id": "20261025-r1",
+  "reason": "schemaはDDL文字列にも対応する。誤りはschema変数名を文字列にしている点。",
+  "sources": [
+   "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrameReader.schema.html"
+  ],
+  "original_stem": "The code block below contains an error. It is intended to read a CSV file from filePath into a DataFrame using the predefined schema schema.\n\nCode block:\n\n```\nspark.read.schema(\"schema\").csv(filePath)\n```\n\nWhat is the error in this code?",
+  "original_options": [
+   "A.\nThe `schema()` method of `read` expects a schema object, not a string, so the argument should be `schema`.",
+   "B.\n`DataFrameReader` does not support the `csv()` method, so it should be replaced with `load()`.",
+   "C.\n`spark.read` must be followed by parentheses to return a `DataFrameReader` object.",
+   "D.\nThere is no `read` property on `spark`; `spark` should be replaced with `DataFrame`.",
+   "E.\nThe `schema()` method of `read` expects a column, not a string, so the argument should be `col(\"schema\")`."
+  ],
+  "original_correct": [
+   "A"
+  ]
+ },
+ "validation": "公式仕様に基づき訂正。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "次のコードには誤りがあります。このコードは、事前定義されたスキーマschemaを使って、filePathのCSVファイルをDataFrameに読み込むことを目的としています。\n\nコード：\n\n```\nspark.read.schema(\"schema\").csv(filePath)\n```\n\nこのコードの誤りは何ですか？",
+  "options": [
+   "ここで文字列リテラル\"schema\"は、事前定義したスキーマ変数でも有効なDDLスキーマでもない。変数を`schema`として渡す必要がある。なお、有効なDDL形式の文字列も使用できる。",
+   "`DataFrameReader`は`csv()`メソッドをサポートしていないため、`load()`に置き換える必要がある。",
+   "`DataFrameReader`オブジェクトを返すには、`spark.read`の後に括弧を付けなければならない。",
+   "`spark`には`read`プロパティがないため、`spark`を`DataFrame`に置き換える必要がある。",
+   "`read`の`schema()`メソッドは文字列ではなく列を受け取るため、引数は`col(\"schema\")`にする必要がある。"
+  ],
+  "explanation": "schemaと'schema'は別物です。前者は変数の値、後者は文字列です。ただしschema API自体はStructTypeだけでなく、有効なDDL文字列も受け付けます。",
+  "reasons": [
+   "変数と文字列の違いを正しく指摘しています。",
+   "csvはDataFrameReaderの有効な読み込みメソッドです。",
+   "spark.readはプロパティでReaderを取得します。",
+   "SparkSessionにはreadプロパティがあります。",
+   "受け付けるのはStructTypeやDDL文字列で、Columnではありません。"
+  ]
+ }
+}

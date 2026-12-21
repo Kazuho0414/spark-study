@@ -1,0 +1,38 @@
+{
+ "stem": "A Spark job is taking longer than expected. In the Spark UI, a data engineer examines the task-duration metrics for the slowest stage and observes:\n\n- \nMinimum and median task durations are nearly identical.\n\n- \nThe maximum task duration is approximately 100 times longer than the minimum and median durations.\n\nWhich condition most likely explains the stage’s extended completion time?",
+ "options": [
+  "A. Tasks are waiting in a queue because the application uses an incorrectly configured thread pool.",
+  "B. Tasks are spilling because the attached storage volume does not have sufficient capacity.",
+  "C. Some worker nodes are in a different geographical region from the source system.",
+  "D. Data skew has assigned substantially more data to one or a small number of Spark partitions.",
+  "E. The external source is repeatedly rejecting requests because of credential-validation failures."
+ ],
+ "stem_ja": "Sparkジョブが予想より長くかかっています。データエンジニアがSpark UIで最も遅いステージのタスク実行時間を調べると、次の状態でした。\n\n- 最小と中央値の実行時間は、ほぼ同じ。\n- 最大の実行時間は、最小・中央値のおよそ100倍。\n\nステージ完了が遅れる最も考えられる原因はどれですか。",
+ "options_ja": [
+  "アプリケーションのスレッドプール設定が誤っているため、タスクがキューで待っている。",
+  "接続ストレージの容量が不足しているため、タスクがスピルしている。",
+  "一部のワーカーが、ソースシステムとは異なる地理的リージョンにある。",
+  "データスキューにより、1つまたは少数のSparkパーティションへ、非常に多くのデータが割り当てられている。",
+  "外部ソースで認証情報の検証に失敗し、繰り返しリクエストが拒否されている。"
+ ],
+ "explanation_ja": "大半のタスクは同程度なのに一部だけ極端に遅い場合、偏ったパーティションを疑います。ステージは遅いタスクを待つため、少数の巨大なパーティションが全体を遅らせます。「中央値は普通、最大だけ大きい」がスキューの典型的な手掛かりです。",
+ "distractors_ja": [
+  "待ち行列より、一部の実行時間が突出するという観測はデータ偏りを強く示します。",
+  "スピルの原因は主に実行メモリ不足であり、ディスク容量不足という説明も不適切です。",
+  "地域差を示す情報はなく、同じステージの一部タスクだけが重い状況です。",
+  "少数のパーティションが重く、大半と最大の差が大きくなります。",
+  "認証エラーの証拠はなく、タスク間の大きな時間差を直接説明しません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/jobs/diagnose-job-performance",
+ "references": [
+  "https://docs.databricks.com/aws/en/jobs/diagnose-job-performance",
+  "https://docs.databricks.com/aws/en/optimizations/spark-ui-guide/long-spark-stage-page",
+  "https://docs.databricks.com/aws/en/optimizations/spark-ui-guide/long-spark-stage-io",
+  "https://docs.databricks.com/aws/en/optimizations/spark-ui-guide/long-spark-stage",
+  "https://docs.databricks.com/aws/en/compute/troubleshooting/debugging-spark-ui",
+  "https://docs.databricks.com/aws/en/optimizations/aqe",
+  "https://docs.databricks.com/aws/en/optimizations/spark-ui-guide/"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

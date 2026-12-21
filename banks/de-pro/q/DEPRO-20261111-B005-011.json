@@ -1,0 +1,33 @@
+{
+ "stem": "A data engineer enables liquid clustering with explicitly selected clustering keys on an external Delta table. The table is not a Unity Catalog managed table and regularly receives new records.\n\nWhat happens to newly inserted data?",
+ "options": [
+  "A. Databricks rejects records that do not arrive in clustering-key order.",
+  "B. Supported write operations attempt to organize new data by the table’s clustering keys during the write.",
+  "C. Databricks first places new records in a staging location and reorganizes them during scheduled maintenance.",
+  "D. All newly written data remains unclustered until someone runs `OPTIMIZE`."
+ ],
+ "stem_ja": "データエンジニアは、Unity Catalogマネージドテーブルではない外部Deltaテーブルに、キーを明示指定してリキッドクラスタリングを有効にしました。このテーブルには定期的に新しいレコードが入ります。\n\n新たに挿入されるデータはどうなりますか。",
+ "options_ja": [
+  "クラスタリングキー順で到着しないレコードはDatabricksに拒否される。",
+  "対応する書込み操作では、書込み時にクラスタリングキーで新しいデータをまとめることを試みる。",
+  "いったんステージング領域へ置かれ、定期保守で再配置される。",
+  "OPTIMIZEを実行するまで、新しいデータはすべて未クラスタリングのままである。"
+ ],
+ "explanation_ja": "リキッドクラスタリングには、対応する操作で書込み時に配置を最適化するcluster-on-writeがあります。入力データをキー順に並べておく必要はありません。ただし、すべての書込みや小さな書込みで必ず十分にクラスタリングされるわけではなく、残るデータの整理にはOPTIMIZEも使います。",
+ "distractors_ja": [
+  "入力がキー順でないことは拒否条件ではありません。保存する物理配置をエンジン側で調整します。",
+  "対応する書込みが新規データをキーに沿って配置する、という限定付きの正しい説明です。",
+  "常に別のステージング先へ置いて保守まで待つ、という仕組みではありません。",
+  "書込み時のクラスタリングもあるため、すべてがOPTIMIZEまで未整理とは限りません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/delta/clustering",
+ "references": [
+  "https://docs.databricks.com/aws/en/delta/clustering",
+  "https://docs.databricks.com/aws/en/tables/clustering",
+  "https://docs.databricks.com/aws/en/delta/optimize",
+  "https://docs.databricks.com/aws/en/optimizations/predictive-optimization",
+  "https://docs.databricks.com/aws/en/tables/tune-file-size"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

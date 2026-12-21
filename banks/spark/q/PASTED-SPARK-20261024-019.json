@@ -1,0 +1,46 @@
+{
+ "stem": "A Parquet file contains two columns named name and address, both stored as String types.\n\nWhat will be the schema of the DataFrame created using the following code?\n\n```\ndf = spark.read.parquet(\"path/to/file\")\n```",
+ "options": [
+  "A.\nname: String, address: String",
+  "B.\nc0: String",
+  "C.\nName: String, Address: String",
+  "D.\nc0: String, c2: String"
+ ],
+ "explanation_ja": "Parquetはスキーマをファイルに保持するため列名と型を読める。",
+ "distractors_ja": [
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/sql-data-sources-parquet.html",
+ "source_explanation": "Correct Answer: A. name: String, address: String\n\nExplanation:\n\nApache Spark automatically infers the schema from Parquet files because Parquet is a self-describing columnar storage format. This means the file stores metadata about the column names and data types inside the file itself.\n\nWhen Spark reads a Parquet file using:\n\n```\ndf = spark.read.parquet(\"path/to/file\")\n```\n\nSpark extracts the schema directly from the file metadata and constructs the DataFrame with the same column names and data types defined in the Parquet file.\n\nSince the Parquet file contains:\n\n- \n`name` (String)\n\n- \n`address` (String)\n\nthe resulting DataFrame schema will be:\n\n```\nname: String\naddress: String\n```\n\nNo manual schema definition is required because Parquet preserves schema information.\n\nDocumentation:\n[https://spark.apache.org/docs/latest/sql-data-sources-parquet.html](https://spark.apache.org/docs/latest/sql-data-sources-parquet.html)\n\nWhy the other options are not the best choice:\n\nB. `c0: String`\nThis would occur when reading schema-less formats (such as raw text files) where Spark assigns default column names. Parquet files already store column metadata, so Spark preserves the original names.\n\nC. `Name: String, Address: String`\nSpark does not change column casing automatically. Column names remain exactly as defined in the Parquet file metadata.\n\nD. `c0: String, c2: String`\nSpark only generates default column names like `c0`, `c1`, etc., when reading data formats that do not store schema information, such as CSV without headers or plain text files.\n\nNeed-to-know foundational concept:\n\nParquet is a columnar storage format with embedded schema metadata, which allows Spark to:\n\n- \nAutomatically infer schema\n\n- \nPerform predicate pushdown\n\n- \nRead only required columns (column pruning)\n\nThese capabilities make Parquet highly efficient for large-scale analytics workloads in Spark.",
+ "source_option_explanations": [
+  "Correct Answer: A. name: String, address: String\n\nExplanation:\n\nApache Spark automatically infers the schema from Parquet files because Parquet is a self-describing columnar storage format. This means the file stores metadata about the column names and data types inside the file itself.\n\nWhen Spark reads a Parquet file using:\n\n```\ndf = spark.read.parquet(\"path/to/file\")\n```\n\nSpark extracts the schema directly from the file metadata and constructs the DataFrame with the same column names and data types defined in the Parquet file.\n\nSince the Parquet file contains:\n\n- \n`name` (String)\n\n- \n`address` (String)\n\nthe resulting DataFrame schema will be:\n\n```\nname: String\naddress: String\n```\n\nNo manual schema definition is required because Parquet preserves schema information.",
+  "B. `c0: String`\nThis would occur when reading schema-less formats (such as raw text files) where Spark assigns default column names. Parquet files already store column metadata, so Spark preserves the original names.",
+  "C. `Name: String, Address: String`\nSpark does not change column casing automatically. Column names remain exactly as defined in the Parquet file metadata.",
+  "D. `c0: String, c2: String`\nSpark only generates default column names like `c0`, `c1`, etc., when reading data formats that do not store schema information, such as CSV without headers or plain text files."
+ ],
+ "references": [
+  "https://spark.apache.org/docs/latest/sql-data-sources-parquet.html"
+ ],
+ "images": [],
+ "revision": null,
+ "validation": "設問・全選択肢を静的確認。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "Parquetファイルにはnameとaddressという2つの列があり、どちらも文字列型で保存されています。\n\n次のコードで作成されるDataFrameのスキーマはどれですか。\n\n```\ndf = spark.read.parquet(\"path/to/file\")\n```\n\n",
+  "options": [
+   "name: String, address: String",
+   "c0: String",
+   "Name: String, Address: String",
+   "c0: String, c2: String"
+  ],
+  "explanation": "Parquetは列名と型をファイルに保存する形式です。読込み時にはそのスキーマが使われるため、元のname・addressがString型で復元されます。",
+  "reasons": [
+   "保存済みの列名と型がそのまま読み取られます。",
+   "列を1つにまとめたり、自動でc0へ改名したりしません。",
+   "読込みによって列名の先頭を大文字には変えません。",
+   "ヘッダーなしCSVのような自動列名にはなりません。"
+  ]
+ }
+}

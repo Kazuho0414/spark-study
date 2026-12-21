@@ -1,0 +1,31 @@
+{
+ "stem": "A bank splits one loan-affordability calculation across five agents in a chain: income, expenses, debts, ratios and decision.\n\nEach agent passes a short summary to the next, and the decision agent often lacks figures it needs.\n\nWhich boundary placement failure is occurring?",
+ "options": [
+  "Boundaries drawn too finely across tightly coupled steps, so each handoff summary drops figures that later steps need.",
+  "A boundary drawn too coarsely, so one single agent holds every step and its context window grows well past its capacity.",
+  "Context distraction in the decision agent, whose long history makes it repeat earlier actions instead of reasoning anew.",
+  "Ambiguous tool descriptions, so the income and expense agents pick the wrong source table for each applicant."
+ ],
+ "source_explanation": "Splitting work that is tightly coupled means every boundary becomes a handoff where one agent must compress what it knows for the next. Five handoffs for a single calculation multiply that loss and the overhead of writing summaries.\n\nThe fix is to keep tightly dependent steps inside one agent and draw boundaries only where work is independent.\n\nIn practice: if a downstream agent keeps asking for figures an upstream agent had, the boundary is in the wrong place.\n\nResources:\n• [Anthropic Engineering — How we built our multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system)\n• [Anthropic Engineering — Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://www.anthropic.com/engineering/multi-agent-research-system",
+  "https://www.anthropic.com/engineering/building-effective-agents"
+ ],
+ "stem_ja": "銀行は、1件のローン返済能力の計算を、収入、支出、負債、比率、判定という5つのエージェントの連鎖に分割しています。\n\n各エージェントは短い要約を次へ渡しますが、判定エージェントには必要な数値が不足することがよくあります。\n\nどのような境界の置き方の失敗が起きていますか？",
+ "options_ja": [
+  "密接に結び付く手順を細かく分割しすぎ、各受け渡しの要約で後の処理に必要な数値が落ちている。",
+  "境界が粗すぎ、1つのエージェントが全手順を抱え、入力が容量を大幅に超えている。",
+  "判定エージェントの長い履歴で注意が散り、新たに推論せず以前の行動を繰り返している。",
+  "ツールの説明が曖昧で、収入担当と支出担当が申請者ごとに誤ったソーステーブルを選んでいる。"
+ ],
+ "explanation_ja": "後の計算が前の正確な数値に依存するため、短い文章だけの受け渡しは危険です。密接な手順を不必要に分割すると、境界ごとに情報損失が積み重なります。「独立した作業は分け、密結合の計算は必要な状態を共有」が基本です。分割する場合も、数値を構造化して完全に渡す必要があります。",
+ "distractors_ja": [
+  "正解です。計算の依存関係に対して、分割と要約の境界が細かすぎます。",
+  "すでに5つに分割されており、単一エージェントが全処理を抱える状況ではありません。",
+  "長い履歴による繰り返しではなく、受け渡しで数値が欠ける問題です。",
+  "誤ったツール選択を示す情報はありません。"
+ ],
+ "validation": "提供されたMock Exam 2 問26。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

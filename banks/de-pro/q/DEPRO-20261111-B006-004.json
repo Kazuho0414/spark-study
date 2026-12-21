@@ -1,0 +1,31 @@
+{
+ "stem": "A facilities team is creating a near-real-time Power BI dashboard from the Delta table `device_readings`, which has the following columns:\n\n- \n`device_id`: Unique sensor identifier\n\n- \n`event_ts`: UTC event timestamp\n\n- \n`temperature_c`: Temperature reading\n\nFor each device, the query must calculate the average temperature in fixed, non-overlapping five-minute intervals. Each interval must start two minutes after the standard UTC boundary—for example, `[00:02, 00:07)`, `[00:07, 00:12)`, and so forth.\n\nThe output must include each interval’s start and end timestamps.\n\nWhich query meets these requirements?",
+ "options": [
+  "A.\n\n```\nSELECT\n    device_id,\n    event_ts,\n    AVG(temperature_c) OVER (\n        PARTITION BY device_id\n        ORDER BY event_ts\n        RANGE BETWEEN INTERVAL 5 MINUTES PRECEDING\n                  AND CURRENT ROW\n    ) AS avg_temp_5m\nFROM device_readings\nWINDOW w AS (\n    window(event_ts, '5 minutes', '2 minutes')\n);\n```",
+  "B.\n\n```\nSELECT\n    device_id,\n    window.start AS bucket_start,\n    window.end AS bucket_end,\n    AVG(temperature_c) AS avg_temp_5m\nFROM device_readings\nGROUP BY\n    device_id,\n    window(\n        event_ts,\n        '5 minutes',\n        '5 minutes',\n        '2 minutes'\n    )\nORDER BY\n    device_id,\n    bucket_start;\n```",
+  "C.\n\n```\nWITH buckets AS (\n    SELECT\n        device_id,\n        window(\n            event_ts,\n            '5 minutes',\n            '2 minutes',\n            '5 minutes'\n        ) AS win,\n        temperature_c\n    FROM device_readings\n)\nSELECT\n    device_id,\n    win.start AS bucket_start,\n    win.end AS bucket_end,\n    AVG(temperature_c) AS avg_temp_5m\nFROM buckets\nGROUP BY device_id, win\nORDER BY device_id, bucket_start;\n```",
+  "D.\n\n```\nSELECT\n    device_id,\n    date_trunc(\n        'minute',\n        event_ts + INTERVAL 2 MINUTES\n    ) - INTERVAL 2 MINUTES AS bucket_start,\n    date_trunc(\n        'minute',\n        event_ts + INTERVAL 2 MINUTES\n    ) + INTERVAL 3 MINUTES AS bucket_end,\n    AVG(temperature_c) AS avg_temp_5m\nFROM device_readings\nGROUP BY\n    device_id,\n    date_trunc(\n        'minute',\n        event_ts + INTERVAL 2 MINUTES\n    )\nORDER BY device_id, bucket_start;\n```"
+ ],
+ "stem_ja": "設備チームは、device_readingsというDeltaテーブルからほぼリアルタイムのPower BIダッシュボードを作ります。列は、センサーの一意IDであるdevice_id、UTCイベント時刻event_ts、温度temperature_cです。\n\nデバイスごとに、重なりのない固定5分区間の平均温度を求めます。各区間は標準UTC境界より2分遅く始め、例は[00:02, 00:07)、[00:07, 00:12)です。区間の開始・終了時刻も出力する必要があります。\n\n要件を満たすクエリはどれですか。",
+ "options_ja": [
+  "```\nSELECT\n    device_id,\n    event_ts,\n    AVG(temperature_c) OVER (\n        PARTITION BY device_id\n        ORDER BY event_ts\n        RANGE BETWEEN INTERVAL 5 MINUTES PRECEDING\n                  AND CURRENT ROW\n    ) AS avg_temp_5m\nFROM device_readings\nWINDOW w AS (\n    window(event_ts, '5 minutes', '2 minutes')\n);\n```",
+  "```\nSELECT\n    device_id,\n    window.start AS bucket_start,\n    window.end AS bucket_end,\n    AVG(temperature_c) AS avg_temp_5m\nFROM device_readings\nGROUP BY\n    device_id,\n    window(\n        event_ts,\n        '5 minutes',\n        '5 minutes',\n        '2 minutes'\n    )\nORDER BY\n    device_id,\n    bucket_start;\n```",
+  "```\nWITH buckets AS (\n    SELECT\n        device_id,\n        window(\n            event_ts,\n            '5 minutes',\n            '2 minutes',\n            '5 minutes'\n        ) AS win,\n        temperature_c\n    FROM device_readings\n)\nSELECT\n    device_id,\n    win.start AS bucket_start,\n    win.end AS bucket_end,\n    AVG(temperature_c) AS avg_temp_5m\nFROM buckets\nGROUP BY device_id, win\nORDER BY device_id, bucket_start;\n```",
+  "```\nSELECT\n    device_id,\n    date_trunc(\n        'minute',\n        event_ts + INTERVAL 2 MINUTES\n    ) - INTERVAL 2 MINUTES AS bucket_start,\n    date_trunc(\n        'minute',\n        event_ts + INTERVAL 2 MINUTES\n    ) + INTERVAL 3 MINUTES AS bucket_end,\n    AVG(temperature_c) AS avg_temp_5m\nFROM device_readings\nGROUP BY\n    device_id,\n    date_trunc(\n        'minute',\n        event_ts + INTERVAL 2 MINUTES\n    )\nORDER BY device_id, bucket_start;\n```"
+ ],
+ "explanation_ja": "windowの引数は時刻、区間幅、スライド幅、開始オフセットの順です。重ならない5分区間なので幅もスライドも5分、開始オフセットを2分にします。device_idとwindowでGROUP BYし、window.start/endを出力するBを選びます。",
+ "distractors_ja": [
+  "行ごとの過去5分を対象にする解析ウィンドウで、固定した非重複区間の集計ではありません。",
+  "幅5分・スライド5分・開始2分ずれを指定し、デバイス別に区間集計できます。",
+  "スライドを2分にしており区間が重なります。5分の開始オフセットも意図と違います。",
+  "分単位の切捨てでは5分バケットにならず、求める開始・終了境界を作れません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/sql/language-manual/functions/window",
+ "references": [
+  "https://docs.databricks.com/aws/en/sql/language-manual/functions/window",
+  "https://docs.databricks.com/aws/en/pyspark/reference/functions/window",
+  "https://spark.apache.org/docs/latest/sql-ref-functions-builtin.html"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

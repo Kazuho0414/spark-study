@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\naggregates",
+ "stem_ja": "「aggregates」の意味として最も適切なものを選んでください。",
+ "options": [
+  "空いている・解放する・無料の",
+  "集約する・集計・集計した",
+  "分離する・別々の・別々に",
+  "精査する・妥当性を確認した"
+ ],
+ "options_ja": [
+  "空いている・解放する・無料の",
+  "集約する・集計・集計した",
+  "分離する・別々の・別々に",
+  "精査する・妥当性を確認した"
+ ],
+ "explanation_ja": "aggregates ＝ 集約する・集計・集計した。",
+ "distractors_ja": [
+  "これは free の意味です。aggregates は「集約する・集計・集計した」です。",
+  "正解。aggregates は「集約する・集計・集計した」です。",
+  "これは separate の意味です。aggregates は「集約する・集計・集計した」です。",
+  "これは vetted の意味です。aggregates は「集約する・集計・集計した」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

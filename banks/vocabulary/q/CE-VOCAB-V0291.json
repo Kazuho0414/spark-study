@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nregulatory",
+ "stem_ja": "「regulatory」の意味として最も適切なものを選んでください。",
+ "options": [
+  "照合して整合させる・突き合わせ",
+  "記録・レコード・記録する",
+  "規制する・規制上の・規制当局",
+  "関連する・関連性が高い"
+ ],
+ "options_ja": [
+  "照合して整合させる・突き合わせ",
+  "記録・レコード・記録する",
+  "規制する・規制上の・規制当局",
+  "関連する・関連性が高い"
+ ],
+ "explanation_ja": "regulatory ＝ 規制する・規制上の・規制当局。",
+ "distractors_ja": [
+  "これは reconciliation の意味です。regulatory は「規制する・規制上の・規制当局」です。",
+  "これは record の意味です。regulatory は「規制する・規制上の・規制当局」です。",
+  "正解。regulatory は「規制する・規制上の・規制当局」です。",
+  "これは relevant の意味です。regulatory は「規制する・規制上の・規制当局」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nnumber",
+ "stem_ja": "「number」の意味として最も適切なものを選んでください。",
+ "options": [
+  "数・番号",
+  "決して〜ない",
+  "利用者・ユーザー",
+  "使う・使用・利用量"
+ ],
+ "options_ja": [
+  "数・番号",
+  "決して〜ない",
+  "利用者・ユーザー",
+  "使う・使用・利用量"
+ ],
+ "explanation_ja": "number ＝ 数・番号。\n数量・集計対象・費用や評価単位を確認する。",
+ "distractors_ja": [
+  "正解。number は「数・番号」です。",
+  "これは never の意味です。number は「数・番号」です。",
+  "これは user の意味です。number は「数・番号」です。",
+  "これは use の意味です。number は「数・番号」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

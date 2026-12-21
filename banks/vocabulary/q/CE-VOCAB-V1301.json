@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nlineage",
+ "stem_ja": "「lineage」の意味として最も適切なものを選んでください。",
+ "options": [
+  "データの来歴・入出力の系譜",
+  "トランザクション処理に使う、リレーショナルデータベースのサービス",
+  "自然言語で構造化データを分析するエージェント",
+  "解析する・構造を読み取る"
+ ],
+ "options_ja": [
+  "データの来歴・入出力の系譜",
+  "トランザクション処理に使う、リレーショナルデータベースのサービス",
+  "自然言語で構造化データを分析するエージェント",
+  "解析する・構造を読み取る"
+ ],
+ "explanation_ja": "lineage ＝ データの来歴・入出力の系譜。\nlineage/provenanceは来歴、citationは回答の出典、referenceは参照先。",
+ "distractors_ja": [
+  "正解。lineage は「データの来歴・入出力の系譜」です。",
+  "これは lakebase の意味です。lineage は「データの来歴・入出力の系譜」です。",
+  "これは Genie Agent の意味です。lineage は「データの来歴・入出力の系譜」です。",
+  "これは parsing の意味です。lineage は「データの来歴・入出力の系譜」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

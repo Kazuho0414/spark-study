@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nunnecessary",
+ "stem_ja": "「unnecessary」の意味として最も適切なものを選んでください。",
+ "options": [
+  "利用できない・使用不可の",
+  "不十分な",
+  "誤った・誤って",
+  "不要な"
+ ],
+ "options_ja": [
+  "利用できない・使用不可の",
+  "不十分な",
+  "誤った・誤って",
+  "不要な"
+ ],
+ "explanation_ja": "unnecessary ＝ 不要な。\n否定・限定・例外・必須条件を読み落とすと選択の向きが逆になる。",
+ "distractors_ja": [
+  "これは unavailable の意味です。unnecessary は「不要な」です。",
+  "これは insufficient の意味です。unnecessary は「不要な」です。",
+  "これは incorrect の意味です。unnecessary は「不要な」です。",
+  "正解。unnecessary は「不要な」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

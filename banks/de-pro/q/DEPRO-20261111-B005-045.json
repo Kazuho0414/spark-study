@@ -1,0 +1,33 @@
+{
+ "stem": "A company maintains account transactions in a Delta Lake table and frequently performs account-level `UPDATE`, `DELETE`, and `MERGE` operations. It wants to prevent every row-level modification from rewriting the entire Parquet file containing the affected record.\n\nWhich Delta Lake capability should be enabled?",
+ "options": [
+  "A. Automatic file compaction during writes",
+  "B. Change data feed",
+  "C. Partitioning by `account_id`",
+  "D. Deletion vectors"
+ ],
+ "stem_ja": "企業はDelta Lakeテーブルで口座取引を管理し、口座単位のUPDATE、DELETE、MERGEを頻繁に実行しています。行の変更のたびに、その行を含むParquetファイル全体を書き直すことを避けたいと考えています。\n\n有効にすべきDelta Lakeの機能はどれですか。",
+ "options_ja": [
+  "書込み時の自動ファイル圧縮",
+  "変更データフィード",
+  "account_idによるパーティション分割",
+  "削除ベクトル"
+ ],
+ "explanation_ja": "削除ベクトルは、Parquet内で論理的に無効になった行を記録し、削除・更新のたびに元ファイル全体を即座に書き直す負担を減らします。変更内容を下流へ取り出すCDFとは目的が違います。ファイルの物理的な整理や消去は、後続の保守・パージ操作で行います。",
+ "distractors_ja": [
+  "小さなファイルをまとめる機能であり、行変更時の元ファイルの即時書換えを避ける仕組みではありません。",
+  "変更を下流へ提供する機能で、元Parquetファイルの書換えを減らす直接の仕組みではありません。",
+  "キーごとの配置で絞り込みは改善し得ますが、行の論理削除を記録する仕組みではありません。",
+  "無効行を別に記録できるため、更新・削除時の即時のファイル全体書換えを抑えます。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/tables/features/deletion-vectors",
+ "references": [
+  "https://docs.databricks.com/aws/en/tables/features/deletion-vectors",
+  "https://docs.databricks.com/aws/en/optimizations/predictive-io",
+  "https://docs.databricks.com/aws/en/tables/features/change-data-feed",
+  "https://docs.databricks.com/aws/en/delta/optimize",
+  "https://docs.databricks.com/aws/en/sql/language-manual/delta-reorg-table"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

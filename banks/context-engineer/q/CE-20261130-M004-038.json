@@ -1,0 +1,31 @@
+{
+ "stem": "A telecom provider's support agent has six few-shot examples in its system prompt, about 3,900 tokens in total, and the team must bring the examples down to about 2,500 tokens without losing any measured quality on the evaluation set.\n\nExample F is a long walkthrough of a roaming dispute, a case under 1% of traffic. The team ran an MLflow evaluation on the same dataset and judges, removing one example at a time. The table shows each example's size and the scores without it.\n\nWhich change should the team make?\n\n```\nremoved  size    correctness  tool_call_correctness\nnone     -       0.88         0.91\nA        500     0.88         0.91\nB        600     0.81         0.84\nC        450     0.87         0.90\nD        500     0.88         0.91\nE        450     0.83         0.91\nF        1,400   0.88         0.91\n```",
+ "options": [
+  "Remove F, the long roaming walkthrough, since dropping it changes no score and alone brings the examples to about 2,500 tokens.",
+  "Remove A, C and D, the three short examples, and keep F, since a long worked example carries the most guidance per token it spends.",
+  "Remove E and F, since E covers only ambiguous plan questions and F covers a roaming case under 1% of traffic.",
+  "Remove A and F and turn B into a one-line rule, since the lesson of B is short enough to state as an instruction."
+ ],
+ "source_explanation": "Removing one example at a time and rerunning the same evaluation measures each example's marginal contribution.\n\nF is the biggest example and its removal changes nothing, so it is the clear cut; B and E clearly matter, and C has a small effect. Size alone, or how rare a case looks, does not tell you an example's value.\n\nIn practice: run an ablation before trimming examples, and cut the largest one that has no measured effect.\n\nResources:\n• [Databricks Docs — Tutorial: Evaluate and improve an agent](https://docs.databricks.com/aws/en/mlflow3/genai/eval-monitor/evaluate-app)\n• [Databricks Docs — Built-in LLM judges](https://docs.databricks.com/aws/en/mlflow3/genai/eval-monitor/concepts/judges/)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://docs.databricks.com/aws/en/mlflow3/genai/eval-monitor/evaluate-app",
+  "https://docs.databricks.com/aws/en/mlflow3/genai/eval-monitor/concepts/judges/"
+ ],
+ "stem_ja": "ある通信会社のサポートエージェントは、システムプロンプトに合計約3,900トークンの六つの少数例を持つ。チームは評価セットで測定した品質を一切落とさず、例を約2,500トークンまで減らす必要がある。\n\n例Fはローミング料金の異議申し立てを詳しく説明した長い例で、該当ケースはトラフィックの1%未満である。チームは同じデータセットと判定器で、例を一つずつ取り除くMLflow評価を実施した。表は各例のサイズと、削除後のスコアを示す。\n\nどの変更を行うべきか？\n\n```\n削除例  サイズ  correctness  tool_call_correctness\nなし    -       0.88         0.91\nA       500     0.88         0.91\nB       600     0.81         0.84\nC       450     0.87         0.90\nD       500     0.88         0.91\nE       450     0.83         0.91\nF       1,400   0.88         0.91\n```",
+ "options_ja": [
+  "長いローミング説明のFを削除する。スコアが変わらず、これ一つで例が約2,500トークンになるためである。",
+  "短い三例A、C、Dを削除してFを残す。長い解説例は使うトークン当たりに最も多くの指針を伝えるためである。",
+  "Eは曖昧なプランの質問だけを扱い、Fはトラフィック1%未満のローミング事例なので、EとFを削除する。",
+  "AとFを削除し、Bは一行の規則にする。Bの教訓は短い指示で記述できるためである。"
+ ],
+ "explanation_ja": "例の価値は長さや出現頻度だけでなく、削除したときの品質差で判断する。Fを外すと1,400トークン減り、3,900−1,400＝2,500で両スコアも維持される。CやEの削除は品質低下が測定され、Bの書き換えは未検証。測定済みの最小変更で目標を満たすFの削除を選ぶ。",
+ "distractors_ja": [
+  "正解。単独で削減目標を満たし、評価上の品質差もない。",
+  "Cを外すと両指標が低下し、長い例が常に高効率という根拠もない。",
+  "Eを外すとCorrectnessが0.83へ下がり、品質維持の条件に反する。",
+  "Bの書き換えは検証されておらず、Fだけの削除で既に目標を満たせる。"
+ ],
+ "validation": "提供されたMock Exam 4 問38。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

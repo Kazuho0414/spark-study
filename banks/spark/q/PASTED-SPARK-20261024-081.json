@@ -1,0 +1,60 @@
+{
+ "stem": "A data engineer writes the following code to perform a join between two DataFrames, df1 and df2:\n\n```\ndf1 = spark.read.option(\"header\", True).csv(\"sales_data.csv\")\ndf2 = spark.read.option(\"header\", True).csv(\"product_data.csv\")\nresult = df1.join(df2, df1.product_id == df2.product_id)\n```\n\nThe DataFrame df1 contains e-commerce sales data and is approximately 10 GB in size, while df2 contains product reference data and is approximately 8 MB.\n\nAssume Spark estimates df2 at 8 MB, the join is an eligible equi-join, and spark.sql.autoBroadcastJoinThreshold is 10 MB. Which join strategy will Apache Spark most likely apply in this situation?",
+ "options": [
+  "A.\nA shuffle join will be used because Adaptive Query Execution (AQE) is not enabled and Spark relies on a static execution plan.",
+  "B.\nA broadcast join will be used because df2 is smaller than the default broadcast threshold.",
+  "C.\nA shuffle join will be chosen because the size difference between df1 and df2 is too large for an efficient broadcast join.",
+  "D.\nA shuffle join will occur because no broadcast hint was explicitly specified."
+ ],
+ "explanation_ja": "推定サイズがbroadcastしきい値以下で対応するequi-joinなら小さい側をbroadcastできる。",
+ "distractors_ja": [
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrameReader.csv.html",
+ "source_explanation": null,
+ "source_option_explanations": null,
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrameReader.csv.html",
+  "https://spark.apache.org/docs/3.5.6/sql-performance-tuning.html#other-configuration-options",
+  "https://spark.apache.org/docs/latest/sql-performance-tuning.html#broadcast-hash-join"
+ ],
+ "images": [],
+ "revision": {
+  "id": "20261025-r1",
+  "reason": "CSVヘッダーとプラン上のサイズ統計・broadcastしきい値の前提を明確化。",
+  "sources": [
+   "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrameReader.csv.html",
+   "https://spark.apache.org/docs/3.5.6/sql-performance-tuning.html#other-configuration-options"
+  ],
+  "original_stem": "A data engineer writes the following code to perform a join between two DataFrames, df1 and df2:\n\n```\ndf1 = spark.read.csv(\"sales_data.csv\")\ndf2 = spark.read.csv(\"product_data.csv\")\nresult = df1.join(df2, df1.product_id == df2.product_id)\n```\n\nThe DataFrame df1 contains e-commerce sales data and is approximately 10 GB in size, while df2 contains product reference data and is approximately 8 MB.\n\nWhich join strategy will Apache Spark most likely apply in this situation?",
+  "original_options": [
+   "A.\nA shuffle join will be used because Adaptive Query Execution (AQE) is not enabled and Spark relies on a static execution plan.",
+   "B.\nA broadcast join will be used because df2 is smaller than the default broadcast threshold.",
+   "C.\nA shuffle join will be chosen because the size difference between df1 and df2 is too large for an efficient broadcast join.",
+   "D.\nA shuffle join will occur because no broadcast hint was explicitly specified."
+  ],
+  "original_correct": [
+   "B"
+  ]
+ },
+ "validation": "公式仕様に基づき訂正。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "データエンジニアは、df1とdf2という2つのDataFrameを結合するため、次のコードを書きます。\n\n```\ndf1 = spark.read.option(\"header\", True).csv(\"sales_data.csv\")\ndf2 = spark.read.option(\"header\", True).csv(\"product_data.csv\")\nresult = df1.join(df2, df1.product_id == df2.product_id)\n```\n\ndf1は電子商取引の売上データを含み、サイズは約10 GBです。df2は商品参照データを含み、サイズは約8 MBです。\n\nSparkがdf2のサイズを8 MBと推定し、この結合はブロードキャストが可能な等価結合で、spark.sql.autoBroadcastJoinThresholdは10 MBであるものとします。この状況でApache Sparkが採用する可能性が最も高い結合戦略はどれですか？",
+  "options": [
+   "Adaptive Query Execution（AQE）が有効でなく、Sparkが静的な実行計画に依存するため、シャッフル結合が使用される。",
+   "df2がデフォルトのブロードキャストしきい値より小さいため、ブロードキャスト結合が使用される。",
+   "df1とdf2のサイズの差が大きすぎて効率的にブロードキャスト結合できないため、シャッフル結合が選ばれる。",
+   "ブロードキャストヒントを明示的に指定していないため、シャッフル結合が行われる。"
+  ],
+  "explanation": "自動ブロードキャストの閾値と推定サイズを比較します。対応する結合条件なら、小さい側が閾値以下であることによりヒントなしでもブロードキャストが選ばれ得ます。",
+  "reasons": [
+   "通常の自動ブロードキャストはAQEが無効でも利用できます。",
+   "8MBは10MBより小さく、自動選択の条件を満たします。",
+   "サイズ差が大きいことは小さい側を配布する利点になります。",
+   "閾値に基づく自動選択にはヒントが必須ではありません。"
+  ]
+ }
+}

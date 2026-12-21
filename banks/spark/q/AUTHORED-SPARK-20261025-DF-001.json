@@ -1,0 +1,47 @@
+{
+ "stem": "A developer receives two DataFrames whose columns have the same names and integer types but arrive in different orders. The developer runs the following code in Spark 3.5.6:\n\n```python\nleft = spark.createDataFrame([(1, 10)], \"a INT, b INT\")\nright = spark.createDataFrame([(20, 2)], \"b INT, a INT\")\np = left.union(right)\nq = left.unionByName(right)\n```\n\nIgnoring row order, which row contributed by `right` appears in `p` and `q`, respectively, when both results are interpreted using columns `(a, b)`?",
+ "options": [
+  "Both operations fail because the column orders differ.",
+  "p: (20, 2); q: (2, 20)",
+  "p: (2, 20); q: (20, 2)",
+  "p: (2, 20); q: (2, 20)"
+ ],
+ "stem_ja": "A developer receives two DataFrames whose columns have the same names and integer types but arrive in different orders. The developer runs the following code in Spark 3.5.6:\n\n```python\nleft = spark.createDataFrame([(1, 10)], \"a INT, b INT\")\nright = spark.createDataFrame([(20, 2)], \"b INT, a INT\")\np = left.union(right)\nq = left.unionByName(right)\n```\n\nIgnoring row order, which row contributed by `right` appears in `p` and `q`, respectively, when both results are interpreted using columns `(a, b)`?",
+ "options_ja": [
+  "Both operations fail because the column orders differ.",
+  "p: (20, 2); q: (2, 20)",
+  "p: (2, 20); q: (20, 2)",
+  "p: (2, 20); q: (2, 20)"
+ ],
+ "explanation_ja": "unionは列の位置で結合し、左側のschema順(a,b)に右側の値(20,2)を対応させる。unionByNameは名前で対応し直すため右側行は(a=2,b=20)。欠落列ではなく同数・同型列で静かに値がずれる判断を問う。",
+ "distractors_ja": [
+  "列数と互換型が揃っているため、単に順序が異なるだけでは両方の失敗にはならない。",
+  "正答。unionは位置、unionByNameは名前を使う。",
+  "位置と名前の対応が逆。",
+  "unionは列名を見て自動並べ替えしない。"
+ ],
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.unionByName.html",
+  "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.union.html"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.unionByName.html",
+ "validation": "公式文書と選択肢の整合性を確認。実行未検証。",
+ "revision": null,
+ "images": [],
+ "feedback_ja": {
+  "stem": "開発者は、列名と整数型は同じですが、列の順番が異なる2つのDataFrameを受け取りました。Spark 3.5.6で次のコードを実行します。\n\n```python\nleft = spark.createDataFrame([(1, 10)], \"a INT, b INT\")\nright = spark.createDataFrame([(20, 2)], \"b INT, a INT\")\np = left.union(right)\nq = left.unionByName(right)\n```\n\n行の順序は無視し、どちらの結果も列(a, b)として解釈した場合、rightから追加される行は、pとqでそれぞれどうなりますか？",
+  "options": [
+   "列の順序が異なるため、どちらの操作も失敗する。",
+   "p: (20, 2); q: (2, 20)",
+   "p: (2, 20); q: (20, 2)",
+   "p: (2, 20); q: (2, 20)"
+  ],
+  "explanation": "unionは列の位置、unionByNameは列名で対応させます。右の値は(b=20,a=2)なので、(a,b)で読むとunionは(20,2)、unionByNameは(2,20)です。",
+  "reasons": [
+   "列数と互換型が揃っているため、単に順序が異なるだけでは両方の失敗にはならない。",
+   "unionは位置、unionByNameは名前を使う。",
+   "位置と名前の対応が逆。",
+   "unionは列名を見て自動並べ替えしない。"
+  ]
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "stem": "A regional energy utility wants one Genie Agent (formerly Genie space) for its finance and operations analysts. Their questions draw on 60 Unity Catalog tables covering meter readings, tariffs, outages and billing.\n\nAnalysts ask for KPIs such as revenue per customer and average outage minutes, sliced by region, tariff and month.\n\nThree teams have already reported different revenue figures because each wrote its own aggregation, so the utility wants one agreed definition of each KPI that Genie applies every time. The same KPI definitions must also feed the finance dashboards, which are built outside the Genie Agent.\n\nWhich objects should the engineer curate into the Genie Agent?",
+ "options": [
+  "Metric views over the joined tables that define each KPI as a measure, with region, tariff and month as dimensions, shared by Genie and dashboards.",
+  "All 60 tables split across two Genie Agents of 30 tables each, with text instructions in each one that describe how to compute every KPI.",
+  "Views that prejoin the meter, tariff and billing tables into five wide datasets, with table descriptions that name the KPI columns.",
+  "The 50 most-queried tables, with SQL expression measures in the knowledge store that define revenue per customer and outage minutes."
+ ],
+ "source_explanation": "Metric views are recommended for Genie because they define metrics, dimensions and aggregations ahead of time, so Genie picks a governed measure instead of writing its own SUM.\n\nBecause they live in Unity Catalog, the dashboards can use the same definitions, and they also prejoin many tables into a few objects, well under the 50-object limit. SQL expressions in the knowledge store are a good tool inside one Genie Agent but are scoped to it.\n\nIn practice: when a KPI must match across tools, define it once in a metric view and curate that into the Genie Agent.\n\nResources:\n• [Databricks Docs — Curate an effective Genie Agent](https://docs.databricks.com/aws/en/genie-agents/best-practices)\n• [Databricks Docs — Tune Genie Agent quality](https://docs.databricks.com/aws/en/genie-agents/tune-quality)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://docs.databricks.com/aws/en/genie-agents/best-practices",
+  "https://docs.databricks.com/aws/en/genie-agents/tune-quality"
+ ],
+ "stem_ja": "ある地域電力会社は、財務・運用アナリスト向けに一つのGenie Agent（旧称Genie space）を作りたい。質問には、検針、料金体系、停電、請求に関する60個のUnity Catalogテーブルを利用する。\n\nアナリストは、顧客当たり売上や平均停電時間などのKPIを、地域、料金体系、月別に分析する。\n\n既に三つのチームが別々の集約方法を書いて異なる売上数値を報告したため、Genieが毎回適用する、各KPIの合意済み定義が必要である。同じKPI定義を、Genie Agent外で作られた財務ダッシュボードにも利用しなければならない。\n\nどのオブジェクトを整備してGenie Agentに含めるべきか？",
+ "options_ja": [
+  "結合したテーブル上のMetric views。各KPIをメジャー、地域・料金体系・月をディメンションとして定義し、Genieとダッシュボードで共有する。",
+  "60テーブルすべてを30個ずつ二つのGenie Agentへ分け、各AgentにすべてのKPIの計算方法を説明するテキスト指示を置く。",
+  "検針・料金・請求テーブルを事前結合して五つの横長データセットにしたビューを作り、テーブル説明にKPI列の名前を記す。",
+  "最も頻繁にクエリされる50テーブルを選び、ナレッジストアのSQL式メジャーで顧客当たり売上と停電時間を定義する。"
+ ],
+ "explanation_ja": "課題は表の数だけでなく、複数の利用先でKPIの意味と集約方法を統一すること。Metric viewsにメジャーとディメンションを定義すれば、Genieと外部ダッシュボードが共通のセマンティック定義を使える。各Genieの説明文やローカルな式に同じ計算を重複記載すると、定義のずれが再発しやすい。",
+ "distractors_ja": [
+  "正解。共通のKPI定義をデータ利用先の間で再利用できる。",
+  "二つのAgentと説明文へ定義を分散させ、一つのAgentと共通定義という要件に合わない。",
+  "結合と説明だけでは、KPIの集約規則を再利用可能なメジャーとして統一できない。",
+  "Genie内の式だけでは、外部ダッシュボードと同じ定義を共有する要件に弱い。"
+ ],
+ "validation": "提供されたMock Exam 4 問29。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

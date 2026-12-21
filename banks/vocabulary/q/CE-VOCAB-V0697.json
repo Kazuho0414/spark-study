@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\neffect",
+ "stem_ja": "「effect」の意味として最も適切なものを選んでください。",
+ "options": [
+  "効果・影響",
+  "深さ・詳しさ",
+  "厳密な・正確に一致した",
+  "オブジェクト・対象物"
+ ],
+ "options_ja": [
+  "効果・影響",
+  "深さ・詳しさ",
+  "厳密な・正確に一致した",
+  "オブジェクト・対象物"
+ ],
+ "explanation_ja": "effect ＝ 効果・影響。\naffect＝影響する、effect＝影響・効果。綴りと品詞を区別する。",
+ "distractors_ja": [
+  "正解。effect は「効果・影響」です。",
+  "これは depth の意味です。effect は「効果・影響」です。",
+  "これは exact の意味です。effect は「効果・影響」です。",
+  "これは object の意味です。effect は「効果・影響」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

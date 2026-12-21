@@ -1,0 +1,33 @@
+{
+ "stem": "A data engineer runs the following PySpark code against a large Delta table:\n\n```\nfiltered_df = (\n    spark.read.format(\"delta\")\n    .load(\"/mnt/data/large_table\")\n    .filter(\"event_date > '2024-01-01'\")\n)\n \nfiltered_df.count()\n```\n\nThe query profile shows that the scan operator reads nearly every data file, even though the query filters on `event_date`.\n\nWhat is the most likely explanation for the ineffective file skipping?",
+ "options": [
+  "A. The Delta table is missing a table optimization required to activate dynamic file pruning.",
+  "B. The data type of `event_date` is unsupported by Delta data-skipping statistics.",
+  "C. Spark evaluates the filter only after reading every file, preventing file-level skipping.",
+  "D. The table’s physical layout does not partition or cluster data by `event_date`."
+ ],
+ "stem_ja": "データエンジニアは、大きなDeltaテーブルに次のPySparkコードを実行します。\n\n```\nfiltered_df = (\n    spark.read.format(\"delta\")\n    .load(\"/mnt/data/large_table\")\n    .filter(\"event_date > '2024-01-01'\")\n)\n \nfiltered_df.count()\n```\n\nクエリプロファイルでは、event_dateで絞り込んでいるにもかかわらず、スキャン演算子がほぼすべてのデータファイルを読んでいます。\n\nファイルスキッピングが効果を発揮しない理由として、最も考えられるものはどれですか。",
+ "options_ja": [
+  "動的ファイルプルーニングを有効にするために必須のテーブル最適化が実施されていない。",
+  "event_dateのデータ型がDeltaのデータスキッピング統計でサポートされていない。",
+  "Sparkはすべてのファイルを読み込んだ後にだけフィルターを評価するため、ファイル単位のスキップができない。",
+  "テーブルの物理配置がevent_dateによるパーティション分割やクラスタリングになっていない。"
+ ],
+ "explanation_ja": "選択肢の中では、日付によるデータのまとまりが乏しいDが最も適します。各ファイルに広い日付範囲が混在すると、最小値・最大値による判定で多くのファイルが候補に残ります。ただし、パーティション分割やクラスタリングがなければ必ずスキップできないわけではありません。統計の有無や値の分布も確認対象です。",
+ "distractors_ja": [
+  "単一テーブルの定数フィルターであり、動的ファイルプルーニングの必須最適化がないとする説明は不適切です。",
+  "通常の日付型はスキッピング統計の対象となり、日付だから非対応という説明にはなりません。",
+  "フィルターやファイル統計を利用して、読取り前に不要なファイルを除外できます。",
+  "ファイルごとに日付範囲が広く重なる配置なら、絞り込み条件でも大半を読む理由になります。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/tables/data-skipping",
+ "references": [
+  "https://docs.databricks.com/aws/en/tables/data-skipping",
+  "https://docs.databricks.com/aws/en/delta/optimize",
+  "https://docs.databricks.com/aws/en/optimizations/dynamic-file-pruning",
+  "https://docs.databricks.com/aws/en/tables/table-properties",
+  "https://docs.databricks.com/aws/en/optimizations"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

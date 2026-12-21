@@ -1,0 +1,34 @@
+{
+ "stem": "A developer is building a Databricks pipeline interactively. After adding each transformation, they call `display()` to verify intermediate results and repeatedly rerun the same cells to calculate an average execution time.\n\nWhich adjustment would produce a more representative estimate of production performance?",
+ "options": [
+  "A. Run the notebook periodically as a job because Photon is available only on jobs compute.",
+  "B. Use production-sized data and production-sized compute during every development iteration because no smaller test can provide useful performance information.",
+  "C. Run the workload locally with open-source Spark and Delta Lake because local execution most accurately represents Databricks production performance.",
+  "D. Remove intermediate `display()` actions and benchmark the complete workload under production-like conditions, accounting for caches because repeated execution can measure warm-cache performance."
+ ],
+ "stem_ja": "開発者はDatabricksパイプラインを対話的に構築しています。変換を追加するたびにdisplay()で中間結果を確認し、同じセルを何度も実行して平均実行時間を求めます。\n\n本番性能をより代表する見積りを得る変更はどれですか。",
+ "options_ja": [
+  "Photonはジョブ用コンピュートでしか利用できないため、定期的にノートブックをジョブとして実行する。",
+  "小さいテストから有用な性能情報は得られないため、開発の全反復で本番規模のデータとコンピュートを使う。",
+  "ローカル実行がDatabricks本番を最も正確に再現するため、オープンソースSparkとDelta Lakeをローカルで使う。",
+  "中間display()アクションを除き、本番に近い条件で全体を測定する。反復実行でウォームキャッシュを測る可能性も考慮する。"
+ ],
+ "explanation_ja": "displayはアクションなので、本番では不要な途中計算を実行してしまいます。また繰り返すとキャッシュが温まり、初回実行より速い結果を測ることがあります。本番に近い入出力・コンピュート条件で必要な処理全体を測り、コールドとウォームの違いを意識します。",
+ "distractors_ja": [
+  "Photonがジョブ専用という前提が誤りです。ジョブ化だけで測定条件の違いが消えるわけでもありません。",
+  "小規模テストにも価値があります。全反復で本番規模を必須とする断定は過剰です。",
+  "ローカル環境は本番の分散資源やDatabricks最適化を必ずしも再現しません。",
+  "不要なアクションとキャッシュの影響を除き、比較すべき本番の条件へそろえます。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/query/",
+ "references": [
+  "https://docs.databricks.com/aws/en/query/",
+  "https://docs.databricks.com/aws/en/spark/faq",
+  "https://docs.databricks.com/aws/en/optimizations",
+  "https://docs.databricks.com/aws/en/optimizations/disk-cache",
+  "https://docs.databricks.com/aws/en/compute/configure",
+  "https://docs.databricks.com/aws/en/optimizations/spark-ui-guide/"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

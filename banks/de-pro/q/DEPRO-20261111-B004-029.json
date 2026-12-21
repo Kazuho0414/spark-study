@@ -1,0 +1,33 @@
+{
+ "stem": "A very large Delta table stores user-generated posts with the following schema:\n\n```\nuser_id    LONG\npost_text  STRING\npost_id    STRING\nlongitude  FLOAT\nlatitude   FLOAT\npost_time  TIMESTAMP\ndate       DATE\n```\n\nAssume static partitioning is required, queries commonly filter by calendar date, and each daily partition will contain a substantial volume of data.\n\nWhich column is the best partitioning candidate?",
+ "options": [
+  "A. `post_time`",
+  "B. `date`",
+  "C. `post_id`",
+  "D. `user_id`"
+ ],
+ "stem_ja": "非常に大きいDeltaテーブルが、ユーザー投稿を次のスキーマで保存します。\n\n```\nuser_id    LONG\npost_text  STRING\npost_id    STRING\nlongitude  FLOAT\nlatitude   FLOAT\npost_time  TIMESTAMP\ndate       DATE\n```\n\n静的パーティション分割が必須で、クエリは暦日で絞ることが多く、各日次パーティションには十分な量のデータがあるとします。\n\n最適なパーティション列はどれですか。",
+ "options_ja": [
+  "`post_time`",
+  "`date`",
+  "`post_id`",
+  "`user_id`"
+ ],
+ "explanation_ja": "日付でのフィルターに合い、各パーティションのデータ量も確保できるdateが適しています。時刻や一意IDはカーディナリティが高く、小さいパーティションを増やしやすくなります。今回は静的分割が必須という条件なので、リキッドクラスタリングへの変更ではなく候補列を選びます。",
+ "distractors_ja": [
+  "高精度のタイムスタンプで分けると、値が多すぎて小さいパーティションになりやすくなります。",
+  "暦日でのフィルターと十分な日次データ量という前提に合います。",
+  "投稿ごとにほぼ一意で、静的パーティションの粒度として細かすぎます。",
+  "多数のユーザー値で分かれ、日付中心のアクセスにも直接合いません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/tables/partitions",
+ "references": [
+  "https://docs.databricks.com/aws/en/tables/partitions",
+  "https://docs.databricks.com/aws/en/lakehouse-architecture/performance-efficiency/best-practices?utm_source=chatgpt.com",
+  "https://docs.databricks.com/aws/en/lakehouse-architecture/performance-efficiency/best-practices",
+  "https://docs.databricks.com/aws/en/delta/clustering",
+  "https://docs.databricks.com/aws/en/tables/features/generated-columns"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

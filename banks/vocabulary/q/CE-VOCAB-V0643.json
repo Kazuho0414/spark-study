@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nescalation",
+ "stem_ja": "「escalation」の意味として最も適切なものを選んでください。",
+ "options": [
+  "出典を示す・引用・出典参照",
+  "保険金請求・主張",
+  "上位担当へ引き継ぐ・対応を強める",
+  "決める・判断・意思決定"
+ ],
+ "options_ja": [
+  "出典を示す・引用・出典参照",
+  "保険金請求・主張",
+  "上位担当へ引き継ぐ・対応を強める",
+  "決める・判断・意思決定"
+ ],
+ "explanation_ja": "escalation ＝ 上位担当へ引き継ぐ・対応を強める。",
+ "distractors_ja": [
+  "これは citation の意味です。escalation は「上位担当へ引き継ぐ・対応を強める」です。",
+  "これは claim の意味です。escalation は「上位担当へ引き継ぐ・対応を強める」です。",
+  "正解。escalation は「上位担当へ引き継ぐ・対応を強める」です。",
+  "これは decision の意味です。escalation は「上位担当へ引き継ぐ・対応を強める」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

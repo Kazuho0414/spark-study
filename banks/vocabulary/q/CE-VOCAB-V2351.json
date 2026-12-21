@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nat least",
+ "stem_ja": "「at least」の意味として最も適切なものを選んでください。",
+ "options": [
+  "手順ごとの・1手順当たり",
+  "多くても・最大でも",
+  "タスク・達成すべき仕事",
+  "少なくとも・最低でも"
+ ],
+ "options_ja": [
+  "手順ごとの・1手順当たり",
+  "多くても・最大でも",
+  "タスク・達成すべき仕事",
+  "少なくとも・最低でも"
+ ],
+ "explanation_ja": "at least ＝ 少なくとも・最低でも。\n否定・限定・比較の境界や適用時点が答えを左右する。表現をひとまとまりで読む。",
+ "distractors_ja": [
+  "これは per-step の意味です。at least は「少なくとも・最低でも」です。",
+  "これは at most の意味です。at least は「少なくとも・最低でも」です。",
+  "これは task の意味です。at least は「少なくとも・最低でも」です。",
+  "正解。at least は「少なくとも・最低でも」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

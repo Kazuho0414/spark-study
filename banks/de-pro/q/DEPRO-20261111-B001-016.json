@@ -1,0 +1,36 @@
+{
+ "stem": "Which statement describes a key benefit of an end-to-end test?",
+ "options": [
+  "A. It inherently makes the complete test suite easier to automate.",
+  "B. It precisely identifies defects inside individual functions and components.",
+  "C. It guarantees coverage of every possible code path and conditional branch.",
+  "D. It closely simulates how a real user or external system interacts with the complete application.",
+  "E. It guarantees that the application is performance-optimized for a production workflow."
+ ],
+ "stem_ja": "エンドツーエンドテストの主な利点を説明しているものはどれですか。",
+ "options_ja": [
+  "本質的に、テストスイート全体の自動化を容易にする。",
+  "個々の関数やコンポーネント内部の不具合を正確に特定する。",
+  "考えられるすべてのコードパスと条件分岐を網羅することを保証する。",
+  "実際のユーザーや外部システムがアプリケーション全体を利用する方法を、実態に近い形で再現する。",
+  "本番のワークフローに対して、アプリケーションの性能が最適化されていることを保証する。"
+ ],
+ "explanation_ja": "エンドツーエンドテストは、入口から最終結果まで一連の流れを通して確認します。各部品が単独で動くだけでなく、組み合わせた全体が実際の利用に近い条件で動くかを確かめるのが目的です。個別の不具合特定にはユニットテストが向いています。",
+ "distractors_ja": [
+  "外部依存も含むため、自動化が必ず簡単になるとは限りません。",
+  "内部の特定箇所を切り分けるのは、主にユニットテストの役割です。",
+  "実際の主要フローを確認しても、すべての分岐の網羅は保証されません。",
+  "実利用に近い条件で、処理全体がつながることを検証します。",
+  "機能が通ることと、性能が最適であることは別の検証です。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/dev-tools/ci-cd/?utm_source=chatgpt.com",
+ "references": [
+  "https://docs.databricks.com/aws/en/dev-tools/ci-cd/?utm_source=chatgpt.com",
+  "https://coverage.readthedocs.io/en/latest/branch.html",
+  "https://docs.databricks.com/aws/en/dev-tools/ci-cd/",
+  "https://playwright.dev/docs/best-practices",
+  "https://docs.cloud.google.com/architecture/deploy-operate-generative-ai-applications"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

@@ -1,0 +1,32 @@
+{
+ "stem": "A data engineering team uses the following PySpark batch transformation to rebuild a customer-level Gold table:\n\n```\nimport pyspark.sql.functions as F\n \n(\n    spark.table(\"silver_customer_sales\")\n    .groupBy(\"customer_id\")\n    .agg(\n        F.min(\"sale_date\").alias(\"first_transaction_date\"),\n        F.max(\"sale_date\").alias(\"last_transaction_date\"),\n        F.mean(\"sale_total\").alias(\"average_sales\"),\n        F.countDistinct(\"order_id\").alias(\"total_orders\"),\n        F.sum(\"sale_total\").alias(\"lifetime_value\")\n    )\n    .write\n    .mode(\"overwrite\")\n    .saveAsTable(\"gold_customer_lifetime_sales_summary\")\n)\n```\n\nAssume that the source table is validated and deduplicated and that the destination table is compatible with the generated DataFrame. What happens when the code runs?",
+ "options": [
+  "A. The batch reads the existing Gold summary, aggregates it, and overwrites the Silver source table.",
+  "B. The batch updates only changed rows in the Gold summary, treating `customer_id` as an enforced primary key.",
+  "C. The Gold summary table is completely overwritten by customer-level aggregates recalculated from all records in the Silver source table.",
+  "D. The process incrementally detects newly inserted Silver records and then uses them to overwrite the Gold summary."
+ ],
+ "stem_ja": "データエンジニアリングチームが、顧客単位のGoldテーブルを再構築するため、次のPySparkバッチ変換を使います。\n\n```\nimport pyspark.sql.functions as F\n \n(\n    spark.table(\"silver_customer_sales\")\n    .groupBy(\"customer_id\")\n    .agg(\n        F.min(\"sale_date\").alias(\"first_transaction_date\"),\n        F.max(\"sale_date\").alias(\"last_transaction_date\"),\n        F.mean(\"sale_total\").alias(\"average_sales\"),\n        F.countDistinct(\"order_id\").alias(\"total_orders\"),\n        F.sum(\"sale_total\").alias(\"lifetime_value\")\n    )\n    .write\n    .mode(\"overwrite\")\n    .saveAsTable(\"gold_customer_lifetime_sales_summary\")\n)\n```\n\nソースは検証・重複除去済みで、出力先は生成DataFrameと互換のあるテーブルとします。実行するとどうなりますか。",
+ "options_ja": [
+  "既存Goldサマリーを読み、集計してSilverソースを上書きする。",
+  "customer_idを強制された主キーとして、Goldサマリーの変更行だけを更新する。",
+  "Silverソースの全レコードから顧客単位の集計を再計算し、Goldサマリー全体を上書きする。",
+  "新規挿入されたSilverレコードだけを自動検出し、その分を使ってGoldサマリーを上書きする。"
+ ],
+ "explanation_ja": "spark.tableによる通常のバッチ読取りはソースの現在の全体を対象にします。groupByで顧客ごとの指標を計算し、overwriteでGoldの現在内容を置き換えます。MERGEやストリーミングは使っていないため、自動的な変更行更新・増分処理にはなりません。",
+ "distractors_ja": [
+  "読み取るのはsilver_customer_salesで、書込み先がGoldです。方向が逆です。",
+  "overwriteは主キー単位の更新ではなく、customer_idも自動強制キーにはなりません。",
+  "ソースの全体から集計し直し、書込みアクションでGoldを置き換えるコードです。",
+  "新規レコードの追跡やフィルターがないため、自動増分処理ではありません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/pyspark/reference/classes/dataframewriter",
+ "references": [
+  "https://docs.databricks.com/aws/en/pyspark/reference/classes/dataframewriter",
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrameWriter.saveAsTable.html",
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.groupBy.html",
+  "https://www.databricks.com/sites/default/files/2026-07/databricks-certified-data-engineer-professional-exam-guide-july-3-2026.pdf"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

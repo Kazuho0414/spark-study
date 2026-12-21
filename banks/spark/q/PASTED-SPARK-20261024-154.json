@@ -1,0 +1,47 @@
+{
+ "stem": "The database administration team reports that a Spark application is creating too many connections to a PostgreSQL database. While reviewing the Spark job, an engineer finds the following code used to read data through JDBC:\n\n```\nSET spark.sql.shuffle.partitions=1007;\n \nCREATE TEMPORARY VIEW sales_fct\nUSING org.apache.spark.sql.jdbc\nOPTIONS (\n  url \"jdbc:postgresql://pgdb1:5432/dw\",\n  dbtable \"dw.sales_fct\",\n  user \"sparkrep01\",\n  password \"G7xPg9vL2M\",\n  numPartitions \"25\",\n  partitionColumn \"sales_id\",\n  lowerBound \"1\",\n  upperBound \"10000\"\n)\n```\n\nWhich modification would reduce the number of database connections opened by the Spark application?",
+ "options": [
+  "A.\nDecrease the numPartitions value from 25 to 8.",
+  "B.\nIncrease the upperBound value from 10,000 to 100,000 to widen the partition stride.",
+  "C.\nReduce spark.sql.shuffle.partitions from 100 to 8.",
+  "D.\nChange partitionColumn from `sales_id` to another PostgreSQL column that has an index available."
+ ],
+ "explanation_ja": "JDBCのnumPartitionsは同時接続数の上限に関係する。shuffle partitionsやupperBoundを変えるだけでは同じ制限にならない。",
+ "distractors_ja": [
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/sql-data-sources-jdbc.html",
+ "source_explanation": "Correct Answer: A\n\nDecrease the `numPartitions` value from 25 to 8.\n\nWhy this option is correct\n\nWhen Spark reads data using JDBC parallelization, the parameter `numPartitions` controls how many parallel JDBC connections Spark opens to the database.\n\nIn the given configuration:\n\n```\nnumPartitions \"25\"\n```\n\nSpark will create 25 parallel JDBC connections, each reading a portion of the table defined by the `partitionColumn`, `lowerBound`, and `upperBound`.\n\nReducing this value directly reduces the number of simultaneous database connections opened by Spark.\n\nExample modification:\n\n```\nnumPartitions \"8\"\n```\n\nThis change limits Spark to 8 parallel JDBC reads, thereby lowering the load on the PostgreSQL database.\n\nSpark JDBC documentation:\n[https://spark.apache.org/docs/latest/sql-data-sources-jdbc.html](https://spark.apache.org/docs/latest/sql-data-sources-jdbc.html)\n\nNeed-to-know foundational concept\n\nSpark parallelizes JDBC reads using these parameters:\n\n• `partitionColumn` – column used to divide the data\n• `lowerBound` – minimum value of the partition column\n• `upperBound` – maximum value of the partition column\n• `numPartitions` – number of parallel tasks / database connections\n\nSpark splits the data range into numPartitions segments, and each executor task opens a separate JDBC connection.\n\nExample concept:\n\nIf:\n\n```\nnumPartitions = 25\n```\n\nSpark will create 25 parallel queries, meaning 25 database connections.\n\nReducing `numPartitions` reduces the number of parallel database connections.\n\nWhy the other options are not the best choice\n\nB. Increase the upperBound value from 10,000 to 100,000 to widen the partition stride.\n\nChanging `upperBound` only affects the range used for partition splitting, not the number of partitions or connections.\n\nSpark will still create 25 connections because `numPartitions` remains unchanged.\n\nC. Reduce `spark.sql.shuffle.partitions` from 100 to 8.\n\n`spark.sql.shuffle.partitions` controls shuffle operations inside Spark, not JDBC reads. It does not affect the number of JDBC connections opened.\n\nDocumentation:\n[https://spark.apache.org/docs/latest/sql-performance-tuning.html#other-configuration-options](https://spark.apache.org/docs/latest/sql-performance-tuning.html#other-configuration-options)\n\nD. Change `partitionColumn` to another PostgreSQL column that has an index available.\n\nUsing an indexed column may improve query performance, but it does not change the number of database connections Spark opens.\n\nThe connection count is still determined by `numPartitions`.\n\nKey takeaway for the exam\n\nWhen reading from JDBC in Spark:\n\n• `numPartitions` controls the number of parallel JDBC connections\n\nRule to remember:\n\n```\nNumber of JDBC connections ≈ numPartitions\n```\n\nTherefore, to reduce database load, lower the `numPartitions` value.",
+ "source_option_explanations": [
+  "Correct Answer: A\n\nDecrease the `numPartitions` value from 25 to 8.\n\nWhy this option is correct\n\nWhen Spark reads data using JDBC parallelization, the parameter `numPartitions` controls how many parallel JDBC connections Spark opens to the database.\n\nIn the given configuration:\n\n```\nnumPartitions \"25\"\n```\n\nSpark will create 25 parallel JDBC connections, each reading a portion of the table defined by the `partitionColumn`, `lowerBound`, and `upperBound`.\n\nReducing this value directly reduces the number of simultaneous database connections opened by Spark.\n\nExample modification:\n\n```\nnumPartitions \"8\"\n```\n\nThis change limits Spark to 8 parallel JDBC reads, thereby lowering the load on the PostgreSQL database.",
+  "B. Increase the upperBound value from 10,000 to 100,000 to widen the partition stride.\n\nChanging `upperBound` only affects the range used for partition splitting, not the number of partitions or connections.\n\nSpark will still create 25 connections because `numPartitions` remains unchanged.",
+  "C. Reduce `spark.sql.shuffle.partitions` from 100 to 8.\n\n`spark.sql.shuffle.partitions` controls shuffle operations inside Spark, not JDBC reads. It does not affect the number of JDBC connections opened.",
+  "D. Change `partitionColumn` to another PostgreSQL column that has an index available.\n\nUsing an indexed column may improve query performance, but it does not change the number of database connections Spark opens.\n\nThe connection count is still determined by `numPartitions`."
+ ],
+ "references": [
+  "https://spark.apache.org/docs/latest/sql-data-sources-jdbc.html",
+  "https://spark.apache.org/docs/latest/sql-performance-tuning.html#other-configuration-options"
+ ],
+ "images": [],
+ "revision": null,
+ "validation": "設問・全選択肢を静的確認。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "データベース管理チームから、SparkアプリケーションがPostgreSQLデータベースへの接続を多く作りすぎていると報告がありました。エンジニアがSparkジョブを確認すると、JDBCでデータを読み込むために次のコードが使用されていました。\n\n```\nSET spark.sql.shuffle.partitions=1007;\n \nCREATE TEMPORARY VIEW sales_fct\nUSING org.apache.spark.sql.jdbc\nOPTIONS (\n  url \"jdbc:postgresql://pgdb1:5432/dw\",\n  dbtable \"dw.sales_fct\",\n  user \"sparkrep01\",\n  password \"G7xPg9vL2M\",\n  numPartitions \"25\",\n  partitionColumn \"sales_id\",\n  lowerBound \"1\",\n  upperBound \"10000\"\n)\n```\n\nSparkアプリケーションが開くデータベース接続数を減らすには、どの変更を行えばよいですか？",
+  "options": [
+   "numPartitionsの値を25から8に減らす。",
+   "upperBoundの値を10,000から100,000に増やし、パーティションの分割幅を広げる。",
+   "spark.sql.shuffle.partitionsを100から8に減らす。",
+   "partitionColumnを`sales_id`から、利用可能なインデックスを持つ別のPostgreSQL列に変更する。"
+  ],
+  "explanation": "JDBCのnumPartitionsは、並列に使うデータベース接続数の上限に関係します。SQLのshuffle.partitionsは、その後のシャッフルの分割数であり、接続数の直接の制限ではありません。",
+  "reasons": [
+   "JDBC読み取りの並列度と接続数の上限を下げます。",
+   "分割の幅が変わりますが、接続数の上限を下げません。",
+   "シャッフルの設定であり、JDBC接続数の直接の指定ではありません。",
+   "読み取り効率に影響し得ますが、接続数の上限は変えません。"
+  ]
+ }
+}

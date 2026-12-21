@@ -1,0 +1,26 @@
+{
+ "stem": "この語彙は何か？\npassed-forward",
+ "stem_ja": "「passed-forward」の意味として最も適切なものを選んでください。",
+ "options": [
+  "長期間・多段階にわたる",
+  "後続へ受け渡された",
+  "以前の・先行する",
+  "後で・後の"
+ ],
+ "options_ja": [
+  "長期間・多段階にわたる",
+  "後続へ受け渡された",
+  "以前の・先行する",
+  "後で・後の"
+ ],
+ "explanation_ja": "passed-forward ＝ 後続へ受け渡された。",
+ "distractors_ja": [
+  "これは long-horizon の意味です。passed-forward は「後続へ受け渡された」です。",
+  "正解。passed-forward は「後続へ受け渡された」です。",
+  "これは prior の意味です。passed-forward は「後続へ受け渡された」です。",
+  "これは later の意味です。passed-forward は「後続へ受け渡された」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "retired": true
+}

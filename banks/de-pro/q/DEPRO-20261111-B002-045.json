@@ -1,0 +1,36 @@
+{
+ "stem": "An hourly batch job ingests files from cloud object storage into a Delta table named `account_history`. Each batch contains all account records produced during a specific hour, and processing is delayed sufficiently to avoid late-arriving records.\n\nThe schema is:\n\n`user_id BIGINT, username STRING, user_utc STRING, user_region STRING, last_login BIGINT, auto_pay BOOLEAN, last_updated BIGINT`\n\nThe `user_id` column uniquely identifies an account, and `last_updated` indicates the ordering of updates. The `account_history` table retains every historical record.\n\nA second Delta table, `account_current`, is implemented as an SCD Type 1 table containing only the most recent record for each `user_id`.\n\nGiven millions of accounts but only tens of thousands of updates per hour, which implementation most efficiently updates `account_current`?",
+ "options": [
+  "A. Use Auto Loader to monitor the storage location of `account_history`, and use a Structured Streaming `Trigger.Once` query to write every newly discovered file directly into `account_current`.",
+  "B. For every hourly run, scan all records in `account_history`, identify the maximum `last_updated` value for every `user_id`, and completely overwrite `account_current`.",
+  "C. Filter `account_history` to the newly ingested hourly batch, retain the record with the greatest `last_updated` value for each `user_id`, and use `MERGE` on `user_id` to update existing accounts or insert new accounts.",
+  "D. Compare the latest two Delta table versions of `account_history` and treat all differences between the snapshots as the required updates.",
+  "E. Filter `account_history` to the newly ingested hourly batch, deduplicate by `username`, and use `MERGE` on `username` to update or insert records."
+ ],
+ "stem_ja": "1時間ごとのバッチジョブが、クラウドオブジェクトストレージのファイルをaccount_historyというDeltaテーブルへ取り込みます。各バッチには、ある1時間に生成されたすべてのアカウントレコードが含まれ、遅延到着を避けるのに十分な時間を置いて処理します。\n\nスキーマは次のとおりです。\n\n`user_id BIGINT, username STRING, user_utc STRING, user_region STRING, last_login BIGINT, auto_pay BOOLEAN, last_updated BIGINT`\n\nuser_idはアカウントを一意に識別し、last_updatedは更新順を示します。account_historyは、すべての過去レコードを保持します。\n\n別のDeltaテーブルaccount_currentは、user_idごとの最新レコードだけを含むSCDタイプ1テーブルです。\n\nアカウントは数百万件ありますが、毎時の更新は数万件です。account_currentを最も効率的に更新する実装はどれですか。",
+ "options_ja": [
+  "Auto Loaderでaccount_historyの保存場所を監視し、構造化ストリーミングのTrigger.Onceで新たに検出した全ファイルをaccount_currentへ直接書く。",
+  "毎時、account_history全体を走査し、user_idごとの最大last_updatedを選んで、account_currentを完全に上書きする。",
+  "account_historyを新たに取り込んだ時間のバッチに絞り、user_idごとに最大last_updatedの行を残し、user_idによるMERGEで既存アカウントを更新し、新規アカウントを挿入する。",
+  "account_historyの最新2つのDeltaバージョンを比較し、スナップショット間の全差分を必要な更新として扱う。",
+  "account_historyを新規の毎時バッチに絞り、usernameで重複除去して、usernameによるMERGEで更新または挿入する。"
+ ],
+ "explanation_ja": "更新量が全体より小さいので、新しいバッチだけを処理する増分MERGEが適しています。1時間内にも複数の更新があるため、正しい主キーuser_idでまとめ、last_updatedが最大の行を選びます。usernameやlast_loginではなく、設問が指定するキーと更新順を使います。",
+ "distractors_ja": [
+  "履歴テーブルの物理ファイルを監視するだけでは、キーごとの最新状態を正しく作れません。",
+  "結果は作れても、毎回数百万件を読むため増分更新より負担が大きくなります。",
+  "新規分からキーごとの最新行だけを選び、効率よく現在状態へ反映します。",
+  "最新2版の差分だけでは、複数のコミットやキーごとの順序処理に対応しきれません。",
+  "一意の業務キーはuser_idであり、usernameによる照合は要件と違います。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/delta/merge",
+ "references": [
+  "https://docs.databricks.com/aws/en/delta/merge",
+  "https://docs.databricks.com/aws/en/sql/language-manual/delta-merge-into",
+  "https://docs.databricks.com/aws/en/sql/language-manual/functions/row_number",
+  "https://docs.databricks.com/aws/en/structured-streaming/triggers",
+  "https://docs.databricks.com/aws/en/ldp/cdc"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

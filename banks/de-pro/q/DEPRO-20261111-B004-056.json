@@ -1,0 +1,32 @@
+{
+ "stem": "A Delta table is registered with the misspelled name `prod.sales_by_stor` and references data stored at `/mnt/prod/sales_by_store`. The table is subsequently renamed using:\n\n```\nALTER TABLE prod.sales_by_stor\nRENAME TO prod.sales_by_store;\n```\n\nWhat does this command change?",
+ "options": [
+  "A. It updates the table-name reference in the metastore.",
+  "B. It deletes and recreates all data files and metadata within an ACID transaction.",
+  "C. It records the table rename as a new operation in the Delta transaction log.",
+  "D. It generates a new Delta transaction log for the renamed table."
+ ],
+ "stem_ja": "prod.sales_by_storという誤記の名前でDeltaテーブルを登録し、/mnt/prod/sales_by_storeにあるデータを参照しています。その後、次で名前を変えます。\n\n```\nALTER TABLE prod.sales_by_stor\nRENAME TO prod.sales_by_store;\n```\n\nこのコマンドは何を変えますか。",
+ "options_ja": [
+  "メタストアのテーブル名参照を更新する。",
+  "ACIDトランザクション内で全ファイルとメタデータを削除し、再作成する。",
+  "Deltaログへ、新しい操作としてテーブル名変更を記録する。",
+  "名前変更したテーブルの新しいDeltaログを生成する。"
+ ],
+ "explanation_ja": "RENAME TOはカタログ・メタストア上の名前を変更します。外部のデータパス、データファイル、既存のDeltaログを作り直す操作ではありません。「登録名のラベル」と「実体の保存場所」を別々に捉えると、似た選択肢を区別できます。",
+ "distractors_ja": [
+  "名前を解決するメタストアの登録を変える操作であり、データ本体の保存先は変わりません。",
+  "単なる登録名の変更で全データを削除・再作成する必要はありません。",
+  "カタログの名前変更と、Deltaデータへのコミット操作を混同しています。",
+  "同じデータ位置と既存のDeltaログを使い続けるため、新ログは作成しません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-ddl-alter-table",
+ "references": [
+  "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-ddl-alter-table",
+  "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-external-tables",
+  "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-ddl-create-table-using",
+  "https://docs.delta.io/delta-batch"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

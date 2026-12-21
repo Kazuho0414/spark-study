@@ -1,0 +1,36 @@
+{
+ "stem": "A data engineer must incrementally ingest JPEG and PNG images from cloud object storage into a Unity Catalog-managed Delta table. Each image’s binary content and file metadata must remain available for downstream analysis and visualization.\n\nWhich two configurations should the engineer use? (Choose two.)",
+ "options": [
+  "A. Configure Auto Loader with `cloudFiles.format` set to `text`.",
+  "B. Configure Auto Loader with `cloudFiles.format` set to `binaryFile`.",
+  "C. Configure Auto Loader with `cloudFiles.format` set to `image`.",
+  "D. Set `pathGlobFilter` to a valid multi-extension pattern such as `*.{jpg,jpeg,png}`.",
+  "E. Manually move every file into a Unity Catalog volume and read it periodically from the SQL editor."
+ ],
+ "stem_ja": "データエンジニアは、クラウドオブジェクトストレージのJPEGとPNG画像を、Unity CatalogのマネージドDeltaテーブルへ増分取り込みする必要があります。下流の分析と可視化で使えるように、各画像のバイナリ内容とファイルメタデータを残す必要があります。\n\nどの2つの設定を使うべきですか。（2つ選択）",
+ "options_ja": [
+  "Auto LoaderのcloudFiles.formatをtextにする。",
+  "Auto LoaderのcloudFiles.formatをbinaryFileにする。",
+  "Auto LoaderのcloudFiles.formatをimageにする。",
+  "pathGlobFilterに、*.{jpg,jpeg,png}などの有効な複数拡張子パターンを設定する。",
+  "すべてのファイルをUnity Catalogボリュームへ手作業で移し、SQLエディターから定期的に読み取る。"
+ ],
+ "explanation_ja": "Auto Loaderで新しい画像を増分発見し、binaryFileとして1ファイルを1行にすると、内容のバイナリとパス・時刻・サイズ等を保持できます。pathGlobFilterの波括弧パターンで対象拡張子を絞ります。textは画像の生バイナリに不適切で、imageはAuto Loaderの対応形式として選ぶものではありません。「発見はAuto Loader、内容はbinaryFile、対象指定はglob」です。",
+ "distractors_ja": [
+  "画像をテキストとして解釈するため、生のバイナリを保つという要件に合いません。",
+  "1ファイルをバイナリ内容とメタデータを持つ1行として取り込む形式で、要件に合います。",
+  "SparkのimageソースとAuto Loaderの対応するcloudFiles.formatを混同しています。ここではbinaryFileを使います。",
+  "波括弧を使う複数拡張子のglobで、JPEG・PNGだけを対象にできます。",
+  "手動転送と定期手動読取りでは、求める自動的な増分取り込みの構成になりません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader",
+ "references": [
+  "https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader",
+  "https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/patterns",
+  "https://docs.databricks.com/aws/en/query/formats/binary",
+  "https://docs.databricks.com/aws/en/volumes/unstructured-data-tutorial",
+  "https://docs.databricks.com/aws/en/spark/api-options"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

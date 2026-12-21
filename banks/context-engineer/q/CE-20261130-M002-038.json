@@ -1,0 +1,31 @@
+{
+ "stem": "A SaaS company's billing-support agent has two prompt versions. Version 2 adds two elements to version 1: a 900-token tone and style guide, and three few-shot examples (700 tokens) showing the agent asking which subscription a user means when an account holds several.\n\nThe team compared the two evaluation runs in MLflow over the same dataset and judges. Overall correctness rose from 0.78 to 0.86, and version 2 costs about 1,600 more input tokens per request.\n\nThe per-row comparison shows that nearly all rows that flipped from fail to pass are multi-subscription questions, and a custom Guidelines judge for tone scored 0.95 on both versions.\n\nWhich decision fits these results?",
+ "options": [
+  "Promote version 2 as it is, since the correctness gain is large and the 1,600 extra tokens work as one package.",
+  "Keep version 1, since 1,600 extra tokens per request is too high a price for a gain of under ten points.",
+  "Keep the examples and drop the tone guide, since the examples drive the gain and the guide adds cost.",
+  "Keep the tone guide and drop the three examples, since tone stays at 0.95 and the guide is what is worth keeping."
+ ],
+ "source_explanation": "An aggregate score says whether the new version is better; the per-row comparison says why.\n\nHere the rows that improved are exactly the ambiguous multi-subscription questions the new examples target, and the tone judge shows the style guide changed nothing. So the higher-token version is justified only in part: keep the 700-token examples and drop the 900-token guide.\n\nIn practice: when a prompt change bundles several elements, use the per-row comparison and the judges to price each element separately.\n\nResources:\n• [Databricks Docs — Tutorial: Evaluate and improve an agent](https://docs.databricks.com/aws/en/mlflow3/genai/eval-monitor/evaluate-app)\n• [Databricks Docs — Built-in LLM judges](https://docs.databricks.com/aws/en/mlflow3/genai/eval-monitor/concepts/judges/)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://docs.databricks.com/aws/en/mlflow3/genai/eval-monitor/evaluate-app",
+  "https://docs.databricks.com/aws/en/mlflow3/genai/eval-monitor/concepts/judges/"
+ ],
+ "stem_ja": "SaaS企業の請求サポートエージェントには、2つのプロンプト版があります。バージョン2はバージョン1に、900トークンの口調・文体ガイドと、複数契約のあるアカウントで対象契約を確認するfew-shot例3件、700トークンを追加しています。\n\nMLflowで同一データセットと評価器による2実行を比較したところ、全体の正確さは0.78から0.86に上がり、入力は1依頼当たり約1,600トークン増えました。\n\n行別の比較では、不合格から合格に変わったもののほぼすべてが複数契約の質問です。口調を測る独自のGuidelines評価は、両版とも0.95でした。\n\nこの結果に合う判断はどれですか？",
+ "options_ja": [
+  "正確さの向上が大きく、追加1,600トークンは一体で働くため、バージョン2をそのまま採用する。",
+  "10ポイント未満の向上に対して1依頼1,600トークンは高すぎるため、バージョン1を維持する。",
+  "改善に寄与しているのは例示で、文体ガイドは費用を増やしているため、例を残してガイドを外す。",
+  "口調が0.95で維持され、残す価値があるのはガイドなので、ガイドを残して3つの例を外す。"
+ ],
+ "explanation_ja": "改善した設問が契約の確認を要するものに集中し、口調の評価は変わっていません。選択肢では、確認の例を残し、効果が見えていない文体ガイドを外す方針が最も合理的です。「全体点だけでなく改善した行と狙った評価を照合」がポイントです。整理後も同じ条件で再評価し、品質が維持されるか確認します。",
+ "distractors_ja": [
+  "一部だけが有効な可能性を検証せず、不要な入力まで固定してしまいます。",
+  "改善内容と業務上の価値を無視し、費用だけで全体を戻す判断です。",
+  "正解です。行別の改善と口調の不変を踏まえた、最も妥当な次の構成です。",
+  "改善した質問の特徴は、文体より契約確認の例と一致しています。"
+ ],
+ "validation": "提供されたMock Exam 2 問38。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。選択肢ではCが最も妥当ですが、2要素を同時に追加した比較だけで要素別の因果効果を厳密には確定できません。文体ガイドのみ／例示のみの構成を同じ評価条件で比較し、削除後も確認します。"
+}

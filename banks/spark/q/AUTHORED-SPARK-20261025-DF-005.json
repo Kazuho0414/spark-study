@@ -1,0 +1,46 @@
+{
+ "stem": "A developer must increase every measurement in an array by two while preserving one output row per input row and preserving the position of missing measurements. The developer uses a built-in higher-order function:\n\n```python\ndf = spark.createDataFrame([([10, None, 30],)], \"values ARRAY<INT>\")\nresult = df.select(F.transform(\"values\", lambda x: x + F.lit(2)).alias(\"adjusted\"))\n```\n\nAssume `F` is `pyspark.sql.functions` and no Python UDF is used. Which output is produced?",
+ "options": [
+  "Two rows containing the scalar values 12 and 32.",
+  "One row containing [12, 2, 32].",
+  "One row containing [12, NULL, 32].",
+  "One row containing [12, 32]."
+ ],
+ "stem_ja": "A developer must increase every measurement in an array by two while preserving one output row per input row and preserving the position of missing measurements. The developer uses a built-in higher-order function:\n\n```python\ndf = spark.createDataFrame([([10, None, 30],)], \"values ARRAY<INT>\")\nresult = df.select(F.transform(\"values\", lambda x: x + F.lit(2)).alias(\"adjusted\"))\n```\n\nAssume `F` is `pyspark.sql.functions` and no Python UDF is used. Which output is produced?",
+ "options_ja": [
+  "Two rows containing the scalar values 12 and 32.",
+  "One row containing [12, 2, 32].",
+  "One row containing [12, NULL, 32].",
+  "One row containing [12, 32]."
+ ],
+ "explanation_ja": "transformは配列の各要素へColumn式を適用し配列を返す。行にexplodeせず、NULL+2はNULLなので3要素の位置が保持される。",
+ "distractors_ja": [
+  "transformは行展開を行わない。",
+  "NULLを0とする処理は指定されていない。",
+  "正答。配列長とNULL位置を維持する。",
+  "NULL要素を削除するfilterは指定されていない。"
+ ],
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.functions.transform.html"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.functions.transform.html",
+ "validation": "公式文書と選択肢の整合性を確認。実行未検証。",
+ "revision": null,
+ "images": [],
+ "feedback_ja": {
+  "stem": "開発者は、入力1行につき出力1行を維持し、欠損した測定値の位置も維持しながら、配列内の各測定値に2を加える必要があります。組み込みの高階関数を使用します。\n\n```python\ndf = spark.createDataFrame([([10, None, 30],)], \"values ARRAY<INT>\")\nresult = df.select(F.transform(\"values\", lambda x: x + F.lit(2)).alias(\"adjusted\"))\n```\n\nFはpyspark.sql.functionsであり、Python UDFは使用していません。どの出力が生成されますか？",
+  "options": [
+   "スカラー値12と32を含む2行。",
+   "[12, 2, 32]を含む1行。",
+   "[12, NULL, 32]を含む1行。",
+   "[12, 32]を含む1行。"
+  ],
+  "explanation": "transformは配列内の各要素へ式を適用し、配列のまま返します。null+2はnullなので、行数も要素数も欠損位置も保たれます。",
+  "reasons": [
+   "transformは行展開を行わない。",
+   "NULLを0とする処理は指定されていない。",
+   "配列長とNULL位置を維持する。",
+   "NULL要素を削除するfilterは指定されていない。"
+  ]
+ }
+}

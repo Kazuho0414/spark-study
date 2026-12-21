@@ -1,0 +1,64 @@
+{
+ "stem": "A data engineer must generate a Parquet table that is overwritten daily with the latest dataset. A downstream system has a strict requirement that the write must use one output partition and sort its rows by `market_time`. A later table query still needs ORDER BY to guarantee result order.\n\nWhich Spark code snippet ensures that the Parquet table is written with records sorted by `market_time` while overwriting the table each day?",
+ "options": [
+  "A.\nfinal_df\n.sort(\"market_time\")\n.write\n.format(\"parquet\")\n.mode(\"overwrite\")\n.saveAsTable(\"output.market_events\")",
+  "B.\nfinal_df\n.orderBy(\"market_time\")\n.write\n.format(\"parquet\")\n.mode(\"overwrite\")\n.saveAsTable(\"output.market_events\")",
+  "C.\nfinal_df\n.coalesce(1)\n.sort(\"market_time\")\n.write\n.format(\"parquet\")\n.mode(\"overwrite\")\n.saveAsTable(\"output.market_events\")",
+  "D.\nfinal_df\n.sortWithinPartitions(\"market_time\")\n.write\n.format(\"parquet\")\n.mode(\"overwrite\")\n.saveAsTable(\"output.market_events\")"
+ ],
+ "explanation_ja": "単一出力partitionにまとめた後でsortする。tableの読取結果の順番は別途ORDER BYが必要。",
+ "distractors_ja": [
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.sort.html",
+ "source_explanation": null,
+ "source_option_explanations": null,
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.sort.html",
+  "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.coalesce.html",
+  "https://spark.apache.org/docs/3.5.6/sql-ref-syntax-qry-select-orderby.html",
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.orderBy.html",
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.coalesce.html",
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.sortWithinPartitions.html"
+ ],
+ "images": [],
+ "revision": {
+  "id": "20261025-r1",
+  "reason": "保存したtableの後続SELECTの行順は保証されない。単一出力パーティション内の並びに要件を限定し、coalesce後にsortする。",
+  "sources": [
+   "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.sort.html",
+   "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.coalesce.html",
+   "https://spark.apache.org/docs/3.5.6/sql-ref-syntax-qry-select-orderby.html"
+  ],
+  "original_stem": "A data engineer must generate a Parquet table that is overwritten daily with the latest dataset. A downstream system has a strict requirement that all records in the table must be globally sorted by the `market_time` column.\n\nWhich Spark code snippet ensures that the Parquet table is written with records sorted by `market_time` while overwriting the table each day?",
+  "original_options": [
+   "A.\nfinal_df\n.sort(\"market_time\")\n.write\n.format(\"parquet\")\n.mode(\"overwrite\")\n.saveAsTable(\"output.market_events\")",
+   "B.\nfinal_df\n.orderBy(\"market_time\")\n.write\n.format(\"parquet\")\n.mode(\"overwrite\")\n.saveAsTable(\"output.market_events\")",
+   "C.\nfinal_df\n.sort(\"market_time\")\n.coalesce(1)\n.write\n.format(\"parquet\")\n.mode(\"overwrite\")\n.saveAsTable(\"output.market_events\")",
+   "D.\nfinal_df\n.sortWithinPartitions(\"market_time\")\n.write\n.format(\"parquet\")\n.mode(\"overwrite\")\n.saveAsTable(\"output.market_events\")"
+  ],
+  "original_correct": [
+   "C"
+  ]
+ },
+ "validation": "公式仕様に基づき訂正。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "データエンジニアは、最新のデータセットで毎日上書きするParquetテーブルを生成する必要があります。下流システムには、出力パーティションを1つにし、その行を`market_time`順に並べて書き込むという厳密な要件があります。後でテーブルをクエリする際、結果の順序を保証するには引き続きORDER BYが必要です。\n\nテーブルを毎日上書きしながら、レコードを`market_time`順に並べてParquetテーブルに書き込むコードはどれですか？",
+  "options": [
+   "final_df\n.sort(\"market_time\")\n.write\n.format(\"parquet\")\n.mode(\"overwrite\")\n.saveAsTable(\"output.market_events\")",
+   "final_df\n.orderBy(\"market_time\")\n.write\n.format(\"parquet\")\n.mode(\"overwrite\")\n.saveAsTable(\"output.market_events\")",
+   "final_df\n.coalesce(1)\n.sort(\"market_time\")\n.write\n.format(\"parquet\")\n.mode(\"overwrite\")\n.saveAsTable(\"output.market_events\")",
+   "final_df\n.sortWithinPartitions(\"market_time\")\n.write\n.format(\"parquet\")\n.mode(\"overwrite\")\n.saveAsTable(\"output.market_events\")"
+  ],
+  "explanation": "この設問には「1パーティションで出力」という条件があります。coalesce(1)でまとめてからsortします。保存時の並び順が、後のSELECTの結果順まで保証するわけではありません。",
+  "reasons": [
+   "並べ替えはしますが、出力が1パーティションとは限りません。",
+   "orderByはsortと同じ並べ替えで、単一出力の条件が足りません。",
+   "単一パーティション化・並べ替え・上書きを満たします。",
+   "各パーティション内の並べ替えで、単一出力にはしません。"
+  ]
+ }
+}

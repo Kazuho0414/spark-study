@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nshort-task",
+ "stem_ja": "「short-task」の意味として最も適切なものを選んでください。",
+ "options": [
+  "短期の・同じスレッド内で使う",
+  "静的な・事前に固定した",
+  "変更前の版や状態へ戻す",
+  "短時間で完結する作業の"
+ ],
+ "options_ja": [
+  "短期の・同じスレッド内で使う",
+  "静的な・事前に固定した",
+  "変更前の版や状態へ戻す",
+  "短時間で完結する作業の"
+ ],
+ "explanation_ja": "short-task ＝ 短時間で完結する作業の。\n前後関係・頻度・保持期間・対象範囲を確認する。\ntaskは目的の仕事、workflow/pipelineは工程、jobは実行単位。",
+ "distractors_ja": [
+  "これは short-term の意味です。short-task は「短時間で完結する作業の」です。",
+  "これは static の意味です。short-task は「短時間で完結する作業の」です。",
+  "これは rollback の意味です。short-task は「短時間で完結する作業の」です。",
+  "正解。short-task は「短時間で完結する作業の」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

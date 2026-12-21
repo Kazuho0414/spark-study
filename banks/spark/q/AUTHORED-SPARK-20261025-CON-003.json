@@ -1,0 +1,46 @@
+{
+ "stem": "Two teams use separate Spark Connect client processes to access the same Spark service. They need different versions of a Python library used only for client-side report formatting; this library is not called by any UDF or executor task. One client also performs memory-intensive local report formatting. Which benefit follows from the client-server separation in this situation?",
+ "options": [
+  "Both formatting libraries must be installed into the Spark driver Python environment with exactly the same version.",
+  "Client-side memory allocations are automatically moved into Spark executor storage memory.",
+  "Each team automatically receives a dedicated Spark cluster with independent executor resources.",
+  "The teams can isolate their client dependencies and local memory use in separate processes without placing those formatting libraries in the driver process."
+ ],
+ "stem_ja": "Two teams use separate Spark Connect client processes to access the same Spark service. They need different versions of a Python library used only for client-side report formatting; this library is not called by any UDF or executor task. One client also performs memory-intensive local report formatting. Which benefit follows from the client-server separation in this situation?",
+ "options_ja": [
+  "Both formatting libraries must be installed into the Spark driver Python environment with exactly the same version.",
+  "Client-side memory allocations are automatically moved into Spark executor storage memory.",
+  "Each team automatically receives a dedicated Spark cluster with independent executor resources.",
+  "The teams can isolate their client dependencies and local memory use in separate processes without placing those formatting libraries in the driver process."
+ ],
+ "explanation_ja": "Connect clientを別process環境で動かすため、clientのみで使う依存やlocal memoryをdriver processから分離できる。server上で実行するPython UDFの依存配布は別問題なので、ここではclient formattingに限定した。",
+ "distractors_ja": [
+  "clientだけで使うlibraryをdriverと同版へ強制する必要はない。",
+  "local Python処理が自動的にexecutorへoffloadされるわけではない。",
+  "process分離が専用clusterの自動割当を意味するわけではない。",
+  "正答。client-only依存とlocal processの資源を分離できる。"
+ ],
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/spark-connect-overview.html"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/spark-connect-overview.html",
+ "validation": "公式文書と選択肢の整合性を確認。実行未検証。",
+ "revision": null,
+ "images": [],
+ "feedback_ja": {
+  "stem": "2つのチームが、別々のSpark Connectクライアントプロセスから同じSparkサービスに接続します。クライアント側でのレポート整形にだけ使用するPythonライブラリについて、異なるバージョンが必要です。このライブラリはUDFやExecutorのタスクからは呼ばれません。また、一方のクライアントはローカルでメモリを多く使うレポート整形を行います。この状況で、クライアントとサーバーの分離から得られる利点はどれですか？",
+  "options": [
+   "両方の整形用ライブラリを、完全に同じバージョンでSpark DriverのPython環境にインストールしなければならない。",
+   "クライアント側で確保したメモリは、自動的にSpark Executorのストレージメモリへ移される。",
+   "各チームに、独立したExecutorリソースを持つ専用のSparkクラスターが自動的に与えられる。",
+   "整形用ライブラリをDriverプロセスに入れずに、クライアントの依存関係とローカルのメモリ使用をチームごとに別プロセスへ分離できる。"
+  ],
+  "explanation": "クライアントだけで使うライブラリやローカルのメモリは、ドライバーから別プロセスへ分離できます。UDFとしてサーバー側で使う依存関係は、別途実行先への配布が必要です。",
+  "reasons": [
+   "clientだけで使うlibraryをドライバーと同版へ強制する必要はない。",
+   "local Python処理が自動的にエグゼキューターへoffloadされるわけではない。",
+   "プロセス分離が専用clusterの自動割当を意味するわけではない。",
+   "client-only依存とlocal プロセスの資源を分離できる。"
+  ]
+ }
+}

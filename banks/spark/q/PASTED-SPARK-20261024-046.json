@@ -1,0 +1,46 @@
+{
+ "stem": "How can a Spark developer ensure optimal resource utilization when running Spark jobs in Local Mode during testing?",
+ "options": [
+  "A.\nConfigure the application to run in cluster mode instead of local mode.",
+  "B.\nIncrease the number of local threads according to the number of available CPU cores.",
+  "C.\nEnable the `spark.dynamicAllocation.enabled` property to dynamically scale resources.",
+  "D.\nSet the `spark.executor.memory` property to a very large value."
+ ],
+ "explanation_ja": "local[N]のNはローカルで使うスレッド数。利用可能CPUと処理内容を踏まえて選ぶ。",
+ "distractors_ja": [
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/submitting-applications.html",
+ "source_explanation": "Correct Answer: B. Increase the number of local threads according to the number of available CPU cores.\n\nExplanation:\n\nWhen running Spark in Local Mode, the entire Spark application (driver and executors) runs on a single machine rather than on a cluster. In this mode, Spark uses local threads to simulate parallel task execution.\n\nTo ensure optimal resource utilization during testing, the developer should configure Spark to use multiple local threads based on the available CPU cores. This allows Spark to execute tasks in parallel and better simulate distributed execution.\n\nTypical configuration:\n\n```\nspark = SparkSession.builder \\\n    .master(\"local[*]\") \\\n    .getOrCreate()\n```\n\nHere:\n\n- \n`local[*]` tells Spark to use all available CPU cores on the machine.\n\n- \nAlternatively, a specific number of cores can be used (e.g., `local[4]`).\n\nThis configuration ensures efficient parallel processing during development and testing.\n\nOfficial documentation:\n[https://spark.apache.org/docs/latest/submitting-applications.html](https://spark.apache.org/docs/latest/submitting-applications.html)\n\nWhy the other options are not the best choice:\n\nA. Configure the application to run in cluster mode instead of local mode.\nCluster mode requires a cluster manager and distributed environment, which defeats the purpose of local testing.\n\nC. Enable the spark.dynamicAllocation.enabled property to dynamically scale resources.\nDynamic allocation applies to cluster deployments with executors, not to Local Mode where execution happens within a single JVM.\n\nD. Set the spark.executor.memory property to a very large value.\nIn Local Mode, executors are not managed the same way as in cluster mode. Setting extremely large memory values does not improve CPU utilization and may cause memory pressure on the local machine.\n\nNeed-to-know foundational concept:\n\nSpark Local Mode execution options:\n\n- \n`local` → single-thread execution\n\n- \n`local[N]` → use N parallel threads\n\n- \n`local[*]` → use all available CPU cores\n\nFor testing workloads locally while simulating distributed execution, `local[*]` is the recommended configuration.",
+ "source_option_explanations": [
+  "A. Configure the application to run in cluster mode instead of local mode.\nCluster mode requires a cluster manager and distributed environment, which defeats the purpose of local testing.",
+  "Correct Answer: B. Increase the number of local threads according to the number of available CPU cores.\n\nExplanation:\n\nWhen running Spark in Local Mode, the entire Spark application (driver and executors) runs on a single machine rather than on a cluster. In this mode, Spark uses local threads to simulate parallel task execution.\n\nTo ensure optimal resource utilization during testing, the developer should configure Spark to use multiple local threads based on the available CPU cores. This allows Spark to execute tasks in parallel and better simulate distributed execution.\n\nTypical configuration:\n\n```\nspark = SparkSession.builder \\\n    .master(\"local[*]\") \\\n    .getOrCreate()\n```\n\nHere:\n\n- \n`local[*]` tells Spark to use all available CPU cores on the machine.",
+  "C. Enable the spark.dynamicAllocation.enabled property to dynamically scale resources.\nDynamic allocation applies to cluster deployments with executors, not to Local Mode where execution happens within a single JVM.",
+  "D. Set the spark.executor.memory property to a very large value.\nIn Local Mode, executors are not managed the same way as in cluster mode. Setting extremely large memory values does not improve CPU utilization and may cause memory pressure on the local machine."
+ ],
+ "references": [
+  "https://spark.apache.org/docs/latest/submitting-applications.html"
+ ],
+ "images": [],
+ "revision": null,
+ "validation": "設問・全選択肢を静的確認。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "テスト中にSparkジョブをlocalモードで実行するとき、資源を最適に活用する方法はどれですか。",
+  "options": [
+   "localモードではなくclusterモードで実行するよう、アプリケーションを設定する。",
+   "利用可能なCPUコア数に応じて、ローカルのスレッド数を増やす。",
+   "spark.dynamicAllocation.enabledを有効にして、資源を動的に増減させる。",
+   "spark.executor.memoryを非常に大きな値へ設定する。"
+  ],
+  "explanation": "local modeでは、local[n]やlocal[*]で使うthread数を指定できます。実際に使えるコア数に応じた並列度にすることが要点です。",
+  "reasons": [
+   "local modeでのテストという条件を変えています。",
+   "ローカルの並列実行能力を直接調整できます。",
+   "分散executorの増減用で、local thread数の調整ではありません。",
+   "メモリを大きくしても、CPUで並列実行する数は増えません。"
+  ]
+ }
+}

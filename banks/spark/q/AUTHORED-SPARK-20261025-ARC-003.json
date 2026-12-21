@@ -1,0 +1,46 @@
+{
+ "stem": "A team is porting a Scala pipeline that represents business objects as Dataset[Order] using an encoder. The replacement application must be written in Python and should retain Spark SQL optimized structured-data processing. Which migration plan matches the public language APIs in Apache Spark 3.5.6?",
+ "options": [
+  "Represent the records with a PySpark DataFrame; the strongly typed Dataset API is available in Scala and Java, not Python.",
+  "Add Python type hints to Dataset[Order] so the Python compiler enforces the same typed Dataset operations.",
+  "Replace all structured processing with RDDs because Spark does not provide a Python DataFrame API.",
+  "Import the Scala encoder into Python and call DataFrame.as(Order) to obtain the same typed Dataset API."
+ ],
+ "stem_ja": "A team is porting a Scala pipeline that represents business objects as Dataset[Order] using an encoder. The replacement application must be written in Python and should retain Spark SQL optimized structured-data processing. Which migration plan matches the public language APIs in Apache Spark 3.5.6?",
+ "options_ja": [
+  "Represent the records with a PySpark DataFrame; the strongly typed Dataset API is available in Scala and Java, not Python.",
+  "Add Python type hints to Dataset[Order] so the Python compiler enforces the same typed Dataset operations.",
+  "Replace all structured processing with RDDs because Spark does not provide a Python DataFrame API.",
+  "Import the Scala encoder into Python and call DataFrame.as(Order) to obtain the same typed Dataset API."
+ ],
+ "explanation_ja": "Sparkのtyped Dataset APIはScalaとJavaに提供され、Pythonには同じAPIがない。Pythonではschema付きDataFrameを使いSpark SQLの最適化されたstructured data処理を行える。",
+ "distractors_ja": [
+  "正答。Python DataFrameとScala/Javaのtyped Datasetという言語API境界を区別する。",
+  "Python型注釈を付けても未提供のtyped Dataset APIや静的compiler検査が追加されない。",
+  "PySparkにはDataFrame APIがあるため全処理をRDDへ戻す必要はない。",
+  "ScalaのencoderやDataFrame.asをPythonへimportして同じtyped Dataset APIを利用することはできない。"
+ ],
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/sql-programming-guide.html#datasets-and-dataframes"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/sql-programming-guide.html#datasets-and-dataframes",
+ "validation": "公式文書と選択肢の整合性を確認。実行未検証。",
+ "revision": null,
+ "images": [],
+ "feedback_ja": {
+  "stem": "チームは、エンコーダーを使って業務オブジェクトをDataset[Order]として表すScalaのパイプラインを移植しています。置き換え後のアプリケーションはPythonで記述し、Spark SQLによる構造化データ処理の最適化を維持する必要があります。Apache Spark 3.5.6の公開された言語APIに合う移行計画はどれですか？",
+  "options": [
+   "レコードをPySpark DataFrameで表す。強い型付けを持つDataset APIはScalaとJavaで提供されており、Pythonでは提供されていない。",
+   "Dataset[Order]にPythonの型ヒントを追加し、Pythonコンパイラーに同じ型付きDataset操作を強制させる。",
+   "SparkにはPythonのDataFrame APIがないため、すべての構造化処理をRDDに置き換える。",
+   "ScalaのエンコーダーをPythonにインポートし、DataFrame.as(Order)を呼び出して同じ型付きDataset APIを取得する。"
+  ],
+  "explanation": "型付きDataset APIがあるのはScalaとJavaです。Pythonではスキーマ付きDataFrameを使えば、Spark SQLの最適化を利用できます。型注釈だけで未提供のDataset APIは追加されません。",
+  "reasons": [
+   "Python DataFrameとScala/Javaのtyped Datasetという言語API境界を区別する。",
+   "Python型注釈を付けても未提供のtyped Dataset APIや静的compiler検査が追加されない。",
+   "PySparkにはDataFrame APIがあるため全処理をRDDへ戻す必要はない。",
+   "ScalaのencoderやDataFrame.asをPythonへimportして同じtyped Dataset APIを利用することはできない。"
+  ]
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "stem": "A data engineer is testing how state is shared between different notebook languages. Before execution, `SHOW TABLES` confirms that the active database contains only `geo_lookup` and `sales`.\n\nThe engineer first runs this Python cell:\n\n```\ncountries_af = [\n    row[0]\n    for row in (\n        spark.table(\"geo_lookup\")\n        .filter(\"continent = 'AF'\")\n        .select(\"country\")\n        .collect()\n    )\n]\n```\n\nAfter execution, `countries_af` contains a driver-side Python list such as:\n\n```\n[\"Nigeria\", \"Kenya\", \"Egypt\"]\n```\n\nThe engineer then runs this SQL cell:\n\n```\nCREATE VIEW sales_af AS\nSELECT *\nFROM sales\nWHERE city IN countries_af\n  AND continent = \"AF\";\n```\n\nWhat happens when the cells are executed sequentially in an interactive Databricks notebook?",
+ "options": [
+  "A. Both cells succeed, and `SHOW TABLES` subsequently lists `countries_af` and `sales_af` as views.",
+  "B. The Python cell succeeds, after which SQL searches the accessible schemas for a relation named `countries_af` and succeeds if one is found.",
+  "C. The Python cell succeeds, but the SQL cell fails because `countries_af` refers to an unregistered PySpark DataFrame.",
+  "D. Both cells fail, leaving no new Python variables or catalog objects.",
+  "E. The Python cell succeeds, but the SQL cell fails because `countries_af` remains a driver-side Python list that has neither been registered nor bound for use by SQL."
+ ],
+ "stem_ja": "データエンジニアが、ノートブックの異なる言語間で状態を共有する方法を調べています。実行前のSHOW TABLESで、アクティブなデータベースにはgeo_lookupとsalesだけがあると確認しました。\n\n最初に次のPythonセルを実行します。\n\n```\ncountries_af = [\n    row[0]\n    for row in (\n        spark.table(\"geo_lookup\")\n        .filter(\"continent = 'AF'\")\n        .select(\"country\")\n        .collect()\n    )\n]\n```\n\n実行後、countries_afは、例えば次のようなドライバー側のPythonリストになります。\n\n```\n[\"Nigeria\", \"Kenya\", \"Egypt\"]\n```\n\n続いて、次のSQLセルを実行します。\n\n```\nCREATE VIEW sales_af AS\nSELECT *\nFROM sales\nWHERE city IN countries_af\n  AND continent = \"AF\";\n```\n\n対話的なDatabricksノートブックで、この順にセルを実行した結果はどれですか。",
+ "options_ja": [
+  "両方が成功し、SHOW TABLESにcountries_afとsales_afがビューとして表示される。",
+  "Pythonは成功し、その後SQLがアクセス可能なスキーマからcountries_afというリレーションを探し、見つかれば成功する。",
+  "Pythonは成功するが、countries_afが未登録のPySpark DataFrameを指すため、SQLは失敗する。",
+  "両方とも失敗し、新しいPython変数もカタログオブジェクトも残らない。",
+  "Pythonは成功するが、countries_afはSQL用に登録もバインドもしていないドライバー側のPythonリストなので、SQLは失敗する。"
+ ],
+ "explanation_ja": "Pythonのローカル変数は、別言語のSQLセルで自動的に使える名前にはなりません。collect後に作ったcountries_afはPythonリストです。SQLへ渡すには適切なパラメーター化や、DataFrameのビュー登録などが必要で、変数名をそのまま書くだけでは解決されません。",
+ "distractors_ja": [
+  "Pythonリストは、作成しただけでSQLビューとして登録されません。",
+  "SQLのINへPythonリスト名を書くだけで、カタログを探して連携するわけではありません。",
+  "countries_afの実体はDataFrameではなく、collectから作ったPythonリストです。",
+  "Python側のリスト作成は成功します。",
+  "言語ローカルのリストと、SQLで参照できるオブジェクトを正しく区別しています。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/notebooks/notebooks-code",
+ "references": [
+  "https://docs.databricks.com/aws/en/notebooks/notebooks-code",
+  "https://docs.databricks.com/aws/en/sql/language-manual/functions/in",
+  "https://docs.databricks.com/aws/en/pyspark/reference/classes/dataframe/createOrReplaceTempView",
+  "https://www.databricks.com/sites/default/files/2026-07/databricks-certified-data-engineer-professional-e"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

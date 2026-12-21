@@ -1,0 +1,36 @@
+{
+ "stem": "Which statement accurately describes Delta Lake optimized writes?",
+ "options": [
+  "A. Before job compute terminates, Databricks automatically runs OPTIMIZE on every table modified by the job.",
+  "B. After a write finishes, an asynchronous maintenance job checks for small files and runs OPTIMIZE with a fixed 1 GB target.",
+  "C. Records are temporarily placed on a message bus and committed to the Delta table as one batch when the job finishes.",
+  "D. Optimized writes replace physical directory partitioning with metadata-only logical partitions.",
+  "E. Before writing files, Databricks shuffles data destined for the same table partitions so that fewer, larger files are produced."
+ ],
+ "stem_ja": "Delta Lakeの最適化された書き込み（optimized writes）を正しく説明しているものはどれですか。",
+ "options_ja": [
+  "ジョブコンピュートの終了前に、そのジョブで変更したすべてのテーブルへDatabricksが自動的にOPTIMIZEを実行する。",
+  "書き込み終了後、非同期の保守ジョブが小さなファイルを確認し、固定の1 GBを目標としてOPTIMIZEを実行する。",
+  "レコードを一時的にメッセージバスへ置き、ジョブ完了時に1つのバッチとしてDeltaテーブルへコミットする。",
+  "物理ディレクトリによるパーティション分割を、メタデータだけの論理パーティションに置き換える。",
+  "ファイルを書き込む前に、同じテーブルパーティションへ向かうデータをシャッフルし、より少数の大きなファイルを生成する。"
+ ],
+ "explanation_ja": "optimized writesは、書き込み前にデータを再分配して小さなファイルの発生を抑える仕組みです。書き込み後のファイルをまとめるauto compactionやOPTIMIZEとは処理のタイミングが違います。「先に整えて書く」が識別点です。",
+ "distractors_ja": [
+  "ジョブ終了時に全テーブルへOPTIMIZEする動作ではありません。",
+  "書き込み後の保守と、書き込み時の最適化を混同しています。",
+  "メッセージバスへ退避して最後に一括コミットする仕組みではありません。",
+  "optimized writesは、パーティションを論理形式へ置き換える機能ではありません。",
+  "書き込み前のシャッフルによって、出力ファイルのサイズを改善します。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/delta/",
+ "references": [
+  "https://docs.databricks.com/aws/en/delta/",
+  "https://docs.databricks.com/aws/en/tables/clustering",
+  "https://docs.databricks.com/aws/en/tables/tune-file-size",
+  "https://docs.databricks.com/aws/en/delta/best-practices",
+  "https://docs.databricks.com/aws/en/delta/?utm_source=chatgpt.com"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

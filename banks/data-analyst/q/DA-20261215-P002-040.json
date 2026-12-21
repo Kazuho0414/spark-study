@@ -1,0 +1,30 @@
+{
+ "stem": "An analyst must query `my_table` and return only `user_id` and `email_address` for records where `age` is greater than 25 and `country` is Canada. Which query meets these requirements?",
+ "options": [
+  "```sql\nSELECT *\nFROM my_table\nWHERE age > 25 AND country = 'Canada';\n```",
+  "```sql\nSELECT user_id, email_address\nFROM my_table\nWHERE age > 25 AND country = 'Canada';\n```",
+  "```sql\nSELECT age, country\nFROM my_table\nWHERE age > 25 AND country = 'Canada';\n```",
+  "```sql\nSELECT user_id, email_address\nFROM my_table\nWHERE age = 25 AND country > 'Canada';\n```"
+ ],
+ "source_explanation": "Correct Answer: B\n\nExam Reasoning Explanation\n\nThe `SELECT` clause controls which columns appear in the result. The `WHERE` clause filters rows, and `AND` requires both conditions to hold. B gets both parts right.\n\nKey Exam Clues\n\nThe requested output contains only two columns. The conditions are greater than 25 and equal to Canada.\n\nWhy This Is Correct\n\nB selects `user_id` and `email_address` while filtering for `age > 25 AND country = 'Canada'`.\n\nWhy the Other Options Are Not the Best Fit\n\n- A: The filter is correct, but `SELECT *` returns other columns too.\n\n- C: The filter is correct, but it returns `age` and `country` instead of the requested columns.\n\n- D: It selects the right columns but uses the wrong comparisons in both filters.\n\nExam Trap\n\nColumns used in `WHERE` do not have to appear in `SELECT`. You can filter by age and country without displaying either.\n\nFoundation Concept\n\nUse `SELECT` for the output columns and `WHERE` for row conditions. Combine required conditions with `AND`.\n\nReal-World Connection\n\nThis query can produce a contact list for Canadian users older than 25 without including age or country in the exported results.\n\nMemory Hook\n\nSELECT what to show; WHERE which rows to keep.\n\n30-Second Exam Takeaway\n\nChoose B: it returns exactly the requested columns and applies both filters correctly.\n\nOfficial References\n\n[Databricks — SELECT clause.](https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-qry-select-column-list) Documents selecting specific columns and how `*` selects all available columns.\n\n[Databricks — WHERE clause.](https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-qry-select-where) Documents filtering rows with conditions.\n\n[Databricks — and predicate.](https://docs.databricks.com/aws/en/sql/language-manual/functions/and)Documents requiring both Boolean conditions to be true.",
+ "source_option_explanations": [
+  "A: The filter is correct, but `SELECT *` returns other columns too.",
+  "Correct Answer: B\n\nExam Reasoning Explanation\n\nThe `SELECT` clause controls which columns appear in the result. The `WHERE` clause filters rows, and `AND` requires both conditions to hold. B gets both parts right.\n\nKey Exam Clues\n\nThe requested output contains only two columns. The conditions are greater than 25 and equal to Canada.\n\nWhy This Is Correct\n\nB selects `user_id` and `email_address` while filtering for `age > 25 AND country = 'Canada'`.",
+  "C: The filter is correct, but it returns `age` and `country` instead of the requested columns.",
+  "D: It selects the right columns but uses the wrong comparisons in both filters."
+ ],
+ "references": [
+  "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-qry-select-column-list",
+  "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-qry-select-where",
+  "https://docs.databricks.com/aws/en/sql/language-manual/functions/and"
+ ],
+ "source_url": "https://www.udemy.com/course/databricks-certified-data-analyst-associate-practice-tests-z/",
+ "explanation_ja": "回答後の英語原文解説を参照してください。",
+ "distractors_ja": [
+  "原文解説を参照してください。",
+  "原文解説を参照してください。",
+  "原文解説を参照してください。",
+  "原文解説を参照してください。"
+ ],
+ "validation": "添付の英語原文と正答キーを保持。日本語の全文訳は未収録。原資料に由来する旧UI・用語を含みます。"
+}

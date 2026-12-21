@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nrespond",
+ "stem_ja": "「respond」の意味として最も適切なものを選んでください。",
+ "options": [
+  "必要とする・必須条件",
+  "依頼・リクエスト・要求する",
+  "報告書・報告する",
+  "応答する・応答"
+ ],
+ "options_ja": [
+  "必要とする・必須条件",
+  "依頼・リクエスト・要求する",
+  "報告書・報告する",
+  "応答する・応答"
+ ],
+ "explanation_ja": "respond ＝ 応答する・応答。",
+ "distractors_ja": [
+  "これは require の意味です。respond は「応答する・応答」です。",
+  "これは request の意味です。respond は「応答する・応答」です。",
+  "これは report の意味です。respond は「応答する・応答」です。",
+  "正解。respond は「応答する・応答」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

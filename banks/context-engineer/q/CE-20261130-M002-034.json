@@ -1,0 +1,31 @@
+{
+ "stem": "A mobile operator's incident agent works through a 90-step investigation, then dispatches sub-agents to draft fixes for each affected cell site.\n\nEach sub-agent needs a different slice of the investigation: alarms for its own site from any point in the run, and one or two earlier decisions.\n\nThe coordinator's trace is now 150,000 tokens, and sub-agent windows are 32,000.\n\nWhich dispatch configuration gives each sub-agent the trace context it needs without enlarging its window?",
+ "options": [
+  "Save the coordinator trace to a Delta table and send each sub-agent its task, a reference to the trace and a lookup tool, so it pulls only its site's excerpts when needed.",
+  "Send each sub-agent its task plus the last 30,000 tokens of the coordinator trace, so the newest alarms and decisions arrive along with the dispatch message.",
+  "Send each sub-agent the task message alone and let it rerun the alarm queries itself, so it rebuilds what it needs from the raw sources.",
+  "Send each sub-agent its task plus one shared 20,000-token digest of the whole investigation, so every site sees the same summary of decisions."
+ ],
+ "source_explanation": "When each sub-agent needs a different and unpredictable part of a long trace, no fixed excerpt or single summary fits them all.\n\nStoring the trace outside the context and passing a reference plus a lookup tool lets each sub-agent fetch only what it needs, which is just-in-time retrieval applied to dispatch. The sub-agent's window stays the same size, yet nothing in the trace is out of its reach.\n\nIn practice: pass lightweight identifiers (a table, a run ID, a query) instead of copying large context, and give the sub-agent a tool to resolve them.\n\nResources:\n• [Anthropic Engineering — Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)\n• [Anthropic Engineering — How we built our multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+  "https://www.anthropic.com/engineering/multi-agent-research-system"
+ ],
+ "stem_ja": "携帯通信事業者の障害エージェントは、90手順の調査を終え、影響を受けた基地局ごとの対処案を作るサブエージェントに依頼します。\n\n各サブエージェントが必要とするのは異なる部分で、実行中のどの時点にあるかを問わない担当基地局のアラームと、以前の1～2件の決定です。\n\n調整役のトレースは150,000トークンですが、サブエージェントの入力上限は32,000です。\n\n上限を増やさず必要なトレース情報を渡す構成はどれですか？",
+ "options_ja": [
+  "調整役のトレースをDeltaテーブルに保存し、各サブエージェントに担当作業、トレースへの参照、検索ツールを渡して、必要時に担当基地局の部分だけを取得させる。",
+  "担当作業とともに調整役の最新30,000トークンを渡し、直近のアラームと決定を依頼メッセージに含める。",
+  "担当作業のメッセージだけを渡し、元データのアラームクエリを再実行して必要な情報を再構築させる。",
+  "担当作業とともに調査全体の共通20,000トークンの要約を渡し、全基地局で同じ決定の要約を参照する。"
+ ],
+ "explanation_ja": "必要な情報は履歴の任意の位置にあるため、末尾だけの転送では不足します。大きな履歴は外部に保存し、参照と取得手段を渡して担当範囲だけを読ませます。「大きな資料を渡すより、小さな参照と読む手段を渡す」がポイントです。元データの再照会だけでは、調査中に下した決定も再現できません。",
+ "distractors_ja": [
+  "正解です。容量内で担当ごとの必要部分を選択的に取得できます。",
+  "古い位置にある重要なアラームや決定が落ちる可能性があります。",
+  "生データの再照会では、調整役が過去に下した決定を取得できません。",
+  "共通要約では、基地局ごとの細かな必要情報が落ちるおそれがあります。"
+ ],
+ "validation": "提供されたMock Exam 2 問34。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

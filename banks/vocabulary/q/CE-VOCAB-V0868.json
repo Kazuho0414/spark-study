@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nconsolidate",
+ "stem_ja": "「consolidate」の意味として最も適切なものを選んでください。",
+ "options": [
+  "利用者の意図を考慮する",
+  "統合する・集約する",
+  "競合・矛盾する内容",
+  "除外する・除外条件"
+ ],
+ "options_ja": [
+  "利用者の意図を考慮する",
+  "統合する・集約する",
+  "競合・矛盾する内容",
+  "除外する・除外条件"
+ ],
+ "explanation_ja": "consolidate ＝ 統合する・集約する。",
+ "distractors_ja": [
+  "これは intent-aware の意味です。consolidate は「統合する・集約する」です。",
+  "正解。consolidate は「統合する・集約する」です。",
+  "これは conflict の意味です。consolidate は「統合する・集約する」です。",
+  "これは exclude の意味です。consolidate は「統合する・集約する」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

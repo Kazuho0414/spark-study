@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\npreserve",
+ "stem_ja": "「preserve」の意味として最も適切なものを選んでください。",
+ "options": [
+  "確保する・予約する・予約済みの",
+  "提供する・配信する・サービス",
+  "取り除く・削除する",
+  "保持する・損なわず残す"
+ ],
+ "options_ja": [
+  "確保する・予約する・予約済みの",
+  "提供する・配信する・サービス",
+  "取り除く・削除する",
+  "保持する・損なわず残す"
+ ],
+ "explanation_ja": "preserve ＝ 保持する・損なわず残す。",
+ "distractors_ja": [
+  "これは reserved の意味です。preserve は「保持する・損なわず残す」です。",
+  "これは serve の意味です。preserve は「保持する・損なわず残す」です。",
+  "これは remove の意味です。preserve は「保持する・損なわず残す」です。",
+  "正解。preserve は「保持する・損なわず残す」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

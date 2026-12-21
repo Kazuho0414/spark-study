@@ -1,0 +1,52 @@
+{
+ "stem": "A developer wants to create a DataFrame that includes a new column month, which represents the numeric month extracted from the `openDate` column in the DataFrame storesDF.\n\nNote that the openDate column is stored as an integer representing a UNIX epoch timestamp, meaning the number of seconds since January 1, 1970.\n\nA sample of storesDF is shown below:\n\nstoreId | openDate\n0 | 1100746394\n1 | 1474410343\n2 | 1116610009\n3 | 1180035265\n4 | 1408024997\n... | ...\n\nWhich of the following code snippets correctly produces a DataFrame containing the month column derived from openDate?",
+ "options": [
+  "A.\nstoresDF.withColumn(\"month\", getMonth(col(\"openDate\")))",
+  "B.\n(storesDF.withColumn(\"openTimestamp\", col(\"openDate\").cast(\"Timestamp\"))\n.withColumn(\"month\", month(col(\"openTimestamp\"))))",
+  "C.\nstoresDF.withColumn(\"month\", month(col(\"openDate\")))",
+  "D.\nstoresDF.withColumn(\"month\", substr(col(\"openDate\"), 4, 2))",
+  "E.\n(storesDF.withColumn(\"openDateFormat\", col(\"openDate\").cast(\"Date\"))\n.withColumn(\"month\", month(col(\"openDateFormat\"))))"
+ ],
+ "explanation_ja": "epoch秒をtimestampへ変換してmonthを取得する。整数をDateTypeへ直接castする方法とは異なる。",
+ "distractors_ja": [
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.functions.month.html",
+ "source_explanation": "Correct Answer: B\n\n```\n(storesDF.withColumn(\"openTimestamp\", col(\"openDate\").cast(\"Timestamp\"))\n .withColumn(\"month\", month(col(\"openTimestamp\"))))\n```\n\nWhy this option is correct\n\nThe column openDate stores a UNIX epoch timestamp as an integer (seconds since Jan 1, 1970). Spark date functions such as `month()` require the input column to be of type Timestamp or Date, not an integer.\n\nTherefore, the correct approach is:\n\n- \nConvert the UNIX epoch integer into a Timestamp.\n\n- \nExtract the month using the `month()` function.\n\nThe correct transformation:\n\n```\nstoresDF.withColumn(\"openTimestamp\", col(\"openDate\").cast(\"timestamp\")) \\\n        .withColumn(\"month\", month(col(\"openTimestamp\")))\n```\n\nExplanation:\n\n• `cast(\"timestamp\")` converts the epoch seconds to a timestamp value.\n• `month()` extracts the numeric month (1–12) from that timestamp.\n\nSpark documentation:\n[https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.functions.month.html](https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.functions.month.html)\n\nNeed-to-know foundational concept\n\nSpark date functions operate on date/time types, not raw integers.\n\nTypical workflow when working with epoch timestamps:\n\nEpoch integer → Timestamp → Date/time functions\n\nExample pattern:\n\n```\ndf.withColumn(\"timestamp\", col(\"epoch\").cast(\"timestamp\"))\n  .withColumn(\"month\", month(\"timestamp\"))\n```\n\nThis pattern is common when ingesting logs or event data where timestamps are stored in UNIX epoch format.\n\nWhy the other options are not the best choice\n\nA.\n`storesDF.withColumn(\"month\", getMonth(col(\"openDate\")))`\n\nIncorrect because `getMonth()` is not a valid Spark SQL function.\n\nC.\n`storesDF.withColumn(\"month\", month(col(\"openDate\")))`\n\nIncorrect because `month()` expects a Date or Timestamp column, not an integer epoch value.\n\nD.\n`storesDF.withColumn(\"month\", substr(col(\"openDate\"), 4, 2))`\n\nIncorrect because `openDate` is a numeric epoch timestamp, not a formatted date string. String substring extraction would produce meaningless values.\n\nE.\n\n```\n(storesDF.withColumn(\"openDateFormat\", col(\"openDate\").cast(\"Date\"))\n .withColumn(\"month\", month(col(\"openDateFormat\"))))\n```\n\nIncorrect because casting an epoch integer directly to Date does not correctly convert UNIX epoch seconds. The proper conversion must first produce a Timestamp.\n\nSpark documentation:\n[https://spark.apache.org/docs/latest/sql-ref-datetime-pattern.html](https://spark.apache.org/docs/latest/sql-ref-datetime-pattern.html)\n\nKey takeaway for the exam\n\nWhen working with UNIX epoch timestamps in Spark:\n\n- \nConvert the integer to Timestamp\n\n- \nApply date/time extraction functions like `month()`, `year()`, or `dayofyear()`\n\nTypical pattern:\n\n```\ndf.withColumn(\"timestamp\", col(\"epoch\").cast(\"timestamp\"))\n  .withColumn(\"month\", month(\"timestamp\"))\n```\n\nUnderstanding this conversion pattern is a frequently tested concept in the Databricks Certified Associate Developer for Apache Spark exam.",
+ "source_option_explanations": [
+  "A.\n`storesDF.withColumn(\"month\", getMonth(col(\"openDate\")))`\n\nIncorrect because `getMonth()` is not a valid Spark SQL function.",
+  "Correct Answer: B\n\n```\n(storesDF.withColumn(\"openTimestamp\", col(\"openDate\").cast(\"Timestamp\"))\n .withColumn(\"month\", month(col(\"openTimestamp\"))))\n```\n\nWhy this option is correct\n\nThe column openDate stores a UNIX epoch timestamp as an integer (seconds since Jan 1, 1970). Spark date functions such as `month()` require the input column to be of type Timestamp or Date, not an integer.\n\nTherefore, the correct approach is:\n\n- \nConvert the UNIX epoch integer into a Timestamp.\n\n- \nExtract the month using the `month()` function.\n\nThe correct transformation:\n\n```\nstoresDF.withColumn(\"openTimestamp\", col(\"openDate\").cast(\"timestamp\")) \\\n        .withColumn(\"month\", month(col(\"openTimestamp\")))\n```\n\nExplanation:\n\n• `cast(\"timestamp\")` converts the epoch seconds to a timestamp value.\n• `month()` extracts the numeric month (1–12) from that timestamp.",
+  "C.\n`storesDF.withColumn(\"month\", month(col(\"openDate\")))`\n\nIncorrect because `month()` expects a Date or Timestamp column, not an integer epoch value.",
+  "D.\n`storesDF.withColumn(\"month\", substr(col(\"openDate\"), 4, 2))`\n\nIncorrect because `openDate` is a numeric epoch timestamp, not a formatted date string. String substring extraction would produce meaningless values.",
+  "E.\n\n```\n(storesDF.withColumn(\"openDateFormat\", col(\"openDate\").cast(\"Date\"))\n .withColumn(\"month\", month(col(\"openDateFormat\"))))\n```\n\nIncorrect because casting an epoch integer directly to Date does not correctly convert UNIX epoch seconds. The proper conversion must first produce a Timestamp."
+ ],
+ "references": [
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.functions.month.html",
+  "https://spark.apache.org/docs/latest/sql-ref-datetime-pattern.html"
+ ],
+ "images": [],
+ "revision": null,
+ "validation": "設問・全選択肢を静的確認。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "開発者は、DataFrame storesDFの`openDate`列から月の数値を取り出し、新しいmonth列を含むDataFrameを作成したいと考えています。\n\nopenDate列は、UNIXエポックタイムスタンプ、つまり1970年1月1日からの経過秒数を表す整数として格納されている点に注意してください。\n\nstoresDFのサンプルを次に示します。\n\nstoreId | openDate\n0 | 1100746394\n1 | 1474410343\n2 | 1116610009\n3 | 1180035265\n4 | 1408024997\n... | ...\n\nopenDateから求めたmonth列を含むDataFrameを正しく作成するコードはどれですか？",
+  "options": [
+   "storesDF.withColumn(\"month\", getMonth(col(\"openDate\")))",
+   "(storesDF.withColumn(\"openTimestamp\", col(\"openDate\").cast(\"Timestamp\"))\n.withColumn(\"month\", month(col(\"openTimestamp\"))))",
+   "storesDF.withColumn(\"month\", month(col(\"openDate\")))",
+   "storesDF.withColumn(\"month\", substr(col(\"openDate\"), 4, 2))",
+   "(storesDF.withColumn(\"openDateFormat\", col(\"openDate\").cast(\"Date\"))\n.withColumn(\"month\", month(col(\"openDateFormat\"))))"
+  ],
+  "explanation": "epoch秒をTimestampへ変換してからmonth関数を使います。秒数の数字の並びは年月日の文字列ではないため、部分文字列で月は取り出せません。",
+  "reasons": [
+   "正しい関数名はmonthで、入力も時刻へ変換する必要があります。",
+   "経過秒を時刻として解釈してから月を取得します。",
+   "整数をそのまま渡しても、意図したepoch秒の変換になりません。",
+   "epoch秒の桁位置に月が入っているわけではありません。",
+   "整数からDateへの直接castではなく、Timestampへの変換を挟みます。"
+  ]
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\noutput format",
+ "stem_ja": "「output format」の意味として最も適切なものを選んでください。",
+ "options": [
+  "回答の書式や構造",
+  "メタデータ・データの意味や属性情報",
+  "スキーマ・データや出力の構造定義",
+  "構造・構造化された"
+ ],
+ "options_ja": [
+  "回答の書式や構造",
+  "メタデータ・データの意味や属性情報",
+  "スキーマ・データや出力の構造定義",
+  "構造・構造化された"
+ ],
+ "explanation_ja": "output format ＝ 回答の書式や構造。\nschemaは構造仕様、metadataは意味・属性情報、contentは実際の内容。",
+ "distractors_ja": [
+  "正解。output format は「回答の書式や構造」です。",
+  "これは metadata の意味です。output format は「回答の書式や構造」です。",
+  "これは schema の意味です。output format は「回答の書式や構造」です。",
+  "これは structure の意味です。output format は「回答の書式や構造」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

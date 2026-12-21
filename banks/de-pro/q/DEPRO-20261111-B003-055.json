@@ -1,0 +1,34 @@
+{
+ "stem": "A Databricks SQL dashboard monitors the number of rows in several Delta tables using queries such as:\n\n```\nSELECT COUNT(*)\nFROM catalog.schema.table_name;\n```\n\nAssume the query is executed against the current table snapshot rather than served from a dashboard-level cache. How can Databricks calculate this unfiltered row count?",
+ "options": [
+  "A. It reads every row from all active data files.",
+  "B. It continues returning a cached result until someone manually runs `REFRESH`.",
+  "C. It uses row-count statistics recorded for active files in the Delta transaction log.",
+  "D. It opens every Parquet file and reads the row count from its footer."
+ ],
+ "stem_ja": "Databricks SQLダッシュボードが、次のようなクエリで複数のDeltaテーブルの行数を監視します。\n\n```\nSELECT COUNT(*)\nFROM catalog.schema.table_name;\n```\n\nダッシュボード単位のキャッシュから返すのではなく、現在のテーブルスナップショットに対してクエリを実行するとします。Databricksは、フィルターのないこの行数をどのように計算できますか。",
+ "options_ja": [
+  "有効な全データファイルからすべての行を読む。",
+  "誰かが手動でREFRESHするまで、キャッシュ済み結果を返し続ける。",
+  "Deltaトランザクションログに記録された、有効ファイルの行数統計を使う。",
+  "すべてのParquetファイルを開き、フッターから行数を読む。"
+ ],
+ "explanation_ja": "フィルターのないCOUNT(*)は、有効なファイルの行数メタデータを使う最適化が可能です。Deltaログの現在のスナップショットに対応した統計を利用するので、通常は全行や全ファイルのフッターを読む必要がありません。これはダッシュボードの古いキャッシュを返すこととは別です。「Deltaの全件COUNTは、データ本体ではなくメタデータから計算できる」と整理します。",
+ "distractors_ja": [
+  "全行の走査を必ず行うわけではありません。使える行数統計があればメタデータだけで計算できます。",
+  "現在のスナップショットに対して実行するという設問の前提に反しています。",
+  "現行スナップショットで有効なファイルの行数統計を使い、全件COUNTを最適化できます。",
+  "Deltaログ側の行数メタデータを使えるため、すべてのParquetフッターを開く必要はありません。"
+ ],
+ "source_url": "https://delta.io/blog/2023-04-19-faster-aggregations-metadata/",
+ "references": [
+  "https://delta.io/blog/2023-04-19-faster-aggregations-metadata/",
+  "https://github.com/delta-io/delta/blob/master/PROTOCOL.md",
+  "https://docs.databricks.com/aws/en/delta",
+  "https://docs.databricks.com/aws/en/sql/user/queries/query-caching",
+  "https://docs.databricks.com/aws/en/dashboards/caching?utm_source=chatgpt.com",
+  "https://docs.databricks.com/aws/en/dashboards/caching"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

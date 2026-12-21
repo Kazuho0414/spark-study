@@ -1,0 +1,33 @@
+{
+ "stem": "A developer is troubleshooting incorrect notebook results and discovers that their Databricks Git folder is checked out to an outdated personal branch. The required remote branch, `dev-2.3.9`, does not appear in the branch selector.\n\nWhat should the developer do to access and review the notebook version from `dev-2.3.9`?",
+ "options": [
+  "A. Create a pull request and use the Databricks REST API to replace the current branch with `dev-2.3.9`.",
+  "B. Pull changes from the remote Git repository and then select the `dev-2.3.9` branch.",
+  "C. Check out `dev-2.3.9` and allow Databricks to resolve conflicts with the current branch automatically.",
+  "D. Merge the personal branch into `dev-2.3.9` and create a pull request to synchronize the repository."
+ ],
+ "stem_ja": "開発者がノートブックの誤った結果を調べ、Databricks Gitフォルダーが古い個人ブランチをチェックアウトしていることに気付きました。必要なリモートブランチdev-2.3.9はブランチ選択欄にありません。\n\ndev-2.3.9のノートブックへアクセスして内容を確認するには、何をすべきですか。",
+ "options_ja": [
+  "プルリクエストを作り、Databricks REST APIで現在ブランチをdev-2.3.9へ置き換える。",
+  "リモートGitリポジトリーからpullし、その後dev-2.3.9ブランチを選ぶ。",
+  "dev-2.3.9をチェックアウトし、現在のブランチとの競合をDatabricksに自動解決させる。",
+  "個人ブランチをdev-2.3.9へmergeし、同期用のプルリクエストを作る。"
+ ],
+ "explanation_ja": "リモートの最新情報を取得して、まだローカルで認識していないブランチを選択できるようにします。Gitフォルダーでpullしてから対象ブランチへ切り替えるのが選択肢内の適切な流れです。単に内容をレビューしたいだけなので、個人変更のマージやプルリクエストは不要です。",
+ "distractors_ja": [
+  "レビュー用ブランチへ切り替えるだけなら、プルリクエストやAPIによる置換は不要です。",
+  "最新のリモート情報を取得した後、必要なブランチを選択する手順です。",
+  "まだ選択肢にないブランチをそのまま選べず、競合が常に自動解決される保証もありません。",
+  "個人変更を対象へ取り込む必要はありません。不要な変更を混ぜる手順です。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/repos/",
+ "references": [
+  "https://docs.databricks.com/aws/en/repos/",
+  "https://docs.databricks.com/aws/en/repos/git-operations-with-repos",
+  "https://docs.databricks.com/aws/en/repos/git-folders-concepts",
+  "https://docs.databricks.com/aws/en/repos/errors-troubleshooting",
+  "https://docs.databricks.com/aws/en/dev-tools/ci-cd"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

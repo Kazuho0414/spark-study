@@ -1,0 +1,35 @@
+{
+ "stem": "A data engineering team operates a stateful Structured Streaming query that calculates the total number of sales and the average sale price for each item:\n\n```\n(\n    df.groupBy(\"item\")\n      .agg(\n          count(\"item\").alias(\"total_count\"),\n          mean(\"sale_price\").alias(\"avg_price\")\n      )\n      .writeStream\n      .format(\"delta\")\n      .outputMode(\"complete\")\n      .option(\"checkpointLocation\", \"/item_agg/__checkpoint\")\n      .start(\"/item_agg\")\n)\n```\n\nThe team modifies the query by adding another aggregate that counts promotion-code usage for each item. The Delta target is configured to accept the additional output column, but the engineer plans to reuse the existing output and checkpoint locations.\n\nWhat additional action is required before deploying the modified query?",
+ "options": [
+  "A. Assign a new checkpoint location to the modified streaming query.",
+  "B. Increase the shuffle partition count to accommodate the additional aggregate.",
+  "C. Execute `REFRESH TABLE delta.'/item_agg'` to refresh the target metadata.",
+  "D. Register the Delta data at `/item_agg` in the metastore.",
+  "E. Disable the `mergeSchema` option on the streaming writer."
+ ],
+ "stem_ja": "データエンジニアリングチームが、商品ごとの売上件数と平均販売価格を計算する、状態を持つ構造化ストリーミングクエリを運用しています。\n\n```\n(\n    df.groupBy(\"item\")\n      .agg(\n          count(\"item\").alias(\"total_count\"),\n          mean(\"sale_price\").alias(\"avg_price\")\n      )\n      .writeStream\n      .format(\"delta\")\n      .outputMode(\"complete\")\n      .option(\"checkpointLocation\", \"/item_agg/__checkpoint\")\n      .start(\"/item_agg\")\n)\n```\n\nチームは、商品ごとにプロモーションコードの利用回数を数える集計を追加しました。Delta出力先は追加の出力列を受け入れるよう設定済みですが、エンジニアは既存の出力先とチェックポイントの場所を再利用する予定です。\n\n変更したクエリをデプロイする前に、さらに必要な操作はどれですか。",
+ "options_ja": [
+  "変更したストリーミングクエリに、新しいチェックポイントの場所を指定する。",
+  "追加集計に対応するため、シャッフルパーティション数を増やす。",
+  "REFRESH TABLE delta.'/item_agg'を実行し、出力先のメタデータを更新する。",
+  "/item_aggのDeltaデータをメタストアへ登録する。",
+  "ストリーミングライターのmergeSchemaオプションを無効にする。"
+ ],
+ "explanation_ja": "新しい集計項目を増やすと、チェックポイントに保持した集計状態の構造が変わります。出力テーブルの列追加を許可していても、古い状態をそのまま復元できるとは限りません。新しいチェックポイントで開始し、過去分の再計算が必要かを確認します。出力スキーマと状態スキーマは別です。",
+ "distractors_ja": [
+  "集計状態のスキーマ変更に対応するため、別のチェックポイントを使います。",
+  "並列度を変えても、保存済みの集計状態の不一致は解消しません。",
+  "メタデータの更新では、ストリーミングの保存状態を変換できません。",
+  "メタストアへの登録と、チェックポイントからの状態復元は別の問題です。",
+  "追加出力列を受け入れる設定を外しても、状態の互換性は回復しません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/structured-streaming/checkpoints",
+ "references": [
+  "https://docs.databricks.com/aws/en/structured-streaming/checkpoints",
+  "https://docs.databricks.com/aws/en/structured-streaming/stateful-streaming",
+  "https://docs.databricks.com/aws/en/structured-streaming/delta-lake",
+  "https://www.databricks.com/sites/default/files/2026-07/databricks-certified-data-engineer-professional-exam"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

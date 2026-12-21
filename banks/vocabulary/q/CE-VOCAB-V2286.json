@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nretrievalrelevance",
+ "stem_ja": "「retrievalrelevance」の意味として最も適切なものを選んでください。",
+ "options": [
+  "取得した根拠が質問に答えるのに十分かの評価",
+  "検索で取得した内容が質問に関連するかの評価",
+  "回答が取得した根拠に裏付けられているかの評価",
+  "検索で取得した情報を加えて補強した"
+ ],
+ "options_ja": [
+  "取得した根拠が質問に答えるのに十分かの評価",
+  "検索で取得した内容が質問に関連するかの評価",
+  "回答が取得した根拠に裏付けられているかの評価",
+  "検索で取得した情報を加えて補強した"
+ ],
+ "explanation_ja": "retrievalrelevance ＝ 検索で取得した内容が質問に関連するかの評価。",
+ "distractors_ja": [
+  "これは retrievalsufficiency の意味です。retrievalrelevance は「検索で取得した内容が質問に関連するかの評価」です。",
+  "正解。retrievalrelevance は「検索で取得した内容が質問に関連するかの評価」です。",
+  "これは retrievalgroundedness の意味です。retrievalrelevance は「検索で取得した内容が質問に関連するかの評価」です。",
+  "これは retrieval-augmented の意味です。retrievalrelevance は「検索で取得した内容が質問に関連するかの評価」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

@@ -1,0 +1,33 @@
+{
+ "stem": "A governance policy requires every table containing personally identifiable information to include:\n\n- \nComments on PII columns\n\n- \nA descriptive table comment\n\n- \nA custom `contains_pii = true` table property\n\nAn engineer creates the following table:\n\n```\nCREATE TABLE dev.pii_test (\n    id   INT,\n    name STRING COMMENT 'PII'\n)\nCOMMENT 'Contains PII'\nTBLPROPERTIES ('contains_pii' = true);\n```\n\nWhich command provides a single, human-readable metadata report that can be used to verify all three requirements?",
+ "options": [
+  "A. `DESCRIBE EXTENDED dev.pii_test`",
+  "B. `DESCRIBE DETAIL dev.pii_test`",
+  "C. `SHOW TBLPROPERTIES dev.pii_test`",
+  "D. `DESCRIBE HISTORY dev.pii_test`"
+ ],
+ "stem_ja": "ガバナンスポリシーでは、PIIを含む全テーブルに次を要求します。\n\n- PII列のコメント\n- 内容を説明するテーブルコメント\n- カスタムのcontains_pii = trueテーブルプロパティ\n\nエンジニアは次のテーブルを作成します。\n\n```\nCREATE TABLE dev.pii_test (\n    id   INT,\n    name STRING COMMENT 'PII'\n)\nCOMMENT 'Contains PII'\nTBLPROPERTIES ('contains_pii' = true);\n```\n\n3要件をまとめて確認できる、人が読みやすいメタデータレポートを1つ返すコマンドはどれですか。",
+ "options_ja": [
+  "`DESCRIBE EXTENDED dev.pii_test`",
+  "`DESCRIBE DETAIL dev.pii_test`",
+  "`SHOW TBLPROPERTIES dev.pii_test`",
+  "`DESCRIBE HISTORY dev.pii_test`"
+ ],
+ "explanation_ja": "DESCRIBE EXTENDEDは列名・型・列コメントに加え、テーブルの詳細情報としてコメントやプロパティも表示します。SHOW TBLPROPERTIESだけでは列コメントまで確認できません。「列とテーブルの両方の説明を一度に見る」ならEXTENDEDを選びます。",
+ "distractors_ja": [
+  "列コメントと、テーブルコメント・プロパティを合わせて確認できます。",
+  "ファイル数や場所などのDelta詳細に強い一方、各列コメントまで含む単一レポートではありません。",
+  "テーブルプロパティだけでは列コメントとテーブルコメントをすべて確認できません。",
+  "コミット履歴の表示であり、必要な列・テーブルの全メタデータ確認ではありません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-aux-describe-table",
+ "references": [
+  "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-aux-describe-table",
+  "https://docs.databricks.com/aws/en/tables/operations/table-details",
+  "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-aux-show-tblproperties",
+  "https://docs.databricks.com/aws/en/sql/language-manual/delta-describe-history",
+  "https://www.databricks.com/sites/default/files/2026-07/databricks-certified-data-engineer-professional-exam-guide"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

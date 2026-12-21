@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\ndespite",
+ "stem_ja": "「despite」の意味として最も適切なものを選んでください。",
+ "options": [
+  "代わりに",
+  "したがって",
+  "〜の間に",
+  "〜にもかかわらず"
+ ],
+ "options_ja": [
+  "代わりに",
+  "したがって",
+  "〜の間に",
+  "〜にもかかわらず"
+ ],
+ "explanation_ja": "despite ＝ 〜にもかかわらず。\n条件・譲歩・例外・可能性と必須性の違いを確認する。",
+ "distractors_ja": [
+  "これは instead の意味です。despite は「〜にもかかわらず」です。",
+  "これは therefore の意味です。despite は「〜にもかかわらず」です。",
+  "これは during の意味です。despite は「〜にもかかわらず」です。",
+  "正解。despite は「〜にもかかわらず」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

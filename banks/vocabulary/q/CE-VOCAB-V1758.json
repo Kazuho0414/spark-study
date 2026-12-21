@@ -1,0 +1,26 @@
+{
+ "stem": "この語彙は何か？\nrecency-based",
+ "stem_ja": "「recency-based」の意味として最も適切なものを選んでください。",
+ "options": [
+  "基準となるレート",
+  "文字数を基準にした",
+  "精密な・厳密な・適合率",
+  "新しさ・直近かどうかを基準にした"
+ ],
+ "options_ja": [
+  "基準となるレート",
+  "文字数を基準にした",
+  "精密な・厳密な・適合率",
+  "新しさ・直近かどうかを基準にした"
+ ],
+ "explanation_ja": "recency-based ＝ 新しさ・直近かどうかを基準にした。",
+ "distractors_ja": [
+  "これは reference-rate の意味です。recency-based は「新しさ・直近かどうかを基準にした」です。",
+  "これは character-based の意味です。recency-based は「新しさ・直近かどうかを基準にした」です。",
+  "これは precise の意味です。recency-based は「新しさ・直近かどうかを基準にした」です。",
+  "正解。recency-based は「新しさ・直近かどうかを基準にした」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "retired": true
+}

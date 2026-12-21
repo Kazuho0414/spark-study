@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nextract",
+ "stem_ja": "「extract」の意味として最も適切なものを選んでください。",
+ "options": [
+  "要約する・要約",
+  "抽出する・抽出",
+  "統合する・情報をまとめて結論を作る",
+  "生成する・生成処理"
+ ],
+ "options_ja": [
+  "要約する・要約",
+  "抽出する・抽出",
+  "統合する・情報をまとめて結論を作る",
+  "生成する・生成処理"
+ ],
+ "explanation_ja": "extract ＝ 抽出する・抽出。\nderive/inferは導く、extractは取り出す、generateは作る。",
+ "distractors_ja": [
+  "これは summarize の意味です。extract は「抽出する・抽出」です。",
+  "正解。extract は「抽出する・抽出」です。",
+  "これは synthesize の意味です。extract は「抽出する・抽出」です。",
+  "これは generate の意味です。extract は「抽出する・抽出」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

@@ -1,0 +1,33 @@
+{
+ "stem": "A Databricks SQL view dynamically masks customer email addresses according to the querying user’s group membership:\n\n```\nCREATE VIEW email_ltv AS\nSELECT\n    CASE\n        WHEN is_member('marketing') THEN email\n        ELSE 'REDACTED'\n    END AS email,\n    ltv\nFROM user_ltv;\n```\n\nThe source table contains these columns:\n\n```\nemail STRING, age INT, ltv INT\n```\n\nWhat will be returned when an analyst who is not a member of the `marketing` group executes this query?\n\n```\nSELECT * FROM email_ltv;\n```",
+ "options": [
+  "A. Three columns are returned, including a column named `REDACTED` whose values are `NULL`.",
+  "B. The `email` and `ltv` columns are returned, with `NULL` in every `email` value.",
+  "C. The `email` and `ltv` columns are returned with their original source values.",
+  "D. The `email` and `ltv` columns are returned, with the literal string `REDACTED` in the `email` column for every row."
+ ],
+ "stem_ja": "Databricks SQLビューが、クエリするユーザーのグループ所属に応じて顧客メールアドレスを動的にマスクします。\n\n```\nCREATE VIEW email_ltv AS\nSELECT\n    CASE\n        WHEN is_member('marketing') THEN email\n        ELSE 'REDACTED'\n    END AS email,\n    ltv\nFROM user_ltv;\n```\n\nソーステーブルには次の列があります。\n\n```\nemail STRING, age INT, ltv INT\n```\n\nmarketingグループに所属しないアナリストが次を実行すると、何が返りますか。\n\n```\nSELECT * FROM email_ltv;\n```",
+ "options_ja": [
+  "3列が返り、REDACTEDという列の値がNULLになる。",
+  "emailとltvが返り、すべてのemailがNULLになる。",
+  "emailとltvが元のソース値で返る。",
+  "emailとltvが返り、全行のemail列に文字列REDACTEDが入る。"
+ ],
+ "explanation_ja": "非メンバーではCASEのELSEが選ばれ、文字列REDACTEDが返ります。AS emailは列名なので、REDACTEDという新しい列になるわけではありません。SELECTにあるのはemailの式とltvだけであり、ソースにあるageはビューへ出ません。",
+ "distractors_ja": [
+  "REDACTEDは値です。列名はemailであり、SELECTされた列も2つだけです。",
+  "ELSEはNULLではなく、引用符付きの文字列REDACTEDを返します。",
+  "非メンバーはELSEへ進むため、元のメールアドレスは返りません。",
+  "列名emailを保ち、値だけをREDACTEDへ置き換える動作を正しく説明しています。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/views/dynamic",
+ "references": [
+  "https://docs.databricks.com/aws/en/views/dynamic",
+  "https://docs.databricks.com/aws/en/sql/language-manual/functions/is_member",
+  "https://docs.databricks.com/aws/en/sql/language-manual/functions/is_account_group_member",
+  "https://docs.databricks.com/aws/en/data-governance/unity-catalog/abac/abac-vs-rls-cm",
+  "https://www.databricks.com/sites/default/files/2026-07/databricks-certified-data-engineer-professional-exam-gui"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

@@ -1,0 +1,51 @@
+{
+ "stem": "Which of the following code snippets fails to return a new DataFrame representing the result of an inner join between storesDF and employeesDF using the columns storeId and employeeId?",
+ "options": [
+  "A.\nstoresDF.join(employeesDF, [col(\"storeId\"), col(\"employeeId\")])",
+  "B.\nstoresDF.join(employeesDF, [storesDF.storeId == employeesDF.storeId, storesDF.employeeId == employeesDF.employeeId])",
+  "C.\nstoresDF.join(employeesDF, [\"storeId\", \"employeeId\"])",
+  "D.\nstoresDF.alias(\"s\").join(employeesDF.alias(\"e\"), [col(\"s.storeId\") == col(\"e.storeId\"), col(\"s.employeeId\") == col(\"e.employeeId\")])",
+  "E.\nstoresDF.join(employeesDF, [\"storeId\", \"employeeId\"], \"inner\")"
+ ],
+ "explanation_ja": "条件にColumnを使う場合はboolean等値式が必要。曖昧な同名列参照も避ける。",
+ "distractors_ja": [
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.join.html",
+ "source_explanation": "Correct Answer: A\n\nWhy this option is correct\n\n`storesDF.join(employeesDF, [col(\"storeId\"), col(\"employeeId\")])`\n\nThis snippet fails because the `join()` API expects either:\n\n- \nColumn equality expressions (boolean conditions), or\n\n- \nA list of column names as strings when the columns exist in both DataFrames.\n\nIn option A, the list contains Column objects (`col(\"storeId\")`) instead of equality expressions, which Spark cannot interpret as join conditions. Spark requires expressions such as:\n\n```\nstoresDF.storeId == employeesDF.storeId\n```\n\nor simply the column names:\n\n```\n[\"storeId\", \"employeeId\"]\n```\n\nSince `col(\"storeId\")` and `col(\"employeeId\")` alone are not boolean expressions, the join condition is invalid and the code fails.\n\nDocumentation reference:\n[https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.join.html](https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.join.html)\n\nFoundational concept\n\nSpark DataFrame joins accept the `on` parameter in two main forms:\n\n1. List of column names (for natural equality joins)\n\n```\ndf1.join(df2, [\"col1\", \"col2\"])\n```\n\nSpark automatically performs:\n\n```\ndf1.col1 = df2.col1 AND df1.col2 = df2.col2\n```\n\n2. Boolean join expressions\n\n```\ndf1.join(df2, (df1.col1 == df2.col1) & (df1.col2 == df2.col2))\n```\n\nor\n\n```\n[df1.col1 == df2.col1, df1.col2 == df2.col2]\n```\n\nWhat cannot be used are plain column references without equality comparisons.\n\nWhy the other options are valid\n\nB.\n\n`storesDF.join(employeesDF, [storesDF.storeId == employeesDF.storeId, storesDF.employeeId == employeesDF.employeeId])`\n\nThis works because the list contains boolean equality expressions, which Spark treats as join conditions.\n\nC.\n\n`storesDF.join(employeesDF, [\"storeId\", \"employeeId\"])`\n\nThis is the most concise syntax when the join keys share the same name in both DataFrames. Spark automatically performs equality joins on those columns.\n\nD.\n\n`storesDF.alias(\"s\").join(employeesDF.alias(\"e\"), [col(\"s.storeId\") == col(\"e.storeId\"), col(\"s.employeeId\") == col(\"e.employeeId\")])`\n\nThis works correctly because:\n\n- \nDataFrames are aliased\n\n- \nJoin conditions are explicit equality expressions\n\nAliases are commonly used to avoid column ambiguity.\n\nE.\n\n`storesDF.join(employeesDF, [\"storeId\", \"employeeId\"], \"inner\")`\n\nThis is valid and explicitly specifies the inner join type. Since the default join type is already `inner`, this produces the expected result.\n\nKey takeaway for the exam\n\nSpark joins require the join condition to be either:\n\n- \nColumn name strings (for equality joins on same-named columns), or\n\n- \nBoolean equality expressions\n\nPlain column references like:\n\n```\n[col(\"storeId\"), col(\"employeeId\")]\n```\n\nare not valid join conditions and will cause the join to fail.",
+ "source_option_explanations": [
+  "Correct Answer: A\n\nWhy this option is correct\n\n`storesDF.join(employeesDF, [col(\"storeId\"), col(\"employeeId\")])`\n\nThis snippet fails because the `join()` API expects either:\n\n- \nColumn equality expressions (boolean conditions), or\n\n- \nA list of column names as strings when the columns exist in both DataFrames.\n\nIn option A, the list contains Column objects (`col(\"storeId\")`) instead of equality expressions, which Spark cannot interpret as join conditions. Spark requires expressions such as:\n\n```\nstoresDF.storeId == employeesDF.storeId\n```\n\nor simply the column names:\n\n```\n[\"storeId\", \"employeeId\"]\n```\n\nSince `col(\"storeId\")` and `col(\"employeeId\")` alone are not boolean expressions, the join condition is invalid and the code fails.",
+  "B.\n\n`storesDF.join(employeesDF, [storesDF.storeId == employeesDF.storeId, storesDF.employeeId == employeesDF.employeeId])`\n\nThis works because the list contains boolean equality expressions, which Spark treats as join conditions.",
+  "C.\n\n`storesDF.join(employeesDF, [\"storeId\", \"employeeId\"])`\n\nThis is the most concise syntax when the join keys share the same name in both DataFrames. Spark automatically performs equality joins on those columns.",
+  "D.\n\n`storesDF.alias(\"s\").join(employeesDF.alias(\"e\"), [col(\"s.storeId\") == col(\"e.storeId\"), col(\"s.employeeId\") == col(\"e.employeeId\")])`\n\nThis works correctly because:\n\n- \nDataFrames are aliased\n\n- \nJoin conditions are explicit equality expressions\n\nAliases are commonly used to avoid column ambiguity.",
+  "E.\n\n`storesDF.join(employeesDF, [\"storeId\", \"employeeId\"], \"inner\")`\n\nThis is valid and explicitly specifies the inner join type. Since the default join type is already `inner`, this produces the expected result."
+ ],
+ "references": [
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.join.html"
+ ],
+ "images": [],
+ "revision": null,
+ "validation": "設問・全選択肢を静的確認。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "storeId列とemployeeId列を使ったstoresDFとemployeesDFの内部結合の結果を、新しいDataFrameとして返すことができないコードはどれですか？",
+  "options": [
+   "storesDF.join(employeesDF, [col(\"storeId\"), col(\"employeeId\")])",
+   "storesDF.join(employeesDF, [storesDF.storeId == employeesDF.storeId, storesDF.employeeId == employeesDF.employeeId])",
+   "storesDF.join(employeesDF, [\"storeId\", \"employeeId\"])",
+   "storesDF.alias(\"s\").join(employeesDF.alias(\"e\"), [col(\"s.storeId\") == col(\"e.storeId\"), col(\"s.employeeId\") == col(\"e.employeeId\")])",
+   "storesDF.join(employeesDF, [\"storeId\", \"employeeId\"], \"inner\")"
+  ],
+  "explanation": "列名の文字列リストなら共通キーの結合になります。一方、Column式を渡す場合は、左右の列を比較する真偽値の条件式が必要です。",
+  "reasons": [
+   "列参照だけで比較条件になっておらず、同名列も曖昧になります。",
+   "両方のキーを比較する有効な結合条件です。",
+   "同名の2列を共通キーにする有効な指定です。",
+   "別名で左右を区別した有効な条件です。",
+   "既定でもinnerですが、明示しても有効です。"
+  ]
+ }
+}

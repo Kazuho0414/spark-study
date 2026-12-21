@@ -1,0 +1,32 @@
+{
+ "stem": "A data engineering team grants the `SELECT` privilege on the `sales` catalog to `analyst_group`. The team wants this privilege to cover every current and future table and view contained in the catalog.\n\nAssuming the group also has the required usage privileges, how does Unity Catalog privilege inheritance behave?",
+ "options": [
+  "A. Catalog-level privileges do not cascade, so `SELECT` must be granted separately on every schema, table, and view.",
+  "B. A `SELECT` grant on the catalog is inherited by all current and future tables and views in every schema within that catalog.",
+  "C. A catalog-level `SELECT` grant applies only to objects that exist when the privilege is granted.",
+  "D. Schema-level privileges override inherited catalog privileges and prevent access unless the catalog-level privilege is granted again."
+ ],
+ "stem_ja": "データエンジニアリングチームは、salesカタログのSELECTをanalyst_groupへ付与します。カタログ内の現在・将来のすべてのテーブルとビューを対象にしたいと考えています。\n\n必要な利用権限も持っている場合、Unity Catalogの権限継承はどう働きますか。",
+ "options_ja": [
+  "カタログ権限は下位へ伝わらず、各スキーマ・テーブル・ビューへSELECTを別途付与する必要がある。",
+  "カタログのSELECTは、配下の全スキーマにある現在・将来の全テーブル・ビューへ継承される。",
+  "カタログのSELECTは、付与した時点で存在するオブジェクトだけへ適用される。",
+  "スキーマ権限が継承したカタログ権限を上書きし、カタログ権限を再付与しなければ読めない。"
+ ],
+ "explanation_ja": "Unity Catalogではカタログ・スキーマの適用可能権限が下位の現在・将来のオブジェクトへ継承されます。したがってカタログのSELECTで対象全体をカバーできます。ただし実際のアクセスにはUSE CATALOGやUSE SCHEMAも必要です。設問ではそれらを持つと明記されています。",
+ "distractors_ja": [
+  "カタログから下位への適用可能権限の継承があるため、個別付与が必須という説明は誤りです。",
+  "現在の対象だけでなく将来作成するテーブル・ビューにも、カタログのSELECTが継承されます。",
+  "既存だけへの一時的な展開ではなく、後から作成した対象にも権限が及びます。",
+  "子の権限設定が親からの許可を自動的に打ち消すという継承モデルではありません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/data-governance/unity-catalog/access-control/privileges-reference",
+ "references": [
+  "https://docs.databricks.com/aws/en/data-governance/unity-catalog/access-control/privileges-reference",
+  "https://docs.databricks.com/aws/en/data-governance/unity-catalog/securable-objects",
+  "https://docs.databricks.com/aws/en/data-governance/unity-catalog/setup-uc",
+  "https://docs.databricks.com/aws/en/data-governance/unity-catalog/best-practices"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

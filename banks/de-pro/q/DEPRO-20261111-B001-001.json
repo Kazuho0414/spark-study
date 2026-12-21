@@ -1,0 +1,35 @@
+{
+ "stem": "User A, a data engineer, uses the Databricks REST API and a personal access token to create several production Lakeflow Jobs. User B, a DevOps engineer, configures an external orchestrator to trigger those jobs through REST API requests authenticated with User B’s personal access token.\n\nLater, workspace administrator User C assumes the IS OWNER permission for each job through the Jobs & Pipelines UI. The external orchestrator continues triggering runs with User B’s existing credentials.\n\nA monitoring application retrieves job-run metadata through the REST API. What value will the run object’s `creator_user_name` field contain?",
+ "options": [
+  "A. After ownership transfers to User C, the field contains User C’s email address; before the transfer, it contains User A’s email address.",
+  "B. The field contains User B’s email address for every run described because User B’s credentials initiate each run.",
+  "C. The field always contains User A’s email address because User A continues to own the notebooks used by the jobs.",
+  "D. After ownership transfers to User C, the field contains User C’s email address; before the transfer, it contains User B’s email address.",
+  "E. The field contains User C’s email address only when User C triggers the job manually; otherwise, it contains User B’s email address."
+ ],
+ "stem_ja": "データエンジニアのユーザーAが、Databricks REST APIと個人用アクセストークンを使用して、本番用のLakeflow Jobsを複数作成します。DevOpsエンジニアのユーザーBは、B自身の個人用アクセストークンで認証したREST APIリクエストによって、これらのジョブを起動する外部オーケストレーターを設定します。\n\nその後、ワークスペース管理者のユーザーCが、Jobs & PipelinesのUIから各ジョブのIS OWNER権限を引き継ぎます。外部オーケストレーターは、引き続きユーザーBの既存の認証情報で実行を起動します。\n\n監視アプリケーションがREST APIを通じてジョブ実行のメタデータを取得します。実行オブジェクトの`creator_user_name`フィールドには、どの値が入りますか。",
+ "options_ja": [
+  "所有権がユーザーCに移る前はユーザーA、移った後はユーザーCのメールアドレスが入る。",
+  "Bの認証情報が各実行を開始するため、記述されたすべての実行でユーザーBのメールアドレスが入る。",
+  "ユーザーAが基になるノートブックを引き続き所有しているため、常にユーザーAのメールアドレスが入る。",
+  "所有権がユーザーCに移る前はユーザーB、移った後はユーザーCのメールアドレスが入る。",
+  "ユーザーCが手動でジョブを起動した場合だけユーザーC、それ以外はユーザーBのメールアドレスが入る。"
+ ],
+ "explanation_ja": "確認しているのはジョブ定義ではなく、個々の実行の情報です。この設問では各実行を作成するAPIリクエストをBが認証しているため、実行の作成者はBです。ジョブの所有者、実行を開始した人、実行権限を与えるRun asは別の概念として区別します。",
+ "distractors_ja": [
+  "所有権の移転と、APIで実行を作成したユーザーを混同しています。",
+  "Bのトークンで実行を開始し続けるという条件に対応します。",
+  "ノートブックの所有者から実行作成者を決めることはできません。",
+  "所有者をCへ変えても、Bが認証した実行の作成者は変わりません。",
+  "Cによる手動起動は設問の実行に含まれず、実際の条件を述べるBが適切です。"
+ ],
+ "source_url": "https://docs.databricks.com/api/workspace/jobs/getrun",
+ "references": [
+  "https://docs.databricks.com/api/workspace/jobs/getrun",
+  "https://docs.databricks.com/api/jobs/v2/run",
+  "https://docs.databricks.com/api/workspace/jobs/runnow",
+  "https://docs.databricks.com/aws/en/jobs/privileges"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

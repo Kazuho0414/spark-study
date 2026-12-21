@@ -1,0 +1,52 @@
+{
+ "stem": "A data scientist is analyzing a very large dataset that cannot fit into the memory of a single machine. Instead of using traditional single-machine programming approaches such as standard Python scripts, the scientist is considering Apache Spark to process the data.\n\nWhich two advantages does Apache Spark provide over a typical single-machine programming approach in this situation? (Choose two.)",
+ "options": [
+  "A. It removes the need to write code by automatically managing all data processing operations.",
+  "B. It provides built-in fault tolerance, enabling the system to recover automatically if a node fails during computation.",
+  "C. It processes data exclusively from disk storage, minimizing the reliance on memory.",
+  "D. It can distribute computation across a cluster of machines, allowing horizontal scalability.",
+  "E.It requires specialized hardware to operate and therefore cannot run on commodity hardware clusters."
+ ],
+ "explanation_ja": "分散処理による水平拡張と障害回復が利点。自動でコードが不要になるわけではない。",
+ "distractors_ja": [
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/rdd-programming-guide.html#resilient-distributed-datasets-rdds",
+ "source_explanation": "Correct Answers: B and D\n\nExplanation:\n\nThe scenario involves processing a very large dataset that cannot fit into the memory of a single machine. Apache Spark is designed for distributed data processing, which allows workloads to be executed across multiple machines in a cluster.\n\nTwo key advantages Spark provides in this situation are fault tolerance and distributed computation.\n\nB. It provides built-in fault tolerance, enabling the system to recover automatically if a node fails during computation.\n\nSpark provides fault tolerance through its lineage-based execution model. Spark tracks the sequence of transformations used to build datasets (RDD lineage). If a node fails and some partitions are lost, Spark can recompute only the missing partitions instead of restarting the entire job.\n\nThis mechanism allows long-running distributed computations to continue reliably even when individual nodes fail.\n\nDocumentation:\n[https://spark.apache.org/docs/latest/rdd-programming-guide.html#resilient-distributed-datasets-rdds](https://spark.apache.org/docs/latest/rdd-programming-guide.html#resilient-distributed-datasets-rdds)\n\nD. It can distribute computation across a cluster of machines, allowing horizontal scalability.\n\nSpark distributes data into partitions across multiple nodes in a cluster. Each node processes a portion of the dataset in parallel. This enables horizontal scalability, meaning performance improves as more machines are added.\n\nFor datasets larger than the memory of a single machine, distributed computation allows Spark to process terabytes or petabytes of data efficiently.\n\nDocumentation:\n[https://spark.apache.org/docs/latest/cluster-overview.html](https://spark.apache.org/docs/latest/cluster-overview.html)\n\nWhy the other options are not the best choice\n\nA. It removes the need to write code by automatically managing all data processing operations.\nSpark does not eliminate the need to write code. Developers must still implement transformations, queries, or machine learning pipelines using Spark APIs.\n\nC. It processes data exclusively from disk storage, minimizing the reliance on memory.\nSpark’s key performance advantage is actually the opposite: it performs in-memory computation whenever possible to accelerate processing.\n\nE. It requires specialized hardware to operate and therefore cannot run on commodity hardware clusters.\nSpark is specifically designed to run on commodity hardware clusters and does not require specialized hardware.",
+ "source_option_explanations": [
+  "A. It removes the need to write code by automatically managing all data processing operations.\nSpark does not eliminate the need to write code. Developers must still implement transformations, queries, or machine learning pipelines using Spark APIs.",
+  "B. It provides built-in fault tolerance, enabling the system to recover automatically if a node fails during computation.\n\nSpark provides fault tolerance through its lineage-based execution model. Spark tracks the sequence of transformations used to build datasets (RDD lineage). If a node fails and some partitions are lost, Spark can recompute only the missing partitions instead of restarting the entire job.\n\nThis mechanism allows long-running distributed computations to continue reliably even when individual nodes fail.",
+  "C. It processes data exclusively from disk storage, minimizing the reliance on memory.\nSpark’s key performance advantage is actually the opposite: it performs in-memory computation whenever possible to accelerate processing.",
+  "D. It can distribute computation across a cluster of machines, allowing horizontal scalability.\n\nSpark distributes data into partitions across multiple nodes in a cluster. Each node processes a portion of the dataset in parallel. This enables horizontal scalability, meaning performance improves as more machines are added.\n\nFor datasets larger than the memory of a single machine, distributed computation allows Spark to process terabytes or petabytes of data efficiently.",
+  "E. It requires specialized hardware to operate and therefore cannot run on commodity hardware clusters.\nSpark is specifically designed to run on commodity hardware clusters and does not require specialized hardware."
+ ],
+ "references": [
+  "https://spark.apache.org/docs/latest/rdd-programming-guide.html#resilient-distributed-datasets-rdds",
+  "https://spark.apache.org/docs/latest/cluster-overview.html"
+ ],
+ "images": [],
+ "revision": null,
+ "validation": "設問・全選択肢を静的確認。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "データサイエンティストが、1台のマシンのメモリに収まらない非常に大きなデータセットを分析しています。通常のPythonスクリプトなど、従来の単一マシン向けのプログラミング手法の代わりに、Apache Sparkの利用を検討しています。\n\nこの状況で、一般的な単一マシンのプログラミング手法に対し、Apache Sparkが提供する利点を2つ選んでください。",
+  "options": [
+   "全てのデータ処理操作を自動管理するため、コードを書く必要がなくなる。",
+   "耐障害性が組み込まれており、計算中にノードが故障しても自動で復旧できる。",
+   "ディスクストレージだけからデータを処理し、メモリへの依存を最小限にする。",
+   "計算を複数マシンのクラスターへ分散し、水平方向に拡張できる。",
+   "動作には特殊なハードウェアが必要で、一般的なハードウェアのクラスターでは実行できない。"
+  ],
+  "explanation": "大規模データへの対応力は「複数マシンへの分散」と「障害時の再計算」です。Sparkを使うだけでコードやデータ設計が不要になるわけではありません。",
+  "reasons": [
+   "処理内容を定義するコードや設定は引き続き必要です。",
+   "失われた計算結果を再計算するなどの回復機構があります。",
+   "Sparkはメモリもディスクも活用します。",
+   "1台の限界を超えて計算資源を増やせます。",
+   "汎用ハードウェアのクラスターでも動作します。"
+  ]
+ }
+}

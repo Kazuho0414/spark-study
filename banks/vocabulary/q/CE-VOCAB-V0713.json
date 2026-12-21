@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nlabel",
+ "stem_ja": "「label」の意味として最も適切なものを選んでください。",
+ "options": [
+  "層・処理レイヤー",
+  "ラベル・分類名",
+  "分類・カテゴリー",
+  "呼び出す・呼び出し"
+ ],
+ "options_ja": [
+  "層・処理レイヤー",
+  "ラベル・分類名",
+  "分類・カテゴリー",
+  "呼び出す・呼び出し"
+ ],
+ "explanation_ja": "label ＝ ラベル・分類名。",
+ "distractors_ja": [
+  "これは layer の意味です。label は「ラベル・分類名」です。",
+  "正解。label は「ラベル・分類名」です。",
+  "これは category の意味です。label は「ラベル・分類名」です。",
+  "これは call の意味です。label は「ラベル・分類名」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

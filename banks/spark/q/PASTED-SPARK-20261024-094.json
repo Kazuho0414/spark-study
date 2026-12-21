@@ -1,0 +1,46 @@
+{
+ "stem": "What risk should be considered when converting a large Pandas API on Spark DataFrame back into a Pandas DataFrame?",
+ "options": [
+  "A.\nThe conversion automatically distributes the dataset across worker nodes.",
+  "B.\nThe operation fails if the resulting Pandas DataFrame contains more than 1000 rows.",
+  "C.\nSome records may be lost during the conversion process.",
+  "D.\nAll data is collected into the driver’s memory, which may lead to a memory overflow if the dataset is large."
+ ],
+ "explanation_ja": "to_pandasは全データをdriverへ集めるため大きいデータではdriver OOMの危険がある。",
+ "distractors_ja": [
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/api/python/user_guide/pandas_on_spark/best_practices.html",
+ "source_explanation": "Correct answer: D\n\nWhy this option is correct\n\nWhen converting a Pandas API on Spark DataFrame (or a PySpark DataFrame) to a Pandas DataFrame, Spark must collect all the distributed data from the cluster to the driver node.\n\nThis happens because Pandas operates only on a single machine, unlike Spark which processes data in a distributed manner across executors.\n\nTypical conversion example:\n\n```\npdf = spark_df.toPandas()\n```\n\nor with Pandas API on Spark:\n\n```\npdf = psdf.to_pandas()\n```\n\nDuring this conversion:\n\n- \nAll partitions from worker nodes are gathered to the driver\n\n- \nThe entire dataset must fit into the driver’s memory\n\nIf the dataset is large, this can cause:\n\n- \nOut-of-memory errors\n\n- \nDriver crashes\n\n- \nSignificant performance issues\n\nTherefore, converting large distributed datasets to Pandas is risky unless the dataset is small enough to fit comfortably in driver memory.\n\nOfficial documentation:\n[https://spark.apache.org/docs/latest/api/python/user_guide/pandas_on_spark/best_practices.html](https://spark.apache.org/docs/latest/api/python/user_guide/pandas_on_spark/best_practices.html)\n\nThe documentation explains that converting to Pandas collects all data to the driver and should only be done for small datasets.\n\nWhy the other options are not the best choice\n\nOption A\n\nThis is incorrect. The conversion does the opposite of distributing data. Instead of distributing the dataset across worker nodes, it collects all partitions into the driver process.\n\nOption B\n\nThere is no fixed row limit such as 1000 rows when converting to Pandas. The limitation is based on available driver memory, not row count.\n\nOption C\n\nSpark does not lose records during conversion. The operation preserves all records; the risk is related to memory usage, not data loss.\n\nNeed-to-know foundational concept\n\nSpark operates on a distributed computing model, where:\n\n- \nData is stored in partitions across worker nodes\n\n- \nComputations run in parallel across executors\n\nPandas, however, uses an in-memory single-machine model.\n\nTherefore, operations such as:\n\n- \n`toPandas()`\n\n- \n`collect()`\n\n- \n`to_pandas()` (Pandas API on Spark)\n\nrequire Spark to transfer all distributed data to the driver, which can become a major bottleneck for large datasets.\n\nA best practice in Spark is to avoid collecting large datasets to the driver and instead perform transformations using distributed Spark operations whenever possible.",
+ "source_option_explanations": [
+  "Option A\n\nThis is incorrect. The conversion does the opposite of distributing data. Instead of distributing the dataset across worker nodes, it collects all partitions into the driver process.",
+  "Option B\n\nThere is no fixed row limit such as 1000 rows when converting to Pandas. The limitation is based on available driver memory, not row count.",
+  "Option C\n\nSpark does not lose records during conversion. The operation preserves all records; the risk is related to memory usage, not data loss.",
+  "Correct answer: D\n\nWhy this option is correct\n\nWhen converting a Pandas API on Spark DataFrame (or a PySpark DataFrame) to a Pandas DataFrame, Spark must collect all the distributed data from the cluster to the driver node.\n\nThis happens because Pandas operates only on a single machine, unlike Spark which processes data in a distributed manner across executors.\n\nTypical conversion example:\n\n```\npdf = spark_df.toPandas()\n```\n\nor with Pandas API on Spark:\n\n```\npdf = psdf.to_pandas()\n```\n\nDuring this conversion:\n\n- \nAll partitions from worker nodes are gathered to the driver\n\n- \nThe entire dataset must fit into the driver’s memory\n\nIf the dataset is large, this can cause:\n\n- \nOut-of-memory errors\n\n- \nDriver crashes\n\n- \nSignificant performance issues\n\nTherefore, converting large distributed datasets to Pandas is risky unless the dataset is small enough to fit comfortably in driver memory."
+ ],
+ "references": [
+  "https://spark.apache.org/docs/latest/api/python/user_guide/pandas_on_spark/best_practices.html"
+ ],
+ "images": [],
+ "revision": null,
+ "validation": "設問・全選択肢を静的確認。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "大きなPandas API on SparkのDataFrameをPandas DataFrameに戻す際、どのリスクを考慮すべきですか？",
+  "options": [
+   "変換によってデータセットが自動的にWorkerノードへ分散される。",
+   "変換後のPandas DataFrameが1000行を超えると処理が失敗する。",
+   "変換中に一部のレコードが失われる可能性がある。",
+   "すべてのデータがDriverのメモリに集められるため、大きなデータセットではメモリ不足になる可能性がある。"
+  ],
+  "explanation": "通常のpandasは単一マシンのメモリ上で扱います。to_pandasは分散データをドライバーへ集めるため、行数よりも結果全体のメモリサイズに注意します。",
+  "reasons": [
+   "通常のpandasへ戻すと、分散処理ではなくなります。",
+   "1000行という固定の上限はありません。",
+   "正常な変換でレコードを意図的に間引く仕様はありません。",
+   "ドライバーに全データを保持する必要があることがリスクです。"
+  ]
+ }
+}

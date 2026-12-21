@@ -1,0 +1,32 @@
+{
+ "stem": "A developer has connected a Databricks Git folder to a remote Git provider and cloned the required repository. The repository’s `main` branch is protected, so the developer cannot push changes directly to it.\n\nWhich approach allows the developer to share changes without overwriting work committed by other team members?",
+ "options": [
+  "A. Create a feature branch from `main` in the Databricks Git folder, commit the changes, and push the new branch to the remote repository.",
+  "B. Create a fork directly from the Databricks Git folder, commit the changes to the fork, and submit a pull request to the original repository.",
+  "C. Pull from the remote repository and push the changes to any additional branch discovered during the pull operation.",
+  "D. Merge the local changes directly into `main` and then create a pull request for that branch."
+ ],
+ "stem_ja": "開発者はDatabricks GitフォルダーをリモートのGitプロバイダーへ接続し、必要なリポジトリーをクローンしました。mainブランチは保護されており、直接変更をpushできません。\n\n他のメンバーがコミットした作業を上書きせず、変更を共有する方法はどれですか。",
+ "options_ja": [
+  "Databricks Gitフォルダーでmainから機能ブランチを作り、変更をコミットして、新しいブランチをリモートへpushする。",
+  "Databricks Gitフォルダーから直接フォークを作り、フォークへ変更をコミットし、元リポジトリーへプルリクエストを提出する。",
+  "リモートからpullし、その操作で見つかった任意の追加ブランチへ変更をpushする。",
+  "ローカル変更をmainへ直接mergeし、そのブランチについてプルリクエストを作成する。"
+ ],
+ "explanation_ja": "保護されたmainへ直接pushする代わりに、機能ブランチへ変更を分離してコミット・pushします。その後、Gitプロバイダー上でプルリクエストを作り、レビューしてmainへ取り込めます。Databricks Gitフォルダーのブランチ操作と、ホスティング側のフォーク・レビュー機能を区別します。「保護mainには機能ブランチ経由」が基本です。",
+ "distractors_ja": [
+  "共有mainへ直接書かずに変更を共有し、レビュー後に取り込む流れを作れるため適切です。",
+  "リモート側のフォーク作成を、Databricks Gitフォルダー内の直接操作として扱っている点が不適切です。",
+  "任意の既存ブランチへpushすると他者の作業へ干渉し得ます。自分の機能ブランチへ分けるべきです。",
+  "mainへ直接取り込む手順は、保護ブランチを経由した安全なレビューの流れと合いません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/repos/git-operations-with-repos",
+ "references": [
+  "https://docs.databricks.com/aws/en/repos/git-operations-with-repos",
+  "https://docs.databricks.com/aws/en/repos/ci-cd",
+  "https://docs.databricks.com/aws/en/repos/git-folders-concepts",
+  "https://www.databricks.com/sites/default/files/2026-07/databricks-certified-data-engineer-professiona"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

@@ -1,0 +1,31 @@
+{
+ "stem": "In an insurer's Genie Agent (formerly Genie space), analysts ask \"How many motor policies lapsed in March?\" and Genie returns zero.\n\nThe policies table stores status in a column named sts_cd with the values A, L and C, and the column has no description in Unity Catalog.\n\nThe table feeds production jobs, so renaming columns is not allowed, and the team wants the fix to help every tool that reads the catalog.\n\nWhich change should the engineer make?",
+ "options": [
+  "Add a general text instruction to the Genie Agent that lists what every coded column in every table means, including the sts_cd values.",
+  "Add a Unity Catalog comment on sts_cd saying it holds policy status and that A, L and C mean active, lapsed, cancelled.",
+  "Rename sts_cd to policy_status in a schema change and update the downstream jobs, so the column name itself tells Genie what it holds.",
+  "Add sample questions such as \"How many policies lapsed?\" to the Genie Agent, so analysts start from phrasing that Genie has already seen."
+ ],
+ "source_explanation": "Genie builds SQL from table and column names and their Unity Catalog descriptions.\n\nA cryptic column such as sts_cd with single-letter codes and no description leaves Genie unable to link \"lapsed\" to the value L, so it filters on the wrong thing and finds nothing.\n\nA Unity Catalog comment fixes the root cause in one place and helps every Genie Agent and tool that reads the catalog, without touching the schema.\n\nIn practice: describe coded columns with their meaning and allowed values before you tune instructions.\n\nResources:\n• [Databricks Docs — Genie Agents concepts](https://docs.databricks.com/aws/en/genie-agents/concepts)\n• [Databricks Docs — Curate an effective Genie Agent](https://docs.databricks.com/aws/en/genie-agents/best-practices)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://docs.databricks.com/aws/en/genie-agents/concepts",
+  "https://docs.databricks.com/aws/en/genie-agents/best-practices"
+ ],
+ "stem_ja": "保険会社のGenie Agent（旧Genie space）で、分析担当者が「3月に失効した自動車保険は何件ですか？」と尋ねると、0件と返されます。\n\npoliciesテーブルでは、状態をsts_cd列のA、L、Cという値で保存していますが、Unity Catalogに列の説明がありません。\n\nテーブルは本番ジョブでも使うため列名の変更は認められず、チームはカタログを読むすべてのツールに役立つ修正を望んでいます。\n\n何を変更すべきですか？",
+ "options_ja": [
+  "sts_cdの値を含め、全テーブルのコード列の意味を列挙した一般テキスト指示をGenie Agentに追加する。",
+  "sts_cdが保険契約の状態を表し、A=有効、L=失効、C=解約であることを、Unity Catalogの列コメントに追加する。",
+  "スキーマを変更してsts_cdをpolicy_statusに改名し、後続ジョブも更新して、列名で意味が分かるようにする。",
+  "「失効した保険は何件ですか？」などの質問例をGenie Agentに追加し、見慣れた表現から質問できるようにする。"
+ ],
+ "explanation_ja": "省略名やコード値の意味は、データに近い共有メタデータとして記述します。列コメントならスキーマや本番ジョブを変更せず、カタログを参照する他のツールにも意味を伝えられます。「全利用者に必要な意味はカタログ、個別の振る舞いは指示」が目安です。質問例だけではLが失効を表すと分かりません。",
+ "distractors_ja": [
+  "Genie固有の指示に閉じるため、カタログを読む全ツールへの改善になりません。",
+  "正解です。列名を変えず、コードの意味を共有メタデータに補えます。",
+  "本番ジョブが使う列名を変更しないという要件に反します。",
+  "質問の表現を示すだけでは、コード値との対応が解決しません。"
+ ],
+ "validation": "提供されたMock Exam 2 問29。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

@@ -1,0 +1,32 @@
+{
+ "stem": "A batch-ingestion process applies new event records to a Delta Lake table with the following statement:\n\n```\nMERGE INTO events\nUSING new_events\nON events.event_id = new_events.event_id\nWHEN NOT MATCHED\n  THEN INSERT *\n```\n\nThe source view and target table have identical schemas, and `event_id` uniquely identifies target records. How does the operation handle an incoming record whose `event_id` already exists in `events`?",
+ "options": [
+  "A. It combines the incoming values with the existing target record.",
+  "B. It makes no change for the matched incoming record.",
+  "C. It replaces the existing target record with the incoming values.",
+  "D. It inserts the incoming record as an additional target row."
+ ],
+ "stem_ja": "バッチ取り込みが、次の文でDelta Lakeテーブルへ新イベントを適用します。\n\n```\nMERGE INTO events\nUSING new_events\nON events.event_id = new_events.event_id\nWHEN NOT MATCHED\n  THEN INSERT *\n```\n\nソースビューと対象表のスキーマは同じで、event_idが対象レコードを一意に識別します。eventsに既にあるevent_idの入力行は、どう処理されますか。",
+ "options_ja": [
+  "入力値を既存の対象レコードと組み合わせる。",
+  "一致した入力レコードについて何も変更しない。",
+  "既存の対象レコードを入力値で置き換える。",
+  "入力レコードを追加の対象行として挿入する。"
+ ],
+ "explanation_ja": "ONで一致しても、WHEN MATCHEDの処理が定義されていません。唯一の操作はWHEN NOT MATCHED THEN INSERTなので、既存キーには何もせず、新しいキーだけを挿入します。MERGEという名前だけで「既存行も必ず更新される」と判断せず、書かれた分岐を読みます。",
+ "distractors_ja": [
+  "WHEN MATCHEDの更新句がないため、入力値を既存行へ組み込む動作はありません。",
+  "既存キーへ一致した行に対応する操作がないため、そのまま残ります。",
+  "置換するUPDATE句がありません。MERGEだけで自動更新されません。",
+  "挿入対象は未一致だけです。既存キーに一致した行は追加しません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/delta/merge",
+ "references": [
+  "https://docs.databricks.com/aws/en/delta/merge",
+  "https://docs.databricks.com/aws/en/sql/language-manual/delta-merge-into",
+  "https://docs.databricks.com/aws/en/tables/schema-enforcement",
+  "https://www.databricks.com/sites/default/files/2026-07/databricks-certified-data-engineer-professional-exam-gu"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

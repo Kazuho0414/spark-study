@@ -1,0 +1,47 @@
+{
+ "stem": "A command-line PySpark program defines a non-aggregated, stateless streaming DataFrame named events that supports append output to the console. It must start writing rows and keep the main program waiting while that query runs. The developer has only constructed writer = events.writeStream.format(\"console\"); no query has started yet. Which next step correctly starts execution and then waits for termination?",
+ "options": [
+  "query = writer.start(); query.awaitTermination()",
+  "query = writer; query.stop(); query.awaitTermination()",
+  "writer.awaitTermination(); writer.start()",
+  "events.collect(); writer.start()"
+ ],
+ "stem_ja": "A command-line PySpark program defines a non-aggregated, stateless streaming DataFrame named events that supports append output to the console. It must start writing rows and keep the main program waiting while that query runs. The developer has only constructed writer = events.writeStream.format(\"console\"); no query has started yet. Which next step correctly starts execution and then waits for termination?",
+ "options_ja": [
+  "query = writer.start(); query.awaitTermination()",
+  "query = writer; query.stop(); query.awaitTermination()",
+  "writer.awaitTermination(); writer.start()",
+  "events.collect(); writer.start()"
+ ],
+ "explanation_ja": "DataStreamWriterは出力設定のbuilder。startで実行を起動しStreamingQuery handleを返す。awaitTerminationはその実行済queryの終了待ちであり、startの代わりではない。 本問は集約なし・append出力対応という前提で、output modeによる開始失敗は対象外。",
+ "distractors_ja": [
+  "正答。先にstartして得られたqueryで待機する。",
+  "writerをqueryへ代入してもqueryは起動せずstop/awaitTerminationも適用先が違う。",
+  "awaitTerminationは設定用writerの起動前待機APIではない。",
+  "streaming DataFrameへ通常collectをかけるのは有効なquery起動手順ではない。"
+ ],
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/structured-streaming-programming-guide.html#starting-streaming-queries",
+  "https://spark.apache.org/docs/3.5.6/structured-streaming-programming-guide.html#managing-streaming-queries"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/structured-streaming-programming-guide.html#starting-streaming-queries",
+ "validation": "公式文書と選択肢の整合性を確認。実行未検証。",
+ "revision": null,
+ "images": [],
+ "feedback_ja": {
+  "stem": "コマンドラインのPySparkプログラムで、集計を行わず状態も持たないeventsというストリーミングDataFrameを定義します。このDataFrameはコンソールへのappend出力をサポートしています。行の書き込みを開始し、クエリの実行中はメインプログラムを待機させる必要があります。現時点ではwriter = events.writeStream.format(\"console\")を作成しただけで、クエリはまだ開始していません。実行を開始し、その後に終了を待つための正しい次のステップはどれですか？",
+  "options": [
+   "query = writer.start(); query.awaitTermination()",
+   "query = writer; query.stop(); query.awaitTermination()",
+   "writer.awaitTermination(); writer.start()",
+   "events.collect(); writer.start()"
+  ],
+  "explanation": "Writerは出力設定を表すだけです。startで実行を開始してStreamingQueryを受け取り、そのquery.awaitTerminationで終了を待ちます。",
+  "reasons": [
+   "先にstartして得られたqueryで待機する。",
+   "writerをqueryへ代入してもqueryは起動せずstop/awaitTerminationも適用先が違う。",
+   "awaitTerminationは設定用writerの起動前待機APIではない。",
+   "streaming DataFrameへ通常collectをかけるのは有効なquery起動手順ではない。"
+  ]
+ }
+}

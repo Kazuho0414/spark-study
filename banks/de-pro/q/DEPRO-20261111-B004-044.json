@@ -1,0 +1,31 @@
+{
+ "stem": "A standard SQL view named `recent_orders` joins two Delta tables, `users` and `orders`, and filters for orders placed within the previous seven days.\n\nWhen the view is queried, which statement correctly describes how its results are produced?",
+ "options": [
+  "A. The active source-table versions are recorded in the transaction log, and the query results are materialized to DBFS every time the view is queried.",
+  "B. The join is evaluated when the view is created, and the resulting rows are permanently stored in DBFS for subsequent queries.",
+  "C. The view is evaluated when queried, using the source-table versions that are valid when the query finishes.",
+  "D. The view is evaluated when queried, using the source-table versions that are valid when the query starts."
+ ],
+ "stem_ja": "recent_ordersという標準SQLビューが、Deltaテーブルusersとordersを結合し、過去7日以内の注文へ絞り込みます。\n\nビューをクエリしたとき、結果が作られる仕組みを正しく説明する記述はどれですか。",
+ "options_ja": [
+  "ソースの有効バージョンをトランザクションログへ記録し、参照するたびに結果をDBFSへ実体化する。",
+  "作成時に結合を評価し、その行をDBFSへ永久保存して以後のクエリに使う。",
+  "参照時に評価し、クエリ終了時点で有効なソース版を使う。",
+  "参照時に評価し、クエリ開始時点で有効なソース版を使う。"
+ ],
+ "explanation_ja": "標準ビューが保存するのはSQL定義です。参照時に実行し、そのクエリ用の一貫したDeltaスナップショットを読みます。途中で新しいコミットが起きても、終了時の最新版が結果へ混ざることはありません。結果を保存するマテリアライズドビューとは分けます。",
+ "distractors_ja": [
+  "標準ビューは参照ごとに結果をDBFSへ永続化する仕組みではありません。",
+  "ビュー作成時には結果の全行を永久保存しません。保存するのは定義です。",
+  "終了時の版へ途中で切り替わる方式ではありません。クエリの一貫した読取りを維持します。",
+  "参照時に計算し、クエリのために確立したソーススナップショットを使います。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/data-engineering/tables-views",
+ "references": [
+  "https://docs.databricks.com/aws/en/data-engineering/tables-views",
+  "https://docs.databricks.com/aws/en/views/create-views",
+  "https://docs.databricks.com/aws/en/optimizations/isolation"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

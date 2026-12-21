@@ -1,0 +1,46 @@
+{
+ "stem": "A Spark engineer must choose an appropriate deployment mode for running Spark jobs.\n\nWhat is a key benefit of using cluster mode in Apache Spark?",
+ "options": [
+  "A.\nIn cluster mode, resources are allocated by a resource manager within the cluster, which improves performance and scalability for large workloads.",
+  "B.\nIn cluster mode, the driver executes all tasks locally without distributing them to worker nodes.",
+  "C.\nIn cluster mode, the driver runs on the client machine, which may limit the application's ability to process large datasets efficiently.",
+  "D.\nIn cluster mode, the driver program runs on one of the worker nodes, enabling the application to fully utilize the cluster’s distributed resources."
+ ],
+ "explanation_ja": "cluster modeではdriverをクラスタ側で起動する。executorがすべての処理をdriverへ送る方式ではない。",
+ "distractors_ja": [
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/cluster-overview.html",
+ "source_explanation": "Correct Answer: D. In cluster mode, the driver program runs on one of the worker nodes, enabling the application to fully utilize the cluster’s distributed resources.\n\nExplanation:\n\nApache Spark supports two primary deployment modes:\n\n- \nClient mode\n\n- \nCluster mode\n\nThe key difference between them is where the Spark driver runs.\n\nIn cluster mode, the driver program runs inside the cluster (typically on one of the worker nodes or cluster-managed nodes). This allows the application to fully utilize cluster resources without depending on the client machine that submitted the job.\n\nExecution flow in cluster mode:\n\n- \nThe application is submitted to the cluster manager (YARN, Kubernetes, or Standalone).\n\n- \nThe cluster manager launches the driver inside the cluster.\n\n- \nExecutors are allocated on worker nodes.\n\n- \nTasks are distributed across executors for parallel processing.\n\nBecause the driver runs inside the cluster:\n\n- \nNetwork latency between driver and executors is reduced.\n\n- \nThe client machine does not need to stay connected.\n\n- \nThe application can scale efficiently for large workloads.\n\nDocumentation:\n[https://spark.apache.org/docs/latest/cluster-overview.html](https://spark.apache.org/docs/latest/cluster-overview.html)\n\nWhy the other options are not suitable:\n\nA. In cluster mode, resources are allocated by a resource manager within the cluster, which improves performance and scalability for large workloads.\nAlthough resource managers do allocate resources, this does not specifically describe the key benefit of cluster mode. Resource allocation happens regardless of driver location.\n\nB. In cluster mode, the driver executes all tasks locally without distributing them to worker nodes.\nThis is incorrect. Spark always distributes tasks to executors running on worker nodes.\n\nC. In cluster mode, the driver runs on the client machine.\nThis describes client mode, not cluster mode.\n\nNeed-to-know foundational concept\n\nSpark deployment modes:\n\nClient Mode\n\n- \nDriver runs on the machine submitting the job\n\n- \nExecutors run on cluster nodes\n\n- \nUseful for interactive jobs and debugging\n\nCluster Mode\n\n- \nDriver runs inside the cluster\n\n- \nExecutors run on worker nodes\n\n- \nBetter for production jobs and large workloads\n\nCluster mode is preferred in production because it removes dependency on the client machine and improves reliability and scalability.",
+ "source_option_explanations": [
+  "A. In cluster mode, resources are allocated by a resource manager within the cluster, which improves performance and scalability for large workloads.\nAlthough resource managers do allocate resources, this does not specifically describe the key benefit of cluster mode. Resource allocation happens regardless of driver location.",
+  "B. In cluster mode, the driver executes all tasks locally without distributing them to worker nodes.\nThis is incorrect. Spark always distributes tasks to executors running on worker nodes.",
+  "C. In cluster mode, the driver runs on the client machine.\nThis describes client mode, not cluster mode.",
+  "Correct Answer: D. In cluster mode, the driver program runs on one of the worker nodes, enabling the application to fully utilize the cluster’s distributed resources.\n\nExplanation:\n\nApache Spark supports two primary deployment modes:\n\n- \nClient mode\n\n- \nCluster mode\n\nThe key difference between them is where the Spark driver runs.\n\nIn cluster mode, the driver program runs inside the cluster (typically on one of the worker nodes or cluster-managed nodes). This allows the application to fully utilize cluster resources without depending on the client machine that submitted the job.\n\nExecution flow in cluster mode:\n\n- \nThe application is submitted to the cluster manager (YARN, Kubernetes, or Standalone).\n\n- \nThe cluster manager launches the driver inside the cluster.\n\n- \nExecutors are allocated on worker nodes.\n\n- \nTasks are distributed across executors for parallel processing."
+ ],
+ "references": [
+  "https://spark.apache.org/docs/latest/cluster-overview.html"
+ ],
+ "images": [],
+ "revision": null,
+ "validation": "設問・全選択肢を静的確認。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "Sparkエンジニアは、Sparkジョブを実行するための適切なデプロイモードを選択する必要があります。\n\nApache Sparkでクラスターモードを使用する主な利点は何ですか？",
+  "options": [
+   "クラスターモードでは、クラスター内のリソースマネージャーによってリソースが割り当てられ、大規模ワークロードの性能と拡張性が向上する。",
+   "クラスターモードでは、DriverがWorkerノードにタスクを分散せず、すべてのタスクをローカルで実行する。",
+   "クラスターモードではDriverがクライアントマシン上で動作するため、アプリケーションが大規模データセットを効率よく処理する能力が制限される可能性がある。",
+   "クラスターモードではDriverプログラムがWorkerノードの1つで動作し、アプリケーションがクラスターの分散リソースを十分に利用できる。"
+  ],
+  "explanation": "clientとclusterの違いは、主にドライバーの実行場所です。clusterモードではドライバーもクラスター側に配置されます。",
+  "reasons": [
+   "資源管理はclientモードでも行われるため、モードの決め手ではありません。",
+   "分散タスクを実行するのはエグゼキューターです。",
+   "これはclientモードの特徴です。",
+   "clusterモードの定義に合っています。"
+  ]
+ }
+}

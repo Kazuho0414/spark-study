@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nintermediate",
+ "stem_ja": "「intermediate」の意味として最も適切なものを選んでください。",
+ "options": [
+  "契約・契約書・契約上の",
+  "エンティティ・識別可能な対象",
+  "意図・ユーザーの目的",
+  "中間の・途中段階の"
+ ],
+ "options_ja": [
+  "契約・契約書・契約上の",
+  "エンティティ・識別可能な対象",
+  "意図・ユーザーの目的",
+  "中間の・途中段階の"
+ ],
+ "explanation_ja": "intermediate ＝ 中間の・途中段階の。\n処理順序・継続・依存する入力を取り違えない。\nintermediateは途中の状態、finalは完成結果。部分結果を破棄しない条件に注意。",
+ "distractors_ja": [
+  "これは contract の意味です。intermediate は「中間の・途中段階の」です。",
+  "これは entity の意味です。intermediate は「中間の・途中段階の」です。",
+  "これは intent の意味です。intermediate は「中間の・途中段階の」です。",
+  "正解。intermediate は「中間の・途中段階の」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

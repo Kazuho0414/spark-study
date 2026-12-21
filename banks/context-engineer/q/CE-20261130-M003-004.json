@@ -1,0 +1,35 @@
+{
+ "stem": "A hospital group's HR benefits assistant personalises every conversation by loading the full transcripts of the employee's last ten sessions from its Agent session store, about 40,000 tokens, before the first reply. It needs a handful of facts from them: dependants on the plan, preferred language and the pension option chosen.\n\nAnswers are now slow, and in one trace the agent added a dependant whom the employee had removed in a later session, because both statements were in the replayed transcripts.\n\nThe team wants personal facts carried across conversations, the latest correction to win, and a small context at the start of each session.\n\nWhich TWO changes should the context engineer make? Select TWO.",
+ "options": [
+  "Distill durable facts such as dependants and preferred language from finished sessions into an Agent memory store, and update the entry when a later session corrects one.",
+  "Compact the ten replayed transcripts into a single summary at the start of each session, and keep that summary in context for the rest of the conversation.",
+  "Index the past transcripts in an AI Search index, and retrieve the five transcript chunks most similar to each new user turn during the conversation.",
+  "Start each conversation with only its own session history, and load the employee's matching memory entries instead of replaying the transcripts of earlier sessions.",
+  "Keep replaying the ten transcripts, but place them after the system prompt in newest-first order so that the most recent statements get the most attention."
+ ],
+ "source_explanation": "Replaying old sessions uses interaction history as if it were long-term memory, so the agent pays for every past turn and sees outdated and corrected statements side by side.\n\nDatabricks separates the two: sessions keep the working state of one interaction, while a memory store keeps durable facts about the subject that a later conversation needs. Distilling the facts into memory, with corrections updating the existing entry, and starting each session with just those entries fixes both the cost and the stale fact.\n\nIn practice: if the agent needs facts from earlier conversations, load distilled memories, not transcripts.\n\nResources:\n• [Databricks Docs — Agent memory and sessions](https://docs.databricks.com/aws/en/generative-ai/agent-framework/stateful-agents)\n• [Databricks Docs — Agent memory](https://docs.databricks.com/aws/en/agents/agent-memory/managed-memory)\n• [Databricks Docs — Agent memory pipelines](https://docs.databricks.com/aws/en/agents/agent-memory/memory-pipelines)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://docs.databricks.com/aws/en/agents/agent-memory/managed-memory",
+  "https://docs.databricks.com/aws/en/generative-ai/agent-framework/stateful-agents",
+  "https://docs.databricks.com/aws/en/agents/agent-memory/memory-pipelines"
+ ],
+ "stem_ja": "病院グループの人事福利厚生アシスタントは、従業員との会話を個別化するため、最初の回答前にAgentセッションストアから過去10セッションの全文を読み込みます。量は約4万トークンです。必要な情報は、制度に登録している扶養家族、希望言語、選択した年金オプションなど、少数の事実です。\n\n回答が遅くなり、あるトレースでは、後のセッションで従業員が削除した扶養家族を、再生された会話に追加と削除の両方の発言が含まれていたため、エージェントが再び追加しました。\n\nチームは、個人に関する事実を会話をまたいで保持し、最新の訂正を優先し、各セッションの開始時のコンテキストを小さくしたいと考えています。\n\nコンテキストエンジニアが行うべき2つの変更はどれですか。2つ選択してください。",
+ "options_ja": [
+  "完了したセッションから扶養家族や希望言語などの長期的に必要な事実を抽出してAgentメモリストアへ保存し、後のセッションで訂正された場合はそのエントリを更新します。",
+  "各セッションの開始時に、再生する10件の会話全文を1つの要約へ圧縮し、会話の残りの間その要約をコンテキストに保持します。",
+  "過去の会話全文をAI Searchインデックスに登録し、会話中の新しいユーザーターンに最も類似する会話チャンクを5つ取得します。",
+  "各会話ではその会話自身のセッション履歴だけを開始時に使い、過去セッションの全文を再生する代わりに、その従業員に対応するメモリエントリを読み込みます。",
+  "10件の会話全文の再生を続けますが、最新の発言が最も注目されるように、システムプロンプトの後へ新しい順で配置します。"
+ ],
+ "explanation_ja": "セッション履歴は1回の会話の作業状態、長期メモリは次の会話にも必要な事実を持ちます。全文を再生せず、必要な事実を抽出して訂正時に更新し、対象従業員のメモリだけを取得します。古い発言と訂正後の発言を並べるより、更新された事実を明確に管理するほうが小さく正確な入力になります。",
+ "distractors_ja": [
+  "長期的な事実を明示的に保存し、訂正で更新することで、過去の状態の再採用を防ぎやすくなります。",
+  "入力は減らせますが、毎回過去の全文を読み、訂正を解決する設計が残ります。事実を継続管理する要件への直接的な対策ではありません。",
+  "類似検索は最新の確定事実を保証せず、古い発言と訂正が混在する問題を残します。",
+  "当該会話の履歴と必要な長期メモリに限定すれば、会話をまたぐ情報を小さな入力で利用できます。",
+  "順序を変えても不要な4万トークンは残り、最新の訂正が必ず優先される保証もありません。"
+ ],
+ "validation": "提供されたMock Exam 3 問4。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

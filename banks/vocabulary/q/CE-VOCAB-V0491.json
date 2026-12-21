@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nincorporate",
+ "stem_ja": "「incorporate」の意味として最も適切なものを選んでください。",
+ "options": [
+  "正しい・訂正する・正確性",
+  "矛盾する・矛盾・相反する",
+  "生成する・生成処理",
+  "組み込む・取り入れる"
+ ],
+ "options_ja": [
+  "正しい・訂正する・正確性",
+  "矛盾する・矛盾・相反する",
+  "生成する・生成処理",
+  "組み込む・取り入れる"
+ ],
+ "explanation_ja": "incorporate ＝ 組み込む・取り入れる。",
+ "distractors_ja": [
+  "これは correct の意味です。incorporate は「組み込む・取り入れる」です。",
+  "これは contradict の意味です。incorporate は「組み込む・取り入れる」です。",
+  "これは generate の意味です。incorporate は「組み込む・取り入れる」です。",
+  "正解。incorporate は「組み込む・取り入れる」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

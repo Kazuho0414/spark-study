@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nshared context",
+ "stem_ja": "「shared context」の意味として最も適切なものを選んでください。",
+ "options": [
+  "複数エージェントで共有する判断用の文脈",
+  "項目や構造を決めて整理した要約",
+  "会話の逐語記録・全文記録",
+  "事前に定めた出力やデータの構造"
+ ],
+ "options_ja": [
+  "複数エージェントで共有する判断用の文脈",
+  "項目や構造を決めて整理した要約",
+  "会話の逐語記録・全文記録",
+  "事前に定めた出力やデータの構造"
+ ],
+ "explanation_ja": "shared context ＝ 複数エージェントで共有する判断用の文脈。\ncontextは今回渡す文脈、historyは履歴、memoryは選び保存・再取得する記憶。",
+ "distractors_ja": [
+  "正解。shared context は「複数エージェントで共有する判断用の文脈」です。",
+  "これは structured summary の意味です。shared context は「複数エージェントで共有する判断用の文脈」です。",
+  "これは conversation transcript の意味です。shared context は「複数エージェントで共有する判断用の文脈」です。",
+  "これは predefined schema の意味です。shared context は「複数エージェントで共有する判断用の文脈」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

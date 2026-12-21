@@ -1,0 +1,26 @@
+{
+ "stem": "この語彙は何か？\nvalidation-step",
+ "stem_ja": "「validation-step」の意味として最も適切なものを選んでください。",
+ "options": [
+  "タスクの実行途中",
+  "検証の手順・検証工程",
+  "上位の・最上位",
+  "基盤・インフラ"
+ ],
+ "options_ja": [
+  "タスクの実行途中",
+  "検証の手順・検証工程",
+  "上位の・最上位",
+  "基盤・インフラ"
+ ],
+ "explanation_ja": "validation-step ＝ 検証の手順・検証工程。\nvalidは形式・条件に適合、correctは答えが正しい。",
+ "distractors_ja": [
+  "これは mid-task の意味です。validation-step は「検証の手順・検証工程」です。",
+  "正解。validation-step は「検証の手順・検証工程」です。",
+  "これは top の意味です。validation-step は「検証の手順・検証工程」です。",
+  "これは infrastructure の意味です。validation-step は「検証の手順・検証工程」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "retired": true
+}

@@ -1,0 +1,31 @@
+{
+ "stem": "A claims assistant at a property insurer picks the wrong one of these two MCP tools in about a third of its traces. The model sees only what is shown:\n\n```\nsearch_claims  Finds claim records. Returns matching claims.\n               input: { \"text\": string }\nget_claims     Gets claim records. Returns claims.\n               input: { \"ref\": string }\n```\n\nsearch_claims expects free-text criteria such as \"water damage in March\"; get_claims expects a policy number.\n\nWhich overlap in the descriptions causes the ambiguous selection?",
+ "options": [
+  "Both descriptions promise the same output, claim records, and neither one says which input picks the claims, free-text criteria or a policy number.",
+  "The tool names start with different verbs, search and get, which the model reads as two unrelated actions rather than as two ways to find the claims.",
+  "Neither tool declares an output schema, so the model cannot compare the fields each one returns before it chooses which tool to call.",
+  "The two tools sit on one server with no resource prefix, so the model cannot tell which data source each tool reads its claims from."
+ ],
+ "source_explanation": "An agent picks a tool by matching the request against each name, description and parameter. Here both descriptions say the same thing, and the parameters text and ref do not say what they hold, so the real difference, free-text search versus lookup by policy number, is invisible.\n\nThe fix is to state in each description what the input is and when to use that tool, and to rename the parameters, for example policy_number.\n\nIn practice: describe each tool as you would to a new teammate, including the input that sets it apart.\n\nResources:\n• [Anthropic Engineering — Writing effective tools for agents — with agents](https://www.anthropic.com/engineering/writing-tools-for-agents)\n• [Model Context Protocol — Tools](https://modelcontextprotocol.io/specification/2025-06-18/server/tools)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://www.anthropic.com/engineering/writing-tools-for-agents",
+  "https://modelcontextprotocol.io/specification/2025-06-18/server/tools"
+ ],
+ "stem_ja": "ある建物保険会社の請求アシスタントは、トレースの約3分の1で次の二つのMCPツールを取り違える。モデルから見えるのは以下だけである。\n\n```\nsearch_claims  請求レコードを検索する。一致した請求を返す。\n               input: { \"text\": string }\nget_claims     請求レコードを取得する。請求を返す。\n               input: { \"ref\": string }\n```\n\nsearch_claimsは「3月の水害」のような自由記述の条件を受け取り、get_claimsは保険証券番号を受け取る。\n\n曖昧な選択を招く説明の重複はどれか？",
+ "options_ja": [
+  "どちらも同じ請求レコードを返すと述べ、自由記述の条件と保険証券番号のどちらで請求を選ぶのかを明記していない。",
+  "ツール名がsearchとgetという異なる動詞で始まり、モデルが請求を探す二つの方法ではなく無関係な動作と解釈する。",
+  "両ツールとも出力スキーマがなく、呼び出し前に返されるフィールドを比較できない。",
+  "二つのツールがリソース接頭辞のない同じサーバーにあり、どのデータソースから請求を読むか区別できない。"
+ ],
+ "explanation_ja": "ツールは名前だけでなく、用途と引数の意味で区別する。両者とも請求を返すという説明しかなく、textとrefも実際に何を渡すかを伝えていない。自由記述の検索と保険証券番号による照会を明示し、policy_numberのような具体的な引数名にすれば、ユーザーの依頼と対応付けやすくなる。",
+ "distractors_ja": [
+  "正解。出力が同じでも、入力方法と利用場面の違いを示せば選び分けられる。",
+  "動詞の違い自体より、実際の入力条件が説明にないことが問題である。",
+  "同じ出力でも入力の違いで選べるので、出力スキーマ不足が主因ではない。",
+  "同じ情報源でも検索と番号照会は区別でき、サーバー接頭辞は核心ではない。"
+ ],
+ "validation": "提供されたMock Exam 1 問7。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

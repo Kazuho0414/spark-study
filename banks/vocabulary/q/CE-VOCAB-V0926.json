@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nongoing",
+ "stem_ja": "「ongoing」の意味として最も適切なものを選んでください。",
+ "options": [
+  "答えや進め方が固定されていない",
+  "進行中の・継続している",
+  "もう一度導出・計算し直すこと",
+  "利用開始・導入時の手続き"
+ ],
+ "options_ja": [
+  "答えや進め方が固定されていない",
+  "進行中の・継続している",
+  "もう一度導出・計算し直すこと",
+  "利用開始・導入時の手続き"
+ ],
+ "explanation_ja": "ongoing ＝ 進行中の・継続している。\n情報の時点・更新頻度・保持期間が要件に合うか確認する。",
+ "distractors_ja": [
+  "これは open-ended の意味です。ongoing は「進行中の・継続している」です。",
+  "正解。ongoing は「進行中の・継続している」です。",
+  "これは re-deriving の意味です。ongoing は「進行中の・継続している」です。",
+  "これは onboarding の意味です。ongoing は「進行中の・継続している」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

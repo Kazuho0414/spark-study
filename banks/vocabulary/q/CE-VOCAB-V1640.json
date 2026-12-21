@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nchain-of-thought",
+ "stem_ja": "「chain-of-thought」の意味として最も適切なものを選んでください。",
+ "options": [
+  "理由・推論・推論する",
+  "指示する・指示",
+  "思考の連鎖・段階的な推論過程",
+  "圧縮・コンパクション・文脈を整理する"
+ ],
+ "options_ja": [
+  "理由・推論・推論する",
+  "指示する・指示",
+  "思考の連鎖・段階的な推論過程",
+  "圧縮・コンパクション・文脈を整理する"
+ ],
+ "explanation_ja": "chain-of-thought ＝ 思考の連鎖・段階的な推論過程。\n思考履歴と、回答・ツール結果・合意済みの事実を同じものとして扱わない。",
+ "distractors_ja": [
+  "これは reasoning の意味です。chain-of-thought は「思考の連鎖・段階的な推論過程」です。",
+  "これは instruct の意味です。chain-of-thought は「思考の連鎖・段階的な推論過程」です。",
+  "正解。chain-of-thought は「思考の連鎖・段階的な推論過程」です。",
+  "これは compact の意味です。chain-of-thought は「思考の連鎖・段階的な推論過程」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

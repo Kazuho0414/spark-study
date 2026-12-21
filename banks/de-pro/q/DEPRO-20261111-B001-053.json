@@ -1,0 +1,35 @@
+{
+ "stem": "A data engineer migrates the following legacy extraction workflow into a Databricks notebook:\n\n```\n%sh\ngit clone https://github.com/foo/data_loader\npython ./data_loader/run.py\nmv ./output /dbfs/mnt/new_data\n```\n\nThe script completes successfully and produces correct output. However, extracting and loading approximately 1 GB of data takes more than 20 minutes.\n\nWhich explanation most plausibly accounts for the poor performance?",
+ "options": [
+  "A. The `%sh` command restarts the cluster to install Git, making cluster initialization the primary source of delay.",
+  "B. The repository should be installed with `%pip` so that the Python program automatically executes across every cluster node.",
+  "C. The final `mv` command should be replaced with `%fs mv` because `%fs` distributes file operations across Spark workers.",
+  "D. Python execution is inherently slower than Scala on Databricks, so the extraction program must be rewritten in Scala.",
+  "E. Commands executed through `%sh` run only on the driver, so the Python program and file operations do not use Spark’s distributed worker resources."
+ ],
+ "stem_ja": "データエンジニアが、次のレガシーな抽出処理をDatabricksノートブックへ移しました。\n\n```\n%sh\ngit clone https://github.com/foo/data_loader\npython ./data_loader/run.py\nmv ./output /dbfs/mnt/new_data\n```\n\nスクリプトは正常に完了し、出力も正しいですが、約1 GBのデータの抽出とロードに20分以上かかります。\n\n性能が低い理由として最も考えられるものはどれですか。",
+ "options_ja": [
+  "%shがGitをインストールするためにクラスターを再起動するので、初期化が主な遅延要因となる。",
+  "%pipでリポジトリをインストールすれば、Pythonプログラムは自動的に全クラスターノードで実行される。",
+  "%fsはSparkワーカーへファイル操作を分散するため、最後のmvを%fs mvへ置き換えるべきである。",
+  "DatabricksではPythonが本質的にScalaより遅いため、抽出プログラムをScalaへ書き直す必要がある。",
+  "%shのコマンドはドライバー上だけで実行されるため、Pythonプログラムとファイル操作はSparkの分散ワーカー資源を使っていない。"
+ ],
+ "explanation_ja": "%shから起動した通常のPython処理は、ドライバーのプロセスとして動きます。Databricks上へ移しただけでは、既存スクリプトが自動的にSparkのワーカーへ分散されるわけではありません。まず「どのノードで処理しているか」を確認します。",
+ "distractors_ja": [
+  "%shはコマンド実行のためにクラスターを自動再起動するものではありません。",
+  "インストール方法を変えても、プログラムが自動で分散処理へ書き換わりません。",
+  "%fsへ変えるだけで、ファイル操作がSparkワーカーへ分散されるわけではありません。",
+  "言語を変えるだけでは、単一ノード実行という問題は解決しません。",
+  "ドライバーだけで実行され、クラスターのワーカーを活用していません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/notebooks/notebooks-code",
+ "references": [
+  "https://docs.databricks.com/aws/en/notebooks/notebooks-code",
+  "https://docs.databricks.com/aws/en/libraries/notebooks-python-libraries",
+  "https://docs.databricks.com/aws/en/dev-tools/databricks-utils",
+  "https://docs.databricks.com/aws/en/dbfs/mounts"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

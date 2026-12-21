@@ -1,0 +1,53 @@
+{
+ "stem": "Within a Unity Catalog schema named `prod`, a user with the necessary privileges creates a Delta table using the following CTAS statement:\n\n```\nCREATE TABLE prod.sales_by_store AS\nSELECT s.*\nFROM prod.sales AS s\nINNER JOIN prod.store AS t\n    ON s.store_id = t.store_id;\n```\n\nNo `LOCATION` clause is specified. Later, an administrator with the required privileges executes:\n\n```\nDROP TABLE prod.sales_by_store;\n```\n\nWhat happens to the table and its underlying data?",
+ "options": [
+  "A. Its Delta files are only logically deleted, and the dropped table remains directly queryable through time travel.",
+  "B. Only the catalog metadata is removed, while the underlying data files remain indefinitely in storage.",
+  "C. The catalog entry is removed, and the managed data enters the Unity Catalog deletion lifecycle: it remains recoverable during the configured recovery period and is subsequently purged.",
+  "D. The command fails because tables in a production schema cannot be dropped.",
+  "E. The table remains accessible through Delta Lake time travel until its historical versions expire."
+ ],
+ "stem_ja": "Unity Catalogの`prod`スキーマ内で、必要な権限を持つユーザーが次のCTAS文によりDeltaテーブルを作成します。\n\n```\nCREATE TABLE prod.sales_by_store AS\nSELECT s.*\nFROM prod.sales AS s\nINNER JOIN prod.store AS t\n    ON s.store_id = t.store_id;\n```\n\n`LOCATION`句は指定していません。その後、必要な権限を持つ管理者が次を実行します。\n\n```\nDROP TABLE prod.sales_by_store;\n```\n\nテーブルと基になるデータは、どうなりますか。",
+ "options_ja": [
+  "Deltaファイルは論理削除されるだけで、削除されたテーブルはタイムトラベルでそのまま直接クエリできる。",
+  "カタログのメタデータだけが削除され、データファイルはストレージへ無期限に残る。",
+  "カタログの登録が削除され、管理データはUnity Catalogの削除ライフサイクルに入る。設定された復旧期間中は復旧可能で、その後パージされる。",
+  "本番スキーマ内のテーブルは削除できないため、コマンドは失敗する。",
+  "履歴バージョンの期限が切れるまで、テーブルはDelta Lakeのタイムトラベルで引き続きアクセスできる。"
+ ],
+ "explanation_ja": "LOCATIONを指定しないため、作成されるのは管理テーブルです。DROP後は通常の名前で参照できなくなり、復旧期間とその後の物理削除という管理ライフサイクルに従います。外部テーブルの「データを残す」動作や、DROP後も直接タイムトラベルできるという解釈と区別します。",
+ "distractors_ja": [
+  "削除した名前で、そのままタイムトラベルのクエリを続けられるわけではありません。",
+  "データを無期限に残す外部テーブルの説明で、管理テーブルとは異なります。",
+  "管理テーブルの登録削除と、復旧・物理削除の段階を正しく示しています。",
+  "prodというスキーマ名だけでDROPを禁止する機能はありません。",
+  "DROP後の復旧機能と、削除した名前への直接タイムトラベルは別です。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-ddl-create-table-using",
+ "references": [
+  "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-ddl-create-table-using",
+  "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-ddl-drop-table",
+  "https://docs.databricks.com/aws/en/tables/managed",
+  "https://docs.databricks.com/aws/en/data-governance/unity-catalog/object-storage-lifecycle"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。",
+ "revision": {
+  "id": "DEPRO-JA-20261111",
+  "reason": "結合する両テーブルにstore_idがあるため、CTASのSELECT *は重複列名になる。SELECT s.*へ最小修正し、管理テーブル削除という本来の論点を維持。",
+  "original_correct": [
+   "C"
+  ],
+  "original_stem": "Within a Unity Catalog schema named `prod`, a user with the necessary privileges creates a Delta table using the following CTAS statement:\n\n```\nCREATE TABLE prod.sales_by_store AS\nSELECT *\nFROM prod.sales AS s\nINNER JOIN prod.store AS t\n    ON s.store_id = t.store_id;\n```\n\nNo `LOCATION` clause is specified. Later, an administrator with the required privileges executes:\n\n```\nDROP TABLE prod.sales_by_store;\n```\n\nWhat happens to the table and its underlying data?",
+  "original_options": [
+   "A. Its Delta files are only logically deleted, and the dropped table remains directly queryable through time travel.",
+   "B. Only the catalog metadata is removed, while the underlying data files remain indefinitely in storage.",
+   "C. The catalog entry is removed, and the managed data enters the Unity Catalog deletion lifecycle: it remains recoverable during the configured recovery period and is subsequently purged.",
+   "D. The command fails because tables in a production schema cannot be dropped.",
+   "E. The table remains accessible through Delta Lake time travel until its historical versions expire."
+  ],
+  "sources": [
+   "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-ddl-create-table-using"
+  ]
+ }
+}

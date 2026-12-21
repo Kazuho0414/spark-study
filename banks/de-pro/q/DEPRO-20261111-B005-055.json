@@ -1,0 +1,33 @@
+{
+ "stem": "A PySpark DataFrame contains `customer_id`, `transaction_timestamp`, and `amount_spent`. The engineer must calculate a cumulative spending value independently for each customer, ordered chronologically, beginning with the customer’s earliest transaction and ending at the current transaction row.\n\nWhich window specification is correct?",
+ "options": [
+  "A. Partition by customer but omit the transaction ordering.",
+  "B. Order all transactions by timestamp without partitioning by customer.",
+  "C. Partition by customer, order by transaction timestamp, and explicitly use a row frame from unbounded preceding through the current row.",
+  "D. Partition and order correctly but rely on Spark’s default range-based window frame."
+ ],
+ "stem_ja": "PySpark DataFrameにcustomer_id、transaction_timestamp、amount_spentがあります。顧客ごとに独立して、最初の取引から現在の取引行までを時刻順に累積した支出額を求める必要があります。\n\n正しいウィンドウ定義はどれですか。",
+ "options_ja": [
+  "顧客で分割するが、取引の順序は指定しない。",
+  "顧客で分割せず、全取引を時刻で並べる。",
+  "顧客で分割し、取引時刻で並べ、unbounded precedingからcurrent rowまでの行フレームを明示する。",
+  "顧客と順序は正しく指定するが、既定の範囲ベースのフレームに依存する。"
+ ],
+ "explanation_ja": "必要なのはpartitionBy(customer_id)、orderBy(transaction_timestamp)、rowsBetween(unboundedPreceding,currentRow)です。行フレームは現在行までを対象にします。既定のRANGEでは同じ時刻を持つ同順位の行までまとめて含まれるため、行ごとの累積という条件と区別します。同時刻の厳密な順序が必要なら追加キーも指定します。",
+ "distractors_ja": [
+  "順序がないため、最初から現在の取引までという累積の範囲を定められません。",
+  "別の顧客の取引も同じウィンドウに入り、顧客ごとの独立集計になりません。",
+  "顧客別・時刻順・現在行までの行フレームという3つの条件を明示できます。",
+  "既定RANGEは同じ時刻の行をまとめるため、現在の取引行までというROWS条件と異なります。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.Window.html",
+ "references": [
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.Window.html",
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.WindowSpec.rowsBetween.html",
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.WindowSpec.orderBy.html",
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.Column.over.html",
+  "https://spark.apache.org/docs/latest/sql-ref-syntax-qry-select-window.html"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

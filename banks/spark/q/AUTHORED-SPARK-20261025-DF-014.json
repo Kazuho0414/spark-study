@@ -1,0 +1,46 @@
+{
+ "stem": "A StringType column phone contains values such as \"+44 (20) 1234-AB56\". A downstream system requires every ASCII digit to be retained in its original order and every other character to be removed, including letters. A UDF must not be used. Assume pyspark.sql.functions is imported as F. Which expression meets the requirement for arbitrary such strings?",
+ "options": [
+  "F.translate(\"phone\", \"+ ()-\", \"\")",
+  "F.trim(\"phone\")",
+  "F.regexp_extract(\"phone\", \"[0-9]+\", 0)",
+  "F.regexp_replace(\"phone\", \"[^0-9]\", \"\")"
+ ],
+ "stem_ja": "A StringType column phone contains values such as \"+44 (20) 1234-AB56\". A downstream system requires every ASCII digit to be retained in its original order and every other character to be removed, including letters. A UDF must not be used. Assume pyspark.sql.functions is imported as F. Which expression meets the requirement for arbitrary such strings?",
+ "options_ja": [
+  "F.translate(\"phone\", \"+ ()-\", \"\")",
+  "F.trim(\"phone\")",
+  "F.regexp_extract(\"phone\", \"[0-9]+\", 0)",
+  "F.regexp_replace(\"phone\", \"[^0-9]\", \"\")"
+ ],
+ "explanation_ja": "regexp_replaceで数字以外に一致する全substringを空文字へ置換する。regexp_extractは最初に一致する部分を取り出すため、分断された全数字を連結しない。",
+ "distractors_ja": [
+  "列挙した記号だけを除去し、任意の英字等が残る。",
+  "前後の空白処理では内部の記号や英字を除去できない。",
+  "最初の連続数字だけを抽出し後続数字を失う。",
+  "正答。全ての非ASCII数字文字を除去し数字の順序を保つ。"
+ ],
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.functions.regexp_replace.html"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.functions.regexp_replace.html",
+ "validation": "公式文書と選択肢の整合性を確認。実行未検証。",
+ "revision": null,
+ "images": [],
+ "feedback_ja": {
+  "stem": "StringType列phoneには、\"+44 (20) 1234-AB56\"のような値が含まれています。下流システムは、すべてのASCII数字を元の順序で残し、英字を含むそれ以外の文字をすべて削除することを要求しています。UDFは使用できません。pyspark.sql.functionsはFとしてインポート済みとします。このような任意の文字列に対して要件を満たす式はどれですか？",
+  "options": [
+   "F.translate(\"phone\", \"+ ()-\", \"\")",
+   "F.trim(\"phone\")",
+   "F.regexp_extract(\"phone\", \"[0-9]+\", 0)",
+   "F.regexp_replace(\"phone\", \"[^0-9]\", \"\")"
+  ],
+  "explanation": "regexp_replaceで数字以外を全て空文字へ変えます。regexp_extractは最初の一致部分を取るため、離れた場所の数字を全て連結する要件には合いません。",
+  "reasons": [
+   "列挙した記号だけを除去し、任意の英字等が残る。",
+   "前後の空白処理では内部の記号や英字を除去できない。",
+   "最初の連続数字だけを抽出し後続数字を失う。",
+   "全ての非ASCII数字文字を除去し数字の順序を保つ。"
+  ]
+ }
+}

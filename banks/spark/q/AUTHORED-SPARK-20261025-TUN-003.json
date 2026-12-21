@@ -1,0 +1,46 @@
+{
+ "stem": "A completed sort stage shows shuffle spill (memory) of 600 MB and shuffle spill (disk) of 90 MB in the Spark UI. All tasks succeeded and output validation passed. An engineer claims the difference proves that 510 MB of records was lost. Which interpretation of these metrics is correct?",
+ "options": [
+  "The metrics describe deserialized in-memory data and serialized disk data, so different sizes alone do not establish record loss.",
+  "The smaller disk value proves Spark dropped duplicate records during the sort.",
+  "The memory value measures the driver's heap and the disk value measures every executor's local disk capacity.",
+  "Spill to disk means the sort stage failed even if its task status is successful."
+ ],
+ "stem_ja": "A completed sort stage shows shuffle spill (memory) of 600 MB and shuffle spill (disk) of 90 MB in the Spark UI. All tasks succeeded and output validation passed. An engineer claims the difference proves that 510 MB of records was lost. Which interpretation of these metrics is correct?",
+ "options_ja": [
+  "The metrics describe deserialized in-memory data and serialized disk data, so different sizes alone do not establish record loss.",
+  "The smaller disk value proves Spark dropped duplicate records during the sort.",
+  "The memory value measures the driver's heap and the disk value measures every executor's local disk capacity.",
+  "Spill to disk means the sort stage failed even if its task status is successful."
+ ],
+ "explanation_ja": "shuffle spill(memory)とspill(disk)は同じbyte表現ではない。前者はdeserialized form、後者はserialized formのサイズであり、差を欠落レコード量とは解釈できない。spillは性能調査の手掛かりだが、この成功stageのデータ欠落の証拠ではない。",
+ "distractors_ja": [
+  "正解。表現の異なるsizeの差だけで欠落を推定しない。",
+  "sortは重複を自動削除せず、このsize差は重複削除の証拠にもならない。",
+  "driver heapとディスク総容量の測定値ではない。",
+  "spill自体はディスクへ退避する仕組みであり、task失敗と同義ではない。"
+ ],
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/web-ui.html"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/web-ui.html",
+ "validation": "公式文書と選択肢の整合性を確認。実行未検証。",
+ "revision": null,
+ "images": [],
+ "feedback_ja": {
+  "stem": "完了したソートのステージについて、Spark UIにはshuffle spill (memory)が600 MB、shuffle spill (disk)が90 MBと表示されています。すべてのタスクは成功し、出力の検証にも合格しています。エンジニアは、この差が510 MBのレコードの消失を示すと主張しています。これらの指標の正しい解釈はどれですか？",
+  "options": [
+   "これらはデシリアライズされたメモリ内のデータ量と、シリアライズされたディスク上のデータ量を表すため、サイズの差だけではレコード消失の証拠にならない。",
+   "ディスク側の値が小さいことは、ソート中にSparkが重複レコードを削除した証拠である。",
+   "メモリ側はDriverのヒープを測り、ディスク側は全Executorのローカルディスク容量を測っている。",
+   "タスクのステータスが成功でも、ディスクへのスピルはソートのステージが失敗したことを意味する。"
+  ],
+  "explanation": "memory側のspillはメモリ上に展開した表現、disk側は直列化した表現のサイズです。同じバイト表現ではないため、差を消失したデータ量とは解釈できません。",
+  "reasons": [
+   "表現の異なるsizeの差だけで欠落を推定しない。",
+   "sortは重複を自動削除せず、このsize差は重複削除の証拠にもならない。",
+   "ドライバー heapとディスク総容量の測定値ではない。",
+   "spill自体はディスクへ退避する仕組みであり、タスク失敗と同義ではない。"
+  ]
+ }
+}

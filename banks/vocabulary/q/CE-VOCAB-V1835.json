@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nservice principal",
+ "stem_ja": "「service principal」の意味として最も適切なものを選んでください。",
+ "options": [
+  "権限を付与する・許可する",
+  "アプリやサービスに付与する認証主体",
+  "権限が付与されていない",
+  "統制する・管理された・ガバナンス"
+ ],
+ "options_ja": [
+  "権限を付与する・許可する",
+  "アプリやサービスに付与する認証主体",
+  "権限が付与されていない",
+  "統制する・管理された・ガバナンス"
+ ],
+ "explanation_ja": "service principal ＝ アプリやサービスに付与する認証主体。\nprincipal＝認証主体。principle＝原理・原則と取り違えない。",
+ "distractors_ja": [
+  "これは grant の意味です。service principal は「アプリやサービスに付与する認証主体」です。",
+  "正解。service principal は「アプリやサービスに付与する認証主体」です。",
+  "これは ungranted の意味です。service principal は「アプリやサービスに付与する認証主体」です。",
+  "これは govern の意味です。service principal は「アプリやサービスに付与する認証主体」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

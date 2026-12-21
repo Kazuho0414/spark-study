@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nquery-side",
+ "stem_ja": "「query-side」の意味として最も適切なものを選んでください。",
+ "options": [
+  "意味・意味に基づく・意味的に",
+  "問い合わせの実行側・クエリ側の",
+  "利用者が明示的に述べた",
+  "機密性の高い・影響を受けやすい"
+ ],
+ "options_ja": [
+  "意味・意味に基づく・意味的に",
+  "問い合わせの実行側・クエリ側の",
+  "利用者が明示的に述べた",
+  "機密性の高い・影響を受けやすい"
+ ],
+ "explanation_ja": "query-side ＝ 問い合わせの実行側・クエリ側の。\nsemantic/vector検索、keyword/full-text検索、hybrid検索の役割を区別する。",
+ "distractors_ja": [
+  "これは semantic の意味です。query-side は「問い合わせの実行側・クエリ側の」です。",
+  "正解。query-side は「問い合わせの実行側・クエリ側の」です。",
+  "これは user-stated の意味です。query-side は「問い合わせの実行側・クエリ側の」です。",
+  "これは sensitive の意味です。query-side は「問い合わせの実行側・クエリ側の」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

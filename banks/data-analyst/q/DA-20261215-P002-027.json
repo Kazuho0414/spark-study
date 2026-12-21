@@ -1,0 +1,28 @@
+{
+ "stem": "What does the variance of a set of numeric values describe?",
+ "options": [
+  "How far one observation is from the dataset as a whole.",
+  "How far one observation is from the dataset’s maximum or minimum.",
+  "Where the center of the values lies.",
+  "How widely the values are dispersed around their mean."
+ ],
+ "source_explanation": "Correct Answer\n\nD. How widely the values are dispersed around their mean.\n\nExam Reasoning Explanation\n\nVariance is a measure of spread across a set of values. It considers the values’ squared deviations from their mean, so D describes the quantity being measured.\n\nKey Exam Clues\n\n- “Set of numeric values” — hard constraint: Calls for a measure describing the group, not one observation.\n\n- “Variance” — technical signal: Identifies a measure of dispersion.\n\nWhy This Is Correct\n\nValues close to their mean produce a lower variance; values farther from it produce a higher variance. Squaring the deviations gives larger departures more weight.\n\nWhy the Other Options Are Not the Best Fit\n\n- Option A — Incorrect: A single observation’s deviation does not describe the spread of the entire set.\n\n- Option B — Incorrect: A distance to an extreme value is not variance. The range, for comparison, uses the difference between the maximum and minimum.\n\n- Option C — Different use case: The mean and median describe central tendency; variance describes dispersion around a center.\n\nExam Trap\n\nDo not confuse a measure of center with a measure of spread. Two datasets can have the same mean but different variances.\n\nFoundation Concept\n\nVariance combines squared distances from the mean into one measure. Sample and population variance use different divisors; in Databricks SQL, `variance()` calculates sample variance.\n\nReal-World Connection\n\nTwo stores might have the same average daily sales, while one has much larger day-to-day swings. Comparing variance helps an analyst see that difference in consistency.\n\nMemory Hook\n\nMean locates the center; variance measures spread around the mean.\n\n30-Second Exam Takeaway\n\nFor variance, look for the option describing the spread of the whole set around its mean. Choose D.\n\nOfficial References\n\n[NIST — Measures of Scale](https://itl.nist.gov/div898/handbook/eda/section3/eda356.htm):\n\nSupports: The definition of variance as a measure based on squared distances from the mean, and its distinction from the range.\n\n[Databricks — variance aggregate function](https://docs.databricks.com/aws/en/sql/language-manual/functions/variance):\n\nSupports: The Databricks SQL `variance()` function and its sample-variance behavior.\n\n[Databricks — Certified Data Analyst Associate exam guide](https://www.databricks.com/sites/default/files/2025-10/databricks-certified-data-analyst-associate-oct-2025.pdf):\n\nSupports: The official objective covering aggregate operations and summary statistics.",
+ "source_option_explanations": [
+  "Option A — Incorrect: A single observation’s deviation does not describe the spread of the entire set.",
+  "Option B — Incorrect: A distance to an extreme value is not variance. The range, for comparison, uses the difference between the maximum and minimum.",
+  "Option C — Different use case: The mean and median describe central tendency; variance describes dispersion around a center.",
+  "Correct Answer\n\nD. How widely the values are dispersed around their mean.\n\nExam Reasoning Explanation\n\nVariance is a measure of spread across a set of values. It considers the values’ squared deviations from their mean, so D describes the quantity being measured.\n\nKey Exam Clues\n\n- “Set of numeric values” — hard constraint: Calls for a measure describing the group, not one observation.\n\n- “Variance” — technical signal: Identifies a measure of dispersion.\n\nWhy This Is Correct\n\nValues close to their mean produce a lower variance; values farther from it produce a higher variance. Squaring the deviations gives larger departures more weight."
+ ],
+ "references": [
+  "https://docs.databricks.com/aws/en/sql/language-manual/functions/variance"
+ ],
+ "source_url": "https://www.udemy.com/course/databricks-certified-data-analyst-associate-practice-tests-z/",
+ "explanation_ja": "回答後の英語原文解説を参照してください。",
+ "distractors_ja": [
+  "原文解説を参照してください。",
+  "原文解説を参照してください。",
+  "原文解説を参照してください。",
+  "原文解説を参照してください。"
+ ],
+ "validation": "添付の英語原文と正答キーを保持。日本語の全文訳は未収録。原資料に由来する旧UI・用語を含みます。"
+}

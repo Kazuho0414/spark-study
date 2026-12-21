@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\narguments",
+ "stem_ja": "「arguments」の意味として最も適切なものを選んでください。",
+ "options": [
+  "即時の・直ちに",
+  "引数・論じる",
+  "構成・アーキテクチャ",
+  "層・処理レイヤー"
+ ],
+ "options_ja": [
+  "即時の・直ちに",
+  "引数・論じる",
+  "構成・アーキテクチャ",
+  "層・処理レイヤー"
+ ],
+ "explanation_ja": "arguments ＝ 引数・論じる。",
+ "distractors_ja": [
+  "これは immediate の意味です。arguments は「引数・論じる」です。",
+  "正解。arguments は「引数・論じる」です。",
+  "これは architecture の意味です。arguments は「引数・論じる」です。",
+  "これは layer の意味です。arguments は「引数・論じる」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

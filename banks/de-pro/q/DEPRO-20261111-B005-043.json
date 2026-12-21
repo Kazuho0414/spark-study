@@ -1,0 +1,32 @@
+{
+ "stem": "A Spark aggregation groups a very large activity dataset by `user_id`. A small number of users have millions of records, causing uneven shuffle partitions, straggler tasks, and excessive runtime.\n\nWhich technique directly addresses this aggregation skew?",
+ "options": [
+  "A. Increase only the Spark driver’s memory and rerun the aggregation.",
+  "B. Remove high-volume users before performing the aggregation.",
+  "C. Distribute records for high-volume users across salted keys, perform a partial aggregation, remove the salt, and aggregate again by the original key.",
+  "D. Convert the DataFrame aggregation to `reduceByKey` to eliminate shuffling."
+ ],
+ "stem_ja": "Spark集計が非常に大きなアクティビティデータをuser_idでグループ化しています。少数の利用者に数百万件が集中し、シャッフルパーティションの偏り、遅いタスク、長い実行時間が発生しています。\n\nこの集計のスキューへ直接対処する手法はどれですか。",
+ "options_ja": [
+  "ドライバーのメモリだけを増やして再実行する。",
+  "大量データを持つ利用者を集計前に除外する。",
+  "大量データのキーにソルトを付けて分散し、部分集計後にソルトを除いて元のキーで再集計する。",
+  "DataFrame集計をreduceByKeyへ変えてシャッフルをなくす。"
+ ],
+ "explanation_ja": "特定キーへ負荷が集中する場合、ソルトでそのキーを複数に分け、部分集計を並列化します。最後に元のキーへまとめ直せば結果を維持できます。平均などは単純に平均を再平均せず、合計と件数を組み合わせます。「重いキーを分割→部分集計→元キーへ統合」が基本です。",
+ "distractors_ja": [
+  "エグゼキューターの特定パーティションへの偏りは、ドライバーのメモリ増量だけでは解消しません。",
+  "利用者を除外すると集計結果を変えてしまい、正しい結果を保つ性能改善ではありません。",
+  "偏ったキーの処理を複数タスクへ分散し、最後に正しく統合する方法です。",
+  "reduceByKeyでもキー別のデータ移動が必要で、ホットキーの偏りも自動消滅しません。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/sql-performance-tuning.html",
+ "references": [
+  "https://spark.apache.org/docs/latest/sql-performance-tuning.html",
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.groupBy.html",
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.functions.rand.html",
+  "https://spark.apache.org/docs/latest/api/python/reference/api/pyspark.RDD.reduceByKey.html"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

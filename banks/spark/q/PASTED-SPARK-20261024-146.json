@@ -1,0 +1,46 @@
+{
+ "stem": "Consider the following code snippet:\n\n```\nimport pyspark.pandas as ps\npsdf = ps.DataFrame({'col': [1, 2], 'col2': [3, 4]})\n```\n\nWhich method should be used to convert a Pandas API on Spark DataFrame (`pyspark.pandas.DataFrame`) into a standard PySpark DataFrame (`pyspark.sql.DataFrame`)?",
+ "options": [
+  "A.\n`psdf.to_spark()`",
+  "B.\n`psdf.to_pyspark()`",
+  "C.\n`psdf.to_pandas()`",
+  "D.\n`psdf.to_dataframe()`"
+ ],
+ "explanation_ja": "Pandas API on Sparkのto_sparkで通常のSpark DataFrameへ変換する。",
+ "distractors_ja": [
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/api/python/reference/pyspark.pandas/api/pyspark.pandas.DataFrame.to_pandas.html",
+ "source_explanation": "Correct Answer: A\n\n`psdf.to_spark()`\n\nWhy this option is correct\n\nThe Pandas API on Spark (`pyspark.pandas` or `pandas-on-Spark`) provides a method `to_spark()` that converts a pyspark.pandas.DataFrame into a PySpark DataFrame (`pyspark.sql.DataFrame`).\n\nExample:\n\n```\nimport pyspark.pandas as ps\n \npsdf = ps.DataFrame({'col': [1, 2], 'col2': [3, 4]})\n \nspark_df = psdf.to_spark()\n```\n\nAfter conversion:\n\n- \n`psdf` → Pandas API on Spark DataFrame\n\n- \n`spark_df` → Standard PySpark DataFrame\n\nThis conversion is useful when switching from pandas-style operations to Spark SQL/DataFrame operations.\n\nNeed-to-know foundational concept\n\nThere are three related DataFrame types in the Spark ecosystem:\n\nPandas DataFrame\n• Runs locally in Python memory\n\nPandas API on Spark DataFrame (`pyspark.pandas`)\n• Provides pandas-like syntax\n• Executes operations in a distributed Spark environment\n\nPySpark DataFrame (`pyspark.sql.DataFrame`)\n• Native Spark SQL DataFrame\n• Optimized through Catalyst and Tungsten engines\n\nConversion flow often looks like:\n\n```\npandas DataFrame\n        ↓\npandas-on-Spark DataFrame\n        ↓\nPySpark DataFrame\n```\n\nThe `to_spark()` method performs the second conversion step.\n\nWhy the other options are not the best choice\n\nB. `psdf.to_pyspark()`\n\nThis method does not exist in the Pandas API on Spark.\n\nC. `psdf.to_pandas()`\n\nThis converts the DataFrame to a local pandas DataFrame, not a PySpark DataFrame. It collects all data to the driver, which can cause memory issues for large datasets.\n\nDocumentation:\n[https://spark.apache.org/docs/latest/api/python/reference/pyspark.pandas/api/pyspark.pandas.DataFrame.to_pandas.html](https://spark.apache.org/docs/latest/api/python/reference/pyspark.pandas/api/pyspark.pandas.DataFrame.to_pandas.html)\n\nD. `psdf.to_dataframe()`\n\nThis method does not exist in the Pandas API on Spark.\n\nKey takeaway for the exam\n\nWhen converting between DataFrame types:\n\n• Pandas-on-Spark → PySpark\n\n```\ndf.to_spark()\n```\n\n• Pandas-on-Spark → pandas\n\n```\ndf.to_pandas()\n```\n\nUnderstanding these conversions is important when integrating pandas-style data manipulation with Spark's distributed processing engine.",
+ "source_option_explanations": [
+  "Correct Answer: A\n\n`psdf.to_spark()`\n\nWhy this option is correct\n\nThe Pandas API on Spark (`pyspark.pandas` or `pandas-on-Spark`) provides a method `to_spark()` that converts a pyspark.pandas.DataFrame into a PySpark DataFrame (`pyspark.sql.DataFrame`).\n\nExample:\n\n```\nimport pyspark.pandas as ps\n \npsdf = ps.DataFrame({'col': [1, 2], 'col2': [3, 4]})\n \nspark_df = psdf.to_spark()\n```\n\nAfter conversion:\n\n- \n`psdf` → Pandas API on Spark DataFrame\n\n- \n`spark_df` → Standard PySpark DataFrame\n\nThis conversion is useful when switching from pandas-style operations to Spark SQL/DataFrame operations.",
+  "B. `psdf.to_pyspark()`\n\nThis method does not exist in the Pandas API on Spark.",
+  "C. `psdf.to_pandas()`\n\nThis converts the DataFrame to a local pandas DataFrame, not a PySpark DataFrame. It collects all data to the driver, which can cause memory issues for large datasets.",
+  "D. `psdf.to_dataframe()`\n\nThis method does not exist in the Pandas API on Spark."
+ ],
+ "references": [
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.pandas/api/pyspark.pandas.DataFrame.to_pandas.html"
+ ],
+ "images": [],
+ "revision": null,
+ "validation": "設問・全選択肢を静的確認。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "次のコードを考えます。\n\n```\nimport pyspark.pandas as ps\npsdf = ps.DataFrame({'col': [1, 2], 'col2': [3, 4]})\n```\n\nPandas API on SparkのDataFrame（`pyspark.pandas.DataFrame`）を標準のPySpark DataFrame（`pyspark.sql.DataFrame`）に変換するには、どのメソッドを使用すべきですか？",
+  "options": [
+   "`psdf.to_spark()`",
+   "`psdf.to_pyspark()`",
+   "`psdf.to_pandas()`",
+   "`psdf.to_dataframe()`"
+  ],
+  "explanation": "pandas API on Sparkから通常のSpark DataFrameへの変換はto_sparkです。to_pandasはローカルのpandasへ集める別の操作です。",
+  "reasons": [
+   "指定したSpark DataFrame型へ変換します。",
+   "この名前の変換メソッドではありません。",
+   "通常のpandas DataFrameになり、型の要件と異なります。",
+   "対象のAPI名ではありません。"
+  ]
+ }
+}

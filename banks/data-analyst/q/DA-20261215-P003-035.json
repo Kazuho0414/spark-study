@@ -1,0 +1,29 @@
+{
+ "stem": "An analyst is deciding where analytical data models belong in a Databricks medallion architecture. Which description best matches the Gold layer?",
+ "options": [
+  "It keeps backup copies of every dataset for disaster recovery.",
+  "It holds unprocessed source records for ingestion and schema evolution.",
+  "It cleans, deduplicates, and joins records to produce reliable datasets.",
+  "It provides denormalized, business-ready models for analytics, reporting, and machine learning."
+ ],
+ "source_explanation": "Correct Answer\n\nD. It provides denormalized, business-ready models for analytics, reporting, and machine learning.\n\nExam Reasoning Explanation\n\nIdentify the purpose of each layer: Bronze retains raw source data, Silver prepares validated data, and Gold presents data shaped for business consumption. Because the question asks where analytical models are published, D is the best match.\n\nKey Exam Clues\n\n- “Analytical data models” — technical signal: Look for data organized around business questions.\n\n- “Gold layer” — technical signal: This is the consumer-ready stage of the medallion pattern.\n\nWhy This Is Correct\n\nGold datasets are tailored to downstream uses such as dashboards, reporting, and machine learning. They can be aggregated or denormalized to make common analytical queries efficient. Denormalization is a valid Gold design choice, although Gold models can also use dimensional structures such as fact and dimension tables.\n\nWhy the Other Options Are Not the Best Fit\n\n- Option A — Incorrect: Disaster recovery copies are not the defining purpose of the Gold layer; the medallion layers describe how data is prepared for use.\n\n- Option B — Different Use Case: Preserving raw, minimally processed source records describes Bronze.\n\n- Option C — Different Use Case: Cleaning, deduplication, and integration primarily describe Silver. Those steps prepare trustworthy inputs for Gold models.\n\nExam Trap\n\nC is plausible because Gold depends on clean, joined data. The distinction is the output’s purpose: Silver establishes reliable, reusable data, while Gold shapes it for specific analytical consumers. If the question asked where to deduplicate incoming records, C would fit the Silver layer.\n\nFoundation Concept\n\nThe medallion pattern progressively prepares data: Bronze preserves, Silver validates, and Gold serves business needs. These are logical roles, so a particular modeling technique is not mandatory for every Gold dataset.\n\nReal-World Connection\n\nA retailer might clean transactions and product records in Silver, then publish a Gold monthly-revenue model by product category. Dashboard users can query that prepared model without repeatedly joining and aggregating detailed records.\n\nMemory Hook\n\nGold is the business-facing layer: model data for the questions consumers need to answer.\n\n30-Second Exam Takeaway\n\nChoose Gold when an option describes consumer-ready analytical models or aggregates. Choose Bronze for raw ingestion and Silver for cleaning and integration.\n\nOfficial References\n\n[Databricks — What is the medallion lakehouse architecture?:](https://docs.databricks.com/aws/en/lakehouse/medallion)\n\nSupports: The roles of Bronze, Silver, and Gold, including dimensional modeling and analytics in Gold.\n\n[Databricks — Phase 6: Design Delta Lake architecture:](https://docs.databricks.com/aws/en/lakehouse-architecture/deployment-guide/delta-lake)\n\nSupports: Gold datasets as business-specific, potentially denormalized models for BI and machine learning.\n\n[Databricks — Certified Data Analyst Associate exam guide:](https://www.databricks.com/sites/default/files/2025-10/databricks-certified-data-analyst-associate-oct-2025.pdf)\n\nSupports: The objective relating analytical models to the medallion architecture.",
+ "source_option_explanations": [
+  "Option A — Incorrect: Disaster recovery copies are not the defining purpose of the Gold layer; the medallion layers describe how data is prepared for use.",
+  "Option B — Different Use Case: Preserving raw, minimally processed source records describes Bronze.",
+  "Option C — Different Use Case: Cleaning, deduplication, and integration primarily describe Silver. Those steps prepare trustworthy inputs for Gold models.",
+  "Correct Answer\n\nD. It provides denormalized, business-ready models for analytics, reporting, and machine learning.\n\nExam Reasoning Explanation\n\nIdentify the purpose of each layer: Bronze retains raw source data, Silver prepares validated data, and Gold presents data shaped for business consumption. Because the question asks where analytical models are published, D is the best match.\n\nKey Exam Clues\n\n- “Analytical data models” — technical signal: Look for data organized around business questions.\n\n- “Gold layer” — technical signal: This is the consumer-ready stage of the medallion pattern.\n\nWhy This Is Correct\n\nGold datasets are tailored to downstream uses such as dashboards, reporting, and machine learning. They can be aggregated or denormalized to make common analytical queries efficient. Denormalization is a valid Gold design choice, although Gold models can also use dimensional structures such as fact and dimension tables."
+ ],
+ "references": [
+  "https://docs.databricks.com/aws/en/lakehouse/medallion",
+  "https://docs.databricks.com/aws/en/lakehouse-architecture/deployment-guide/delta-lake"
+ ],
+ "source_url": "https://www.udemy.com/course/databricks-certified-data-analyst-associate-practice-tests-z/",
+ "explanation_ja": "回答後の英語原文解説を参照してください。",
+ "distractors_ja": [
+  "原文解説を参照してください。",
+  "原文解説を参照してください。",
+  "原文解説を参照してください。",
+  "原文解説を参照してください。"
+ ],
+ "validation": "添付の英語原文と正答キーを保持。日本語の全文訳は未収録。原資料に由来する旧UI・用語を含みます。"
+}

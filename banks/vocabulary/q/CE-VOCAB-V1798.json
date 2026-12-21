@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nat runtime",
+ "stem_ja": "「at runtime」の意味として最も適切なものを選んでください。",
+ "options": [
+  "ツールの名前・説明・引数を含む定義",
+  "対話ターンごとの・1ターン当たり",
+  "実行時に",
+  "日付の範囲・期間"
+ ],
+ "options_ja": [
+  "ツールの名前・説明・引数を含む定義",
+  "対話ターンごとの・1ターン当たり",
+  "実行時に",
+  "日付の範囲・期間"
+ ],
+ "explanation_ja": "at runtime ＝ 実行時に。\nruntimeは実行時、initializationは初期化、deploymentは配備。",
+ "distractors_ja": [
+  "これは tool definition の意味です。at runtime は「実行時に」です。",
+  "これは per-turn の意味です。at runtime は「実行時に」です。",
+  "正解。at runtime は「実行時に」です。",
+  "これは date-range の意味です。at runtime は「実行時に」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

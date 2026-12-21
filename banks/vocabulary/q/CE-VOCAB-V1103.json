@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nsynchronous",
+ "stem_ja": "「synchronous」の意味として最も適切なものを選んでください。",
+ "options": [
+  "複合的な・複数要素からなる",
+  "同期的な・完了を待って進む",
+  "自動の・自動的に・自動化された",
+  "関数・機能・機能面の"
+ ],
+ "options_ja": [
+  "複合的な・複数要素からなる",
+  "同期的な・完了を待って進む",
+  "自動の・自動的に・自動化された",
+  "関数・機能・機能面の"
+ ],
+ "explanation_ja": "synchronous ＝ 同期的な・完了を待って進む。",
+ "distractors_ja": [
+  "これは compound の意味です。synchronous は「同期的な・完了を待って進む」です。",
+  "正解。synchronous は「同期的な・完了を待って進む」です。",
+  "これは automatic の意味です。synchronous は「同期的な・完了を待って進む」です。",
+  "これは function の意味です。synchronous は「同期的な・完了を待って進む」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

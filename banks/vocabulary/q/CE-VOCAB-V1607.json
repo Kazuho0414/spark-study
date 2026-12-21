@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nper-step",
+ "stem_ja": "「per-step」の意味として最も適切なものを選んでください。",
+ "options": [
+  "新しさ・直近であること",
+  "使ったトークン量",
+  "〜当たり・〜ごとに",
+  "手順ごとの・1手順当たり"
+ ],
+ "options_ja": [
+  "新しさ・直近であること",
+  "使ったトークン量",
+  "〜当たり・〜ごとに",
+  "手順ごとの・1手順当たり"
+ ],
+ "explanation_ja": "per-step ＝ 手順ごとの・1手順当たり。\n前後関係、期間、またぐ範囲、対象内に収まるかを確認する。",
+ "distractors_ja": [
+  "これは recency の意味です。per-step は「手順ごとの・1手順当たり」です。",
+  "これは token usage の意味です。per-step は「手順ごとの・1手順当たり」です。",
+  "これは per の意味です。per-step は「手順ごとの・1手順当たり」です。",
+  "正解。per-step は「手順ごとの・1手順当たり」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

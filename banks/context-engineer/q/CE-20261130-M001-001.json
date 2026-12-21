@@ -1,0 +1,31 @@
+{
+ "stem": "A hospital analytics team compared two compaction prompts on the same 50 cohort-building tasks, reading token usage from the MLflow traces.\n\nPrompt A (aggressive) wrote summaries one fifth the size of prompt B (conservative). After each compaction with A, the agent re-ran schema lookups and queries it had already made, and total tokens per task came out 30% higher than with B. Success rates were equal.\n\nWhich conclusion fits?",
+ "options": [
+  "Keep prompt A, because its summaries are one fifth the size, and summary size is what sets the cost of each later turn.",
+  "Choose prompt B, since the details A drops get fetched again, so total tokens per task set the cost, not summary size.",
+  "Keep prompt A but compact twice as often, so each summary drops fewer details and the agent re-runs fewer of its lookups.",
+  "Keep prompt A and cache lookup results outside the context, since the extra tokens come from the tool calls."
+ ],
+ "source_explanation": "Aggressive compaction looks cheaper when you only compare summary sizes, but if it drops details the agent still needs, the agent spends tokens fetching them again and can end up costing more than a fuller summary.\n\nThe fair comparison is total tokens per task at equal quality, which MLflow traces show because they record token usage for every step.\n\nIn practice, judge a compaction prompt by cost per completed task, not by how small its summaries are.\n\nResources:\n• [Databricks Docs — Tracing overview](https://docs.databricks.com/aws/en/mlflow3/genai/tracing/)\n• [Anthropic Engineering — Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://docs.databricks.com/aws/en/mlflow3/genai/tracing/",
+  "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
+ ],
+ "stem_ja": "ある病院の分析チームは、同じ50件のコホート作成タスクで二つのコンパクションプロンプトを比較し、MLflowトレースからトークン使用量を読み取った。\n\n積極的なプロンプトAの要約サイズは、保守的なプロンプトBの5分の1だった。Aでコンパクションするたびに、エージェントは既に実施したスキーマ照会やクエリを再実行し、タスク当たりの合計トークンはBより30%多くなった。成功率は同じだった。\n\n適切な結論はどれか？",
+ "options_ja": [
+  "Aを使い続ける。要約が5分の1であり、後の各ターンの費用を決めるのは要約サイズだからである。",
+  "Bを選ぶ。Aが削除した詳細は再取得されるため、費用を決めるのは要約サイズではなくタスク当たりの合計トークンだからである。",
+  "Aを維持し、コンパクションの頻度を2倍にする。各要約が落とす詳細を減らし、照会の再実行を減らすためである。",
+  "Aを維持し、照会結果をコンテキスト外へキャッシュする。余分なトークンはツール呼び出しから生じるためである。"
+ ],
+ "explanation_ja": "小さい要約が必ず安いとは限らない。必要な詳細を消すと、エージェントが照会し直し、その入力・出力を再び読むため費用が増える。同じ成功率なら、完了までの合計トークンが少ないBを選ぶ。圧縮の評価は一回の要約サイズではなく、再取得まで含めたタスク全体の品質と費用で比較する。",
+ "distractors_ja": [
+  "実測ではAの合計トークンが30%多く、要約だけの比較は不十分である。",
+  "正解。品質が等しいとき、タスク全体の測定費用が少ないBが適切である。",
+  "頻度を増やせば改善するという測定はなく、要約処理や再取得を増やす可能性もある。",
+  "キャッシュしても、必要な詳細を再取得してモデルに読む負荷が必ず消えるわけではない。"
+ ],
+ "validation": "提供されたMock Exam 1 問1。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

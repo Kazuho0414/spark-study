@@ -1,0 +1,46 @@
+{
+ "stem": "A developer is building a Spark application that processes a large dataset using SQL queries. Even though the cluster has ample resources, the developer observes that executors remain idle for most of the execution time. Logs show that each stage has only a small number of tasks, which leads to poor utilization of the cluster.\n\nWhich action should the developer take to improve cluster utilization?",
+ "options": [
+  "A.\nIncrease the value of `spark.sql.shuffle.partitions`.",
+  "B.\nDecrease the value of `spark.sql.shuffle.partitions`.",
+  "C.\nIncrease the size of the dataset so that more partitions are created.",
+  "D.\nEnable dynamic resource allocation to automatically scale cluster resources."
+ ],
+ "explanation_ja": "shuffle後のtaskが少なすぎるならshuffle partitionsの調整を検討する。AQEが集約する設定にも注意する。",
+ "distractors_ja": [
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/sql-performance-tuning.html#other-configuration-options",
+ "source_explanation": "Correct answer: A\n\nWhy this option is correct\n\nThe observation that executors remain idle while each stage has only a small number of tasks indicates that the dataset has too few partitions. In Spark, parallelism is determined by the number of partitions, because each partition corresponds to one task.\n\nWhen the number of partitions is small:\n\n- \nOnly a few tasks are created.\n\n- \nOnly a few executors can run tasks simultaneously.\n\n- \nRemaining executors stay idle, causing poor cluster utilization.\n\nIn Spark SQL workloads, the number of partitions created during shuffle operations (such as joins, aggregations, and groupBy operations) is controlled by:\n\n```\nspark.sql.shuffle.partitions\n```\n\nThe default value is 200.\n\nIf the job currently produces fewer partitions than the available executor cores, increasing this configuration will:\n\n- \nCreate more shuffle partitions\n\n- \nGenerate more tasks per stage\n\n- \nImprove parallelism and cluster utilization\n\nExample configuration:\n\n```\nspark.conf.set(\"spark.sql.shuffle.partitions\", 500)\n```\n\nOfficial documentation:\n[https://spark.apache.org/docs/latest/sql-performance-tuning.html#other-configuration-options](https://spark.apache.org/docs/latest/sql-performance-tuning.html#other-configuration-options)\n\nThe documentation explains that `spark.sql.shuffle.partitions` controls the number of partitions created for shuffle operations, which directly impacts task parallelism.\n\nWhy the other options are not the best choice\n\nOption B — Decrease `spark.sql.shuffle.partitions`\n\nDecreasing the number of shuffle partitions would reduce the number of tasks even further, making the underutilization problem worse.\n\nOption C — Increase dataset size\n\nIncreasing the dataset size is not a practical or logical solution. The problem is related to partitioning and task parallelism, not dataset size.\n\nOption D — Enable dynamic resource allocation\n\nDynamic resource allocation adjusts the number of executors, but the issue here is insufficient tasks per stage, not insufficient executors. Even if more executors are available, they will remain idle if the job produces too few tasks.\n\nNeed-to-know foundational concept\n\nSpark parallelism depends on partitions, not cluster size.\n\nKey rule:\n\n```\n1 partition = 1 task\n```\n\nIf a cluster has:\n\n- \n50 executor cores\n\n- \nbut only 10 partitions\n\nThen only 10 tasks can run concurrently, leaving 40 cores idle.\n\nFor SQL operations involving shuffles (joins, aggregations), the configuration controlling parallelism is:\n\n```\nspark.sql.shuffle.partitions\n```\n\nProper tuning of this parameter is critical for achieving optimal cluster utilization and job performance.",
+ "source_option_explanations": [
+  "Correct answer: A\n\nWhy this option is correct\n\nThe observation that executors remain idle while each stage has only a small number of tasks indicates that the dataset has too few partitions. In Spark, parallelism is determined by the number of partitions, because each partition corresponds to one task.\n\nWhen the number of partitions is small:\n\n- \nOnly a few tasks are created.\n\n- \nOnly a few executors can run tasks simultaneously.\n\n- \nRemaining executors stay idle, causing poor cluster utilization.\n\nIn Spark SQL workloads, the number of partitions created during shuffle operations (such as joins, aggregations, and groupBy operations) is controlled by:\n\n```\nspark.sql.shuffle.partitions\n```\n\nThe default value is 200.\n\nIf the job currently produces fewer partitions than the available executor cores, increasing this configuration will:\n\n- \nCreate more shuffle partitions\n\n- \nGenerate more tasks per stage\n\n- \nImprove parallelism and cluster utilization",
+  "Option B — Decrease `spark.sql.shuffle.partitions`\n\nDecreasing the number of shuffle partitions would reduce the number of tasks even further, making the underutilization problem worse.",
+  "Option C — Increase dataset size\n\nIncreasing the dataset size is not a practical or logical solution. The problem is related to partitioning and task parallelism, not dataset size.",
+  "Option D — Enable dynamic resource allocation\n\nDynamic resource allocation adjusts the number of executors, but the issue here is insufficient tasks per stage, not insufficient executors. Even if more executors are available, they will remain idle if the job produces too few tasks."
+ ],
+ "references": [
+  "https://spark.apache.org/docs/latest/sql-performance-tuning.html#other-configuration-options"
+ ],
+ "images": [],
+ "revision": null,
+ "validation": "設問・全選択肢を静的確認。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "開発者は、SQLクエリで大規模データセットを処理するSparkアプリケーションを構築しています。クラスターには十分なリソースがありますが、実行時間の大部分でExecutorがアイドル状態になっています。ログを見ると各ステージのタスク数が少なく、クラスターの利用率が低くなっています。\n\nクラスターの利用率を改善するには、何をすべきですか？",
+  "options": [
+   "`spark.sql.shuffle.partitions`の値を増やす。",
+   "`spark.sql.shuffle.partitions`の値を減らす。",
+   "より多くのパーティションが作られるよう、データセットのサイズを大きくする。",
+   "動的リソース割り当てを有効にし、クラスターリソースを自動的に増減させる。"
+  ],
+  "explanation": "シャッフル後のパーティションが少ないと、並列に動けるタスクも少なくなります。shuffle.partitionsの増加を検討し、AQEによるパーティション結合後の数も確認します。",
+  "reasons": [
+   "シャッフル後の並列度を増やすための設定です。",
+   "タスク数がさらに減り、利用率の改善につながりにくくなります。",
+   "必要のないデータを増やしても、適切な性能対策にはなりません。",
+   "エグゼキューターを増減しても、少ないタスク自体は増えません。"
+  ]
+ }
+}

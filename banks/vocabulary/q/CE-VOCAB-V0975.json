@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\ntechnique",
+ "stem_ja": "「technique」の意味として最も適切なものを選んでください。",
+ "options": [
+  "特定の意図に対応した",
+  "技法・手法",
+  "〜を超えて・〜の範囲外で",
+  "一貫した・整合性のある"
+ ],
+ "options_ja": [
+  "特定の意図に対応した",
+  "技法・手法",
+  "〜を超えて・〜の範囲外で",
+  "一貫した・整合性のある"
+ ],
+ "explanation_ja": "technique ＝ 技法・手法。",
+ "distractors_ja": [
+  "これは intent-specific の意味です。technique は「技法・手法」です。",
+  "正解。technique は「技法・手法」です。",
+  "これは beyond の意味です。technique は「技法・手法」です。",
+  "これは consistent の意味です。technique は「技法・手法」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

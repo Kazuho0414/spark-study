@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nsimilar",
+ "stem_ja": "「similar」の意味として最も適切なものを選んでください。",
+ "options": [
+  "部分的な・一部だけの",
+  "完了する・完全な・すべて含む",
+  "同一の・完全に同じ",
+  "類似した・類似度"
+ ],
+ "options_ja": [
+  "部分的な・一部だけの",
+  "完了する・完全な・すべて含む",
+  "同一の・完全に同じ",
+  "類似した・類似度"
+ ],
+ "explanation_ja": "similar ＝ 類似した・類似度。\nIDによる厳密な照会と、意味による類似検索を区別する。",
+ "distractors_ja": [
+  "これは partial の意味です。similar は「類似した・類似度」です。",
+  "これは complete の意味です。similar は「類似した・類似度」です。",
+  "これは identical の意味です。similar は「類似した・類似度」です。",
+  "正解。similar は「類似した・類似度」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

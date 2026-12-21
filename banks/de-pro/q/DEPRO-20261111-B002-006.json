@@ -1,0 +1,36 @@
+{
+ "stem": "Which package-distribution format does Databricks support for installing and executing custom Python code?",
+ "options": [
+  "A. `sbt` packages",
+  "B. CRAN packages",
+  "C. `npm` packages",
+  "D. Python wheel files",
+  "E. JAR files"
+ ],
+ "stem_ja": "Databricksが、カスタムPythonコードのインストールと実行のためにサポートするパッケージ配布形式はどれですか。",
+ "options_ja": [
+  "sbtのパッケージ。",
+  "CRANのパッケージ。",
+  "npmのパッケージ。",
+  "Pythonホイールファイル。",
+  "JARファイル。"
+ ],
+ "explanation_ja": "Pythonの配布パッケージはwheel（.whl）です。Databricksでライブラリとしてインストールでき、Lakeflow JobsのPython wheelタスクでも利用できます。言語とパッケージ形式の組合せを押さえ、JVM用のJARやR用のCRANと区別します。",
+ "distractors_ja": [
+  "sbtは主にScala/JVMのビルドで使い、Pythonの配布形式ではありません。",
+  "CRANはRのパッケージを扱います。",
+  "npmは主にJavaScriptのパッケージを扱います。",
+  "Python用の標準配布形式で、Databricksでも利用できます。",
+  "JARはJVM用であり、Pythonコードの標準配布形式ではありません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/libraries/",
+ "references": [
+  "https://docs.databricks.com/aws/en/libraries/",
+  "https://docs.databricks.com/aws/en/jobs/how-to/use-python-wheels-in-workflows",
+  "https://docs.databricks.com/aws/en/dev-tools/bundles/library-dependencies",
+  "https://www.databricks.com/sites/default/files/2026-07/databricks-certified-data-engineer-professional-exam-guide-july-3-2026.pdf?utm_source=chatgpt.com",
+  "https://www.databricks.com/sites/default/files/2026-07/databricks-certified-data-engineer-professional-exam-guide-july-3-2026.pdf"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

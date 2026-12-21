@@ -1,0 +1,31 @@
+{
+ "stem": "A travel agency's trip-planning agent should remember each traveller's preferences, such as aisle seats and no overnight flights, in future, unrelated conversations weeks later.\n\nEach conversation's own state is cleared when the session ends. The agent reads and writes these preferences on many turns, so lookups must be fast.\n\nWhich Databricks component should hold them?",
+ "options": [
+  "MLflow 3 traces of past sessions, searched at the start of each new conversation for preference statements.",
+  "A Databricks AI Search index over the transcripts of every past conversation the traveller has had.",
+  "A Lakebase-backed agent memory store keyed by traveller, separate from the session state.",
+  "The session state of the current conversation, with its retention extended so it lasts for weeks."
+ ],
+ "source_explanation": "Databricks separates agent sessions, the state kept for one interaction, from agent memory, the durable facts that should still matter in a future, unrelated conversation. Both are managed stores backed by Lakebase, Databricks' managed Postgres, which suits frequent low-latency reads and writes.\n\nTraveller preferences are memory, so they go in the memory store, which also survives when the session is cleared.\n\nIn practice: put facts that must outlive the conversation in memory, and leave turn-by-turn state in the session.\n\nResources:\n• [Databricks Docs — Agent memory and sessions](https://docs.databricks.com/aws/en/agents/custom-agents/stateful-agents)\n• [Databricks Docs — Lakebase Postgres](https://docs.databricks.com/aws/en/oltp/projects)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://docs.databricks.com/aws/en/agents/custom-agents/stateful-agents",
+  "https://docs.databricks.com/aws/en/oltp/projects"
+ ],
+ "stem_ja": "旅行会社の旅行計画エージェントは、通路側の席や夜行便を避けることなど、旅行者ごとの好みを、数週間後の無関係な会話でも覚えている必要があります。\n\n各会話の状態はセッション終了時に消去されます。エージェントは多くのターンで好みを読み書きするため、高速な検索が必要です。\n\nこれらをどのDatabricks構成要素に保存すべきですか？",
+ "options_ja": [
+  "過去のセッションのMLflow 3トレースに保存し、新しい会話の開始時に好みを述べた箇所を検索する。",
+  "旅行者の過去の全会話の文字起こしを対象とするDatabricks AI Searchインデックスに保存する。",
+  "セッション状態とは別に、旅行者をキーとするLakebaseベースのエージェントメモリストアに保存する。",
+  "現在の会話のセッション状態に保存し、保持期間を数週間に延長する。"
+ ],
+ "explanation_ja": "会話の進行状態と、旅行者に継続して結び付く好みは保存目的が異なります。通路側の席などの長期的な好みは、旅行者IDをキーとする永続メモリに保存し、必要な会話で読み出します。「今の会話はセッション、次の会話にも必要な事実はメモリ」と区別すると選びやすくなります。",
+ "distractors_ja": [
+  "トレースは観測や調査に向く記録で、頻繁な好みの読み書き用ストアには適しません。",
+  "会話全体の意味検索より、明示的な旅行者別メモリの方が要件に直接合います。",
+  "正解です。セッションの終了に依存せず、旅行者の好みを高速に保持・取得できます。",
+  "会話状態を長く保存するだけでは、別の会話にまたがる好みを適切に管理できません。"
+ ],
+ "validation": "提供されたMock Exam 2 問2。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

@@ -1,0 +1,46 @@
+{
+ "stem": "A data engineer has created a large Spark DataFrame df with 1000 partitions and needs to reduce it to 100 partitions.\n\nWhich method allows reducing the number of partitions without reshuffling the data across partitions?",
+ "options": [
+  "A.\nnew_df = df.repartition(100)",
+  "B.\nnew_df = df.limit(100)",
+  "C.\nnew_df = df.head(100)",
+  "D.\nnew_df = df.coalesce(100)"
+ ],
+ "explanation_ja": "既存partitionをshuffleせず減らすにはcoalesce。",
+ "distractors_ja": [
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.coalesce.html",
+ "source_explanation": "Correct Answer: D. new_df = df.coalesce(100)\n\nExplanation:\n\nThe requirement is to reduce the number of partitions from 1000 to 100 without reshuffling the data.\n\nIn Apache Spark, the function designed specifically for this purpose is `coalesce()`. It reduces the number of partitions by merging existing partitions, avoiding a full shuffle of the data across the cluster. Because it minimizes data movement, it is more efficient when decreasing the number of partitions.\n\nCorrect implementation:\n\n```\nnew_df = df.coalesce(100)\n```\n\nExecution behavior:\n\n- \nSpark combines existing partitions into fewer partitions.\n\n- \nData remains mostly in the same nodes.\n\n- \nNo full shuffle is triggered.\n\nThis makes `coalesce()` significantly faster and less resource-intensive than operations that require a full data redistribution.\n\nOfficial documentation:\n[https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.coalesce.html](https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.coalesce.html)\n\nWhy the other options are not the best choice:\n\nA. `new_df = df.repartition(100)`\n`repartition()` always triggers a full shuffle of the data across partitions to evenly redistribute the data. While it can change the partition count, it does not meet the requirement of avoiding a shuffle.\n\nB. `new_df = df.limit(100)`\n`limit()` restricts the number of rows returned, not the number of partitions. It does not modify the partition structure of the DataFrame.\n\nC. `new_df = df.head(100)`\n`head()` retrieves the first 100 rows to the driver program, returning a local collection rather than a DataFrame with fewer partitions. It is unrelated to partition management.\n\nNeed-to-know foundational concept:\n\nSpark provides two primary methods for changing partition counts:\n\n- \ncoalesce()\n\n- \nReduces partitions\n\n- \nAvoids full shuffle\n\n- \nFaster for decreasing partition count\n\n- \nrepartition()\n\n- \nPerforms a full shuffle\n\n- \nEnsures even distribution of data\n\n- \nUseful when increasing partitions or addressing data skew\n\nFor reducing partitions efficiently, `coalesce()` is the preferred method.",
+ "source_option_explanations": [
+  "A. `new_df = df.repartition(100)`\n`repartition()` always triggers a full shuffle of the data across partitions to evenly redistribute the data. While it can change the partition count, it does not meet the requirement of avoiding a shuffle.",
+  "B. `new_df = df.limit(100)`\n`limit()` restricts the number of rows returned, not the number of partitions. It does not modify the partition structure of the DataFrame.",
+  "C. `new_df = df.head(100)`\n`head()` retrieves the first 100 rows to the driver program, returning a local collection rather than a DataFrame with fewer partitions. It is unrelated to partition management.",
+  "Correct Answer: D. new_df = df.coalesce(100)\n\nExplanation:\n\nThe requirement is to reduce the number of partitions from 1000 to 100 without reshuffling the data.\n\nIn Apache Spark, the function designed specifically for this purpose is `coalesce()`. It reduces the number of partitions by merging existing partitions, avoiding a full shuffle of the data across the cluster. Because it minimizes data movement, it is more efficient when decreasing the number of partitions.\n\nCorrect implementation:\n\n```\nnew_df = df.coalesce(100)\n```\n\nExecution behavior:\n\n- \nSpark combines existing partitions into fewer partitions.\n\n- \nData remains mostly in the same nodes.\n\n- \nNo full shuffle is triggered.\n\nThis makes `coalesce()` significantly faster and less resource-intensive than operations that require a full data redistribution."
+ ],
+ "references": [
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.coalesce.html"
+ ],
+ "images": [],
+ "revision": null,
+ "validation": "設問・全選択肢を静的確認。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "データエンジニアが、1000パーティションの大きなSpark DataFrame dfを作成し、100パーティションに減らす必要があります。\n\nパーティション間でデータを再シャッフルせずに、パーティション数を減らせる方法はどれですか。",
+  "options": [
+   "new_df = df.repartition(100)",
+   "new_df = df.limit(100)",
+   "new_df = df.head(100)",
+   "new_df = df.coalesce(100)"
+  ],
+  "explanation": "パーティション数を減らし、再分散を避けるならcoalesceです。limitやheadの数値は、パーティション数ではなく取得する行数を表します。",
+  "reasons": [
+   "数は変わりますが、shuffleを伴います。",
+   "行数を制限する変換です。",
+   "行をdriverへ取得する操作です。",
+   "既存パーティションをまとめ、数を減らします。"
+  ]
+ }
+}

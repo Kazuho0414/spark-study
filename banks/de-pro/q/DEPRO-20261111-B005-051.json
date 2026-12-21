@@ -1,0 +1,35 @@
+{
+ "stem": "A small data engineering team must rapidly deliver a production pipeline that:\n\n- \nIncrementally processes change files from cloud object storage\n\n- \nValidates incoming records\n\n- \nDrops or quarantines invalid data\n\n- \nDelivers clean data to downstream consumers on time\n\n- \nProvides operational and data-quality auditability\n\n- \nMinimizes custom orchestration and maintenance\n\nWhich implementation best satisfies these requirements?",
+ "options": [
+  "A. Use separate Spark jobs for ingestion and UDF-based validation, followed by materialized views in Lakeflow pipelines.",
+  "B. Ingest with Auto Loader and run scheduled SQL transformations through manually orchestrated Lakeflow Jobs.",
+  "C. Build a custom Structured Streaming application with manually managed checkpoints, error routing, and `MERGE` operations.",
+  "D. Use Lakeflow Spark Declarative Pipelines with streaming tables, materialized views, expectations, Auto Loader, and managed incremental processing."
+ ],
+ "stem_ja": "少人数のデータエンジニアリングチームが、本番パイプラインを短期間で提供する必要があります。要件は、クラウドオブジェクトストレージの変更ファイルの増分処理、入力レコードの検証、不正データの破棄または隔離、下流への期限内の正常データ提供、運用・品質の監査可能性、独自のオーケストレーションと保守の最小化です。\n\n最もよく満たす実装はどれですか。",
+ "options_ja": [
+  "取込みとUDF検証を別々のSparkジョブで行い、その後にLakeflowのマテリアライズドビューを置く。",
+  "Auto Loaderで取り込み、手動で組んだLakeflow JobsからSQL変換を定期実行する。",
+  "チェックポイント、エラー振分け、MERGEを手動管理する独自Structured Streamingアプリを作る。",
+  "ストリーミングテーブル、マテリアライズドビュー、期待値、Auto Loader、管理された増分処理を備えるLakeflow Spark Declarative Pipelinesを使う。"
+ ],
+ "explanation_ja": "要件の決め手は、増分取込み・品質検査・依存関係・監視を少人数で管理することです。宣言型パイプラインならこれらを一つの管理基盤へ集約できます。ただし隔離は期待値だけで自動作成されるものではなく、有効・不正の明示的な出力経路を設計します。",
+ "distractors_ja": [
+  "複数の独立ジョブの接続や監視を自分で調整する必要があり、保守最小化に劣ります。",
+  "実現できますが、品質処理やタスク依存の手動オーケストレーションが多く残ります。",
+  "手作業で管理する項目が多く、少人数で短期提供・保守最小化という条件に合いません。",
+  "取込み、品質、依存関係、増分処理、監査ログを管理された仕組みで組み合わせられます。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/ldp/concepts",
+ "references": [
+  "https://docs.databricks.com/aws/en/ldp/concepts",
+  "https://docs.databricks.com/aws/en/ldp/load",
+  "https://docs.databricks.com/aws/en/ldp/expectations",
+  "https://docs.databricks.com/aws/en/ldp/best-practices",
+  "https://docs.databricks.com/aws/en/ldp/materialized-views",
+  "https://docs.databricks.com/aws/en/ldp/best-practices/processing-guarantees",
+  "https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

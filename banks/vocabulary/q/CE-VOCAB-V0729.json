@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nruntime",
+ "stem_ja": "「runtime」の意味として最も適切なものを選んでください。",
+ "options": [
+  "タイムアウト・時間切れ",
+  "対話ターンごとの・1ターン当たり",
+  "より前の・以前の",
+  "実行時・実行環境"
+ ],
+ "options_ja": [
+  "タイムアウト・時間切れ",
+  "対話ターンごとの・1ターン当たり",
+  "より前の・以前の",
+  "実行時・実行環境"
+ ],
+ "explanation_ja": "runtime ＝ 実行時・実行環境。\n情報の時点・更新頻度・保持期間が要件に合うか確認する。\nruntimeは実行時、initializationは初期化、deploymentは配備。",
+ "distractors_ja": [
+  "これは timeout の意味です。runtime は「実行時・実行環境」です。",
+  "これは per-turn の意味です。runtime は「実行時・実行環境」です。",
+  "これは earlier の意味です。runtime は「実行時・実行環境」です。",
+  "正解。runtime は「実行時・実行環境」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

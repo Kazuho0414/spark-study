@@ -1,0 +1,35 @@
+{
+ "stem": "A data engineering team uses the following PySpark batch transformation to generate a customer-level sales summary:\n\n```\nimport pyspark.sql.functions as F\n \n(\n    spark.table(\"silver_customer_sales\")\n        .groupBy(\"customer_id\")\n        .agg(\n            F.min(\"sale_date\").alias(\"first_transaction_date\"),\n            F.max(\"sale_date\").alias(\"last_transaction_date\"),\n            F.mean(\"sale_total\").alias(\"average_sales\"),\n            F.countDistinct(\"order_id\").alias(\"total_orders\"),\n            F.sum(\"sale_total\").alias(\"lifetime_value\")\n        )\n        .write\n        .mode(\"overwrite\")\n        .saveAsTable(\"gold_customer_lifetime_sales_summary\")\n)\n```\n\nAssume that the aggregation logic is correct and that `silver_customer_sales` contains validated and deduplicated data.\n\nWhat happens when this code executes?",
+ "options": [
+  "A. The source table is overwritten using aggregates calculated from the existing gold table.",
+  "B. Only changed rows in the gold table are replaced by matching records based on `customer_id`.",
+  "C. The gold table is completely overwritten with customer aggregates calculated from all current records in the silver table.",
+  "D. Streaming state from previous executions is used to incrementally update the gold table.",
+  "E. New source rows are automatically detected, after which all aggregates are recalculated and the gold table is overwritten."
+ ],
+ "stem_ja": "データエンジニアリングチームが、次のPySparkバッチ変換で顧客単位の売上サマリーを生成しています。\n\n```\nimport pyspark.sql.functions as F\n \n(\n    spark.table(\"silver_customer_sales\")\n        .groupBy(\"customer_id\")\n        .agg(\n            F.min(\"sale_date\").alias(\"first_transaction_date\"),\n            F.max(\"sale_date\").alias(\"last_transaction_date\"),\n            F.mean(\"sale_total\").alias(\"average_sales\"),\n            F.countDistinct(\"order_id\").alias(\"total_orders\"),\n            F.sum(\"sale_total\").alias(\"lifetime_value\")\n        )\n        .write\n        .mode(\"overwrite\")\n        .saveAsTable(\"gold_customer_lifetime_sales_summary\")\n)\n```\n\n集計ロジックは正しく、`silver_customer_sales`には検証済み・重複除去済みのデータが入っているものとします。\n\nこのコードを実行すると、どうなりますか。",
+ "options_ja": [
+  "既存のgoldテーブルから計算した集計値で、ソーステーブルを上書きする。",
+  "customer_idで照合し、変更があった行だけをgoldテーブルで置き換える。",
+  "silverテーブルの現在の全レコードから顧客別に集計し、その結果でgoldテーブル全体を上書きする。",
+  "過去の実行のストリーミング状態を使い、goldテーブルを増分更新する。",
+  "新しいソース行を自動検出した後、すべての集計を再計算し、goldテーブルを上書きする。"
+ ],
+ "explanation_ja": "読み取りは`spark.table`によるバッチで、書き込みはoverwriteです。現在のsilver全体をcustomer_idで集計し、出力先goldの内容を置き換えます。MERGE、readStream、チェックポイントはないため、差分更新や新規行の自動検出とは解釈しません。",
+ "distractors_ja": [
+  "入力はsilver、出力はgoldであり、ソースを上書きしていません。",
+  "変更行だけの照合・更新を行うMERGEは使われていません。",
+  "バッチによる全体集計とoverwriteの意味を正しく説明しています。",
+  "readStreamやwriteStreamがなく、ストリーミング状態は使いません。",
+  "通常のバッチ読み取りに、新規ファイルの自動検出という動作はありません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/pyspark/reference/classes/dataframewriter/mode",
+ "references": [
+  "https://docs.databricks.com/aws/en/pyspark/reference/classes/dataframewriter/mode",
+  "https://docs.databricks.com/aws/en/pyspark/reference/classes/dataframewriter/saveAsTable",
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrameWriter.saveAsTable.html",
+  "https://www.databricks.com/sites/default/files/2025-10/databricks-certified-data-engineer-professional-september"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

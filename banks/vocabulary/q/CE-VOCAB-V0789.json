@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\ntemplate",
+ "stem_ja": "「template」の意味として最も適切なものを選んでください。",
+ "options": [
+  "ひな型・テンプレート",
+  "基盤・プラットフォーム",
+  "インターフェース・接続仕様",
+  "置き換える"
+ ],
+ "options_ja": [
+  "ひな型・テンプレート",
+  "基盤・プラットフォーム",
+  "インターフェース・接続仕様",
+  "置き換える"
+ ],
+ "explanation_ja": "template ＝ ひな型・テンプレート。",
+ "distractors_ja": [
+  "正解。template は「ひな型・テンプレート」です。",
+  "これは platform の意味です。template は「ひな型・テンプレート」です。",
+  "これは interface の意味です。template は「ひな型・テンプレート」です。",
+  "これは replace の意味です。template は「ひな型・テンプレート」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

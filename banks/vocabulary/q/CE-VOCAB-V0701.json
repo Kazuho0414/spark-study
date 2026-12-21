@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nenforce",
+ "stem_ja": "「enforce」の意味として最も適切なものを選んでください。",
+ "options": [
+  "強制的に適用する・遵守させる",
+  "生成する・生成処理",
+  "同時に実行される・並行性",
+  "制限する・制約・制限事項"
+ ],
+ "options_ja": [
+  "強制的に適用する・遵守させる",
+  "生成する・生成処理",
+  "同時に実行される・並行性",
+  "制限する・制約・制限事項"
+ ],
+ "explanation_ja": "enforce ＝ 強制的に適用する・遵守させる。",
+ "distractors_ja": [
+  "正解。enforce は「強制的に適用する・遵守させる」です。",
+  "これは generate の意味です。enforce は「強制的に適用する・遵守させる」です。",
+  "これは concurrency の意味です。enforce は「強制的に適用する・遵守させる」です。",
+  "これは restrict の意味です。enforce は「強制的に適用する・遵守させる」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

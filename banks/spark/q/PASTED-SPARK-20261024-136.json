@@ -1,0 +1,64 @@
+{
+ "stem": "Which of the following code snippets returns a new DataFrame containing the mean of column `sqft` from the DataFrame `storesDF`, with the result stored in a column named sqftMean?",
+ "options": [
+  "A.\nstoresDF.withColumn(mean(col(\"sqft\")).alias(\"sqftMean\"))",
+  "B.\nstoresDF.agg(col(\"sqft\").mean().alias(\"sqftMean\"))",
+  "C.\nstoresDF.agg(mean(\"sqft\").alias(\"sqftMean\"))",
+  "D.\nstoresDF.agg(mean(col(\"sqft\")).alias(\"sqftMean\"))",
+  "E.\nstoresDF.withColumn(\"sqftMean\", mean(col(\"sqft\")))"
+ ],
+ "explanation_ja": "meanは列名文字列もColumnも受け付ける。両方をaggとaliasに接続できる。",
+ "distractors_ja": [
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.functions.mean.html",
+ "source_explanation": null,
+ "source_option_explanations": null,
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.functions.mean.html",
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.functions.mean.html",
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.withColumn.html"
+ ],
+ "images": [],
+ "revision": {
+  "id": "20261025-r1",
+  "reason": "meanは列名文字列とColumnを受け付けるためCとDが有効。",
+  "sources": [
+   "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.functions.mean.html"
+  ],
+  "original_stem": "Which of the following code snippets returns a new DataFrame containing the mean of column `sqft` from the DataFrame `storesDF`, with the result stored in a column named sqftMean?",
+  "original_options": [
+   "A.\nstoresDF.withColumn(mean(col(\"sqft\")).alias(\"sqftMean\"))",
+   "B.\nstoresDF.agg(col(\"sqft\").mean().alias(\"sqftMean\"))",
+   "C.\nstoresDF.agg(mean(\"sqft\").alias(\"sqftMean\"))",
+   "D.\nstoresDF.agg(mean(col(\"sqft\")).alias(\"sqftMean\"))",
+   "E.\nstoresDF.withColumn(\"sqftMean\", mean(col(\"sqft\")))"
+  ],
+  "original_correct": [
+   "D"
+  ]
+ },
+ "validation": "公式仕様に基づき訂正。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "DataFrame `storesDF`の`sqft`列の平均を計算し、その結果をsqftMeanという名前の列に格納した新しいDataFrameを返すコードはどれですか？",
+  "options": [
+   "storesDF.withColumn(mean(col(\"sqft\")).alias(\"sqftMean\"))",
+   "storesDF.agg(col(\"sqft\").mean().alias(\"sqftMean\"))",
+   "storesDF.agg(mean(\"sqft\").alias(\"sqftMean\"))",
+   "storesDF.agg(mean(col(\"sqft\")).alias(\"sqftMean\"))",
+   "storesDF.withColumn(\"sqftMean\", mean(col(\"sqft\")))"
+  ],
+  "explanation": "全体の平均はaggで集約します。meanは列名文字列とColumn式の両方を受け付け、aliasで結果の列名を指定できます。",
+  "reasons": [
+   "withColumnには列名と式が必要で、全体集約の書き方にもなっていません。",
+   "meanはColumnのメソッドとしてではなく、関数として呼びます。",
+   "列名文字列を使う有効な集約です。",
+   "Column式を使う有効な集約です。",
+   "通常の列追加だけで全体平均を集約する書き方ではありません。"
+  ]
+ }
+}

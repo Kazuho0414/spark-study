@@ -1,0 +1,33 @@
+{
+ "stem": "A team is establishing separate development, testing, and production environments for a new pipeline. Developers need realistic data for code and data-quality testing. A junior engineer proposes mounting production storage into development, where all users currently have workspace-administrator privileges.\n\nWhich approach best follows current Databricks security and SDLC practices?",
+ "options": [
+  "A. Place development, testing, and production code and data in one workspace to reduce administration.",
+  "B. Isolate the environments using separate workspaces and catalogs; use sanitized production-like data where possible, or grant strictly read-only access when approved access to production data is necessary.",
+  "C. Mount production storage into development because credential passthrough always validates each user’s production permissions.",
+  "D. Mount production storage with write access because Delta time travel guarantees that deleted production data can always be recovered."
+ ],
+ "stem_ja": "チームは新しいパイプライン用に開発・テスト・本番を分離した環境を整えています。開発者はコードとデータ品質のテストに現実的なデータを必要とします。若手エンジニアは、全員がワークスペース管理者になっている開発環境へ、本番ストレージをマウントする案を示しました。\n\n現在のDatabricksのセキュリティおよびSDLCの実践に最も合う方法はどれですか。",
+ "options_ja": [
+  "管理作業を減らすため、開発・テスト・本番のコードとデータを1つのワークスペースへ配置する。",
+  "別ワークスペースとカタログで環境を分離する。可能なら機微情報を除いた本番相当データを使い、本番アクセスが承認されて必要な場合も厳密に読取り専用とする。",
+  "認証情報パススルーは常に各ユーザーの本番権限を検証するため、本番ストレージを開発へマウントする。",
+  "Deltaタイムトラベルで削除した本番データは必ず復元できるため、書込み権限付きで本番ストレージをマウントする。"
+ ],
+ "explanation_ja": "テストではコードの失敗や誤操作が起こるため、本番を変更できない境界が重要です。環境ごとのワークスペースとカタログを分け、原則として匿名化などを施した本番相当データを使います。承認された本番参照も最小権限に限定します。タイムトラベルは、削除済みファイルや保持期限を超えた履歴まで永久に復元する保証にはなりません。",
+ "distractors_ja": [
+  "環境の分離という目的に反し、開発中の誤操作が本番へ影響する範囲を広げます。",
+  "環境分離と最小権限を組み合わせ、テストの現実性と本番の保護を両立します。",
+  "マウントやパススルーだけを根拠に、管理者権限のある開発環境を安全と判断できません。",
+  "タイムトラベルには保持条件があります。復旧できるという想定で本番の広い書込み権限を与えるのは不適切です。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/developers/best-practices",
+ "references": [
+  "https://docs.databricks.com/aws/en/developers/best-practices",
+  "https://docs.databricks.com/aws/en/lakehouse-architecture/deployment-guide/workspace-strategy",
+  "https://docs.databricks.com/aws/en/data-governance/unity-catalog/access-control/workspace-catalog-binding?utm_source=chatgpt.com",
+  "https://docs.databricks.com/aws/en/data-governance/unity-catalog/access-control/workspace-catalog-binding",
+  "https://docs.databricks.com/aws/en/dbfs/unity-catalog"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

@@ -1,0 +1,26 @@
+{
+ "stem": "この語彙は何か？\npre-filtered",
+ "stem_ja": "「pre-filtered」の意味として最も適切なものを選んでください。",
+ "options": [
+  "取得した後で条件に合う候補だけを残した",
+  "取得候補を順位順に並べ替えた",
+  "条件による絞り込みをしていない",
+  "事前に条件で絞り込んだ"
+ ],
+ "options_ja": [
+  "取得した後で条件に合う候補だけを残した",
+  "取得候補を順位順に並べ替えた",
+  "条件による絞り込みをしていない",
+  "事前に条件で絞り込んだ"
+ ],
+ "explanation_ja": "pre-filtered ＝ 事前に条件で絞り込んだ。\n否定・限定・比較の境界や適用時点が答えを左右する。表現をひとまとまりで読む。\nfilterは候補の除外、rankは順序、rerankは取得候補の再順位付け。",
+ "distractors_ja": [
+  "取得後のpost-filteringの説明です。preは事前を表します。",
+  "rankingは順位付けです。filteredは条件で候補を絞った状態です。",
+  "こちらはunfilteredです。un-が付くと絞り込みなしの意味になります。",
+  "正解。pre-filtered は「事前に条件で絞り込んだ」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "retired": true
+}

@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nCustom Agents",
+ "stem_ja": "「Custom Agents」の意味として最も適切なものを選んでください。",
+ "options": [
+  "問題に最も適切に対処する",
+  "独自に実装するエージェント",
+  "対象・対象とする・狙った",
+  "Bricks（Agent Bricksの名称要素）に関する名称"
+ ],
+ "options_ja": [
+  "問題に最も適切に対処する",
+  "独自に実装するエージェント",
+  "対象・対象とする・狙った",
+  "Bricks（Agent Bricksの名称要素）に関する名称"
+ ],
+ "explanation_ja": "Custom Agents ＝ 独自に実装するエージェント。",
+ "distractors_ja": [
+  "これは best addresses の意味です。Custom Agents は「独自に実装するエージェント」です。",
+  "正解。Custom Agents は「独自に実装するエージェント」です。",
+  "これは target の意味です。Custom Agents は「独自に実装するエージェント」です。",
+  "これは bricks の意味です。Custom Agents は「独自に実装するエージェント」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

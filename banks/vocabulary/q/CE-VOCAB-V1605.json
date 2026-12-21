@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nexecuted-span",
+ "stem_ja": "「executed-span」の意味として最も適切なものを選んでください。",
+ "options": [
+  "スパン・トレース内の1処理区間",
+  "トレース・実行過程の記録",
+  "実際に実行された処理区間",
+  "呼び出す・呼び出し"
+ ],
+ "options_ja": [
+  "スパン・トレース内の1処理区間",
+  "トレース・実行過程の記録",
+  "実際に実行された処理区間",
+  "呼び出す・呼び出し"
+ ],
+ "explanation_ja": "executed-span ＝ 実際に実行された処理区間。\nrun・call・span・traceは実行の粒度が違う。1依頼に複数回のモデル呼出しがある。",
+ "distractors_ja": [
+  "これは span の意味です。executed-span は「実際に実行された処理区間」です。",
+  "これは trace の意味です。executed-span は「実際に実行された処理区間」です。",
+  "正解。executed-span は「実際に実行された処理区間」です。",
+  "これは call の意味です。executed-span は「実際に実行された処理区間」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

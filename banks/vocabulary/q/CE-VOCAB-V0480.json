@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nsample",
+ "stem_ja": "「sample」の意味として最も適切なものを選んでください。",
+ "options": [
+  "空間・領域・Genie space",
+  "信頼された・承認された",
+  "規模・尺度・スケーリング",
+  "標本・例・サンプリング"
+ ],
+ "options_ja": [
+  "空間・領域・Genie space",
+  "信頼された・承認された",
+  "規模・尺度・スケーリング",
+  "標本・例・サンプリング"
+ ],
+ "explanation_ja": "sample ＝ 標本・例・サンプリング。",
+ "distractors_ja": [
+  "これは space の意味です。sample は「標本・例・サンプリング」です。",
+  "これは trusted の意味です。sample は「標本・例・サンプリング」です。",
+  "これは scale の意味です。sample は「標本・例・サンプリング」です。",
+  "正解。sample は「標本・例・サンプリング」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

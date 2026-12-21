@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\napplication-side",
+ "stem_ja": "「application-side」の意味として最も適切なものを選んでください。",
+ "options": [
+  "サーバー側で行う",
+  "実行する・実行処理",
+  "実行する・1回の実行",
+  "アプリケーション側で行う"
+ ],
+ "options_ja": [
+  "サーバー側で行う",
+  "実行する・実行処理",
+  "実行する・1回の実行",
+  "アプリケーション側で行う"
+ ],
+ "explanation_ja": "application-side ＝ アプリケーション側で行う。\nexecuteとrunは実行、applyは規則の適用。入力・出力と実行対象を確認する。",
+ "distractors_ja": [
+  "元の「アプリケーション側で行う」から対象・前後関係・条件などを変えた説明です。",
+  "これは execute の意味です。application-side は「アプリケーション側で行う」です。",
+  "これは run の意味です。application-side は「アプリケーション側で行う」です。",
+  "正解。application-side は「アプリケーション側で行う」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

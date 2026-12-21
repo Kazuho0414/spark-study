@@ -1,0 +1,33 @@
+{
+ "stem": "During a GDPR compliance review, a team executes the following command against a Delta table:\n\n```\nDELETE FROM users\nWHERE user_id IN (\n    SELECT user_id\n    FROM delete_requests\n);\n```\n\nEach `user_id` is unique, and `delete_requests` contains every user whose information must be erased.\n\nDoes successful execution guarantee that the affected records can no longer be accessed?",
+ "options": [
+  "A. Yes. Delta Lake ACID guarantees permanently erase the underlying data.",
+  "B. No. Earlier table versions and obsolete data files can retain the records until eligible files are physically removed by `VACUUM`.",
+  "C. Yes. Successful execution automatically refreshes the Delta cache and permanently removes the underlying data.",
+  "D. No. Delta Lake provides ACID guarantees for deletions only when `DELETE` is combined with `MERGE INTO`."
+ ],
+ "stem_ja": "GDPR準拠の確認中に、チームがDeltaテーブルへ次のコマンドを実行します。\n\n```\nDELETE FROM users\nWHERE user_id IN (\n    SELECT user_id\n    FROM delete_requests\n);\n```\n\nuser_idはそれぞれ一意で、delete_requestsには消去が必要な全ユーザーが含まれています。\n\n正常に実行されたら、対象レコードへ二度とアクセスできないことが保証されますか。",
+ "options_ja": [
+  "はい。Delta LakeのACID保証が元データを永久消去する。",
+  "いいえ。対象ファイルがVACUUMで物理削除されるまで、古いテーブル版や不要になったファイルにレコードが残る場合がある。",
+  "はい。成功するとDeltaキャッシュが自動更新され、元データを永久削除する。",
+  "いいえ。Delta LakeはDELETEをMERGE INTOと組み合わせる場合だけ、削除のACIDを保証する。"
+ ],
+ "explanation_ja": "DELETEは現在の状態から行を除く操作で、過去ファイルの即時消去ではありません。保持期限とVACUUMを考慮し、削除ベクトルで現行ファイルに残る場合はREORG等も必要です。キャッシュ更新やACID保証だけで、全コピーが物理的に消えたとは判断できません。",
+ "distractors_ja": [
+  "ACIDは一貫した削除のコミットを保証しますが、古いファイルの即時物理消去を保証しません。",
+  "最新状態の削除と、保持された履歴ファイルの物理消去を正しく区別しています。",
+  "キャッシュを更新しても、オブジェクトストレージ上の古いファイルの消去にはなりません。",
+  "独立したDELETEにもACID保証があります。MERGEとの組合せは必要条件ではありません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/ldp/gdpr",
+ "references": [
+  "https://docs.databricks.com/aws/en/ldp/gdpr",
+  "https://docs.databricks.com/aws/en/tables/operations/vacuum",
+  "https://docs.databricks.com/aws/en/tables/history",
+  "https://docs.databricks.com/aws/en/tables/features/deletion-vectors",
+  "https://www.databricks.com/sites/default/files/2026-07/databricks-certified-data-engineer-professional-exam-guide-july-3-2026.pdf"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

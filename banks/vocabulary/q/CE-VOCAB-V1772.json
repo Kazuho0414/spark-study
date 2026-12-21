@@ -1,0 +1,26 @@
+{
+ "stem": "この語彙は何か？\nbroadly-scoped",
+ "stem_ja": "「broadly-scoped」の意味として最も適切なものを選んでください。",
+ "options": [
+  "対象範囲が狭く設定された",
+  "ユーザーIDで対象範囲を限定した",
+  "対象範囲が広く設定された",
+  "患者を指定して対象範囲を限定した"
+ ],
+ "options_ja": [
+  "対象範囲が狭く設定された",
+  "ユーザーIDで対象範囲を限定した",
+  "対象範囲が広く設定された",
+  "患者を指定して対象範囲を限定した"
+ ],
+ "explanation_ja": "broadly-scoped ＝ 対象範囲が広く設定された。\n対象範囲・期間・処理時機・比較の条件を取り違えない。\nscope＝対象範囲、space＝領域やGenieの設定単位。綴りと用途を区別する。",
+ "distractors_ja": [
+  "元の「対象範囲が広く設定された」から対象・前後関係・条件などを変えた説明です。",
+  "これは user-scoped の意味です。broadly-scoped は「対象範囲が広く設定された」です。",
+  "正解。broadly-scoped は「対象範囲が広く設定された」です。",
+  "これは patient-scoped の意味です。broadly-scoped は「対象範囲が広く設定された」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "retired": true
+}

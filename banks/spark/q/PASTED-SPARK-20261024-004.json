@@ -1,0 +1,46 @@
+{
+ "stem": "A data scientist is working with a large dataset in Apache Spark and wants to run SQL queries on a DataFrame. Because the dataset contains sensitive information, access should be limited only to the current Spark session.\n\nWhich method should the data scientist use to create a view from the DataFrame that can be queried with SQL syntax and also avoid conflicts with any previously created view with the same name?",
+ "options": [
+  "A.df.createTempView(\"my_view\")",
+  "B.df.registerTempTable(\"my_view\")",
+  "C.df.createGlobalTempView(\"my_view\")",
+  "D.df.createOrReplaceTempView(\"my_view\")"
+ ],
+ "explanation_ja": "セッション内の一時viewを同名で置き換えるにはcreateOrReplaceTempView。viewはアクセス制御の代わりにはならない。",
+ "distractors_ja": [
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/sql-getting-started.html#running-sql-queries-programmatically",
+ "source_explanation": "Correct Answer: D. df.createOrReplaceTempView(\"my_view\")\n\nExplanation:\n\nIn Apache Spark, a temporary view allows a DataFrame to be queried using Spark SQL syntax within the current Spark session. Local temporary views are session-scoped, meaning they are only accessible within the SparkSession in which they are created. This behavior is appropriate when dealing with sensitive datasets that should not be visible outside the current session.\n\nThe method `createOrReplaceTempView()` creates a temporary view tied to the current SparkSession and automatically replaces any existing view with the same name. This prevents failures caused by duplicate view names and ensures the code runs reliably even if the view was previously created.\n\nExample usage:\n\n```\ndf.createOrReplaceTempView(\"my_view\")\nspark.sql(\"SELECT * FROM my_view\")\n```\n\nThis satisfies both requirements in the question:\n\n- \nThe view is accessible only in the current Spark session.\n\n- \nAny existing view with the same name is replaced, avoiding conflicts.\n\nOfficial documentation:\n[https://spark.apache.org/docs/latest/sql-getting-started.html#running-sql-queries-programmatically](https://spark.apache.org/docs/latest/sql-getting-started.html#running-sql-queries-programmatically)\n\nWhy the other options are not the best choice\n\nA. `df.createTempView(\"my_view\")`\nThis creates a session-scoped temporary view, but it throws an exception if a view with the same name already exists. Since the question requires avoiding conflicts with existing views, this method is not the best option.\n\nB. `df.registerTempTable(\"my_view\")`\nThis method is deprecated and replaced by `createOrReplaceTempView()` in modern Spark versions. Using deprecated APIs is not recommended.\n\nC. `df.createGlobalTempView(\"my_view\")`\nGlobal temporary views are accessible across multiple Spark sessions within the same application through the `global_temp` database (e.g., `SELECT * FROM global_temp.my_view`). This violates the requirement that access should be limited to the current session.\n\nNeed-to-know foundational concept\n\nSpark supports two major types of views for SQL queries on DataFrames:\n\nLocal temporary views\n\n- \nVisible only within the current SparkSession\n\n- \nAutomatically dropped when the session ends\n\n- \nCreated using `createOrReplaceTempView()`\n\nGlobal temporary views\n\n- \nShared across all SparkSessions within the same application\n\n- \nStored under the `global_temp` database\n\nWhen working with sensitive data or session-specific analysis, local temporary views are the recommended approach.",
+ "source_option_explanations": [
+  "A. `df.createTempView(\"my_view\")`\nThis creates a session-scoped temporary view, but it throws an exception if a view with the same name already exists. Since the question requires avoiding conflicts with existing views, this method is not the best option.",
+  "B. `df.registerTempTable(\"my_view\")`\nThis method is deprecated and replaced by `createOrReplaceTempView()` in modern Spark versions. Using deprecated APIs is not recommended.",
+  "C. `df.createGlobalTempView(\"my_view\")`\nGlobal temporary views are accessible across multiple Spark sessions within the same application through the `global_temp` database (e.g., `SELECT * FROM global_temp.my_view`). This violates the requirement that access should be limited to the current session.",
+  "Correct Answer: D. df.createOrReplaceTempView(\"my_view\")\n\nExplanation:\n\nIn Apache Spark, a temporary view allows a DataFrame to be queried using Spark SQL syntax within the current Spark session. Local temporary views are session-scoped, meaning they are only accessible within the SparkSession in which they are created. This behavior is appropriate when dealing with sensitive datasets that should not be visible outside the current session.\n\nThe method `createOrReplaceTempView()` creates a temporary view tied to the current SparkSession and automatically replaces any existing view with the same name. This prevents failures caused by duplicate view names and ensures the code runs reliably even if the view was previously created.\n\nExample usage:\n\n```\ndf.createOrReplaceTempView(\"my_view\")\nspark.sql(\"SELECT * FROM my_view\")\n```\n\nThis satisfies both requirements in the question:\n\n- \nThe view is accessible only in the current Spark session.\n\n- \nAny existing view with the same name is replaced, avoiding conflicts."
+ ],
+ "references": [
+  "https://spark.apache.org/docs/latest/sql-getting-started.html#running-sql-queries-programmatically"
+ ],
+ "images": [],
+ "revision": null,
+ "validation": "設問・全選択肢を静的確認。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "データサイエンティストがApache Sparkで大きなデータセットを扱い、DataFrameに対してSQLクエリを実行したいと考えています。データセットには機密情報が含まれるため、アクセス可能な範囲は現在のSparkセッションだけに限定する必要があります。\n\nDataFrameからSQL構文で問い合わせ可能なビューを作成し、以前に作成された同名ビューとの競合も避けるには、どのメソッドを使用しますか。",
+  "options": [
+   "df.createTempView(\"my_view\")",
+   "df.registerTempTable(\"my_view\")",
+   "df.createGlobalTempView(\"my_view\")",
+   "df.createOrReplaceTempView(\"my_view\")"
+  ],
+  "explanation": "「現在のセッションだけ」はTempView、「同名があれば置換」はOrReplaceが目印です。ただし一時ビューの有効範囲は、機密データのアクセス権設定そのものではありません。",
+  "reasons": [
+   "同名のビューがすでにあると、置換せずエラーになります。",
+   "古いAPIであり、指定された現行の作成・置換APIを選ぶ問題には適しません。",
+   "global一時ビューはSparkアプリ内の別セッションからも参照できます。",
+   "セッション限定の一時ビューを作成し、同名なら置き換えます。"
+  ]
+ }
+}

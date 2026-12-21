@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nsliding-window",
+ "stem_ja": "「sliding-window」の意味として最も適切なものを選んでください。",
+ "options": [
+  "中断のない・途切れず続く",
+  "〜を超えて・〜の範囲外で",
+  "インシデント・障害案件",
+  "古い情報を落として直近の一定範囲を残す方式"
+ ],
+ "options_ja": [
+  "中断のない・途切れず続く",
+  "〜を超えて・〜の範囲外で",
+  "インシデント・障害案件",
+  "古い情報を落として直近の一定範囲を残す方式"
+ ],
+ "explanation_ja": "sliding-window ＝ 古い情報を落として直近の一定範囲を残す方式。\nwindowは扱える範囲、budgetは割当、tokenは計数単位。語数や全実行量と分ける。",
+ "distractors_ja": [
+  "これは uninterrupted の意味です。sliding-window は「古い情報を落として直近の一定範囲を残す方式」です。",
+  "これは beyond の意味です。sliding-window は「古い情報を落として直近の一定範囲を残す方式」です。",
+  "これは incident の意味です。sliding-window は「古い情報を落として直近の一定範囲を残す方式」です。",
+  "正解。sliding-window は「古い情報を落として直近の一定範囲を残す方式」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

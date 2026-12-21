@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\ndataset",
+ "stem_ja": "「dataset」の意味として最も適切なものを選んでください。",
+ "options": [
+  "データセット・評価用のデータ集合",
+  "評価する・評価・評価処理",
+  "利用者からの評価や反応",
+  "トークン量に応じたコスト"
+ ],
+ "options_ja": [
+  "データセット・評価用のデータ集合",
+  "評価する・評価・評価処理",
+  "利用者からの評価や反応",
+  "トークン量に応じたコスト"
+ ],
+ "explanation_ja": "dataset ＝ データセット・評価用のデータ集合。",
+ "distractors_ja": [
+  "正解。dataset は「データセット・評価用のデータ集合」です。",
+  "これは evaluate の意味です。dataset は「データセット・評価用のデータ集合」です。",
+  "これは user feedback の意味です。dataset は「データセット・評価用のデータ集合」です。",
+  "これは token-cost の意味です。dataset は「データセット・評価用のデータ集合」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

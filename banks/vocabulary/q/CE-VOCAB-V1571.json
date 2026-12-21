@@ -1,0 +1,26 @@
+{
+ "stem": "この語彙は何か？\none-off",
+ "stem_ja": "「one-off」の意味として最も適切なものを選んでください。",
+ "options": [
+  "単一の・1つだけの",
+  "定刻どおりの・期限内の",
+  "1回限りの・単発の",
+  "特定のモデルに固有の"
+ ],
+ "options_ja": [
+  "単一の・1つだけの",
+  "定刻どおりの・期限内の",
+  "1回限りの・単発の",
+  "特定のモデルに固有の"
+ ],
+ "explanation_ja": "one-off ＝ 1回限りの・単発の。",
+ "distractors_ja": [
+  "これは single の意味です。one-off は「1回限りの・単発の」です。",
+  "これは on-time の意味です。one-off は「1回限りの・単発の」です。",
+  "正解。one-off は「1回限りの・単発の」です。",
+  "これは model-specific の意味です。one-off は「1回限りの・単発の」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "retired": true
+}

@@ -1,0 +1,35 @@
+{
+ "stem": "A data engineer uses the following insert-only Delta Lake `MERGE` to load a batch of events:\n\n```\nMERGE INTO events\nUSING new_events\nON events.event_id = new_events.event_id\nWHEN NOT MATCHED\nTHEN INSERT *;\n```\n\nThe `new_events` view has the same schema as the `events` table, and `event_id` uniquely identifies target records. What happens to a source record whose `event_id` already exists in `events`?",
+ "options": [
+  "A. Its values are combined with the corresponding target record.",
+  "B. It is skipped, and the corresponding target record remains unchanged.",
+  "C. Its values overwrite the corresponding target record.",
+  "D. It is inserted as another target row with the same `event_id`.",
+  "E. The corresponding target record is deleted."
+ ],
+ "stem_ja": "データエンジニアが、次の挿入専用のDelta Lake MERGEでイベントのバッチを取り込みます。\n\n```\nMERGE INTO events\nUSING new_events\nON events.event_id = new_events.event_id\nWHEN NOT MATCHED\nTHEN INSERT *;\n```\n\nnew_eventsビューのスキーマはeventsテーブルと同じで、event_idは出力先のレコードを一意に識別します。event_idが既にeventsに存在するソースレコードは、どうなりますか。",
+ "options_ja": [
+  "対応する出力先レコードへ、値が統合される。",
+  "スキップされ、対応する出力先レコードは変更されない。",
+  "対応する出力先レコードの値を上書きする。",
+  "同じevent_idを持つ別の出力先行として挿入される。",
+  "対応する出力先レコードが削除される。"
+ ],
+ "explanation_ja": "既存キーに一致した行はMATCHEDですが、その場合の処理は指定されていません。実行するのはNOT MATCHEDのINSERTだけなので、一致する行は何もせず、未登録の行だけを追加します。「MERGEという名前だから必ず更新する」とは限りません。",
+ "distractors_ja": [
+  "WHEN MATCHEDの更新処理がないため、値を統合しません。",
+  "一致した行には処理が指定されておらず、既存行を維持します。",
+  "UPDATE句がないため、既存の値は上書きしません。",
+  "一致する行はNOT MATCHEDではないため、追加されません。",
+  "DELETE句がないため、既存行は削除されません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/sql/language-manual/delta-merge-into",
+ "references": [
+  "https://docs.databricks.com/aws/en/sql/language-manual/delta-merge-into",
+  "https://docs.databricks.com/aws/en/delta/merge",
+  "https://docs.databricks.com/aws/en/tables/schema-enforcement",
+  "https://www.databricks.com/sites/default/files/2026-07/databricks-certified-data-engineer-professional-ex"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

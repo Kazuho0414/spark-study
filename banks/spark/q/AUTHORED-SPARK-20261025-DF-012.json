@@ -1,0 +1,46 @@
+{
+ "stem": "A batch DataFrame events contains account_id, event_ts, event_id, and payload. All key and ordering values are non-null. Within each account, event_id is unique. The result must contain exactly one complete row per account: the latest event_ts, breaking timestamp ties by the greatest event_id. Assume F and Window are imported. Which expression satisfies this requirement?",
+ "options": [
+  "events.withColumn(\"rn\", F.row_number().over(Window.partitionBy(\"account_id\").orderBy(F.col(\"event_ts\").desc(), F.col(\"event_id\").desc()))).filter(\"rn = 1\").drop(\"rn\")",
+  "events.groupBy(\"account_id\").agg(F.max(\"event_ts\"))",
+  "events.dropDuplicates([\"account_id\"])",
+  "events.withColumn(\"rn\", F.row_number().over(Window.partitionBy(\"account_id\").orderBy(F.col(\"event_ts\").asc(), F.col(\"event_id\").asc()))).filter(\"rn = 1\").drop(\"rn\")"
+ ],
+ "stem_ja": "A batch DataFrame events contains account_id, event_ts, event_id, and payload. All key and ordering values are non-null. Within each account, event_id is unique. The result must contain exactly one complete row per account: the latest event_ts, breaking timestamp ties by the greatest event_id. Assume F and Window are imported. Which expression satisfies this requirement?",
+ "options_ja": [
+  "events.withColumn(\"rn\", F.row_number().over(Window.partitionBy(\"account_id\").orderBy(F.col(\"event_ts\").desc(), F.col(\"event_id\").desc()))).filter(\"rn = 1\").drop(\"rn\")",
+  "events.groupBy(\"account_id\").agg(F.max(\"event_ts\"))",
+  "events.dropDuplicates([\"account_id\"])",
+  "events.withColumn(\"rn\", F.row_number().over(Window.partitionBy(\"account_id\").orderBy(F.col(\"event_ts\").asc(), F.col(\"event_id\").asc()))).filter(\"rn = 1\").drop(\"rn\")"
+ ],
+ "explanation_ja": "row_numberのpartitionをaccountにし、event時刻と一意event IDを降順に並べれば最新かつtie-breakが決まった1行を残せる。dropDuplicatesはどのpayloadを残すか指定できない。",
+ "distractors_ja": [
+  "正答。降順の全順序に対するrow_number=1が要件を満たす。",
+  "最大時刻だけを返し、対応する完全な元rowとevent IDによるtie-breakを満たさない。",
+  "dropDuplicatesは最新行や同時刻tie-breakを保証しない。",
+  "昇順なので最古行を選ぶ。"
+ ],
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.functions.row_number.html"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.functions.row_number.html",
+ "validation": "公式文書と選択肢の整合性を確認。実行未検証。",
+ "revision": null,
+ "images": [],
+ "feedback_ja": {
+  "stem": "バッチDataFrame eventsには、account_id、event_ts、event_id、payloadがあります。キーと並べ替えに使う値はすべて非NULLで、各account内でevent_idは一意です。結果には、accountごとに完全な行をちょうど1行含める必要があります。event_tsが最新の行を選び、同じ時刻ならevent_idが最大の行を選びます。FとWindowはインポート済みとします。この要件を満たす式はどれですか？",
+  "options": [
+   "events.withColumn(\"rn\", F.row_number().over(Window.partitionBy(\"account_id\").orderBy(F.col(\"event_ts\").desc(), F.col(\"event_id\").desc()))).filter(\"rn = 1\").drop(\"rn\")",
+   "events.groupBy(\"account_id\").agg(F.max(\"event_ts\"))",
+   "events.dropDuplicates([\"account_id\"])",
+   "events.withColumn(\"rn\", F.row_number().over(Window.partitionBy(\"account_id\").orderBy(F.col(\"event_ts\").asc(), F.col(\"event_id\").asc()))).filter(\"rn = 1\").drop(\"rn\")"
+  ],
+  "explanation": "口座別に、時刻降順・ID降順でrow_numberを付け、1位を残します。並び順が一意に決まるため、最新行のpayloadも確実に維持できます。dropDuplicatesでは残す行を指定できません。",
+  "reasons": [
+   "降順の全順序に対するrow_number=1が要件を満たす。",
+   "最大時刻だけを返し、対応する完全な元rowとevent IDによるtie-breakを満たさない。",
+   "dropDuplicatesは最新行や同時刻tie-breakを保証しない。",
+   "昇順なので最古行を選ぶ。"
+  ]
+ }
+}

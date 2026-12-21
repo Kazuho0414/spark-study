@@ -1,0 +1,33 @@
+{
+ "stem": "A pharmaceutical company's lab assistant agent runs on Databricks.\n\nAn MLflow trace of one request shows:\n\n```\nsystem prompt                              1,200 tokens\ntool schemas (3 MCP servers, 64 tools)    21,000 tokens\nfull SOP documents loaded up front        34,000 tokens\nconversation history                       5,500 tokens\nuser question                                150 tokens\n```\n\nAcross last month's sessions the agent called the same 6 tools in 95% of sessions, and a question about a standard operating procedure (SOP) usually needs one section of one document.\n\nScientists report that answers ignore constraints they stated two turns earlier, such as the solvent they are not allowed to use, and that the agent sometimes picks a tool from the wrong MCP server. The team wants to keep all 64 tools available.\n\nWhich TWO changes most reduce the attention spent on low-value context? Select TWO.",
+ "options": [
+  "Load only the schemas of the tools the task usually needs, and discover the other tools in stages when a request calls for them.",
+  "Move to a model with a larger context window, so the 56,000 tokens of setup leave more headroom for the conversation history.",
+  "Replace the up-front SOP documents with retrieval that returns only the relevant sections when a question needs them.",
+  "Summarize the conversation history after every turn, so the constraints the scientist stated take fewer tokens in context.",
+  "Enable extended thinking with a larger budget, so the model can reason through all 64 tool schemas before each tool call."
+ ],
+ "source_explanation": "Two elements take about 90% of the request while contributing little to a typical answer: 64 tool schemas when 6 are used, and whole SOP documents when one section is needed.\n\nLoading tool definitions in stages and retrieving document sections just in time cut both, so the scientist's earlier constraints are no longer buried under setup tokens. Anthropic notes that bloated tool sets and preloading all data are common causes of poor focus, and that agents can keep lightweight references and load detail at runtime.\n\nIn practice: read the token breakdown of a trace and attack the largest elements that most requests do not use.\n\nResources:\n• [Anthropic Engineering — Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)\n• [Drew Breunig — How Long Contexts Fail](https://www.dbreunig.com/2025/06/22/how-contexts-fail-and-how-to-fix-them.html)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
+ ],
+ "stem_ja": "ある製薬会社の研究室アシスタントエージェントはDatabricks上で動作する。\n\nある依頼のMLflowトレースは次のとおりである。\n\n```\nシステムプロンプト                         1,200トークン\nツールスキーマ（三つのMCPサーバー、64ツール）21,000トークン\n事前にロードしたSOP文書全文                34,000トークン\n会話履歴                                   5,500トークン\nユーザーの質問                               150トークン\n```\n\n先月は95%のセッションで同じ六つのツールが呼ばれ、標準作業手順書（SOP）の質問で必要なのは通常、一文書の一節だけだった。\n\n科学者からは、二つ前のターンで伝えた使用禁止溶剤などの制約を回答が無視し、ときどき別のMCPサーバーのツールを選ぶと報告されている。チームは64ツールすべてを利用可能なままにしたい。\n\n価値の低いコンテキストに向ける注意を最も減らす変更はどれか？二つ選べ。",
+ "options_ja": [
+  "タスクで通常必要になるツールのスキーマだけをロードし、ほかのツールは依頼に必要となったとき段階的に発見する。",
+  "より大きなコンテキストウィンドウのモデルへ移し、56,000トークンの初期設定に対して会話履歴の余裕を増やす。",
+  "SOP全文の事前ロードをやめ、質問で必要なときに関連する節だけを返す検索へ置き換える。",
+  "科学者が伝えた制約のトークン数を減らすため、会話履歴を毎ターン要約する。",
+  "拡張思考を大きな予算で有効にし、各呼び出し前にモデルが全64ツールのスキーマを推論できるようにする。"
+ ],
+ "explanation_ja": "主な負荷は会話履歴ではなく、21,000トークンのツール定義と34,000トークンのSOP全文である。よく使うツールだけを先に示し、残りは必要時に発見する。文書も関連節だけを取得すれば、全機能への到達性を保ちつつ不要な情報を大きく減らせる。まず大きくて利用頻度の低い入力を狙う。",
+ "distractors_ja": [
+  "正解。全ツールへのアクセスを残しながら、初期に提示する定義を減らせる。",
+  "窓を広げるだけでは低価値な情報へ注意を使う構造は変わらない。",
+  "正解。必要な節だけ取得し、文書全文の常時入力を避ける。",
+  "主な負荷源を残しつつ、重要な制約を含む履歴をさらに圧縮してしまう。",
+  "不要な定義を読み解くための推論を増やし、費用や遅延を加える。"
+ ],
+ "validation": "提供されたMock Exam 4 問30。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

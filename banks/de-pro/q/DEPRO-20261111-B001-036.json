@@ -1,0 +1,36 @@
+{
+ "stem": "A workspace administrator reviews several Lakeflow Jobs that were manually created by a junior data engineer. The engineer is currently shown as the IS OWNER principal for each job.\n\nUsing the standard Lakeflow Jobs access-control model, the administrator attempts to transfer job ownership to the `DevOps` group, but the group cannot be selected as the owner.\n\nWhich statement explains this behavior?",
+ "options": [
+  "A. A job must have exactly one owner, and the IS OWNER permission can be assigned to a user or service principal but not to a group.",
+  "B. The creator of a job permanently retains the IS OWNER permission.",
+  "C. Except for the default `admins` group, groups cannot receive any permissions on jobs.",
+  "D. Ownership can be transferred to a group only when the current owner belongs to that group.",
+  "E. A group can become the job owner, but only a workspace administrator can perform the transfer."
+ ],
+ "stem_ja": "ワークスペース管理者が、若手データエンジニアが手動で作成した複数のLakeflow Jobsを確認しています。現在、各ジョブのIS OWNERプリンシパルは、そのエンジニアです。\n\n標準のLakeflow Jobsアクセス制御モデルを使い、管理者は所有権を`DevOps`グループへ移そうとしましたが、そのグループを所有者として選べません。\n\nこの動作の説明として正しいものはどれですか。",
+ "options_ja": [
+  "ジョブには所有者がちょうど1つ必要であり、IS OWNER権限はユーザーまたはサービスプリンシパルへ付与できるが、グループへは付与できない。",
+  "ジョブの作成者が、IS OWNER権限を永久に保持する。",
+  "既定のadminsグループ以外には、グループへジョブの権限を一切付与できない。",
+  "現在の所有者がそのグループに所属している場合に限り、グループへ所有権を移せる。",
+  "グループもジョブ所有者になれるが、移転を実行できるのはワークスペース管理者だけである。"
+ ],
+ "explanation_ja": "標準のジョブ権限モデルでは、所有者は1ユーザーまたは1サービスプリンシパルです。グループへCAN MANAGEなどを与えることはできますが、IS OWNERにはできません。チーム運用ではサービスプリンシパルを所有者にする方法と、グループへの管理権限を区別します。",
+ "distractors_ja": [
+  "所有者の数と、所有者にできるプリンシパルの種類を正しく説明しています。",
+  "管理者などが所有権を移せるため、作成者に固定されません。",
+  "グループにはIS OWNER以外の適切なジョブ権限を付与できます。",
+  "現所有者がグループに所属していても、グループをIS OWNERにはできません。",
+  "移転操作の権限ではなく、グループを所有者にできないことが原因です。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/jobs/privileges",
+ "references": [
+  "https://docs.databricks.com/aws/en/jobs/privileges",
+  "https://docs.databricks.com/aws/en/jobs/privileges?utm_source=chatgpt.com",
+  "https://docs.databricks.com/aws/en/admin/users-groups/service-principals",
+  "https://docs.databricks.com/aws/en/security/auth/access-control",
+  "https://docs.databricks.com/aws/en/jobs/configure-job"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

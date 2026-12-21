@@ -1,0 +1,35 @@
+{
+ "stem": "A data engineer intends to create an external Delta table named `prod.sales_by_store`. Because of a typographical error, the table is initially registered as follows:\n\n```\nCREATE TABLE prod.sales_by_stor\nUSING DELTA\nLOCATION '/mnt/prod/sales_by_store';\n```\n\nThe engineer then corrects the table name:\n\n```\nALTER TABLE prod.sales_by_stor\nRENAME TO prod.sales_by_store;\n```\n\nAssume the engineer has the required privileges and the metastore supports table renaming.\n\nWhat is the result of executing the `ALTER TABLE` statement?",
+ "options": [
+  "A. The table identifier is changed in the metastore, while the existing storage location and Delta transaction log remain unchanged.",
+  "B. The data files and metadata are deleted and recreated atomically under a directory matching the new table name.",
+  "C. The catalog reference is updated, and all underlying data files are physically moved to a new storage directory.",
+  "D. The table rename is committed as a new version in the table’s Delta transaction log.",
+  "E. A new Delta transaction log is created for the renamed table."
+ ],
+ "stem_ja": "データエンジニアが、prod.sales_by_storeという外部Deltaテーブルを作成しようとしています。入力ミスにより、最初は次のように登録しました。\n\n```\nCREATE TABLE prod.sales_by_stor\nUSING DELTA\nLOCATION '/mnt/prod/sales_by_store';\n```\n\nその後、次の文でテーブル名を修正します。\n\n```\nALTER TABLE prod.sales_by_stor\nRENAME TO prod.sales_by_store;\n```\n\nエンジニアは必要な権限を持ち、メタストアはテーブル名の変更をサポートしているものとします。\n\nALTER TABLE文を実行した結果はどれですか。",
+ "options_ja": [
+  "メタストア内のテーブル識別子が変更され、既存の保存場所とDeltaトランザクションログは変わらない。",
+  "新しいテーブル名に一致するディレクトリ内で、データファイルとメタデータがアトミックに削除・再作成される。",
+  "カタログの参照が更新され、基になる全データファイルが新しい保存ディレクトリへ物理的に移動する。",
+  "テーブル名の変更が、そのDeltaトランザクションログへ新しいバージョンとしてコミットされる。",
+  "名前を変更したテーブルのため、新しいDeltaトランザクションログが作成される。"
+ ],
+ "explanation_ja": "外部テーブルの名前とLOCATIONの物理パスは別です。RENAME TOはカタログ上の識別子を変える操作で、保存先のディレクトリ名やデータファイル、既存の_delta_logを移動・作り直すものではありません。「名前札の変更」と覚えると区別できます。",
+ "distractors_ja": [
+  "カタログ上の名前だけが変わり、物理データと既存ログを引き続き使います。",
+  "名前の変更に、データの削除・再作成は必要ありません。",
+  "LOCATIONはテーブル名から自動的に作り直されず、物理移動もしません。",
+  "外部テーブルのカタログ名変更を、行データの新しいDelta版とは扱いません。",
+  "物理保存先が変わらないため、既存のトランザクションログを使います。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-ddl-alter-table",
+ "references": [
+  "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-ddl-alter-table",
+  "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-ddl-create-table-using",
+  "https://docs.databricks.com/aws/en/tables/external",
+  "https://docs.databricks.com/aws/en/delta"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

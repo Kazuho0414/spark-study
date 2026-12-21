@@ -1,0 +1,33 @@
+{
+ "stem": "A widely used physical aggregate table supports dashboards, analytical queries, applications, and machine-learning workloads. A customer-facing application now requires renamed columns and several additional fields, but existing consumers must continue using the original table name and schema.\n\nWhich design preserves backward compatibility while maintaining only one physical aggregate table?",
+ "options": [
+  "A. Change the shared table’s schema and send every consumer instructions for aliasing the renamed columns back to their previous names.",
+  "B. Make the new-schema table the physical source of truth and create a compatibility view under the original table name that aliases its columns to the original schema.",
+  "C. Maintain two physical tables and use Delta deep cloning to synchronize changes between them.",
+  "D. Replace the existing aggregate table with a standard view that recomputes the entire aggregation and create a separate table for the application."
+ ],
+ "stem_ja": "広く使われる物理的な集計テーブルが、ダッシュボード、分析クエリ、アプリケーション、機械学習を支えています。顧客向けアプリに列名変更と追加フィールドが必要になりましたが、既存利用者は元のテーブル名とスキーマを使い続ける必要があります。\n\n物理集計テーブルを1つだけ維持し、後方互換性を保つ設計はどれですか。",
+ "options_ja": [
+  "共通テーブルのスキーマを変え、全利用者へ、変更列を旧名の別名に戻す手順を送る。",
+  "新スキーマのテーブルを物理的な正本にし、その列を旧スキーマの名前へ別名付けする互換ビューを、元のテーブル名で作る。",
+  "物理テーブルを2つ維持し、Delta DEEP CLONEで変更を同期する。",
+  "既存集計表を毎回全集計する標準ビューへ置き換え、アプリ用に別テーブルを作る。"
+ ],
+ "explanation_ja": "新スキーマの物理表を1つ作り、旧利用者には元の名前のビューから旧列名を見せます。ビューは定義だけなのでデータの二重保存を避けられます。「物理的な正本は1つ、利用者ごとの契約はビュー」で分離すると、既存コードの一斉変更を減らせます。",
+ "distractors_ja": [
+  "各利用者に修正を求めるため、元の名前・スキーマをそのまま使える後方互換性を満たしません。",
+  "ビューで旧契約を保ち、データ本体は新スキーマの1表だけにできるため要件に合います。",
+  "物理テーブルが2つとなり、1つだけ維持するという条件に反します。",
+  "既存の集計結果の再利用を失い、参照ごとに全集計を行う余分な負荷を生みます。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/views",
+ "references": [
+  "https://docs.databricks.com/aws/en/views",
+  "https://docs.databricks.com/aws/en/views/create-views",
+  "https://docs.databricks.com/aws/en/data-engineering/tables-views",
+  "https://docs.databricks.com/aws/en/tables/features/column-mapping",
+  "https://docs.databricks.com/aws/en/tables/operations/clone"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

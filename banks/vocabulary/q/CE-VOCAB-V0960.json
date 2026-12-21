@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nsignature",
+ "stem_ja": "「signature」の意味として最も適切なものを選んでください。",
+ "options": [
+  "インターフェース・接続仕様",
+  "関数の引数・戻り値の仕様・署名",
+  "構成や一覧を定義した情報・マニフェスト",
+  "シグナル・判断の手掛かり"
+ ],
+ "options_ja": [
+  "インターフェース・接続仕様",
+  "関数の引数・戻り値の仕様・署名",
+  "構成や一覧を定義した情報・マニフェスト",
+  "シグナル・判断の手掛かり"
+ ],
+ "explanation_ja": "signature ＝ 関数の引数・戻り値の仕様・署名。",
+ "distractors_ja": [
+  "これは interface の意味です。signature は「関数の引数・戻り値の仕様・署名」です。",
+  "正解。signature は「関数の引数・戻り値の仕様・署名」です。",
+  "これは manifests の意味です。signature は「関数の引数・戻り値の仕様・署名」です。",
+  "これは signal の意味です。signature は「関数の引数・戻り値の仕様・署名」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

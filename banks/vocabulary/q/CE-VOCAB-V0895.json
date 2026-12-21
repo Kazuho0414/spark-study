@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nhosted",
+ "stem_ja": "「hosted」の意味として最も適切なものを選んでください。",
+ "options": [
+  "サーバー側で行う",
+  "要点を残して短くする・凝縮する",
+  "ホストする・基盤上で提供する",
+  "解決する・解決策"
+ ],
+ "options_ja": [
+  "サーバー側で行う",
+  "要点を残して短くする・凝縮する",
+  "ホストする・基盤上で提供する",
+  "解決する・解決策"
+ ],
+ "explanation_ja": "hosted ＝ ホストする・基盤上で提供する。",
+ "distractors_ja": [
+  "これは server-side の意味です。hosted は「ホストする・基盤上で提供する」です。",
+  "これは condenses の意味です。hosted は「ホストする・基盤上で提供する」です。",
+  "正解。hosted は「ホストする・基盤上で提供する」です。",
+  "これは solve の意味です。hosted は「ホストする・基盤上で提供する」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

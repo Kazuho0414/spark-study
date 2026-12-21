@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nexperiment",
+ "stem_ja": "「experiment」の意味として最も適切なものを選んでください。",
+ "options": [
+  "割合・百分率",
+  "パーセントポイント・割合同士の差",
+  "実験・評価実行のまとまり",
+  "評価する・評価・評価処理"
+ ],
+ "options_ja": [
+  "割合・百分率",
+  "パーセントポイント・割合同士の差",
+  "実験・評価実行のまとまり",
+  "評価する・評価・評価処理"
+ ],
+ "explanation_ja": "experiment ＝ 実験・評価実行のまとまり。",
+ "distractors_ja": [
+  "これは percentage の意味です。experiment は「実験・評価実行のまとまり」です。",
+  "これは percentage-point の意味です。experiment は「実験・評価実行のまとまり」です。",
+  "正解。experiment は「実験・評価実行のまとまり」です。",
+  "これは evaluate の意味です。experiment は「実験・評価実行のまとまり」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

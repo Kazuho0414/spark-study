@@ -1,0 +1,32 @@
+{
+ "stem": "A data engineering team uses the Databricks CLI from an external CI/CD platform to deploy workspace resources. The authentication method should use a non-human identity, issue short-lived credentials, and avoid storing Databricks secrets in the automation platform.\n\nWhich authentication approach provides the strongest security?",
+ "options": [
+  "A. Authenticate a service principal using a Databricks personal access token.",
+  "B. Authenticate a service principal using OAuth token federation, also known as workload identity federation.",
+  "C. Authenticate a service principal using its client ID and a stored OAuth client secret.",
+  "D. Authenticate through a shared user account using a stored OAuth client secret."
+ ],
+ "stem_ja": "データエンジニアリングチームは、外部CI/CDプラットフォームからDatabricks CLIでワークスペースリソースをデプロイします。人ではないIDを使い、短命な認証情報を発行し、自動化基盤にDatabricksのシークレットを保存しない認証が必要です。\n\n最も安全性の高い方法はどれですか。",
+ "options_ja": [
+  "サービスプリンシパルをDatabricks personal access tokenで認証する。",
+  "OAuthトークンフェデレーション（ワークロードIDフェデレーション）でサービスプリンシパルを認証する。",
+  "サービスプリンシパルのクライアントIDと保存したOAuthクライアントシークレットを使う。",
+  "共有ユーザーアカウントを保存したOAuthクライアントシークレットで認証する。"
+ ],
+ "explanation_ja": "ワークロードIDフェデレーションは、外部CI/CDのIDを信頼して短命トークンへ交換でき、Databricksの長期シークレットを保存せずに済みます。サービスプリンシパルを使うだけでは、PATやクライアントシークレットの保管はなくなりません。「非人間ID」と「シークレット不要」を両方確認します。",
+ "distractors_ja": [
+  "非人間IDにはできますが、PATという秘密情報を保管・更新する必要が残ります。",
+  "外部ワークロードのIDを使って短命トークンを得られ、Databricksシークレットの保管を避けられます。",
+  "サービス用IDでもクライアントシークレットの保存が必要で、指定条件に反します。",
+  "人の共有アカウントと保存済みシークレットに依存し、非人間ID・秘密情報なしの条件を満たしません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/dev-tools/auth/oauth-federation",
+ "references": [
+  "https://docs.databricks.com/aws/en/dev-tools/auth/oauth-federation",
+  "https://docs.databricks.com/aws/en/dev-tools/auth/provider-github",
+  "https://docs.databricks.com/aws/en/dev-tools/auth/oauth-m2m",
+  "https://docs.databricks.com/aws/en/dev-tools/auth/pat"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

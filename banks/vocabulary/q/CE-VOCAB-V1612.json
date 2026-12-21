@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\ntenant-specific",
+ "stem_ja": "「tenant-specific」の意味として最も適切なものを選んでください。",
+ "options": [
+  "特定のバージョンに固有の",
+  "特定の契約に固有の",
+  "特定のモデルに固有の",
+  "利用組織・テナントに固有の"
+ ],
+ "options_ja": [
+  "特定のバージョンに固有の",
+  "特定の契約に固有の",
+  "特定のモデルに固有の",
+  "利用組織・テナントに固有の"
+ ],
+ "explanation_ja": "tenant-specific ＝ 利用組織・テナントに固有の。\n対象範囲・期間・処理時機・比較の条件を取り違えない。",
+ "distractors_ja": [
+  "これは version-specific の意味です。tenant-specific は「利用組織・テナントに固有の」です。",
+  "これは contract-specific の意味です。tenant-specific は「利用組織・テナントに固有の」です。",
+  "これは model-specific の意味です。tenant-specific は「利用組織・テナントに固有の」です。",
+  "正解。tenant-specific は「利用組織・テナントに固有の」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

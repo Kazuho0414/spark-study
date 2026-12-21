@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nresponsible",
+ "stem_ja": "「responsible」の意味として最も適切なものを選んでください。",
+ "options": [
+  "回答の長さ",
+  "筋の通った・一貫した・整合性",
+  "割り当てる・割り当て事項",
+  "責任がある・担当責務"
+ ],
+ "options_ja": [
+  "回答の長さ",
+  "筋の通った・一貫した・整合性",
+  "割り当てる・割り当て事項",
+  "責任がある・担当責務"
+ ],
+ "explanation_ja": "responsible ＝ 責任がある・担当責務。",
+ "distractors_ja": [
+  "これは response-length の意味です。responsible は「責任がある・担当責務」です。",
+  "これは coherent の意味です。responsible は「責任がある・担当責務」です。",
+  "これは assign の意味です。responsible は「責任がある・担当責務」です。",
+  "正解。responsible は「責任がある・担当責務」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

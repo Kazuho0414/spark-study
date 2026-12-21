@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nsliding",
+ "stem_ja": "「sliding」の意味として最も適切なものを選んでください。",
+ "options": [
+  "十分な・必要量を満たす",
+  "制約する・制約条件",
+  "移動する・スライドする",
+  "注意・モデルが注目すること"
+ ],
+ "options_ja": [
+  "十分な・必要量を満たす",
+  "制約する・制約条件",
+  "移動する・スライドする",
+  "注意・モデルが注目すること"
+ ],
+ "explanation_ja": "sliding ＝ 移動する・スライドする。",
+ "distractors_ja": [
+  "これは sufficient の意味です。sliding は「移動する・スライドする」です。",
+  "これは constrain の意味です。sliding は「移動する・スライドする」です。",
+  "正解。sliding は「移動する・スライドする」です。",
+  "これは attention の意味です。sliding は「移動する・スライドする」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

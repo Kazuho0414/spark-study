@@ -1,0 +1,60 @@
+{
+ "stem": "A data engineer needs to overwrite the existing underlying data stored at the location path/to/data.\n\nWhich code snippet should be used to overwrite the data at the target path?",
+ "options": [
+  "A.\nINSERT 'path/to/data' USING parquet OPTIONS (col1 1, col2 2, col3 'test')\nSELECT * FROM source_data;",
+  "B.\nINSERT OVERWRITE DIRECTORY 'path/to/data' USING parquet OPTIONS (col1 1, col2 2, col3 'test')\nSELECT * FROM source_data;",
+  "C.\nINSERT OVERWRITE 'path/to/data' USING parquet OPTIONS (col1 1, col2 2, col3 'test')\nSELECT * FROM source_data;",
+  "D.\nOVERWRITE 'path/to/data' USING parquet OPTIONS (col1 1, col2 2, col3 'test')\nSELECT * FROM source_data;"
+ ],
+ "explanation_ja": "ディレクトリへの上書きSQLはINSERT OVERWRITE DIRECTORY。ここでは対応形式Parquetを使う。",
+ "distractors_ja": [
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/sql-ref-syntax-dml-insert-overwrite-directory.html",
+ "source_explanation": null,
+ "source_option_explanations": null,
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/sql-ref-syntax-dml-insert-overwrite-directory.html",
+  "https://docs.databricks.com/aws/en/migration/etl",
+  "https://spark.apache.org/docs/latest/sql-ref-syntax-dml-insert-overwrite-directory.html"
+ ],
+ "images": [],
+ "revision": {
+  "id": "20261025-r1",
+  "reason": "DeltaへのINSERT OVERWRITE DIRECTORYは対応しないため、同構文に対応するParquetへ修正。",
+  "sources": [
+   "https://spark.apache.org/docs/3.5.6/sql-ref-syntax-dml-insert-overwrite-directory.html",
+   "https://docs.databricks.com/aws/en/migration/etl"
+  ],
+  "original_stem": "A data engineer needs to overwrite the existing underlying data stored at the location path/to/data.\n\nWhich code snippet should be used to overwrite the data at the target path?",
+  "original_options": [
+   "A.\nINSERT 'path/to/data' USING delta OPTIONS (col1 1, col2 2, col3 'test')\nSELECT * FROM source_data;",
+   "B.\nINSERT OVERWRITE DIRECTORY 'path/to/data' USING delta OPTIONS (col1 1, col2 2, col3 'test')\nSELECT * FROM source_data;",
+   "C.\nINSERT OVERWRITE 'path/to/data' USING delta OPTIONS (col1 1, col2 2, col3 'test')\nSELECT * FROM source_data;",
+   "D.\nOVERWRITE 'path/to/data' USING delta OPTIONS (col1 1, col2 2, col3 'test')\nSELECT * FROM source_data;"
+  ],
+  "original_correct": [
+   "B"
+  ]
+ },
+ "validation": "公式仕様に基づき訂正。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "データエンジニアが、path/to/dataという場所に保存されている既存の実データを上書きする必要があります。\n\n指定したパスのデータを上書きするコードはどれですか。",
+  "options": [
+   "INSERT 'path/to/data' USING parquet OPTIONS (col1 1, col2 2, col3 'test')\nSELECT * FROM source_data;",
+   "INSERT OVERWRITE DIRECTORY 'path/to/data' USING parquet OPTIONS (col1 1, col2 2, col3 'test')\nSELECT * FROM source_data;",
+   "INSERT OVERWRITE 'path/to/data' USING parquet OPTIONS (col1 1, col2 2, col3 'test')\nSELECT * FROM source_data;",
+   "OVERWRITE 'path/to/data' USING parquet OPTIONS (col1 1, col2 2, col3 'test')\nSELECT * FROM source_data;"
+  ],
+  "explanation": "保存先がテーブル名ではなくディレクトリなので、INSERT OVERWRITE DIRECTORYを使います。OVERWRITEだけでなく、文全体の構文を確認する問題です。",
+  "reasons": [
+   "INSERTの直後にこの形でファイルパスは指定できません。",
+   "ディレクトリへ指定形式で結果を書き、既存内容を置き換えます。",
+   "ディレクトリへの書出しを表すDIRECTORYが不足しています。",
+   "独立したOVERWRITE文という構文ではありません。"
+  ]
+ }
+}

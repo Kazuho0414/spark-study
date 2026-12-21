@@ -1,0 +1,31 @@
+{
+ "stem": "A telecom operator's network-operations agent searches a Databricks AI Search Delta Sync index that uses Databricks-computed embeddings.\n\nTo cut query latency, an engineer set model_endpoint_name_for_query to a new endpoint serving a smaller, different embedding model, while the index still embeds chunks with the original model.\n\nSince then, MLflow evaluation shows retrieved chunks that are almost unrelated to the questions, although the source table and sync status are unchanged.\n\nWhich change fixes the root cause?",
+ "options": [
+  "Add a reranker with columns_to_rerank on the chunk text, so the unrelated candidates are rescored before they reach the agent.",
+  "Switch the query type to hybrid, so BM25 keyword matches are fused with the vector results and lift related chunks.",
+  "Trigger a full sync of the index, so every chunk is embedded again and the vectors match the current source table.",
+  "Point model_endpoint_name_for_query at an endpoint serving the same model as ingestion, so query and chunk vectors match."
+ ],
+ "source_explanation": "Similarity search only works when the question and the chunks are turned into vectors by the same embedding model, because each model places text in its own vector space.\n\nThe optional query endpoint in AI Search exists to serve the same model on a separate endpoint, for example to scale queries, not to swap in a different model.\n\nRerankers, hybrid search and resyncs all keep the mismatched query vectors.\n\nIn practice: change the embedding model only by building a new index with it, and point the query endpoint at that same model.\n\nResources:\n• [Databricks Docs — Create AI Search endpoints and indexes](https://docs.databricks.com/aws/en/vector-search/create-vector-search)\n• [Databricks Docs — Query an AI Search index](https://docs.databricks.com/aws/en/vector-search/query-vector-search)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://docs.databricks.com/aws/en/vector-search/create-vector-search",
+  "https://docs.databricks.com/aws/en/vector-search/query-vector-search"
+ ],
+ "stem_ja": "通信事業者のネットワーク運用エージェントは、Databricksが埋め込みを計算する、Databricks AI SearchのDelta Syncインデックスを検索します。\n\nクエリの待ち時間を減らすため、エンジニアはmodel_endpoint_name_for_queryを、より小さい別の埋め込みモデルを提供する新しいエンドポイントに設定しました。一方、インデックスのチャンクは元のモデルで埋め込まれています。\n\nその後、元テーブルと同期状態に変化がないのに、MLflow評価では質問とほとんど関係のないチャンクが取得されます。\n\n根本原因を直す変更はどれですか？",
+ "options_ja": [
+  "チャンク本文をcolumns_to_rerankに指定した再ランキングを追加し、無関係な候補をエージェントに渡す前に再採点する。",
+  "検索種別をハイブリッドに切り替え、BM25のキーワード一致とベクトル結果を組み合わせて、関連チャンクを上位にする。",
+  "インデックスの完全同期を実行し、すべてのチャンクを再度埋め込んで、ベクトルを現在の元テーブルに一致させる。",
+  "model_endpoint_name_for_queryを取り込み時と同じモデルを提供するエンドポイントへ向け、クエリとチャンクのベクトルを一致させる。"
+ ],
+ "explanation_ja": "文書と質問のベクトルは、互換性のある同じ埋め込み空間で比較する必要があります。質問側だけを別モデルに変えると、数値の距離が意味の近さを表さなくなります。「文書を埋めたモデルと質問を埋めるモデルを合わせる」が基本です。検索後の再ランキングより先に、検索そのものの前提を直します。",
+ "distractors_ja": [
+  "検索で正しい候補が取れない原因を直さず、後段だけを補修しています。",
+  "キーワードで一部補えても、ベクトル空間の不一致は残ります。",
+  "取り込み側が元モデルのままなら、再同期しても質問側との不一致は解消しません。",
+  "正解です。質問と文書を同じ埋め込み空間で比較できるようにします。"
+ ],
+ "validation": "提供されたMock Exam 2 問33。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

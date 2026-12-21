@@ -1,0 +1,32 @@
+{
+ "stem": "A daily ingestion pipeline writes banking transactions to the Unity Catalog managed Delta table `prod.gold.all_banking_transactions_daily`. Business users querying the table through a serverless SQL warehouse report slow performance because their queries frequently filter on high-cardinality columns.\n\nThe data layout should improve data skipping incrementally, require minimal maintenance, and adapt as query patterns evolve.\n\nWhich configuration should the data engineer use?",
+ "options": [
+  "A. Convert the table to Hive-style partitioning, apply Z-ordering, and schedule `OPTIMIZE`.",
+  "B. Convert the table to Hive-style partitioning and schedule periodic file compaction.",
+  "C. Apply Z-ordering to the frequently filtered columns and schedule `OPTIMIZE ... ZORDER BY`.",
+  "D. Enable automatic liquid clustering with `ALTER TABLE ... CLUSTER BY AUTO` and allow predictive optimization to maintain the table."
+ ],
+ "stem_ja": "日次取込みパイプラインは、Unity CatalogマネージドDeltaテーブルprod.gold.all_banking_transactions_dailyへ銀行取引を書き込みます。サーバーレスSQLウェアハウスの利用者は、高カーディナリティ列を頻繁にフィルターするクエリが遅いと報告しています。\n\n増分的にファイルスキッピングを改善し、保守を最小限にして、変化するクエリパターンへ適応する配置が必要です。\n\n使うべき設定はどれですか。",
+ "options_ja": [
+  "Hive形式のパーティション分割へ変え、Z-orderingを適用してOPTIMIZEを定期実行する。",
+  "Hive形式のパーティション分割へ変え、定期的なファイル圧縮を行う。",
+  "よく絞り込む列へZ-orderingを適用し、OPTIMIZE ... ZORDER BYを定期実行する。",
+  "ALTER TABLE ... CLUSTER BY AUTOで自動リキッドクラスタリングを有効にし、Predictive Optimizationへ保守を任せる。"
+ ],
+ "explanation_ja": "変わるフィルター条件、高カーディナリティ、保守最小化がそろったら自動リキッドクラスタリングが有力です。クエリの利用状況に合わせたキー選択と、Predictive Optimizationによる保守を組み合わせます。高カーディナリティで機械的にパーティション分割すると、小さな領域が大量に生じやすくなります。",
+ "distractors_ja": [
+  "固定的な分割と手動の最適化管理が必要で、変化への適応と保守最小化に劣ります。",
+  "高カーディナリティで細かく分割すると、小ファイル・偏りの問題を招き得ます。",
+  "スキッピングは改善し得ますが、キー選択や定期最適化を手動管理する必要が残ります。",
+  "自動キー選択と自動保守で、増分的な配置最適化とパターン変化への適応を図れます。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/delta/clustering",
+ "references": [
+  "https://docs.databricks.com/aws/en/delta/clustering",
+  "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-ddl-cluster-by",
+  "https://docs.databricks.com/aws/en/optimizations/predictive-optimization",
+  "https://docs.databricks.com/aws/en/tables/operations/optimize"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

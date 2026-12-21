@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\ncondenses",
+ "stem_ja": "「condenses」の意味として最も適切なものを選んでください。",
+ "options": [
+  "問題に最も適切に対処する",
+  "示す・兆候・指し示す",
+  "覆う・対象を網羅する・網羅範囲",
+  "要点を残して短くする・凝縮する"
+ ],
+ "options_ja": [
+  "問題に最も適切に対処する",
+  "示す・兆候・指し示す",
+  "覆う・対象を網羅する・網羅範囲",
+  "要点を残して短くする・凝縮する"
+ ],
+ "explanation_ja": "condenses ＝ 要点を残して短くする・凝縮する。",
+ "distractors_ja": [
+  "これは best addresses の意味です。condenses は「要点を残して短くする・凝縮する」です。",
+  "これは indicates の意味です。condenses は「要点を残して短くする・凝縮する」です。",
+  "これは cover の意味です。condenses は「要点を残して短くする・凝縮する」です。",
+  "正解。condenses は「要点を残して短くする・凝縮する」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

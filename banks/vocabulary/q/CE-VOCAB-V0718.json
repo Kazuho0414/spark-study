@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nmerging",
+ "stem_ja": "「merging」の意味として最も適切なものを選んでください。",
+ "options": [
+  "分離する・別々の・別々に",
+  "複数方式を組み合わせた・ハイブリッド",
+  "統合する・まとめる",
+  "エンジン・実行する基盤"
+ ],
+ "options_ja": [
+  "分離する・別々の・別々に",
+  "複数方式を組み合わせた・ハイブリッド",
+  "統合する・まとめる",
+  "エンジン・実行する基盤"
+ ],
+ "explanation_ja": "merging ＝ 統合する・まとめる。\ncompose/decompose、combine/separateなど、統合と分解の向きを分ける。",
+ "distractors_ja": [
+  "これは separate の意味です。merging は「統合する・まとめる」です。",
+  "これは hybrid の意味です。merging は「統合する・まとめる」です。",
+  "正解。merging は「統合する・まとめる」です。",
+  "これは engine の意味です。merging は「統合する・まとめる」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

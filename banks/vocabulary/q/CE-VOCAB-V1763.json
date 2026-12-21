@@ -1,0 +1,26 @@
+{
+ "stem": "この語彙は何か？\nhigh-stakes",
+ "stem_ja": "「high-stakes」の意味として最も適切なものを選んでください。",
+ "options": [
+  "誤りや失敗の影響が軽微な",
+  "量が少ない・利用が少ない",
+  "誤りや失敗の影響が重大な",
+  "高い・より高い・最も高い"
+ ],
+ "options_ja": [
+  "誤りや失敗の影響が軽微な",
+  "量が少ない・利用が少ない",
+  "誤りや失敗の影響が重大な",
+  "高い・より高い・最も高い"
+ ],
+ "explanation_ja": "high-stakes ＝ 誤りや失敗の影響が重大な。\n対象範囲・期間・処理時機・比較の条件を取り違えない。",
+ "distractors_ja": [
+  "元の「誤りや失敗の影響が重大な」から対象・前後関係・条件などを変えた説明です。",
+  "これは low-volume の意味です。high-stakes は「誤りや失敗の影響が重大な」です。",
+  "正解。high-stakes は「誤りや失敗の影響が重大な」です。",
+  "これは high の意味です。high-stakes は「誤りや失敗の影響が重大な」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "retired": true
+}

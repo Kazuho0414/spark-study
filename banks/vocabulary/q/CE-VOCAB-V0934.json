@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\npoisoning",
+ "stem_ja": "「poisoning」の意味として最も適切なものを選んでください。",
+ "options": [
+  "無関係な文脈に注意を取られること",
+  "汚染する・誤情報が文脈を汚すこと",
+  "モデルの基本方針や制約を与える指示",
+  "理由・推論・推論する"
+ ],
+ "options_ja": [
+  "無関係な文脈に注意を取られること",
+  "汚染する・誤情報が文脈を汚すこと",
+  "モデルの基本方針や制約を与える指示",
+  "理由・推論・推論する"
+ ],
+ "explanation_ja": "poisoning ＝ 汚染する・誤情報が文脈を汚すこと。",
+ "distractors_ja": [
+  "これは context distraction の意味です。poisoning は「汚染する・誤情報が文脈を汚すこと」です。",
+  "正解。poisoning は「汚染する・誤情報が文脈を汚すこと」です。",
+  "これは system instruction の意味です。poisoning は「汚染する・誤情報が文脈を汚すこと」です。",
+  "これは reasoning の意味です。poisoning は「汚染する・誤情報が文脈を汚すこと」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

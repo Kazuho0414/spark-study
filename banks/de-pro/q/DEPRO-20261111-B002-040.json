@@ -1,0 +1,53 @@
+{
+ "stem": "A streaming DataFrame named `df` contains device readings with this schema:\n\n```\ndevice_id INT, event_time TIMESTAMP, temp FLOAT, humidity FLOAT\n```\n\nThe pipeline must calculate average temperature and humidity for each device using fixed, non-overlapping five-minute windows. A ten-minute watermark handles late-arriving events.\n\nWhich expression correctly completes the aggregation?\n\n```\n(\n    df.withWatermark(\"event_time\", \"10 minutes\")\n      .groupBy(\n          _____,\n          \"device_id\"\n      )\n      .agg(\n          avg(\"temp\").alias(\"avg_temp\"),\n          avg(\"humidity\").alias(\"avg_humidity\")\n      )\n      .writeStream\n      .format(\"delta\")\n      .option(\"checkpointLocation\", \"/checkpoints/sensor_avg\")\n      .toTable(\"sensor_avg\")\n)\n```",
+ "options": [
+  "A. `to_interval(\"event_time\", \"5 minutes\").alias(\"time\")`",
+  "B. `window(\"event_time\", \"5 minutes\").alias(\"time\")`",
+  "C. `\"event_time\"`",
+  "D. `window(\"event_time\", \"10 minutes\").alias(\"time\")`",
+  "E. `lag(\"event_time\", \"10 minutes\").alias(\"time\")`"
+ ],
+ "stem_ja": "ストリーミングDataFrameのdfに、次のスキーマのデバイス測定値があります。\n\n```\ndevice_id INT, event_time TIMESTAMP, temp FLOAT, humidity FLOAT\n```\n\n各デバイスについて、固定の重ならない5分間ウィンドウで、平均温度と平均湿度を計算する必要があります。遅延イベントは10分のウォーターマークで処理します。\n\n集計を正しく完成させる式はどれですか。\n\n```\n(\n    df.withWatermark(\"event_time\", \"10 minutes\")\n      .groupBy(\n          _____,\n          \"device_id\"\n      )\n      .agg(\n          avg(\"temp\").alias(\"avg_temp\"),\n          avg(\"humidity\").alias(\"avg_humidity\")\n      )\n      .writeStream\n      .format(\"delta\")\n      .option(\"checkpointLocation\", \"/checkpoints/sensor_avg\")\n      .toTable(\"sensor_avg\")\n)\n```",
+ "options_ja": [
+  "`to_interval(\"event_time\", \"5 minutes\").alias(\"time\")`",
+  "`window(\"event_time\", \"5 minutes\").alias(\"time\")`",
+  "`\"event_time\"`",
+  "`window(\"event_time\", \"10 minutes\").alias(\"time\")`",
+  "`lag(\"event_time\", \"10 minutes\").alias(\"time\")`"
+ ],
+ "explanation_ja": "ウィンドウ幅は5分、遅延許容は10分という別々の要件です。groupByにはwindow(event_time, 5 minutes)とdevice_idを指定します。スライド幅を省略したwindowは、幅と同じ間隔で進むため、重ならないタンブリングウィンドウになります。",
+ "distractors_ja": [
+  "to_intervalという方法では、指定したイベント時刻の集計ウィンドウを作れません。",
+  "5分の非重複ウィンドウを作り、デバイス別の集計キーにできます。",
+  "個々のタイムスタンプでグループ化し、5分の窓になりません。",
+  "10分は遅延許容であり、求めるウィンドウ幅は5分です。",
+  "lagは前の行を参照する分析関数で、集計ウィンドウを作る式ではありません。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.streaming.DataStreamWriter.toTable.html",
+ "references": [
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.streaming.DataStreamWriter.toTable.html",
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.functions.window.html",
+  "https://docs.databricks.com/aws/en/structured-streaming/watermarks",
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.withWatermark."
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。",
+ "revision": {
+  "id": "DEPRO-JA-20261111",
+  "reason": "原本のwriteStream.saveAsTableは無効なAPIなので、checkpointLocationを付けたtoTableへ最小修正。5分windowを問う論点と正解Bは維持。",
+  "original_correct": [
+   "B"
+  ],
+  "original_stem": "A streaming DataFrame named `df` contains device readings with this schema:\n\n```\ndevice_id INT, event_time TIMESTAMP, temp FLOAT, humidity FLOAT\n```\n\nThe pipeline must calculate average temperature and humidity for each device using fixed, non-overlapping five-minute windows. A ten-minute watermark handles late-arriving events.\n\nWhich expression correctly completes the aggregation?\n\n```\n(\n    df.withWatermark(\"event_time\", \"10 minutes\")\n      .groupBy(\n          _____,\n          \"device_id\"\n      )\n      .agg(\n          avg(\"temp\").alias(\"avg_temp\"),\n          avg(\"humidity\").alias(\"avg_humidity\")\n      )\n      .writeStream\n      .format(\"delta\")\n      .saveAsTable(\"sensor_avg\")\n)\n```",
+  "original_options": [
+   "A. `to_interval(\"event_time\", \"5 minutes\").alias(\"time\")`",
+   "B. `window(\"event_time\", \"5 minutes\").alias(\"time\")`",
+   "C. `\"event_time\"`",
+   "D. `window(\"event_time\", \"10 minutes\").alias(\"time\")`",
+   "E. `lag(\"event_time\", \"10 minutes\").alias(\"time\")`"
+  ],
+  "sources": [
+   "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.streaming.DataStreamWriter.toTable.html"
+  ]
+ }
+}

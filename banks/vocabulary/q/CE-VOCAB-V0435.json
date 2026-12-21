@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nstandard",
+ "stem_ja": "「standard」の意味として最も適切なものを選んでください。",
+ "options": [
+  "標準・標準化された",
+  "単一の値・スカラー値",
+  "〜よりも（比較対象を示す）",
+  "微妙な・見分けにくい"
+ ],
+ "options_ja": [
+  "標準・標準化された",
+  "単一の値・スカラー値",
+  "〜よりも（比較対象を示す）",
+  "微妙な・見分けにくい"
+ ],
+ "explanation_ja": "standard ＝ 標準・標準化された。",
+ "distractors_ja": [
+  "正解。standard は「標準・標準化された」です。",
+  "これは scalar の意味です。standard は「標準・標準化された」です。",
+  "これは than の意味です。standard は「標準・標準化された」です。",
+  "これは subtle の意味です。standard は「標準・標準化された」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

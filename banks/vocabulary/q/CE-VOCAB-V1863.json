@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nmetadata filter",
+ "stem_ja": "「metadata filter」の意味として最も適切なものを選んでください。",
+ "options": [
+  "質問を数値ベクトルに変換したもの",
+  "文書や質問をベクトルに変換するモデル",
+  "メタデータの値による絞り込み",
+  "ベクトル検索のためのインデックス"
+ ],
+ "options_ja": [
+  "質問を数値ベクトルに変換したもの",
+  "文書や質問をベクトルに変換するモデル",
+  "メタデータの値による絞り込み",
+  "ベクトル検索のためのインデックス"
+ ],
+ "explanation_ja": "metadata filter ＝ メタデータの値による絞り込み。\nschemaは構造仕様、metadataは意味・属性情報、contentは実際の内容。",
+ "distractors_ja": [
+  "これは query-embedding の意味です。metadata filter は「メタデータの値による絞り込み」です。",
+  "これは embedding model の意味です。metadata filter は「メタデータの値による絞り込み」です。",
+  "正解。metadata filter は「メタデータの値による絞り込み」です。",
+  "これは vector index の意味です。metadata filter は「メタデータの値による絞り込み」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

@@ -1,0 +1,46 @@
+{
+ "stem": "A driver creates a broadcast variable called lookup_bc, uses it in an action, and then calls lookup_bc.unpersist(blocking=True). The driver does not call destroy and keeps the broadcast object. A later action uses lookup_bc.value again. Which behavior is expected?",
+ "options": [
+  "The value becomes a writable shared variable for all executors.",
+  "The later action must fail because unpersist permanently invalidates the broadcast object.",
+  "unpersist changes the broadcast value to an empty dictionary.",
+  "Executor cached copies are removed, and the broadcast can be sent again when needed."
+ ],
+ "stem_ja": "A driver creates a broadcast variable called lookup_bc, uses it in an action, and then calls lookup_bc.unpersist(blocking=True). The driver does not call destroy and keeps the broadcast object. A later action uses lookup_bc.value again. Which behavior is expected?",
+ "options_ja": [
+  "The value becomes a writable shared variable for all executors.",
+  "The later action must fail because unpersist permanently invalidates the broadcast object.",
+  "unpersist changes the broadcast value to an empty dictionary.",
+  "Executor cached copies are removed, and the broadcast can be sent again when needed."
+ ],
+ "explanation_ja": "Broadcast.unpersistはexecutor上のcache copyを削除する。destroyとは異なり、そのbroadcastを後で使えば再転送される。",
+ "distractors_ja": [
+  "read-writeの共有状態に変わることはない。",
+  "永久無効化の説明はunpersistではない。",
+  "unpersistは論理的なbroadcast valueを書き換えない。",
+  "正答。削除後の利用時にはexecutorへ再送される。"
+ ],
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/api/python/reference/api/pyspark.Broadcast.unpersist.html"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/api/python/reference/api/pyspark.Broadcast.unpersist.html",
+ "validation": "公式文書と選択肢の整合性を確認。実行未検証。",
+ "revision": null,
+ "images": [],
+ "feedback_ja": {
+  "stem": "Driverはlookup_bcというブロードキャスト変数を作成し、アクションで使用した後、lookup_bc.unpersist(blocking=True)を呼び出します。destroyは呼ばず、ブロードキャストオブジェクトも保持します。後続のアクションで再びlookup_bc.valueを使用すると、どのような動作が期待されますか？",
+  "options": [
+   "値は、すべてのExecutorが書き込める共有変数になる。",
+   "unpersistはブロードキャストオブジェクトを永久に無効化するため、後続のアクションは必ず失敗する。",
+   "unpersistによってブロードキャスト値が空の辞書に変わる。",
+   "Executor上のキャッシュコピーが削除され、必要になればブロードキャストを再送できる。"
+  ],
+  "explanation": "unpersistはエグゼキューター上のコピーを削除しますが、broadcastオブジェクト自体を永久に無効化しません。後で必要になれば再転送されます。永久に破棄するdestroyと区別します。",
+  "reasons": [
+   "read-writeの共有状態に変わることはない。",
+   "永久無効化の説明はunpersistではない。",
+   "unpersistは論理的なbroadcast valueを書き換えない。",
+   "削除後の利用時にはエグゼキューターへ再送される。"
+  ]
+ }
+}

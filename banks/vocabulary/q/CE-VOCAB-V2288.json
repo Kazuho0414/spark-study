@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nrollback",
+ "stem_ja": "「rollback」の意味として最も適切なものを選んでください。",
+ "options": [
+  "古い・以前の・より古い",
+  "追加の確認・後続の対応",
+  "変更前の版や状態へ戻す",
+  "伝播する・後続へ引き継ぐ"
+ ],
+ "options_ja": [
+  "古い・以前の・より古い",
+  "追加の確認・後続の対応",
+  "変更前の版や状態へ戻す",
+  "伝播する・後続へ引き継ぐ"
+ ],
+ "explanation_ja": "rollback ＝ 変更前の版や状態へ戻す。",
+ "distractors_ja": [
+  "これは old の意味です。rollback は「変更前の版や状態へ戻す」です。",
+  "これは follow-up の意味です。rollback は「変更前の版や状態へ戻す」です。",
+  "正解。rollback は「変更前の版や状態へ戻す」です。",
+  "これは propagate の意味です。rollback は「変更前の版や状態へ戻す」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

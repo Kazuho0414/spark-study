@@ -1,0 +1,30 @@
+{
+ "stem": "A car dealer group's service assistant stores each customer's vehicles in agent memory: one customer owns an SUV and a hybrid hatchback.\n\nTheir first message is \"When is my next service due?\", with no history pointing to either vehicle. The agent retrieves both service schedules and answers with intervals that are accurate but belong to the SUV.\n\nWhat should the pipeline do?",
+ "options": [
+  "Rewrite the query to name both vehicles and retrieve both schedules, so the generator can decide which one the customer meant.",
+  "In query understanding, detect that two vehicles fit and ask the customer which one they mean before running retrieval.",
+  "Default to the vehicle the customer serviced most recently, and pass it as a filter on the service schedule retrieval.",
+  "Retrieve both schedules, then post-process the answer to list the next service date for each vehicle side by side."
+ ],
+ "source_explanation": "Intent should be resolved in query understanding, before retrieval, and usually history or memory can fill in a reference.\n\nWhen two candidates fit equally and nothing in context decides, retrieving broadly or guessing only moves the ambiguity to generation, where it shows up as an accurate answer for the wrong thing. A short clarifying question at that stage gives retrieval one target.\n\nIn practice: let the intent step return either a resolved query or a question back to the user.\n\nResources:\n• [Databricks Docs — Improve RAG chain quality](https://docs.databricks.com/aws/en/agents/tutorials/ai-cookbook/quality-rag-chain)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://docs.databricks.com/aws/en/agents/tutorials/ai-cookbook/quality-rag-chain"
+ ],
+ "stem_ja": "ある自動車販売グループのサービスアシスタントは、顧客の車をagent memoryへ保存している。ある顧客はSUVとハイブリッドのハッチバックを所有する。\n\n最初のメッセージは「次の点検はいつ？」で、どちらの車かを示す履歴はない。エージェントは両方の点検スケジュールを取得し、正確ではあるがSUV向けの間隔を回答した。\n\nパイプラインはどうすべきか？",
+ "options_ja": [
+  "両方の車を指定するようクエリを書き換え、両スケジュールを取得して、生成器が顧客の意図を判断できるようにする。",
+  "質問理解の段階で二つの車が該当すると検出し、検索を実行する前にどちらの車か顧客に確認する。",
+  "顧客が最も最近点検した車を既定とし、その車を点検スケジュール検索のフィルターとして渡す。",
+  "両スケジュールを取得してから回答を後処理し、各車の次回点検日を並べて示す。"
+ ],
+ "explanation_ja": "検索結果が正しくても、対象車両を取り違えれば質問への答えは誤る。どちらの車かを示す手掛かりがないので、質問理解の段階で確認するのが直接的な対策。取得件数を増やしたり、生成時に推測させたりする前に、曖昧な対象を解消する。検索精度と、ユーザーの意図を特定する精度を区別する。",
+ "distractors_ja": [
+  "両方の情報があっても、どちらを意図したかの根拠は増えない。",
+  "正解。曖昧さを検出して、対象を確定してから検索する。",
+  "最近点検した車という推測は、今回の質問の対象を保証しない。",
+  "両方を示すことはできるが、意図の確認という根本の問題を解消しない。"
+ ],
+ "validation": "提供されたMock Exam 4 問37。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nre-index",
+ "stem_ja": "「re-index」の意味として最も適切なものを選んでください。",
+ "options": [
+  "複数方式を組み合わせた・ハイブリッド",
+  "注入する・入力へ差し込む",
+  "減らす・削減する",
+  "再度インデックス化する"
+ ],
+ "options_ja": [
+  "複数方式を組み合わせた・ハイブリッド",
+  "注入する・入力へ差し込む",
+  "減らす・削減する",
+  "再度インデックス化する"
+ ],
+ "explanation_ja": "re-index ＝ 再度インデックス化する。\nsemantic/vector検索、keyword/full-text検索、hybrid検索の役割を区別する。",
+ "distractors_ja": [
+  "これは hybrid の意味です。re-index は「再度インデックス化する」です。",
+  "これは inject の意味です。re-index は「再度インデックス化する」です。",
+  "これは reduce の意味です。re-index は「再度インデックス化する」です。",
+  "正解。re-index は「再度インデックス化する」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

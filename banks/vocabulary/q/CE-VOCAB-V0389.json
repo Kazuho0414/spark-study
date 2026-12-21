@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\ndatabase",
+ "stem_ja": "「database」の意味として最も適切なものを選んでください。",
+ "options": [
+  "テーブル・表",
+  "データベース",
+  "データ処理と人工知能の開発を扱うプラットフォーム",
+  "Delta形式のテーブル"
+ ],
+ "options_ja": [
+  "テーブル・表",
+  "データベース",
+  "データ処理と人工知能の開発を扱うプラットフォーム",
+  "Delta形式のテーブル"
+ ],
+ "explanation_ja": "database ＝ データベース。",
+ "distractors_ja": [
+  "これは table の意味です。database は「データベース」です。",
+  "正解。database は「データベース」です。",
+  "これは databricks の意味です。database は「データベース」です。",
+  "これは Delta table の意味です。database は「データベース」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

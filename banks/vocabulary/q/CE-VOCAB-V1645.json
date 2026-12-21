@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\ndocument-wide",
+ "stem_ja": "「document-wide」の意味として最も適切なものを選んでください。",
+ "options": [
+  "文書・文書化・ドキュメント",
+  "情報源・元データ・ソース",
+  "文書全体に及ぶ",
+  "文書をどう分割するかの方針"
+ ],
+ "options_ja": [
+  "文書・文書化・ドキュメント",
+  "情報源・元データ・ソース",
+  "文書全体に及ぶ",
+  "文書をどう分割するかの方針"
+ ],
+ "explanation_ja": "document-wide ＝ 文書全体に及ぶ。\nsourceは情報源、document/corpusは文書、indexは検索用構造。",
+ "distractors_ja": [
+  "これは document の意味です。document-wide は「文書全体に及ぶ」です。",
+  "これは source の意味です。document-wide は「文書全体に及ぶ」です。",
+  "正解。document-wide は「文書全体に及ぶ」です。",
+  "これは chunking strategy の意味です。document-wide は「文書全体に及ぶ」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

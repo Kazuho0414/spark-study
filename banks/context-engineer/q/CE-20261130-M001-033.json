@@ -1,0 +1,30 @@
+{
+ "stem": "A mobile operator is building a Genie Agent (formerly Genie space) for its churn analysts.\n\nThe relevant data sits in 40 Unity Catalog tables, and many of them hold columns the analysts never use.\n\nWhich set of objects should the engineer curate into the Genie Agent?",
+ "options": [
+  "All 40 tables, because a Genie Agent accepts up to 50 objects and Genie picks the right tables for each question on its own.",
+  "A few views that prejoin the churn tables and keep only the columns analysts use, aiming for about five objects in total.",
+  "One wide table that copies every column from the 40 tables, so Genie never needs to write a join for any question.",
+  "The ten largest tables by row count, since those hold most of the subscriber activity the churn analysts ask about."
+ ],
+ "source_explanation": "Genie answers better from a small, focused set of objects than from everything that might be relevant.\n\nDatabricks suggests aiming for five or fewer tables, prejoining related tables into views or metric views, and removing or hiding columns that would confuse Genie.\n\nIn practice: build views for the business topic first, then add them to the Genie Agent.\n\nResources:\n• [Databricks Docs — Curate an effective Genie Agent](https://docs.databricks.com/aws/en/genie-agents/best-practices)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://docs.databricks.com/aws/en/genie-agents/best-practices"
+ ],
+ "stem_ja": "携帯通信事業者が、解約分析担当者向けにGenie Agent（旧Genie space）を構築しています。\n\n関連データは40個のUnity Catalogテーブルにあり、多くのテーブルには分析担当者が使わない列も含まれています。\n\nエンジニアは、どのオブジェクト集合をGenie Agent向けに整備すべきですか。",
+ "options_ja": [
+  "Genie Agentは最大50オブジェクトを受け入れ、Genieが質問ごとに自ら正しいテーブルを選ぶため、40テーブルすべて。",
+  "解約関連テーブルを事前結合し、分析担当者が使う列だけを残した少数のビュー。全体で約5オブジェクトを目指します。",
+  "どの質問でもGenieが結合を書く必要がないように、40テーブルの全列をコピーした1つの横に広いテーブル。",
+  "解約分析で質問する加入者の活動の大半を含むと考えられる、行数が最大の10テーブル。"
+ ],
+ "explanation_ja": "上限まで入れるより、対象業務に必要な少数のテーブルやビューへ絞るほうが、列や結合の曖昧さを減らせます。関連表を事前結合し、不要な列を除くことで、Genieに扱いやすいデータを渡します。公式の推奨は5テーブル以下を目安に小さく始めることで、これは上限50とは別の設計指針です。",
+ "distractors_ja": [
+  "50は許容上限であり、全部を渡すことが高品質につながるという推奨ではありません。",
+  "業務に必要な構造と列へ整理し、選択や結合の負担を減らせます。",
+  "無関係な列まで集めると曖昧さが残り、粒度や結合によっては重複も起こり得ます。",
+  "データ量の多さは、その業務の質問に必要かどうかを示しません。"
+ ],
+ "validation": "提供されたMock Exam 1 問33。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

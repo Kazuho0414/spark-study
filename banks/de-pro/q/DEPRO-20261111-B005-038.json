@@ -1,0 +1,32 @@
+{
+ "stem": "A data engineer must configure Lakeflow Jobs access control lists in a collaborative Databricks workspace according to the principle of least privilege.\n\nWhich access-control approach should the engineer use?",
+ "options": [
+  "A. Grant each user or group only the lowest job permission required for its responsibilities, such as `CAN VIEW` for monitoring or `CAN MANAGE RUN` for operational execution.",
+  "B. Configure permissions only at the folder level and never assign permissions directly to individual jobs.",
+  "C. Grant `CAN MANAGE RUN` on every job to all workspace users and reserve `CAN MANAGE` for one administrative group.",
+  "D. Grant `CAN MANAGE` on every job to all workspace users to prevent permission-related problems."
+ ],
+ "stem_ja": "データエンジニアは、共同利用のDatabricksワークスペースで、最小権限の原則に従ってLakeflow Jobsのアクセス制御リストを設定する必要があります。\n\n使うべきアクセス制御の方針はどれですか。",
+ "options_ja": [
+  "監視にはCAN VIEW、運用実行にはCAN MANAGE RUNなど、役割に必要な最小のジョブ権限だけを利用者・グループへ付与する。",
+  "フォルダーだけに権限を設定し、個々のジョブには決して直接付与しない。",
+  "全ジョブのCAN MANAGE RUNを全利用者へ付与し、CAN MANAGEだけを管理グループに限定する。",
+  "権限エラーを防ぐため、全ジョブのCAN MANAGEを全利用者に付与する。"
+ ],
+ "explanation_ja": "ジョブの閲覧、実行管理、設定管理では必要な権限が違います。担当業務に合わせて最小レベルをグループへ付与し、実行だけの担当者に設定変更まで許可しないようにします。「監視はVIEW、実行管理はMANAGE RUN、設定管理はMANAGE」と役割を分けると覚えやすくなります。",
+ "distractors_ja": [
+  "担当ごとに必要な操作を特定して最小のレベルを付与するため、最小権限に沿います。",
+  "ジョブにはジョブ用のACLがあり、個々のジョブへの権限設定を禁止する原則ではありません。",
+  "実行管理を不要な人にも一律に許可しており、最小権限に反します。",
+  "全員が設定などを変更できるため、権限エラー防止のために管理権限を広げるのは不適切です。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/jobs/privileges",
+ "references": [
+  "https://docs.databricks.com/aws/en/jobs/privileges",
+  "https://docs.databricks.com/aws/en/security/auth/access-control/",
+  "https://docs.databricks.com/aws/en/security/auth/access-control/service-principal-acl",
+  "https://docs.databricks.com/aws/en/jobs/configure-job"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

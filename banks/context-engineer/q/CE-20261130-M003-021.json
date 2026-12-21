@@ -1,0 +1,30 @@
+{
+ "stem": "A home-care provider's scheduling agent recalls caregivers' past visit notes from a Databricks AI Search index with num_results fixed at 20. For a caregiver with only two relevant notes, 18 unrelated notes also enter the context.\n\nWhich change limits this pollution?",
+ "options": [
+  "Raise num_results to 50 so that fewer of the relevant notes are left out",
+  "Lower num_results to 1 so only the single best note is passed on",
+  "Set a score_threshold so notes below a relevance cutoff are dropped",
+  "Add a reranker so the 20 notes are reordered before the model reads them"
+ ],
+ "source_explanation": "A fixed number of results returns that many notes whether or not they are relevant, so users with little history get padded with noise.\n\nThe AI Search similarity_search call accepts a score_threshold, which drops results below a relevance cutoff, so the count adapts to how many notes actually match.\n\nIn practice: pair a sensible maximum with a relevance cutoff instead of tuning one fixed count for every user.\n\nResources:\n• [Databricks API Reference — databricks.ai_search package](https://api-docs.databricks.com/python/ai-search/databricks.ai_search.html)\n• [Drew Breunig — How Long Contexts Fail](https://www.dbreunig.com/2025/06/22/how-contexts-fail-and-how-to-fix-them.html)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://api-docs.databricks.com/python/ai-search/databricks.ai_search.html"
+ ],
+ "stem_ja": "訪問介護事業者の予定調整エージェントは、Databricks AI Searchインデックスから介護担当者の過去の訪問メモを取得します。num_resultsは20に固定されています。関連するメモが2件しかない担当者でも、無関係な18件がコンテキストに入ります。\n\nこの汚染を抑える変更はどれですか。",
+ "options_ja": [
+  "num_resultsを50へ増やし、関連するメモが漏れる数を減らします。",
+  "num_resultsを1へ減らし、最良のメモ1件だけを渡します。",
+  "score_thresholdを設定し、関連性の閾値を下回るメモを除外します。",
+  "再ランキングを追加し、モデルが読む前に20件のメモを並べ替えます。"
+ ],
+ "explanation_ja": "num_resultsは返す最大件数を制限しますが、関連する結果が少ない場合に無関係な結果を排除する基準にはなりません。score_thresholdで最低限の関連性を指定すれば、必要な2件を残しつつ低スコアの結果を落とせます。閾値は検索方式や評価データに合わせて調整し、重要な結果を落とさないか確認します。",
+ "distractors_ja": [
+  "取得量を増やすと、無関係なメモがさらに入る可能性があります。",
+  "必要な2件のうち1件を失うため、単純な削減では不十分です。",
+  "件数上限とは別に最低関連性を設け、不要な結果を除外できます。",
+  "並べ替えるだけで20件すべてを渡すなら、不要な情報量は減りません。"
+ ],
+ "validation": "提供されたMock Exam 3 問21。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

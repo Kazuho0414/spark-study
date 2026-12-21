@@ -1,0 +1,58 @@
+{
+ "stem": "Assume no Arrow configuration has already been set. Which Spark configuration can be enabled to optimize conversions between Pandas DataFrames and PySpark DataFrames using Apache Arrow?",
+ "options": [
+  "A.\nspark.conf.set(\"spark.pandas.arrow.enabled\", \"true\")",
+  "B.\nspark.conf.set(\"spark.sql.execution.arrow.pyspark.enabled\", \"true\")",
+  "C.\nspark.conf.set(\"spark.sql.execution.arrow.enabled\", \"true\")",
+  "D.\nspark.conf.set(\"spark.sql.arrow.pandas.enabled\", \"true\")"
+ ],
+ "explanation_ja": "新設定が未指定なら旧arrow.enabledもfallbackとして効く。推奨はpyspark.enabledを直接指定する。",
+ "distractors_ja": [
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/configuration.html",
+ "source_explanation": null,
+ "source_option_explanations": null,
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/configuration.html",
+  "https://spark.apache.org/docs/latest/sql-pyspark-pandas-with-arrow.html"
+ ],
+ "images": [],
+ "revision": {
+  "id": "20261025-r1",
+  "reason": "Spark 3.5では旧arrow.enabledから新設定へのfallbackがある。明示的な新設定が未設定ならBとCが有効。",
+  "sources": [
+   "https://spark.apache.org/docs/3.5.6/configuration.html"
+  ],
+  "original_stem": "Which Spark configuration must be enabled to optimize conversions between Pandas DataFrames and PySpark DataFrames using Apache Arrow?",
+  "original_options": [
+   "A.\nspark.conf.set(\"spark.pandas.arrow.enabled\", \"true\")",
+   "B.\nspark.conf.set(\"spark.sql.execution.arrow.pyspark.enabled\", \"true\")",
+   "C.\nspark.conf.set(\"spark.sql.execution.arrow.enabled\", \"true\")",
+   "D.\nspark.conf.set(\"spark.sql.arrow.pandas.enabled\", \"true\")"
+  ],
+  "original_correct": [
+   "B"
+  ]
+ },
+ "validation": "公式仕様に基づき訂正。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "Arrowに関する設定はまだ何も行われていないものとします。Apache Arrowを使ってPandas DataFrameとPySpark DataFrameの相互変換を最適化するには、どのSpark設定を有効にできますか？",
+  "options": [
+   "spark.conf.set(\"spark.pandas.arrow.enabled\", \"true\")",
+   "spark.conf.set(\"spark.sql.execution.arrow.pyspark.enabled\", \"true\")",
+   "spark.conf.set(\"spark.sql.execution.arrow.enabled\", \"true\")",
+   "spark.conf.set(\"spark.sql.arrow.pandas.enabled\", \"true\")"
+  ],
+  "explanation": "現在推奨される設定はarrow.pyspark.enabledです。これが未指定なら、旧設定arrow.enabledもフォールバックとして作用するため、この設問では両方が正解です。",
+  "reasons": [
+   "この名前の有効化設定ではありません。",
+   "PySparkのArrow最適化を直接有効にする推奨設定です。",
+   "旧設定ですが、新設定が未指定という前提では有効です。",
+   "設定キーの並びが誤っています。"
+  ]
+ }
+}

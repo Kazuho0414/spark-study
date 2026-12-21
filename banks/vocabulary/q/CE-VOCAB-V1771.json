@@ -1,0 +1,26 @@
+{
+ "stem": "この語彙は何か？\nhandoff-compression",
+ "stem_ja": "「handoff-compression」の意味として最も適切なものを選んでください。",
+ "options": [
+  "要約をもう一度作り直すこと",
+  "版管理されたプロンプトの1つの版",
+  "引き継ぎ時に必要情報を残して文脈を圧縮すること",
+  "複数エージェントで共有する判断用の文脈"
+ ],
+ "options_ja": [
+  "要約をもう一度作り直すこと",
+  "版管理されたプロンプトの1つの版",
+  "引き継ぎ時に必要情報を残して文脈を圧縮すること",
+  "複数エージェントで共有する判断用の文脈"
+ ],
+ "explanation_ja": "handoff-compression ＝ 引き継ぎ時に必要情報を残して文脈を圧縮すること。\ncompaction/compressionは短縮・整理。要約の読みやすさとタスク継続性を区別する。",
+ "distractors_ja": [
+  "これは re-summarizing の意味です。handoff-compression は「引き継ぎ時に必要情報を残して文脈を圧縮すること」です。",
+  "これは prompt version の意味です。handoff-compression は「引き継ぎ時に必要情報を残して文脈を圧縮すること」です。",
+  "正解。handoff-compression は「引き継ぎ時に必要情報を残して文脈を圧縮すること」です。",
+  "これは shared context の意味です。handoff-compression は「引き継ぎ時に必要情報を残して文脈を圧縮すること」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "retired": true
+}

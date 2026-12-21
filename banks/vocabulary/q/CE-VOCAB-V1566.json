@@ -1,0 +1,26 @@
+{
+ "stem": "この語彙は何か？\nticket-lookup",
+ "stem_ja": "「ticket-lookup」の意味として最も適切なものを選んでください。",
+ "options": [
+  "照会・キーによる検索",
+  "問い合わせ・クエリ・照会可能な",
+  "チケットIDなどで行う照会",
+  "コードを探す検索"
+ ],
+ "options_ja": [
+  "照会・キーによる検索",
+  "問い合わせ・クエリ・照会可能な",
+  "チケットIDなどで行う照会",
+  "コードを探す検索"
+ ],
+ "explanation_ja": "ticket-lookup ＝ チケットIDなどで行う照会。\nquery/lookupは照会、inferenceは推論実行、reasoningは判断過程。",
+ "distractors_ja": [
+  "これは lookup の意味です。ticket-lookup は「チケットIDなどで行う照会」です。",
+  "これは query の意味です。ticket-lookup は「チケットIDなどで行う照会」です。",
+  "正解。ticket-lookup は「チケットIDなどで行う照会」です。",
+  "これは code-search の意味です。ticket-lookup は「チケットIDなどで行う照会」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "retired": true
+}

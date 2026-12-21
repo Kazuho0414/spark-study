@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nidentify",
+ "stem_ja": "「identify」の意味として最も適切なものを選んでください。",
+ "options": [
+  "特定する・識別子・識別",
+  "指定する・仕様・明示する",
+  "満たす・条件に適合する",
+  "含む・格納する"
+ ],
+ "options_ja": [
+  "特定する・識別子・識別",
+  "指定する・仕様・明示する",
+  "満たす・条件に適合する",
+  "含む・格納する"
+ ],
+ "explanation_ja": "identify ＝ 特定する・識別子・識別。\nname/identifierとdescriptionは違う。説明が同じでも引数・用途が異なり得る。",
+ "distractors_ja": [
+  "正解。identify は「特定する・識別子・識別」です。",
+  "これは specify の意味です。identify は「特定する・識別子・識別」です。",
+  "これは satisfy の意味です。identify は「特定する・識別子・識別」です。",
+  "これは contain の意味です。identify は「特定する・識別子・識別」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

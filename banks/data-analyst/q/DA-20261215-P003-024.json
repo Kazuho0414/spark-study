@@ -1,0 +1,30 @@
+{
+ "stem": "The `developers` group should no longer be able to use the Unity Catalog catalog `finance_catalog`, which is reserved for the finance team. Which SQL statement revokes the group’s catalog usage privilege?",
+ "options": [
+  "`GRANT USAGE ON CATALOG finance_catalog TO finance;`",
+  "`ALTER CATALOG finance_catalog DROP PERMISSIONS FOR developers;`",
+  "`REVOKE USE CATALOG ON CATALOG finance_catalog FROM developers;`",
+  "`REVOKE USE ON CATALOG finance_catalog FROM developers;`"
+ ],
+ "source_explanation": "Correct Answer\n\nC. `REVOKE USE CATALOG ON CATALOG finance_catalog FROM developers;`\n\nExam Reasoning Explanation\n\nThe requested change removes a privilege from one group. Unity Catalog uses `REVOKE ... FROM` for removal, and the current privilege for using a catalog is `USE CATALOG`. C names the privilege, catalog, and group correctly.\n\nKey Exam Clues\n\n- “No longer” — hard constraint: Revoke an existing grant.\n\n- “`developers` group” — technical signal: Name that group after `FROM`.\n\n- “Unity Catalog catalog” — technical signal: Use the `USE CATALOG` privilege on a `CATALOG`.\n\nWhy This Is Correct\n\n`REVOKE USE CATALOG ON CATALOG finance_catalog FROM developers` removes the group’s direct catalog usage grant. Reading a table generally also requires `USE SCHEMA` and `SELECT`, so catalog usage is an important access prerequisite. The person running the command must have authority to manage the catalog’s privileges.\n\nWhy the Other Options Are Not the Best Fit\n\n- Option A — Violates Requirement: `GRANT` gives a privilege to `finance`; it does not remove one from `developers`. `USAGE` is also older privilege terminology.\n\n- Option B — Incorrect: `ALTER CATALOG ... DROP PERMISSIONS FOR` is not Databricks SQL syntax for revoking a group’s privilege.\n\n- Option D — Incorrect: `USE` alone is not the Unity Catalog privilege name. The catalog privilege is `USE CATALOG`.\n\nExam Trap\n\nGranting the finance team access does not cancel another group’s grant. Also, `USAGE` appears in older privilege terminology; current Unity Catalog SQL identifies the privilege specifically as `USE CATALOG`.\n\nFoundation Concept\n\nA privilege grant is assigned to a principal on an object. To remove that assignment, use `REVOKE <privilege> ON <object type> <object> FROM <principal>`. Revoking one grant does not remove access a person receives through another group, ownership, or administrative rights.\n\nReal-World Connection\n\nAfter revoking the direct grant, a catalog administrator should inspect the group’s effective access and other group memberships. This confirms whether developers can still reach finance data through a separate permission path.\n\nMemory Hook\n\nRemove catalog usage: `REVOKE USE CATALOG ON CATALOG ... FROM ...`.\n\n30-Second Exam Takeaway\n\nFor Unity Catalog access removal, choose `REVOKE` and the exact current privilege name. Identify both the securable object and the principal whose grant must be removed.\n\nOfficial References\n\n[Databricks — Manage privileges in Unity Catalog:](https://docs.databricks.com/aws/en/data-governance/unity-catalog/manage-privileges/)\n\nSupports: The `REVOKE` command structure, required authority, and examples of `USE CATALOG` grants.\n\n[Databricks — Unity Catalog privileges reference:](https://docs.databricks.com/aws/en/data-governance/unity-catalog/access-control/privileges-reference)\n\nSupports: `USE CATALOG` as the catalog privilege and its role in accessing objects within a catalog.\n\n[Databricks — Upgrade to privilege inheritance:](https://docs.databricks.com/aws/en/archive/unity-catalog/upgrade-privilege-model)\n\nSupports: The replacement of older `USAGE` terminology with `USE CATALOG` and `USE SCHEMA`.\n\n[Databricks — Databricks Certified Data Analyst Associate Exam Guide:](https://www.databricks.com/sites/default/files/2025-10/databricks-certified-data-analyst-associate-oct-2025.pdf)\n\nSupports: The Securing Data objectives concerning Unity Catalog access and its catalog hierarchy.",
+ "source_option_explanations": [
+  "Option A — Violates Requirement: `GRANT` gives a privilege to `finance`; it does not remove one from `developers`. `USAGE` is also older privilege terminology.",
+  "Option B — Incorrect: `ALTER CATALOG ... DROP PERMISSIONS FOR` is not Databricks SQL syntax for revoking a group’s privilege.",
+  "Correct Answer\n\nC. `REVOKE USE CATALOG ON CATALOG finance_catalog FROM developers;`\n\nExam Reasoning Explanation\n\nThe requested change removes a privilege from one group. Unity Catalog uses `REVOKE ... FROM` for removal, and the current privilege for using a catalog is `USE CATALOG`. C names the privilege, catalog, and group correctly.\n\nKey Exam Clues\n\n- “No longer” — hard constraint: Revoke an existing grant.\n\n- “`developers` group” — technical signal: Name that group after `FROM`.\n\n- “Unity Catalog catalog” — technical signal: Use the `USE CATALOG` privilege on a `CATALOG`.\n\nWhy This Is Correct\n\n`REVOKE USE CATALOG ON CATALOG finance_catalog FROM developers` removes the group’s direct catalog usage grant. Reading a table generally also requires `USE SCHEMA` and `SELECT`, so catalog usage is an important access prerequisite. The person running the command must have authority to manage the catalog’s privileges.",
+  "Option D — Incorrect: `USE` alone is not the Unity Catalog privilege name. The catalog privilege is `USE CATALOG`."
+ ],
+ "references": [
+  "https://docs.databricks.com/aws/en/data-governance/unity-catalog/manage-privileges/",
+  "https://docs.databricks.com/aws/en/data-governance/unity-catalog/access-control/privileges-reference",
+  "https://docs.databricks.com/aws/en/archive/unity-catalog/upgrade-privilege-model"
+ ],
+ "source_url": "https://www.udemy.com/course/databricks-certified-data-analyst-associate-practice-tests-z/",
+ "explanation_ja": "回答後の英語原文解説を参照してください。",
+ "distractors_ja": [
+  "原文解説を参照してください。",
+  "原文解説を参照してください。",
+  "原文解説を参照してください。",
+  "原文解説を参照してください。"
+ ],
+ "validation": "添付の英語原文と正答キーを保持。日本語の全文訳は未収録。原資料に由来する旧UI・用語を含みます。"
+}

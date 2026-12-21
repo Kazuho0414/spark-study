@@ -1,0 +1,51 @@
+{
+ "stem": "A weekly compliance job deletes customer records from Delta Lake tables every Sunday at 1:00 a.m. and completes within one hour. All tables use the default seven-day deleted-file retention setting.\n\nAssume deletion vectors are disabled, DELETE rewrites affected files, and the removed files have no other active references. A separate maintenance job runs `VACUUM` on every table each Monday at 3:00 a.m. Which scheduled VACUUM run can first permanently remove the files made obsolete by the Sunday compliance job?",
+ "options": [
+  "A. During the Monday `VACUUM` run approximately 24 hours after deletion.",
+  "B. During the Monday `VACUUM` run because the default retention period is 24 hours.",
+  "C. During the following week’s Monday `VACUUM` run, approximately eight days after deletion.",
+  "D. Immediately after the `DELETE` transaction commits because ACID transactions physically erase all historical files."
+ ],
+ "stem_ja": "週次のコンプライアンスジョブが毎週日曜午前1時にDelta Lakeテーブルの顧客レコードを削除し、1時間以内に完了します。すべてのテーブルは、削除済みファイルの既定の保持設定である7日間を使います。\n\n削除ベクトルは無効で、DELETEは対象ファイルを書き直し、古いファイルは他の有効な参照を持たないとします。別の保守ジョブが毎週月曜午前3時に全テーブルへVACUUMを実行します。日曜のジョブで不要になったファイルを、最初に永久削除できる定期VACUUMはどれですか。",
+ "options_ja": [
+  "削除から約24時間後の月曜のVACUUM実行時。",
+  "既定の保持期間は24時間なので、月曜のVACUUM実行時。",
+  "翌週月曜のVACUUM実行時、つまり削除から約8日後。",
+  "ACIDトランザクションは過去の全ファイルを物理消去するため、DELETEのコミット直後。"
+ ],
+ "explanation_ja": "DELETEで参照されなくなったファイルも、既定では7日間保持されます。翌日の月曜は約1日しか経たず、次の月曜なら約8日経つため、定期実行の中では最初に削除できます。削除ベクトルなし・他の参照なしという前提です。「保持期限は7日、実際の削除は期限後のVACUUM実行時」を分けます。",
+ "distractors_ja": [
+  "翌日は7日間の保持期限を満たさないため、該当ファイルをまだ消せません。",
+  "既定の削除済みファイル保持期間は24時間ではなく7日間です。",
+  "未参照になったファイルについて、7日間の保持期限を過ぎた最初の定期VACUUMが翌週月曜です。",
+  "ACID保証は即時物理消去の保証ではありません。過去バージョン用のファイルは保持され得ます。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/tables/operations/vacuum",
+ "references": [
+  "https://docs.databricks.com/aws/en/tables/operations/vacuum",
+  "https://docs.databricks.com/aws/en/tables/features/deletion-vectors",
+  "https://docs.databricks.com/aws/en/tables/history",
+  "https://docs.databricks.com/aws/en/ldp/gdpr",
+  "https://docs.databricks.com/aws/en/delta/history#configure-data-retention-for-time-travel-queries"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。",
+ "revision": {
+  "id": "DEPRO-JA-20261111",
+  "reason": "未参照ファイルを対象にするVACUUMの前提として削除ベクトル無効・ファイル書換え・他参照なしを明記。「削除可能になる瞬間」ではなく最初の定期実行を問う表現へ修正。",
+  "original_correct": [
+   "C"
+  ],
+  "original_stem": "A weekly compliance job deletes customer records from Delta Lake tables every Sunday at 1:00 a.m. and completes within one hour. All tables use the default seven-day deleted-file retention setting.\n\nA separate maintenance job runs `VACUUM` on every table each Monday at 3:00 a.m. When should the files containing records deleted by the Sunday compliance job become eligible for permanent removal?",
+  "original_options": [
+   "A. During the Monday `VACUUM` run approximately 24 hours after deletion.",
+   "B. During the Monday `VACUUM` run because the default retention period is 24 hours.",
+   "C. During the following week’s Monday `VACUUM` run, approximately eight days after deletion.",
+   "D. Immediately after the `DELETE` transaction commits because ACID transactions physically erase all historical files."
+  ],
+  "sources": [
+   "https://docs.databricks.com/aws/en/tables/operations/vacuum",
+   "https://docs.databricks.com/aws/en/tables/features/deletion-vectors"
+  ]
+ }
+}

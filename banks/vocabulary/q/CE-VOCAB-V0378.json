@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nauthoritative",
+ "stem_ja": "「authoritative」の意味として最も適切なものを選んでください。",
+ "options": [
+  "自動の・自動的に・自動化された",
+  "資料・重要な・実質的な",
+  "部分的な・一部だけの",
+  "権威・信頼できる正式な情報源"
+ ],
+ "options_ja": [
+  "自動の・自動的に・自動化された",
+  "資料・重要な・実質的な",
+  "部分的な・一部だけの",
+  "権威・信頼できる正式な情報源"
+ ],
+ "explanation_ja": "authoritative ＝ 権威・信頼できる正式な情報源。\naccurate/correctは正しさ、relevantは質問との関連性。もっともらしさとも分ける。",
+ "distractors_ja": [
+  "これは automatic の意味です。authoritative は「権威・信頼できる正式な情報源」です。",
+  "これは material の意味です。authoritative は「権威・信頼できる正式な情報源」です。",
+  "これは partial の意味です。authoritative は「権威・信頼できる正式な情報源」です。",
+  "正解。authoritative は「権威・信頼できる正式な情報源」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

@@ -1,0 +1,29 @@
+{
+ "stem": "An analyst needs to govern both structured datasets and unstructured files, such as images, in Databricks. Which statement best describes how Unity Catalog supports this requirement?",
+ "options": [
+  "It governs tabular datasets through tables and non-tabular files through volumes.",
+  "It requires unstructured files to be converted to Delta Lake tables before governing them.",
+  "It catalogs relational data but cannot govern files or other non-tabular data.",
+  "It manages tabular datasets and image files stored in blob storage."
+ ],
+ "source_explanation": "Correct Answer\n\nA. It governs tabular datasets through tables and non-tabular files through volumes.\n\nExam Reasoning Explanation\n\nThe requirement is to govern two kinds of data. Unity Catalog provides a specific object for each: tables for tabular datasets and volumes for files. That makes A the most complete answer.\n\nKey Exam Clues\n\n- “Both structured datasets and unstructured files” — hard constraint: The answer must cover both data types.\n\n- “Unity Catalog” — technical signal: Identify its governance objects, not merely where files are stored.\n\nWhy This Is Correct\n\nTables govern tabular data, while volumes govern non-tabular files, including images and documents. A volume can be managed by Databricks or registered over an existing cloud storage location.\n\nWhy the Other Options Are Not the Best Fit\n\n- Option B — Incorrect: Delta Lake conversion is not required to govern files in a volume. It may sound plausible because Delta tables are a common Unity Catalog asset, but volumes serve a different purpose.\n\n- Option C — Incorrect: Unity Catalog can govern non-tabular files through volumes, so its scope is broader than relational data.\n\n- Option D — Technically Possible but Not Best: Images may reside in cloud blob storage, but their location alone does not explain how Unity Catalog governs them. Registering the storage as a volume supplies the missing governance object.\n\nExam Trap\n\nCloud storage is a location; a volume is the Unity Catalog object used to govern file access. D becomes a sufficient description only if the question asks where image files can reside rather than how Unity Catalog manages them.\n\nFoundation Concept\n\nChoose a Unity Catalog table when the data is queried as rows and columns. Choose a volume when files are accessed by path, regardless of whether their contents are structured or unstructured.\n\nReal-World Connection\n\nA team could register its sales records as a table and its product images in a volume. It can then grant access to each asset through Unity Catalog while retaining the images as files.\n\nMemory Hook\n\nTables govern rows; volumes govern files.\n\n30-Second Exam Takeaway\n\nWhen a Unity Catalog question pairs tabular data with unstructured files, look for tables and volumes. Cloud storage describes where files live; the volume describes how Unity Catalog governs them.\n\nOfficial References\n\n[Databricks — What are Unity Catalog volumes?:](https://docs.databricks.com/aws/en/volumes)\n\nSupports: Tables govern tabular data; volumes govern non-tabular files, including unstructured files in cloud storage.\n\n[Databricks — What is Unity Catalog?:](https://docs.databricks.com/aws/en/data-governance/unity-catalog)\n\nSupports: Tables and volumes are governable Unity Catalog objects; both can be managed or external.\n\n[Databricks — Databricks Certified Data Analyst Associate Exam Guide:](https://www.databricks.com/sites/default/files/2025-10/databricks-certified-data-analyst-associate-oct-2025.pdf)\n\nSupports: Alignment with the objective covering Unity Catalog as a platform component and its catalog objects.",
+ "source_option_explanations": [
+  "Correct Answer\n\nA. It governs tabular datasets through tables and non-tabular files through volumes.\n\nExam Reasoning Explanation\n\nThe requirement is to govern two kinds of data. Unity Catalog provides a specific object for each: tables for tabular datasets and volumes for files. That makes A the most complete answer.\n\nKey Exam Clues\n\n- “Both structured datasets and unstructured files” — hard constraint: The answer must cover both data types.\n\n- “Unity Catalog” — technical signal: Identify its governance objects, not merely where files are stored.\n\nWhy This Is Correct\n\nTables govern tabular data, while volumes govern non-tabular files, including images and documents. A volume can be managed by Databricks or registered over an existing cloud storage location.",
+  "Option B — Incorrect: Delta Lake conversion is not required to govern files in a volume. It may sound plausible because Delta tables are a common Unity Catalog asset, but volumes serve a different purpose.",
+  "Option C — Incorrect: Unity Catalog can govern non-tabular files through volumes, so its scope is broader than relational data.",
+  "Option D — Technically Possible but Not Best: Images may reside in cloud blob storage, but their location alone does not explain how Unity Catalog governs them. Registering the storage as a volume supplies the missing governance object."
+ ],
+ "references": [
+  "https://docs.databricks.com/aws/en/volumes",
+  "https://docs.databricks.com/aws/en/data-governance/unity-catalog"
+ ],
+ "source_url": "https://www.udemy.com/course/databricks-certified-data-analyst-associate-practice-tests-z/",
+ "explanation_ja": "回答後の英語原文解説を参照してください。",
+ "distractors_ja": [
+  "原文解説を参照してください。",
+  "原文解説を参照してください。",
+  "原文解説を参照してください。",
+  "原文解説を参照してください。"
+ ],
+ "validation": "添付の英語原文と正答キーを保持。日本語の全文訳は未収録。原資料に由来する旧UI・用語を含みます。"
+}

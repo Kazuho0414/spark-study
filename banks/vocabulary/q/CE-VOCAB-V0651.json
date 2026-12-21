@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nquote",
+ "stem_ja": "「quote」の意味として最も適切なものを選んでください。",
+ "options": [
+  "監査・監査する",
+  "必要とする・必須条件",
+  "引用する・見積もり・引用文",
+  "照合して整合させる・突き合わせ"
+ ],
+ "options_ja": [
+  "監査・監査する",
+  "必要とする・必須条件",
+  "引用する・見積もり・引用文",
+  "照合して整合させる・突き合わせ"
+ ],
+ "explanation_ja": "quote ＝ 引用する・見積もり・引用文。",
+ "distractors_ja": [
+  "これは audit の意味です。quote は「引用する・見積もり・引用文」です。",
+  "これは require の意味です。quote は「引用する・見積もり・引用文」です。",
+  "正解。quote は「引用する・見積もり・引用文」です。",
+  "これは reconciliation の意味です。quote は「引用する・見積もり・引用文」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

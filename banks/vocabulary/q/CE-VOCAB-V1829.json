@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nDelta Lake",
+ "stem_ja": "「Delta Lake」の意味として最も適切なものを選んでください。",
+ "options": [
+  "コンパイルする・まとめて組み立てる",
+  "テーブルの信頼性などを提供する技術",
+  "運用する・操作・動作・運用上の",
+  "認識する・見分けられる・認識"
+ ],
+ "options_ja": [
+  "コンパイルする・まとめて組み立てる",
+  "テーブルの信頼性などを提供する技術",
+  "運用する・操作・動作・運用上の",
+  "認識する・見分けられる・認識"
+ ],
+ "explanation_ja": "Delta Lake ＝ テーブルの信頼性などを提供する技術。",
+ "distractors_ja": [
+  "これは compile の意味です。Delta Lake は「テーブルの信頼性などを提供する技術」です。",
+  "正解。Delta Lake は「テーブルの信頼性などを提供する技術」です。",
+  "これは operate の意味です。Delta Lake は「テーブルの信頼性などを提供する技術」です。",
+  "これは recognize の意味です。Delta Lake は「テーブルの信頼性などを提供する技術」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

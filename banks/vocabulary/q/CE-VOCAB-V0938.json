@@ -1,0 +1,26 @@
+{
+ "stem": "この語彙は何か？\npotential",
+ "stem_ja": "「potential」の意味として最も適切なものを選んでください。",
+ "options": [
+  "大部分が目的と無関係な",
+  "部分的な・一部だけの",
+  "潜在的な・可能性のある",
+  "資料・重要な・実質的な"
+ ],
+ "options_ja": [
+  "大部分が目的と無関係な",
+  "部分的な・一部だけの",
+  "潜在的な・可能性のある",
+  "資料・重要な・実質的な"
+ ],
+ "explanation_ja": "potential ＝ 潜在的な・可能性のある。",
+ "distractors_ja": [
+  "これは mostly-irrelevant の意味です。potential は「潜在的な・可能性のある」です。",
+  "これは partial の意味です。potential は「潜在的な・可能性のある」です。",
+  "正解。potential は「潜在的な・可能性のある」です。",
+  "これは material の意味です。potential は「潜在的な・可能性のある」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "retired": true
+}

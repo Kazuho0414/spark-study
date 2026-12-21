@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\npermanent",
+ "stem_ja": "「permanent」の意味として最も適切なものを選んでください。",
+ "options": [
+  "恒久的な・永続的に",
+  "一時的な・永続しない",
+  "用語・期間・条件",
+  "現在の・現行の"
+ ],
+ "options_ja": [
+  "恒久的な・永続的に",
+  "一時的な・永続しない",
+  "用語・期間・条件",
+  "現在の・現行の"
+ ],
+ "explanation_ja": "permanent ＝ 恒久的な・永続的に。\n情報の時点・更新頻度・保持期間が要件に合うか確認する。",
+ "distractors_ja": [
+  "正解。permanent は「恒久的な・永続的に」です。",
+  "これは transient の意味です。permanent は「恒久的な・永続的に」です。",
+  "これは term の意味です。permanent は「恒久的な・永続的に」です。",
+  "これは current の意味です。permanent は「恒久的な・永続的に」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

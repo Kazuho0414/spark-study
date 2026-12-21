@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nclarifying",
+ "stem_ja": "「clarifying」の意味として最も適切なものを選んでください。",
+ "options": [
+  "明確にする・確認質問・明確化",
+  "調査する・試験・検査",
+  "分類する・分類",
+  "移動する・スライドする"
+ ],
+ "options_ja": [
+  "明確にする・確認質問・明確化",
+  "調査する・試験・検査",
+  "分類する・分類",
+  "移動する・スライドする"
+ ],
+ "explanation_ja": "clarifying ＝ 明確にする・確認質問・明確化。",
+ "distractors_ja": [
+  "正解。clarifying は「明確にする・確認質問・明確化」です。",
+  "これは examining の意味です。clarifying は「明確にする・確認質問・明確化」です。",
+  "これは classify の意味です。clarifying は「明確にする・確認質問・明確化」です。",
+  "これは sliding の意味です。clarifying は「明確にする・確認質問・明確化」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

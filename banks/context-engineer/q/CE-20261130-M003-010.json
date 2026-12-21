@@ -1,0 +1,30 @@
+{
+ "stem": "An online marketplace's trust-and-safety agent reviews flagged listings in one long session per shift, about 60 listings, each with its own tool lookups.\n\nMLflow traces show correct verdicts on about 95% of the first 15 listings and about 80% from listing 30 on; the wrong verdicts cite seller details and photos from listings reviewed earlier in the shift.\n\nThe listings are independent of each other, and the only input they share is a 3k-token review policy. Verdicts must be kept for the end-of-shift report, and the team wants the most direct fix for the cross-listing mix-ups.\n\nWhich intervention most likely restores performance?",
+ "options": [
+  "Review each listing in a fresh context with only the system prompt and policy, and write each verdict to a table.",
+  "Compact the session every 15 listings, so a summary of earlier verdicts replaces the full details of each listing.",
+  "Clear raw tool results for decided listings, keeping the agent's verdict messages in the session's history.",
+  "Tag every tool call and result with its listing ID, so the model can keep listings apart within one session."
+ ],
+ "source_explanation": "Accuracy falls as the shift goes on, and the errors borrow details from earlier listings, so the length and mix of the session cause the drop, not the review itself.\n\nBecause the listings share nothing but the policy, keeping them in one context only adds noise; isolating each piece of work in its own context, with the results stored outside it, removes the cause entirely.\n\nIn practice: when tasks in a long session are independent, give each one a clean context instead of managing a growing history.\n\nResources:\n• [Drew Breunig — How to Fix Your Context](https://www.dbreunig.com/2025/06/26/how-to-fix-your-context.html)\n• [Anthropic Engineering — Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
+ ],
+ "stem_ja": "マーケットプレイスの信頼性・安全性エージェントは、1シフトのセッションでフラグの付いた60件の商品掲載を審査します。最初の15件は正確性が95%ですが、30件目以降は80%へ低下し、誤答では以前の商品掲載の販売者や写真を引用します。\n\n各商品掲載は独立しており、共通するのは3,000トークンのポリシーだけです。判定結果は保存され、シフト終了時の報告書に使用されます。\n\n最も直接的な対策はどれですか。",
+ "options_ja": [
+  "商品掲載ごとにシステムプロンプトとポリシーを含む新しいコンテキストを使い、判定をテーブルへ書き込みます。",
+  "15件ごとに履歴を圧縮し、後続の審査でも以前の判定を短く参照できるようにします。",
+  "過去のツールの生データを削除しますが、すべての判定メッセージはセッションの履歴に残します。",
+  "各ツール出力に商品掲載IDを付け、エージェントが現在の商品と過去の商品を区別できるようにします。"
+ ],
+ "explanation_ja": "商品掲載同士に依存関係がないため、過去の審査内容を次の商品へ持ち込む必要がありません。商品ごとに新しいコンテキストを使い、共有ポリシーだけを渡せば、過去の販売者や写真による混同を防げます。報告に必要な判定は外部テーブルへ残し、「実行時の文脈」と「集計用の結果」を分けます。",
+ "distractors_ja": [
+  "独立した作業の境界でコンテキストを切り替え、必要な結果だけを外部保存する構成です。",
+  "圧縮しても、現在の審査に不要な過去の商品情報を引き継ぎます。独立作業なら分離が直接的です。",
+  "以前の判定メッセージが残るため、過去の商品内容が混ざる原因を十分に取り除けません。",
+  "IDは識別の助けになりますが、不要な過去情報を読み続ける負担と混同の可能性は残ります。"
+ ],
+ "validation": "提供されたMock Exam 3 問10。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

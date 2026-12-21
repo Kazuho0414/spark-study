@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nbest addresses",
+ "stem_ja": "「best addresses」の意味として最も適切なものを選んでください。",
+ "options": [
+  "独自に実装するエージェント",
+  "問題に最も適切に対処する",
+  "テーブルの信頼性などを提供する技術",
+  "要点を残して短くする・凝縮する"
+ ],
+ "options_ja": [
+  "独自に実装するエージェント",
+  "問題に最も適切に対処する",
+  "テーブルの信頼性などを提供する技術",
+  "要点を残して短くする・凝縮する"
+ ],
+ "explanation_ja": "best addresses ＝ 問題に最も適切に対処する。\n対象範囲・期間・処理時機・比較の条件を取り違えない。",
+ "distractors_ja": [
+  "これは Custom Agents の意味です。best addresses は「問題に最も適切に対処する」です。",
+  "正解。best addresses は「問題に最も適切に対処する」です。",
+  "これは Delta Lake の意味です。best addresses は「問題に最も適切に対処する」です。",
+  "これは condenses の意味です。best addresses は「問題に最も適切に対処する」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

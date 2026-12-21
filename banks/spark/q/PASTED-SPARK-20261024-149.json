@@ -1,0 +1,59 @@
+{
+ "stem": "A data engineer must create an ingestion pipeline for a collection of Parquet files delivered nightly by an upstream team. The files are organized in a directory structure with the base path:\n\n/path/events/data\n\nDaily data is stored in subdirectories following the pattern:\n\nyear/month/day\n\nExample directory structure:\n\n/path/events/data/2024/01/01\n/path/events/data/2024/01/02\n/path/events/data/2024/01/03\n/path/events/data/2023/01/01\n/path/events/data/2023/01/02\n/path/events/data/2023/01/03\n\nWhich of the following code snippets will correctly read all the data within this directory hierarchy?",
+ "options": [
+  "A.\ndf = spark.read.option(\"inferSchema\", \"true\").parquet(\"/path/events/data/\")",
+  "B.\ndf = spark.read.option(\"recursiveFileLookup\", \"true\").parquet(\"/path/events/data/\")",
+  "C.\ndf = spark.read.parquet(\"/path/events/data/*\")",
+  "D.\ndf = spark.read.parquet(\"/path/events/data/\")"
+ ],
+ "explanation_ja": "Hive形式ではないyear/month/day階層の全ファイルを読むにはrecursiveFileLookup=Trueを明示する。",
+ "distractors_ja": [
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/sql-data-sources-generic-options.html#recursive-file-lookup",
+ "source_explanation": null,
+ "source_option_explanations": null,
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/sql-data-sources-generic-options.html#recursive-file-lookup",
+  "https://spark.apache.org/docs/latest/sql-data-sources-parquet.html",
+  "https://spark.apache.org/docs/latest/sql-data-sources-generic-options.html"
+ ],
+ "images": [],
+ "revision": {
+  "id": "20261025-r1",
+  "reason": "通常ディレクトリ階層の再帰読取は明示recursiveFileLookupが確実。元キーDからBへ修正。",
+  "sources": [
+   "https://spark.apache.org/docs/3.5.6/sql-data-sources-generic-options.html#recursive-file-lookup"
+  ],
+  "original_stem": "A data engineer must create an ingestion pipeline for a collection of Parquet files delivered nightly by an upstream team. The files are organized in a directory structure with the base path:\n\n/path/events/data\n\nDaily data is stored in subdirectories following the pattern:\n\nyear/month/day\n\nExample directory structure:\n\n/path/events/data/2024/01/01\n/path/events/data/2024/01/02\n/path/events/data/2024/01/03\n/path/events/data/2023/01/01\n/path/events/data/2023/01/02\n/path/events/data/2023/01/03\n\nWhich of the following code snippets will correctly read all the data within this directory hierarchy?",
+  "original_options": [
+   "A.\ndf = spark.read.option(\"inferSchema\", \"true\").parquet(\"/path/events/data/\")",
+   "B.\ndf = spark.read.option(\"recursiveFileLookup\", \"true\").parquet(\"/path/events/data/\")",
+   "C.\ndf = spark.read.parquet(\"/path/events/data/*\")",
+   "D.\ndf = spark.read.parquet(\"/path/events/data/\")"
+  ],
+  "original_correct": [
+   "D"
+  ]
+ },
+ "validation": "公式仕様に基づき訂正。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "データエンジニアは、上流チームから毎晩届く複数のParquetファイルの取り込みパイプラインを作成する必要があります。ファイルのディレクトリ構成の基点となるパスは次のとおりです。\n\n/path/events/data\n\n日ごとのデータは、year/month/dayの形式に従うサブディレクトリに格納されています。\n\nディレクトリ構成の例：\n\n/path/events/data/2024/01/01\n/path/events/data/2024/01/02\n/path/events/data/2024/01/03\n/path/events/data/2023/01/01\n/path/events/data/2023/01/02\n/path/events/data/2023/01/03\n\nこのディレクトリ階層内のすべてのデータを正しく読み込むコードはどれですか？",
+  "options": [
+   "df = spark.read.option(\"inferSchema\", \"true\").parquet(\"/path/events/data/\")",
+   "df = spark.read.option(\"recursiveFileLookup\", \"true\").parquet(\"/path/events/data/\")",
+   "df = spark.read.parquet(\"/path/events/data/*\")",
+   "df = spark.read.parquet(\"/path/events/data/\")"
+  ],
+  "explanation": "任意の深い階層を再帰的に探索するにはrecursiveFileLookupを使います。year=...形式のパーティション推論とは別で、この指定ではパーティション推論も無効になります。",
+  "reasons": [
+   "Parquetはスキーマを持ち、この設定で再帰探索が有効になるわけではありません。",
+   "下位ディレクトリのファイルを再帰的に読み取ります。",
+   "*自体は任意の深さを再帰探索する指定ではありません。",
+   "この非Hive形式の階層を確実に全探索する明示指定がありません。"
+  ]
+ }
+}

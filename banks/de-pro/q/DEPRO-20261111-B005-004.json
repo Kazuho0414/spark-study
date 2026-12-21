@@ -1,0 +1,32 @@
+{
+ "stem": "An organization requires a Delta table named `my_table` to preserve logically deleted data files for at least 15 days before those files become eligible for physical removal by `VACUUM`. The default retention period is seven days.\n\nWhich code correctly configures this table-level retention policy?",
+ "options": [
+  "A. `spark.sql(\"ALTER TABLE my_table SET TBLPROPERTIES ('delta.deletedFileRetentionDuration' = 'interval 15 days')\")`",
+  "B.\n\n```\nfrom delta.tables import DeltaTable\n \ndelta_table = DeltaTable.forPath(spark, \"/mnt/data/my_table\")\ndelta_table.deletedFileRetentionDuration = \"interval 15 days\"\n```",
+  "C. `spark.sql(\"VACUUM my_table RETAIN 360 HOURS\")`",
+  "D. `spark.conf.set(\"spark.databricks.delta.deletedFileRetentionDuration\", \"15 days\")`"
+ ],
+ "stem_ja": "組織はDeltaテーブル`my_table`について、論理的に削除されたデータファイルが`VACUUM`による物理削除の対象となるまで、少なくとも15日間保持することを求めています。既定の保持期間は7日です。\n\nこのテーブル単位の保持ポリシーを正しく設定するコードはどれですか。",
+ "options_ja": [
+  "`spark.sql(\"ALTER TABLE my_table SET TBLPROPERTIES ('delta.deletedFileRetentionDuration' = 'interval 15 days')\")`",
+  "```\nfrom delta.tables import DeltaTable\n \ndelta_table = DeltaTable.forPath(spark, \"/mnt/data/my_table\")\ndelta_table.deletedFileRetentionDuration = \"interval 15 days\"\n```",
+  "`spark.sql(\"VACUUM my_table RETAIN 360 HOURS\")`",
+  "`spark.conf.set(\"spark.databricks.delta.deletedFileRetentionDuration\", \"15 days\")`"
+ ],
+ "explanation_ja": "継続して適用するテーブル設定は、TBLPROPERTIESのdelta.deletedFileRetentionDurationで指定します。15日は360時間ですが、VACUUM RETAIN 360 HOURSはその実行で使う期間の指定であり、テーブルの保持ポリシーを書き換えません。「ポリシーを設定」と「削除コマンドを実行」を区別すると選べます。",
+ "distractors_ja": [
+  "保持期間をテーブルプロパティへ保存するため、求められたテーブル単位の継続的な設定になります。",
+  "Pythonオブジェクトへ属性を代入しても、Deltaテーブルの保持設定は変更されません。",
+  "今回のVACUUMの保持期間を指定するだけで、テーブルの既定ポリシーは設定できません。",
+  "提示されたSpark設定は、要求されたテーブルプロパティを変更する方法ではありません。"
+ ],
+ "source_url": "https://www.databricks.com/sites/default/files/2025-11/databricks-certified-data-engineer-professional-exam-guide-november-30-2025_0.pdf",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2025-11/databricks-certified-data-engineer-professional-exam-guide-november-30-2025_0.pdf",
+  "https://docs.databricks.com/aws/en/tables/table-properties",
+  "https://docs.databricks.com/aws/en/tables/history",
+  "https://docs.databricks.com/aws/en/delta/vacuum"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

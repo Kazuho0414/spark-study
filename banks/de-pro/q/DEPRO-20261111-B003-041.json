@@ -1,0 +1,33 @@
+{
+ "stem": "A 1-TiB JSON dataset must be transformed using only narrow transformations and written to Parquet. The desired output file size is approximately 512 MiB, and the solution must avoid shuffling the data.\n\nWhich strategy provides the best performance?",
+ "options": [
+  "A. Set `spark.sql.files.maxPartitionBytes` to 512 MiB before reading the JSON data, apply the narrow transformations, and write the result to Parquet.",
+  "B. Set `spark.sql.shuffle.partitions` to 2,048, sort the transformed data, and write it to Parquet.",
+  "C. Set `spark.sql.adaptive.advisoryPartitionSizeInBytes` to 512 MiB, apply the transformations, call `coalesce(2048)`, and write the result to Parquet.",
+  "D. Apply the transformations, call `repartition(2048)`, and write the result to Parquet."
+ ],
+ "stem_ja": "1 TiBのJSONデータセットを、狭い変換だけで処理してParquetへ書き出す必要があります。出力ファイルの希望サイズは約512 MiBであり、データのシャッフルを避ける必要があります。\n\n最も性能のよい戦略はどれですか。",
+ "options_ja": [
+  "JSONの読取り前にspark.sql.files.maxPartitionBytesを512 MiBへ設定し、狭い変換を適用してParquetへ書き出す。",
+  "spark.sql.shuffle.partitionsを2,048に設定し、変換後のデータをソートしてParquetへ書き出す。",
+  "spark.sql.adaptive.advisoryPartitionSizeInBytesを512 MiBに設定し、変換後にcoalesce(2048)を呼び、Parquetへ書き出す。",
+  "変換を適用し、repartition(2048)を呼んでParquetへ書き出す。"
+ ],
+ "explanation_ja": "シャッフルを避けるという条件から、入力時のパーティションサイズを調整し、その分割を狭い変換で引き継ぐAが最も直接的です。repartitionや全体ソートはデータ再分配を伴います。ただし入力JSONの512 MiBと圧縮後Parquetの512 MiBは同じではなく、出力サイズを厳密に保証する設定ではありません。入力分割と出力の実測値は分けて考えます。",
+ "distractors_ja": [
+  "入力分割を調整し、狭い変換で維持するため、余計なシャッフルを避ける条件に最も合います。",
+  "ソートはシャッフルを発生させます。シャッフル回避という条件に反します。",
+  "AQEの目安サイズは入力分割を直接制御せず、coalesceも必要数への均等な再分割を保証しません。",
+  "repartitionは全体のデータ再分配を伴います。シャッフルを避けるという条件に合いません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/spark/conf",
+ "references": [
+  "https://docs.databricks.com/aws/en/spark/conf",
+  "https://docs.databricks.com/aws/en/optimizations/aqe?utm_source=chatgpt.com",
+  "https://docs.databricks.com/aws/en/optimizations/aqe",
+  "https://docs.databricks.com/aws/en/pyspark/reference/classes/dataframe/coalesce",
+  "https://docs.databricks.com/aws/en/pyspark/reference/classes/dataframe/repartition"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

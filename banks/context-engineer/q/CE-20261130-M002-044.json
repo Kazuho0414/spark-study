@@ -1,0 +1,30 @@
+{
+ "stem": "A consumer electronics firm's support agent answers from a Databricks AI Search index of manuals for routers, smart speakers and the account portal, and every chunk carries a product_line column.\n\nA customer who spent five turns describing a router problem asks \"How do I reset it?\" The agent returns accurate steps for resetting an account portal password.\n\nMLflow traces show every answer is faithful to the chunks it retrieved, and the retrieved chunks are mostly about passwords. The pipeline is shown below.\n\n```\n1. retrieve top 10 chunks (all product lines)\n2. rerank chunks\n3. generate answer\n4. post-process: add citations\n```\n\nWhich change resolves the intent at the right stage?",
+ "options": [
+  "Tune the reranker to favor chunks that match the conversation's topic, since it sees all ten chunks before generation.",
+  "Retrieve 50 chunks instead of 10, and tell the generator to pick the product line that best fits the whole conversation.",
+  "Add a post-processing check that compares the answer's product line with the chat and regenerates on a mismatch.",
+  "Before retrieval, classify intent, extract the product from the chat, and pass it as a filter with a rewritten query."
+ ],
+ "source_explanation": "When answers are faithful to what was retrieved but miss what the user meant, the gap sits before retrieval: the query \"How do I reset it?\" carried no product, so the index matched password resets.\n\nDatabricks describes query understanding as steps at the start of the chain, such as intent classification, entity extraction and query rewriting, and filter extraction works when the chunks carry matching metadata, as product_line does here.\n\nSteps after retrieval, such as reranking, a larger generator context or post-processing, only work with the chunks already returned.\n\nIn practice: if traces show the right answer to the wrong question, fix the query, not the generator.\n\nResources:\n• [Databricks Docs — Improve RAG chain quality](https://docs.databricks.com/aws/en/agents/tutorials/ai-cookbook/quality-rag-chain)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://docs.databricks.com/aws/en/agents/tutorials/ai-cookbook/quality-rag-chain"
+ ],
+ "stem_ja": "家電企業のサポートエージェントは、ルーター、スマートスピーカー、アカウントポータルのマニュアルを持つDatabricks AI Searchインデックスから回答し、各チャンクにはproduct_line列があります。\n\nルーターの問題を5ターン説明した顧客が「どうリセットしますか？」と聞くと、アカウントポータルのパスワードをリセットする正確な手順が返されました。\n\nMLflowトレースでは、すべての回答は取得したチャンクに忠実ですが、チャンクの大半がパスワードに関するものです。パイプラインは次のとおりです。\n\n```\n1. 全製品から上位10チャンクを取得\n2. チャンクを再ランキング\n3. 回答を生成\n4. 後処理で引用を追加\n```\n\n適切な段階で意図を解決する変更はどれですか？",
+ "options_ja": [
+  "生成前に10チャンクを見られる再ランキングを調整し、会話の話題に合うチャンクを優先する。",
+  "10件ではなく50件を取得し、会話全体に最も合う製品を生成モデルに選ばせる。",
+  "回答の製品と会話を比べ、不一致なら再生成する後処理を加える。",
+  "検索前に意図を分類し、会話から製品を抽出して、書き換えたクエリと製品のフィルターを渡す。"
+ ],
+ "explanation_ja": "回答は取得資料に忠実なので、問題は生成ではなく検索対象の選び方です。「それ」がルーターを指すと会話から解決し、検索前に製品条件と明確な質問へ変換します。「曖昧な指示語は検索前に解決」が要点です。誤った候補ばかり取得した後では、再ランキングや引用追加だけで正しい資料を作れません。",
+ "distractors_ja": [
+  "候補に正しい製品の資料が少なければ、並べ替えだけでは補えません。",
+  "不要な候補と入力量が増え、製品の曖昧さを後段へ持ち越します。",
+  "検出はできますが、同じ誤った検索を繰り返す原因への直接対策ではありません。",
+  "正解です。検索前に意図と対象を明確にし、適切な製品の候補を取得します。"
+ ],
+ "validation": "提供されたMock Exam 2 問44。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

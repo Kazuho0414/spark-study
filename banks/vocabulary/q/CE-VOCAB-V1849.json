@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nuser preference",
+ "stem_ja": "「user preference」の意味として最も適切なものを選んでください。",
+ "options": [
+  "利用者の好み・設定方針",
+  "ほとんど変更されない",
+  "別の節や箇所が相互参照されている",
+  "独立した・互いに独立に"
+ ],
+ "options_ja": [
+  "利用者の好み・設定方針",
+  "ほとんど変更されない",
+  "別の節や箇所が相互参照されている",
+  "独立した・互いに独立に"
+ ],
+ "explanation_ja": "user preference ＝ 利用者の好み・設定方針。",
+ "distractors_ja": [
+  "正解。user preference は「利用者の好み・設定方針」です。",
+  "これは rarely-changing の意味です。user preference は「利用者の好み・設定方針」です。",
+  "これは cross-referenced の意味です。user preference は「利用者の好み・設定方針」です。",
+  "これは independent の意味です。user preference は「利用者の好み・設定方針」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

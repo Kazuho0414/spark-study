@@ -1,0 +1,26 @@
+{
+ "stem": "この語彙は何か？\nperiodically-updated",
+ "stem_ja": "「periodically-updated」の意味として最も適切なものを選んでください。",
+ "options": [
+  "反映する・示す",
+  "分離する・別々の・別々に",
+  "定期的に更新される",
+  "翻訳する・変換する"
+ ],
+ "options_ja": [
+  "反映する・示す",
+  "分離する・別々の・別々に",
+  "定期的に更新される",
+  "翻訳する・変換する"
+ ],
+ "explanation_ja": "periodically-updated ＝ 定期的に更新される。",
+ "distractors_ja": [
+  "これは reflect の意味です。periodically-updated は「定期的に更新される」です。",
+  "これは separate の意味です。periodically-updated は「定期的に更新される」です。",
+  "正解。periodically-updated は「定期的に更新される」です。",
+  "これは translated の意味です。periodically-updated は「定期的に更新される」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "retired": true
+}

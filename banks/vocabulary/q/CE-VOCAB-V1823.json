@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nAgent Bricks",
+ "stem_ja": "「Agent Bricks」の意味として最も適切なものを選んでください。",
+ "options": [
+  "エージェントの構築・評価・運用を支援する製品群",
+  "指標・計測値",
+  "評価基準・採点基準",
+  "パーセントポイント・割合同士の差"
+ ],
+ "options_ja": [
+  "エージェントの構築・評価・運用を支援する製品群",
+  "指標・計測値",
+  "評価基準・採点基準",
+  "パーセントポイント・割合同士の差"
+ ],
+ "explanation_ja": "Agent Bricks ＝ エージェントの構築・評価・運用を支援する製品群。",
+ "distractors_ja": [
+  "正解。Agent Bricks は「エージェントの構築・評価・運用を支援する製品群」です。",
+  "これは metric の意味です。Agent Bricks は「エージェントの構築・評価・運用を支援する製品群」です。",
+  "これは rubrics の意味です。Agent Bricks は「エージェントの構築・評価・運用を支援する製品群」です。",
+  "これは percentage-point の意味です。Agent Bricks は「エージェントの構築・評価・運用を支援する製品群」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

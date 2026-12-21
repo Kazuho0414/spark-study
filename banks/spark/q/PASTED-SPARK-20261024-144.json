@@ -1,0 +1,48 @@
+{
+ "stem": "A developer needs to generate a Python dictionary from a small Parquet table containing the following data:\n\n```\nregion_id | region\n----------+-----------\n1         | AMERICA\n3         | EUROPE\n0         | AFRICA\n4         | MIDDLE EAST\n2         | ASIA\n```\n\nThe resulting dictionary must map region → region_id, and it should include only the three smallest `region_id` values.\n\nWhich code snippet correctly satisfies these requirements?",
+ "options": [
+  "A.\n\n```\nregions = dict(\n    regions_df\n        .select('region', 'region_id')\n        .sort('region_id')\n        .take(3)\n)\n```",
+  "B.\n\n```\nregions = dict(\n    regions_df\n        .select('region_id', 'region')\n        .sort('region_id')\n        .take(3)\n)\n```",
+  "C.\n\n```\nregions = dict(\n    regions_df\n        .select('region_id', 'region')\n        .limit(3)\n        .collect()\n)\n```",
+  "D.\n\n```\nregions = dict(\n    regions_df\n        .select('region', 'region_id')\n        .sort(desc('region_id'))\n        .take(3)\n)\n```"
+ ],
+ "explanation_ja": "region→region_idの順に2列を選び、id昇順の3行をtakeしてdictへ変換する。",
+ "distractors_ja": [
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.take.html",
+ "source_explanation": "Correct Answer: A\n\n```\nregions = dict(\n    regions_df\n        .select('region', 'region_id')\n        .sort('region_id')\n        .take(3)\n)\n```\n\nWhy this option is correct\n\nThe requirement is:\n\n• Create a Python dictionary\n• Mapping region → region_id\n• Include only the three smallest region_id values\n\nStep-by-step explanation:\n\n- \nSelect columns in the correct order\n\n```\n.select('region', 'region_id')\n```\n\nThis ensures the resulting rows are `(region, region_id)`, which is the required dictionary key-value structure.\n\n- \nSort by region_id\n\n```\n.sort('region_id')\n```\n\nSorting ensures that the smallest region_id values appear first.\n\n- \nTake the first three rows\n\n```\n.take(3)\n```\n\n`take(3)` returns the first three rows from the sorted dataset.\n\n- \nConvert to dictionary\n\nPassing the rows `(region, region_id)` to `dict()` produces:\n\n```\n{\n \"AFRICA\": 0,\n \"AMERICA\": 1,\n \"ASIA\": 2\n}\n```\n\nSpark documentation for `take()` and DataFrame operations:\n[https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.take.html](https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.take.html)\n\nNeed-to-know foundational concept\n\nWhen converting Spark data to Python objects:\n\n• Use `collect()` or `take()` to bring data to the driver\n• Only do this for small datasets\n\nBecause Spark DataFrames are distributed, they must be materialized to the driver before Python structures (like dictionaries) can be created.\n\nTypical pattern:\n\n```\ndict(df.select(\"key\", \"value\").collect())\n```\n\nor\n\n```\ndict(df.select(\"key\", \"value\").take(n))\n```\n\nWhy the other options are not the best choice\n\nB.\n\n```\n.select('region_id', 'region')\n```\n\nThis creates tuples `(region_id, region)`, which produces a dictionary mapping:\n\n```\nregion_id → region\n```\n\nBut the requirement is region → region_id, so the key/value order is incorrect.\n\nC.\n\n```\n.select('region_id', 'region')\n.limit(3)\n.collect()\n```\n\nTwo issues:\n\n- \nThe column order still produces region_id → region mapping.\n\n- \n`limit(3)` without sorting does not guarantee the three smallest region_id values, because Spark does not guarantee ordering unless explicitly sorted.\n\nSpark documentation:\n[https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.limit.html](https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.limit.html)\n\nD.\n\n```\n.sort(desc('region_id'))\n.take(3)\n```\n\nThis sorts in descending order, returning the largest region_id values, which contradicts the requirement to retrieve the smallest region_id values.\n\nSpark documentation:\n[https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.functions.desc.html](https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.functions.desc.html)\n\nKey takeaway for the exam\n\nWhen converting Spark results to Python dictionaries:\n\n- \nEnsure correct column order for key/value mapping\n\n- \nSort the DataFrame when selecting top/bottom values\n\n- \nUse `take()` or `collect()` only for small datasets\n\nTypical pattern:\n\n```\ndict(df.select(\"key\", \"value\").sort(\"value\").take(n))\n```",
+ "source_option_explanations": [
+  "Correct Answer: A\n\n```\nregions = dict(\n    regions_df\n        .select('region', 'region_id')\n        .sort('region_id')\n        .take(3)\n)\n```\n\nWhy this option is correct\n\nThe requirement is:\n\n• Create a Python dictionary\n• Mapping region → region_id\n• Include only the three smallest region_id values\n\nStep-by-step explanation:\n\n- \nSelect columns in the correct order\n\n```\n.select('region', 'region_id')\n```\n\nThis ensures the resulting rows are `(region, region_id)`, which is the required dictionary key-value structure.\n\n- \nSort by region_id\n\n```\n.sort('region_id')\n```\n\nSorting ensures that the smallest region_id values appear first.\n\n- \nTake the first three rows\n\n```\n.take(3)\n```\n\n`take(3)` returns the first three rows from the sorted dataset.\n\n- \nConvert to dictionary\n\nPassing the rows `(region, region_id)` to `dict()` produces:\n\n```\n{\n \"AFRICA\": 0,\n \"AMERICA\": 1,\n \"ASIA\": 2\n}\n```\n\nSpark documentation for `take()` and DataFrame operations:",
+  "B.\n\n```\n.select('region_id', 'region')\n```\n\nThis creates tuples `(region_id, region)`, which produces a dictionary mapping:\n\n```\nregion_id → region\n```\n\nBut the requirement is region → region_id, so the key/value order is incorrect.",
+  "C.\n\n```\n.select('region_id', 'region')\n.limit(3)\n.collect()\n```\n\nTwo issues:\n\n- \nThe column order still produces region_id → region mapping.\n\n- \n`limit(3)` without sorting does not guarantee the three smallest region_id values, because Spark does not guarantee ordering unless explicitly sorted.",
+  "D.\n\n```\n.sort(desc('region_id'))\n.take(3)\n```\n\nThis sorts in descending order, returning the largest region_id values, which contradicts the requirement to retrieve the smallest region_id values."
+ ],
+ "references": [
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.take.html",
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.limit.html",
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.functions.desc.html"
+ ],
+ "images": [],
+ "revision": null,
+ "validation": "設問・全選択肢を静的確認。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "開発者は、次のデータを含む小さなParquetテーブルからPythonの辞書を作成する必要があります。\n\n```\nregion_id | region\n----------+-----------\n1         | AMERICA\n3         | EUROPE\n0         | AFRICA\n4         | MIDDLE EAST\n2         | ASIA\n```\n\n辞書はregion → region_idの対応とし、`region_id`が最も小さい3件だけを含める必要があります。\n\nこれらの要件を正しく満たすコードはどれですか？",
+  "options": [
+   "```\nregions = dict(\n    regions_df\n        .select('region', 'region_id')\n        .sort('region_id')\n        .take(3)\n)\n```",
+   "```\nregions = dict(\n    regions_df\n        .select('region_id', 'region')\n        .sort('region_id')\n        .take(3)\n)\n```",
+   "```\nregions = dict(\n    regions_df\n        .select('region_id', 'region')\n        .limit(3)\n        .collect()\n)\n```",
+   "```\nregions = dict(\n    regions_df\n        .select('region', 'region_id')\n        .sort(desc('region_id'))\n        .take(3)\n)\n```"
+  ],
+  "explanation": "dictへ渡す2要素の順番はキー→値です。regionを先にし、region_idの昇順で3行を取得すれば、IDが0・1・2の地域が辞書になります。",
+  "reasons": [
+   "キーの向きと、最小3件という条件の両方を満たします。",
+   "辞書がregion_id→regionとなり、向きが逆です。",
+   "辞書の向きが逆で、最小3件である保証もありません。",
+   "最大の3件を取るため、要求と逆です。"
+  ]
+ }
+}

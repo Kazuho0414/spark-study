@@ -1,0 +1,31 @@
+{
+ "stem": "An airline's disruption coordinator dispatches three sub-agents after a hub closure: crew rescheduling, hotel booking and passenger rebooking. Each receives the same 12,000-token digest of the coordinator's trace.\n\nThe crew agent breaks duty-time limits the coordinator agreed earlier, because the digest squeezed them into one line, while most of each digest covers the other sub-tasks. The sub-agents have no tool access to the stored trace, and their inputs must not grow.\n\nWhich dispatch change fixes this?",
+ "options": [
+  "Have the coordinator write a separate trace summary for each sub-agent, keeping that sub-task's decisions in full and leaving the rest out.",
+  "Lengthen the shared digest to 20,000 tokens so the duty-time limits keep their full wording, and keep sending it to all three sub-agents.",
+  "Store the coordinator trace in a Delta table and give each sub-agent a lookup tool, so it reads the agreed duty-time decisions when it needs them.",
+  "Send each sub-agent its task message and the user's original request, so it works from the request itself rather than from a digest."
+ ],
+ "source_explanation": "One shared digest has to cover every sub-task, so each sub-agent gets a thin version of what it needs and a lot of what it does not.\n\nWhen the token budget per sub-agent is fixed and the sub-agents cannot fetch more, the coordinator should write a separate summary for each one, focused on the decisions and constraints of that sub-task. The total size stays the same while the detail moves to where it is used.\n\nIn practice: summarize a trace per recipient, not once for everyone.\n\nResources:\n• [Anthropic Engineering — Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)\n• [Anthropic Engineering — How we built our multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+  "https://www.anthropic.com/engineering/multi-agent-research-system"
+ ],
+ "stem_ja": "ある航空会社の運航障害コーディネーターは、ハブ空港閉鎖後に、乗務員の再配置、ホテル予約、旅客の予約変更という三つのサブエージェントを派遣する。それぞれに、コーディネーターのトレースをまとめた同じ12,000トークンの要約を渡す。\n\n要約では以前に合意した勤務時間制限が一行に圧縮され、大部分はほかのサブタスクを扱っているため、乗務員エージェントがその制限を破る。サブエージェントには保存済みトレースへアクセスするツールがなく、入力を増やすこともできない。\n\nこれを直す派遣時の変更はどれか？",
+ "options_ja": [
+  "コーディネーターが各サブエージェント向けに別々のトレース要約を書き、そのサブタスクの決定を完全に保持して、ほかの内容を省く。",
+  "共通要約を20,000トークンに伸ばして勤務時間制限の全文を残し、引き続き三つすべてへ送る。",
+  "コーディネーターのトレースをDeltaテーブルへ保存し、各サブエージェントに検索ツールを与えて、必要時に合意済みの勤務時間の決定を読ませる。",
+  "各サブエージェントへタスクメッセージとユーザーの元の依頼を送り、要約ではなく依頼そのものに基づいて作業させる。"
+ ],
+ "explanation_ja": "同じ要約を全員へ配ると、各担当には無関係な情報が多く、必要な制約は薄まる。入力を増やせず追加取得もできない条件では、受け手ごとに要約を作り、担当に必要な決定を厚く残す。元の依頼だけでは、その後に合意した勤務制限が伝わらない。引き継ぎは受け手の仕事に合わせて編集する。",
+ "distractors_ja": [
+  "正解。無関係な内容の枠を、担当に必要な制約と決定へ振り向ける。",
+  "入力を増やせないという条件に反する。",
+  "追加検索が可能なら有効だが、設問ではサブエージェントにそのアクセスがない。",
+  "元の依頼には、その後コーディネーターが合意した制約が含まれない可能性がある。"
+ ],
+ "validation": "提供されたMock Exam 4 問41。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

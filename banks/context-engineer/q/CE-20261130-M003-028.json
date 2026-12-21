@@ -1,0 +1,30 @@
+{
+ "stem": "A mobile network operator's overnight agent has a sandbox with code execution and reaches its MCP tools as a file tree, one file per tool.\n\nEvery night it runs the same job: read the alarm, ticketing and crew-roster tool files, write a script that groups open cell-site alarms, removes duplicates and opens one ticket per site, then run it.\n\nTraces show each run spends about 6,000 tokens re-reading the same three tool files and rewriting nearly the same script, and on two nights the new script skipped the duplicate check.\n\nDuring the day, engineers send ad hoc requests that can need any of the 140 tools.\n\nWhich change makes the nightly job more context-efficient and consistent without losing access to the other tools?",
+ "options": [
+  "Put the full definitions of the alarm, ticketing and crew-roster tools into the system prompt, so the agent has them at the start of every session and does not read the files again.",
+  "Have the agent save the working script as a reusable function in its sandbox workspace, call that function each night, and browse the tool files only for other requests.",
+  "Enable prompt caching on the system prompt and the three tool files once they are read, so the repeated tokens are processed at a lower cost on each nightly run of the job.",
+  "Have the script write each night's grouped alarms to a CSV in the sandbox workspace, so the next run can read that file and resume from where the previous run stopped."
+ ],
+ "source_explanation": "Context-efficient execution is not only about filtering results in code; working code can also be kept. When an agent saves a script that already works as a function in its workspace, a repeated job becomes one call, so the model does not re-read tool definitions or regenerate logic that might drift.\n\nDiscovery stays staged for everything else, because the tool files are still there to browse.\n\nIn practice: once an agent has a workflow that it runs the same way again and again, save it as code and have the agent call it.\n\nResources:\n• [Anthropic Engineering — Code execution with MCP: Building more efficient agents](https://www.anthropic.com/engineering/code-execution-with-mcp)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://www.anthropic.com/engineering/code-execution-with-mcp"
+ ],
+ "stem_ja": "携帯通信事業者の夜間エージェントにはコード実行可能なサンドボックスがあり、MCPツールへは1ツール1ファイルのファイルツリーとしてアクセスします。\n\n毎晩同じジョブを実行します。アラーム、チケット管理、作業員名簿のツールファイルを読み、未処理の基地局アラームをグループ化し、重複を除去してサイトごとに1つのチケットを作るスクリプトを書き、実行します。\n\nトレースでは、毎回同じ3つのツールファイルを読み直し、ほぼ同じスクリプトを書き直すために約6,000トークンを使っています。2晩は新しいスクリプトが重複確認を省いていました。\n\n日中にはエンジニアから、140個のどのツールも必要になり得る個別の依頼があります。\n\nほかのツールへのアクセスを失わずに、夜間ジョブのコンテキスト効率と一貫性を改善する変更はどれですか。",
+ "options_ja": [
+  "アラーム、チケット管理、作業員名簿の完全なツール定義をシステムプロンプトに入れ、毎セッションの最初から利用できるようにして、ファイルの再読み込みを不要にします。",
+  "動作確認済みのスクリプトをサンドボックスの作業領域へ再利用可能な関数として保存し、毎晩その関数を呼び出します。ほかの依頼でのみツールファイルを探索します。",
+  "システムプロンプトと読み込んだ3つのツールファイルにプロンプトキャッシュを有効にし、夜間ジョブで繰り返されるトークンの処理費用を下げます。",
+  "毎晩グループ化したアラームをサンドボックス内のCSVへ書き、次回は前回の終了位置から再開できるようにします。"
+ ],
+ "explanation_ja": "毎晩同じ処理なら、モデルにツールを読み直させてコードを再生成させるより、検証済みの関数を保存して呼び出すほうが小さく安定します。重複除去のロジックも毎回作り直しません。日中の未知の依頼には従来のツール探索を残し、繰り返す定型処理と個別の探索を使い分けます。",
+ "distractors_ja": [
+  "定義を毎回読み込む負担が残り、スクリプトの再生成による重複確認漏れも直接は防げません。",
+  "確認済みの処理を再利用すれば、再読込・再生成を減らしながらロジックを一定に保てます。",
+  "キャッシュは処理費用を下げる場合がありますが、入力の情報量や毎回のコード生成の不安定さは残ります。",
+  "前日のアラームの継続処理と、毎晩の新しい入力に同じ検証済みロジックを適用することは別です。"
+ ],
+ "validation": "提供されたMock Exam 3 問28。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

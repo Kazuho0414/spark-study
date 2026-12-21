@@ -1,0 +1,26 @@
+{
+ "stem": "この語彙は何か？\non-time",
+ "stem_ja": "「on-time」の意味として最も適切なものを選んでください。",
+ "options": [
+  "潜在的な・可能性のある",
+  "致命的ではない・主要でない",
+  "失敗の影響が比較的小さい",
+  "定刻どおりの・期限内の"
+ ],
+ "options_ja": [
+  "潜在的な・可能性のある",
+  "致命的ではない・主要でない",
+  "失敗の影響が比較的小さい",
+  "定刻どおりの・期限内の"
+ ],
+ "explanation_ja": "on-time ＝ 定刻どおりの・期限内の。",
+ "distractors_ja": [
+  "これは potential の意味です。on-time は「定刻どおりの・期限内の」です。",
+  "これは non-critical の意味です。on-time は「定刻どおりの・期限内の」です。",
+  "これは low-stakes の意味です。on-time は「定刻どおりの・期限内の」です。",
+  "正解。on-time は「定刻どおりの・期限内の」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "retired": true
+}

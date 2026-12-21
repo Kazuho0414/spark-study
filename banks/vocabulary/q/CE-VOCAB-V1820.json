@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nUnity Catalog",
+ "stem_ja": "「Unity Catalog」の意味として最も適切なものを選んでください。",
+ "options": [
+  "データや人工知能の資産を一元管理し、権限などを統制する基盤",
+  "文書・文書化・ドキュメント",
+  "情報源・元データ・ソース",
+  "テーブル・表"
+ ],
+ "options_ja": [
+  "データや人工知能の資産を一元管理し、権限などを統制する基盤",
+  "文書・文書化・ドキュメント",
+  "情報源・元データ・ソース",
+  "テーブル・表"
+ ],
+ "explanation_ja": "Unity Catalog ＝ データや人工知能の資産を一元管理し、権限などを統制する基盤。\nsourceは情報源、document/corpusは文書、indexは検索用構造。",
+ "distractors_ja": [
+  "正解。Unity Catalog は「データや人工知能の資産を一元管理し、権限などを統制する基盤」です。",
+  "これは document の意味です。Unity Catalog は「データや人工知能の資産を一元管理し、権限などを統制する基盤」です。",
+  "これは source の意味です。Unity Catalog は「データや人工知能の資産を一元管理し、権限などを統制する基盤」です。",
+  "これは table の意味です。Unity Catalog は「データや人工知能の資産を一元管理し、権限などを統制する基盤」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

@@ -1,0 +1,51 @@
+{
+ "stem": "Which of the following statements best describes a task in Apache Spark?",
+ "options": [
+  "A.\nA task is the smallest unit of work that can be executed on a single executor.",
+  "B.\nA task is a collection of slots located within the same executor.",
+  "C.\nA task is the smallest unit of work that can be performed without requiring a shuffle.",
+  "D.\nA task represents the highest level of execution in the Spark execution hierarchy.",
+  "E.\nA task is a combination of a block of data and a set of transformations executed on a single executor."
+ ],
+ "explanation_ja": "taskはスケジュールされる最小単位で、stageのpartitionに対する処理を担当する。",
+ "distractors_ja": [
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/cluster-overview.html",
+ "source_explanation": "Correct Answer: A\n\nA task is the smallest unit of work that can be executed on a single executor.\n\nWhy this option is correct\n\nIn Apache Spark, a task represents the smallest unit of work that Spark schedules for execution. Each task processes one partition of data and runs on a single executor core.\n\nSpark’s execution hierarchy generally follows this structure:\n\nApplication\n→ Job\n→ Stage\n→ Task\n\nWhen a stage is created, Spark divides the work into multiple tasks, with one task per partition. These tasks are then distributed across executor cores in the cluster.\n\nFor example:\n\nIf a DataFrame has 100 partitions, a stage will generate 100 tasks, each processing one partition in parallel across executors.\n\nOfficial documentation:\n[https://spark.apache.org/docs/latest/cluster-overview.html](https://spark.apache.org/docs/latest/cluster-overview.html)\n\nNeed-to-know foundational concept\n\nSpark distributes work based on data partitions.\n\nKey ideas:\n\n• Partition → a chunk of distributed data\n• Task → computation performed on one partition\n• Executor → process that runs multiple tasks\n• Core/slot → allows one task to run at a time\n\nThus:\n\nNumber of tasks in a stage ≈ number of partitions.\n\nThis design enables parallel processing across the cluster.\n\nWhy the other options are not the best choice\n\nB. A task is a collection of slots located within the same executor.\n\nIncorrect. Slots (CPU cores) allow an executor to run multiple tasks concurrently, but a task is not a collection of slots.\n\nC. A task is the smallest unit of work that can be performed without requiring a shuffle.\n\nIncorrect. Tasks can exist in shuffle stages as well. Shuffles affect stage boundaries, not the definition of a task.\n\nD. A task represents the highest level of execution in the Spark execution hierarchy.\n\nIncorrect. The highest level is the application, followed by jobs, stages, and then tasks.\n\nExecution hierarchy:\n\nApplication → Job → Stage → Task\n\nE. A task is a combination of a block of data and a set of transformations executed on a single executor.\n\nThis description is partially misleading. While tasks operate on partitions of data and execute transformations, the formal definition of a task is simply the smallest schedulable unit of work executed on an executor core.\n\nKey takeaway for the exam\n\nIn Spark:\n\n• Partition → determines number of tasks\n• Task → smallest executable unit\n• Stage → group of parallel tasks\n• Executor → runs tasks on worker nodes\n\nA simple rule often used in Spark architecture questions:\n\nNumber of tasks in a stage = number of partitions.",
+ "source_option_explanations": [
+  "Correct Answer: A\n\nA task is the smallest unit of work that can be executed on a single executor.\n\nWhy this option is correct\n\nIn Apache Spark, a task represents the smallest unit of work that Spark schedules for execution. Each task processes one partition of data and runs on a single executor core.\n\nSpark’s execution hierarchy generally follows this structure:\n\nApplication\n→ Job\n→ Stage\n→ Task\n\nWhen a stage is created, Spark divides the work into multiple tasks, with one task per partition. These tasks are then distributed across executor cores in the cluster.\n\nFor example:\n\nIf a DataFrame has 100 partitions, a stage will generate 100 tasks, each processing one partition in parallel across executors.",
+  "B. A task is a collection of slots located within the same executor.\n\nIncorrect. Slots (CPU cores) allow an executor to run multiple tasks concurrently, but a task is not a collection of slots.",
+  "C. A task is the smallest unit of work that can be performed without requiring a shuffle.\n\nIncorrect. Tasks can exist in shuffle stages as well. Shuffles affect stage boundaries, not the definition of a task.",
+  "D. A task represents the highest level of execution in the Spark execution hierarchy.\n\nIncorrect. The highest level is the application, followed by jobs, stages, and then tasks.",
+  "E. A task is a combination of a block of data and a set of transformations executed on a single executor.\n\nThis description is partially misleading. While tasks operate on partitions of data and execute transformations, the formal definition of a task is simply the smallest schedulable unit of work executed on an executor core."
+ ],
+ "references": [
+  "https://spark.apache.org/docs/latest/cluster-overview.html"
+ ],
+ "images": [],
+ "revision": null,
+ "validation": "設問・全選択肢を静的確認。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "Apache Sparkのタスクを最も適切に説明しているのはどれですか？",
+  "options": [
+   "1つのExecutorで実行できる最小の処理単位。",
+   "同じExecutor内にあるスロットの集合。",
+   "シャッフルを必要とせずに実行できる最小の処理単位。",
+   "Sparkの実行階層における最上位の実行単位。",
+   "1つのExecutorで実行される、データブロックと一連の変換の組み合わせ。"
+  ],
+  "explanation": "タスクはスケジューリングされる最小単位で、あるステージの1パーティションに対する処理を担当します。ステージやジョブとの大小関係を押さえます。",
+  "reasons": [
+   "タスクの位置付けを最も直接的に定義しています。",
+   "スロットはタスクを実行する容量で、タスクの集合の定義ではありません。",
+   "シャッフルがないことは主にステージの境界に関する説明です。",
+   "最上位ではなく、実行単位として最小です。",
+   "データのブロックという表現だけでは、パーティションに対する最小実行単位の定義が不明確です。"
+  ]
+ }
+}

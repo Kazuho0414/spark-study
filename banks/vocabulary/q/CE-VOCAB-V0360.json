@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\npattern",
+ "stem_ja": "「pattern」の意味として最も適切なものを選んでください。",
+ "options": [
+  "〜より後で",
+  "パターン・繰り返し現れる傾向",
+  "事前に決めた",
+  "後で・後の"
+ ],
+ "options_ja": [
+  "〜より後で",
+  "パターン・繰り返し現れる傾向",
+  "事前に決めた",
+  "後で・後の"
+ ],
+ "explanation_ja": "pattern ＝ パターン・繰り返し現れる傾向。",
+ "distractors_ja": [
+  "これは after の意味です。pattern は「パターン・繰り返し現れる傾向」です。",
+  "正解。pattern は「パターン・繰り返し現れる傾向」です。",
+  "これは predetermined の意味です。pattern は「パターン・繰り返し現れる傾向」です。",
+  "これは later の意味です。pattern は「パターン・繰り返し現れる傾向」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

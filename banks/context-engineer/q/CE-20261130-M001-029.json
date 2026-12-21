@@ -1,0 +1,30 @@
+{
+ "stem": "An airline's maintenance agent answers questions from Markdown runbooks. Every runbook uses the same headings (Symptoms, Isolation steps, Fix, Sign-off), and engineers ask questions such as \"What are the isolation steps for a hydraulic pressure warning?\"\n\nFixed 400-token chunks often return the Fix section of one fault next to the Symptoms of the next one.\n\nWhich chunking strategy fits best?",
+ "options": [
+  "Split each runbook on its Markdown headings, so every section becomes one chunk, and store the fault name and section heading with it as metadata.",
+  "Keep fixed 400-token chunks but add a 100-token overlap, so a passage cut at a chunk boundary also appears in the chunk that follows it.",
+  "Use semantic chunking that splits wherever the topic of the text shifts, so chunk sizes follow the content instead of a token count.",
+  "Embed every runbook as a single chunk, so the full procedure for a fault is always retrieved together in one piece."
+ ],
+ "source_explanation": "When documents have a consistent structure, such as Markdown or HTML headings, that structure is the best place to cut chunks, because each chunk then holds one complete unit of meaning.\n\nStoring the section heading and document title as metadata next to the chunk gives retrieval an extra signal to match questions that name a section. Fixed sizes, overlap and semantic splitting are tools for text that lacks such boundaries.\n\nIn practice: look at how the documents are written before you pick a chunk size, and follow their headings when they have them.\n\nResources:\n• [Databricks Docs — Build an unstructured data pipeline for RAG](https://docs.databricks.com/aws/en/generative-ai/tutorials/ai-cookbook/quality-data-pipeline-rag)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://docs.databricks.com/aws/en/generative-ai/tutorials/ai-cookbook/quality-data-pipeline-rag"
+ ],
+ "stem_ja": "航空会社の整備エージェントは、Markdown形式の運用手順書から回答します。全手順書は同じ見出し（Symptoms、Isolation steps、Fix、Sign-off）を使い、整備士は「油圧警報の切り分け手順は？」などと尋ねます。\n\n固定400トークンのチャンクでは、ある故障のFixと、次の故障のSymptomsが同じ結果に含まれることがよくあります。\n\n最適な分割方法はどれですか？",
+ "options_ja": [
+  "Markdownの見出しで分割して各節を1チャンクにし、故障名と節の見出しをメタデータに保存する。",
+  "400トークンの固定分割を維持し、境界で切れた文章が次にも出るよう100トークンの重複を加える。",
+  "文章の話題が変わる場所で意味的に分割し、トークン数ではなく内容に応じて長さを決める。",
+  "各手順書全体を1チャンクとして埋め込み、故障の全手順を必ず一緒に取得する。"
+ ],
+ "explanation_ja": "文書に安定した見出し構造があるなら、意味のまとまりをその境界で保つのが適切です。故障名と節名も保存すれば、特定の故障の切り分け手順という質問に対応しやすくなります。「既にある文書構造を先に使う」がポイントです。各節がモデルの入力上限を超える場合は、その範囲内で追加分割も必要です。",
+ "distractors_ja": [
+  "正解です。節の境界を保ち、対象の故障と手順種別を識別できます。",
+  "境界の欠落は軽減できますが、異なる故障の節を混ぜる構造は残ります。",
+  "構造が明確な文書では、明示的な見出しを使う方が自然です。",
+  "必要以上に大きなチャンクとなり、入力上限や検索の精度に問題が出ます。"
+ ],
+ "validation": "提供されたMock Exam 1 問29。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

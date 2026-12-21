@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nglossary",
+ "stem_ja": "「glossary」の意味として最も適切なものを選んでください。",
+ "options": [
+  "必要に応じて・要求されたときだけ",
+  "役割や話し方の設定・ペルソナ",
+  "一貫した・整合性のある",
+  "用語とその定義をまとめた用語集"
+ ],
+ "options_ja": [
+  "必要に応じて・要求されたときだけ",
+  "役割や話し方の設定・ペルソナ",
+  "一貫した・整合性のある",
+  "用語とその定義をまとめた用語集"
+ ],
+ "explanation_ja": "glossary ＝ 用語とその定義をまとめた用語集。",
+ "distractors_ja": [
+  "これは on-demand の意味です。glossary は「用語とその定義をまとめた用語集」です。",
+  "これは persona の意味です。glossary は「用語とその定義をまとめた用語集」です。",
+  "これは consistent の意味です。glossary は「用語とその定義をまとめた用語集」です。",
+  "正解。glossary は「用語とその定義をまとめた用語集」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

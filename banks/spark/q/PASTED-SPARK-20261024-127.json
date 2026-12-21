@@ -1,0 +1,65 @@
+{
+ "stem": "Assume a multi-node Spark cluster-mode deployment with a dedicated driver node and separate worker nodes hosting executors. Under these stated assumptions, which of the following statements about cluster nodes is incorrect?",
+ "options": [
+  "A.\nThe Spark driver runs on its own node and does not host executors.",
+  "B.\nEach executor runs as a processing engine within a worker node.",
+  "C.\nThere can be more executors than nodes, or more nodes than executors, depending on configuration.",
+  "D.\nThere is always more than one node in the cluster.",
+  "E.\nThere is a single node that contains both the Spark driver and the executors."
+ ],
+ "explanation_ja": "driver専用ノードと別workerという設問の前提に対し、全処理を単一ノードとするEが不整合。",
+ "distractors_ja": [
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/cluster-overview.html",
+ "source_explanation": null,
+ "source_option_explanations": null,
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/cluster-overview.html",
+  "https://spark.apache.org/docs/latest/cluster-overview.html",
+  "https://spark.apache.org/docs/latest/cluster-overview.html#components",
+  "https://spark.apache.org/docs/latest/configuration.html"
+ ],
+ "images": [],
+ "revision": {
+  "id": "20261025-r1",
+  "reason": "cluster modeだけではdriver専用ノードや複数ノードを保証しない。設問の構成条件を明示。",
+  "sources": [
+   "https://spark.apache.org/docs/3.5.6/cluster-overview.html"
+  ],
+  "original_stem": "If Apache Spark is running in cluster mode, which of the following statements about cluster nodes is incorrect?",
+  "original_options": [
+   "A.\nThe Spark driver runs on its own node and does not host executors.",
+   "B.\nEach executor runs as a processing engine within a worker node.",
+   "C.\nThere can be more executors than nodes, or more nodes than executors, depending on configuration.",
+   "D.\nThere is always more than one node in the cluster.",
+   "E.\nThere is a single node that contains both the Spark driver and the executors."
+  ],
+  "original_correct": [
+   "E"
+  ]
+ },
+ "validation": "公式仕様に基づき訂正。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "専用のDriverノードと、Executorを配置する別のWorkerノードを持つ、複数ノードのSparkクラスターモードでのデプロイを想定します。この前提のもとで、クラスターノードに関する誤った説明はどれですか？",
+  "options": [
+   "Spark Driverは専用のノードで動作し、そのノードにはExecutorを配置しない。",
+   "各Executorは、Workerノード内で処理エンジンとして動作する。",
+   "設定によっては、Executor数がノード数より多いことも、ノード数がExecutor数より多いこともある。",
+   "クラスター内には常に複数のノードがある。",
+   "Spark DriverとExecutorの両方を含むノードが1つだけ存在する。"
+  ],
+  "explanation": "一般論だけでなく、設問が置いた構成の前提で判断します。ここではドライバー専用ノードと別ワーカーがあるため、すべてが同じ1台という説明が誤りです。",
+  "reasons": [
+   "設問で明示した構成と一致します。",
+   "ワーカー上でタスクを実行する役割と合っています。",
+   "1ノードに複数配置するなど、必ず1対1になるわけではありません。",
+   "複数ノードと明記された、この設問の前提に合います。",
+   "専用ドライバーノードと別ワーカーという前提に反します。"
+  ]
+ }
+}

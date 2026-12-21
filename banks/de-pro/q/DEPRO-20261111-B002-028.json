@@ -1,0 +1,38 @@
+{
+ "stem": "A junior data engineer is designing the `silver_device_recordings` table. The source contains 100 fields in a deeply nested JSON structure, but only 45 fields are currently required by production dashboards and a machine-learning model.\n\nWhich statement should most strongly influence the engineer’s schema-design decision?",
+ "options": [
+  "A. Nested JSON should always be stored as strings because Databricks’ execution engine processes string data more efficiently than typed columns.",
+  "B. Because Delta Lake stores data in Parquet files, column data types can be changed by directly modifying the existing Parquet file footers.",
+  "C. Minimizing development effort is always the primary consideration, so schema declaration should be fully automated for every migration.",
+  "D. Schema inference is based on observed or sampled data and can select permissive types; explicitly defining expected types provides stronger data-quality enforcement.",
+  "E. Databricks schema inference and evolution guarantee that inferred types will always match the requirements of downstream systems."
+ ],
+ "stem_ja": "若手データエンジニアがsilver_device_recordingsテーブルを設計しています。ソースは深くネストしたJSON構造の100フィールドを含みますが、現在の本番ダッシュボードと機械学習モデルが必要とするのは45フィールドだけです。\n\nスキーマ設計の判断に、最も重視すべき説明はどれですか。",
+ "options_ja": [
+  "Databricksの実行エンジンは型付き列より文字列を効率的に処理するため、ネストしたJSONは常に文字列で保存すべきである。",
+  "Delta LakeはParquetへ保存するため、既存のParquetフッターを直接変更すれば列のデータ型を変更できる。",
+  "開発労力の最小化が常に最優先なので、どの移行でもスキーマ宣言を完全自動化すべきである。",
+  "スキーマ推論は観測・サンプリングしたデータに基づき、制約の緩い型を選ぶ場合がある。期待する型を明示定義すると、データ品質をより強く強制できる。",
+  "Databricksのスキーマ推論と進化は、推論した型が常に下流の要件に一致することを保証する。"
+ ],
+ "explanation_ja": "推論は観測したデータから型を選ぶだけで、業務上の期待する型や下流の契約までは知りません。必要な列と型を明示すると、想定外の値を検出しやすくなります。「自動推論は便利、正しい業務スキーマの保証ではない」と理解します。",
+ "distractors_ja": [
+  "文字列が常に効率的とは限らず、必要な型や構造を持たせる利点があります。",
+  "フッターの直接編集は、安全なスキーマ変更の方法ではありません。",
+  "品質・契約・運用要件を無視して開発労力だけを優先できません。",
+  "推論の限界と、期待する型を定義する利点を正しく説明しています。",
+  "観測データからの推論だけで、下流の必要条件を保証できません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/ingestion/variant",
+ "references": [
+  "https://docs.databricks.com/aws/en/ingestion/variant",
+  "https://docs.databricks.com/aws/en/data-engineering/schema-evolution",
+  "https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/schema",
+  "https://docs.databricks.com/aws/en/lakehouse-architecture/reliability/best-practices",
+  "https://docs.databricks.com/aws/en/tables/update-schema",
+  "https://docs.databricks.com/aws/en/lakehouse/medallion",
+  "https://docs.databricks.com/aws/en/query/formats/json"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

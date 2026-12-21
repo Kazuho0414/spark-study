@@ -1,0 +1,31 @@
+{
+ "stem": "A parcel carrier's claims workflow uses a coordinator and sub-agents. One sub-agent processes 200 damaged-parcel refunds, issuing each through a Unity Catalog function.\n\nIt times out after 140 refunds, and the coordinator dispatches a fresh sub-agent with the same brief. Customers then report receiving two refunds.\n\nWhich diagnosis and change address the failure?",
+ "options": [
+  "Progress lived only in the failed sub-agent's context, so the new one could not know which refunds were done; logging each issued refund in a shared Delta table that agents check before acting fixes it.",
+  "Context poisoning, because the failed sub-agent's partial results were written into the coordinator's history; clearing them before redispatch lets the new sub-agent start from a clean state.",
+  "The brief overflowed the new sub-agent's window, so it skipped the line that listed finished refunds; compacting the brief before dispatch keeps the completed list in view.",
+  "The refund function has a vague description, so the new sub-agent called it twice per claim; rewriting the function comment to say it issues one refund stops the repeats."
+ ],
+ "source_explanation": "When the record of what has been done lives only inside one agent's context, it disappears when that agent fails, and a retry repeats every side effect. In a multi-agent system this is a shared-context failure: the coordinator and the replacement had no common view of progress.\n\nWriting each completed step to a Delta table (or another durable store all agents can read) and checking it before acting makes retries safe.\n\nIn practice: any multi-step task with side effects should keep its progress outside the context window, keyed so a step can be skipped if it is already recorded.\n\nResources:\n• [Anthropic Engineering — Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)\n• [Databricks Docs — Agent memory and sessions](https://docs.databricks.com/aws/en/agents/custom-agents/stateful-agents)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+  "https://docs.databricks.com/aws/en/agents/custom-agents/stateful-agents"
+ ],
+ "stem_ja": "宅配会社の請求ワークフローは、コーディネーターとサブエージェントを使っています。あるサブエージェントは破損荷物の返金200件を処理し、それぞれUnity Catalog関数を通して返金します。\n\n140件の返金後にタイムアウトし、コーディネーターは同じ指示で新しいサブエージェントを派遣しました。その後、顧客から返金を二重に受け取ったという報告がありました。\n\n適した診断と変更はどれですか。",
+ "options_ja": [
+  "進捗が失敗したサブエージェントのコンテキストにしかなく、新しいサブエージェントには完了済みの返金が分かりませんでした。実施した各返金を共有Deltaテーブルへ記録し、実行前に確認することで対処します。",
+  "失敗したサブエージェントの途中結果がコーディネーターの履歴へ書かれたことによるコンテキスト汚染です。再派遣前にそれを消せば、新しいサブエージェントが空の状態から始められます。",
+  "指示が新しいサブエージェントのウィンドウを超え、完了済み返金を列挙した行を飛ばしました。派遣前に指示を圧縮して完了一覧を見えるようにします。",
+  "返金関数の説明が曖昧で、新しいサブエージェントが請求ごとに2回呼び出しました。関数のコメントに1件の返金を行うと書けば、重複が止まります。"
+ ],
+ "explanation_ja": "完了状態が1つのエージェントの内部にしかないと、失敗後の後任は同じ副作用を繰り返します。共有の永続ストアへ請求IDなどで進捗を保存し、再開時に参照します。実運用では返金成功と記録の間の失敗も考え、返金APIの冪等キーなどで、ログ確認だけでは防げない二重実行にも備えます。",
+ "distractors_ja": [
+  "失敗した実行と後任が同じ完了状態を参照できるようにする、必要な対策です。",
+  "進捗を消すと、むしろ完了済み返金を知る手掛かりが減ります。問題は共有状態がないことです。",
+  "完了一覧が指示に存在したという根拠はありません。圧縮では失われた進捗を作り出せません。",
+  "関数の説明より、前の実行がどこまで完了したか分からないことが原因です。"
+ ],
+ "validation": "提供されたMock Exam 3 問34。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。正答Aを維持。ただし「返金する→ログを保存する」が別操作なら、その間の障害や並列実行で重複し得ます。共有ログは必要な進捗管理ですが、それだけで厳密な一度きりの返金を保証しません。返金先の冪等キー、原子的な状態遷移等と組み合わせます。"
+}

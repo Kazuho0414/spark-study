@@ -1,0 +1,29 @@
+{
+ "stem": "Which professional role typically uses Databricks SQL as its primary service for business analysis?",
+ "options": [
+  "A data scientist",
+  "A data engineer",
+  "A platform architect",
+  "A business analyst"
+ ],
+ "source_explanation": "Correct Answer\n\nD. A business analyst\n\nExam Reasoning Explanation\n\nThe decisive requirement is business analysis using Databricks SQL. Match the role to the workload: business analysts consume and analyze data through SQL queries, dashboards, or connected BI tools, making D the best fit. [Databricks on AWS](https://docs.databricks.com/aws/en/lakehouse-architecture/reference)\n\nKey Exam Clues\n\n- “Databricks SQL” — technical signal: Points to SQL analytics and business intelligence.\n\n- “Primary service” — preference: Asks for the role most closely associated with that workload, even though other roles can also run SQL.\n\nWhy This Is Correct\n\nBusiness analysts use Databricks SQL to explore data and deliver business insights. They may work in the SQL editor, dashboards, or an external BI tool backed by Databricks SQL; they do not have to use the editor directly. [Databricks on AWS](https://docs.databricks.com/aws/en/lakehouse-architecture/reference)\n\nWhy the Other Options Are Not the Best Fit\n\n- Option A — Different Use Case: Data scientists can query data with SQL, but their main work centers on analysis for models and machine learning workflows.\n\n- Option B — Technically Possible but Not Best: Data engineers can write SQL, but their primary responsibility is building and maintaining data ingestion and transformation workflows.\n\n- Option C — Different Use Case: Platform architects design the broader platform and its workload architecture; business analysis is not their primary role.\n\nExam Trap\n\nData engineers also use SQL. The distinction is the purpose of the work: if the question instead asked who builds reliable ingestion and transformation pipelines, data engineer would be the stronger choice. [Databricks on Google Cloud](https://docs.databricks.com/gcp/en/lakehouse-architecture/scope)\n\nFoundation Concept\n\nA shared data platform serves several roles. Databricks SQL supports the data warehouse and BI workload, while other platform capabilities support engineering and machine learning work. [Databricks on AWS](https://docs.databricks.com/aws/en/lakehouse-architecture/reference)\n\nReal-World Connection\n\nA business analyst can connect a BI tool to a Databricks SQL warehouse and publish a sales dashboard. The team must then choose warehouse capacity appropriate to its query demand and cost.\n\nMemory Hook\n\nFor business questions answered with SQL and BI, think business analyst.\n\n30-Second Exam Takeaway\n\nIdentify the workload before choosing the role. Databricks SQL used for business reporting points to the business analyst, even when the analyst works through a connected BI tool.\n\nOfficial References\n\n[Databricks — Reference architectures: BI and SQL analytics](https://docs.databricks.com/aws/en/lakehouse-architecture/reference):\n\nSupports: Business analysts use dashboards, the SQL editor, or BI tools, with Databricks SQL as the underlying engine.\n\n[Databricks — The scope of the Databricks platform](https://docs.databricks.com/gcp/en/lakehouse-architecture/scope):\n\nSupports: The distinction between BI, data engineering, and data science workloads.\n\n[Databricks — Data Analyst Associate Exam Guide](https://www.databricks.com/sites/default/files/2025-10/databricks-certified-data-analyst-associate-oct-2025.pdf):\n\nSupports: Section 1’s objective covering core platform components, including Databricks SQL.",
+ "source_option_explanations": [
+  "Option A — Different Use Case: Data scientists can query data with SQL, but their main work centers on analysis for models and machine learning workflows.",
+  "Option B — Technically Possible but Not Best: Data engineers can write SQL, but their primary responsibility is building and maintaining data ingestion and transformation workflows.",
+  "Option C — Different Use Case: Platform architects design the broader platform and its workload architecture; business analysis is not their primary role.",
+  "Correct Answer\n\nD. A business analyst\n\nExam Reasoning Explanation\n\nThe decisive requirement is business analysis using Databricks SQL. Match the role to the workload: business analysts consume and analyze data through SQL queries, dashboards, or connected BI tools, making D the best fit. [Databricks on AWS](https://docs.databricks.com/aws/en/lakehouse-architecture/reference)\n\nKey Exam Clues\n\n- “Databricks SQL” — technical signal: Points to SQL analytics and business intelligence.\n\n- “Primary service” — preference: Asks for the role most closely associated with that workload, even though other roles can also run SQL.\n\nWhy This Is Correct\n\nBusiness analysts use Databricks SQL to explore data and deliver business insights. They may work in the SQL editor, dashboards, or an external BI tool backed by Databricks SQL; they do not have to use the editor directly. [Databricks on AWS](https://docs.databricks.com/aws/en/lakehouse-architecture/reference)"
+ ],
+ "references": [
+  "https://docs.databricks.com/aws/en/lakehouse-architecture/reference",
+  "https://docs.databricks.com/gcp/en/lakehouse-architecture/scope"
+ ],
+ "source_url": "https://www.udemy.com/course/databricks-certified-data-analyst-associate-practice-tests-z/",
+ "explanation_ja": "回答後の英語原文解説を参照してください。",
+ "distractors_ja": [
+  "原文解説を参照してください。",
+  "原文解説を参照してください。",
+  "原文解説を参照してください。",
+  "原文解説を参照してください。"
+ ],
+ "validation": "添付の英語原文と正答キーを保持。日本語の全文訳は未収録。原資料に由来する旧UI・用語を含みます。"
+}

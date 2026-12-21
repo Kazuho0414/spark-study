@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nread",
+ "stem_ja": "「read」の意味として最も適切なものを選んでください。",
+ "options": [
+  "置き換える",
+  "〜に関係なく",
+  "読む・読み取る",
+  "各〜・それぞれ"
+ ],
+ "options_ja": [
+  "置き換える",
+  "〜に関係なく",
+  "読む・読み取る",
+  "各〜・それぞれ"
+ ],
+ "explanation_ja": "read ＝ 読む・読み取る。",
+ "distractors_ja": [
+  "これは replace の意味です。read は「読む・読み取る」です。",
+  "これは regardless の意味です。read は「読む・読み取る」です。",
+  "正解。read は「読む・読み取る」です。",
+  "これは each の意味です。read は「読む・読み取る」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

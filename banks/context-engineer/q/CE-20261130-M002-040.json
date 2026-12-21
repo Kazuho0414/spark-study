@@ -1,0 +1,31 @@
+{
+ "stem": "An energy utility tuned its outage-analysis agent's compaction prompt for recall, and on saved MLflow traces every later step now succeeds.\n\nThe summaries run long, though: about half of each one narrates routine steps that worked, such as \"called list_feeders, got 42 rows; called get_crew_status, OK\". Failed steps and findings take the rest.\n\nWhich change is the right next iteration?",
+ "options": [
+  "Cap the summary at half its current length and let the model pick what to drop, then recheck traces.",
+  "Ask for the same content as terse bullet points instead of prose, keeping every step that is listed.",
+  "Drop every step from the summary, failed or successful, and keep only the findings, then recheck traces.",
+  "Drop the narration of routine successful steps but keep their outcomes, then recheck the saved traces."
+ ],
+ "source_explanation": "Once recall is in place, precision rounds remove content later steps do not need. A step-by-step account of calls that simply worked is such content: the agent needs their outcomes, not the story of how it got them.\n\nRemoving one named kind of content and rerunning the same traces shows whether the cut was safe.\n\nIn practice: trim the narration first, keep outcomes and failures, and recheck after each round.\n\nResources:\n• [Anthropic Engineering — Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)\n• [Databricks Docs — Tracing overview](https://docs.databricks.com/aws/en/mlflow3/genai/tracing/)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+  "https://docs.databricks.com/aws/en/mlflow3/genai/tracing/"
+ ],
+ "stem_ja": "電力・ガス会社は、停電分析エージェントの圧縮プロンプトを情報の保持を重視して調整し、保存したMLflowトレースでは後続の全手順が成功するようになりました。\n\nただし要約は長く、約半分が「list_feedersを呼んで42行を取得、get_crew_statusを呼んで成功」といった、成功した定型処理の経過説明です。残りが失敗した手順と発見です。\n\n次の改善として適切なのはどれですか？",
+ "options_ja": [
+  "要約の上限を現在の半分にし、何を削るかはモデルに任せてトレースを再確認する。",
+  "記載する全手順は残し、同じ内容を文章ではなく短い箇条書きにする。",
+  "成功・失敗にかかわらず全手順を削除し、発見だけを残してトレースを再確認する。",
+  "成功した定型手順の経過説明は削り、その結果は残したうえで、保存したトレースを再確認する。"
+ ],
+ "explanation_ja": "後続処理の成功を保てたら、次に実質的な情報のない経過説明を削ります。呼び出しの実況より、得られた結果や失敗の教訓を残す方が有効です。「必要情報を守れることを先に確認し、冗長さを段階的に減らす」が手順です。一度に上限を半分にするより、削る種類を明示して再検証します。",
+ "distractors_ja": [
+  "何が落ちるか管理できず、すでに確保した後続処理の成功を壊すおそれがあります。",
+  "表現は短くなりますが、不要な定型処理の説明自体は残ります。",
+  "失敗した試行や経過に意味がある場合まで、一律に削ってしまいます。",
+  "正解です。無駄な実況を削り、役に立つ結果を残して回帰を確認します。"
+ ],
+ "validation": "提供されたMock Exam 2 問40。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

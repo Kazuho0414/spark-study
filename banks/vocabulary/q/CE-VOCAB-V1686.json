@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\ncustomer-faq-search",
+ "stem_ja": "「customer-faq-search」の意味として最も適切なものを選んでください。",
+ "options": [
+  "ベクトル・数値表現",
+  "全文の・キーワードによる全文検索",
+  "キーワード・語句による検索語",
+  "顧客向けFAQを対象にした検索"
+ ],
+ "options_ja": [
+  "ベクトル・数値表現",
+  "全文の・キーワードによる全文検索",
+  "キーワード・語句による検索語",
+  "顧客向けFAQを対象にした検索"
+ ],
+ "explanation_ja": "customer-faq-search ＝ 顧客向けFAQを対象にした検索。\nsemantic/vector検索、keyword/full-text検索、hybrid検索の役割を区別する。",
+ "distractors_ja": [
+  "これは vector の意味です。customer-faq-search は「顧客向けFAQを対象にした検索」です。",
+  "これは full-text の意味です。customer-faq-search は「顧客向けFAQを対象にした検索」です。",
+  "これは keyword の意味です。customer-faq-search は「顧客向けFAQを対象にした検索」です。",
+  "正解。customer-faq-search は「顧客向けFAQを対象にした検索」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

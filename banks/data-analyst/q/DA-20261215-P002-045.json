@@ -1,0 +1,33 @@
+{
+ "stem": "A team is querying a table with thousands of columns and billions of rows. Which two capabilities can improve scan and aggregation performance when using Photon on Databricks?",
+ "options": [
+  "A caching layer stores data in a faster intermediate format for repeated scans.",
+  "Photon processes records one row at a time for legacy compatibility.",
+  "Photon automatically spreads every query across multiple clusters.",
+  "Photon merges small files into one large file before each query.",
+  "Photon uses columnar, vectorized batch processing for scans and aggregations."
+ ],
+ "source_explanation": "Correct Answers: A and E\n\nExam Reasoning Explanation\n\nE is Photon’s core execution approach: it processes columnar batches efficiently. A describes Databricks disk caching, which can speed repeated reads used alongside Photon.\n\nKey Exam Clues\n\nThe workload involves large scans, wide tables, and aggregation—strong signals for vectorized processing and faster repeat reads.\n\nWhy This Is Correct\n\n- A: Databricks disk caching stores remote Parquet data in a fast intermediate format, improving subsequent scans.\n\n- E: Photon’s vectorized engine processes columnar batches and supports scan and aggregate operators.\n\nWhy the Other Options Are Not the Best Fit\n\n- B: Photon uses batches rather than row-by-row execution.\n\n- C: SQL warehouse scaling is separate from Photon; Photon does not spread every query across multiple clusters.\n\n- D: File compaction is handled by table optimization features, not automatically by Photon before a query.\n\nExam Trap\n\nA is imprecisely attributed to Photon. Disk caching is a Databricks platform feature that can work alongside Photon; E describes the engine itself. A and E are the intended pair among the choices.\n\nFoundation Concept\n\nPhoton accelerates supported query operations through native, columnar batch execution. Disk caching reduces the cost of reading the same remote data again.\n\nReal-World Connection\n\nRepeated reports over a large sales table may benefit from cached reads, while Photon accelerates the scans and aggregations performed on that data.\n\nMemory Hook\n\nPhoton processes batches; disk cache speeds repeat reads.\n\n30-Second Exam Takeaway\n\nChoose A and E, while remembering that the cache in A is a companion Databricks feature.\n\nOfficial References\n\n[Databricks — What is Photon?](https://docs.databricks.com/aws/en/compute/photon)Documents vectorized, columnar execution, supported scan and aggregation operators, and disk-cache benefits.\n\n[Databricks — Optimize performance with caching](https://docs.databricks.com/aws/en/optimizations/disk-cache). Explains the fast intermediate cache format and repeated-read performance.\n\n[Databricks — Optimize data file layout.](https://docs.databricks.com/aws/en/delta/optimize) Documents file compaction as a separate table optimization.\n\n[Databricks — Certified Data Analyst Associate Exam Guide.](https://www.databricks.com/sites/default/files/2025-10/databricks-certified-data-analyst-associate-oct-2025.pdf) Places Photon features and benefits in the Analyzing Queries domain.",
+ "source_option_explanations": [
+  "Correct Answers: A \n\nExam Reasoning Explanation\n\nE is Photon’s core execution approach: it processes columnar batches efficiently. A describes Databricks disk caching, which can speed repeated reads used alongside Photon.\n\nKey Exam Clues\n\nThe workload involves large scans, wide tables, and aggregation—strong signals for vectorized processing and faster repeat reads.\n\nWhy This Is Correct\n\n- A: Databricks disk caching stores remote Parquet data in a fast intermediate format, improving subsequent scans.",
+  "B: Photon uses batches rather than row-by-row execution.",
+  "C: SQL warehouse scaling is separate from Photon; Photon does not spread every query across multiple clusters.",
+  "D: File compaction is handled by table optimization features, not automatically by Photon before a query.",
+  "Correct Answers: E\n\nExam Reasoning Explanation\n\nE is Photon’s core execution approach: it processes columnar batches efficiently. A describes Databricks disk caching, which can speed repeated reads used alongside Photon.\n\nKey Exam Clues\n\nThe workload involves large scans, wide tables, and aggregation—strong signals for vectorized processing and faster repeat reads.\n\nWhy This Is Correct\n\n- E: Photon’s vectorized engine processes columnar batches and supports scan and aggregate operators."
+ ],
+ "references": [
+  "https://docs.databricks.com/aws/en/compute/photon",
+  "https://docs.databricks.com/aws/en/optimizations/disk-cache",
+  "https://docs.databricks.com/aws/en/delta/optimize"
+ ],
+ "source_url": "https://www.udemy.com/course/databricks-certified-data-analyst-associate-practice-tests-z/",
+ "explanation_ja": "回答後の英語原文解説を参照してください。",
+ "distractors_ja": [
+  "原文解説を参照してください。",
+  "原文解説を参照してください。",
+  "原文解説を参照してください。",
+  "原文解説を参照してください。",
+  "原文解説を参照してください。"
+ ],
+ "validation": "添付の英語原文と正答キーを保持。日本語の全文訳は未収録。原資料に由来する旧UI・用語を含みます。"
+}

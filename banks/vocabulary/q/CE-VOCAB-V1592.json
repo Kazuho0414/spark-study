@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nstate-management",
+ "stem_ja": "「state-management」の意味として最も適切なものを選んでください。",
+ "options": [
+  "状態・状態情報",
+  "チェックポイント・再開用の状態保存点",
+  "保存する・節約する・節約額",
+  "状態の保存・更新・復元を管理すること"
+ ],
+ "options_ja": [
+  "状態・状態情報",
+  "チェックポイント・再開用の状態保存点",
+  "保存する・節約する・節約額",
+  "状態の保存・更新・復元を管理すること"
+ ],
+ "explanation_ja": "state-management ＝ 状態の保存・更新・復元を管理すること。\nstate＝状態／述べる。会話の状態と利用者が述べた内容を区別する。",
+ "distractors_ja": [
+  "これは state の意味です。state-management は「状態の保存・更新・復元を管理すること」です。",
+  "これは checkpoint の意味です。state-management は「状態の保存・更新・復元を管理すること」です。",
+  "これは save の意味です。state-management は「状態の保存・更新・復元を管理すること」です。",
+  "正解。state-management は「状態の保存・更新・復元を管理すること」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

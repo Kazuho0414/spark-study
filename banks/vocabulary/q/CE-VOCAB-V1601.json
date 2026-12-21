@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nsource-specific",
+ "stem_ja": "「source-specific」の意味として最も適切なものを選んでください。",
+ "options": [
+  "利用者が明示的に述べた",
+  "関連性に基づいて対象範囲を絞った",
+  "特定の契約に固有の",
+  "情報源に固有の"
+ ],
+ "options_ja": [
+  "利用者が明示的に述べた",
+  "関連性に基づいて対象範囲を絞った",
+  "特定の契約に固有の",
+  "情報源に固有の"
+ ],
+ "explanation_ja": "source-specific ＝ 情報源に固有の。\n対象範囲・期間・処理時機・比較の条件を取り違えない。\nsourceは情報源、document/corpusは文書、indexは検索用構造。",
+ "distractors_ja": [
+  "これは user-stated の意味です。source-specific は「情報源に固有の」です。",
+  "これは relevance-scoped の意味です。source-specific は「情報源に固有の」です。",
+  "これは contract-specific の意味です。source-specific は「情報源に固有の」です。",
+  "正解。source-specific は「情報源に固有の」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

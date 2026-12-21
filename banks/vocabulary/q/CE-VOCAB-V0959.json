@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nsignal",
+ "stem_ja": "「signal」の意味として最も適切なものを選んでください。",
+ "options": [
+  "同一の・完全に同じ",
+  "割り当てる・割り当て事項",
+  "関数の引数・戻り値の仕様・署名",
+  "シグナル・判断の手掛かり"
+ ],
+ "options_ja": [
+  "同一の・完全に同じ",
+  "割り当てる・割り当て事項",
+  "関数の引数・戻り値の仕様・署名",
+  "シグナル・判断の手掛かり"
+ ],
+ "explanation_ja": "signal ＝ シグナル・判断の手掛かり。",
+ "distractors_ja": [
+  "これは identical の意味です。signal は「シグナル・判断の手掛かり」です。",
+  "これは assign の意味です。signal は「シグナル・判断の手掛かり」です。",
+  "これは signature の意味です。signal は「シグナル・判断の手掛かり」です。",
+  "正解。signal は「シグナル・判断の手掛かり」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

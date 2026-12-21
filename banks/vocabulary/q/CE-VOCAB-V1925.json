@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nrestate",
+ "stem_ja": "「restate」の意味として最も適切なものを選んでください。",
+ "options": [
+  "再起動する・再開する",
+  "集約する・集計・集計した",
+  "全体を統括する・統括役・オーケストレーション",
+  "内容を改めて述べる・言い直す"
+ ],
+ "options_ja": [
+  "再起動する・再開する",
+  "集約する・集計・集計した",
+  "全体を統括する・統括役・オーケストレーション",
+  "内容を改めて述べる・言い直す"
+ ],
+ "explanation_ja": "restate ＝ 内容を改めて述べる・言い直す。",
+ "distractors_ja": [
+  "これは restart の意味です。restate は「内容を改めて述べる・言い直す」です。",
+  "これは aggregates の意味です。restate は「内容を改めて述べる・言い直す」です。",
+  "これは orchestrator の意味です。restate は「内容を改めて述べる・言い直す」です。",
+  "正解。restate は「内容を改めて述べる・言い直す」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

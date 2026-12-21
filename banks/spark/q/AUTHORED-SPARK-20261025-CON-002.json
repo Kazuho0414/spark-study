@@ -1,0 +1,46 @@
+{
+ "stem": "A developer is investigating network traffic between a Python Spark Connect client and a remote Spark server. The server has finished executing a DataFrame query, and the client is receiving its result rows. The developer needs to identify the standard transport and result representation, rather than the representation used to submit the query. Which description is correct for Spark Connect in Spark 3.5.6?",
+ "options": [
+  "Results are shared as direct references to executor JVM objects in the client process.",
+  "Results are streamed through gRPC as Apache Arrow-encoded row batches.",
+  "Results are returned as the same unresolved logical plans used to submit the query.",
+  "Results are always written to a single CSV file that the client must read through a shared filesystem."
+ ],
+ "stem_ja": "A developer is investigating network traffic between a Python Spark Connect client and a remote Spark server. The server has finished executing a DataFrame query, and the client is receiving its result rows. The developer needs to identify the standard transport and result representation, rather than the representation used to submit the query. Which description is correct for Spark Connect in Spark 3.5.6?",
+ "options_ja": [
+  "Results are shared as direct references to executor JVM objects in the client process.",
+  "Results are streamed through gRPC as Apache Arrow-encoded row batches.",
+  "Results are returned as the same unresolved logical plans used to submit the query.",
+  "Results are always written to a single CSV file that the client must read through a shared filesystem."
+ ],
+ "explanation_ja": "Spark Connectはquery要求に未解決論理計画を用いる一方、結果はgRPC上でArrow形式のrow batchとしてstreamする。要求形式と結果形式を分ける判断。",
+ "distractors_ja": [
+  "clientはexecutorと同一JVMのobject参照を共有しない。",
+  "正答。gRPCとArrow row batchesが結果転送に使われる。",
+  "未解決論理計画は要求の表現で、計算結果行そのものではない。",
+  "共有filesystem上の単一CSVを必須とする設計ではない。"
+ ],
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/spark-connect-overview.html"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/spark-connect-overview.html",
+ "validation": "公式文書と選択肢の整合性を確認。実行未検証。",
+ "revision": null,
+ "images": [],
+ "feedback_ja": {
+  "stem": "開発者は、PythonのSpark ConnectクライアントとリモートのSparkサーバー間のネットワーク通信を調べています。サーバーはDataFrameクエリの実行を完了し、クライアントが結果行を受信しています。調べたいのは、クエリの送信時の表現ではなく、標準の転送方式と結果の表現です。Spark 3.5.6のSpark Connectについて、正しい説明はどれですか？",
+  "options": [
+   "結果は、クライアントプロセス内でExecutorのJVMオブジェクトを直接参照する形で共有される。",
+   "結果はApache Arrowで符号化された行のバッチとして、gRPCを通じてストリーミング転送される。",
+   "結果は、クエリ送信時と同じ未解決の論理計画として返される。",
+   "結果は必ず1つのCSVファイルに書き込まれ、クライアントは共有ファイルシステムを通じて読む必要がある。"
+  ],
+  "explanation": "要求を送るときは論理計画、結果を受け取るときはArrow形式のバッチです。どちらもgRPCを使いますが、送受信する内容の役割を区別します。",
+  "reasons": [
+   "clientはエグゼキューターと同一JVMのobject参照を共有しない。",
+   "gRPCとArrow row batchesが結果転送に使われる。",
+   "未解決論理計画は要求の表現で、計算結果行そのものではない。",
+   "共有filesystem上の単一CSVを必須とする設計ではない。"
+  ]
+ }
+}

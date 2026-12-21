@@ -1,0 +1,31 @@
+{
+ "stem": "Two independent Structured Streaming queries consume identical records from separate Kafka topics and append them to the same bronze Delta table. The engineer proposes that both queries use one shared checkpoint directory.\n\nWhich statement correctly evaluates this design?",
+ "options": [
+  "A. No. The Delta transaction log automatically stores each stream’s source offsets and state, making external query checkpoints unnecessary.",
+  "B. Yes. Independent streams writing to the same Delta sink can share a checkpoint because their output schemas are identical.",
+  "C. No. A Delta table permits only one active Structured Streaming writer.",
+  "D. No. Each Structured Streaming query requires its own checkpoint location to preserve independent progress, identity, and recovery state."
+ ],
+ "stem_ja": "独立した2つの構造化ストリーミングクエリが、別々のKafkaトピックから同じ内容のレコードを取り込み、同じBronze Deltaテーブルへ追記します。エンジニアは、両クエリで1つのチェックポイントディレクトリーを共有する案を示しました。\n\nこの設計を正しく評価する記述はどれですか。",
+ "options_ja": [
+  "不可。Deltaログが各ストリームのオフセットと状態を自動保存するため、外部のクエリチェックポイントは不要である。",
+  "可能。同じDelta出力先へ書き、スキーマが同じなら独立ストリームでもチェックポイントを共有できる。",
+  "不可。Deltaテーブルへ書けるアクティブなストリーミングクエリは1つだけである。",
+  "不可。各クエリの進捗・ID・復旧状態を独立に保存するため、クエリごとに専用のチェックポイントが必要である。"
+ ],
+ "explanation_ja": "チェックポイントは出力テーブルではなく、1つのストリーミングクエリに属します。Kafkaオフセット、クエリID、バッチ進捗や状態を2つの独立クエリで混ぜてはいけません。同じDeltaテーブルへ書く場合も保存先を分けます。同じ内容の入力なら重複排除も別途考えます。",
+ "distractors_ja": [
+  "Deltaログはクエリの全ソース進捗・状態を代替しません。チェックポイントが必要です。",
+  "出力スキーマや保存先が同じでも、独立クエリのIDとソース進捗は別です。",
+  "Deltaへ複数クエリが書けないという一般的な禁止ではありません。問題はチェックポイントの共有です。",
+  "クエリ固有の進捗と復旧情報を混在させないため、個別の保存先が必要です。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/structured-streaming/checkpoints",
+ "references": [
+  "https://docs.databricks.com/aws/en/structured-streaming/checkpoints",
+  "https://docs.databricks.com/aws/en/structured-streaming/tutorial",
+  "https://docs.databricks.com/aws/en/structured-streaming/delta-lake"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

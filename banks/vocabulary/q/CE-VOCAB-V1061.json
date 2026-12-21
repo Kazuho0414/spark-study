@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\ndepleted",
+ "stem_ja": "「depleted」の意味として最も適切なものを選んでください。",
+ "options": [
+  "単一の値・スカラー値",
+  "ひな型・テンプレート",
+  "使い尽くす・枯渇・在庫切れ",
+  "オブジェクト・対象物"
+ ],
+ "options_ja": [
+  "単一の値・スカラー値",
+  "ひな型・テンプレート",
+  "使い尽くす・枯渇・在庫切れ",
+  "オブジェクト・対象物"
+ ],
+ "explanation_ja": "depleted ＝ 使い尽くす・枯渇・在庫切れ。",
+ "distractors_ja": [
+  "これは scalar の意味です。depleted は「使い尽くす・枯渇・在庫切れ」です。",
+  "これは template の意味です。depleted は「使い尽くす・枯渇・在庫切れ」です。",
+  "正解。depleted は「使い尽くす・枯渇・在庫切れ」です。",
+  "これは object の意味です。depleted は「使い尽くす・枯渇・在庫切れ」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

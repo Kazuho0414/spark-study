@@ -1,0 +1,51 @@
+{
+ "stem": "Which of the following is an advantage of lazy evaluation in Apache Spark?",
+ "options": [
+  "A.\nSpark jobs can be better optimized because all transformations are known before execution begins.",
+  "B.\nSpark jobs become less complex because they do not execute every operation in the program.",
+  "C.\nSpark jobs run faster because Spark avoids distributing small tasks across the cluster due to cluster overhead.",
+  "D.\nSpark jobs are less likely to fail because execution does not start until the job finishes compiling.",
+  "E.\nSpark jobs run faster due to increased communication between the Spark driver and worker nodes."
+ ],
+ "explanation_ja": "lazy evaluationによりaction前に変換全体を把握して最適化できる。",
+ "distractors_ja": [
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/rdd-programming-guide.html#transformations-and-actions",
+ "source_explanation": "Correct Answer: A\n\nSpark jobs can be better optimized because all transformations are known before execution begins.\n\nWhy this option is correct\n\nApache Spark uses lazy evaluation, meaning transformations such as `select`, `filter`, `join`, or `withColumn` are not executed immediately. Instead, Spark records them in a logical plan and builds a Directed Acyclic Graph (DAG) representing the full computation.\n\nExecution begins only when an action (such as `collect()`, `count()`, or `write`) is triggered. Because Spark knows the entire chain of transformations before execution, it can apply optimizations such as:\n\n• Eliminating unnecessary computations\n• Reordering operations for efficiency\n• Combining multiple transformations into a single stage\n• Reducing data shuffling across the cluster\n\nThese optimizations are performed by Spark’s Catalyst Optimizer and the DAG Scheduler, resulting in more efficient execution.\n\nDocumentation:\n[https://spark.apache.org/docs/latest/rdd-programming-guide.html#transformations-and-actions](https://spark.apache.org/docs/latest/rdd-programming-guide.html#transformations-and-actions)\n\nNeed-to-know foundational concept\n\nSpark operations fall into two categories:\n\nTransformations (lazy)\nExamples: `filter`, `map`, `select`, `join`, `withColumn`\nThese define computation but do not execute immediately.\n\nActions (trigger execution)\nExamples: `collect`, `count`, `take`, `save`\nThese trigger execution of the entire DAG.\n\nBecause Spark delays execution until an action is called, it can analyze the full pipeline and optimize it before running the job, which is the main advantage of lazy evaluation.\n\nWhy the other options are not the best choice\n\nB. Spark jobs become less complex because they do not execute every operation in the program.\n\nThis is incorrect. Lazy evaluation does not remove operations. All required transformations still execute when an action is triggered.\n\nC. Spark jobs run faster because Spark avoids distributing small tasks across the cluster due to cluster overhead.\n\nLazy evaluation does not specifically avoid distributing small tasks. Performance gains come from query optimization and pipeline execution, not task distribution avoidance.\n\nD. Spark jobs are less likely to fail because execution does not start until the job finishes compiling.\n\nSpark jobs are not “compiled” in this sense. Lazy evaluation delays execution but does not inherently reduce failure probability.\n\nE. Spark jobs run faster due to increased communication between the Spark driver and worker nodes.\n\nThis is incorrect because increased communication typically slows distributed systems. Spark optimizes performance by reducing communication and shuffles, not increasing them.\n\nKey takeaway for the exam\n\nLazy evaluation allows Spark to:\n\n• Build a complete DAG of transformations\n• Apply global query optimization before execution\n• Execute jobs more efficiently with fewer stages and less data movement\n\nThis optimization capability is a core architectural advantage of Spark and a frequently tested concept in the Databricks Certified Associate Developer for Apache Spark exam.",
+ "source_option_explanations": [
+  "Correct Answer: A\n\nSpark jobs can be better optimized because all transformations are known before execution begins.\n\nWhy this option is correct\n\nApache Spark uses lazy evaluation, meaning transformations such as `select`, `filter`, `join`, or `withColumn` are not executed immediately. Instead, Spark records them in a logical plan and builds a Directed Acyclic Graph (DAG) representing the full computation.\n\nExecution begins only when an action (such as `collect()`, `count()`, or `write`) is triggered. Because Spark knows the entire chain of transformations before execution, it can apply optimizations such as:\n\n• Eliminating unnecessary computations\n• Reordering operations for efficiency\n• Combining multiple transformations into a single stage\n• Reducing data shuffling across the cluster\n\nThese optimizations are performed by Spark’s Catalyst Optimizer and the DAG Scheduler, resulting in more efficient execution.",
+  "B. Spark jobs become less complex because they do not execute every operation in the program.\n\nThis is incorrect. Lazy evaluation does not remove operations. All required transformations still execute when an action is triggered.",
+  "C. Spark jobs run faster because Spark avoids distributing small tasks across the cluster due to cluster overhead.\n\nLazy evaluation does not specifically avoid distributing small tasks. Performance gains come from query optimization and pipeline execution, not task distribution avoidance.",
+  "D. Spark jobs are less likely to fail because execution does not start until the job finishes compiling.\n\nSpark jobs are not “compiled” in this sense. Lazy evaluation delays execution but does not inherently reduce failure probability.",
+  null
+ ],
+ "references": [
+  "https://spark.apache.org/docs/latest/rdd-programming-guide.html#transformations-and-actions"
+ ],
+ "images": [],
+ "revision": null,
+ "validation": "設問・全選択肢を静的確認。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "Apache Sparkにおける遅延評価の利点はどれですか？",
+  "options": [
+   "実行開始前にすべての変換が分かっているため、Sparkジョブをより適切に最適化できる。",
+   "プログラム内のすべての操作を実行するわけではないため、Sparkジョブが単純になる。",
+   "クラスターのオーバーヘッドを避けるために小さなタスクを分散せず、Sparkジョブが速くなる。",
+   "コンパイルが完了するまで実行を開始しないため、Sparkジョブが失敗しにくくなる。",
+   "Spark DriverとWorkerノード間の通信が増えるため、Sparkジョブが速くなる。"
+  ],
+  "explanation": "遅延評価により、アクション前に必要な変換の流れを把握できます。DataFrameではフィルターの移動や不要列の除去など、全体を見た最適化につながります。",
+  "reasons": [
+   "遅延評価の主要な利点を説明しています。",
+   "必要な処理を任意に省くという意味ではありません。",
+   "タスクの大きさだけで実行場所が決まる仕組みではありません。",
+   "遅延評価が失敗を防ぐことを保証する説明ではありません。",
+   "通信量の増加が高速化の本質ではありません。"
+  ]
+ }
+}

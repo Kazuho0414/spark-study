@@ -1,0 +1,32 @@
+{
+ "stem": "A platform engineer owns the Unity Catalog objects `Catalog_A` and `Catalog_A.Schema_A`. The engineer grants a development group `USE CATALOG`, `USE SCHEMA`, and `CREATE TABLE`, allowing its members to create tables in the schema.\n\nAfter developers populate the schema, the platform engineer discovers that catalog and schema ownership does not provide automatic access to read data from the newly created tables.\n\nWhich Unity Catalog ownership rule explains this behavior?",
+ "options": [
+  "A. Ownership of a schema does not automatically grant data privileges on its child tables, but the schema owner can grant those privileges to themselves.",
+  "B. Principals with `USE CATALOG` can modify the catalog owner’s permissions on tables contained in the catalog.",
+  "C. Only each table’s creator can grant the platform engineer access to that table.",
+  "D. The platform engineer must run `REFRESH` because ownership privileges are not synchronized automatically."
+ ],
+ "stem_ja": "プラットフォームエンジニアはUnity CatalogのCatalog_AとCatalog_A.Schema_Aを所有しています。開発グループにUSE CATALOG、USE SCHEMA、CREATE TABLEを付与し、メンバーがスキーマ内でテーブルを作成できるようにしました。\n\n開発者がテーブルを作った後、エンジニアは、カタログとスキーマの所有権だけでは新規テーブルのデータを自動的に読めないことに気付きます。\n\nこの挙動を説明するUnity Catalogの所有権規則はどれですか。",
+ "options_ja": [
+  "スキーマ所有権は子テーブルへのデータ権限を自動付与しないが、スキーマ所有者は自分へその権限を付与できる。",
+  "USE CATALOGを持つプリンシパルは、配下テーブルについてカタログ所有者の権限を変更できる。",
+  "エンジニアへテーブルアクセスを付与できるのは、各テーブルの作成者だけである。",
+  "所有権の権限は自動同期されないため、エンジニアはREFRESHを実行する必要がある。"
+ ],
+ "explanation_ja": "親の所有者であっても、子テーブルのSELECTを自動的に持つわけではありません。一方、親カタログやスキーマの所有者は配下の権限を管理し、自分へSELECTを付与できます。「所有権の継承」と「配下の権限を管理できること」を分けます。",
+ "distractors_ja": [
+  "子のデータ権限は自動継承しない一方、親所有者として付与を管理できる点を正しく説明しています。",
+  "USE CATALOGは利用の前提権限であり、他者の権限管理を許可するものではありません。",
+  "親カタログやスキーマの所有者なども権限を管理でき、作成者だけに限定されません。",
+  "REFRESHはデータやメタデータの更新に関する操作で、所有権からSELECTを自動生成しません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/data-governance/unity-catalog/access-control/permissions-concepts",
+ "references": [
+  "https://docs.databricks.com/aws/en/data-governance/unity-catalog/access-control/permissions-concepts",
+  "https://docs.databricks.com/aws/en/data-governance/unity-catalog/manage-privileges",
+  "https://docs.databricks.com/aws/en/data-governance/unity-catalog/access-control/privileges-reference",
+  "https://docs.databricks.com/aws/en/data-governance/unity-catalog/securable-objects"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

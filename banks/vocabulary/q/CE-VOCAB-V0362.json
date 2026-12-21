@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nrepresent",
+ "stem_ja": "「represent」の意味として最も適切なものを選んでください。",
+ "options": [
+  "取り込む・データの取り込み",
+  "表す・表現する",
+  "構造や書式が正しい",
+  "複数文書をまたぐ"
+ ],
+ "options_ja": [
+  "取り込む・データの取り込み",
+  "表す・表現する",
+  "構造や書式が正しい",
+  "複数文書をまたぐ"
+ ],
+ "explanation_ja": "represent ＝ 表す・表現する。",
+ "distractors_ja": [
+  "これは ingest の意味です。represent は「表す・表現する」です。",
+  "正解。represent は「表す・表現する」です。",
+  "これは well-formed の意味です。represent は「表す・表現する」です。",
+  "これは cross-document の意味です。represent は「表す・表現する」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

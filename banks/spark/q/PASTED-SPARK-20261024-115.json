@@ -1,0 +1,46 @@
+{
+ "stem": "A Spark DataFrame df is cached using the MEMORY_AND_DISK storage level, but the dataset is too large to fit entirely in memory.\n\nWhat is the expected behavior when Spark runs out of memory while caching the DataFrame?",
+ "options": [
+  "A.\nSpark stores duplicate copies of the DataFrame in both memory and disk. If it does not fit in memory, the entire DataFrame is stored and accessed only from disk.",
+  "B.\nSpark evenly splits the DataFrame between memory and disk to maintain balanced storage usage.",
+  "C.\nSpark stores as much of the DataFrame as possible in memory and spills the remaining partitions to disk, continuing execution with some performance overhead.",
+  "D.\nSpark keeps frequently accessed rows in memory and stores less frequently accessed rows on disk to balance performance."
+ ],
+ "explanation_ja": "MEMORY_AND_DISKはメモリに置けないpartitionをdiskへ置く。行単位の頻度で自動分類しない。",
+ "distractors_ja": [
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/rdd-programming-guide.html#rdd-persistence",
+ "source_explanation": "Correct answer: C\n\nWhy this option is correct\n\nWhen a DataFrame is persisted using the `MEMORY_AND_DISK` storage level, Spark attempts to store partitions in memory first. If the dataset is larger than the available executor memory, Spark will store the remaining partitions on disk instead of recomputing them.\n\nExecution behavior:\n\n- \nSpark computes partitions of the DataFrame.\n\n- \nIt tries to cache each partition in memory.\n\n- \nIf memory becomes full:\n\n- \nThe remaining partitions are written to disk.\n\n- \nWhen those partitions are needed later, Spark reads them from disk, which introduces some performance overhead compared to memory access.\n\nExample:\n\n```\ndf.persist(StorageLevel.MEMORY_AND_DISK)\n```\n\nThis storage level ensures that Spark avoids recomputing expensive transformations, even when memory is insufficient.\n\nOfficial documentation:\n[https://spark.apache.org/docs/latest/rdd-programming-guide.html#rdd-persistence](https://spark.apache.org/docs/latest/rdd-programming-guide.html#rdd-persistence)\n\nThe Spark documentation explains that with `MEMORY_AND_DISK`, partitions that do not fit in memory are stored on disk.\n\nWhy the other options are not the best choice\n\nOption A\n\nSpark does not store duplicate copies of the DataFrame in both memory and disk. Instead, partitions are stored either in memory or on disk, depending on available memory.\n\nOption B\n\nSpark does not evenly split the dataset between memory and disk. Partitions are cached sequentially until memory is exhausted, after which the remaining partitions are written to disk.\n\nOption D\n\nSpark does not track frequently accessed rows when caching with `MEMORY_AND_DISK`. Spark caches entire partitions, not individual rows, and it does not apply frequency-based storage decisions.\n\nNeed-to-know foundational concept\n\nSpark caching operates at the partition level, not at the row level.\n\nCommon storage levels:\n\n- \nMEMORY_ONLY\nStores partitions only in memory; partitions that do not fit are recomputed when needed.\n\n- \nMEMORY_AND_DISK\nStores partitions in memory and spills excess partitions to disk.\n\n- \nDISK_ONLY\nStores all partitions on disk.\n\nTypical usage:\n\n```\ndf.cache()  # equivalent to MEMORY_AND_DISK for DataFrames\n```\n\nUsing `MEMORY_AND_DISK` is a safe option when datasets may exceed executor memory, because it prevents expensive recomputation while maintaining reasonable performance.",
+ "source_option_explanations": [
+  "Option A\n\nSpark does not store duplicate copies of the DataFrame in both memory and disk. Instead, partitions are stored either in memory or on disk, depending on available memory.",
+  "Option B\n\nSpark does not evenly split the dataset between memory and disk. Partitions are cached sequentially until memory is exhausted, after which the remaining partitions are written to disk.",
+  "Correct answer: C\n\nWhy this option is correct\n\nWhen a DataFrame is persisted using the `MEMORY_AND_DISK` storage level, Spark attempts to store partitions in memory first. If the dataset is larger than the available executor memory, Spark will store the remaining partitions on disk instead of recomputing them.\n\nExecution behavior:\n\n- \nSpark computes partitions of the DataFrame.\n\n- \nIt tries to cache each partition in memory.\n\n- \nIf memory becomes full:\n\n- \nThe remaining partitions are written to disk.\n\n- \nWhen those partitions are needed later, Spark reads them from disk, which introduces some performance overhead compared to memory access.\n\nExample:\n\n```\ndf.persist(StorageLevel.MEMORY_AND_DISK)\n```\n\nThis storage level ensures that Spark avoids recomputing expensive transformations, even when memory is insufficient.",
+  "Option D\n\nSpark does not track frequently accessed rows when caching with `MEMORY_AND_DISK`. Spark caches entire partitions, not individual rows, and it does not apply frequency-based storage decisions."
+ ],
+ "references": [
+  "https://spark.apache.org/docs/latest/rdd-programming-guide.html#rdd-persistence"
+ ],
+ "images": [],
+ "revision": null,
+ "validation": "設問・全選択肢を静的確認。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "Spark DataFrame dfはMEMORY_AND_DISKストレージレベルでキャッシュされていますが、データセット全体はメモリに収まりません。\n\nDataFrameのキャッシュ中にメモリが不足すると、Sparkはどのように動作しますか？",
+  "options": [
+   "SparkはDataFrameの複製をメモリとディスクの両方に保存する。メモリに収まらない場合は、DataFrame全体をディスクだけに保存し、そこからアクセスする。",
+   "ストレージ使用量のバランスを保つため、SparkはDataFrameをメモリとディスクに均等に分ける。",
+   "Sparkは可能な限りDataFrameをメモリに保存し、残りのパーティションをディスクに退避する。多少の性能上の負担を伴いながら、処理は継続する。",
+   "性能のバランスを取るため、Sparkはアクセス頻度の高い行をメモリに、低い行をディスクに保存する。"
+  ],
+  "explanation": "MEMORY_AND_DISKは、メモリに保持できないパーティションをディスクへ保存します。行ごとの利用頻度で自動分類する仕組みではありません。",
+  "reasons": [
+   "必ず二重保存したり、全体をディスクへ移したりする意味ではありません。",
+   "均等な比率に分ける保証はありません。",
+   "メモリに入らない分もディスクに保持し、再利用できます。",
+   "保存の単位と判断が、この説明とは異なります。"
+  ]
+ }
+}

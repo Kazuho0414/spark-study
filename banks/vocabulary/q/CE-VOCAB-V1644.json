@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nsimilarity-score",
+ "stem_ja": "「similarity-score」の意味として最も適切なものを選んでください。",
+ "options": [
+  "類似した・類似度",
+  "ベクトルなどの類似度を使う検索",
+  "類似度の評価値",
+  "質問を数値ベクトルに変換したもの"
+ ],
+ "options_ja": [
+  "類似した・類似度",
+  "ベクトルなどの類似度を使う検索",
+  "類似度の評価値",
+  "質問を数値ベクトルに変換したもの"
+ ],
+ "explanation_ja": "similarity-score ＝ 類似度の評価値。\nIDによる厳密な照会と、意味による類似検索を区別する。",
+ "distractors_ja": [
+  "これは similar の意味です。similarity-score は「類似度の評価値」です。",
+  "これは similarity search の意味です。similarity-score は「類似度の評価値」です。",
+  "正解。similarity-score は「類似度の評価値」です。",
+  "これは query-embedding の意味です。similarity-score は「類似度の評価値」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

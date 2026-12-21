@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nintent-aware",
+ "stem_ja": "「intent-aware」の意味として最も適切なものを選んでください。",
+ "options": [
+  "利用者の意図を考慮する",
+  "情報の内容や重要性を考慮する",
+  "統合する・集約する",
+  "補償・損害を補填する義務"
+ ],
+ "options_ja": [
+  "利用者の意図を考慮する",
+  "情報の内容や重要性を考慮する",
+  "統合する・集約する",
+  "補償・損害を補填する義務"
+ ],
+ "explanation_ja": "intent-aware ＝ 利用者の意図を考慮する。",
+ "distractors_ja": [
+  "正解。intent-aware は「利用者の意図を考慮する」です。",
+  "これは content-aware の意味です。intent-aware は「利用者の意図を考慮する」です。",
+  "これは consolidate の意味です。intent-aware は「利用者の意図を考慮する」です。",
+  "これは indemnification の意味です。intent-aware は「利用者の意図を考慮する」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

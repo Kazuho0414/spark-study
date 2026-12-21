@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nincremental",
+ "stem_ja": "「incremental」の意味として最も適切なものを選んでください。",
+ "options": [
+  "最近の・直近の",
+  "現在の・現行の",
+  "全体ではなく前回からの変更分を処理する",
+  "モデル呼び出し前に検索結果を用意する方式"
+ ],
+ "options_ja": [
+  "最近の・直近の",
+  "現在の・現行の",
+  "全体ではなく前回からの変更分を処理する",
+  "モデル呼び出し前に検索結果を用意する方式"
+ ],
+ "explanation_ja": "incremental ＝ 全体ではなく前回からの変更分を処理する。",
+ "distractors_ja": [
+  "これは recent の意味です。incremental は「全体ではなく前回からの変更分を処理する」です。",
+  "これは current の意味です。incremental は「全体ではなく前回からの変更分を処理する」です。",
+  "正解。incremental は「全体ではなく前回からの変更分を処理する」です。",
+  "これは pre inference retrieval の意味です。incremental は「全体ではなく前回からの変更分を処理する」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

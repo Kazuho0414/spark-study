@@ -1,0 +1,35 @@
+{
+ "stem": "A Delta Lake table named `customer_churn_params` supplies customer attributes to a machine learning churn-prediction process. The table combines data from several upstream systems and is completely overwritten each night with the latest valid dataset.\n\nImmediately after a successful overwrite, the data engineering team needs to compare the new table contents with the immediately preceding version.\n\nWhich method works with the table’s existing implementation?",
+ "options": [
+  "A. Query the current and previous table versions and calculate their differences using Delta Lake versioning and time travel.",
+  "B. Parse the Delta transaction log and compare only the data files added by the latest transaction.",
+  "C. Parse Spark event logs to retrieve the individual rows inserted, updated, or deleted by the overwrite.",
+  "D. Run `DESCRIBE HISTORY customer_churn_params` to retrieve operation metrics containing every added or modified record.",
+  "E. Query Delta change data feed to obtain the records inserted, updated, or deleted by the overwrite"
+ ],
+ "stem_ja": "`customer_churn_params`というDelta Lakeテーブルが、機械学習による解約予測処理へ顧客属性を提供しています。このテーブルは複数の上流システムのデータを統合しており、毎晩、最新の有効なデータセットで全体を上書きしています。\n\n上書きが正常に完了した直後、データエンジニアリングチームは、新しいテーブル内容と直前のバージョンを比較する必要があります。\n\n現在の実装のまま使用できる方法はどれですか。",
+ "options_ja": [
+  "Delta Lakeのバージョン管理とタイムトラベルを使用して現在と直前のバージョンをクエリし、差分を計算する。",
+  "Deltaトランザクションログを解析し、最新のトランザクションで追加されたデータファイルだけを比較する。",
+  "Sparkイベントログを解析し、上書きで挿入・更新・削除された個々の行を取得する。",
+  "`DESCRIBE HISTORY customer_churn_params`を実行し、追加・変更されたすべてのレコードを含む操作メトリクスを取得する。",
+  "Delta変更データフィードをクエリし、上書きで挿入・更新・削除されたレコードを取得する。"
+ ],
+ "explanation_ja": "比較対象はファイルや処理件数ではなく、2つの時点の行データです。Deltaの各書き込みはバージョンを作るため、直前と現在のスナップショットを読み比べられます。変更データフィードが事前に有効だったとは書かれていないので、それを前提にしないAを選びます。",
+ "distractors_ja": [
+  "既存のDeltaバージョンから、比較したい2つのスナップショットを取得できます。",
+  "ファイルの追加と業務上の行の変更は同じではありません。",
+  "Sparkイベントログは、行単位の変更履歴を返すログではありません。",
+  "DESCRIBE HISTORYは操作履歴であり、変更した全行の値を含みません。",
+  "CDFを事前に有効化した条件がなく、現在の実装で使えるとは限りません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/tables/history",
+ "references": [
+  "https://docs.databricks.com/aws/en/tables/history",
+  "https://docs.databricks.com/aws/en/delta/tutorial",
+  "https://docs.databricks.com/aws/en/tables/features/change-data-feed",
+  "https://docs.databricks.com/aws/en/tables/history-schema"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

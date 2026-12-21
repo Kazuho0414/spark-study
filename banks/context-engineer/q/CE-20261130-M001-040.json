@@ -1,0 +1,31 @@
+{
+ "stem": "An asset manager's fund-reporting agent calls databricks-claude-sonnet-4-5 on Model Serving with extended thinking turned on, and it sends the whole message history back on every turn.\n\nInput tokens are climbing, so a developer writes a pruning step that runs before each request. The current history looks like this:\n\n```\nturn 2   assistant: reasoning block (6,000 tokens)\n         reply: \"Use FX rates as of each trade date.\"\nturn 5   assistant: reasoning block (9,000 tokens)\n         reply: \"Exclude funds closed before 2024.\"\nturn 9   user: Report every figure in EUR.\nturn 11  assistant: reasoning block (4,000 tokens)\n         tool_use: get_nav_history(currency=\"EUR\")\nturn 12  tool_result: (awaiting)\n```\n\nThe agent must finish the tool-use session started at turn 11 and later write a quarterly report that follows every rule agreed so far.\n\nWhich content can the pruning step remove without affecting what the agent does next?",
+ "options": [
+  "The visible replies from turns 2 and 5, because the reasoning blocks of those turns hold the full thinking behind each rule and stay in the history.",
+  "The reasoning blocks from turns 2 and 5, keeping their visible replies, because only the latest tool-use session's reasoning still reaches the model.",
+  "The reasoning block from turn 11, keeping its tool call, because the tool call already records the step the agent decided to take next.",
+  "The turn 9 user instruction, because the tool call at turn 11 already passes EUR and the instruction adds nothing the agent lacks."
+ ],
+ "source_explanation": "With extended thinking, reasoning blocks from earlier turns are no longer shown to the model, so they can be dropped from the history as long as the visible replies, which carry the decisions, stay.\n\nThe exception is the turn that is still in a tool-use session, whose full assistant message, reasoning included, has to go back unchanged for the model to reason over it. User instructions that apply to later work also stay, even when one tool call already follows them.\n\nIn practice, prune old reasoning first, keep every visible decision, and leave the open tool-use turn untouched.\n\nResources:\n• [Databricks Docs — Query reasoning models](https://docs.databricks.com/aws/en/machine-learning/model-serving/query-reason-models)\n• [Anthropic Engineering — Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://docs.databricks.com/aws/en/machine-learning/model-serving/query-reason-models",
+  "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
+ ],
+ "stem_ja": "資産運用会社のファンド報告エージェントは、Model Servingでdatabricks-claude-sonnet-4-5を拡張思考を有効にして呼び出し、毎ターンメッセージ履歴全体を再送します。\n\n入力トークンが増えているため、開発者は各リクエスト前に履歴を削減する処理を書きました。現在の履歴は次のとおりです。\n\n```\nturn 2   assistant: reasoning block (6,000 tokens)\n         reply: \"Use FX rates as of each trade date.\"\nturn 5   assistant: reasoning block (9,000 tokens)\n         reply: \"Exclude funds closed before 2024.\"\nturn 9   user: Report every figure in EUR.\nturn 11  assistant: reasoning block (4,000 tokens)\n         tool_use: get_nav_history(currency=\"EUR\")\nturn 12  tool_result: (awaiting)\n```\n\nエージェントはターン11で始めたツール利用セッションを完了し、その後、これまでに合意したすべての規則に従って四半期報告書を書く必要があります。\n\n次の動作に影響せずに、削減処理が取り除ける内容はどれですか。",
+ "options_ja": [
+  "ターン2と5の表示される回答。これらのターンの思考ブロックには規則を決めた完全な思考があり、履歴に残るためです。",
+  "ターン2と5の思考ブロックを削除し、表示される回答は残します。モデルに届く思考は、最新のツール利用セッションに属するものだけだからです。",
+  "ターン11の思考ブロックを削除し、ツール呼び出しは残します。ツール呼び出しが、次に選択したステップをすでに記録しているためです。",
+  "ターン9のユーザー指示。ターン11のツール呼び出しですでにEURを渡しており、その指示は不足情報を追加しないためです。"
+ ],
+ "explanation_ja": "このモデルでは、過去の完了したターンの思考ブロックは、最新のツール利用セッションの思考とは扱いが異なります。ターン2・5の表示された決定は残し、古い思考だけを除けます。進行中のターン11は元の思考を含めて保持し、将来にも適用するEURの指示も残します。モデル固有の履歴規則に注意します。",
+ "distractors_ja": [
+  "表示された回答には後続処理で使う決定があります。古い思考を残すことで代替できません。",
+  "古い完了ターンの思考を除き、合意した決定は表示された回答として残す選択です。",
+  "進行中のツール利用の継続に必要な元のアシスタントメッセージを変更してはいけません。",
+  "EURは後の報告書全体への制約です。1回のツール引数で使っただけで不要にはなりません。"
+ ],
+ "validation": "提供されたMock Exam 1 問40。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。正答Bを維持。公式説明はdatabricks-claude-sonnet-4-5に限定した履歴規則です。古い思考はすでにモデルから見えず入力課金にも数えられないため、除去がその分の入力トークン削減になるとは限りません。他モデルやAPIへ一般化しません。"
+}

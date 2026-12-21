@@ -1,0 +1,32 @@
+{
+ "stem": "A Delta table stores the items currently held in customer shopping carts:\n\n```\ncarts\n(\n  id LONG,\n  items ARRAY<STRUCT<id: STRING, count: INT>>,\n  email STRING\n)\n```\n\nExample records include:\n\n```\n1001  [{id: \"DESK65\", count: 1}]                    \"u1@domain.com\"\n1002  [{id: \"KYBD45\", count: 1}, {id: \"M27\", count: 2}]  \"u2@domain.com\"\n1003  [{id: \"M27\", count: 1}]                       \"u3@domain.com\"\n```\n\nAutomatic schema evolution is enabled, and the following operation runs against an `updates` view:\n\n```\nMERGE INTO carts c\nUSING updates u\nON c.id = u.id\nWHEN MATCHED\n  THEN UPDATE SET *\n```\n\nThe source contains this update, which introduces a nested `coupon` field but does not include the target’s `email` column:\n\n```\nid    items\n1001  [{id: \"DESK65\", count: 2, coupon: \"BOGO50\"}]\n```\n\nHow is this matched update processed?",
+ "options": [
+  "A. The operation fails because Delta Lake cannot modify the schema of an existing target column.",
+  "B. The nested `coupon` field is added to the table schema, and existing array elements without that field return `NULL`.",
+  "C. The record is placed in a rescued-data column because the source does not contain the target’s `email` column.",
+  "D. The nested field is added, and every existing data file is rewritten to physically add `NULL` values."
+ ],
+ "stem_ja": "Deltaテーブルが、顧客のショッピングカート内の現在の商品を保存しています。\n\n```\ncarts\n(\n  id LONG,\n  items ARRAY<STRUCT<id: STRING, count: INT>>,\n  email STRING\n)\n```\n\n例として、次のレコードがあります。\n\n```\n1001  [{id: \"DESK65\", count: 1}]                    \"u1@domain.com\"\n1002  [{id: \"KYBD45\", count: 1}, {id: \"M27\", count: 2}]  \"u2@domain.com\"\n1003  [{id: \"M27\", count: 1}]                       \"u3@domain.com\"\n```\n\n自動スキーマ進化が有効な状態で、updatesビューに対して次の操作を実行します。\n\n```\nMERGE INTO carts c\nUSING updates u\nON c.id = u.id\nWHEN MATCHED\n  THEN UPDATE SET *\n```\n\nソースは、ネストされたcouponフィールドを新しく含み、対象のemail列を含まない次の更新を持ちます。\n\n```\nid    items\n1001  [{id: \"DESK65\", count: 2, coupon: \"BOGO50\"}]\n```\n\nこの一致した行の更新は、どのように処理されますか。",
+ "options_ja": [
+  "Delta Lakeは既存の対象列のスキーマを変更できないため、処理は失敗する。",
+  "ネストされたcouponフィールドがテーブルスキーマへ追加され、そのフィールドを持たない既存の配列要素ではNULLが返る。",
+  "ソースに対象のemail列がないため、そのレコードをレスキューデータ列へ入れる。",
+  "ネストされたフィールドを追加し、NULL値を物理的に加えるため、既存の全データファイルを書き直す。"
+ ],
+ "explanation_ja": "スキーマ進化が有効なら、配列内の構造体にも新しいcouponフィールドを追加できます。更新行のitemsはソースの値に変わり、ソースにない既存emailは維持されます。他の古い要素でcouponを持たない場合はNULLとして読みます。新列のためだけに全ファイルを物理的に書き直す必要はありません。「構造を追加し、古い欠損はNULL」が要点です。",
+ "distractors_ja": [
+  "対応するスキーマ進化が有効なので、配列内の構造体へ新フィールドを追加できます。",
+  "新フィールドの追加と、古い要素でのNULL解釈を正しく説明しています。",
+  "これはMERGEのスキーマ進化です。Auto Loaderのレスキューデータ列へ自動転送されるわけではありません。",
+  "古いデータを読み取るときにNULLとして扱えるため、スキーマ追加だけで全ファイルの再書込みは不要です。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/tables/update-schema",
+ "references": [
+  "https://docs.databricks.com/aws/en/tables/update-schema",
+  "https://docs.databricks.com/aws/en/sql/language-manual/delta-merge-into",
+  "https://docs.delta.io/delta-update/",
+  "https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/schema"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

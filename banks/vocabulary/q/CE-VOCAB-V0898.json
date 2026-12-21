@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nincident",
+ "stem_ja": "「incident」の意味として最も適切なものを選んでください。",
+ "options": [
+  "クライアント側・呼び出し元のアプリ側",
+  "〜を超えて・〜の範囲外で",
+  "決める・判断・意思決定",
+  "インシデント・障害案件"
+ ],
+ "options_ja": [
+  "クライアント側・呼び出し元のアプリ側",
+  "〜を超えて・〜の範囲外で",
+  "決める・判断・意思決定",
+  "インシデント・障害案件"
+ ],
+ "explanation_ja": "incident ＝ インシデント・障害案件。",
+ "distractors_ja": [
+  "これは client-side の意味です。incident は「インシデント・障害案件」です。",
+  "これは beyond の意味です。incident は「インシデント・障害案件」です。",
+  "これは decision の意味です。incident は「インシデント・障害案件」です。",
+  "正解。incident は「インシデント・障害案件」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

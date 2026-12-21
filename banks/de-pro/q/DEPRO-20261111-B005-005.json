@@ -1,0 +1,32 @@
+{
+ "stem": "A healthcare organization is designing a Delta Lake dimensional model for analyzing patient-care activity. Its date dimension must support consistent filtering, grouping, and aggregation across multiple business and calendar periods.\n\nWhich date-dimension design best supports these analytical requirements?",
+ "options": [
+  "A. Store each calendar date as an ISO-formatted string using `YYYY-MM-DD`.",
+  "B. Persist commonly used attributes such as `fiscal_period`, `quarter`, `month_name`, `day_of_week`, and `holiday_indicator`.",
+  "C. Store only the calendar date and derive every time-related attribute within individual analytical queries.",
+  "D. Maintain a separate date-dimension table for every calendar classification, such as fiscal and academic calendars."
+ ],
+ "stem_ja": "医療機関は、患者ケア活動を分析するDelta Lakeのディメンショナルモデルを設計しています。日付ディメンションは、複数の業務期間・暦期間にわたり、一貫したフィルタリング、グループ化、集計を支える必要があります。\n\nこの分析要件を最もよく満たす日付ディメンションの設計はどれですか。",
+ "options_ja": [
+  "各日付をYYYY-MM-DDというISO形式の文字列で保存する。",
+  "fiscal_period、quarter、month_name、day_of_week、holiday_indicatorなど、よく使う属性を永続化する。",
+  "日付だけを保存し、時間に関するすべての属性を各分析クエリの中で導出する。",
+  "会計暦や学事暦など、暦の分類ごとに別の日付ディメンションテーブルを管理する。"
+ ],
+ "explanation_ja": "日付ディメンションは、日付から繰り返し使う業務属性をまとめて提供する表です。会計期間、四半期、曜日、祝日などを共通の定義で保存すれば、各レポートが独自に計算して結果が食い違うのを防げます。試験では「日付を格納できる」だけでなく、「複数の分析で分類を統一できる」設計を選びます。",
+ "distractors_ja": [
+  "文字列表現を統一するだけでは、会計期間や祝日などの共通の分類属性を提供できません。",
+  "各分析が同じ属性・分類を参照でき、共通したフィルタリングや集計を実現できます。",
+  "各クエリに計算を分散させると、処理が重複し、期間の定義が不一致になる可能性があります。",
+  "分類ごとに分けると結合や管理が増え、一つの日付に複数の業務属性を持たせる利点が薄れます。"
+ ],
+ "source_url": "https://www.databricks.com/sites/default/files/2025-11/databricks-certified-data-engineer-professional-exam-guide-november-30-2025_0.pdf",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2025-11/databricks-certified-data-engineer-professional-exam-guide-november-30-2025_0.pdf",
+  "https://docs.databricks.com/aws/en/ldp/best-practices/dimensional-modeling",
+  "https://docs.databricks.com/aws/en/cheat-sheet/bi-serving-data-prep",
+  "https://docs.databricks.com/aws/en/transform/data-modeling"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

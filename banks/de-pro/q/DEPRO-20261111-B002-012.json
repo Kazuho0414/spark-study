@@ -1,0 +1,33 @@
+{
+ "stem": "A team stores sensitive credentials in Databricks secret scopes and retrieves them in notebooks using `dbutils.secrets`. Databricks masks literal secret values in notebook output, but users must still carefully control access to secret scopes.\n\nWhich statement identifies an important limitation of Databricks secret redaction?",
+ "options": [
+  "A. Secrets are obfuscated with a reversible SHA-256 hash that can be converted back to plaintext.",
+  "B. Account administrators can view every secret in plaintext from the Databricks account console.",
+  "C. Secrets are stored in an administrator-only Hive metastore table that database administrators can query.",
+  "D. A user authorized to read a secret can deliberately transform it—for example, by printing its characters separately—and potentially reveal its value.",
+  "E. The Secrets API’s list operation returns every secret value in plaintext when called with a sufficiently privileged personal access token."
+ ],
+ "stem_ja": "チームがDatabricksのシークレットスコープへ機密の認証情報を保存し、ノートブックから`dbutils.secrets`で取得しています。Databricksはノートブックの出力に現れるシークレットの元の値をマスクしますが、シークレットスコープへのアクセスは慎重に制御する必要があります。\n\nシークレットのマスキングにある重要な限界を示すものはどれですか。",
+ "options_ja": [
+  "シークレットは可逆なSHA-256ハッシュで難読化され、平文へ戻せる。",
+  "アカウント管理者は、Databricksアカウントコンソールからすべてのシークレットを平文で表示できる。",
+  "シークレットは管理者専用のHiveメタストアテーブルに保存され、データベース管理者がクエリできる。",
+  "シークレットの読み取りを認可されたユーザーは、例えば文字を別々に出力するなど、意図的に値を変形して公開できる可能性がある。",
+  "十分な権限を持つ個人用トークンでSecrets APIのlistを呼ぶと、すべてのシークレットの値が平文で返される。"
+ ],
+ "explanation_ja": "マスキングは、出力に現れた元のシークレット値を隠す仕組みです。値を取得できるユーザーが、意図的に変形して持ち出すことまで防ぐものではありません。したがって、信頼する主体だけにスコープのREAD権限を与えることが基本です。",
+ "distractors_ja": [
+  "SHA-256は可逆な暗号ではなく、このマスキングの説明でもありません。",
+  "コンソールで全シークレットを平文表示する機能がある、という説明は誤りです。",
+  "シークレットを管理者専用の通常のHiveテーブルとして検索する仕組みではありません。",
+  "値の取得権限がある主体による、意図的な漏えいまで防げません。",
+  "listはメタデータを列挙するもので、値すべてを平文で返しません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/security/secrets/",
+ "references": [
+  "https://docs.databricks.com/aws/en/security/secrets/",
+  "https://docs.databricks.com/aws/en/security/secrets/example-secret-workflow"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

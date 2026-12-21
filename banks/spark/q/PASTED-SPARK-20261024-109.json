@@ -1,0 +1,48 @@
+{
+ "stem": "A Spark engineer is diagnosing a Spark application that repeatedly fails with out-of-memory errors during execution. While inspecting the Spark driver logs, the engineer observes multiple messages stating “GC overhead limit exceeded.”\n\nWhich action should the engineer take to address this problem?",
+ "options": [
+  "A.\nImprove the data processing logic by repartitioning the DataFrame.",
+  "B.\nChange the Spark configuration to disable garbage collection.",
+  "C.\nIncrease the amount of memory allocated to the Spark Driver.",
+  "D.\nCache large DataFrames so they remain stored in memory."
+ ],
+ "explanation_ja": "driverでのGC/OOMならdriverメモリとdriverへ集めたデータ量を調べる。executorメモリを増やすだけでは直らない。",
+ "distractors_ja": [
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/tuning.html#garbage-collection-tuning",
+ "source_explanation": "Correct Answer: C\n\nIncrease the amount of memory allocated to the Spark Driver.\n\nWhy this option is correct\n\nThe error “GC overhead limit exceeded” indicates that the JVM is spending too much time performing garbage collection while recovering very little memory. This typically happens when the heap memory is insufficient for the workload, causing constant memory pressure and repeated garbage collection cycles.\n\nIn Spark applications, this error commonly occurs when the driver JVM does not have enough memory to hold the objects it is processing (for example during `collect()`, large aggregations, or driver-side computations).\n\nThe recommended solution is to increase the Spark driver memory, which can be configured using:\n\n```\nspark.driver.memory\n```\n\nExample configuration:\n\n```\n--driver-memory 8g\n```\n\nor\n\n```\nspark.conf.set(\"spark.driver.memory\", \"8g\")\n```\n\nIncreasing driver memory allows the JVM to allocate a larger heap, reducing the frequency and severity of garbage collection cycles.\n\nSpark tuning documentation:\n[https://spark.apache.org/docs/latest/tuning.html#garbage-collection-tuning](https://spark.apache.org/docs/latest/tuning.html#garbage-collection-tuning)\n\nNeed-to-know foundational concept\n\nThe JVM error GC overhead limit exceeded occurs when:\n\n• More than 98% of CPU time is spent in garbage collection\n• Less than 2% of heap memory is recovered\n\nThis indicates that the JVM heap is too small for the workload, leading to excessive GC cycles.\n\nIn Spark environments, this typically happens due to:\n\n• large datasets being collected to the driver\n• large driver-side aggregations\n• insufficient driver memory allocation\n\nWhy the other options are not the best choice\n\nA. Improve the data processing logic by repartitioning the DataFrame.\n\nRepartitioning affects executor-side data distribution, not the driver heap memory. It will not directly resolve driver-side GC overhead issues.\n\nDocumentation:\n[https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.repartition.html](https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.repartition.html)\n\nB. Change the Spark configuration to disable garbage collection.\n\nGarbage collection cannot be disabled in the JVM. GC is essential for memory management in Java-based systems like Spark.\n\nD. Cache large DataFrames so they remain stored in memory.\n\nCaching actually increases memory consumption and could worsen out-of-memory problems if memory is already constrained.\n\nDocumentation:\n[https://spark.apache.org/docs/latest/sql-performance-tuning.html#caching-data](https://spark.apache.org/docs/latest/sql-performance-tuning.html#caching-data)\n\nKey takeaway for the exam\n\nWhen encountering GC overhead limit exceeded in Spark:\n\n• The JVM heap is typically too small for the workload\n• Increasing memory allocation is often the first remediation step\n\nCommon tuning parameters include:\n\n```\nspark.driver.memory\nspark.executor.memory\nspark.memory.fraction\n```\n\nProper memory configuration is a key part of Spark performance tuning and stability.",
+ "source_option_explanations": [
+  "A. Improve the data processing logic by repartitioning the DataFrame.\n\nRepartitioning affects executor-side data distribution, not the driver heap memory. It will not directly resolve driver-side GC overhead issues.",
+  "B. Change the Spark configuration to disable garbage collection.\n\nGarbage collection cannot be disabled in the JVM. GC is essential for memory management in Java-based systems like Spark.",
+  "Correct Answer: C\n\nIncrease the amount of memory allocated to the Spark Driver.\n\nWhy this option is correct\n\nThe error “GC overhead limit exceeded” indicates that the JVM is spending too much time performing garbage collection while recovering very little memory. This typically happens when the heap memory is insufficient for the workload, causing constant memory pressure and repeated garbage collection cycles.\n\nIn Spark applications, this error commonly occurs when the driver JVM does not have enough memory to hold the objects it is processing (for example during `collect()`, large aggregations, or driver-side computations).\n\nThe recommended solution is to increase the Spark driver memory, which can be configured using:\n\n```\nspark.driver.memory\n```\n\nExample configuration:\n\n```\n--driver-memory 8g\n```\n\nor\n\n```\nspark.conf.set(\"spark.driver.memory\", \"8g\")\n```\n\nIncreasing driver memory allows the JVM to allocate a larger heap, reducing the frequency and severity of garbage collection cycles.",
+  "D. Cache large DataFrames so they remain stored in memory.\n\nCaching actually increases memory consumption and could worsen out-of-memory problems if memory is already constrained."
+ ],
+ "references": [
+  "https://spark.apache.org/docs/latest/tuning.html#garbage-collection-tuning",
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.repartition.html",
+  "https://spark.apache.org/docs/latest/sql-performance-tuning.html#caching-data"
+ ],
+ "images": [],
+ "revision": null,
+ "validation": "設問・全選択肢を静的確認。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "Sparkエンジニアは、実行中にメモリ不足エラーで繰り返し失敗するSparkアプリケーションを調査しています。Spark Driverのログを確認すると、「GC overhead limit exceeded」というメッセージが複数見つかりました。\n\nこの問題に対処するため、何をすべきですか？",
+  "options": [
+   "DataFrameを再パーティション分割し、データ処理のロジックを改善する。",
+   "Sparkの設定を変更し、ガベージコレクションを無効にする。",
+   "Spark Driverに割り当てるメモリ量を増やす。",
+   "大きなDataFrameをキャッシュし、メモリ内に保持する。"
+  ],
+  "explanation": "どのプロセスでメモリ不足かを見ます。この設問はドライバーなので、ドライバーメモリの増量が候補です。実務ではcollectなどで集めるデータ量も減らせないか確認します。",
+  "reasons": [
+   "分散側の分割変更だけでドライバーのヒープ不足が解消するとは限りません。",
+   "GCを無効にしてメモリ不足を解消するという対策ではありません。",
+   "不足しているプロセスにメモリを割り当てる対策です。",
+   "キャッシュを増やすだけでは、ドライバーのメモリ不足の解決になりません。"
+  ]
+ }
+}

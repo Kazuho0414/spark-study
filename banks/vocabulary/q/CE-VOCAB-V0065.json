@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nindex",
+ "stem_ja": "「index」の意味として最も適切なものを選んでください。",
+ "options": [
+  "文書・文書化・ドキュメント",
+  "チャンク・文書を分割したまとまり",
+  "索引・インデックス・索引化する",
+  "検索・分析対象の文書集合"
+ ],
+ "options_ja": [
+  "文書・文書化・ドキュメント",
+  "チャンク・文書を分割したまとまり",
+  "索引・インデックス・索引化する",
+  "検索・分析対象の文書集合"
+ ],
+ "explanation_ja": "index ＝ 索引・インデックス・索引化する。\nsemantic/vector検索、keyword/full-text検索、hybrid検索の役割を区別する。",
+ "distractors_ja": [
+  "これは document の意味です。index は「索引・インデックス・索引化する」です。",
+  "これは chunk の意味です。index は「索引・インデックス・索引化する」です。",
+  "正解。index は「索引・インデックス・索引化する」です。",
+  "これは corpus の意味です。index は「索引・インデックス・索引化する」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

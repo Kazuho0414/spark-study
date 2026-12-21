@@ -1,0 +1,32 @@
+{
+ "stem": "A Kafka stream writes events from five topics into one Unity Catalog–governed Delta table:\n\n```\nkey BINARY,\nvalue BINARY,\ntopic STRING,\nkafka_partition INT,\noffset BIGINT,\nkafka_timestamp TIMESTAMP,\ningested_at TIMESTAMP\n```\n\nOnly rows where `topic = 'registration'` contain personally identifiable information (PII). Unauthorized users must not see those rows, and registration records must be removed according to a 14-day retention policy. All other topic records must be retained indefinitely.\n\nWhich solution meets both requirements?",
+ "options": [
+  "A. Delete all table data every two weeks and use Delta time travel to preserve the non-PII records.",
+  "B. Create a physical partition using a field inside the registration payload and apply storage-directory ACLs to that partition.",
+  "C. Use `topic` as the policy discriminator: enforce Unity Catalog row-level security for registration rows and conditionally delete registration records older than 14 days, followed by retention-aware purge and `VACUUM` processing.",
+  "D. Place records in separate storage containers based on the Kafka partition number and apply container permissions."
+ ],
+ "stem_ja": "Kafkaストリームが5つのトピックのイベントを、Unity Catalogで管理された1つのDeltaテーブルへ書き込みます。\n\n```\nkey BINARY,\nvalue BINARY,\ntopic STRING,\nkafka_partition INT,\noffset BIGINT,\nkafka_timestamp TIMESTAMP,\ningested_at TIMESTAMP\n```\n\ntopic = 'registration' の行だけに個人を特定できる情報（PII）が含まれます。権限のないユーザーにその行を見せず、登録レコードは14日間の保持ポリシーに従って削除する必要があります。他のトピックのレコードはすべて無期限に保持します。\n\n両方の要件を満たす方法はどれですか。",
+ "options_ja": [
+  "2週間ごとにテーブルの全データを削除し、PII以外のレコードはDeltaタイムトラベルで保持する。",
+  "登録ペイロード内のフィールドで物理パーティションを作成し、そのストレージディレクトリーにACLを設定する。",
+  "topicをポリシーの判別に使う。登録行にはUnity Catalogの行レベルセキュリティを適用し、14日より古い登録レコードだけを削除した後、保持期間を考慮したパージとVACUUMを行う。",
+  "Kafkaのパーティション番号に応じてレコードを別々のストレージコンテナーへ配置し、コンテナーの権限を設定する。"
+ ],
+ "explanation_ja": "PIIかどうかを直接判定できるのはtopicです。この列に基づく行レベルのアクセス制御と、registrationだけを対象にした14日経過後の削除を組み合わせます。アクセス制限と保持期限は別々の制御なので、両方必要です。論理削除の後には、保持期間と物理消去の処理も考慮します。他トピックまで削除する案は無期限保持を満たしません。",
+ "distractors_ja": [
+  "他のトピックまで削除してしまいます。タイムトラベルを無期限保持の代替にする設計も不適切です。",
+  "物理パーティションは行レベルの認可境界ではありません。行ごとの期限切れ削除も実現しません。",
+  "機微性を表すtopicに基づき、閲覧制御と対象限定の保持・削除処理を実現します。",
+  "Kafkaのパーティション番号はPIIの有無を表しません。トピック別の保持要件にも対応しません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/data-governance/unity-catalog/filters-and-masks/",
+ "references": [
+  "https://docs.databricks.com/aws/en/data-governance/unity-catalog/filters-and-masks/",
+  "https://docs.databricks.com/aws/en/ldp/gdpr",
+  "https://docs.databricks.com/aws/en/delta/vacuum",
+  "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-partition"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

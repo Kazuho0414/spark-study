@@ -1,0 +1,30 @@
+{
+ "stem": "In the `transactions` table, `products` is an array. An analyst wants `first_product` to contain the first product in each transaction. Which expression completes the query?\n\n```sql\nSELECT\n    transaction_id,\n    _____ AS first_product\nFROM transactions;\n```",
+ "options": [
+  "`products.1`",
+  "`products.0`",
+  "`products[0]`",
+  "`products[1]`"
+ ],
+ "source_explanation": "Correct Answer\n\nC. `products[0]`\n\nExam Reasoning Explanation\n\nThe column is an array, so the query needs the bracket operator and a position. Databricks SQL bracket indexing starts at 0, making position `0` the first element.\n\nKey Exam Clues\n\n- “`products` is an array” — technical signal: Use array-element access rather than dot notation for a field.\n\n- “First product” — position requirement: Choose the first bracket index, `0`.\n\nWhy This Is Correct\n\n`products[0]` retrieves the first element of the `products` array for each row. It fills the placeholder without changing the query’s other columns or structure.\n\nWhy the Other Options Are Not the Best Fit\n\n- Option A — Incorrect: `products.1` uses dot notation, which is for named struct fields or map keys, not positional array access.\n\n- Option B — Incorrect: `products.0` has the right number for the first position but still uses the wrong operator.\n\n- Option D — Incorrect: `products[1]` is valid array syntax, but it retrieves the second element.\n\nExam Trap\n\nDo not transfer the indexing rule from `element_at(products, 1)` to bracket syntax. The `element_at` function uses position 1 for the first element; the bracket operator uses 0.\n\nFoundation Concept\n\nArray indexing depends on the operator or function used. For Databricks SQL brackets, the first, second, and third elements are at `[0]`, `[1]`, and `[2]`.\n\nReal-World Connection\n\nIf transaction records contain product arrays, `products[0]` can populate a first-product reporting column. An empty array needs separate handling: bracket access outside an array’s bounds raises an error under the documented default behavior.\n\nMemory Hook\n\nBrackets: first is `[0]`; `element_at`: first is `1`.\n\n30-Second Exam Takeaway\n\nFor the first item in a Databricks SQL array using square brackets, choose `[0]`. A dot does not select an array position.\n\nOfficial References\n\n- [Databricks — [ ] bracket sign operator](https://docs.databricks.com/aws/en/sql/language-manual/functions/bracketsign):\n\nSupports: Bracket syntax, zero-based array positions, and out-of-bounds behavior.\n\n- [Databricks — . dot sign operator](https://docs.databricks.com/aws/en/sql/language-manual/functions/dotsign):\n\nSupports: Why dot notation does not perform positional array access.\n\n- [Databricks — element_at function](https://docs.databricks.com/aws/en/sql/language-manual/functions/element_at):\n\nSupports: The distinct one-based indexing rule discussed in the exam trap.\n\n- [Databricks — Data Analyst Associate Exam Guide](https://www.databricks.com/sites/default/files/2025-10/databricks-certified-data-analyst-associate-oct-2025.pdf):\n\nSupports: Assignment to the Databricks SQL querying domain.",
+ "source_option_explanations": [
+  "Option A — Incorrect: `products.1` uses dot notation, which is for named struct fields or map keys, not positional array access.",
+  "Option B — Incorrect: `products.0` has the right number for the first position but still uses the wrong operator.",
+  "Correct Answer\n\nC. `products[0]`\n\nExam Reasoning Explanation\n\nThe column is an array, so the query needs the bracket operator and a position. Databricks SQL bracket indexing starts at 0, making position `0` the first element.\n\nKey Exam Clues\n\n- “`products` is an array” — technical signal: Use array-element access rather than dot notation for a field.\n\n- “First product” — position requirement: Choose the first bracket index, `0`.\n\nWhy This Is Correct\n\n`products[0]` retrieves the first element of the `products` array for each row. It fills the placeholder without changing the query’s other columns or structure.",
+  "Option D — Incorrect: `products[1]` is valid array syntax, but it retrieves the second element."
+ ],
+ "references": [
+  "https://docs.databricks.com/aws/en/sql/language-manual/functions/bracketsign",
+  "https://docs.databricks.com/aws/en/sql/language-manual/functions/dotsign",
+  "https://docs.databricks.com/aws/en/sql/language-manual/functions/element_at"
+ ],
+ "source_url": "https://www.udemy.com/course/databricks-certified-data-analyst-associate-practice-tests-z/",
+ "explanation_ja": "回答後の英語原文解説を参照してください。",
+ "distractors_ja": [
+  "原文解説を参照してください。",
+  "原文解説を参照してください。",
+  "原文解説を参照してください。",
+  "原文解説を参照してください。"
+ ],
+ "validation": "添付の英語原文と正答キーを保持。日本語の全文訳は未収録。原資料に由来する旧UI・用語を含みます。"
+}

@@ -1,0 +1,32 @@
+{
+ "stem": "A data engineer is migrating an existing production Databricks job to Declarative Automation Bundles, formerly called Databricks Asset Bundles.\n\nThe migration must:\n\n- \nGenerate the job’s bundle YAML configuration.\n\n- \nDownload the notebooks or other supported files referenced by the job.\n\n- \nEnsure subsequent bundle deployments modify the existing production job rather than create a duplicate.\n\nWhich procedure meets these requirements?",
+ "options": [
+  "A. Generate the configuration with `databricks bundle generate job --existing-job-id`, then deploy it directly; the deployment automatically identifies and updates the existing job.",
+  "B. Export the job as JSON, manually convert it to YAML, and deploy the bundle without establishing a resource binding.",
+  "C. Manually reproduce the job in the bundle’s YAML files and deploy it; matching the existing job’s name and configuration automatically causes an in-place update.",
+  "D. Generate the job configuration with `databricks bundle generate job --existing-job-id`, bind the generated bundle resource to the existing workspace job using `databricks bundle deployment bind`, and then deploy the bundle."
+ ],
+ "stem_ja": "データエンジニアは既存の本番Databricksジョブを、旧称Databricks Asset BundlesであるDeclarative Automation Bundlesへ移行しています。\n\n必要なのは、ジョブのバンドルYAMLを生成し、参照するノートブックなど対応ファイルをダウンロードし、以後のデプロイで複製を作らず既存本番ジョブを変更することです。\n\n要件を満たす手順はどれですか。",
+ "options_ja": [
+  "databricks bundle generate job --existing-job-idで設定を生成して直接デプロイする。既存ジョブは自動識別され更新される。",
+  "JSONでジョブをエクスポートし、手動でYAMLへ変換して、リソースの関連付けなしにデプロイする。",
+  "YAMLにジョブを手動再現しデプロイする。名前と設定が一致すれば既存ジョブが自動更新される。",
+  "databricks bundle generate job --existing-job-idで設定を生成し、databricks bundle deployment bindで生成リソースと既存ジョブを関連付けてからデプロイする。"
+ ],
+ "explanation_ja": "generateは設定・対応ファイルの取得、bindはバンドル内のリソースキーと既存ジョブIDの関連付けを担います。設定を生成しただけでは、後続deployが既存ジョブを管理するとは限りません。名前が同じでも同一リソースとは判定されないため、「生成→関連付け→デプロイ」の順で覚えます。",
+ "distractors_ja": [
+  "設定生成だけでは既存ジョブとの管理上の関連付けが確立されず、複製が作られ得ます。",
+  "YAMLを作っても既存ジョブIDへのbindがないため、既存ジョブを更新する保証がありません。",
+  "同名・同設定であることだけでは、バンドルのデプロイ状態と既存ジョブは結び付きません。",
+  "設定を取り出した後に既存ジョブへbindするため、以後のdeployでそのリソースを管理できます。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/dev-tools/bundles/migrate-resources",
+ "references": [
+  "https://docs.databricks.com/aws/en/dev-tools/bundles/migrate-resources",
+  "https://docs.databricks.com/aws/en/dev-tools/cli/bundle-commands",
+  "https://docs.databricks.com/aws/en/dev-tools/bundles/",
+  "https://docs.databricks.com/aws/en/dev-tools/bundles/work-tasks"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

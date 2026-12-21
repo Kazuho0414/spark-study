@@ -1,0 +1,31 @@
+{
+ "stem": "A data engineer is defining resources in `resources/app.yml` for a Databricks Declarative Automation Bundle. The deployment must create:\n\n- \nA Databricks App with the bundle resource key `databricks_app_deployed`\n\n- \nA Unity Catalog volume with the resource key `volume_deployed`\n\nThe volume must grant `READ_VOLUME` and `WRITE_VOLUME` to the dedicated service principal automatically created for the Databricks App.\n\nWhich YAML configuration uses the correct resource hierarchy, substitution reference, and Unity Catalog privileges?",
+ "options": [
+  "A.\n\n```\nresources:\n  apps:\n    databricks_app_deployed:\n      name: name-databricks-app\n      description: Databricks App\n      source_code_path: ../src/databricks_app_code\n \n  volumes:\n    volume_deployed:\n      name: name_volume\n      catalog_name: name_catalog\n      schema_name: name_schema\n      grants:\n        - principal: '${resources.apps.databricks_app_deployed.service_principal_client_id}'\n          privileges:\n            - READ_VOLUME\n            - WRITE_VOLUME\n```",
+  "B.\n\n```\nresources:\n  apps:\n    databricks_app_deployed:\n      name: name-databricks-app\n      description: Databricks App\n      source_code_path: ../src/databricks_app_code\n \n  volumes:\n    volume_deployed:\n      name: name_volume\n      catalog_name: name_catalog\n      schema_name: name_catalog\n      grants:\n        - principal: '${resources.apps.name_databricks_app.service_principal_client_id}'\n          privileges:\n            - READ_VOLUME\n            - WRITE_VOLUME\n```",
+  "C.\n\n```\nresources:\n  apps:\n    databricks_app_deployed:\n      name: name-databricks-app\n      description: Databricks App\n      source_code_path: ../src/databricks_app_code\n \n  volumes:\n    volume_deployed:\n      name: name_volume\n      catalog_name: name_catalog\n      schema_name: name_schema\n      grants:\n        - principal: '${resources.apps.name_databricks_app_deployed.id}'\n          privileges:\n            - READ\n            - WRITE\n```",
+  "D.\n\n```\nresources:\n  apps:\n    databricks_app_deployed:\n      name: name-databricks-app\n      description: Databricks App\n      source_code_path: ../src/databricks_app_code\n \n  volumes:\n    volume_deployed:\n      name: name_volume\n      catalog_name: name_catalog\n      schema_name: name_schema\n      grants:\n        - principal: '${resources.app.name-name-databricks-app.id}'\n          privileges:\n            - READ_VOLUME\n            - WRITE_VOLUME\n```"
+ ],
+ "stem_ja": "データエンジニアは、Declarative Automation Bundleのresources/app.ymlでリソースを定義しています。デプロイで、リソースキーdatabricks_app_deployedのDatabricks Appと、volume_deployedのUnity Catalogボリュームを作成します。\n\nボリュームには、そのアプリ用に自動作成される専用サービスプリンシパルへREAD_VOLUMEとWRITE_VOLUMEを付与する必要があります。\n\nリソース階層、置換参照、Unity Catalog権限が正しいYAMLはどれですか。",
+ "options_ja": [
+  "```\nresources:\n  apps:\n    databricks_app_deployed:\n      name: name-databricks-app\n      description: Databricks App\n      source_code_path: ../src/databricks_app_code\n \n  volumes:\n    volume_deployed:\n      name: name_volume\n      catalog_name: name_catalog\n      schema_name: name_schema\n      grants:\n        - principal: '${resources.apps.databricks_app_deployed.service_principal_client_id}'\n          privileges:\n            - READ_VOLUME\n            - WRITE_VOLUME\n```",
+  "```\nresources:\n  apps:\n    databricks_app_deployed:\n      name: name-databricks-app\n      description: Databricks App\n      source_code_path: ../src/databricks_app_code\n \n  volumes:\n    volume_deployed:\n      name: name_volume\n      catalog_name: name_catalog\n      schema_name: name_catalog\n      grants:\n        - principal: '${resources.apps.name_databricks_app.service_principal_client_id}'\n          privileges:\n            - READ_VOLUME\n            - WRITE_VOLUME\n```",
+  "```\nresources:\n  apps:\n    databricks_app_deployed:\n      name: name-databricks-app\n      description: Databricks App\n      source_code_path: ../src/databricks_app_code\n \n  volumes:\n    volume_deployed:\n      name: name_volume\n      catalog_name: name_catalog\n      schema_name: name_schema\n      grants:\n        - principal: '${resources.apps.name_databricks_app_deployed.id}'\n          privileges:\n            - READ\n            - WRITE\n```",
+  "```\nresources:\n  apps:\n    databricks_app_deployed:\n      name: name-databricks-app\n      description: Databricks App\n      source_code_path: ../src/databricks_app_code\n \n  volumes:\n    volume_deployed:\n      name: name_volume\n      catalog_name: name_catalog\n      schema_name: name_schema\n      grants:\n        - principal: '${resources.app.name-name-databricks-app.id}'\n          privileges:\n            - READ_VOLUME\n            - WRITE_VOLUME\n```"
+ ],
+ "explanation_ja": "置換参照は実際のリソースキーを使い、resources.apps.databricks_app_deployed.service_principal_client_idからアプリの専用IDを取得します。アプリ自体のIDとサービスプリンシパルのIDを混同しないでください。ボリューム用の権限名はREAD_VOLUME・WRITE_VOLUMEです。",
+ "distractors_ja": [
+  "appsのリソースキーとservice_principal_client_id、volumesのgrants、権限名が正しく対応します。",
+  "アプリ参照のキーが定義と一致せず、schema_nameにもカタログ名を指定しています。",
+  "参照キー・ID属性が不適切で、権限もボリューム用のREAD_VOLUME・WRITE_VOLUMEではありません。",
+  "resources.appという階層と参照キーが定義に一致せず、専用サービスプリンシパルを参照できません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/dev-tools/bundles/apps-tutorial",
+ "references": [
+  "https://docs.databricks.com/aws/en/dev-tools/bundles/apps-tutorial",
+  "https://docs.databricks.com/aws/en/dev-tools/bundles/resources",
+  "https://docs.databricks.com/aws/en/volumes/privileges"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

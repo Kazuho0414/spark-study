@@ -1,0 +1,46 @@
+{
+ "stem": "A query joins two streaming inputs, each with an event-time watermark. At a particular point, the independently computed input watermarks are 12:20 for one input and 12:05 for the other. The query uses Spark's default multiple-watermark policy. The team considers changing the policy to max for a newly deployed query. Which description correctly compares the two policies?",
+ "options": [
+  "The default global watermark is 12:20; max changes it to 12:05 and protects slower input.",
+  "The default global watermark is 12:05; max can advance it to 12:20 but risks discarding data from the slower input.",
+  "Both policies always use 12:20 because only the fastest input affects the global watermark.",
+  "Both policies keep separate watermarks indefinitely and never derive a global watermark."
+ ],
+ "stem_ja": "A query joins two streaming inputs, each with an event-time watermark. At a particular point, the independently computed input watermarks are 12:20 for one input and 12:05 for the other. The query uses Spark's default multiple-watermark policy. The team considers changing the policy to max for a newly deployed query. Which description correctly compares the two policies?",
+ "options_ja": [
+  "The default global watermark is 12:20; max changes it to 12:05 and protects slower input.",
+  "The default global watermark is 12:05; max can advance it to 12:20 but risks discarding data from the slower input.",
+  "Both policies always use 12:20 because only the fastest input affects the global watermark.",
+  "Both policies keep separate watermarks indefinitely and never derive a global watermark."
+ ],
+ "explanation_ja": "複数watermarkの既定policyはminで、遅い入力を基準にglobal watermarkを進める。maxは速い入力の進捗を採用できる一方、遅い側のデータをより積極的にlateとして捨てる可能性がある。稼働済checkpointの途中変更とは区別し、新規queryの比較にした。",
+ "distractors_ja": [
+  "既定minとmaxの方向が逆。",
+  "正答。minは12:05、maxでは12:20に進み得て遅い入力に影響する。",
+  "既定minは遅い入力のwatermarkを使う。",
+  "複数入力からglobal watermarkを選ぶpolicyが存在する。"
+ ],
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/structured-streaming-programming-guide.html#policy-for-handling-multiple-watermarks"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/structured-streaming-programming-guide.html#policy-for-handling-multiple-watermarks",
+ "validation": "公式文書と選択肢の整合性を確認。実行未検証。",
+ "revision": null,
+ "images": [],
+ "feedback_ja": {
+  "stem": "クエリは、それぞれイベント時刻のウォーターマークを持つ2つのストリーミング入力を結合します。ある時点で、入力ごとに計算されたウォーターマークは、一方が12:20、もう一方が12:05です。クエリはSparkの複数ウォーターマークに対するデフォルトのポリシーを使用しています。チームは、新しくデプロイするクエリでポリシーをmaxに変えることを検討しています。2つのポリシーの比較として正しい説明はどれですか？",
+  "options": [
+   "デフォルトの全体ウォーターマークは12:20であり、maxにすると12:05となって、遅い入力が保護される。",
+   "デフォルトの全体ウォーターマークは12:05であり、maxにすると12:20まで進められるが、遅い入力のデータを破棄するリスクがある。",
+   "最も速い入力だけが全体ウォーターマークに影響するため、どちらのポリシーでも常に12:20になる。",
+   "どちらのポリシーも個別のウォーターマークを永久に維持し、全体ウォーターマークを求めることはない。"
+  ],
+  "explanation": "既定はminなので、遅い入力の12:05が全体のwatermarkです。maxなら12:20へ進められますが、遅い入力のデータを遅延扱いで捨てるリスクが高まります。",
+  "reasons": [
+   "既定minとmaxの方向が逆。",
+   "minは12:05、maxでは12:20に進み得て遅い入力に影響する。",
+   "既定minは遅い入力のwatermarkを使う。",
+   "複数入力からglobal watermarkを選ぶpolicyが存在する。"
+  ]
+ }
+}

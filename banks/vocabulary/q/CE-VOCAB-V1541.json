@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nsingle-step",
+ "stem_ja": "「single-step」の意味として最も適切なものを選んでください。",
+ "options": [
+  "1つの手順だけの",
+  "単一の・1つだけの",
+  "情報源に固有の",
+  "定義が明確な"
+ ],
+ "options_ja": [
+  "1つの手順だけの",
+  "単一の・1つだけの",
+  "情報源に固有の",
+  "定義が明確な"
+ ],
+ "explanation_ja": "single-step ＝ 1つの手順だけの。\n対象が全部・片方・1つだけか、条件を満たす範囲を確認する。",
+ "distractors_ja": [
+  "正解。single-step は「1つの手順だけの」です。",
+  "これは single の意味です。single-step は「1つの手順だけの」です。",
+  "これは source-specific の意味です。single-step は「1つの手順だけの」です。",
+  "これは well-defined の意味です。single-step は「1つの手順だけの」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

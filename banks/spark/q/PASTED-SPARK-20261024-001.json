@@ -1,0 +1,46 @@
+{
+ "stem": "A developer is building a Spark application that executes several DataFrame transformations and actions. The developer wants to ensure optimal performance by managing the SparkSession efficiently during the execution of the application.\n\nWhat is the best way to manage the SparkSession within the Spark application?",
+ "options": [
+  "A. Stop the SparkSession and start a new one after each action is performed.",
+  "B. Do not use SparkSession and instead depend only on SparkContext.",
+  "C. Instantiate a new SparkSession before every transformation.",
+  "D. Create one SparkSession and reuse it throughout the entire application."
+ ],
+ "explanation_ja": "SparkSessionは通常アプリ内で再利用する。getOrCreateは毎回別セッションを作る命令ではない。",
+ "distractors_ja": [
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/sql-getting-started.html",
+ "source_explanation": "Correct Answer: D. Create one SparkSession and reuse it throughout the entire application.\n\nExplanation:\n\nIn Apache Spark applications, the SparkSession is the unified entry point used to interact with Spark functionality such as DataFrames, SQL, and structured data processing. It internally manages and wraps the SparkContext, SQLContext, and HiveContext, making it the central interface for all Spark operations.\n\nFrom a performance and resource-management perspective, a Spark application should typically create a single SparkSession instance and reuse it across all transformations and actions. Creating multiple sessions unnecessarily can introduce overhead and may lead to inefficient resource utilization.\n\nKey foundational concept:\n\nSpark follows a lazy evaluation model for transformations. Transformations build a logical execution plan that is only executed when an action is triggered. Because of this design, repeatedly creating or stopping SparkSession instances during transformations or actions would interrupt execution planning and create unnecessary overhead.\n\nTypical Spark application structure:\n\n- \nInitialize SparkSession once at the start of the application.\n\n- \nPerform all DataFrame transformations and actions using this session.\n\n- \nStop the session once the application finishes.\n\nThis pattern ensures efficient resource use, consistent configuration, and optimal performance.\n\nOfficial documentation:\n[https://spark.apache.org/docs/latest/sql-getting-started.html](https://spark.apache.org/docs/latest/sql-getting-started.html)\n\nWhy the other options are not the best choice:\n\nA. Stop the SparkSession and start a new one after each action is performed.\nThis approach is inefficient because creating and stopping a SparkSession is an expensive operation. Restarting the session repeatedly would introduce unnecessary overhead and significantly degrade performance. Spark applications are designed to maintain a single active session during execution.\n\nB. Do not use SparkSession and instead depend only on SparkContext.\nSparkSession is the recommended entry point for Spark 2.x and later. It integrates Spark SQL, DataFrames, and structured APIs. Using only SparkContext is outdated for modern Spark applications, especially when working with DataFrames.\n\nC. Instantiate a new SparkSession before every transformation.\nTransformations in Spark are lightweight logical operations that contribute to the execution plan. Creating a new SparkSession for each transformation would be extremely inefficient and could disrupt the logical plan construction and execution optimization performed by Spark’s Catalyst optimizer.\n\nNeed-to-know foundational concept:\n\nSparkSession replaced older context objects (SQLContext, HiveContext) starting with Spark 2.0 and is designed to be the single shared entry point for the lifetime of a Spark application. Reusing the same session ensures consistent configuration, efficient resource management, and proper coordination with the underlying SparkContext.",
+ "source_option_explanations": [
+  "A. Stop the SparkSession and start a new one after each action is performed.\nThis approach is inefficient because creating and stopping a SparkSession is an expensive operation. Restarting the session repeatedly would introduce unnecessary overhead and significantly degrade performance. Spark applications are designed to maintain a single active session during execution.",
+  "B. Do not use SparkSession and instead depend only on SparkContext.\nSparkSession is the recommended entry point for Spark 2.x and later. It integrates Spark SQL, DataFrames, and structured APIs. Using only SparkContext is outdated for modern Spark applications, especially when working with DataFrames.",
+  "C. Instantiate a new SparkSession before every transformation.\nTransformations in Spark are lightweight logical operations that contribute to the execution plan. Creating a new SparkSession for each transformation would be extremely inefficient and could disrupt the logical plan construction and execution optimization performed by Spark’s Catalyst optimizer.",
+  "Correct Answer: D. Create one SparkSession and reuse it throughout the entire application.\n\nExplanation:\n\nIn Apache Spark applications, the SparkSession is the unified entry point used to interact with Spark functionality such as DataFrames, SQL, and structured data processing. It internally manages and wraps the SparkContext, SQLContext, and HiveContext, making it the central interface for all Spark operations.\n\nFrom a performance and resource-management perspective, a Spark application should typically create a single SparkSession instance and reuse it across all transformations and actions. Creating multiple sessions unnecessarily can introduce overhead and may lead to inefficient resource utilization."
+ ],
+ "references": [
+  "https://spark.apache.org/docs/latest/sql-getting-started.html"
+ ],
+ "images": [],
+ "revision": null,
+ "validation": "設問・全選択肢を静的確認。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "開発者が、複数のDataFrame変換とアクションを実行するSparkアプリケーションを作成しています。アプリケーションの実行中にSparkSessionを効率よく管理し、最適なパフォーマンスを確保したいと考えています。\n\nこのSparkアプリケーション内でSparkSessionを管理する最適な方法はどれですか。",
+  "options": [
+   "各アクションを実行するたびにSparkSessionを停止し、新しいSparkSessionを開始する。",
+   "SparkSessionを使用せず、SparkContextだけに依存する。",
+   "変換を実行する前に、毎回新しいSparkSessionを生成する。",
+   "SparkSessionを1つ作成し、アプリケーション全体を通して再利用する。"
+  ],
+  "explanation": "セッションは処理の入口です。通常はアプリ内で再利用し、変換やアクションのたびに作り直しません。試験では「再利用」と「処理のたびに再作成」を区別します。",
+  "reasons": [
+   "再作成の手間が増え、処理途中の管理も複雑になります。",
+   "DataFrameやSQLの共通の入口はSparkSessionです。",
+   "変換の定義ごとにセッションを分ける必要はありません。",
+   "アプリ内の一連の処理で同じ入口を再利用する方法です。"
+  ]
+ }
+}

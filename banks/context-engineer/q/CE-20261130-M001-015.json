@@ -1,0 +1,31 @@
+{
+ "stem": "An asset manager's advisor copilot stores meeting notes as memories in a Lakebase table with the columns client_id, meeting_date and note_text. The notes are also synced to a Delta table that backs a Databricks AI Search index, with client_id and meeting_date as indexed columns.\n\nAn advisor asks: \"What worries has client C-2291 raised about retirement income since January?\" The notes say things like \"anxious the pension will not cover care costs\" and \"concerned about drawing down too fast\", and rarely use the words \"retirement income\".\n\nThe client has about 300 notes this year, and the agent's context budget allows roughly ten.\n\nWhich retrieval should the agent use?",
+ "options": [
+  "An AI Search similarity query on the note text, with filters on client_id and on meeting_date from January onward.",
+  "A SQL query on the Lakebase table with client_id and date predicates plus an ILIKE match on \"retirement income\".",
+  "An AI Search similarity query on the note text alone, letting the model discard notes from other clients or dates.",
+  "A SQL query on the Lakebase table that returns every note for the client this year, passed into the agent's context."
+ ],
+ "source_explanation": "The question has two parts that need different tools: a meaning-based part (worries about retirement income, phrased in many ways) and an exact part (one client, since January).\n\nAI Search handles the first by comparing embeddings, so notes match even when they share no words with the question, and its filters on indexed columns handle the second before results come back.\n\nA keyword SQL match misses paraphrases, and pulling every note blows the context budget.\n\nIn practice: use similarity search for what the user means and metadata filters for who and when, in the same query.\n\nResources:\n• [Databricks Docs — Query an AI Search index](https://docs.databricks.com/aws/en/vector-search/query-vector-search)\n• [Databricks Docs — Databricks AI Search](https://docs.databricks.com/aws/en/vector-search/vector-search)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://docs.databricks.com/aws/en/vector-search/query-vector-search",
+  "https://docs.databricks.com/aws/en/vector-search/vector-search"
+ ],
+ "stem_ja": "ある資産運用会社のアドバイザー支援エージェントは、client_id、meeting_date、note_text列を持つLakebaseテーブルへ面談メモをメモリとして保存する。そのメモはDatabricks AI Searchインデックスの元となるDeltaテーブルにも同期され、client_idとmeeting_dateが索引列になっている。\n\nアドバイザーは「顧客C-2291が1月以降、老後収入についてどんな不安を述べたか？」と質問する。メモには「年金で介護費用を賄えるか不安」「取り崩すペースが速すぎることが心配」といった言い回しがあり、「老後収入」という語を使うことはほとんどない。\n\nこの顧客には今年約300件のメモがあり、エージェントのコンテキスト予算は約十件である。\n\nどの検索を使うべきか？",
+ "options_ja": [
+  "メモ本文のAI Search類似検索を、client_idと、1月以降のmeeting_dateによるフィルター付きで実行する。",
+  "Lakebaseにclient_id・日付条件と「retirement income」のILIKE照合を含むSQLクエリを実行する。",
+  "メモ本文だけのAI Search類似検索を行い、別の顧客や期間のメモはモデルに捨てさせる。",
+  "Lakebaseからその顧客の今年の全メモを返すSQLを実行し、すべてエージェントのコンテキストへ渡す。"
+ ],
+ "explanation_ja": "「何への不安か」は言い換えを捉える意味検索、「誰の・いつから」は正確なメタデータフィルターで扱う。両者を同じAI Searchクエリに組み合わせれば、顧客と期間を限定した上で関連メモを選べる。300件全体を渡す必要はなく、特定語のILIKEでは年金や取り崩しといった言い換えを見落としやすい。",
+ "distractors_ja": [
+  "正解。意味の一致と、顧客・日付の厳密な条件を同時に扱える。",
+  "質問と同じ語がほぼ現れないため、文字列一致で関連する不安を取りこぼす。",
+  "不要な顧客や期間が上位に入り、重要な対象メモが押し出される可能性がある。",
+  "約300件は約十件の予算を超え、必要な関連メモを選べていない。"
+ ],
+ "validation": "提供されたMock Exam 1 問15。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

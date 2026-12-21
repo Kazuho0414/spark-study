@@ -1,0 +1,38 @@
+{
+ "stem": "A reporting team requires its dashboard data to be refreshed at least once every hour. The batch ETL pipeline takes approximately 10 minutes to complete. Data can arrive continuously, but the reporting SLA requires a predictable hourly refresh.\n\nUnder normal operating conditions, which configuration meets the SLA at the lowest compute cost?",
+ "options": [
+  "A. Manually trigger the pipeline whenever a dashboard user requests a refresh.",
+  "B. Schedule a Lakeflow Job every hour using ephemeral jobs compute that terminates after the run.",
+  "C. Keep a Structured Streaming job running continuously with a 60-minute processing-time trigger.",
+  "D. Schedule the pipeline hourly on a dedicated, continuously running all-purpose compute resource.",
+  "E. Trigger a separate job run whenever any new file arrives in the source location."
+ ],
+ "stem_ja": "レポートチームは、ダッシュボードのデータを少なくとも1時間ごとに更新する必要があります。バッチETLパイプラインの完了には約10分かかります。データは継続的に到着しますが、レポートのSLAでは予測可能な毎時の更新を求めています。\n\n通常の稼働条件で、最小のコンピュート費用でSLAを満たす構成はどれですか。",
+ "options_ja": [
+  "ダッシュボードのユーザーが更新を要求するたびに、手動でパイプラインを起動する。",
+  "実行後に終了する一時的なジョブコンピュートを使い、Lakeflow Jobを1時間ごとにスケジュールする。",
+  "構造化ストリーミングジョブを常時実行し、60分のprocessing-timeトリガーを設定する。",
+  "専用の汎用コンピュートを常時稼働させ、その上でパイプラインを毎時実行する。",
+  "ソースへ新しいファイルが届くたびに、個別のジョブ実行を起動する。"
+ ],
+ "explanation_ja": "毎時10分程度だけ処理すればよいので、実行時だけ起動して終了するジョブコンピュートが適しています。常時起動する構成は待機時間の費用が増え、ファイルごとの起動は必要以上に細かい処理になります。必要な更新周期に合わせて計算時間を限定します。",
+ "distractors_ja": [
+  "ユーザーの操作次第になり、毎時の予測可能な更新を保証できません。",
+  "毎時の自動更新と、処理後の資源解放を両立します。",
+  "60分ごとの処理に対して、コンピュートを待機中も維持します。",
+  "10分の処理以外の時間にも、専用コンピュートの費用がかかります。",
+  "毎時でよい要件に対して、過剰な起動と細かいバッチを作ります。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/jobs/triggers",
+ "references": [
+  "https://docs.databricks.com/aws/en/jobs/triggers",
+  "https://docs.databricks.com/aws/en/compute/choose-compute",
+  "https://docs.databricks.com/aws/en/jobs/scheduled",
+  "https://docs.databricks.com/aws/en/jobs/compute",
+  "https://docs.databricks.com/aws/en/structured-streaming/triggers",
+  "https://docs.databricks.com/aws/en/jobs/file-arrival-triggers",
+  "https://docs.databricks.com/aws/en/structured-streaming/triggers?utm_source=chatgpt.com"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

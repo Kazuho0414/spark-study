@@ -1,0 +1,32 @@
+{
+ "stem": "A developer needs to install a Python package as a notebook-scoped dependency across every node of the cluster currently attached to a Databricks notebook. Which Databricks-recommended method should be used?",
+ "options": [
+  "A. Run `source env/bin/activate` from a notebook setup script.",
+  "B. Install the PyPI package through the cluster Libraries interface.",
+  "C. Execute `%pip install <package>` in a notebook cell.",
+  "D. Execute `%sh pip install <package>` in a notebook cell."
+ ],
+ "stem_ja": "開発者は、Databricksノートブックに現在接続されているクラスターの全ノードに、ノートブックスコープの依存関係としてPythonパッケージをインストールする必要があります。Databricksが推奨する方法はどれですか。",
+ "options_ja": [
+  "ノートブックのセットアップスクリプトから `source env/bin/activate` を実行する。",
+  "クラスターのLibraries画面からPyPIパッケージをインストールする。",
+  "ノートブックのセルで `%pip install <package>` を実行する。",
+  "ノートブックのセルで `%sh pip install <package>` を実行する。"
+ ],
+ "explanation_ja": "要件は「全ノードに必要」かつ「そのノートブックだけの依存関係」です。推奨される%pipは、このノートブックスコープの環境を管理します。クラスター全体に共有するLibrariesとは適用範囲が違います。インストール後にPythonプロセスの再起動が必要になる場合もあります。「ノートブック専用のPython依存関係は%pip」と覚えます。",
+ "distractors_ja": [
+  "シェル内の仮想環境を有効化しても、ドライバーとワーカーにまたがるノートブック環境は管理できません。",
+  "これはコンピュートスコープのインストールです。同じクラスターを使う他のノートブックにも共有されます。",
+  "ノートブックスコープのPythonライブラリをインストールする推奨方法で、接続中クラスターのノードに適用されます。",
+  "一部のRuntimeでは動作しますが、挙動の一貫性を含め、設問の推奨方法に最も合うのは%pipです。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/libraries/notebooks-python-libraries",
+ "references": [
+  "https://docs.databricks.com/aws/en/libraries/notebooks-python-libraries",
+  "https://docs.databricks.com/aws/en/libraries/",
+  "https://docs.databricks.com/aws/en/libraries/cluster-libraries",
+  "https://www.databricks.com/sites/default/files/2026-07/databricks-certified-data-engineer-professional-exam-guide-july-3-2026.pdf"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

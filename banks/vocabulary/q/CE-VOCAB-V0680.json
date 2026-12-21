@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\npropagate",
+ "stem_ja": "「propagate」の意味として最も適切なものを選んでください。",
+ "options": [
+  "伝播する・後続へ引き継ぐ",
+  "後続や別エージェントへ文脈を引き継ぐこと",
+  "セッション内で保持する状態",
+  "取得や生成の後で行う追加処理"
+ ],
+ "options_ja": [
+  "伝播する・後続へ引き継ぐ",
+  "後続や別エージェントへ文脈を引き継ぐこと",
+  "セッション内で保持する状態",
+  "取得や生成の後で行う追加処理"
+ ],
+ "explanation_ja": "propagate ＝ 伝播する・後続へ引き継ぐ。",
+ "distractors_ja": [
+  "正解。propagate は「伝播する・後続へ引き継ぐ」です。",
+  "これは context-propagation の意味です。propagate は「伝播する・後続へ引き継ぐ」です。",
+  "これは session state の意味です。propagate は「伝播する・後続へ引き継ぐ」です。",
+  "これは post-processing の意味です。propagate は「伝播する・後続へ引き継ぐ」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

@@ -1,0 +1,46 @@
+{
+ "stem": "A data engineer runs a batch processing job on a Spark cluster configured with the following resources:\n\n• 10 worker nodes\n• 16 CPU cores per worker node\n• 64 GB RAM per node\n\nThe engineer configures the application to run 4 executors on each node, with each executor using 4 CPU cores.\n\nWhat will be the total number of CPU cores utilized by the application?",
+ "options": [
+  "A.\n160",
+  "B.\n64",
+  "C.\n80",
+  "D.\n40"
+ ],
+ "explanation_ja": "10ノード×4executor×4cores=160cores。割り当てたcore数と常時稼働task数は同義ではない。",
+ "distractors_ja": [
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/cluster-overview.html",
+ "source_explanation": "Correct answer: A\n\nWhy this option is correct\n\nTo determine the total CPU cores utilized by the Spark application, calculate the total number of executors and multiply by the number of cores per executor.\n\nCluster configuration:\n\n• Worker nodes = 10\n• Executors per node = 4\n\nTotal executors:\n\n```\n10 nodes × 4 executors per node = 40 executors\n```\n\nEach executor uses:\n\n```\n4 CPU cores\n```\n\nTotal CPU cores used by the application:\n\n```\n40 executors × 4 cores per executor = 160 cores\n```\n\nThus, the Spark application will utilize 160 CPU cores across the cluster.\n\nThis aligns with the total physical CPU capacity of the cluster:\n\n```\n10 nodes × 16 cores per node = 160 cores\n```\n\nOfficial documentation:\n[https://spark.apache.org/docs/latest/cluster-overview.html](https://spark.apache.org/docs/latest/cluster-overview.html)\n\nSpark’s cluster overview explains that executors run tasks using executor cores, and total compute parallelism is determined by executors × cores per executor.\n\nWhy the other options are not the best choice\n\nOption B — 64\n\nThis number does not correspond to any calculation derived from the cluster or executor configuration. It might incorrectly assume 16 cores × 4 nodes, which does not match the scenario.\n\nOption C — 80\n\nThis would result from an incorrect assumption such as:\n\n```\n10 nodes × 8 cores\n```\n\nor\n\n```\n20 executors × 4 cores\n```\n\nBut the configuration clearly specifies 4 executors per node, leading to 40 executors total, not 20.\n\nOption D — 40\n\nThis corresponds to the number of executors, not the number of CPU cores. Each executor has 4 cores, so the actual CPU utilization must be multiplied by the number of cores per executor.\n\nNeed-to-know foundational concept\n\nIn Spark cluster resource allocation:\n\n```\nTotal CPU cores used by application =\nNumber of executors × Executor cores\n```\n\nWhere:\n\n- \nExecutors are distributed across worker nodes\n\n- \nExecutor cores determine how many tasks an executor can run concurrently\n\nMaximum parallel tasks at a time:\n\n```\nExecutors × Executor cores\n```\n\nIn this scenario:\n\n```\n40 executors × 4 cores = 160 concurrent tasks\n```\n\nUnderstanding this relationship is essential for capacity planning and performance tuning in Spark clusters.",
+ "source_option_explanations": [
+  "Correct answer: A\n\nWhy this option is correct\n\nTo determine the total CPU cores utilized by the Spark application, calculate the total number of executors and multiply by the number of cores per executor.\n\nCluster configuration:\n\n• Worker nodes = 10\n• Executors per node = 4\n\nTotal executors:\n\n```\n10 nodes × 4 executors per node = 40 executors\n```\n\nEach executor uses:\n\n```\n4 CPU cores\n```\n\nTotal CPU cores used by the application:\n\n```\n40 executors × 4 cores per executor = 160 cores\n```\n\nThus, the Spark application will utilize 160 CPU cores across the cluster.\n\nThis aligns with the total physical CPU capacity of the cluster:\n\n```\n10 nodes × 16 cores per node = 160 cores\n```",
+  "Option B — 64\n\nThis number does not correspond to any calculation derived from the cluster or executor configuration. It might incorrectly assume 16 cores × 4 nodes, which does not match the scenario.",
+  "Option C — 80\n\nThis would result from an incorrect assumption such as:\n\n```\n10 nodes × 8 cores\n```\n\nor\n\n```\n20 executors × 4 cores\n```\n\nBut the configuration clearly specifies 4 executors per node, leading to 40 executors total, not 20.",
+  "Option D — 40\n\nThis corresponds to the number of executors, not the number of CPU cores. Each executor has 4 cores, so the actual CPU utilization must be multiplied by the number of cores per executor."
+ ],
+ "references": [
+  "https://spark.apache.org/docs/latest/cluster-overview.html"
+ ],
+ "images": [],
+ "revision": null,
+ "validation": "設問・全選択肢を静的確認。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "データエンジニアは、次のリソースを持つSparkクラスターでバッチ処理ジョブを実行します。\n\n- Workerノード：10台\n- 各WorkerノードのCPUコア：16個\n- 各ノードのRAM：64 GB\n\n各ノードで4個のExecutorを実行し、各Executorが4個のCPUコアを使用するようにアプリケーションを設定します。\n\nこのアプリケーションが使用するCPUコアの総数はいくつですか？",
+  "options": [
+   "160",
+   "64",
+   "80",
+   "40"
+  ],
+  "explanation": "10ノード×各4エグゼキューター×各4コア=160コアです。割り当て可能なコア数と、実際に常時稼働するタスク数は別です。",
+  "reasons": [
+   "10×4×4の計算に一致します。",
+   "RAMの64GBとコア数を取り違えています。",
+   "指定されたエグゼキューター数とコア数の積になっていません。",
+   "これはエグゼキューターの総数で、各4コアをまだ掛けていません。"
+  ]
+ }
+}

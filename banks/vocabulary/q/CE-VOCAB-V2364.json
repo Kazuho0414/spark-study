@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\ninput token",
+ "stem_ja": "「input token」の意味として最も適切なものを選んでください。",
+ "options": [
+  "振り分ける・経路・ルーティング",
+  "意図する・想定された",
+  "やり取りする・対話・相互作用",
+  "モデルへ入力するトークン"
+ ],
+ "options_ja": [
+  "振り分ける・経路・ルーティング",
+  "意図する・想定された",
+  "やり取りする・対話・相互作用",
+  "モデルへ入力するトークン"
+ ],
+ "explanation_ja": "input token ＝ モデルへ入力するトークン。\nwindowは扱える範囲、budgetは割当、tokenは計数単位。語数や全実行量と分ける。",
+ "distractors_ja": [
+  "これは route の意味です。input token は「モデルへ入力するトークン」です。",
+  "これは intended の意味です。input token は「モデルへ入力するトークン」です。",
+  "これは interactions の意味です。input token は「モデルへ入力するトークン」です。",
+  "正解。input token は「モデルへ入力するトークン」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

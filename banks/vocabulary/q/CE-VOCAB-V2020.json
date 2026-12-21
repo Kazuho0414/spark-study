@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nunsupported",
+ "stem_ja": "「unsupported」の意味として最も適切なものを選んでください。",
+ "options": [
+  "根拠に裏付けられていない・対応されていない",
+  "古いものに優先して置き換わる",
+  "中断のない・途切れず続く",
+  "飛ばす・実行しない"
+ ],
+ "options_ja": [
+  "根拠に裏付けられていない・対応されていない",
+  "古いものに優先して置き換わる",
+  "中断のない・途切れず続く",
+  "飛ばす・実行しない"
+ ],
+ "explanation_ja": "unsupported ＝ 根拠に裏付けられていない・対応されていない。",
+ "distractors_ja": [
+  "正解。unsupported は「根拠に裏付けられていない・対応されていない」です。",
+  "これは supersede の意味です。unsupported は「根拠に裏付けられていない・対応されていない」です。",
+  "これは uninterrupted の意味です。unsupported は「根拠に裏付けられていない・対応されていない」です。",
+  "これは skip の意味です。unsupported は「根拠に裏付けられていない・対応されていない」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

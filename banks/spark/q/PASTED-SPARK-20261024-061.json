@@ -1,0 +1,47 @@
+{
+ "stem": "A data scientist is working on a project that involves processing large volumes of structured data, executing SQL-based queries, and applying machine learning algorithms. The data scientist plans to use Apache Spark for this workflow.\n\nWhich combination of Apache Spark modules best supports these requirements?",
+ "options": [
+  "A.\nSpark DataFrames, Structured Streaming, and GraphX",
+  "B.\nSpark SQL, Pandas API on Spark, and Structured Streaming",
+  "C.\nSpark Streaming, GraphX, and Pandas API on Spark",
+  "D.\nSpark DataFrames, Spark SQL, and MLlib"
+ ],
+ "explanation_ja": "DataFrameとSpark SQLでstructured dataを扱い、MLlibで機械学習を扱う。",
+ "distractors_ja": [
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/sql-programming-guide.html",
+ "source_explanation": "Correct Answer: D. Spark DataFrames, Spark SQL, and MLlib\n\nExplanation:\n\nThe scenario requires support for three capabilities:\n\n- \nProcessing large volumes of structured data\n\n- \nExecuting SQL-based queries\n\n- \nApplying machine learning algorithms\n\nApache Spark provides specialized modules for each of these tasks.\n\nSpark DataFrames\n\nDataFrames provide a distributed tabular abstraction for structured data processing. They allow efficient transformations such as filtering, joins, aggregations, and column operations while leveraging Spark’s distributed execution engine.\n\nExample:\n\n```\ndf.groupBy(\"region\").sum(\"sales\")\n```\n\nDataFrames are optimized using Spark’s Catalyst Optimizer and Tungsten execution engine, which improve query performance.\n\nDocumentation:\n[https://spark.apache.org/docs/latest/sql-programming-guide.html](https://spark.apache.org/docs/latest/sql-programming-guide.html)\n\nSpark SQL\n\nSpark SQL allows users to perform SQL-based querying on structured datasets. DataFrames can be registered as temporary views and queried using SQL syntax.\n\nExample:\n\n```\nSELECT region, SUM(sales)\nFROM transactions\nGROUP BY region\n```\n\nSpark SQL integrates with the DataFrame API and enables efficient analytics on large datasets.\n\nDocumentation:\n[https://spark.apache.org/docs/latest/sql-programming-guide.html](https://spark.apache.org/docs/latest/sql-programming-guide.html)\n\nMLlib\n\nMLlib is Spark’s distributed machine learning library. It provides scalable algorithms for tasks such as:\n\n- \nClassification\n\n- \nRegression\n\n- \nClustering\n\n- \nRecommendation systems\n\n- \nFeature engineering\n\nExample:\n\n```\nfrom pyspark.ml.classification import LogisticRegression\n```\n\nMLlib allows machine learning models to be trained on large distributed datasets.\n\nDocumentation:\n[https://spark.apache.org/docs/latest/ml-guide.html](https://spark.apache.org/docs/latest/ml-guide.html)\n\nWhy the other options are not suitable:\n\nA. Spark DataFrames, Structured Streaming, and GraphX\nStructured Streaming is used for real-time data processing, which is not required in the scenario. GraphX is used for graph analytics, not machine learning or SQL analytics.\n\nB. Spark SQL, Pandas API on Spark, and Structured Streaming\nWhile Spark SQL is relevant, Structured Streaming is unnecessary for this requirement, and the Pandas API on Spark is primarily a compatibility layer rather than a core module for ML workflows.\n\nC. Spark Streaming, GraphX, and Pandas API on Spark\nSpark Streaming and GraphX are specialized modules unrelated to the requirements of structured analytics and machine learning.\n\nNeed-to-know foundational concept:\n\nSpark is built around several core modules:\n\n- \nSpark SQL / DataFrames / Datasets → structured data analytics\n\n- \nMLlib → distributed machine learning\n\n- \nStructured Streaming → streaming pipelines\n\n- \nGraphX → graph processing\n\nFor most data science pipelines, the common stack is:\n\nDataFrames → Spark SQL → MLlib.",
+ "source_option_explanations": [
+  "A. Spark DataFrames, Structured Streaming, and GraphX\nStructured Streaming is used for real-time data processing, which is not required in the scenario. GraphX is used for graph analytics, not machine learning or SQL analytics.",
+  "B. Spark SQL, Pandas API on Spark, and Structured Streaming\nWhile Spark SQL is relevant, Structured Streaming is unnecessary for this requirement, and the Pandas API on Spark is primarily a compatibility layer rather than a core module for ML workflows.",
+  "C. Spark Streaming, GraphX, and Pandas API on Spark\nSpark Streaming and GraphX are specialized modules unrelated to the requirements of structured analytics and machine learning.",
+  "Correct Answer: D. Spark DataFrames, Spark SQL, and MLlib\n\nExplanation:\n\nThe scenario requires support for three capabilities:\n\n- \nProcessing large volumes of structured data\n\n- \nExecuting SQL-based queries\n\n- \nApplying machine learning algorithms\n\nApache Spark provides specialized modules for each of these tasks.\n\nSpark DataFrames\n\nDataFrames provide a distributed tabular abstraction for structured data processing. They allow efficient transformations such as filtering, joins, aggregations, and column operations while leveraging Spark’s distributed execution engine."
+ ],
+ "references": [
+  "https://spark.apache.org/docs/latest/sql-programming-guide.html",
+  "https://spark.apache.org/docs/latest/ml-guide.html"
+ ],
+ "images": [],
+ "revision": null,
+ "validation": "設問・全選択肢を静的確認。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "データサイエンティストは、大量の構造化データの処理、SQLベースのクエリの実行、機械学習アルゴリズムの適用を含むプロジェクトに取り組んでいます。このワークフローにApache Sparkを使用する予定です。\n\nこれらの要件を最もよく満たすApache Sparkモジュールの組み合わせはどれですか？",
+  "options": [
+   "Spark DataFrames, Structured Streaming, and GraphX",
+   "Spark SQL, Pandas API on Spark, and Structured Streaming",
+   "Spark Streaming, GraphX, and Pandas API on Spark",
+   "Spark DataFrames, Spark SQL, and MLlib"
+  ],
+  "explanation": "表形式のデータはDataFrame、SQLによる分析はSpark SQL、機械学習はMLlibが担当します。要件と各コンポーネントの役割を対応させます。",
+  "reasons": [
+   "GraphXはグラフ処理用で、機械学習ライブラリの代わりにはなりません。",
+   "ストリーミングとpandas APIだけでは、指定された機械学習の役割を満たしません。",
+   "グラフ処理やストリーミングが中心の組み合わせです。",
+   "3つの要件に対応する機能がそろっています。"
+  ]
+ }
+}

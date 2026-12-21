@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\ncontext engineering",
+ "stem_ja": "「context engineering」の意味として最も適切なものを選んでください。",
+ "options": [
+  "コンテキスト・判断に渡す文脈情報",
+  "必要な文脈を選び・構成・保持する設計",
+  "ツールの用途・入力・返却内容を説明する文",
+  "不要な情報で判断用の文脈が汚れること"
+ ],
+ "options_ja": [
+  "コンテキスト・判断に渡す文脈情報",
+  "必要な文脈を選び・構成・保持する設計",
+  "ツールの用途・入力・返却内容を説明する文",
+  "不要な情報で判断用の文脈が汚れること"
+ ],
+ "explanation_ja": "context engineering ＝ 必要な文脈を選び・構成・保持する設計。\ncontextは今回渡す文脈、historyは履歴、memoryは選び保存・再取得する記憶。",
+ "distractors_ja": [
+  "これは context の意味です。context engineering は「必要な文脈を選び・構成・保持する設計」です。",
+  "正解。context engineering は「必要な文脈を選び・構成・保持する設計」です。",
+  "これは tool description の意味です。context engineering は「必要な文脈を選び・構成・保持する設計」です。",
+  "これは context pollution の意味です。context engineering は「必要な文脈を選び・構成・保持する設計」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

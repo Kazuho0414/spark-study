@@ -1,0 +1,46 @@
+{
+ "stem": "A developer has a DataFrame with the columns color, fruit, v1, and v2. The developer writes the DataFrame using the following code:\n\n```\ndf.write.partitionBy(\"color\", \"fruit\").parquet(\"/path/to/output\")\n```\n\nWhat will be the result of executing this code?",
+ "options": [
+  "A.\nAll data will be written into a single Parquet file.",
+  "B.\nThe operation will fail if there are null values in either of the partition columns.",
+  "C.\nNew partitions will automatically be appended to an existing Parquet file.",
+  "D.\nSeparate directories will be created for each unique combination of color and fruit."
+ ],
+ "explanation_ja": "partitionByの列値の組合せごとにディレクトリができる。出力ファイル数は組合せ数と同じとは限らない。",
+ "distractors_ja": [
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/sql-data-sources-parquet.html",
+ "source_explanation": "Correct Answer: D. Separate directories will be created for each unique combination of color and fruit.\n\nExplanation:\n\nWhen a DataFrame is written using `partitionBy()`, Spark organizes the output data into directory-based partitions based on the specified columns. Each unique combination of partition column values results in a separate directory.\n\nGiven the code:\n\n```\ndf.write.partitionBy(\"color\", \"fruit\").parquet(\"/path/to/output\")\n```\n\nSpark will create a directory structure like:\n\n```\n/path/to/output/\n   color=red/\n       fruit=apple/\n           part-00000.parquet\n   color=red/\n       fruit=banana/\n           part-00001.parquet\n   color=green/\n       fruit=apple/\n           part-00002.parquet\n```\n\nImportant behavior:\n\n- \nThe partition columns (`color`, `fruit`) become directory names.\n\n- \nThe remaining columns (`v1`, `v2`) are stored inside the Parquet files.\n\n- \nEach partition contains one or more Parquet files depending on the number of partitions/tasks.\n\nThis partitioning improves query performance because Spark can skip irrelevant partitions when filtering on partition columns.\n\nDocumentation:\n[https://spark.apache.org/docs/latest/sql-data-sources-parquet.html](https://spark.apache.org/docs/latest/sql-data-sources-parquet.html)\n\nWhy the other options are not the best choice:\n\nA. All data will be written into a single Parquet file.\nSpark writes data in multiple output files based on partitions/tasks, not a single file.\n\nB. The operation will fail if there are null values in either of the partition columns.\nSpark does not fail on null partition values. Instead, it creates a special directory such as:\n\n```\ncolor=null/\n```\n\nC. New partitions will automatically be appended to an existing Parquet file.\nPartitioning creates directories, not partitions inside an existing Parquet file.\n\nNeed-to-know foundational concept:\n\nSpark partitioning organizes data physically on storage using directory structures. This enables partition pruning, which significantly improves query performance.\n\nExample query:\n\n```\nSELECT * FROM table WHERE color='red'\n```\n\nSpark will read only the directory:\n\n```\ncolor=red/\n```\n\ninstead of scanning the entire dataset.\n\nThis is a key optimization used in large-scale data lakes and Delta Lake tables.",
+ "source_option_explanations": [
+  "A. All data will be written into a single Parquet file.\nSpark writes data in multiple output files based on partitions/tasks, not a single file.",
+  "B. The operation will fail if there are null values in either of the partition columns.\nSpark does not fail on null partition values. Instead, it creates a special directory such as:\n\n```\ncolor=null/\n```",
+  "C. New partitions will automatically be appended to an existing Parquet file.\nPartitioning creates directories, not partitions inside an existing Parquet file.",
+  "Correct Answer: D. Separate directories will be created for each unique combination of color and fruit.\n\nExplanation:\n\nWhen a DataFrame is written using `partitionBy()`, Spark organizes the output data into directory-based partitions based on the specified columns. Each unique combination of partition column values results in a separate directory.\n\nGiven the code:\n\n```\ndf.write.partitionBy(\"color\", \"fruit\").parquet(\"/path/to/output\")\n```\n\nSpark will create a directory structure like:\n\n```\n/path/to/output/\n   color=red/\n       fruit=apple/\n           part-00000.parquet\n   color=red/\n       fruit=banana/\n           part-00001.parquet\n   color=green/\n       fruit=apple/\n           part-00002.parquet\n```\n\nImportant behavior:\n\n- \nThe partition columns (`color`, `fruit`) become directory names.\n\n- \nThe remaining columns (`v1`, `v2`) are stored inside the Parquet files.\n\n- \nEach partition contains one or more Parquet files depending on the number of partitions/tasks.\n\nThis partitioning improves query performance because Spark can skip irrelevant partitions when filtering on partition columns."
+ ],
+ "references": [
+  "https://spark.apache.org/docs/latest/sql-data-sources-parquet.html"
+ ],
+ "images": [],
+ "revision": null,
+ "validation": "設問・全選択肢を静的確認。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "開発者はcolor、fruit、v1、v2という列を持つDataFrameを扱っています。開発者は次のコードでDataFrameを書き込みます。\n\n```\ndf.write.partitionBy(\"color\", \"fruit\").parquet(\"/path/to/output\")\n```\n\nこのコードを実行すると、どのような結果になりますか？",
+  "options": [
+   "すべてのデータが1つのParquetファイルに書き込まれる。",
+   "パーティション列のいずれかにnull値があると、処理が失敗する。",
+   "既存のParquetファイルに新しいパーティションが自動的に追記される。",
+   "colorとfruitの値の一意な組み合わせごとに、別々のディレクトリが作成される。"
+  ],
+  "explanation": "保存時のpartitionByは、列値に応じてディレクトリを分けます。ディレクトリごとにファイルが必ず1個になるという意味ではありません。",
+  "reasons": [
+   "実行パーティションなどにより複数のpartファイルになります。",
+   "NULLのpartition値があるだけで必ず失敗するわけではありません。",
+   "既存ファイルの内部にpartitionを追加する方式ではありません。",
+   "列値の組合せに対応したディレクトリ構造ができます。"
+  ]
+ }
+}

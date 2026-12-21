@@ -1,0 +1,46 @@
+{
+ "stem": "An organization has been operating a Spark application in production and is evaluating whether to disable the Spark History Server to reduce resource consumption.\n\nWhat would be the consequence of disabling the Spark History Server in a production environment?",
+ "options": [
+  "A. It would prevent driver logs from accumulating during long-running jobs.",
+  "B. It would increase job execution speed by reducing logging overhead.",
+  "C. It would result in losing access to historical job logs and limit the ability to debug completed jobs.",
+  "D. It would improve executor performance because log sizes would be reduced."
+ ],
+ "explanation_ja": "History Serverはevent logから完了済みアプリの実行情報を表示する。停止しても保存済みevent log自体が消えるわけではない。",
+ "distractors_ja": [
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/monitoring.html#viewing-after-the-fact",
+ "source_explanation": "Correct Answer: C. It would result in losing access to historical job logs and limit the ability to debug completed jobs.\n\nExplanation:\n\nThe Spark History Server is a component used to view and analyze completed Spark applications. It reads event logs that are written by Spark applications (when event logging is enabled) and presents them through a web UI.\n\nThese logs contain important execution details such as:\n\n- \nJob and stage execution timelines\n\n- \nTask metrics (execution time, shuffle read/write, memory usage)\n\n- \nDAG visualization\n\n- \nFailed task diagnostics\n\n- \nExecutor utilization and performance metrics\n\nIn production environments, the Spark History Server is critical for debugging, performance tuning, and auditing completed jobs.\n\nIf the Spark History Server is disabled, the cluster will no longer provide a web interface to inspect past applications, making it difficult for engineers to troubleshoot failures or analyze performance issues after a job completes.\n\nOfficial documentation:\n[https://spark.apache.org/docs/latest/monitoring.html#viewing-after-the-fact](https://spark.apache.org/docs/latest/monitoring.html#viewing-after-the-fact)\n\nWhy the other options are not the best choice:\n\nA. It would prevent driver logs from accumulating during long-running jobs.\nDriver logs are managed separately through logging systems or cluster managers. The Spark History Server does not control driver log accumulation.\n\nB. It would increase job execution speed by reducing logging overhead.\nThe Spark History Server itself does not run during job execution. Applications simply write event logs. The server later reads these logs to display historical information, so disabling it does not meaningfully improve execution speed.\n\nD. It would improve executor performance because log sizes would be reduced.\nExecutor performance is unrelated to the History Server. Executors still generate logs regardless of whether the History Server is running.\n\nNeed-to-know foundational concept:\n\nSpark monitoring is typically divided into two parts:\n\n- \nSpark Web UI (live UI)\nShows information about running applications.\n\n- \nSpark History Server\nAllows engineers to inspect completed applications using stored event logs.\n\nFor production Spark clusters, the History Server is essential for post-execution debugging and performance analysis.",
+ "source_option_explanations": [
+  "A. It would prevent driver logs from accumulating during long-running jobs.\nDriver logs are managed separately through logging systems or cluster managers. The Spark History Server does not control driver log accumulation.",
+  "B. It would increase job execution speed by reducing logging overhead.\nThe Spark History Server itself does not run during job execution. Applications simply write event logs. The server later reads these logs to display historical information, so disabling it does not meaningfully improve execution speed.",
+  "Correct Answer: C. It would result in losing access to historical job logs and limit the ability to debug completed jobs.\n\nExplanation:\n\nThe Spark History Server is a component used to view and analyze completed Spark applications. It reads event logs that are written by Spark applications (when event logging is enabled) and presents them through a web UI.\n\nThese logs contain important execution details such as:\n\n- \nJob and stage execution timelines\n\n- \nTask metrics (execution time, shuffle read/write, memory usage)\n\n- \nDAG visualization\n\n- \nFailed task diagnostics\n\n- \nExecutor utilization and performance metrics",
+  "D. It would improve executor performance because log sizes would be reduced.\nExecutor performance is unrelated to the History Server. Executors still generate logs regardless of whether the History Server is running."
+ ],
+ "references": [
+  "https://spark.apache.org/docs/latest/monitoring.html#viewing-after-the-fact"
+ ],
+ "images": [],
+ "revision": null,
+ "validation": "設問・全選択肢を静的確認。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "ある組織が本番環境でSparkアプリケーションを運用しており、資源の消費を減らすためにSpark History Serverを無効にすることを検討しています。\n\n本番環境でSpark History Serverを無効にすると、どのような影響がありますか。",
+  "options": [
+   "長時間動くジョブで、ドライバーログが蓄積されなくなる。",
+   "ログ記録の負担が減り、ジョブの実行速度が上がる。",
+   "過去のジョブのログを参照できなくなり、完了したジョブをデバッグする能力が制限される。",
+   "ログサイズが小さくなるため、エグゼキューターの性能が改善する。"
+  ],
+  "explanation": "History Serverはevent logを読み、終了したアプリの実行情報を表示します。停止で失うのはその閲覧手段であり、保存済みevent logそのものが自動削除されるわけではありません。",
+  "reasons": [
+   "driverログの生成や蓄積を止める機能ではありません。",
+   "実行中のjobを直接高速化する仕組みではありません。",
+   "過去の実行を調査・デバッグするための画面が使えなくなります。",
+   "History Serverの停止でexecutorのログが小さくなるわけではありません。"
+  ]
+ }
+}

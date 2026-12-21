@@ -1,0 +1,26 @@
+{
+ "stem": "この語彙は何か？\nre-fetch",
+ "stem_ja": "「re-fetch」の意味として最も適切なものを選んでください。",
+ "options": [
+  "コードを探す検索",
+  "必要な情報を再取得する",
+  "ベクトルによる意味検索",
+  "顧客向けFAQを対象にした検索"
+ ],
+ "options_ja": [
+  "コードを探す検索",
+  "必要な情報を再取得する",
+  "ベクトルによる意味検索",
+  "顧客向けFAQを対象にした検索"
+ ],
+ "explanation_ja": "re-fetch ＝ 必要な情報を再取得する。",
+ "distractors_ja": [
+  "これは code-search の意味です。re-fetch は「必要な情報を再取得する」です。",
+  "正解。re-fetch は「必要な情報を再取得する」です。",
+  "これは vector-search の意味です。re-fetch は「必要な情報を再取得する」です。",
+  "これは customer-faq-search の意味です。re-fetch は「必要な情報を再取得する」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "retired": true
+}

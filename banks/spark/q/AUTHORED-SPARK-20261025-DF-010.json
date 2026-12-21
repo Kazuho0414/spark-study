@@ -1,0 +1,46 @@
+{
+ "stem": "A source stores positionally related codes and labels in separate arrays. Occasionally, the labels array is shorter, but every code must retain its position in the combined array. The developer runs:\n\n```python\ndf = spark.createDataFrame([([4, 5, 6], [\"x\"],)], \"codes ARRAY<INT>, labels ARRAY<STRING>\")\nresult = df.select(F.arrays_zip(\"codes\", \"labels\").alias(\"pairs\"))\n```\n\nWriting each resulting struct as `(codes, labels)`, which value does `pairs` contain in Spark 3.5.6?",
+ "options": [
+  "NULL, because the input arrays have different lengths.",
+  "[(4, \"x\")]",
+  "[(4, \"x\"), (5, \"x\"), (6, \"x\")]",
+  "[(4, \"x\"), (5, NULL), (6, NULL)]"
+ ],
+ "stem_ja": "A source stores positionally related codes and labels in separate arrays. Occasionally, the labels array is shorter, but every code must retain its position in the combined array. The developer runs:\n\n```python\ndf = spark.createDataFrame([([4, 5, 6], [\"x\"],)], \"codes ARRAY<INT>, labels ARRAY<STRING>\")\nresult = df.select(F.arrays_zip(\"codes\", \"labels\").alias(\"pairs\"))\n```\n\nWriting each resulting struct as `(codes, labels)`, which value does `pairs` contain in Spark 3.5.6?",
+ "options_ja": [
+  "NULL, because the input arrays have different lengths.",
+  "[(4, \"x\")]",
+  "[(4, \"x\"), (5, \"x\"), (6, \"x\")]",
+  "[(4, \"x\"), (5, NULL), (6, NULL)]"
+ ],
+ "explanation_ja": "arrays_zipは位置ごとの値をstructにまとめ、短い配列側の不足要素はNULLで埋める。最短配列に切り詰めず、ラベルの最後の値を繰り返すこともしない。",
+ "distractors_ja": [
+  "長さが違うこと自体は全体NULLの条件ではない。",
+  "Pythonの通常zipの最短長停止と混同している。",
+  "最後のラベル値でforward fillしない。",
+  "正答。最大長に揃え不足分をNULLで補う。"
+ ],
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.functions.arrays_zip.html"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.functions.arrays_zip.html",
+ "validation": "公式文書と選択肢の整合性を確認。実行未検証。",
+ "revision": null,
+ "images": [],
+ "feedback_ja": {
+  "stem": "データ元は、位置で対応するコードとラベルを別々の配列に保存しています。ラベルの配列の方が短い場合もありますが、すべてのコードについて、統合後の配列内での位置を維持する必要があります。開発者は次のコードを実行します。\n\n```python\ndf = spark.createDataFrame([([4, 5, 6], [\"x\"],)], \"codes ARRAY<INT>, labels ARRAY<STRING>\")\nresult = df.select(F.arrays_zip(\"codes\", \"labels\").alias(\"pairs\"))\n```\n\n結果の各structを(codes, labels)と表したとき、Spark 3.5.6のpairsにはどの値が入りますか？",
+  "options": [
+   "入力配列の長さが異なるためNULL。",
+   "[(4, \"x\")]",
+   "[(4, \"x\"), (5, \"x\"), (6, \"x\")]",
+   "[(4, \"x\"), (5, NULL), (6, NULL)]"
+  ],
+  "explanation": "arrays_zipは同じ位置の要素を構造体へまとめます。短い側の不足分をnullで埋めるため、codesの全3要素が維持されます。",
+  "reasons": [
+   "長さが違うこと自体は全体NULLの条件ではない。",
+   "Pythonの通常zipの最短長停止と混同している。",
+   "最後のラベル値でforward fillしない。",
+   "最大長に揃え不足分をNULLで補う。"
+  ]
+ }
+}

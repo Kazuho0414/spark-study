@@ -1,0 +1,50 @@
+{
+ "stem": "A Delta Lake table contains geographic activity data used by downstream applications. To prevent invalid coordinates, an engineer attempts to add this enforced constraint:\n\n```\nALTER TABLE activity_details\nADD CONSTRAINT valid_coordinates\nCHECK (\n    latitude  >= -90  AND\n    latitude  <= 90   AND\n    longitude >= -180 AND\n    longitude <= 180\n);\n```\n\nThe expression and coordinate boundaries are valid, but the command fails. What is the most likely explanation?",
+ "options": [
+  "A. `valid_coordinates` must already exist as a table column, and schema evolution must be enabled.",
+  "B. A `CHECK` constraint cannot be added after a table has been created.",
+  "C. At least one existing row violates the proposed constraint, and Delta Lake validates existing data before adding it.",
+  "D. CHECK constraints can be applied only to empty tables."
+ ],
+ "stem_ja": "Delta Lakeテーブルに、下流アプリケーションで使う地理活動データがあります。不正な座標を防ぐため、エンジニアが次の強制制約を追加しようとします。\n\n```\nALTER TABLE activity_details\nADD CONSTRAINT valid_coordinates\nCHECK (\n    latitude  >= -90  AND\n    latitude  <= 90   AND\n    longitude >= -180 AND\n    longitude <= 180\n);\n```\n\n式と座標の範囲は正しいのに、コマンドが失敗します。最も可能性の高い説明はどれですか。",
+ "options_ja": [
+  "valid_coordinatesが既に列として存在し、スキーマ進化が有効でなければならない。",
+  "テーブル作成後にCHECK制約は追加できない。",
+  "既存の少なくとも1行が提案した制約に違反し、Delta Lakeが追加前に既存データを検証している。",
+  "CHECK制約は空のテーブルにしか適用できない。"
+ ],
+ "explanation_ja": "CHECK制約を追加するときは、将来の書込みだけでなく既存行も検証します。緯度経度の範囲外の行があれば追加処理は失敗します。制約名が既存列名と一致する必要はなく、既存テーブルに追加すること自体も可能です。",
+ "distractors_ja": [
+  "制約名は条件の名前であり、その名前のデータ列を先に用意する必要はありません。",
+  "ALTER TABLE ADD CONSTRAINTで既存テーブルにも追加できます。",
+  "既存行を全件検証し、不適合があれば制約追加を拒否する動作です。",
+  "空である必要はありません。既存の全行が条件を満たしていれば追加できます。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/tables/constraints",
+ "references": [
+  "https://docs.databricks.com/aws/en/tables/constraints",
+  "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-ddl-alter-table-add-constraint",
+  "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-ddl-create-table-constraint",
+  "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-ddl-alter-table",
+  "https://www.databricks.com/sites/default/files/2026-07/databricks-certified-data-engineer-professional-exam-guid"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。",
+ "revision": {
+  "id": "DEPRO-JA-20261111",
+  "reason": "選択肢Dへ混入した無関係な文の断片を除去し、「空テーブルのみ」という元の誤答の意味を維持。",
+  "original_correct": [
+   "C"
+  ],
+  "original_stem": "A Delta Lake table contains geographic activity data used by downstream applications. To prevent invalid coordinates, an engineer attempts to add this enforced constraint:\n\n```\nALTER TABLE activity_details\nADD CONSTRAINT valid_coordinates\nCHECK (\n    latitude  >= -90  AND\n    latitude  <= 90   AND\n    longitude >= -180 AND\n    longitude <= 180\n);\n```\n\nThe expression and coordinate boundaries are valid, but the command fails. What is the most likely explanation?",
+  "original_options": [
+   "A. `valid_coordinates` must already exist as a table column, and schema evolution must be enabled.",
+   "B. A `CHECK` constraint cannot be added after a table has been created.",
+   "C. At least one existing row violates the proposed constraint, and Delta Lake validates existing data before adding it.",
+   "D. `CHECK` constraints can be applied only to empty tables.osed CHECK constraint, and all existing data must satisfy the constraint before it can be added."
+  ],
+  "sources": [
+   "https://docs.databricks.com/aws/en/tables/constraints"
+  ]
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "stem": "Two DataFrames have schemas `left(id INT, amount INT)` and `right(id INT, category STRING)`. Both contain a matching, non-NULL ID. A developer compares these inner joins:\n\n```python\nby_name = left.join(right, \"id\", \"inner\")\nby_expr = left.join(right, left.id == right.id, \"inner\")\n```\n\nNo projection or column removal is applied afterward. In Spark 3.5.6, how many output columns are named `id` in `by_name` and `by_expr`, respectively?",
+ "options": [
+  "One in each result.",
+  "Two in by_name; one in by_expr.",
+  "One in by_name; two in by_expr.",
+  "Two in each result."
+ ],
+ "stem_ja": "Two DataFrames have schemas `left(id INT, amount INT)` and `right(id INT, category STRING)`. Both contain a matching, non-NULL ID. A developer compares these inner joins:\n\n```python\nby_name = left.join(right, \"id\", \"inner\")\nby_expr = left.join(right, left.id == right.id, \"inner\")\n```\n\nNo projection or column removal is applied afterward. In Spark 3.5.6, how many output columns are named `id` in `by_name` and `by_expr`, respectively?",
+ "options_ja": [
+  "One in each result.",
+  "Two in by_name; one in by_expr.",
+  "One in by_name; two in by_expr.",
+  "Two in each result."
+ ],
+ "explanation_ja": "joinに列名文字列を渡すequi-joinでは両側のkey列を1列として出す。Column条件を渡すjoinでは両側のidが残るため、後続selectで曖昧参照に注意する。",
+ "distractors_ja": [
+  "式joinでは明示的なprojectionなしにkey列を1本化しない。",
+  "列名joinと式joinのschema規則が逆。",
+  "正答。列名joinは1つ、式joinは両側の2つ。",
+  "列名指定joinは共通keyを1列に統合する。"
+ ],
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.join.html"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.join.html",
+ "validation": "公式文書と選択肢の整合性を確認。実行未検証。",
+ "revision": null,
+ "images": [],
+ "feedback_ja": {
+  "stem": "2つのDataFrameのスキーマはleft(id INT, amount INT)とright(id INT, category STRING)です。どちらにも、一致する非NULLのIDが含まれています。開発者は次の内部結合を比較します。\n\n```python\nby_name = left.join(right, \"id\", \"inner\")\nby_expr = left.join(right, left.id == right.id, \"inner\")\n```\n\nこの後に列の選択や削除は行いません。Spark 3.5.6で、by_nameとby_exprには、idという名前の列がそれぞれ何個含まれますか？",
+  "options": [
+   "どちらも1個。",
+   "by_nameは2個、by_exprは1個。",
+   "by_nameは1個、by_exprは2個。",
+   "どちらも2個。"
+  ],
+  "explanation": "共通の列名を文字列で指定する結合では、キーのidは1列にまとまります。左右のColumnを比較する条件式では両方のidが残るため、後で参照するときは区別が必要です。",
+  "reasons": [
+   "式joinでは明示的なprojectionなしにkey列を1本化しない。",
+   "列名joinと式joinのスキーマ規則が逆。",
+   "列名joinは1つ、式joinは両側の2つ。",
+   "列名指定joinは共通keyを1列に統合する。"
+  ]
+ }
+}

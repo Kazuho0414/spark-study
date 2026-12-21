@@ -1,0 +1,26 @@
+{
+ "stem": "この語彙は何か？\nminimize",
+ "stem_ja": "「minimize」の意味として最も適切なものを選んでください。",
+ "options": [
+  "最小化する",
+  "組み合わせる・統合したもの",
+  "複数の手順からなる",
+  "含める・含まれる"
+ ],
+ "options_ja": [
+  "最小化する",
+  "組み合わせる・統合したもの",
+  "複数の手順からなる",
+  "含める・含まれる"
+ ],
+ "explanation_ja": "minimize ＝ 最小化する。",
+ "distractors_ja": [
+  "正解。minimize は「最小化する」です。",
+  "これは combine の意味です。minimize は「最小化する」です。",
+  "これは multi-step の意味です。minimize は「最小化する」です。",
+  "これは include の意味です。minimize は「最小化する」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "retired": true
+}

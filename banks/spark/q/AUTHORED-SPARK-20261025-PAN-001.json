@@ -1,0 +1,46 @@
+{
+ "stem": "A scalar Pandas UDF should double each measurement while retaining one result for every input row, including rows whose measurement is NULL. The developer writes:\n\n```python\n@F.pandas_udf(\"double\")\ndef twice(s: pd.Series) -> pd.Series:\n    return s.dropna() * 2\n```\n\nAn input Arrow batch contains values [1.0, NULL, 3.0]. Pandas and PyArrow are correctly installed. Which change addresses the scalar UDF contract while preserving the required row count?",
+ "options": [
+  "Remove the return type so Spark accepts a shorter output Series.",
+  "Return s * 2, preserving the input Series length and its missing-value positions.",
+  "Keep dropna(); scalar Pandas UDFs can return any number of rows.",
+  "Return pd.Series([s.sum() * 2]); Spark automatically broadcasts one scalar result to every input row."
+ ],
+ "stem_ja": "A scalar Pandas UDF should double each measurement while retaining one result for every input row, including rows whose measurement is NULL. The developer writes:\n\n```python\n@F.pandas_udf(\"double\")\ndef twice(s: pd.Series) -> pd.Series:\n    return s.dropna() * 2\n```\n\nAn input Arrow batch contains values [1.0, NULL, 3.0]. Pandas and PyArrow are correctly installed. Which change addresses the scalar UDF contract while preserving the required row count?",
+ "options_ja": [
+  "Remove the return type so Spark accepts a shorter output Series.",
+  "Return s * 2, preserving the input Series length and its missing-value positions.",
+  "Keep dropna(); scalar Pandas UDFs can return any number of rows.",
+  "Return pd.Series([s.sum() * 2]); Spark automatically broadcasts one scalar result to every input row."
+ ],
+ "explanation_ja": "scalar Series-to-Series Pandas UDFは入力batchと同じ長さのSeriesを返す必要がある。dropnaはNULL要素を削って長さを変える。s*2は欠損位置を保ち1入力行1出力行という契約を満たす。",
+ "distractors_ja": [
+  "戻り型宣言を消してもscalar UDFの長さ要件は変わらない。",
+  "正答。行数とNULL位置を保持して要素ごとの計算を行う。",
+  "scalar UDFは任意行数のmapInPandasとは契約が違う。",
+  "集約1値を返す関数ではなく、Sparkが自動broadcastして長さ補正する保証はない。"
+ ],
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/api/python/user_guide/sql/arrow_pandas.html#series-to-series"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/api/python/user_guide/sql/arrow_pandas.html#series-to-series",
+ "validation": "公式文書と選択肢の整合性を確認。実行未検証。",
+ "revision": null,
+ "images": [],
+ "feedback_ja": {
+  "stem": "スカラーPandas UDFで、測定値がNULLの行も含め、入力1行につき1つの結果を維持しながら、各測定値を2倍にする必要があります。開発者は次のコードを書きます。\n\n```python\n@F.pandas_udf(\"double\")\ndef twice(s: pd.Series) -> pd.Series:\n    return s.dropna() * 2\n```\n\n入力のArrowバッチには[1.0, NULL, 3.0]が含まれています。PandasとPyArrowは正しくインストールされています。必要な行数を維持し、スカラーUDFの仕様を満たす変更はどれですか？",
+  "options": [
+   "Sparkが短い出力Seriesを受け入れるよう、戻り値の型を削除する。",
+   "s * 2を返し、入力Seriesの長さと欠損値の位置を維持する。",
+   "スカラーPandas UDFは任意の行数を返せるため、dropna()を残す。",
+   "pd.Series([s.sum() * 2])を返す。Sparkが1つのスカラー結果をすべての入力行に自動的に配る。"
+  ],
+  "explanation": "スカラーのSeries→Series UDFは、入力と同じ長さのSeriesを返す必要があります。dropnaは行数を減らすため不適切です。s*2なら欠損位置も長さも保てます。",
+  "reasons": [
+   "戻り型宣言を消してもscalar UDFの長さ要件は変わらない。",
+   "行数とNULL位置を保持して要素ごとの計算を行う。",
+   "scalar UDFは任意行数のmapInPandasとは契約が違う。",
+   "集約1値を返す関数ではなく、Sparkが自動broadcastして長さ補正する保証はない。"
+  ]
+ }
+}

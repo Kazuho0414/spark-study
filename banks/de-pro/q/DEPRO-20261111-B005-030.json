@@ -1,0 +1,34 @@
+{
+ "stem": "A data engineer uses Predictive Optimization to automate maintenance for Unity Catalog managed Delta tables.\n\nWhich two listed operations can Predictive Optimization execute automatically? Choose two.",
+ "options": [
+  "A. `PARTITION BY`",
+  "B. `COMPACT`",
+  "C. `ANALYZE`",
+  "D. `OPTIMIZE`",
+  "E. `BUCKETING`"
+ ],
+ "stem_ja": "データエンジニアは、Unity CatalogマネージドDeltaテーブルの保守をPredictive Optimizationで自動化しています。\n\n次のうち、自動実行できる操作を2つ選んでください。",
+ "options_ja": [
+  "`PARTITION BY`",
+  "`COMPACT`",
+  "`ANALYZE`",
+  "`OPTIMIZE`",
+  "`BUCKETING`"
+ ],
+ "explanation_ja": "Predictive Optimizationは、必要性を判断してOPTIMIZE、VACUUM、ANALYZEなどを自動実行します。この選択肢に含まれるものはANALYZEとOPTIMIZEです。データ配置を最適化することと、PARTITION BYやバケット構造を自動で設計し直すことは別です。",
+ "distractors_ja": [
+  "パーティション定義を自動で追加する操作は、ここで問う自動保守の対象ではありません。",
+  "ファイル圧縮はOPTIMIZEの働きですが、COMPACTという独立した選択肢の操作ではありません。",
+  "オプティマイザー用の統計を収集するANALYZEは、自動保守の対象です。",
+  "ファイルサイズや配置を最適化するOPTIMIZEは、自動保守の対象です。",
+  "バケット分割を自動定義する機能ではありません。テーブル設計と保守を区別します。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/optimizations/predictive-optimization",
+ "references": [
+  "https://docs.databricks.com/aws/en/optimizations/predictive-optimization",
+  "https://docs.databricks.com/aws/en/delta/optimize",
+  "https://docs.databricks.com/aws/en/tables/managed"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

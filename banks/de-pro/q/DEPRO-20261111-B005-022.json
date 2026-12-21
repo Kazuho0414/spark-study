@@ -1,0 +1,33 @@
+{
+ "stem": "A data engineering team maintains an append-only Delta Lake pipeline that supports both batch and streaming ingestion. New source records may introduce additional columns, and the target table should incorporate these compatible schema changes without requiring a full overwrite.\n\nWhich write option should be enabled?",
+ "options": [
+  "A. Set `ignoreChanges` to `false`.",
+  "B. Disable schema validation by setting `validateSchema` to `false`.",
+  "C. Replace the target schema by setting `overwriteSchema` to `true`.",
+  "D. Enable automatic schema merging by setting `mergeSchema` to `true`."
+ ],
+ "stem_ja": "データエンジニアリングチームは、バッチとストリーミングの両方で取り込む追記専用Delta Lakeパイプラインを管理しています。新しいソースレコードで列が追加される場合があり、ターゲットは全件上書きせず互換性のあるスキーマ変更を取り込む必要があります。\n\n有効にすべき書込みオプションはどれですか。",
+ "options_ja": [
+  "ignoreChangesをfalseにする。",
+  "validateSchemaをfalseにしてスキーマ検証を無効にする。",
+  "overwriteSchemaをtrueにしてターゲットスキーマを置き換える。",
+  "mergeSchemaをtrueにして自動スキーママージを有効にする。"
+ ],
+ "explanation_ja": "列を追加しながら追記する場合は、書込みのmergeSchema=trueを使います。既存のスキーマに互換性のある追加列を統合でき、全体の上書きは不要です。overwriteSchemaは上書き時の置換、ignoreChangesはストリーミング読取りの変更処理に関係するため、書込み側の列追加と区別します。",
+ "distractors_ja": [
+  "ストリーミング読取りの変更の扱いに関する設定であり、追記時の列追加を許可しません。",
+  "提示された方法で検証を無効にするのではなく、対応するスキーマ進化オプションを使います。",
+  "スキーマの置換は全件上書きを前提とするもので、追記で追加列を取り込む要件に合いません。",
+  "既存の列を保ち、追記データに含まれる新しい列をターゲットスキーマへ統合します。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/tables/update-schema",
+ "references": [
+  "https://docs.databricks.com/aws/en/tables/update-schema",
+  "https://docs.databricks.com/aws/en/data-engineering/schema-evolution",
+  "https://docs.databricks.com/aws/en/tables/schema-enforcement",
+  "https://docs.databricks.com/aws/en/structured-streaming/delta-lake",
+  "https://docs.databricks.com/aws/en/spark/api-options"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

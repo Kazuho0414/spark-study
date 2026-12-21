@@ -1,0 +1,46 @@
+{
+ "stem": "A service submits long batch actions and short interactive actions from separate threads into the same SparkContext. Under the default FIFO scheduler, a long job can occupy all available slots while short jobs wait. The team wants concurrent jobs to receive a share of the application resources. Which scheduling mode addresses this requirement?",
+ "options": [
+  "Setting spark.task.maxFailures to 1.",
+  "Changing every short job to a separate stage in the long job.",
+  "Disabling all actions and running only transformations.",
+  "FAIR scheduling within the SparkContext."
+ ],
+ "stem_ja": "A service submits long batch actions and short interactive actions from separate threads into the same SparkContext. Under the default FIFO scheduler, a long job can occupy all available slots while short jobs wait. The team wants concurrent jobs to receive a share of the application resources. Which scheduling mode addresses this requirement?",
+ "options_ja": [
+  "Setting spark.task.maxFailures to 1.",
+  "Changing every short job to a separate stage in the long job.",
+  "Disabling all actions and running only transformations.",
+  "FAIR scheduling within the SparkContext."
+ ],
+ "explanation_ja": "同一SparkContext内の複数jobへresourceを分ける目的ではFAIR schedulerを使う。cluster managerによるapplication間の配分とは階層が違う。",
+ "distractors_ja": [
+  "task failure retry上限はjob間の公平配分と無関係。",
+  "別のjobを任意に別jobのstageへ組み込む設定ではない。",
+  "actionをなくすと計算結果を要求できない。",
+  "正答。FAIRは同一application内の並行jobへのresource分配を行う。"
+ ],
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/job-scheduling.html#scheduling-within-an-application"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/job-scheduling.html#scheduling-within-an-application",
+ "validation": "公式文書と選択肢の整合性を確認。実行未検証。",
+ "revision": null,
+ "images": [],
+ "feedback_ja": {
+  "stem": "あるサービスは、同じSparkContextに対し、別々のスレッドから、時間のかかるバッチアクションと短い対話的なアクションを投入します。デフォルトのFIFOスケジューラーでは、長いジョブが利用可能な実行枠をすべて占有し、短いジョブが待たされることがあります。並行するジョブにアプリケーションのリソースを分けたいと考えています。この要件に対応するスケジューリングモードはどれですか？",
+  "options": [
+   "spark.task.maxFailuresを1にする。",
+   "すべての短いジョブを、長いジョブ内の別ステージに変更する。",
+   "アクションをすべて無効にし、変換だけを実行する。",
+   "SparkContext内でFAIRスケジューリングを使用する。"
+  ],
+  "explanation": "同じSparkContext内のジョブへ資源を分けるにはFAIRスケジューラーを使います。クラスター全体で別アプリケーションへ資源を割り当てる役割とは区別します。",
+  "reasons": [
+   "タスク failure retry上限はjob間の公平配分と無関係。",
+   "別のjobを任意に別jobのstageへ組み込む設定ではない。",
+   "actionをなくすと計算結果を要求できない。",
+   "FAIRは同一アプリケーション内の並行jobへの資源分配を行う。"
+  ]
+ }
+}

@@ -1,0 +1,32 @@
+{
+ "stem": "A large sales DataFrame contains one row per transaction with the following schema:\n\n```\nsales_df [\n  salesperson_id: string,\n  region: string,\n  sale_amount: double,\n  sale_date: date\n]\n```\n\nThe required output must first calculate each salesperson’s total sales and then rank salespeople independently within their regions. The highest total must receive rank 1, and equal totals must receive the same dense rank.\n\nWhich PySpark implementation meets these requirements?",
+ "options": [
+  "A.\n\n```\nfrom pyspark.sql import functions as F\nfrom pyspark.sql.window import Window\n \nwindow_spec = (\n    Window.partitionBy(\"region\")\n          .orderBy(F.desc(\"sale_amount\"))\n)\n \nranked_df = sales_df.withColumn(\n    \"rank\",\n    F.dense_rank().over(window_spec)\n)\n```",
+  "B.\n\n```\nfrom pyspark.sql import functions as F\nfrom pyspark.sql.window import Window\n \nagg_df = (\n    sales_df.groupBy(\"salesperson_id\", \"region\")\n            .agg(F.sum(\"sale_amount\").alias(\"total_sales\"))\n)\n \nwindow_spec = (\n    Window.partitionBy(\"region\")\n          .orderBy(F.desc(\"total_sales\"))\n)\n \nranked_df = agg_df.withColumn(\n    \"rank\",\n    F.rank().over(window_spec)\n)\n```",
+  "C.\n\n```\nC.\n \nfrom pyspark.sql import functions as F\nfrom pyspark.sql.window import Window\n \nagg_df = (\n    sales_df.groupBy(\"salesperson_id\", \"region\")\n            .agg(F.sum(\"sale_amount\").alias(\"total_sales\"))\n)\n \nwindow_spec = Window.orderBy(F.desc(\"total_sales\"))\n \nranked_df = agg_df.withColumn(\n    \"rank\",\n    F.dense_rank().over(window_spec)\n)\n```",
+  "```\nD.\n \nfrom pyspark.sql import functions as F\nfrom pyspark.sql.window import Window\n \nagg_df = (\n    sales_df.groupBy(\"salesperson_id\", \"region\")\n            .agg(F.sum(\"sale_amount\").alias(\"total_sales\"))\n)\n \nwindow_spec = (\n    Window.partitionBy(\"region\")\n          .orderBy(F.desc(\"total_sales\"))\n)\n \nranked_df = agg_df.withColumn(\n    \"rank\",\n    F.dense_rank().over(window_spec)\n)\n```"
+ ],
+ "stem_ja": "大きな売上DataFrameは、1取引1行で次のスキーマを持ちます。\n\n```\nsales_df [\n  salesperson_id: string,\n  region: string,\n  sale_amount: double,\n  sale_date: date\n]\n```\n\nまず営業担当者ごとの売上合計を求め、次に地域ごとに独立して順位を付けます。最大合計を1位とし、同額なら同じdense rankを付ける必要があります。\n\n要件を満たすPySpark実装はどれですか。",
+ "options_ja": [
+  "```\nfrom pyspark.sql import functions as F\nfrom pyspark.sql.window import Window\n \nwindow_spec = (\n    Window.partitionBy(\"region\")\n          .orderBy(F.desc(\"sale_amount\"))\n)\n \nranked_df = sales_df.withColumn(\n    \"rank\",\n    F.dense_rank().over(window_spec)\n)\n```",
+  "```\nfrom pyspark.sql import functions as F\nfrom pyspark.sql.window import Window\n \nagg_df = (\n    sales_df.groupBy(\"salesperson_id\", \"region\")\n            .agg(F.sum(\"sale_amount\").alias(\"total_sales\"))\n)\n \nwindow_spec = (\n    Window.partitionBy(\"region\")\n          .orderBy(F.desc(\"total_sales\"))\n)\n \nranked_df = agg_df.withColumn(\n    \"rank\",\n    F.rank().over(window_spec)\n)\n```",
+  "```\nC.\n \nfrom pyspark.sql import functions as F\nfrom pyspark.sql.window import Window\n \nagg_df = (\n    sales_df.groupBy(\"salesperson_id\", \"region\")\n            .agg(F.sum(\"sale_amount\").alias(\"total_sales\"))\n)\n \nwindow_spec = Window.orderBy(F.desc(\"total_sales\"))\n \nranked_df = agg_df.withColumn(\n    \"rank\",\n    F.dense_rank().over(window_spec)\n)\n```",
+  "```\nD.\n \nfrom pyspark.sql import functions as F\nfrom pyspark.sql.window import Window\n \nagg_df = (\n    sales_df.groupBy(\"salesperson_id\", \"region\")\n            .agg(F.sum(\"sale_amount\").alias(\"total_sales\"))\n)\n \nwindow_spec = (\n    Window.partitionBy(\"region\")\n          .orderBy(F.desc(\"total_sales\"))\n)\n \nranked_df = agg_df.withColumn(\n    \"rank\",\n    F.dense_rank().over(window_spec)\n)\n```"
+ ],
+ "explanation_ja": "まず担当者・地域別に売上を合計し、その結果へ地域別・合計降順のウィンドウを適用します。同額を同順位にして次の順位を飛ばさない関数はdense_rankです。「合計→地域でpartition→合計降順→dense_rank」の順でコードを確認すると誤答を除外できます。",
+ "distractors_ja": [
+  "取引ごとのsale_amountで並べており、営業担当者の合計売上を先に計算していません。",
+  "集計と地域分割は正しいですが、rankは同順位の後に順位が飛び、dense rankになりません。",
+  "dense_rankは使いますが、地域でpartitionしておらず全地域を一緒に順位付けします。",
+  "担当者・地域で合計し、地域別に合計降順でdense_rankを付けるため要件を満たします。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.functions.dense_rank.html",
+ "references": [
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.functions.dense_rank.html",
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.functions.rank.html",
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.Window.partitionBy.html",
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.GroupedData.agg.html"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

@@ -1,0 +1,33 @@
+{
+ "stem": "A data engineering team uses Databricks Asset Bundles with a Git-based CI/CD pipeline. Whenever a pull request modifies the data pipeline, the automation must verify the bundle configuration, deploy the updated resources to a test environment, and start a Databricks Job that runs integration tests.\n\nWhich sequence of bundle commands should the CI/CD workflow execute?",
+ "options": [
+  "A. `init` → `deploy` → `run` → `validate`",
+  "B. `validate` → `deploy` → `run`",
+  "C. `init` → `validate` → `deploy` → `run`",
+  "D. `deploy` → `run` → `validate`"
+ ],
+ "stem_ja": "データエンジニアリングチームは、Databricks Asset BundlesとGitベースのCI/CDパイプラインを使っています。プルリクエストでデータパイプラインが変更されたら、バンドル設定を検証し、更新リソースをテスト環境へデプロイし、統合テストを実行するDatabricksジョブを起動する必要があります。\n\nCI/CDで実行するバンドルコマンドの順序はどれですか。",
+ "options_ja": [
+  "`init` → `deploy` → `run` → `validate`",
+  "`validate` → `deploy` → `run`",
+  "`init` → `validate` → `deploy` → `run`",
+  "`deploy` → `run` → `validate`"
+ ],
+ "explanation_ja": "既存のバンドルを変更するCI/CDでは、validateで設定を確認し、deployで対象環境へ反映し、runでジョブを実行します。initは新しいプロジェクトのひな形を作るための操作で、変更のたびに実行するものではありません。「検証→配置→実行」の順で覚えてください。",
+ "distractors_ja": [
+  "配置・実行後に検証する順序は不適切で、既存プロジェクトに毎回initも不要です。",
+  "設定を検証してからリソースを反映し、デプロイ済みのテストジョブを実行する正しい順です。",
+  "既存のバンドルがあるため、新規ひな形を作るinitはこの更新フローに不要です。",
+  "設定を事前に検証せず配置・実行するため、誤設定を早期検出する目的に合いません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/dev-tools/bundles/settings",
+ "references": [
+  "https://docs.databricks.com/aws/en/dev-tools/bundles/settings",
+  "https://docs.databricks.com/aws/en/dev-tools/bundles/work-tasks",
+  "https://docs.databricks.com/aws/en/dev-tools/cli/bundle-commands",
+  "https://docs.databricks.com/aws/en/dev-tools/ci-cd/flows",
+  "https://docs.databricks.com/aws/en/dev-tools/bundles/faqs"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

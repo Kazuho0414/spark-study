@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\njob",
+ "stem_ja": "「job」の意味として最も適切なものを選んでください。",
+ "options": [
+  "ジョブ・仕事",
+  "ワークフロー・業務の流れ",
+  "パイプライン・一連の処理経路",
+  "最大〜まで・〜に至るまで"
+ ],
+ "options_ja": [
+  "ジョブ・仕事",
+  "ワークフロー・業務の流れ",
+  "パイプライン・一連の処理経路",
+  "最大〜まで・〜に至るまで"
+ ],
+ "explanation_ja": "job ＝ ジョブ・仕事。\ntaskは目的の仕事、workflow/pipelineは工程、jobは実行単位。",
+ "distractors_ja": [
+  "正解。job は「ジョブ・仕事」です。",
+  "これは workflow の意味です。job は「ジョブ・仕事」です。",
+  "これは pipeline の意味です。job は「ジョブ・仕事」です。",
+  "これは up to の意味です。job は「ジョブ・仕事」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

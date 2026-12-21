@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nentire",
+ "stem_ja": "「entire」の意味として最も適切なものを選んでください。",
+ "options": [
+  "どちらも〜ない",
+  "汎用の・用途を限定しない",
+  "全体の・すべて・全体性",
+  "どちらか一方・どちらも（否定文）"
+ ],
+ "options_ja": [
+  "どちらも〜ない",
+  "汎用の・用途を限定しない",
+  "全体の・すべて・全体性",
+  "どちらか一方・どちらも（否定文）"
+ ],
+ "explanation_ja": "entire ＝ 全体の・すべて・全体性。\n対象が全部・片方・1つだけか、条件を満たす範囲を確認する。",
+ "distractors_ja": [
+  "これは neither の意味です。entire は「全体の・すべて・全体性」です。",
+  "これは general-purpose の意味です。entire は「全体の・すべて・全体性」です。",
+  "正解。entire は「全体の・すべて・全体性」です。",
+  "これは either の意味です。entire は「全体の・すべて・全体性」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

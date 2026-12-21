@@ -1,0 +1,46 @@
+{
+ "stem": "An analyst uses a Spark Connect client on a laptop to read a remote table containing several terabytes. The client builds a DataFrame expression that selects two columns and filters by a date. The analyst then requests a small result with `limit(10).collect()`. Which description of the request sent from the client to the Spark Connect server is correct?",
+ "options": [
+  "The client first downloads the complete remote table and uploads a filtered copy.",
+  "The client compiles the query directly into executor machine code and sends one binary per partition.",
+  "The client sends only the Python variable name; the driver reads the laptop process memory to obtain its contents.",
+  "The client encodes DataFrame operations as an unresolved logical plan; the server resolves and executes the plan."
+ ],
+ "stem_ja": "An analyst uses a Spark Connect client on a laptop to read a remote table containing several terabytes. The client builds a DataFrame expression that selects two columns and filters by a date. The analyst then requests a small result with `limit(10).collect()`. Which description of the request sent from the client to the Spark Connect server is correct?",
+ "options_ja": [
+  "The client first downloads the complete remote table and uploads a filtered copy.",
+  "The client compiles the query directly into executor machine code and sends one binary per partition.",
+  "The client sends only the Python variable name; the driver reads the laptop process memory to obtain its contents.",
+  "The client encodes DataFrame operations as an unresolved logical plan; the server resolves and executes the plan."
+ ],
+ "explanation_ja": "Spark ConnectのクライアントはDataFrame操作を未解決論理計画へ変換しProtocol BuffersでgRPC送信する。サーバー側で論理演算子へ変換して通常のSpark最適化・実行を行う。大規模table全体をclientへ移してからfilterする仕組みではない。",
+ "distractors_ja": [
+  "remote table全件を先にclientへdownloadする要件はない。",
+  "物理実行計画やexecutor機械語をclientが配布する設計ではない。",
+  "別process/別hostのPython変数を共有memoryのようには読み出さない。",
+  "正答。未解決論理計画をserverへ送り解決・実行する。"
+ ],
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/spark-connect-overview.html"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/spark-connect-overview.html",
+ "validation": "公式文書と選択肢の整合性を確認。実行未検証。",
+ "revision": null,
+ "images": [],
+ "feedback_ja": {
+  "stem": "アナリストは、ノートPC上のSpark Connectクライアントを使い、数テラバイトのリモートテーブルを読み込みます。クライアントで、2列を選択して日付で絞り込むDataFrameの式を構築し、limit(10).collect()で小さな結果を取得します。クライアントからSpark Connectサーバーに送られる要求について、正しい説明はどれですか？",
+  "options": [
+   "クライアントは、まずリモートテーブル全体をダウンロードし、絞り込んだコピーをアップロードする。",
+   "クライアントは、クエリをExecutorの機械語へ直接コンパイルし、パーティションごとに1つのバイナリーを送る。",
+   "クライアントはPythonの変数名だけを送り、DriverがノートPCのプロセスメモリを読んで内容を取得する。",
+   "クライアントはDataFrameの操作を未解決の論理計画として符号化し、サーバーがその計画を解決して実行する。"
+  ],
+  "explanation": "ConnectクライアントはDataFrame操作を未解決の論理計画として送り、サーバーが解決・最適化・実行します。大きいテーブルを先にクライアントへ集める方式ではありません。",
+  "reasons": [
+   "remote table全件を先にclientへdownloadする要件はない。",
+   "物理実行計画やエグゼキューター機械語をclientが配布する設計ではない。",
+   "別プロセス/別hostのPython変数を共有メモリのようには読み出さない。",
+   "未解決論理計画をserverへ送り解決・実行する。"
+  ]
+ }
+}

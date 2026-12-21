@@ -1,0 +1,58 @@
+{
+ "stem": "A data engineer is processing streaming data where records arrive at irregular intervals. The engineer needs to remove duplicate records based on the `order_id` field, with duplicate copies of an order arriving within a known bounded event-time interval. The solution must also handle late-arriving data efficiently and limit excessive memory usage.\n\nWhich strategy should the engineer use to perform this de-duplication?",
+ "options": [
+  "A. Apply `withWatermark()` with a delay greater than the maximum event-time difference between duplicate copies, then use `dropDuplicatesWithinWatermark([\"order_id\"])`.",
+  "B.\nUse `dropDuplicates()` on the timestamp column to remove duplicates based on the most recent timestamp.",
+  "C.\nDe-duplication is not supported in streaming scenarios when late-arriving data must be considered.",
+  "D.\nUse `dropDuplicates()` on `order_id` without applying watermarking to eliminate duplicates."
+ ],
+ "explanation_ja": "watermark付きdedupは状態サイズを制限するが、最新行を保持する処理ではない。",
+ "distractors_ja": [
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/structured-streaming-programming-guide.html#streaming-deduplication",
+ "source_explanation": null,
+ "source_option_explanations": null,
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/structured-streaming-programming-guide.html#streaming-deduplication",
+  "https://spark.apache.org/docs/latest/structured-streaming-programming-guide.html#streaming-deduplication"
+ ],
+ "images": [],
+ "revision": {
+  "id": "20261025-r1",
+  "reason": "watermark付きdedupは最新レコード保持を保証しない。イベント時刻が重複キーに含まれない場合は3.5のWithinWatermark APIを使う。",
+  "sources": [
+   "https://spark.apache.org/docs/3.5.6/structured-streaming-programming-guide.html#streaming-deduplication"
+  ],
+  "original_stem": "A data engineer is processing streaming data where records arrive at irregular intervals. The engineer needs to remove duplicate records based on the `order_id` field, while ensuring that the most recent records are retained. The solution must also handle late-arriving data efficiently and limit excessive memory usage.\n\nWhich strategy should the engineer use to perform this de-duplication?",
+  "original_options": [
+   "A.\nApply `withWatermark()` and then use `dropDuplicates()` on `order_id` to remove duplicate records.",
+   "B.\nUse `dropDuplicates()` on the timestamp column to remove duplicates based on the most recent timestamp.",
+   "C.\nDe-duplication is not supported in streaming scenarios when late-arriving data must be considered.",
+   "D.\nUse `dropDuplicates()` on `order_id` without applying watermarking to eliminate duplicates."
+  ],
+  "original_correct": [
+   "A"
+  ]
+ },
+ "validation": "公式仕様に基づき訂正。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "データエンジニアが、不規則な間隔でレコードが届くストリーミングデータを処理しています。order_idに基づいて重複レコードを除く必要があり、同じ注文の重複データは、イベント時刻の差が既知の一定範囲内で到着します。遅れて届くデータも効率よく扱い、メモリの過大な使用を抑える必要があります。\n\nこの重複除去には、どの方法を使用しますか。",
+  "options": [
+   "重複データ同士のイベント時刻の最大差より長い遅延しきい値で`withWatermark()`を適用し、その後`dropDuplicatesWithinWatermark([\"order_id\"])`を使う。",
+   "タイムスタンプ列にdropDuplicates()を使い、最も新しいタイムスタンプに基づいて重複を除く。",
+   "遅れて到着するデータを考慮する必要があるストリーミングでは、重複除去はサポートされていない。",
+   "watermarkを設定せず、order_idにdropDuplicates()を使って重複を除く。"
+  ],
+  "explanation": "イベント時刻のwatermarkと業務キーを組み合わせ、重複を追跡する期間を制御します。重複排除は「最新行を必ず残す」操作ではありません。",
+  "reasons": [
+   "時刻差に十分な余裕を持たせ、watermark内で同じorder_idを重複排除できます。",
+   "timestampの一致は注文IDの一致とは異なり、最新行を選ぶ保証もありません。",
+   "watermarkなどを使って遅延と重複に対応できます。",
+   "キーを追跡する状態が増え続けるおそれがあり、メモリを抑える条件に合いません。"
+  ]
+ }
+}

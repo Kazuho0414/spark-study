@@ -1,0 +1,34 @@
+{
+ "stem": "A Delta table is created using the following CTAS statement:\n\n```\nCREATE TABLE recent_orders AS\nSELECT\n    u.user_id,\n    u.email,\n    o.order_id,\n    o.order_date\nFROM users AS u\nINNER JOIN orders AS o\n    ON u.user_id = o.user_id\nWHERE o.order_date >= current_date() - 7;\n```\n\nBoth `users` and `orders` are Delta Lake tables. What happens when users subsequently query `recent_orders`?",
+ "options": [
+  "A. The join is reevaluated whenever `recent_orders` is queried, using source-table versions committed by the time the query finishes.",
+  "B. The query runs once when `recent_orders` is created, and its result is stored in the table. Subsequent queries read that stored data.",
+  "C. The result is computed and cached during table creation, and the cache automatically refreshes when the source tables change.",
+  "D. The join is reevaluated whenever `recent_orders` is queried, using source-table versions from the beginning of the query.",
+  "E. Source snapshots are recorded in the transaction log, and the query result is rewritten to storage whenever `recent_orders` is queried."
+ ],
+ "stem_ja": "次のCTAS文でDeltaテーブルを作成します。\n\n```\nCREATE TABLE recent_orders AS\nSELECT\n    u.user_id,\n    u.email,\n    o.order_id,\n    o.order_date\nFROM users AS u\nINNER JOIN orders AS o\n    ON u.user_id = o.user_id\nWHERE o.order_date >= current_date() - 7;\n```\n\nusersとordersはいずれもDelta Lakeテーブルです。その後、ユーザーがrecent_ordersをクエリすると、どうなりますか。",
+ "options_ja": [
+  "recent_ordersをクエリするたびに結合を再評価し、そのクエリの完了時点までにコミットされたソースバージョンを使う。",
+  "recent_ordersを作成するときにクエリを1回実行し、その結果をテーブルへ保存する。以後のクエリは、その保存済みデータを読む。",
+  "作成時に結果を計算・キャッシュし、ソースが変わるとキャッシュが自動更新される。",
+  "recent_ordersをクエリするたびに結合を再評価し、そのクエリ開始時のソースバージョンを使う。",
+  "ソースのスナップショットをトランザクションログへ記録し、recent_ordersをクエリするたびに結果をストレージへ書き直す。"
+ ],
+ "explanation_ja": "CTASは、作成時にSELECTを実行して結果を保存する処理です。通常のビューのように、参照のたびにソースの結合を再実行しません。ソースが後で変わっても、このテーブルを別途更新するまで結果は自動追随しません。",
+ "distractors_ja": [
+  "参照時に毎回結合し直すのは、CTASで保存したテーブルの動作ではありません。",
+  "作成時に実体化した結果を、その後はテーブルとして読み取ります。",
+  "CTASは自動更新キャッシュを構築する機能ではありません。",
+  "一貫性のあるスナップショットという点とは別に、毎回結合するという前提が誤りです。",
+  "参照のたびに結果を書き直す、自動更新の仕組みはありません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-ddl-create-table-using",
+ "references": [
+  "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-ddl-create-table-using",
+  "https://docs.databricks.com/aws/en/data-engineering/tables-views",
+  "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-ddl-create-view"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

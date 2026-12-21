@@ -1,0 +1,34 @@
+{
+ "stem": "Five Databricks compute configurations each provide 400 GB of aggregate worker memory and 160 aggregate worker cores. Each worker VM runs one Spark executor.\n\nAn extremely long-running Spark job must remain as resilient as possible to the loss of one or more worker VMs. Which configuration provides the greatest fault tolerance and is best positioned to complete the job after worker failures?",
+ "options": [
+  "A. 8 worker VMs, with 50 GB of memory and 20 cores per executor",
+  "B. 16 worker VMs, with 25 GB of memory and 10 cores per executor",
+  "C. 1 worker VM, with 400 GB of memory and 160 cores for its executor",
+  "D. 4 worker VMs, with 100 GB of memory and 40 cores per executor",
+  "E. 2 worker VMs, with 200 GB of memory and 80 cores per executor"
+ ],
+ "stem_ja": "5つのDatabricksコンピュート構成は、いずれもワーカー全体で400 GBのメモリと160コアを提供します。各ワーカーVMではSparkエグゼキューターが1つ動作します。\n\n非常に長時間実行されるSparkジョブについて、1台以上のワーカーVMが失われても、可能な限り処理を継続できるようにしたいと考えています。ワーカー障害に対する耐性が最も高く、障害後もジョブを完了しやすい構成はどれですか。",
+ "options_ja": [
+  "ワーカーVMを8台使用し、各エグゼキューターに50 GBのメモリと20コアを割り当てる。",
+  "ワーカーVMを16台使用し、各エグゼキューターに25 GBのメモリと10コアを割り当てる。",
+  "ワーカーVMを1台使用し、そのエグゼキューターに400 GBのメモリと160コアを割り当てる。",
+  "ワーカーVMを4台使用し、各エグゼキューターに100 GBのメモリと40コアを割り当てる。",
+  "ワーカーVMを2台使用し、各エグゼキューターに200 GBのメモリと80コアを割り当てる。"
+ ],
+ "explanation_ja": "総メモリと総コア数が同じなら、1台の障害で失う資源の割合を比較します。16台構成なら1台の損失は全体の1/16＝6.25%で最小です。Sparkは失われたタスクなどを残りのワーカーで再実行できるため、「故障の影響を小さく分散する」構成が有利です。",
+ "distractors_ja": [
+  "1台失うと12.5%の資源を失い、16台構成より影響が大きくなります。",
+  "1台の損失が6.25%で、選択肢の中で最も小さい構成です。",
+  "唯一のワーカーが失われると、実行用のワーカー資源が残りません。",
+  "1台の損失が25%で、少数のVMに障害の影響が集中します。",
+  "1台の損失で半分の資源を失うため、耐障害性の条件に不利です。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/compute/configure",
+ "references": [
+  "https://docs.databricks.com/aws/en/compute/configure",
+  "https://spark.apache.org/docs/latest/rdd-programming-guide.html",
+  "https://spark.apache.org/docs/latest/configuration.html"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nverify",
+ "stem_ja": "「verify」の意味として最も適切なものを選んでください。",
+ "options": [
+  "正しい・訂正する・正確性",
+  "指定する・仕様・明示する",
+  "確認する・検証可能な・検証",
+  "覆う・対象を網羅する・網羅範囲"
+ ],
+ "options_ja": [
+  "正しい・訂正する・正確性",
+  "指定する・仕様・明示する",
+  "確認する・検証可能な・検証",
+  "覆う・対象を網羅する・網羅範囲"
+ ],
+ "explanation_ja": "verify ＝ 確認する・検証可能な・検証。\nvalidは形式・条件に適合、correctは答えが正しい。",
+ "distractors_ja": [
+  "これは correct の意味です。verify は「確認する・検証可能な・検証」です。",
+  "これは specify の意味です。verify は「確認する・検証可能な・検証」です。",
+  "正解。verify は「確認する・検証可能な・検証」です。",
+  "これは cover の意味です。verify は「確認する・検証可能な・検証」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

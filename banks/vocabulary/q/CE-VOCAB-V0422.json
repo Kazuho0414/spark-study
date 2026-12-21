@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nconnect",
+ "stem_ja": "「connect」の意味として最も適切なものを選んでください。",
+ "options": [
+  "正しい・訂正する・正確性",
+  "構築する・構築",
+  "接続する・接続",
+  "同期する・同期"
+ ],
+ "options_ja": [
+  "正しい・訂正する・正確性",
+  "構築する・構築",
+  "接続する・接続",
+  "同期する・同期"
+ ],
+ "explanation_ja": "connect ＝ 接続する・接続。",
+ "distractors_ja": [
+  "これは correct の意味です。connect は「接続する・接続」です。",
+  "これは construct の意味です。connect は「接続する・接続」です。",
+  "正解。connect は「接続する・接続」です。",
+  "これは synchronize の意味です。connect は「接続する・接続」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

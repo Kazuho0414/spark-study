@@ -1,0 +1,46 @@
+{
+ "stem": "A developer uses rdd.foreach(print) in a remotely distributed PySpark application to inspect records. The action succeeds, but the records do not appear in the driver console. Assume worker output is not automatically aggregated into that console. What is the most direct explanation?",
+ "options": [
+  "The function runs in executor tasks, so its output goes to executor-side stdout rather than directly to driver stdout.",
+  "Driver stdout is disabled whenever more than one partition exists.",
+  "foreach silently discards all function calls when data is cached.",
+  "The print function is converted into a SQL query and its result is stored in the metastore."
+ ],
+ "stem_ja": "A developer uses rdd.foreach(print) in a remotely distributed PySpark application to inspect records. The action succeeds, but the records do not appear in the driver console. Assume worker output is not automatically aggregated into that console. What is the most direct explanation?",
+ "options_ja": [
+  "The function runs in executor tasks, so its output goes to executor-side stdout rather than directly to driver stdout.",
+  "Driver stdout is disabled whenever more than one partition exists.",
+  "foreach silently discards all function calls when data is cached.",
+  "The print function is converted into a SQL query and its result is stored in the metastore."
+ ],
+ "explanation_ja": "task内のprintはそのtaskを実行するexecutor側へ出力する。driver consoleにないことだけでaction未実行と判断しない。",
+ "distractors_ja": [
+  "正答。driverとexecutorで標準出力の場所が異なる。",
+  "partition数によってdriver stdoutを無効にする規則ではない。",
+  "cacheの有無でforeachの関数呼出しを省略する規則ではない。",
+  "printをSQLへ変換してmetastoreへ保存しない。"
+ ],
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/rdd-programming-guide.html#printing-elements-of-an-rdd"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/rdd-programming-guide.html#printing-elements-of-an-rdd",
+ "validation": "公式文書と選択肢の整合性を確認。実行未検証。",
+ "revision": null,
+ "images": [],
+ "feedback_ja": {
+  "stem": "開発者は、リモートで分散実行するPySparkアプリケーションで、レコードを確認するためにrdd.foreach(print)を使います。アクションは成功しましたが、レコードはDriverのコンソールに表示されません。Workerの出力が、そのコンソールへ自動集約されないものとします。最も直接的な理由はどれですか？",
+  "options": [
+   "関数はExecutorのタスク内で実行されるため、出力先はDriverの標準出力ではなく、Executor側の標準出力になる。",
+   "パーティションが複数あると、Driverの標準出力が無効になる。",
+   "データがキャッシュされていると、foreachはすべての関数呼び出しを黙って破棄する。",
+   "print関数はSQLクエリに変換され、その結果がメタストアに格納される。"
+  ],
+  "explanation": "foreach内のprintは、実行先のエグゼキューターの標準出力へ出ます。ドライバーの画面に出ないことだけで、タスクが実行されていないとは判断できません。",
+  "reasons": [
+   "ドライバーとエグゼキューターで標準出力の場所が異なる。",
+   "パーティション数によってドライバー stdoutを無効にする規則ではない。",
+   "cacheの有無でforeachの関数呼出しを省略する規則ではない。",
+   "printをSQLへ変換してmetastoreへ保存しない。"
+  ]
+ }
+}

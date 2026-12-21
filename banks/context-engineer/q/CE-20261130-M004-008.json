@@ -1,0 +1,31 @@
+{
+ "stem": "A city council's planning agent answers residents' questions from bylaw PDFs stored in a Unity Catalog volume.\n\nA nightly job parses each new or changed file, splits it into chunks and appends the rows to main.civic.bylaw_chunks, giving every chunk a fresh random ID. A Delta Sync index with managed embeddings is built on that table and runs a Triggered sync after the job.\n\nIn March the parking bylaw file was replaced with a new version, and the repealed noise bylaw file was deleted from the volume. Traces now show the agent quoting both the old and the new parking fees and still citing the repealed noise rules, although every sync since March has succeeded.\n\nWhich change fixes this while keeping incremental syncs?",
+ "options": [
+  "Switch the index to Continuous mode, so the replaced and deleted bylaw files reach the index within seconds of the nightly job.",
+  "Filter every query on the load date of the latest job run, so only chunks written by the most recent run come back to the agent.",
+  "Key each chunk by its source document, and have the job replace a changed file's chunks and delete a removed file's chunks.",
+  "Rebuild the index after every nightly job, so all vectors are computed again from the current contents of the chunk table."
+ ],
+ "source_explanation": "A Delta Sync index mirrors its source table, so it can only be as current as the chunk rows themselves. An append-only job with random chunk IDs never removes the chunks of a replaced or deleted file, so the old text stays searchable no matter how often the index syncs.\n\nKeying chunks by their source document lets the job delete or replace that document's rows, for example with a MERGE, and change data feed records those deletes for the next incremental sync.\n\nIn practice: treat the chunk table as a mirror of the volume, and make the ingestion job handle updates and deletions, not only new files.\n\nResources:\n• [Databricks Docs — Databricks AI Search](https://docs.databricks.com/aws/en/vector-search/vector-search)\n• [Databricks Docs — Use change data feed on Databricks](https://docs.databricks.com/aws/en/delta/delta-change-data-feed)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://docs.databricks.com/aws/en/vector-search/vector-search",
+  "https://docs.databricks.com/aws/en/delta/delta-change-data-feed"
+ ],
+ "stem_ja": "ある市議会の計画エージェントは、Unity Catalogボリュームに保存された条例PDFを使って住民の質問に答える。\n\n夜間ジョブは新規・変更済みの各ファイルを解析してチャンクに分割し、各チャンクに新しいランダムIDを付けて main.civic.bylaw_chunks に行を追記する。このテーブル上にはマネージド埋め込みを使うDelta Syncインデックスが構築され、ジョブ後にTriggered同期が実行される。\n\n3月に駐車条例ファイルが新版に置き換わり、廃止された騒音条例のファイルがボリュームから削除された。それ以降の同期はすべて成功しているのに、トレースには新旧両方の駐車料金を引用し、廃止された騒音規則にも引き続き言及する様子が示される。\n\n増分同期を維持してこの問題を解決する変更はどれか？",
+ "options_ja": [
+  "インデックスをContinuousモードに切り替え、置き換えられた条例ファイルや削除された条例ファイルを夜間ジョブから数秒以内にインデックスへ反映する。",
+  "すべてのクエリを最新ジョブ実行のロード日でフィルターし、直近の実行で書かれたチャンクだけをエージェントに返す。",
+  "各チャンクを元文書に対応付け、変更されたファイルのチャンクを置換し、削除されたファイルのチャンクも削除するようジョブを変更する。",
+  "毎晩のジョブ後にインデックスを再構築し、チャンク表の現在の内容からすべてのベクトルを計算し直す。"
+ ],
+ "explanation_ja": "同期が反映するのは元のチャンク表の変更であり、ボリュームの削除を自動で推測するわけではない。ランダムIDで追記し続けると旧版も削除文書も表に残る。文書との対応を管理し、変更時は旧チャンクを置換、削除時は該当行を削除してから同期するのが根本対策。",
+ "distractors_ja": [
+  "同期頻度を上げても、元テーブルに残った旧チャンクは消えない。",
+  "前夜に変わらなかった有効な条例まで検索対象から外してしまう。",
+  "正解。変更・削除をチャンク表に正しく表現すれば増分同期で反映できる。",
+  "旧行が残る表から再構築しても、古い条例が再び索引に入る。"
+ ],
+ "validation": "提供されたMock Exam 4 問8。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

@@ -1,0 +1,31 @@
+{
+ "stem": "A data engineer is automating Databricks job monitoring with the Jobs API. The automation must discover saved jobs, inspect their recent runs to find failures, and start a new run of the same saved job when a failure is detected.\n\nWhich API sequence meets these requirements?",
+ "options": [
+  "A. Call `jobs/list`, inspect run results with `jobs/runs/list`, and start a new run of the failed job with `jobs/run-now`.",
+  "B. Call `jobs/get` to retrieve the job and use `jobs/update` to rerun it.",
+  "C. Call `jobs/list`, duplicate the failed job with `jobs/create`, and trigger the duplicate with `jobs/run-now`.",
+  "D. Call `jobs/runs/cancel` to remove the failed run, recreate the job with `jobs/create`, and trigger the replacement."
+ ],
+ "stem_ja": "データエンジニアはJobs APIでジョブ監視を自動化しています。保存済みジョブを発見し、最近の実行から失敗を見つけ、失敗時は同じ保存済みジョブの新しい実行を開始する必要があります。\n\n要件を満たすAPIの順序はどれですか。",
+ "options_ja": [
+  "jobs/listで一覧を取得し、jobs/runs/listで実行結果を調べ、失敗したジョブをjobs/run-nowで新たに起動する。",
+  "jobs/getで取得し、jobs/updateで再実行する。",
+  "jobs/listで取得し、jobs/createで失敗ジョブを複製してから、その複製をjobs/run-nowで実行する。",
+  "jobs/runs/cancelで失敗実行を除き、jobs/createで再作成して置換ジョブを実行する。"
+ ],
+ "explanation_ja": "ジョブの一覧、実行の一覧、保存済みジョブの起動はそれぞれlist、runs/list、run-nowです。updateは設定変更であり実行開始ではありません。同じ保存済みジョブを動かすので、createで複製する必要もありません。失敗した実行の部分修復とは異なり、この設問は新しい実行の開始を求めています。",
+ "distractors_ja": [
+  "保存定義の発見、失敗の確認、同じジョブの新規実行という3段階に対応します。",
+  "getは取得、updateは設定更新であり、updateを呼んでも新規実行は始まりません。",
+  "不要な複製を作り、同じ保存済みジョブを起動する条件に反します。",
+  "失敗済み実行をcancelする必要はなく、元のジョブを再作成する必要もありません。"
+ ],
+ "source_url": "https://docs.databricks.com/api/jobs/v2/list-jobs",
+ "references": [
+  "https://docs.databricks.com/api/jobs/v2/list-jobs",
+  "https://docs.databricks.com/api/jobs/v2/run",
+  "https://docs.databricks.com/api/jobs/v2"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

@@ -1,0 +1,46 @@
+{
+ "stem": "A scheduled file-streaming job must process all files available when the run starts, possibly in several micro-batches because maxFilesPerTrigger is configured, and then terminate automatically. The file source supports AvailableNow. Which writeStream trigger best fits this requirement?",
+ "options": [
+  ".trigger(processingTime='10 seconds')",
+  ".trigger(availableNow=True)",
+  ".trigger(continuous='1 second')",
+  "Omit the trigger so that the query waits indefinitely for more files."
+ ],
+ "explanation_ja": "AvailableNowは実行時点で利用可能なデータを処理し、自動終了する。maxFilesPerTriggerなどの制限を守って複数のmicro-batchに分割できる。原問22のバッチ量制御とは異なり、本問は有限の処理と自動終了を判断する。",
+ "distractors_ja": [
+  "定期的に処理し続けるため、対象を処理しただけでは自動終了しない。",
+  "正解。起動時に利用可能なデータを複数バッチで処理して終了する。",
+  "continuous処理のcheckpoint間隔を指定するもので、この有限ファイル処理の要件に合わない。",
+  "デフォルトのmicro-batchは新着データを待って継続する。"
+ ],
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/structured-streaming-programming-guide.html#triggers"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/structured-streaming-programming-guide.html#triggers",
+ "images": [],
+ "revision": null,
+ "validation": "公式Spark 3.5.6文書・選択肢・既存問題との論点差を確認。Spark実行は未検証。",
+ "stem_ja": "A scheduled file-streaming job must process all files available when the run starts, possibly in several micro-batches because maxFilesPerTrigger is configured, and then terminate automatically. The file source supports AvailableNow. Which writeStream trigger best fits this requirement?",
+ "options_ja": [
+  ".trigger(processingTime='10 seconds')",
+  ".trigger(availableNow=True)",
+  ".trigger(continuous='1 second')",
+  "Omit the trigger so that the query waits indefinitely for more files."
+ ],
+ "feedback_ja": {
+  "stem": "定期実行するファイルストリーミングジョブでは、実行開始時に利用可能なすべてのファイルを処理してから、自動的に終了する必要があります。maxFilesPerTriggerが設定されているため、処理は複数のマイクロバッチに分かれる場合があります。ファイルソースはAvailableNowをサポートしています。この要件に最も適したwriteStreamのトリガーはどれですか？",
+  "options": [
+   ".trigger(processingTime='10 seconds')",
+   ".trigger(availableNow=True)",
+   ".trigger(continuous='1 second')",
+   "トリガーを省略し、追加のファイルを無期限に待つようにする。"
+  ],
+  "explanation": "AvailableNowは、開始時点で利用可能なデータを処理して自動終了します。maxFilesPerTriggerに従い、複数のマイクロバッチへ分けて処理することもできます。",
+  "reasons": [
+   "定期的に処理し続けるため、対象を処理しただけでは自動終了しない。",
+   "起動時に利用可能なデータを複数バッチで処理して終了する。",
+   "continuous処理のcheckpoint間隔を指定するもので、この有限ファイル処理の要件に合わない。",
+   "デフォルトのmicro-batchは新着データを待って継続する。"
+  ]
+ }
+}

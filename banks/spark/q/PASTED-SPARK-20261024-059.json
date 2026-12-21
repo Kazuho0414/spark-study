@@ -1,0 +1,60 @@
+{
+ "stem": "A data scientist is working with a Spark DataFrame named customerDF that stores customer details. One of the columns, email, contains customer email addresses. The data scientist needs to split this column into two new columns: username and domain.\n\nWhich code snippet correctly separates the email column into username and domain?",
+ "options": [
+  "A.\n\n```\ncustomerDF.select(\n    col(\"email\").substr(0, 5).alias(\"username\"),\n    col(\"email\").substr(-5).alias(\"domain\")\n)\n```",
+  "B.\n\n```\ncustomerDF.withColumn(\"username\", split(col(\"email\"), \"@\").getItem(0)) \\\n          .withColumn(\"domain\", split(col(\"email\"), \"@\").getItem(1))\n```",
+  "C.\n\n```\ncustomerDF.withColumn(\"username\", substring_index(col(\"email\"), \"@\", 1)) \\\n          .withColumn(\"domain\", substring_index(col(\"email\"), \"@\", -1))\n```",
+  "D.\n\n```\ncustomerDF.select(\n    regexp_replace(col(\"email\"), \"@\", \"\").alias(\"username\"),\n    regexp_replace(col(\"email\"), \"@\", \"\").alias(\"domain\")\n)\n```"
+ ],
+ "explanation_ja": "通常のemailならsplitとsubstring_indexの両方でusernameとdomainを取り出せる。",
+ "distractors_ja": [
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.functions.substring_index.html",
+ "source_explanation": null,
+ "source_option_explanations": null,
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.functions.substring_index.html",
+  "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.functions.split.html",
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.functions.split.html"
+ ],
+ "images": [],
+ "revision": {
+  "id": "20261025-r1",
+  "reason": "split/getItemとsubstring_indexのどちらでも通常のemailを分割できる。",
+  "sources": [
+   "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.functions.substring_index.html",
+   "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.functions.split.html"
+  ],
+  "original_stem": "A data scientist is working with a Spark DataFrame named customerDF that stores customer details. One of the columns, email, contains customer email addresses. The data scientist needs to split this column into two new columns: username and domain.\n\nWhich code snippet correctly separates the email column into username and domain?",
+  "original_options": [
+   "A.\n\n```\ncustomerDF.select(\n    col(\"email\").substr(0, 5).alias(\"username\"),\n    col(\"email\").substr(-5).alias(\"domain\")\n)\n```",
+   "B.\n\n```\ncustomerDF.withColumn(\"username\", split(col(\"email\"), \"@\").getItem(0)) \\\n          .withColumn(\"domain\", split(col(\"email\"), \"@\").getItem(1))\n```",
+   "C.\n\n```\ncustomerDF.withColumn(\"username\", substring_index(col(\"email\"), \"@\", 1)) \\\n          .withColumn(\"domain\", substring_index(col(\"email\"), \"@\", -1))\n```",
+   "D.\n\n```\ncustomerDF.select(\n    regexp_replace(col(\"email\"), \"@\", \"\").alias(\"username\"),\n    regexp_replace(col(\"email\"), \"@\", \"\").alias(\"domain\")\n)\n```"
+  ],
+  "original_correct": [
+   "B"
+  ]
+ },
+ "validation": "公式仕様に基づき訂正。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "データサイエンティストは、顧客情報を格納したcustomerDFというSpark DataFrameを扱っています。email列には顧客のメールアドレスが含まれています。この列をusernameとdomainという2つの新しい列に分割する必要があります。\n\nemail列をusernameとdomainに正しく分割するコードはどれですか？",
+  "options": [
+   "```\ncustomerDF.select(\n    col(\"email\").substr(0, 5).alias(\"username\"),\n    col(\"email\").substr(-5).alias(\"domain\")\n)\n```",
+   "```\ncustomerDF.withColumn(\"username\", split(col(\"email\"), \"@\").getItem(0)) \\\n          .withColumn(\"domain\", split(col(\"email\"), \"@\").getItem(1))\n```",
+   "```\ncustomerDF.withColumn(\"username\", substring_index(col(\"email\"), \"@\", 1)) \\\n          .withColumn(\"domain\", substring_index(col(\"email\"), \"@\", -1))\n```",
+   "```\ncustomerDF.select(\n    regexp_replace(col(\"email\"), \"@\", \"\").alias(\"username\"),\n    regexp_replace(col(\"email\"), \"@\", \"\").alias(\"domain\")\n)\n```"
+  ],
+  "explanation": "長さではなく、@という区切り位置を使います。splitでできる配列は0始まりで、substring_indexは正のcountで前側、負のcountで後側を取り出せます。",
+  "reasons": [
+   "利用者名とドメインの長さは一定とは限りません。",
+   "区切り前後を配列の要素として取り出す方法です。",
+   "区切りの前と後を文字列のまま取り出す方法です。",
+   "@を消すだけでは、前後の文字列を分離できません。"
+  ]
+ }
+}

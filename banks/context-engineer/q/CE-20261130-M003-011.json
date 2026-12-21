@@ -1,0 +1,31 @@
+{
+ "stem": "A pharmaceutical research team runs an orchestrator agent that writes literature-review reports. It dispatches one sub-agent per research question, and each sub-agent searches a Databricks AI Search index of trial summaries.\n\nThe orchestrator used to saturate, so the team capped every sub-agent reply at 150 tokens of free text. Saturation is gone, but the reports now contradict themselves: one section states a dosing level is well tolerated, while another section, built from a different sub-agent, warns about the same dose.\n\nMLflow traces show the first sub-agent had found that the result applied only to adult cohorts, then dropped that condition to fit the cap.\n\nWhich change should the team make?",
+ "options": [
+  "Raise the cap so sub-agents return their full findings again, and add compaction in the orchestrator that summarizes the replies after each round.",
+  "Keep a token cap but give the sub-agents a fixed return schema with the conclusion, the conditions it holds under, the evidence identifiers and the confidence.",
+  "Have the orchestrator re-dispatch both sub-agents with a follow-up question whenever two sections disagree, and merge the second answers into the report.",
+  "Send each sub-agent the full orchestrator trace at dispatch so it knows which caveats other sections need, and keep the 150-token cap as it is."
+ ],
+ "source_explanation": "A raw size cap solves saturation but lets each sub-agent decide on its own what to throw away, and caveats such as population, dose range or date limits are the first to go.\n\nA return schema keeps replies short and tells the sub-agent which elements must survive: the conclusion, the conditions under which it holds, where the evidence is and how sure it is. With the conditions present, the orchestrator can see that the two sections describe different cohorts.\n\nIn practice: limit sub-agent replies by structure, not just by token count.\n\nResources:\n• [Anthropic Engineering — How we built our multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system)\n• [Anthropic Engineering — Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://www.anthropic.com/engineering/multi-agent-research-system",
+  "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
+ ],
+ "stem_ja": "製薬会社の研究チームは、文献レビュー報告書を書くオーケストレーターエージェントを実行しています。研究質問ごとに1つのサブエージェントを派遣し、各サブエージェントはDatabricks AI Searchの臨床試験要約インデックスを検索します。\n\nオーケストレーターのコンテキストが飽和していたため、チームはすべてのサブエージェントの回答を150トークンの自由形式テキストへ制限しました。飽和は解消しましたが、報告書に矛盾が生じています。ある節では特定の投与量の忍容性が良好だと述べる一方、別のサブエージェントに基づく節では同じ投与量について警告しています。\n\nMLflowトレースでは、最初のサブエージェントは結果が成人集団にのみ適用されると認識していましたが、上限に収めるためにその条件を削除していました。\n\nチームはどの変更を行うべきですか。",
+ "options_ja": [
+  "完全な調査結果を返す方式に戻し、オーケストレーター側でコンテキストを圧縮します。",
+  "トークン制限を維持しつつ、結論、適用条件、証拠ID、信頼度を含む固定スキーマで返させます。",
+  "2つの節が食い違うたびに、オーケストレーターが両方のサブエージェントへ追加質問して再派遣し、2回目の回答を報告書へ統合します。",
+  "各エージェントにコーディネーターの完全なトレースを渡し、150トークンの出力制限はそのままにします。"
+ ],
+ "explanation_ja": "短い出力でも、結論だけでは対象集団や適用条件が落ち、別のケースへ誤適用されます。結論・条件・証拠ID・信頼度を必須にした構造化出力で、判断に必要な情報を優先して残します。小ささだけを最適化せず、「どの条件でその結論が成り立つか」を引き継ぐことが重要です。",
+ "distractors_ja": [
+  "元の飽和を再発させやすく、重要な条件が必ず残るようには指定できていません。",
+  "出力の上限を守りながら、誤適用を防ぐ条件や根拠を明示的に引き継げます。",
+  "後から再調査しても、欠落に気付かない矛盾や誤適用には対応できません。",
+  "入力を増やしても出力時に注意条件が削られる問題は解決せず、追加費用も増えます。"
+ ],
+ "validation": "提供されたMock Exam 3 問11。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

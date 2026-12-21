@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\ntroubleshooting",
+ "stem_ja": "「troubleshooting」の意味として最も適切なものを選んでください。",
+ "options": [
+  "注意・モデルが注目すること",
+  "依頼・リクエスト・要求する",
+  "上流の・先行する処理側の",
+  "障害の原因を調べて解決する"
+ ],
+ "options_ja": [
+  "注意・モデルが注目すること",
+  "依頼・リクエスト・要求する",
+  "上流の・先行する処理側の",
+  "障害の原因を調べて解決する"
+ ],
+ "explanation_ja": "troubleshooting ＝ 障害の原因を調べて解決する。",
+ "distractors_ja": [
+  "これは attention の意味です。troubleshooting は「障害の原因を調べて解決する」です。",
+  "これは request の意味です。troubleshooting は「障害の原因を調べて解決する」です。",
+  "これは upstream の意味です。troubleshooting は「障害の原因を調べて解決する」です。",
+  "正解。troubleshooting は「障害の原因を調べて解決する」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

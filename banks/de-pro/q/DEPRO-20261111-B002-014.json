@@ -1,0 +1,35 @@
+{
+ "stem": "A governance team uses the following statement to process GDPR erasure requests against a Delta Lake table:\n\n```\nDELETE FROM users\nWHERE user_id IN (\n    SELECT user_id\n    FROM delete_requests\n);\n```\n\nAssume `user_id` uniquely identifies each user and `delete_requests` contains every user whose data must be removed.\n\nDoes successful execution guarantee that the affected records are no longer physically accessible?",
+ "options": [
+  "A. Yes. Delta Lake ACID guarantees cause `DELETE` to remove the records permanently from storage immediately.",
+  "B. No. Queries against the current table version continue returning cached deleted rows until the compute resource is restarted.",
+  "C. Yes. Delta caching is immediately refreshed so both the current and historical data files no longer contain the records.",
+  "D. No. Delta Lake provides transactional guarantees for deletions only when `DELETE` is included in a `MERGE INTO` statement.",
+  "E. No. Historical data files can retain the deleted records for time travel; obsolete files must be removed with `VACUUM`, with soft-deleted rows purged first when deletion vectors apply."
+ ],
+ "stem_ja": "ガバナンスチームが、Delta Lakeテーブルに対するGDPRの消去要求を、次の文で処理します。\n\n```\nDELETE FROM users\nWHERE user_id IN (\n    SELECT user_id\n    FROM delete_requests\n);\n```\n\nuser_idは各ユーザーを一意に識別し、delete_requestsには削除すべきすべてのユーザーが含まれるものとします。\n\n正常に実行された場合、対象レコードへ物理的にアクセスできなくなったことが保証されますか。",
+ "options_ja": [
+  "はい。Delta LakeのACID保証により、DELETEは直ちにレコードをストレージから完全削除する。",
+  "いいえ。コンピュートを再起動するまで、現在のテーブルへのクエリでもキャッシュされた削除済み行が返り続ける。",
+  "はい。Deltaキャッシュが直ちに更新され、現在と過去のすべてのデータファイルからレコードが消える。",
+  "いいえ。Delta Lakeで削除のトランザクション保証を得られるのは、MERGE INTOにDELETEを含めた場合だけである。",
+  "いいえ。タイムトラベル用の履歴ファイルに削除済みレコードが残る可能性がある。不要ファイルをVACUUMで削除し、削除ベクトルを使う場合は先にソフト削除された行をパージする必要がある。"
+ ],
+ "explanation_ja": "DELETEの成功は、現在のテーブルで行が見えなくなることを意味します。古いファイルの物理消去は別です。削除ベクトルによるソフト削除を必要に応じてパージし、保持期間を経た不要ファイルをVACUUMします。ACIDと即時の完全消去を同じ意味にしないでください。",
+ "distractors_ja": [
+  "トランザクションの正しさは保証されても、古いファイルの即時削除は意味しません。",
+  "現在の正しいスナップショットは削除を反映し、再起動が必須ではありません。",
+  "キャッシュ更新は、過去の物理ファイルを消去する処理ではありません。",
+  "単独のDELETEにも、Deltaのトランザクション保証があります。",
+  "論理削除と物理ファイルの削除を正しく区別しています。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/ldp/gdpr",
+ "references": [
+  "https://docs.databricks.com/aws/en/ldp/gdpr",
+  "https://docs.databricks.com/aws/en/tables/operations/vacuum",
+  "https://docs.databricks.com/aws/en/tables/features/deletion-vectors",
+  "https://docs.databricks.com/aws/en/tables/history"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

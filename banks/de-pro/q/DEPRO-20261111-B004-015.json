@@ -1,0 +1,35 @@
+{
+ "stem": "You are validating a suite of mathematical functions. One function computes the area under a curve by integrating another function over a specified range.\n\nConsider the following assertion:\n\n```\nassert myIntegrate(lambda x: x * x, 0, 3)[0] == 9\n```\n\nWhich type of test does this assertion represent?",
+ "options": [
+  "A. Unit",
+  "B. Manual",
+  "C. Functional",
+  "D. Integration"
+ ],
+ "stem_ja": "数学関数の一式を検証しています。そのうち1つは、指定区間で別の関数を積分し、曲線の下の面積を求めます。\n\n次のアサーションを考えてください。\n\n```\nassert myIntegrate(lambda x: x * x, 0, 3)[0] == 9\n```\n\nこれはどの種類のテストですか。",
+ "options_ja": [
+  "ユニットテスト",
+  "手動テスト",
+  "機能テスト",
+  "統合テスト"
+ ],
+ "explanation_ja": "既知の入力と期待値9を使い、自己完結した1つの関数の結果を検証しているためユニットテストです。関数名のIntegrateは数学の積分であり、複数コンポーネントの接続を確認するintegration testとは関係ありません。単語の印象ではなく、検証対象の範囲で判定します。",
+ "distractors_ja": [
+  "1つの関数を制御した入力と既知の期待値で検証しており、対象範囲が合います。",
+  "assertで自動的に期待値を確認するコードです。人が結果を見て判定する手動テストではありません。",
+  "広い分類では機能の検証ですが、このように単独関数を狭く検証する具体的分類はユニットです。",
+  "積分を計算することと統合テストは別です。複数システム間の連携を検証していません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/notebooks/testing",
+ "references": [
+  "https://docs.databricks.com/aws/en/notebooks/testing",
+  "https://docs.python.org/3/reference/simple_stmts.html",
+  "https://docs.databricks.com/aws/en/files/python-unit-tests",
+  "https://docs.databricks.com/aws/en/notebooks/test-notebooks",
+  "https://docs.python.org/3/library/unittest.html?utm_source=chatgpt.com",
+  "https://docs.python.org/3/library/unittest.html",
+  "https://docs.pytest.org/en/stable/reference/reference.html"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

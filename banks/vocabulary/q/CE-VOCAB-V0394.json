@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nlength",
+ "stem_ja": "「length」の意味として最も適切なものを選んでください。",
+ "options": [
+  "深さ・詳しさ",
+  "長さ",
+  "効果・影響",
+  "もはや〜ない"
+ ],
+ "options_ja": [
+  "深さ・詳しさ",
+  "長さ",
+  "効果・影響",
+  "もはや〜ない"
+ ],
+ "explanation_ja": "length ＝ 長さ。\n数量・集計対象・費用や評価単位を確認する。",
+ "distractors_ja": [
+  "これは depth の意味です。length は「長さ」です。",
+  "正解。length は「長さ」です。",
+  "これは effect の意味です。length は「長さ」です。",
+  "これは no longer の意味です。length は「長さ」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

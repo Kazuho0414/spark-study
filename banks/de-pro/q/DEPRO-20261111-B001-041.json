@@ -1,0 +1,35 @@
+{
+ "stem": "A data engineer is creating a reusable Databricks Auto Loader function for near-real-time JSON ingestion. The function must:\n\n- \nInfer the source schema automatically.\n\n- \nIncrementally process new files arriving in the source directory.\n\n- \nMaintain streaming progress across restarts.\n\n- \nEvolve the Delta target schema when new columns appear.\n\nAssume `target_table_path` identifies a Delta Lake location.\n\n```\ndef auto_load_json(\n    source_path: str,\n    checkpoint_path: str,\n    target_table_path: str\n):\n    (\n        spark.readStream\n            .format(\"cloudFiles\")\n            .option(\"cloudFiles.format\", \"json\")\n            .option(\n                \"cloudFiles.schemaLocation\",\n                checkpoint_path\n            )\n            .load(source_path)\n \n            _____\n    )\n```\n\nWhich code correctly completes the function?",
+ "options": [
+  "A.\n\n```\n.writeStream\n.format(\"delta\")\n.option(\"mergeSchema\", True)\n.start(target_table_path)\n```",
+  "B.\n\n```\n.writeStream\n.format(\"delta\")\n.option(\"checkpointLocation\", checkpoint_path)\n.option(\"mergeSchema\", True)\n.trigger(availableNow=True)\n.start(target_table_path)\n```",
+  "C.\n\n```\n.write\n.format(\"delta\")\n.option(\"checkpointLocation\", checkpoint_path)\n.option(\"mergeSchema\", True)\n.outputMode(\"append\")\n.save(target_table_path)\n```",
+  "D.\n\n```\n.write\n.format(\"delta\")\n.option(\"mergeSchema\", True)\n.mode(\"append\")\n.save(target_table_path)\n```",
+  "E.\n\n```\n.writeStream\n.format(\"delta\")\n.option(\"checkpointLocation\", checkpoint_path)\n.option(\"mergeSchema\", True)\n.start(target_table_path)\n```"
+ ],
+ "stem_ja": "データエンジニアが、準リアルタイムでJSONを取り込むための、再利用可能なDatabricks Auto Loader関数を作成しています。関数には次の要件があります。\n\n- ソースのスキーマを自動推論する。\n- ソースディレクトリへ新しく到着したファイルを増分処理する。\n- 再起動後もストリーミングの処理進捗を維持する。\n- 新しい列が現れたとき、Delta出力先のスキーマを進化させる。\n\n`target_table_path`はDelta Lakeの保存場所を表すものとします。\n\n```\ndef auto_load_json(\n    source_path: str,\n    checkpoint_path: str,\n    target_table_path: str\n):\n    (\n        spark.readStream\n            .format(\"cloudFiles\")\n            .option(\"cloudFiles.format\", \"json\")\n            .option(\n                \"cloudFiles.schemaLocation\",\n                checkpoint_path\n            )\n            .load(source_path)\n \n            _____\n    )\n```\n\n関数を正しく完成させるコードはどれですか。",
+ "options_ja": [
+  "```\n.writeStream\n.format(\"delta\")\n.option(\"mergeSchema\", True)\n.start(target_table_path)\n```",
+  "```\n.writeStream\n.format(\"delta\")\n.option(\"checkpointLocation\", checkpoint_path)\n.option(\"mergeSchema\", True)\n.trigger(availableNow=True)\n.start(target_table_path)\n```",
+  "```\n.write\n.format(\"delta\")\n.option(\"checkpointLocation\", checkpoint_path)\n.option(\"mergeSchema\", True)\n.outputMode(\"append\")\n.save(target_table_path)\n```",
+  "```\n.write\n.format(\"delta\")\n.option(\"mergeSchema\", True)\n.mode(\"append\")\n.save(target_table_path)\n```",
+  "```\n.writeStream\n.format(\"delta\")\n.option(\"checkpointLocation\", checkpoint_path)\n.option(\"mergeSchema\", True)\n.start(target_table_path)\n```"
+ ],
+ "explanation_ja": "入力はreadStreamなので出力もwriteStreamです。schemaLocationは推論スキーマ、checkpointLocationは処理進捗を保持し、役割が異なります。新しい列をDelta側へ受け入れるにはmergeSchemaを設定します。継続的な準リアルタイム処理なので、読み切って停止するAvailableNowを付けないEを選びます。",
+ "distractors_ja": [
+  "出力側のcheckpointLocationがなく、再起動時の処理進捗を永続化できません。",
+  "AvailableNowは開始時点のデータを処理して停止するため、継続的な取り込みではありません。",
+  "ストリーミングDataFrameに通常のwriteは使えず、outputModeの場所も不適切です。",
+  "readStreamの結果は、通常のバッチwriteでは書き込めません。",
+  "writeStream・進捗保存・Deltaのスキーマ進化を組み合わせています。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/schema",
+ "references": [
+  "https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/schema",
+  "https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader",
+  "https://docs.databricks.com/aws/en/structured-streaming/triggers",
+  "https://docs.databricks.com/aws/en/data-engineering/schema-evolution"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

@@ -1,0 +1,53 @@
+{
+ "stem": "Which of the following code snippets fails to return a DataFrame sorted alphabetically based on the column division?",
+ "options": [
+  "A.\nstoresDF.sort(asc(\"division\"))",
+  "B.\nstoresDF.orderBy([\"division\"], ascending=[1])",
+  "C.\nstoresDF.orderBy(col(\"division\").desc())",
+  "D.\nstoresDF.orderBy(\"division\")",
+  "E.\nstoresDF.sort(\"division\")"
+ ],
+ "explanation_ja": "アルファベット昇順に対してdescは逆方向。",
+ "distractors_ja": [
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.functions.desc.html",
+ "source_explanation": "Correct Answer: C\n\nWhy this option is correct\n\n`storesDF.orderBy(col(\"division\").desc())` does not return a DataFrame sorted alphabetically in ascending order. Instead, it sorts the column in descending order, which means the values would appear in reverse alphabetical order.\n\nExample behavior:\n\n```\nstoresDF.orderBy(col(\"division\").desc())\n```\n\nThis sorts values like:\n\nZ → Y → X → … → A\n\nHowever, the requirement is alphabetical order, which corresponds to ascending order.\n\nSpark documentation confirms that `desc()` explicitly specifies descending sorting for a column expression.\n\nDocumentation:\n[https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.functions.desc.html](https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.functions.desc.html)\n\nFoundational concept\n\nSpark DataFrames can be sorted using either `sort()` or `orderBy()`, which are interchangeable methods.\n\nAlphabetical sorting of strings follows the same rules as ascending sorting, meaning:\n\n- \nAscending order (A → Z) → alphabetical order\n\n- \nDescending order (Z → A) → reverse alphabetical order\n\nTypical ascending sort examples:\n\n```\ndf.orderBy(\"division\")\ndf.sort(\"division\")\ndf.orderBy(col(\"division\").asc())\n```\n\nDocumentation:\n[https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.orderBy.html](https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.orderBy.html)\n\nWhy the other options are not the best choice\n\nA. `storesDF.sort(asc(\"division\"))`\n\nThis correctly sorts the column in ascending order, which corresponds to alphabetical sorting.\n\nDocumentation:\n[https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.functions.asc.html](https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.functions.asc.html)\n\nB. `storesDF.orderBy([\"division\"], ascending=[1])`\n\nThis is valid syntax. The parameter `ascending=[1]` means True, so the DataFrame is sorted in ascending alphabetical order.\n\nD. `storesDF.orderBy(\"division\")`\n\nThis sorts the column in ascending order by default, which produces alphabetical ordering.\n\nE. `storesDF.sort(\"division\")`\n\n`sort()` is an alias for `orderBy()` and also sorts ascending by default, producing alphabetical order.\n\nKey takeaway for the exam\n\nIn Spark:\n\n- \nAscending sorting (`asc()` or default) → alphabetical order for strings\n\n- \nDescending sorting (`desc()`) → reverse alphabetical order\n\nTherefore, the only snippet that fails to produce alphabetical sorting is the one using `desc()`, which is option C.",
+ "source_option_explanations": [
+  "A. `storesDF.sort(asc(\"division\"))`\n\nThis correctly sorts the column in ascending order, which corresponds to alphabetical sorting.",
+  "B. `storesDF.orderBy([\"division\"], ascending=[1])`\n\nThis is valid syntax. The parameter `ascending=[1]` means True, so the DataFrame is sorted in ascending alphabetical order.",
+  "Correct Answer: C\n\nWhy this option is correct\n\n`storesDF.orderBy(col(\"division\").desc())` does not return a DataFrame sorted alphabetically in ascending order. Instead, it sorts the column in descending order, which means the values would appear in reverse alphabetical order.\n\nExample behavior:\n\n```\nstoresDF.orderBy(col(\"division\").desc())\n```\n\nThis sorts values like:\n\nZ → Y → X → … → A\n\nHowever, the requirement is alphabetical order, which corresponds to ascending order.\n\nSpark documentation confirms that `desc()` explicitly specifies descending sorting for a column expression.",
+  "D. `storesDF.orderBy(\"division\")`\n\nThis sorts the column in ascending order by default, which produces alphabetical ordering.",
+  "E. `storesDF.sort(\"division\")`\n\n`sort()` is an alias for `orderBy()` and also sorts ascending by default, producing alphabetical order."
+ ],
+ "references": [
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.functions.desc.html",
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.orderBy.html",
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.functions.asc.html"
+ ],
+ "images": [],
+ "revision": null,
+ "validation": "設問・全選択肢を静的確認。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "division列を基準にアルファベット順に並べたDataFrameを返すことができないコードはどれですか？",
+  "options": [
+   "storesDF.sort(asc(\"division\"))",
+   "storesDF.orderBy([\"division\"], ascending=[1])",
+   "storesDF.orderBy(col(\"division\").desc())",
+   "storesDF.orderBy(\"division\")",
+   "storesDF.sort(\"division\")"
+  ],
+  "explanation": "この問題は『返さないもの』を選びます。sortとorderByの既定は昇順ですが、descを付けると降順になり、要求と逆になります。",
+  "reasons": [
+   "ascを指定しているので昇順です。",
+   "1はTrueとして扱われ、この指定は昇順です。",
+   "descが降順を指定するため、昇順の要件を満たしません。",
+   "既定の昇順になります。",
+   "sortも既定では昇順です。"
+  ]
+ }
+}

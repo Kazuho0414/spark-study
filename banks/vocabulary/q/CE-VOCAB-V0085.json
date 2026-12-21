@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\ndocument",
+ "stem_ja": "「document」の意味として最も適切なものを選んでください。",
+ "options": [
+  "文書・文書化・ドキュメント",
+  "チャンク・文書を分割したまとまり",
+  "検索・分析対象の文書集合",
+  "索引・インデックス・索引化する"
+ ],
+ "options_ja": [
+  "文書・文書化・ドキュメント",
+  "チャンク・文書を分割したまとまり",
+  "検索・分析対象の文書集合",
+  "索引・インデックス・索引化する"
+ ],
+ "explanation_ja": "document ＝ 文書・文書化・ドキュメント。\nsourceは情報源、document/corpusは文書、indexは検索用構造。",
+ "distractors_ja": [
+  "正解。document は「文書・文書化・ドキュメント」です。",
+  "これは chunk の意味です。document は「文書・文書化・ドキュメント」です。",
+  "これは corpus の意味です。document は「文書・文書化・ドキュメント」です。",
+  "これは index の意味です。document は「文書・文書化・ドキュメント」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

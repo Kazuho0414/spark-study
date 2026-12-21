@@ -1,0 +1,48 @@
+{
+ "stem": "A platform engineer is creating an account-wide report from `system.billing.usage`. The report must calculate the total daily DBU-based compute usage across all Databricks workspaces and separate the results by SKU.\n\nWhich SQL statement correctly produces the required report?",
+ "options": [
+  "A.\n\n```\nSELECT\n  DATE_TRUNC('day', usage_start_time) AS usage_day,\n  sku_name,\n  SUM(dbus) AS daily_dbus\nFROM system.billing.usage\nWHERE sku_name IS NOT NULL\nGROUP BY usage_day, sku_name;\n```",
+  "B.\n\n```\nSELECT\n  CAST(usage_start_time AS DATE) AS usage_day,\n  sku_name,\n  COUNT(usage_quantity) AS usage_count\nFROM system.billing.usage\nGROUP BY usage_day, sku_name\nORDER BY usage_day;\n```",
+  "C.\n\n```\nSELECT\n  DATE_TRUNC('day', usage_start_time) AS usage_day,\n  sku_name,\n  SUM(usage_quantity) AS total_daily_dbus\nFROM system.billing.usage\nWHERE usage_quantity IS NOT NULL\n  AND usage_unit = 'DBU'\nGROUP BY usage_day, sku_name\nORDER BY usage_day;\n```",
+  "D.\n\n```\nSELECT\n  TO_DATE(usage_start_time) AS usage_day,\n  sku_name,\n  SUM(usage_quantity) AS total_dbus\nFROM system.billing.usage\nGROUP BY usage_day\nORDER BY usage_day;\n```"
+ ],
+ "stem_ja": "プラットフォームエンジニアはsystem.billing.usageからアカウント全体のレポートを作っています。すべてのDatabricksワークスペースのDBU単位のコンピュートの日次合計利用量を計算し、SKU別に分ける必要があります。\n\n要求されたレポートを正しく生成するSQLはどれですか。",
+ "options_ja": [
+  "```\nSELECT\n  DATE_TRUNC('day', usage_start_time) AS usage_day,\n  sku_name,\n  SUM(dbus) AS daily_dbus\nFROM system.billing.usage\nWHERE sku_name IS NOT NULL\nGROUP BY usage_day, sku_name;\n```",
+  "```\nSELECT\n  CAST(usage_start_time AS DATE) AS usage_day,\n  sku_name,\n  COUNT(usage_quantity) AS usage_count\nFROM system.billing.usage\nGROUP BY usage_day, sku_name\nORDER BY usage_day;\n```",
+  "```\nSELECT\n  DATE_TRUNC('day', usage_start_time) AS usage_day,\n  sku_name,\n  SUM(usage_quantity) AS total_daily_dbus\nFROM system.billing.usage\nWHERE usage_quantity IS NOT NULL\n  AND usage_unit = 'DBU'\nGROUP BY usage_day, sku_name\nORDER BY usage_day;\n```",
+  "```\nSELECT\n  TO_DATE(usage_start_time) AS usage_day,\n  sku_name,\n  SUM(usage_quantity) AS total_dbus\nFROM system.billing.usage\nGROUP BY usage_day\nORDER BY usage_day;\n```"
+ ],
+ "explanation_ja": "使用量はusage_quantityをSUMで合計し、日付とsku_nameでGROUP BYします。課金テーブルにはDBU以外の単位もあるため、usage_unitをDBUへ限定します。COUNTでは利用量でなく行数になり、dbusという列もありません。",
+ "distractors_ja": [
+  "system.billing.usageにdbusという使用量列はなく、usage_quantityを使います。",
+  "COUNTは使用量の合計ではなく、非NULLの使用量行の件数を数えます。",
+  "日付とSKUで分類してusage_quantityを合計する、選択肢中で正しい集計です。",
+  "sku_nameをSELECTするのにGROUP BYへ含めておらず、SKU別の集計が成立しません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/admin/system-tables/billing",
+ "references": [
+  "https://docs.databricks.com/aws/en/admin/system-tables/billing",
+  "https://docs.databricks.com/aws/en/admin/usage/system-tables",
+  "https://docs.databricks.com/aws/en/admin/system-tables/"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。",
+ "revision": {
+  "id": "DEPRO-JA-20261111",
+  "reason": "DBU対象を明示し、正解SQLにusage_unit = DBUの絞り込みを追加。",
+  "original_correct": [
+   "C"
+  ],
+  "original_stem": "A platform engineer is creating an account-wide report from `system.billing.usage`. The report must calculate the total daily usage across all Databricks workspaces and separate the results by SKU.\n\nWhich SQL statement correctly produces the required report?",
+  "original_options": [
+   "A.\n\n```\nSELECT\n  DATE_TRUNC('day', usage_start_time) AS usage_day,\n  sku_name,\n  SUM(dbus) AS daily_dbus\nFROM system.billing.usage\nWHERE sku_name IS NOT NULL\nGROUP BY usage_day, sku_name;\n```",
+   "B.\n\n```\nSELECT\n  CAST(usage_start_time AS DATE) AS usage_day,\n  sku_name,\n  COUNT(usage_quantity) AS usage_count\nFROM system.billing.usage\nGROUP BY usage_day, sku_name\nORDER BY usage_day;\n```",
+   "C.\n\n```\nSELECT\n  DATE_TRUNC('day', usage_start_time) AS usage_day,\n  sku_name,\n  SUM(usage_quantity) AS total_daily_dbus\nFROM system.billing.usage\nWHERE usage_quantity IS NOT NULL\nGROUP BY usage_day, sku_name\nORDER BY usage_day;\n```",
+   "D.\n\n```\nSELECT\n  TO_DATE(usage_start_time) AS usage_day,\n  sku_name,\n  SUM(usage_quantity) AS total_dbus\nFROM system.billing.usage\nGROUP BY usage_day\nORDER BY usage_day;\n```"
+  ],
+  "sources": [
+   "https://docs.databricks.com/aws/en/admin/system-tables/billing"
+  ]
+ }
+}

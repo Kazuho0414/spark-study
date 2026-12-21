@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nhierarchy",
+ "stem_ja": "「hierarchy」の意味として最も適切なものを選んでください。",
+ "options": [
+  "図表の説明文・キャプション",
+  "階層・階層構造の",
+  "グラフ・処理の接続構造",
+  "情報源・元データ・ソース"
+ ],
+ "options_ja": [
+  "図表の説明文・キャプション",
+  "階層・階層構造の",
+  "グラフ・処理の接続構造",
+  "情報源・元データ・ソース"
+ ],
+ "explanation_ja": "hierarchy ＝ 階層・階層構造の。",
+ "distractors_ja": [
+  "これは captions の意味です。hierarchy は「階層・階層構造の」です。",
+  "正解。hierarchy は「階層・階層構造の」です。",
+  "これは graph の意味です。hierarchy は「階層・階層構造の」です。",
+  "これは source の意味です。hierarchy は「階層・階層構造の」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

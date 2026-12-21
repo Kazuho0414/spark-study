@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nenrichment",
+ "stem_ja": "「enrichment」の意味として最も適切なものを選んでください。",
+ "options": [
+  "契約に関する専門領域",
+  "構築する・構築",
+  "付加情報で補強する・情報拡充",
+  "制約する・制約条件"
+ ],
+ "options_ja": [
+  "契約に関する専門領域",
+  "構築する・構築",
+  "付加情報で補強する・情報拡充",
+  "制約する・制約条件"
+ ],
+ "explanation_ja": "enrichment ＝ 付加情報で補強する・情報拡充。",
+ "distractors_ja": [
+  "これは contract-domain の意味です。enrichment は「付加情報で補強する・情報拡充」です。",
+  "これは construct の意味です。enrichment は「付加情報で補強する・情報拡充」です。",
+  "正解。enrichment は「付加情報で補強する・情報拡充」です。",
+  "これは constrain の意味です。enrichment は「付加情報で補強する・情報拡充」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

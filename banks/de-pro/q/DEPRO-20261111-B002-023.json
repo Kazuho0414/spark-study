@@ -1,0 +1,35 @@
+{
+ "stem": "A Delta Lake table contains the following columns:\n\n```\nuser_id LONG\npost_text STRING\npost_id STRING\nlongitude FLOAT\nlatitude FLOAT\npost_time TIMESTAMP\ndate DATE\n```\n\nThe table is partitioned by `date`, and file-level data-skipping statistics are available for `longitude`. The following filter is applied:\n\n```\nWHERE longitude < 20\n  AND longitude > -20\n```\n\nHow does Delta Lake initially reduce the amount of data read?",
+ "options": [
+  "A. Delta log statistics identify date partitions that might contain longitude values in the requested range.",
+  "B. No file skipping occurs because the query does not filter on the `date` partition column.",
+  "C. Row-level statistics in the Delta transaction log identify the individual records satisfying the filter.",
+  "D. Per-file statistics in the Delta log identify data files that might contain records within the longitude range.",
+  "E. The query engine scans every Parquet footer to identify each qualifying row before reading data."
+ ],
+ "stem_ja": "Delta Lakeテーブルに次の列があります。\n\n```\nuser_id LONG\npost_text STRING\npost_id STRING\nlongitude FLOAT\nlatitude FLOAT\npost_time TIMESTAMP\ndate DATE\n```\n\nテーブルはdateでパーティション分割され、longitudeについてファイル単位のデータスキッピング統計が利用できます。次のフィルターを適用しました。\n\n```\nWHERE longitude < 20\n  AND longitude > -20\n```\n\nDelta Lakeは、最初にどのように読み取りデータ量を減らしますか。",
+ "options_ja": [
+  "Deltaログの統計から、指定範囲のlongitudeを含む可能性がある日付パーティションを特定する。",
+  "dateパーティション列を条件にしていないため、ファイルのスキップは行われない。",
+  "Deltaトランザクションログの行単位統計から、条件を満たす個々のレコードを特定する。",
+  "Deltaログのファイル単位統計から、指定したlongitudeの範囲のレコードを含む可能性があるデータファイルを特定する。",
+  "すべてのParquetフッターを走査し、データを読む前に条件を満たす各行を特定する。"
+ ],
+ "explanation_ja": "パーティション列以外でも、ファイル単位の最小・最大値があればデータスキッピングができます。longitudeの範囲と各ファイルの統計を比較し、一致し得ないファイルを読まずに済ませます。パーティションプルーニングと、ファイル単位のスキップを区別します。",
+ "distractors_ja": [
+  "ここで使うのはdateパーティションの条件ではなく、longitudeのファイル統計です。",
+  "非パーティション列でも、統計があれば不要ファイルをスキップできます。",
+  "Deltaログの標準統計は、個々の行ではなくファイル単位です。",
+  "ファイルの値の範囲から、読む必要があり得るファイルだけを残します。",
+  "ログの統計を使うため、すべてのフッターを開く必要はありません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/tables/data-skipping",
+ "references": [
+  "https://docs.databricks.com/aws/en/tables/data-skipping",
+  "https://docs.databricks.com/aws/en/delta/",
+  "https://docs.databricks.com/aws/en/tables/clustering",
+  "https://docs.databricks.com/aws/en/query/formats/parquet"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

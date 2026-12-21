@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nunacceptable",
+ "stem_ja": "「unacceptable」の意味として最も適切なものを選んでください。",
+ "options": [
+  "許容できない",
+  "許可されていない・権限のない",
+  "統制されていない・権限制御のない",
+  "正当な根拠がない"
+ ],
+ "options_ja": [
+  "許容できない",
+  "許可されていない・権限のない",
+  "統制されていない・権限制御のない",
+  "正当な根拠がない"
+ ],
+ "explanation_ja": "unacceptable ＝ 許容できない。\n否定・限定・例外・必須条件を読み落とすと選択の向きが逆になる。",
+ "distractors_ja": [
+  "正解。unacceptable は「許容できない」です。",
+  "これは unauthorized の意味です。unacceptable は「許容できない」です。",
+  "これは ungoverned の意味です。unacceptable は「許容できない」です。",
+  "これは unjustified の意味です。unacceptable は「許容できない」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

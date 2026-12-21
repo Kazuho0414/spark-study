@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nedit",
+ "stem_ja": "「edit」の意味として最も適切なものを選んでください。",
+ "options": [
+  "書き直す・再生成する",
+  "一覧・列挙する",
+  "監査・監査する",
+  "編集する・修正"
+ ],
+ "options_ja": [
+  "書き直す・再生成する",
+  "一覧・列挙する",
+  "監査・監査する",
+  "編集する・修正"
+ ],
+ "explanation_ja": "edit ＝ 編集する・修正。",
+ "distractors_ja": [
+  "これは rewrite の意味です。edit は「編集する・修正」です。",
+  "これは list の意味です。edit は「編集する・修正」です。",
+  "これは audit の意味です。edit は「編集する・修正」です。",
+  "正解。edit は「編集する・修正」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

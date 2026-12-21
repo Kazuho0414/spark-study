@@ -1,0 +1,46 @@
+{
+ "stem": "A reporting job selects customers who are not blocked. Every customers.id is non-null, but blocked.id may contain NULL. The current predicate is id NOT IN (SELECT id FROM blocked), and the job unexpectedly returns no rows. The engineer must retain every non-blocked customer using NOT IN. Which replacement is correct in Spark SQL?",
+ "options": [
+  "id NOT IN (SELECT COALESCE(id, customers.id) FROM blocked)",
+  "id NOT IN (SELECT id FROM blocked WHERE id IS NOT NULL)",
+  "id IN (SELECT id FROM blocked WHERE id IS NOT NULL)",
+  "id NOT IN (SELECT id FROM blocked) OR id IS NULL"
+ ],
+ "stem_ja": "A reporting job selects customers who are not blocked. Every customers.id is non-null, but blocked.id may contain NULL. The current predicate is id NOT IN (SELECT id FROM blocked), and the job unexpectedly returns no rows. The engineer must retain every non-blocked customer using NOT IN. Which replacement is correct in Spark SQL?",
+ "options_ja": [
+  "id NOT IN (SELECT COALESCE(id, customers.id) FROM blocked)",
+  "id NOT IN (SELECT id FROM blocked WHERE id IS NOT NULL)",
+  "id IN (SELECT id FROM blocked WHERE id IS NOT NULL)",
+  "id NOT IN (SELECT id FROM blocked) OR id IS NULL"
+ ],
+ "explanation_ja": "正解は右側のNULLを副問い合わせ内で除く方法。左側idは非NULLという条件がある。NOT INの比較集合にNULLがあると、不一致の値でもUNKNOWNになりWHEREを通らない。",
+ "distractors_ja": [
+  "右側NULLを各顧客自身のidに置き換えると、その顧客を除外してしまう。",
+  "正解。非NULLのブロック済みidだけを比較集合にする。",
+  "ブロック済み顧客を選ぶ逆の条件。",
+  "左側idは非NULLなのでORは救済にならず、右側NULLも残る。"
+ ],
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/sql-ref-null-semantics.html"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/sql-ref-null-semantics.html",
+ "validation": "公式文書と選択肢の整合性を確認。実行未検証。",
+ "revision": null,
+ "images": [],
+ "feedback_ja": {
+  "stem": "レポート作成ジョブは、ブロックされていない顧客を抽出します。customers.idはすべて非NULLですが、blocked.idにはNULLが含まれる場合があります。現在の条件はid NOT IN (SELECT id FROM blocked)であり、想定に反して1行も返されません。NOT INを使い、ブロックされていないすべての顧客を残す必要があります。Spark SQLでの正しい置き換えはどれですか？",
+  "options": [
+   "id NOT IN (SELECT COALESCE(id, customers.id) FROM blocked)",
+   "id NOT IN (SELECT id FROM blocked WHERE id IS NOT NULL)",
+   "id IN (SELECT id FROM blocked WHERE id IS NOT NULL)",
+   "id NOT IN (SELECT id FROM blocked) OR id IS NULL"
+  ],
+  "explanation": "NOT INの比較集合にnullがあると、不一致の値でも判定がUNKNOWNになり、WHEREを通りません。左IDが非nullという前提なので、右の副問い合わせからnullを除けば意図どおり比較できます。",
+  "reasons": [
+   "右側NULLを各顧客自身のidに置き換えると、その顧客を除外してしまう。",
+   "非NULLのブロック済みidだけを比較集合にする。",
+   "ブロック済み顧客を選ぶ逆の条件。",
+   "左側idは非NULLなのでORは救済にならず、右側NULLも残る。"
+  ]
+ }
+}

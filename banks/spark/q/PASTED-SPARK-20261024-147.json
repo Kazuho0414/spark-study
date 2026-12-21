@@ -1,0 +1,46 @@
+{
+ "stem": "Consider the following two DataFrames df1 and df2:\n\n```\ndf1 = spark.createDataFrame([(1, 'Alice', 1000), (2, 'Bob', 1500)], ['id', 'name', 'salary'])\n \ndf2 = spark.createDataFrame([(1, 'Alice', 'HR'), (2, 'Charlie', 'Engineering')], \n                            ['id', 'name', 'dept'])\n \n# Perform the join\njoined_df = df1.join(df2, X)\n```\n\nWhich expression should replace X to perform an inner join where both `id` and `name` must match between the two DataFrames?",
+ "options": [
+  "A.\n`(df1.id == df2.id) & (df1.name == df2.name)`",
+  "B.\n`(df1.id == df2.id)`",
+  "C.\n`['id', 'dept']`",
+  "D.\n`['id']`"
+ ],
+ "explanation_ja": "2つの等値条件を&で結び、両列の一致を要求する。",
+ "distractors_ja": [
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.join.html",
+ "source_explanation": "Correct Answer: A\n\n`(df1.id == df2.id) & (df1.name == df2.name)`\n\nWhy this option is correct\n\nThe requirement states that the join should occur only when both `id` and `name` match between `df1` and `df2`. This means the join condition must include two equality conditions combined with a logical AND operator.\n\nThe correct join expression is:\n\n```\njoined_df = df1.join(df2, (df1.id == df2.id) & (df1.name == df2.name))\n```\n\nExplanation:\n\n• `df1.id == df2.id` ensures matching IDs\n• `df1.name == df2.name` ensures matching names\n• `&` combines both conditions so that both must be true\n\nSince no join type is specified, Spark performs an inner join by default, meaning only rows satisfying both conditions will appear in the result.\n\nSpark documentation:\n[https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.join.html](https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.join.html)\n\nNeed-to-know foundational concept\n\nSpark allows joins in two primary ways:\n\n- \nColumn name list (when column names match)\n\n```\ndf1.join(df2, [\"id\"])\n```\n\n- \nExplicit join conditions\n\n```\ndf1.join(df2, df1.id == df2.id)\n```\n\nWhen joining on multiple columns with conditions, Spark requires a boolean expression combining conditions with `&`.\n\nExample:\n\n```\ndf1.join(df2, (df1.col1 == df2.col1) & (df1.col2 == df2.col2))\n```\n\nWhy the other options are not the best choice\n\nB. `(df1.id == df2.id)`\n\nThis only checks the id column, but the requirement states that both id and name must match.\n\nC. `['id', 'dept']`\n\nThis is invalid because:\n\n• `dept` does not exist in `df1`\n• Spark requires column names to exist in both DataFrames when using list-based joins.\n\nD. `['id']`\n\nThis performs a join only on the id column, ignoring the name condition, which does not satisfy the requirement.\n\nKey takeaway for the exam\n\nTo join on multiple conditions in Spark, use a boolean expression:\n\n```\ndf1.join(df2, (condition1) & (condition2))\n```\n\nExample pattern:\n\n```\ndf1.join(df2, (df1.colA == df2.colA) & (df1.colB == df2.colB))\n```\n\nThis ensures that all specified conditions must match for the join to succeed.",
+ "source_option_explanations": [
+  "Correct Answer: A\n\n`(df1.id == df2.id) & (df1.name == df2.name)`\n\nWhy this option is correct\n\nThe requirement states that the join should occur only when both `id` and `name` match between `df1` and `df2`. This means the join condition must include two equality conditions combined with a logical AND operator.\n\nThe correct join expression is:\n\n```\njoined_df = df1.join(df2, (df1.id == df2.id) & (df1.name == df2.name))\n```\n\nExplanation:\n\n• `df1.id == df2.id` ensures matching IDs\n• `df1.name == df2.name` ensures matching names\n• `&` combines both conditions so that both must be true\n\nSince no join type is specified, Spark performs an inner join by default, meaning only rows satisfying both conditions will appear in the result.",
+  "B. `(df1.id == df2.id)`\n\nThis only checks the id column, but the requirement states that both id and name must match.",
+  "C. `['id', 'dept']`\n\nThis is invalid because:\n\n• `dept` does not exist in `df1`\n• Spark requires column names to exist in both DataFrames when using list-based joins.",
+  "D. `['id']`\n\nThis performs a join only on the id column, ignoring the name condition, which does not satisfy the requirement.\n\nKey takeaway for the exam\n\nTo join on multiple conditions in Spark, use a boolean expression:\n\n```\ndf1.join(df2, (condition1) & (condition2))\n```"
+ ],
+ "references": [
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.join.html"
+ ],
+ "images": [],
+ "revision": null,
+ "validation": "設問・全選択肢を静的確認。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "次の2つのDataFrame df1とdf2を考えます。\n\n```\ndf1 = spark.createDataFrame([(1, 'Alice', 1000), (2, 'Bob', 1500)], ['id', 'name', 'salary'])\n \ndf2 = spark.createDataFrame([(1, 'Alice', 'HR'), (2, 'Charlie', 'Engineering')], \n                            ['id', 'name', 'dept'])\n \n# Perform the join\njoined_df = df1.join(df2, X)\n```\n\n2つのDataFrame間で`id`と`name`の両方が一致する内部結合を行うには、Xをどの式に置き換えるべきですか？",
+  "options": [
+   "`(df1.id == df2.id) & (df1.name == df2.name)`",
+   "`(df1.id == df2.id)`",
+   "`['id', 'dept']`",
+   "`['id']`"
+  ],
+  "explanation": "複数のColumn条件をANDで結ぶには、それぞれを括弧で囲んで&を使います。idだけなら、名前が異なる行まで一致してしまいます。",
+  "reasons": [
+   "2つの一致条件を両方要求できます。",
+   "同じidで名前が異なる行も結合されます。",
+   "deptは両方の共通列ではなく、要求されたnameでもありません。",
+   "nameの一致条件が抜けています。"
+  ]
+ }
+}

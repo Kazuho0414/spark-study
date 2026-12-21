@@ -1,0 +1,46 @@
+{
+ "stem": "A data engineer is working with a DataFrame named num_df defined as follows:\n\n```\nnum_df = spark.range(5).toDF(\"num\")\n```\n\nThe engineer has also defined the following Python UDF:\n\n```\ndef cubefunc(val):\n \n    return val ** 3\n```\n\nWhich of the following code snippets correctly registers this function as a Spark SQL UDF and applies it to the DataFrame `num_df`?",
+ "options": [
+  "A.spark.udf.register(\"cubeudf\", cubefunc, IntegerType())\nnum_df.selectExpr(\"cubeudf(num)\")",
+  "B.cubeudf = udf(cubefunc)\nnum_df.select(cubeudf(col(\"num\")))",
+  "C.spark.udf.register(\"cubeudf\", cubefunc, DoubleType())\nnum_df.selectExpr(\"cubeudf(num)\")",
+  "D.cubeudf = udf(cubefunc)\nnum_df.selectExpr(\"cubeudf(num)\")"
+ ],
+ "explanation_ja": "Python関数をSQL名としてregisterし、selectExprでその登録名を呼ぶ。戻り値と宣言したSpark型を一致させる。",
+ "distractors_ja": [
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/sql-ref-functions-udf-scalar.html",
+ "source_explanation": "Correct Answer: A.\n\nExplanation:\n\nIn Apache Spark, when a function needs to be used inside Spark SQL expressions (for example with `selectExpr()` or SQL queries), it must first be registered as a SQL UDF using `spark.udf.register()`.\n\nThe correct approach is:\n\n- \nRegister the Python function with a name.\n\n- \nSpecify the return type.\n\n- \nCall the function inside a SQL expression.\n\nOption A does exactly this:\n\n```\nspark.udf.register(\"cubeudf\", cubefunc, IntegerType())\nnum_df.selectExpr(\"cubeudf(num)\")\n```\n\nExecution flow:\n\n- \n`spark.udf.register()` registers the Python function as a Spark SQL UDF named `\"cubeudf\"`.\n\n- \nThe return type `IntegerType()` is declared so Spark knows how to serialize the output.\n\n- \n`selectExpr(\"cubeudf(num)\")` calls the UDF using SQL syntax.\n\nSince `num_df` is created with:\n\n```\nnum_df = spark.range(5).toDF(\"num\")\n```\n\nthe values in `num` are `0,1,2,3,4`. The result of the UDF would produce the cubes of those numbers.\n\nImportant conceptual point:\n\nSpark supports two main ways of using UDFs:\n\n- \nSQL UDF registration\n\n- \nUsed with SQL strings or `selectExpr()`\n\n- \nRequires `spark.udf.register()`\n\n- \nDataFrame API UDF\n\n- \nUsed with `select()` and column expressions\n\n- \nCreated with `udf()` and applied directly\n\nOfficial documentation:\n[https://spark.apache.org/docs/latest/sql-ref-functions-udf-scalar.html](https://spark.apache.org/docs/latest/sql-ref-functions-udf-scalar.html)\n\nWhy the other options are not the best choice:\n\nB.\n\n```\ncubeudf = udf(cubefunc)\nnum_df.select(cubeudf(col(\"num\")))\n```\n\nThis code does work for DataFrame API usage, but it does not register the function as a Spark SQL UDF. The question specifically asks to register the function as a Spark SQL UDF. Therefore this option does not satisfy the requirement.\n\nC.\n\n```\nspark.udf.register(\"cubeudf\", cubefunc, DoubleType())\nnum_df.selectExpr(\"cubeudf(num)\")\n```\n\nWhile this would technically run, the return type is incorrect. The function returns an integer (`val ** 3`). Declaring `DoubleType()` is inconsistent with the function output and is therefore not the correct registration.\n\nD.\n\n```\ncubeudf = udf(cubefunc)\nnum_df.selectExpr(\"cubeudf(num)\")\n```\n\nThis fails because `cubeudf` is not registered in the Spark SQL catalog. `selectExpr()` evaluates SQL expressions, and SQL cannot resolve `cubeudf` unless it has been registered using `spark.udf.register()`.\n\nNeed-to-know foundational concept:\n\nA Spark SQL UDF must be registered in the SparkSession catalog before it can be referenced in SQL expressions or `selectExpr()`. In contrast, DataFrame API UDFs created with `udf()` can only be used with column expressions inside DataFrame transformations.",
+ "source_option_explanations": [
+  "Correct Answer: A.\n\nExplanation:\n\nIn Apache Spark, when a function needs to be used inside Spark SQL expressions (for example with `selectExpr()` or SQL queries), it must first be registered as a SQL UDF using `spark.udf.register()`.\n\nThe correct approach is:\n\n- \nRegister the Python function with a name.\n\n- \nSpecify the return type.\n\n- \nCall the function inside a SQL expression.\n\nOption A does exactly this:\n\n```\nspark.udf.register(\"cubeudf\", cubefunc, IntegerType())\nnum_df.selectExpr(\"cubeudf(num)\")\n```\n\nExecution flow:\n\n- \n`spark.udf.register()` registers the Python function as a Spark SQL UDF named `\"cubeudf\"`.\n\n- \nThe return type `IntegerType()` is declared so Spark knows how to serialize the output.\n\n- \n`selectExpr(\"cubeudf(num)\")` calls the UDF using SQL syntax.\n\nSince `num_df` is created with:\n\n```\nnum_df = spark.range(5).toDF(\"num\")\n```\n\nthe values in `num` are `0,1,2,3,4`. The result of the UDF would produce the cubes of those numbers.\n\nImportant conceptual point:\n\nSpark supports two main ways of using UDFs:\n\n- \nSQL UDF registration\n\n- \nUsed with SQL strings or `selectExpr()`\n\n- \nRequires `spark.udf.register()`\n\n- \nDataFrame API UDF\n\n- \nUsed with `select()` and column expressions\n\n- \nCreated with `udf()` and applied directly",
+  "B.\n\n```\ncubeudf = udf(cubefunc)\nnum_df.select(cubeudf(col(\"num\")))\n```\n\nThis code does work for DataFrame API usage, but it does not register the function as a Spark SQL UDF. The question specifically asks to register the function as a Spark SQL UDF. Therefore this option does not satisfy the requirement.",
+  "C.\n\n```\nspark.udf.register(\"cubeudf\", cubefunc, DoubleType())\nnum_df.selectExpr(\"cubeudf(num)\")\n```\n\nWhile this would technically run, the return type is incorrect. The function returns an integer (`val ** 3`). Declaring `DoubleType()` is inconsistent with the function output and is therefore not the correct registration.",
+  "D.\n\n```\ncubeudf = udf(cubefunc)\nnum_df.selectExpr(\"cubeudf(num)\")\n```\n\nThis fails because `cubeudf` is not registered in the Spark SQL catalog. `selectExpr()` evaluates SQL expressions, and SQL cannot resolve `cubeudf` unless it has been registered using `spark.udf.register()`."
+ ],
+ "references": [
+  "https://spark.apache.org/docs/latest/sql-ref-functions-udf-scalar.html"
+ ],
+ "images": [],
+ "revision": null,
+ "validation": "設問・全選択肢を静的確認。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "データエンジニアが、次のように定義されたnum_dfというDataFrameを扱っています。\n\n```\nnum_df = spark.range(5).toDF(\"num\")\n```\n\nさらに、次のPython UDFを定義しています。\n\n```\ndef cubefunc(val):\n \n    return val ** 3\n```\n\nこの関数をSpark SQLのUDFとして正しく登録し、DataFrame num_dfへ適用するコードはどれですか。",
+  "options": [
+   "spark.udf.register(\"cubeudf\", cubefunc, IntegerType())\nnum_df.selectExpr(\"cubeudf(num)\")",
+   "cubeudf = udf(cubefunc)\nnum_df.select(cubeudf(col(\"num\")))",
+   "spark.udf.register(\"cubeudf\", cubefunc, DoubleType())\nnum_df.selectExpr(\"cubeudf(num)\")",
+   "cubeudf = udf(cubefunc)\nnum_df.selectExpr(\"cubeudf(num)\")"
+  ],
+  "explanation": "SQLの文字列式から関数名で呼ぶにはspark.udf.registerが必要です。この関数は整数を返すため、戻り値の宣言もIntegerTypeに合わせます。",
+  "reasons": [
+   "SQL名の登録と、整数の戻り値型の両方を満たします。",
+   "DataFrameのUDF呼出しですが、SQL名を登録していません。",
+   "Pythonの整数を返す関数とDoubleTypeの宣言が一致しません。",
+   "Python変数に代入しただけではSQLの関数名になりません。"
+  ]
+ }
+}

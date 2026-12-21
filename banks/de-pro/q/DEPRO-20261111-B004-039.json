@@ -1,0 +1,35 @@
+{
+ "stem": "Assume an Auto Loader stream uses the traditional default configuration, with no classic notification settings and no managed file-events service selected or available.\n\nHow does Auto Loader discover and process files?",
+ "options": [
+  "A. It configures cloud-provider queues and notifications and uses them to ingest newly arriving files incrementally.",
+  "B. It lists the source directory and materializes the target by querying every valid source file during each execution.",
+  "C. It creates webhooks that start a Databricks job and automatically merge new records using inferred business rules.",
+  "D. It lists the source directory to discover new files and incrementally processes each discovered file exactly once."
+ ],
+ "stem_ja": "Auto Loaderストリームは従来の既定設定を使い、クラシック通知の設定はなく、マネージドファイルイベントサービスも選択されていないか利用できないとします。\n\nAuto Loaderはどのようにファイルを発見・処理しますか。",
+ "options_ja": [
+  "クラウド提供者のキューと通知を設定し、新しく到着するファイルを増分取り込みする。",
+  "ソースディレクトリーを一覧し、毎回すべての有効ソースファイルをクエリして対象を実体化する。",
+  "ジョブを開始するWebhookを作り、推論した業務規則で新規レコードを自動MERGEする。",
+  "ソースディレクトリーを一覧して新しいファイルを発見し、発見した各ファイルを増分で1回ずつ処理する。"
+ ],
+ "explanation_ja": "明示された従来方式ではdirectory listingで新規ファイルを検出し、チェックポイントの進捗で既読を管理します。毎回全データを作り直すのではありません。現在の推奨ファイルイベント方式と、設問が指定する通知なしの方式を混同しないことが重要です。",
+ "distractors_ja": [
+  "通知方式の説明であり、通知設定もマネージドイベントもないという条件に合いません。",
+  "ディレクトリー一覧はしても、処理は進捗を追う増分方式で、毎回全ファイルを書き直しません。",
+  "Webhookや業務ルールに基づくMERGEをAuto Loaderが自動生成する仕組みではありません。",
+  "一覧で新規を検出し、チェックポイントで既読を管理する指定条件の動作です。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/file-detection-modes",
+ "references": [
+  "https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/file-detection-modes",
+  "https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/directory-listing-mode",
+  "https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/file-notification-mode",
+  "https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/",
+  "https://docs.databricks.com/aws/en/spark/api-options",
+  "https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/faq",
+  "https://docs.databricks.com/aws/en/connect/unity-catalog/cloud-storage/file-events-faq"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

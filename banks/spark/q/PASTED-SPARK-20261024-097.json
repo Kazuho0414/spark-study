@@ -1,0 +1,46 @@
+{
+ "stem": "A data engineer is developing an Apache Spark Structured Streaming application to process a continuous stream of JSON events in real time. The engineer wants the application to be fault-tolerant, ensuring that if a failure occurs, the stream can resume processing from the last successfully processed record. To support this behavior, the engineer plans to configure checkpointing.\n\nWhich code snippet correctly enables checkpointing for the streaming query?",
+ "options": [
+  "A.\nquery = streaming_df.writeStream\n.format(\"console\")\n.option(\"checkpoint\", \"/path/to/checkpoint\")\n.outputMode(\"append\")\n.start()",
+  "B.\nquery = streaming_df.writeStream\n.format(\"console\")\n.outputMode(\"append\")\n.option(\"checkpointLocation\", \"/path/to/checkpoint\")\n.start()",
+  "C.\nquery = streaming_df.writeStream\n.format(\"console\")\n.outputMode(\"complete\")\n.start()",
+  "D.\nquery = streaming_df.writeStream\n.format(\"console\")\n.outputMode(\"append\")\n.start()"
+ ],
+ "explanation_ja": "writeStreamのcheckpointLocationでoffsetや状態の回復情報を保存する。console sink自体は出力のexactly-onceを保証しない。",
+ "distractors_ja": [
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/structured-streaming-programming-guide.html#checkpointing",
+ "source_explanation": "Correct answer: B\n\nWhy this option is correct\n\nIn Spark Structured Streaming, checkpointing is required to achieve fault tolerance. Checkpoints store metadata such as:\n\n- \nStreaming progress (offsets)\n\n- \nState information for stateful operations\n\n- \nExecution metadata\n\nIf the streaming application fails or restarts, Spark uses the checkpoint data to resume processing from the last successfully processed record.\n\nThe correct configuration uses the `checkpointLocation` option.\n\n```\nquery = streaming_df.writeStream \\\n.format(\"console\") \\\n.outputMode(\"append\") \\\n.option(\"checkpointLocation\", \"/path/to/checkpoint\") \\\n.start()\n```\n\nHere:\n\n- \n`writeStream` defines the streaming output\n\n- \n`checkpointLocation` specifies where Spark stores checkpoint metadata\n\n- \nThis ensures exactly-once processing guarantees and recovery capability\n\nOfficial documentation:\n[https://spark.apache.org/docs/latest/structured-streaming-programming-guide.html#checkpointing](https://spark.apache.org/docs/latest/structured-streaming-programming-guide.html#checkpointing)\n\nThe documentation explains that Structured Streaming uses checkpoint directories to store progress information and recover from failures.\n\nWhy the other options are not the best choice\n\nOption A\n\n```\n.option(\"checkpoint\", \"/path/to/checkpoint\")\n```\n\nThis is incorrect because `checkpoint` is not a valid configuration option in Spark Structured Streaming. The correct option name is `checkpointLocation`.\n\nOption C\n\n```\n.outputMode(\"complete\")\n```\n\nAlthough this is a valid output mode for some streaming queries, it does not enable checkpointing. Without checkpointing, the stream cannot resume correctly after a failure.\n\nOption D\n\nThis code simply starts the streaming query without configuring any checkpoint directory. Without checkpointing, the query cannot recover state or offsets after a failure, which violates the requirement for fault tolerance.\n\nNeed-to-know foundational concept\n\nStructured Streaming achieves fault tolerance through checkpointing.\n\nCheckpoint directories store:\n\n- \nSource offsets (where the stream last read data)\n\n- \nState store information for aggregations\n\n- \nMetadata for query recovery\n\nTypical checkpoint usage pattern:\n\n```\n.writeStream \\\n.option(\"checkpointLocation\", \"/checkpoint/path\")\n```\n\nIf the application restarts, Spark will:\n\n- \nRead the checkpoint metadata\n\n- \nRestore the query state\n\n- \nContinue processing from the last committed offset\n\nThis mechanism enables reliable stream processing in production environments.",
+ "source_option_explanations": [
+  "Option A\n\n```\n.option(\"checkpoint\", \"/path/to/checkpoint\")\n```\n\nThis is incorrect because `checkpoint` is not a valid configuration option in Spark Structured Streaming. The correct option name is `checkpointLocation`.",
+  "Correct answer: B\n\nWhy this option is correct\n\nIn Spark Structured Streaming, checkpointing is required to achieve fault tolerance. Checkpoints store metadata such as:\n\n- \nStreaming progress (offsets)\n\n- \nState information for stateful operations\n\n- \nExecution metadata\n\nIf the streaming application fails or restarts, Spark uses the checkpoint data to resume processing from the last successfully processed record.\n\nThe correct configuration uses the `checkpointLocation` option.\n\n```\nquery = streaming_df.writeStream \\\n.format(\"console\") \\\n.outputMode(\"append\") \\\n.option(\"checkpointLocation\", \"/path/to/checkpoint\") \\\n.start()\n```\n\nHere:\n\n- \n`writeStream` defines the streaming output\n\n- \n`checkpointLocation` specifies where Spark stores checkpoint metadata\n\n- \nThis ensures exactly-once processing guarantees and recovery capability",
+  "Option C\n\n```\n.outputMode(\"complete\")\n```\n\nAlthough this is a valid output mode for some streaming queries, it does not enable checkpointing. Without checkpointing, the stream cannot resume correctly after a failure.",
+  "Option D\n\nThis code simply starts the streaming query without configuring any checkpoint directory. Without checkpointing, the query cannot recover state or offsets after a failure, which violates the requirement for fault tolerance."
+ ],
+ "references": [
+  "https://spark.apache.org/docs/latest/structured-streaming-programming-guide.html#checkpointing"
+ ],
+ "images": [],
+ "revision": null,
+ "validation": "設問・全選択肢を静的確認。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "データエンジニアは、継続的に流れてくるJSONイベントをリアルタイムで処理するApache Spark Structured Streamingアプリケーションを開発しています。障害が起きても、最後に正常に処理されたレコードからストリーム処理を再開できるよう、耐障害性を持たせたいと考えています。この動作を実現するため、チェックポイントを設定する予定です。\n\nストリーミングクエリのチェックポイントを正しく有効にするコードはどれですか？",
+  "options": [
+   "query = streaming_df.writeStream\n.format(\"console\")\n.option(\"checkpoint\", \"/path/to/checkpoint\")\n.outputMode(\"append\")\n.start()",
+   "query = streaming_df.writeStream\n.format(\"console\")\n.outputMode(\"append\")\n.option(\"checkpointLocation\", \"/path/to/checkpoint\")\n.start()",
+   "query = streaming_df.writeStream\n.format(\"console\")\n.outputMode(\"complete\")\n.start()",
+   "query = streaming_df.writeStream\n.format(\"console\")\n.outputMode(\"append\")\n.start()"
+  ],
+  "explanation": "復旧用の進捗や状態を保存するキーはcheckpointLocationです。出力モードの指定だけでは、永続的なチェックポイントの代わりにはなりません。",
+  "reasons": [
+   "正しいオプション名はcheckpointLocationです。",
+   "ストリーミングクエリの復旧情報を指定先へ保存します。",
+   "completeは出力の方式で、復旧情報の保存先ではありません。",
+   "appendも出力方式です。なおconsole出力自体のexactly-onceは保証されません。"
+  ]
+ }
+}

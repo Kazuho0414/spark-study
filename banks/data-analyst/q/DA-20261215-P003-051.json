@@ -1,0 +1,33 @@
+{
+ "stem": "During a complex analytics project, a stakeholder finds duplicate records in downstream results. The team traces them to identical rows in `table_bronze` and wants to create a new table, `table_silver`, with one copy of each complete row. Which SQL statement accomplishes this?",
+ "options": [
+  "`CREATE TABLE table_silver AS SELECT DISTINCT * FROM table_bronze;`",
+  "`CREATE TABLE table_silver AS INSERT * FROM table_bronze;`",
+  "`CREATE TABLE table_silver AS MERGE DEDUPLICATE * FROM table_bronze;`",
+  "`INSERT INTO TABLE table_silver SELECT * FROM table_bronze;`",
+  "`INSERT OVERWRITE TABLE table_silver SELECT * FROM table_bronze;`"
+ ],
+ "source_explanation": "Correct Answer\n\nA. `CREATE TABLE table_silver AS SELECT DISTINCT * FROM table_bronze;`\n\nExam Reasoning Explanation\n\nThe statement must both create a new table and remove duplicate complete rows. `CREATE TABLE ... AS SELECT` creates and populates `table_silver`; `DISTINCT *` removes repeated rows from the query result before it is written.\n\nKey Exam Clues\n\n- “Create a new table” — hard constraint: the statement must create `table_silver`.\n\n- “Identical rows” — technical signal: compare all selected columns for duplicates.\n\n- “One copy of each complete row” — hard constraint: use `SELECT DISTINCT *`.\n\nWhy This Is Correct\n\nDatabricks supports creating a table from a query with `CREATE TABLE ... AS`. In that query, `SELECT DISTINCT *` returns one instance of each distinct complete row from `table_bronze`.\n\nWhy the Other Options Are Not the Best Fit\n\n- Option B — Incorrect: `INSERT * FROM` is not a valid query following `CREATE TABLE ... AS`.\n\n- Option C — Incorrect: `MERGE DEDUPLICATE *` is not valid Databricks SQL syntax.\n\n- Option D — Violates Requirement: `INSERT INTO` writes to an existing table and copies the selected rows without deduplicating them.\n\n- Option E — Violates Requirement: `INSERT OVERWRITE` replaces data in an existing table, but its `SELECT *` still includes duplicate rows.\n\nExam Trap\n\n`INSERT OVERWRITE` may sound like a way to produce a clean replacement, but overwrite controls what happens to the target’s existing data. It does not remove duplicates from the source query.\n\nFoundation Concept\n\n`DISTINCT` removes duplicate rows from a query result. With `SELECT DISTINCT *`, rows must match across all selected columns; records sharing a business key but differing elsewhere require a defined rule for which record to keep.\n\nReal-World Connection\n\nA team can create a silver table from a bronze table with this statement when duplicate records are exact copies. If updates to the same transaction produce different rows, the team should define a business key and a rule for selecting the retained version.\n\nMemory Hook\n\nNew table plus identical-row deduplication: `CREATE TABLE ... AS SELECT DISTINCT *`.\n\n30-Second Exam Takeaway\n\nCheck both verbs in the requirement: create a target and deduplicate the result. CTAS supplies the first; `DISTINCT` supplies the second.\n\nOfficial References\n\n- [Databricks — CREATE TABLE [USING]:](https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-ddl-create-table-using)\n\nSupports: Creating and populating a table with `CREATE TABLE ... AS query`.\n\n- [Databricks — SELECT clause:](https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-qry-select-column-list)\n\nSupports: `DISTINCT` removing duplicate rows from query results.\n\n- [Databricks — INSERT:](https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-dml-insert-into)\n\nSupports: The distinction between inserting into or overwriting an existing table and creating a new one.\n\n- [Databricks — Certified Data Analyst Associate Exam Guide:](https://www.databricks.com/sites/default/files/2025-10/databricks-certified-data-analyst-associate-oct-2025.pdf)\n\nSupports: The Managing Data objective concerning SQL data cleaning.",
+ "source_option_explanations": [
+  "Correct Answer\n\nA. `CREATE TABLE table_silver AS SELECT DISTINCT * FROM table_bronze;`\n\nExam Reasoning Explanation\n\nThe statement must both create a new table and remove duplicate complete rows. `CREATE TABLE ... AS SELECT` creates and populates `table_silver`; `DISTINCT *` removes repeated rows from the query result before it is written.\n\nKey Exam Clues\n\n- “Create a new table” — hard constraint: the statement must create `table_silver`.\n\n- “Identical rows” — technical signal: compare all selected columns for duplicates.\n\n- “One copy of each complete row” — hard constraint: use `SELECT DISTINCT *`.\n\nWhy This Is Correct\n\nDatabricks supports creating a table from a query with `CREATE TABLE ... AS`. In that query, `SELECT DISTINCT *` returns one instance of each distinct complete row from `table_bronze`.",
+  "Option B — Incorrect: `INSERT * FROM` is not a valid query following `CREATE TABLE ... AS`.",
+  "Option C — Incorrect: `MERGE DEDUPLICATE *` is not valid Databricks SQL syntax.",
+  "Option D — Violates Requirement: `INSERT INTO` writes to an existing table and copies the selected rows without deduplicating them.",
+  "Option E — Violates Requirement: `INSERT OVERWRITE` replaces data in an existing table, but its `SELECT *` still includes duplicate rows."
+ ],
+ "references": [
+  "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-ddl-create-table-using",
+  "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-qry-select-column-list",
+  "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-dml-insert-into"
+ ],
+ "source_url": "https://www.udemy.com/course/databricks-certified-data-analyst-associate-practice-tests-z/",
+ "explanation_ja": "回答後の英語原文解説を参照してください。",
+ "distractors_ja": [
+  "原文解説を参照してください。",
+  "原文解説を参照してください。",
+  "原文解説を参照してください。",
+  "原文解説を参照してください。",
+  "原文解説を参照してください。"
+ ],
+ "validation": "添付の英語原文と正答キーを保持。日本語の全文訳は未収録。原資料に由来する旧UI・用語を含みます。"
+}

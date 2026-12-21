@@ -1,0 +1,32 @@
+{
+ "stem": "A distributed team of analysts shares an autoscaling classic all-purpose compute resource. An administrator wants to correlate scale-up activity with concurrent usage and resource-intensive queries.\n\nWhere can the administrator review the chronological record of compute-resizing events?",
+ "options": [
+  "A. Workspace audit logs",
+  "B. Spark driver logs",
+  "C. Compute metrics",
+  "D. Compute event log"
+ ],
+ "stem_ja": "複数拠点のアナリストチームが、自動スケーリングを有効にしたクラシックの汎用コンピュートを共有しています。管理者は、スケールアップと同時利用数および資源を多く使うクエリの関係を調べたいと考えています。\n\nコンピュートのサイズ変更イベントを時系列で確認できる場所はどこですか。",
+ "options_ja": [
+  "ワークスペース監査ログ",
+  "Sparkドライバーログ",
+  "コンピュートメトリクス",
+  "コンピュートのイベントログ"
+ ],
+ "explanation_ja": "問われているのは、サイズ変更が「いつ起きたか」というライフサイクルの履歴です。まずコンピュートのイベントログで拡張・縮小の時刻を確認し、その時刻のメトリクスやクエリと照合します。CPUやメモリのメトリクスは負荷の説明に役立ちますが、サイズ変更イベントそのものの時系列記録とは区別します。",
+ "distractors_ja": [
+  "操作の主体や管理活動を監査する広い記録です。コンピュート固有の時系列イベントを見る標準画面ではありません。",
+  "アプリケーションの出力・エラーを調べるログです。コンピュートのサイズ変更履歴とは診断対象が違います。",
+  "CPU・メモリなどの負荷を説明する補助情報です。サイズ変更というイベントの記録を直接見る場所は別です。",
+  "自動・手動のコンピュートライフサイクルイベントを時系列で確認できます。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/compute/clusters-manage",
+ "references": [
+  "https://docs.databricks.com/aws/en/compute/clusters-manage",
+  "https://docs.databricks.com/aws/en/compute/cluster-metrics",
+  "https://docs.databricks.com/aws/en/admin/account-settings/audit-logs",
+  "https://www.databricks.com/sites/default/files/2026-07/databricks-certified-data-engineer-professional-exam-guide-july-3-2026.pdf"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

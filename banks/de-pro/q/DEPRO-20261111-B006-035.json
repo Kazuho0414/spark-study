@@ -1,0 +1,32 @@
+{
+ "stem": "A data engineer is configuring a Lakeflow Spark Declarative Pipeline to process a CDC feed. Events can arrive out of order, and multiple changes for the same business key can have an identical `update_timestamp` but different `update_sequence_id` values.\n\nHow should the engineer define deterministic event ordering?",
+ "options": [
+  "A. Use `SEQUENCE BY STRUCT(update_timestamp, update_sequence_id)` in the `AUTO CDC` flow.",
+  "B. Add `update_timestamp` and `update_sequence_id` to the `TRACK HISTORY ON` column list.",
+  "C. Apply `dropDuplicates()` to remove records that arrive out of order or have duplicate timestamps.",
+  "D. Use a window function to sort `update_sequence_id` values within each `update_timestamp` partition before applying CDC changes."
+ ],
+ "stem_ja": "データエンジニアは、CDCを処理するLakeflow Spark Declarative Pipelineを設定しています。イベントは順序を前後して届き、同じ業務キーの複数変更でupdate_timestampが同一でも、update_sequence_idは異なる場合があります。\n\n決定的なイベント順序をどう定義すべきですか。",
+ "options_ja": [
+  "AUTO CDCでSEQUENCE BY STRUCT(update_timestamp, update_sequence_id)を指定する。",
+  "TRACK HISTORY ONの列リストへupdate_timestampとupdate_sequence_idを追加する。",
+  "dropDuplicates()で順序外や時刻重複のレコードを除く。",
+  "update_timestampごとのウィンドウでupdate_sequence_idをソートしてからCDCを適用する。"
+ ],
+ "explanation_ja": "SEQUENCE BYへSTRUCTを渡すと、まず時刻、同じ時刻ならシーケンスIDで比較できます。これで別バッチに遅れて届いても同じ規則で順序を判断できます。TRACK HISTORY ONは履歴化対象の列を指定するもので、イベントの優先順ではありません。",
+ "distractors_ja": [
+  "複数要素の比較順を明示し、同じ時刻の変更でも一意な論理順序を判定できます。",
+  "履歴へ追跡する列の指定であり、変更を適用する順序の定義にはなりません。",
+  "同時刻の別変更まで落とし得ます。必要なのは重複排除でなく正しい順序の判定です。",
+  "その場のソートだけでは後続バッチの遅延到着を含めたCDCの論理順序を定義できません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/ldp/cdc",
+ "references": [
+  "https://docs.databricks.com/aws/en/ldp/cdc",
+  "https://docs.databricks.com/aws/en/ldp/developer/ldp-sql-ref-apply-changes-into",
+  "https://docs.databricks.com/aws/en/ldp/developer/ldp-python-ref-apply-changes",
+  "https://docs.databricks.com/aws/en/ldp/cdc-advanced"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

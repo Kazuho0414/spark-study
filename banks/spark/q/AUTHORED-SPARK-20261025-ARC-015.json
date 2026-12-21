@@ -1,0 +1,46 @@
+{
+ "stem": "A batch application sets spark.task.maxFailures to 3. One particular task fails three consecutive attempts, with no successful attempt between them. Failures are normal counted task failures, and no other retry policy overrides this setting. What does this configuration mean?",
+ "options": [
+  "Spark retries the task forever as long as the driver is alive.",
+  "Three consecutive failed attempts reach the configured failure limit for that task, and Spark gives up on the job.",
+  "Spark sums failures from every task and only checks whether the global sum is divisible by three.",
+  "Spark allows three retries after the initial attempt, so a fourth attempt is always launched."
+ ],
+ "stem_ja": "A batch application sets spark.task.maxFailures to 3. One particular task fails three consecutive attempts, with no successful attempt between them. Failures are normal counted task failures, and no other retry policy overrides this setting. What does this configuration mean?",
+ "options_ja": [
+  "Spark retries the task forever as long as the driver is alive.",
+  "Three consecutive failed attempts reach the configured failure limit for that task, and Spark gives up on the job.",
+  "Spark sums failures from every task and only checks whether the global sum is divisible by three.",
+  "Spark allows three retries after the initial attempt, so a fourth attempt is always launched."
+ ],
+ "explanation_ja": "task.maxFailuresは特定taskの連続失敗attempt数の上限。3なら初回を含む3失敗で上限に達し、追加retry数は2。application全taskの失敗数の合算ではない。",
+ "distractors_ja": [
+  "有限の失敗上限が設定されている。",
+  "正答。対象taskが3回連続失敗すると上限となる。",
+  "別々のtaskの失敗合計をこの設定で判定しない。",
+  "設定値は初回を除くretry数ではない。"
+ ],
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/configuration.html#scheduling"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/configuration.html#scheduling",
+ "validation": "公式文書と選択肢の整合性を確認。実行未検証。",
+ "revision": null,
+ "images": [],
+ "feedback_ja": {
+  "stem": "バッチアプリケーションでspark.task.maxFailuresを3に設定しています。ある1つのタスクが、途中で成功することなく、3回連続で失敗しました。いずれも通常カウントされるタスクの失敗であり、他の再試行ポリシーによる上書きはありません。この設定は何を意味しますか？",
+  "options": [
+   "Driverが動作している限り、そのタスクを無期限に再試行する。",
+   "3回連続の失敗で、そのタスクに設定した失敗回数の上限に達し、Sparkはジョブを断念する。",
+   "すべてのタスクの失敗回数を合計し、その合計が3で割り切れるかどうかだけを確認する。",
+   "初回の実行後に3回の再試行を許可するため、必ず4回目の実行が開始される。"
+  ],
+  "explanation": "spark.task.maxFailuresは、同じタスクの連続失敗回数の上限です。3なら初回を含む3回で上限となり、初回後に許される再試行は2回です。",
+  "reasons": [
+   "有限の失敗上限が設定されている。",
+   "対象タスクが3回連続失敗すると上限となる。",
+   "別々のタスクの失敗合計をこの設定で判定しない。",
+   "設定値は初回を除くretry数ではない。"
+  ]
+ }
+}

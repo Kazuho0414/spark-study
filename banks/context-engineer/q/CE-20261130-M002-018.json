@@ -1,0 +1,34 @@
+{
+ "stem": "An airport operator's ground-handling agent answers staff questions from procedure manuals indexed in Databricks AI Search. MLflow evaluation shows retrieval is healthy: for 94% of questions the passage that holds the answer is among the five chunks returned.\n\nYet reviewers flag two problems in the answers. Many mix the manuals with generic aviation practice that appears in no retrieved chunk, and questions the manuals do not cover still get a confident answer.\n\nThe trace shows the orchestration code joins the five chunk texts into one string with no separators or sources and appends it after the staff member's question.\n\nWhich two changes to the injection step fix both problems? Select TWO.",
+ "options": [
+  "Raise num_results from 5 to 15, so every answer can draw on more passages from the manuals and less on general knowledge.",
+  "Put each chunk in its own delimited block labelled with its manual and section, and place the blocks before the question.",
+  "Add the Databricks reranker on the chunk_text column, so the most relevant of the five passages is listed first in the context.",
+  "Instruct the model to answer only from the blocks, cite the block it used, and say when none of them covers the question.",
+  "Switch the query to hybrid search, so procedure codes in a question also match chunks by keyword as well as by meaning."
+ ],
+ "source_explanation": "Retrieval is only half of a RAG pipeline: the chunks also have to be injected in a form the model can use. When passages arrive as one unlabelled string after the question, the model cannot tell where retrieved text ends, so it blends in what it already knows.\n\nPutting each chunk in a clearly separated, source-labelled block before the question, and telling the model to answer only from those blocks and to say when none applies, keeps answers grounded and gives the agent a safe way out.\n\nIn practice: when evaluation says retrieval is fine but answers are not, fix the prompt layout of the context before tuning the index.\n\nResources:\n• [Anthropic Engineering — Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)\n• [Databricks Docs — Query an AI Search index](https://docs.databricks.com/aws/en/vector-search/query-vector-search)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+  "https://docs.databricks.com/aws/en/vector-search/query-vector-search"
+ ],
+ "stem_ja": "空港運営会社の地上業務エージェントは、Databricks AI Searchに登録した手順書を使って職員の質問に回答します。MLflow評価では検索は良好で、94%の質問で答えを含む箇所が返された5チャンク以内にあります。\n\nそれでもレビュー担当者は、回答に2つの問題を見つけました。多くの回答で、手順書と、取得したどのチャンクにもない一般的な航空業務の慣行が混ざり、手順書に記載のない質問にも自信を持って答えます。\n\nトレースでは、オーケストレーションコードが5チャンクを区切りや出典なしの1本の文字列に結合し、職員の質問の後に追加しています。\n\n入力への挿入処理にどの2つの変更を行えば、両方の問題に対処できますか？2つ選んでください。",
+ "options_ja": [
+  "num_resultsを5から15に増やし、一般知識より多くの手順書の文章を根拠にできるようにする。",
+  "各チャンクを、手順書名と節名を付けた個別の区切りブロックにし、質問の前に配置する。",
+  "chunk_text列にDatabricksの再ランキングを追加し、5件の中で最も関連する文章を先頭に並べる。",
+  "ブロックだけを根拠に回答し、使用したブロックを引用し、どれにも答えがない場合はその旨を述べるよう指示する。",
+  "検索をハイブリッドに切り替え、質問内の手順コードが意味だけでなくキーワードでも一致するようにする。"
+ ],
+ "explanation_ja": "答えはすでに取得できているため、検索の拡張より、根拠の渡し方と使い方を直します。出典付きでブロックを区切り、「この根拠だけで答える・引用する・根拠がなければ答えない」を明示します。検索の成功と回答の根拠遵守は別の評価項目です。関連資料が入力にあるだけでは混入や推測は防げません。",
+ "distractors_ja": [
+  "検索漏れが主因ではなく、件数を増やしても一般知識の混入は制御できません。",
+  "正解です。資料の境界と出典を明確にし、引用できる構造にします。",
+  "順位改善だけでは、根拠以外の知識による回答を防げません。",
+  "正解です。根拠への限定と、情報がない場合の保留を明示します。",
+  "コードの検索改善は、すでに根拠が取れている今回の問題への直接対策ではありません。"
+ ],
+ "validation": "提供されたMock Exam 2 問18。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

@@ -1,0 +1,30 @@
+{
+ "stem": "A Genie Agent (formerly Genie space) for a parcel carrier's operations team has a general instruction: \"For delivery delays, use the ops.late_deliveries view.\"\n\nUsers ask about delays, but Genie never queries that view and answers from other tables.\n\nWhat is the most likely cause and fix?",
+ "options": [
+  "The instruction is too vague; rewrite it as a numbered rule with the view's full column list so Genie can see its structure and purpose.",
+  "Users lack SELECT on the view; grant it to the users group so Genie can read the view on their behalf at query time.",
+  "The view has no comments; add a table description and column descriptions in Unity Catalog so Genie ranks the view higher in its choices.",
+  "The view is not attached to the Genie Agent; add it as a data source, since Genie only queries tables and views attached to it."
+ ],
+ "source_explanation": "A Genie Agent only works with the tables, views and Unity Catalog functions attached to it. An instruction that names an unattached view has no effect, so Genie falls back to the data it has.\n\nIn practice: when an instruction points at a data asset, check first that the asset is attached to the Genie Agent.\n\nResources:\n• [Databricks Docs — Create and manage a Genie Agent](https://docs.databricks.com/aws/en/genie-agents/set-up)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://docs.databricks.com/aws/en/genie-agents/set-up"
+ ],
+ "stem_ja": "ある宅配会社の運用チーム向けGenie Agent（旧称Genie space）には、「配達遅延については ops.late_deliveries ビューを使う」という一般指示がある。\n\nユーザーが遅延について質問しても、Genieはそのビューを一度もクエリせず、ほかのテーブルから回答する。\n\n最も考えられる原因と修正はどれか？",
+ "options_ja": [
+  "指示が曖昧すぎる。ビューの完全な列一覧を含む番号付き規則に書き換え、構造と目的を見せる。",
+  "ユーザーがビューへのSELECTを持っていない。実行時にユーザーに代わって読めるよう、ユーザーグループへSELECTを付与する。",
+  "ビューにコメントがない。Unity Catalogでテーブル説明と列説明を加え、Genieがそのビューを優先して選ぶようにする。",
+  "ビューがGenie Agentに接続されていない。Genieがクエリできるのは接続されたテーブルとビューなので、データソースとして追加する。"
+ ],
+ "explanation_ja": "指示にビュー名を書くことと、検索可能なデータソースへ追加することは別である。まず対象ビューがGenieに接続されているかを確認し、未接続なら追加する。説明文を詳しくしても対象外のビューは使えない。実際の運用ではSELECT権限も必要であり、この症状だけで権限問題まで完全に除外できるわけではない。",
+ "distractors_ja": [
+  "対象がデータソースに存在しないなら、指示を長くしても解決しない。",
+  "権限確認は必要だが、設問が意図する最初の確認はデータソースへの接続である。",
+  "コメントは選択を助けるが、接続されていないビューを対象に加える効果はない。",
+  "正解。指示に加えて、対象ビューを利用可能なデータソースへ含める。"
+ ],
+ "validation": "提供されたMock Exam 4 問27。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。原問はデータソース未接続を想定した正解D。記述された症状だけではSELECT権限不足も完全に除外できないため、解説で実装時の権限確認も明示。"
+}

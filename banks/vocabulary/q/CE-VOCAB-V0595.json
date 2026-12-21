@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nprovisions",
+ "stem_ja": "「provisions」の意味として最も適切なものを選んでください。",
+ "options": [
+  "規定・条項・リソースを用意する",
+  "アプリケーション側で行う",
+  "分離する・隔離・独立した",
+  "補償・損害を補填する義務"
+ ],
+ "options_ja": [
+  "規定・条項・リソースを用意する",
+  "アプリケーション側で行う",
+  "分離する・隔離・独立した",
+  "補償・損害を補填する義務"
+ ],
+ "explanation_ja": "provisions ＝ 規定・条項・リソースを用意する。",
+ "distractors_ja": [
+  "正解。provisions は「規定・条項・リソースを用意する」です。",
+  "これは application-side の意味です。provisions は「規定・条項・リソースを用意する」です。",
+  "これは isolation の意味です。provisions は「規定・条項・リソースを用意する」です。",
+  "これは indemnification の意味です。provisions は「規定・条項・リソースを用意する」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

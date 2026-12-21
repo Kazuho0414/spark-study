@@ -1,0 +1,32 @@
+{
+ "stem": "A data engineer is refactoring Lakeflow Spark Declarative Pipelines code that separately defines several materialized views with identical processing logic:\n\n```\nfrom pyspark import pipelines as dp\n \n@dp.materialized_view(name=\"t1_dataset\")\ndef t1_dataset():\n    return spark.read.table(\"t1\")\n \n@dp.materialized_view(name=\"t2_dataset\")\ndef t2_dataset():\n    return spark.read.table(\"t2\")\n \n@dp.materialized_view(name=\"t3_dataset\")\ndef t3_dataset():\n    return spark.read.table(\"t3\")\n```\n\nTo eliminate duplication, the engineer attempts to generate the materialized views dynamically:\n\n```\nsources = [\"t1\", \"t2\", \"t3\"]\n \nfor source in sources:\n    @dp.materialized_view(name=f\"{source}_dataset\")\n    def generated_view():\n        return spark.read.table(source)\n```\n\nAfter deployment, the generated datasets have incorrect or unexpected source configurations in the pipeline graph.\n\nWhich change correctly resolves the problem?",
+ "options": [
+  "A. Place the loop inside another decorated pipeline function and override its common table properties within each nested definition.",
+  "B. Replace the list with a dictionary containing source names and configuration settings, and iterate through the dictionary.",
+  "C. Move the decorated dataset definition into a factory function and call that function from the loop with each source name.",
+  "D. Store the dataset configuration in an external file and retrieve it through a pipeline configuration parameter."
+ ],
+ "stem_ja": "データエンジニアは、同じ処理ロジックを持つ複数のマテリアライズドビューを個別に定義したLakeflow Spark Declarative Pipelinesのコードを整理しています。\n\n```\nfrom pyspark import pipelines as dp\n \n@dp.materialized_view(name=\"t1_dataset\")\ndef t1_dataset():\n    return spark.read.table(\"t1\")\n \n@dp.materialized_view(name=\"t2_dataset\")\ndef t2_dataset():\n    return spark.read.table(\"t2\")\n \n@dp.materialized_view(name=\"t3_dataset\")\ndef t3_dataset():\n    return spark.read.table(\"t3\")\n```\n\n重複をなくすため、ビューを動的に生成しようとします。\n\n```\nsources = [\"t1\", \"t2\", \"t3\"]\n \nfor source in sources:\n    @dp.materialized_view(name=f\"{source}_dataset\")\n    def generated_view():\n        return spark.read.table(source)\n```\n\nデプロイ後、生成データセットのパイプライングラフで、ソース設定が誤っている、または予想と違う状態になりました。\n\n問題を正しく解決する変更はどれですか。",
+ "options_ja": [
+  "ループを別のデコレーター付きパイプライン関数の中へ置き、ネストした各定義で共通テーブルプロパティを上書きする。",
+  "ソース名と設定を持つ辞書へリストを置き換え、その辞書をループする。",
+  "デコレーター付きデータセット定義をファクトリー関数へ移し、ループから各ソース名を引数にして呼び出す。",
+  "データセット設定を外部ファイルへ保存し、パイプライン設定パラメーターから取得する。"
+ ],
+ "explanation_ja": "ループ変数sourceをそのまま閉じ込めると、関数が後で評価される時点で最後の値t3を参照し得ます。ファクトリー関数の引数へ各値を渡せば、定義ごとに別の値を保持できます。「ループで関数を作るときの遅延束縛」が論点であり、リストを辞書に変えるだけでは直りません。",
+ "distractors_ja": [
+  "外側にデコレーター付き関数を増やしても、ループ変数を値ごとに束縛する問題は解決しません。",
+  "辞書を反復しても、同じループ変数を後から参照する構造なら問題が残ります。",
+  "各呼出しのローカル引数として値を保持し、生成関数が正しいソースを参照できます。",
+  "設定の保存先を変えるだけでは、生成関数が最後のsourceを参照する原因は直りません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/ldp/developer/python-dev#create-tables-in-a-for-loop",
+ "references": [
+  "https://docs.databricks.com/aws/en/ldp/developer/python-dev#create-tables-in-a-for-loop",
+  "https://docs.databricks.com/aws/en/ldp/developer/ldp-metaprogramming",
+  "https://docs.databricks.com/aws/en/ldp/concepts/where-is-dlt",
+  "https://www.databricks.com/sites/default/files/2026-07/databricks-certified-data-engineer-professional-exam-guide-july-3-2026.pdf"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

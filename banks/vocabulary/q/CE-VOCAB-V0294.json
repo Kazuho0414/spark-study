@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nspecify",
+ "stem_ja": "「specify」の意味として最も適切なものを選んでください。",
+ "options": [
+  "指定する・仕様・明示する",
+  "特定する・識別子・識別",
+  "確認する・検証可能な・検証",
+  "満たす・条件に適合する"
+ ],
+ "options_ja": [
+  "指定する・仕様・明示する",
+  "特定する・識別子・識別",
+  "確認する・検証可能な・検証",
+  "満たす・条件に適合する"
+ ],
+ "explanation_ja": "specify ＝ 指定する・仕様・明示する。",
+ "distractors_ja": [
+  "正解。specify は「指定する・仕様・明示する」です。",
+  "これは identify の意味です。specify は「指定する・仕様・明示する」です。",
+  "これは verify の意味です。specify は「指定する・仕様・明示する」です。",
+  "これは satisfy の意味です。specify は「指定する・仕様・明示する」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

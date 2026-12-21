@@ -1,0 +1,46 @@
+{
+ "stem": "Two independent Spark applications request executor resources from the same YARN cluster. Each application already has a driver that can schedule its own tasks. Which component is responsible for allocating cluster resources across these applications?",
+ "options": [
+  "The cluster manager, such as YARN.",
+  "The executor that currently has the most free heap memory.",
+  "The DataFrameReader of the application submitted first.",
+  "The Catalyst optimizer of either application."
+ ],
+ "stem_ja": "Two independent Spark applications request executor resources from the same YARN cluster. Each application already has a driver that can schedule its own tasks. Which component is responsible for allocating cluster resources across these applications?",
+ "options_ja": [
+  "The cluster manager, such as YARN.",
+  "The executor that currently has the most free heap memory.",
+  "The DataFrameReader of the application submitted first.",
+  "The Catalyst optimizer of either application."
+ ],
+ "explanation_ja": "application間のresource割当はcluster managerが担う。各driver内のtask scheduling、CatalystのSQL最適化とは範囲が異なる。",
+ "distractors_ja": [
+  "正答。YARN等のcluster managerがresourceを配分する。",
+  "executorが他applicationへresourceを割り当てる構成ではない。",
+  "readerは外部データの読取りAPIでありcluster resourceを割り当てない。",
+  "CatalystはSQL plan最適化を担いcluster全体のresource配分をしない。"
+ ],
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/cluster-overview.html#components"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/cluster-overview.html#components",
+ "validation": "公式文書と選択肢の整合性を確認。実行未検証。",
+ "revision": null,
+ "images": [],
+ "feedback_ja": {
+  "stem": "2つの独立したSparkアプリケーションが、同じYARNクラスターにExecutorのリソースを要求しています。それぞれのアプリケーションには、自分のタスクをスケジュールできるDriverがすでに存在します。これらのアプリケーション間でクラスターリソースを割り当てる責任を持つコンポーネントはどれですか？",
+  "options": [
+   "YARNなどのクラスターマネージャー。",
+   "現在ヒープメモリの空きが最も多いExecutor。",
+   "先に投入されたアプリケーションのDataFrameReader。",
+   "いずれかのアプリケーションのCatalystオプティマイザー。"
+  ],
+  "explanation": "アプリケーション間の資源割り当てはYARNなどのクラスターマネージャーが担当します。各アプリ内のタスク割り当てはドライバー、SQL計画の最適化はCatalystという役割の違いを押さえます。",
+  "reasons": [
+   "YARN等のクラスターマネージャーが資源を配分する。",
+   "エグゼキューターが他アプリケーションへ資源を割り当てる構成ではない。",
+   "readerは外部データの読取りAPIでありcluster 資源を割り当てない。",
+   "CatalystはSQL plan最適化を担いcluster全体の資源配分をしない。"
+  ]
+ }
+}

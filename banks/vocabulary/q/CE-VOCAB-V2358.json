@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nroot cause",
+ "stem_ja": "「root cause」の意味として最も適切なものを選んでください。",
+ "options": [
+  "根本原因",
+  "事例・案件・調査対象",
+  "手順・処理手続き",
+  "数える・件数"
+ ],
+ "options_ja": [
+  "根本原因",
+  "事例・案件・調査対象",
+  "手順・処理手続き",
+  "数える・件数"
+ ],
+ "explanation_ja": "root cause ＝ 根本原因。",
+ "distractors_ja": [
+  "正解。root cause は「根本原因」です。",
+  "これは case の意味です。root cause は「根本原因」です。",
+  "これは procedure の意味です。root cause は「根本原因」です。",
+  "これは count の意味です。root cause は「根本原因」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

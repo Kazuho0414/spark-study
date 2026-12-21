@@ -1,0 +1,31 @@
+{
+ "stem": "A gaming studio's live-ops agent answers questions about the in-game economy. The team suspects context rot in long sessions and plans to add compaction.\n\nAn MLflow trace of a failing session shows:\n\n```\nturns 1-6   context 9k -> 18k    answers grounded\nturn 7      query_events returns 46k tokens of raw event rows\nturn 8      context 66k          answer ignores the region filter\nturns 9-11  context 67k -> 70k   answers ignore earlier constraints\n```\n\nSessions that never call query_events stay accurate past 70k tokens, and analysts usually need totals by day and region rather than single events.\n\nThe prompt tells the agent to apply the analyst's filters (region, date range, currency) to every answer, and query_events has no parameters for aggregation or row limits. Compaction would add summary cost to every long session.\n\nWhich diagnosis and intervention fit the trace?",
+ "options": [
+  "Gradual context rot past about 60k tokens; run compaction at 60k so the summary keeps the region filter.",
+  "Context clash between the region filter and the new rows; restate the filter in the system prompt on every turn.",
+  "One oversized tool result floods the context; have query_events return filtered or aggregated rows with paging.",
+  "Distraction from total session length; move the agent to a model with a larger window that can hold many more turns."
+ ],
+ "source_explanation": "The point of degradation in this trace is a single step, the turn where one tool result added 46k tokens, not a slow decline as the session grows; sessions without that tool stay accurate at the same length.\n\nThe fix is at the source: Anthropic recommends tools that filter, paginate or truncate large responses with sensible defaults, here returning daily totals by region.\n\nIn practice: before adding compaction, check whether the token growth in the trace comes from one large step that can be scoped.\n\nResources:\n• [Anthropic Engineering — Writing effective tools for agents — with agents](https://www.anthropic.com/engineering/writing-tools-for-agents)\n• [Databricks Docs — Tracing overview](https://docs.databricks.com/aws/en/mlflow3/genai/tracing/overview)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://www.anthropic.com/engineering/writing-tools-for-agents",
+  "https://docs.databricks.com/aws/en/mlflow3/genai/tracing/overview"
+ ],
+ "stem_ja": "あるゲームスタジオのライブ運用エージェントは、ゲーム内経済の質問に答える。チームは長いセッションでのコンテキスト劣化（context rot）を疑い、コンパクションの追加を計画している。\n\n失敗したセッションのMLflowトレースは次のとおりである。\n\n```\nターン1–6   コンテキスト9k -> 18k   根拠に基づく回答\nターン7     query_events が生イベント行46kトークンを返す\nターン8     コンテキスト66k          地域フィルターを無視した回答\nターン9–11  コンテキスト67k -> 70k   以前の制約を無視した回答\n```\n\nquery_events を呼ばないセッションは70kトークンを超えても正確で、アナリストは通常、個別イベントではなく日別・地域別の合計を必要とする。\n\nプロンプトは毎回答に地域、期間、通貨というアナリストのフィルターを適用するよう指示しているが、query_events には集約や行数上限の引数がない。コンパクションを使うと、長いセッションすべてに要約の費用が追加される。\n\nトレースに合う診断と対策はどれか？",
+ "options_ja": [
+  "約60kトークンを超えた段階的なcontext rotである。60kでコンパクションを行い、地域フィルターを要約に残す。",
+  "地域フィルターと新しい行のContext clashである。毎ターン、システムプロンプトでフィルターを繰り返す。",
+  "一つの大きすぎるツール結果がコンテキストを埋めている。query_events が、絞り込み済みまたは集約済みの行をページング付きで返すようにする。",
+  "セッション全体の長さによる注意散漫である。より多くのターンを保持できる大きなウィンドウのモデルへ移す。"
+ ],
+ "explanation_ja": "劣化は徐々に起きたのではなく、46kトークンを返した呼び出し直後に始まっている。同じ長さでもそのツールを呼ばなければ正確なので、まず入力源を直す。地域・期間・通貨で絞り、必要な日別・地域別の合計を返し、大量時はページングする。すべての長い会話へ要約費用を追加する前に、巨大な一結果を抑える。",
+ "distractors_ja": [
+  "ツールなしなら70k超でも正確なため、60kという長さだけが原因とは考えにくい。",
+  "フィルターと行の論理矛盾より、単一結果の急増が観測上の特徴である。",
+  "正解。必要な情報を返すようツール側で出力量を制御する。",
+  "大きなウィンドウは収容量を増やすが、不要な46kトークンの流入を抑えない。"
+ ],
+ "validation": "提供されたMock Exam 4 問43。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

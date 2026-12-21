@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nembedding-based",
+ "stem_ja": "「embedding-based」の意味として最も適切なものを選んでください。",
+ "options": [
+  "キーワード・語句による検索語",
+  "全文の・キーワードによる全文検索",
+  "必要になった時点で・必要時の取得",
+  "埋め込みベクトルに基づく"
+ ],
+ "options_ja": [
+  "キーワード・語句による検索語",
+  "全文の・キーワードによる全文検索",
+  "必要になった時点で・必要時の取得",
+  "埋め込みベクトルに基づく"
+ ],
+ "explanation_ja": "embedding-based ＝ 埋め込みベクトルに基づく。\nsemantic/vector検索、keyword/full-text検索、hybrid検索の役割を区別する。",
+ "distractors_ja": [
+  "これは keyword の意味です。embedding-based は「埋め込みベクトルに基づく」です。",
+  "これは full-text の意味です。embedding-based は「埋め込みベクトルに基づく」です。",
+  "これは just-in-time の意味です。embedding-based は「埋め込みベクトルに基づく」です。",
+  "正解。embedding-based は「埋め込みベクトルに基づく」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

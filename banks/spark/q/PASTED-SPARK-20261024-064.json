@@ -1,0 +1,46 @@
+{
+ "stem": "A data scientist at a financial services company is working with a Spark DataFrame that contains millions of transaction records. The DataFrame includes the columns transaction_id, account_number, transaction_amount, and timestamp. Due to an issue in the source system, some transactions were recorded multiple times with identical values across all fields. The data scientist needs to remove these duplicate rows to ensure accurate financial reporting.\n\nWhich PySpark approach should be used to deduplicate records across all columns?",
+ "options": [
+  "A.\n\n```\ndf = df.dropDuplicates()\n```",
+  "B.\n\n```\ndf = df.groupBy(\"transaction_id\").agg(\n    F.first(\"account_number\"),\n    F.first(\"transaction_amount\"),\n    F.first(\"timestamp\")\n)\n```",
+  "C.\n\n```\ndf = df.filter(F.col(\"transaction_id\").isNotNull())\n```",
+  "D.\n\n```\ndf = df.dropDuplicates([\"transaction_amount\"])\n```"
+ ],
+ "explanation_ja": "全列が一致する重複行は引数なしdropDuplicatesで取り除ける。",
+ "distractors_ja": [
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.dropDuplicates.html",
+ "source_explanation": "Correct Answer: A.\n\n```\ndf = df.dropDuplicates()\n```\n\nExplanation:\n\nThe requirement is to remove duplicate rows where all columns have identical values. In PySpark, the simplest and most appropriate method is `dropDuplicates()` without specifying columns.\n\nWhen `dropDuplicates()` is used without arguments, Spark compares all columns in the DataFrame to determine whether rows are duplicates.\n\nExecution behavior:\n\n- \nSpark scans all rows.\n\n- \nRows with identical values across every column are considered duplicates.\n\n- \nOnly one instance of each duplicate row is retained.\n\nExample:\n\nInput:\n\ntransaction_id | account_number | transaction_amount | timestamp\n1 | A100 | 500 | 2024-01-01\n1 | A100 | 500 | 2024-01-01\n\nAfter:\n\n```\ndf = df.dropDuplicates()\n```\n\nOutput:\n\ntransaction_id | account_number | transaction_amount | timestamp\n1 | A100 | 500 | 2024-01-01\n\nDocumentation:\n[https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.dropDuplicates.html](https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.dropDuplicates.html)\n\nWhy the other options are not suitable:\n\nB.\n\n```\ndf.groupBy(\"transaction_id\").agg(...)\n```\n\nThis groups rows by transaction_id only, which can incorrectly merge records that have the same transaction_id but different amounts or timestamps. It also performs unnecessary aggregations.\n\nC.\n\n```\ndf.filter(F.col(\"transaction_id\").isNotNull())\n```\n\nThis only removes rows with NULL transaction IDs and does not address duplicate records.\n\nD.\n\n```\ndf.dropDuplicates([\"transaction_amount\"])\n```\n\nThis deduplicates only based on the transaction_amount column, meaning transactions with different IDs but the same amount could be incorrectly removed.\n\nNeed-to-know foundational concept\n\nSpark provides two ways to deduplicate data:\n\n`dropDuplicates()`\n\n- \nRemoves duplicates across all columns\n\n`dropDuplicates(subset_columns)`\n\n- \nRemoves duplicates based on specific columns\n\nExamples:\n\n```\ndf.dropDuplicates()\ndf.dropDuplicates([\"user_id\"])\n```\n\nFor exact row-level duplicates, using `dropDuplicates()` with no column list is the correct approach.",
+ "source_option_explanations": [
+  "Correct Answer: A.\n\n```\ndf = df.dropDuplicates()\n```\n\nExplanation:\n\nThe requirement is to remove duplicate rows where all columns have identical values. In PySpark, the simplest and most appropriate method is `dropDuplicates()` without specifying columns.\n\nWhen `dropDuplicates()` is used without arguments, Spark compares all columns in the DataFrame to determine whether rows are duplicates.\n\nExecution behavior:\n\n- \nSpark scans all rows.\n\n- \nRows with identical values across every column are considered duplicates.\n\n- \nOnly one instance of each duplicate row is retained.",
+  "B.\n\n```\ndf.groupBy(\"transaction_id\").agg(...)\n```\n\nThis groups rows by transaction_id only, which can incorrectly merge records that have the same transaction_id but different amounts or timestamps. It also performs unnecessary aggregations.",
+  "C.\n\n```\ndf.filter(F.col(\"transaction_id\").isNotNull())\n```\n\nThis only removes rows with NULL transaction IDs and does not address duplicate records.",
+  "D.\n\n```\ndf.dropDuplicates([\"transaction_amount\"])\n```\n\nThis deduplicates only based on the transaction_amount column, meaning transactions with different IDs but the same amount could be incorrectly removed."
+ ],
+ "references": [
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.dropDuplicates.html"
+ ],
+ "images": [],
+ "revision": null,
+ "validation": "設問・全選択肢を静的確認。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "金融サービス会社のデータサイエンティストは、数百万件の取引レコードを含むSpark DataFrameを扱っています。列はtransaction_id、account_number、transaction_amount、timestampです。データ元のシステムの問題により、すべてのフィールドの値が同一の取引が複数回記録されています。正確な財務報告を行うため、重複行を削除する必要があります。\n\nすべての列に基づいてレコードの重複を削除するには、どのPySparkの方法を使用すべきですか？",
+  "options": [
+   "```\ndf = df.dropDuplicates()\n```",
+   "```\ndf = df.groupBy(\"transaction_id\").agg(\n    F.first(\"account_number\"),\n    F.first(\"transaction_amount\"),\n    F.first(\"timestamp\")\n)\n```",
+   "```\ndf = df.filter(F.col(\"transaction_id\").isNotNull())\n```",
+   "```\ndf = df.dropDuplicates([\"transaction_amount\"])\n```"
+  ],
+  "explanation": "全列一致の重複を除くならdropDuplicates()を引数なしで使います。キーを指定すると、その列だけが同じ別の取引までまとめる可能性があります。",
+  "reasons": [
+   "全列を比較し、同一の行を1行にまとめます。",
+   "同じIDでも他の列が異なる取引をまとめてしまいます。",
+   "nullの除外であり、重複の除去ではありません。",
+   "指定した列だけで判定します。また、設問の列名とも一致しません。"
+  ]
+ }
+}

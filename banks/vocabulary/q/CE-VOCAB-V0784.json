@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\ninject",
+ "stem_ja": "「inject」の意味として最も適切なものを選んでください。",
+ "options": [
+  "再度インデックス化する",
+  "注入する・入力へ差し込む",
+  "調べる・点検する・検査",
+  "制限する・制約・制限事項"
+ ],
+ "options_ja": [
+  "再度インデックス化する",
+  "注入する・入力へ差し込む",
+  "調べる・点検する・検査",
+  "制限する・制約・制限事項"
+ ],
+ "explanation_ja": "inject ＝ 注入する・入力へ差し込む。",
+ "distractors_ja": [
+  "これは re-index の意味です。inject は「注入する・入力へ差し込む」です。",
+  "正解。inject は「注入する・入力へ差し込む」です。",
+  "これは inspect の意味です。inject は「注入する・入力へ差し込む」です。",
+  "これは restrict の意味です。inject は「注入する・入力へ差し込む」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

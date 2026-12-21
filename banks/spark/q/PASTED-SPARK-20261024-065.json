@@ -1,0 +1,58 @@
+{
+ "stem": "The following code fragment results in an error:\n\n```\n@F.udf(T.IntegerType())\ndef simple_udf(t: str) -> str:\n    return answer * 3.14159\n```\n\nWhich code snippet should be used instead to correctly define the UDF?",
+ "options": [
+  "A.\n\n```\n@F.udf(T.IntegerType())\ndef simple_udf(t: int) -> int:\n    return t * 3.14159\n```",
+  "B.\n\n```\n@F.udf(T.DoubleType())\ndef simple_udf(t: float) -> float:\n    return t * 3.14159\n```",
+  "C.\n\n```\n@F.udf(T.DoubleType())\ndef simple_udf(t: int) -> int:\n    return t * 3.14159\n```",
+  "D.\n\n```\n@F.udf(T.IntegerType())\ndef simple_udf(t: float) -> float:\n    return t * 3.14159\n```"
+ ],
+ "explanation_ja": "通常UDFのPython型注釈は値を自動castしない。DoubleTypeに対応するPython floatを返すBとCが成立する。",
+ "distractors_ja": [
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.functions.udf.html",
+ "source_explanation": null,
+ "source_option_explanations": null,
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.functions.udf.html",
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.functions.udf.html"
+ ],
+ "images": [],
+ "revision": {
+  "id": "20261025-r1",
+  "reason": "通常のPython UDFの型注釈は実行時の型検査にならない。BもCもDoubleTypeに適合する値を返せる。",
+  "sources": [
+   "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.functions.udf.html"
+  ],
+  "original_stem": "The following code fragment results in an error:\n\n```\n@F.udf(T.IntegerType())\ndef simple_udf(t: str) -> str:\n    return answer * 3.14159\n```\n\nWhich code snippet should be used instead to correctly define the UDF?",
+  "original_options": [
+   "A.\n\n```\n@F.udf(T.IntegerType())\ndef simple_udf(t: int) -> int:\n    return t * 3.14159\n```",
+   "B.\n\n```\n@F.udf(T.DoubleType())\ndef simple_udf(t: float) -> float:\n    return t * 3.14159\n```",
+   "C.\n\n```\n@F.udf(T.DoubleType())\ndef simple_udf(t: int) -> int:\n    return t * 3.14159\n```",
+   "D.\n\n```\n@F.udf(T.IntegerType())\ndef simple_udf(t: float) -> float:\n    return t * 3.14159\n```"
+  ],
+  "original_correct": [
+   "B"
+  ]
+ },
+ "validation": "公式仕様に基づき訂正。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "次のコード片を実行するとエラーになります。\n\n```\n@F.udf(T.IntegerType())\ndef simple_udf(t: str) -> str:\n    return answer * 3.14159\n```\n\nUDFを正しく定義するには、代わりにどのコードを使用すべきですか？",
+  "options": [
+   "```\n@F.udf(T.IntegerType())\ndef simple_udf(t: int) -> int:\n    return t * 3.14159\n```",
+   "```\n@F.udf(T.DoubleType())\ndef simple_udf(t: float) -> float:\n    return t * 3.14159\n```",
+   "```\n@F.udf(T.DoubleType())\ndef simple_udf(t: int) -> int:\n    return t * 3.14159\n```",
+   "```\n@F.udf(T.IntegerType())\ndef simple_udf(t: float) -> float:\n    return t * 3.14159\n```"
+  ],
+  "explanation": "計算結果はPythonのfloatなので、Spark側の戻り値もDoubleTypeにします。Pythonの型注釈は実行時の強制変換ではないため、注釈がintでも実際の戻り値がfloatならDoubleTypeと整合します。",
+  "reasons": [
+   "IntegerTypeと実際の浮動小数点の戻り値が一致しません。",
+   "実際の戻り値とDoubleTypeが対応します。",
+   "intという型注釈だけで戻り値が整数に変わるわけではありません。",
+   "型注釈がfloatでも、Spark側のIntegerTypeとの不一致は解消されません。"
+  ]
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nprogressive",
+ "stem_ja": "「progressive」の意味として最も適切なものを選んでください。",
+ "options": [
+  "段階的な・少しずつ開示する",
+  "最初は概要だけを示し、必要時に詳細を読み込むこと",
+  "公開する・利用可能な形で提供する",
+  "条件に最もよく一致する"
+ ],
+ "options_ja": [
+  "段階的な・少しずつ開示する",
+  "最初は概要だけを示し、必要時に詳細を読み込むこと",
+  "公開する・利用可能な形で提供する",
+  "条件に最もよく一致する"
+ ],
+ "explanation_ja": "progressive ＝ 段階的な・少しずつ開示する。",
+ "distractors_ja": [
+  "正解。progressive は「段階的な・少しずつ開示する」です。",
+  "これは progressive disclosure の意味です。progressive は「段階的な・少しずつ開示する」です。",
+  "これは expose の意味です。progressive は「段階的な・少しずつ開示する」です。",
+  "これは best-matching の意味です。progressive は「段階的な・少しずつ開示する」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

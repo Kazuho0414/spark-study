@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nprofile",
+ "stem_ja": "「profile」の意味として最も適切なものを選んでください。",
+ "options": [
+  "運用条件や動作特性の記述",
+  "プロフィール・特性・プロファイリング",
+  "役割・ロール",
+  "ボリューム・量・UC Volumes"
+ ],
+ "options_ja": [
+  "運用条件や動作特性の記述",
+  "プロフィール・特性・プロファイリング",
+  "役割・ロール",
+  "ボリューム・量・UC Volumes"
+ ],
+ "explanation_ja": "profile ＝ プロフィール・特性・プロファイリング。",
+ "distractors_ja": [
+  "これは operating-profile の意味です。profile は「プロフィール・特性・プロファイリング」です。",
+  "正解。profile は「プロフィール・特性・プロファイリング」です。",
+  "これは role の意味です。profile は「プロフィール・特性・プロファイリング」です。",
+  "これは volume の意味です。profile は「プロフィール・特性・プロファイリング」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\ntask-success",
+ "stem_ja": "「task-success」の意味として最も適切なものを選んでください。",
+ "options": [
+  "ワークフロー・業務の流れ",
+  "パイプライン・一連の処理経路",
+  "ジョブ・仕事",
+  "タスクを成功裏に完了できたか"
+ ],
+ "options_ja": [
+  "ワークフロー・業務の流れ",
+  "パイプライン・一連の処理経路",
+  "ジョブ・仕事",
+  "タスクを成功裏に完了できたか"
+ ],
+ "explanation_ja": "task-success ＝ タスクを成功裏に完了できたか。\ntaskは目的の仕事、workflow/pipelineは工程、jobは実行単位。",
+ "distractors_ja": [
+  "これは workflow の意味です。task-success は「タスクを成功裏に完了できたか」です。",
+  "これは pipeline の意味です。task-success は「タスクを成功裏に完了できたか」です。",
+  "これは job の意味です。task-success は「タスクを成功裏に完了できたか」です。",
+  "正解。task-success は「タスクを成功裏に完了できたか」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

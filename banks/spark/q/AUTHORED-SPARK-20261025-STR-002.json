@@ -1,0 +1,46 @@
+{
+ "stem": "A single micro-batch query uses foreachBatch to append results to an external database. It restarts from the same checkpoint after a failure, and one batch may be delivered to the callback again. The database supports transactions. The team needs to prevent duplicate committed output for the same batch. Which implementation addresses this requirement?",
+ "options": [
+  "Use the supplied batchId as a durable deduplication key and atomically commit the output together with its processed-batch marker.",
+  "Use outputMode(\"append\"); that setting alone makes every external callback exactly once.",
+  "Generate a new random identifier on each callback invocation and treat every identifier as a new batch.",
+  "Store processed batch IDs only in a local Python set that is cleared when the driver restarts."
+ ],
+ "stem_ja": "A single micro-batch query uses foreachBatch to append results to an external database. It restarts from the same checkpoint after a failure, and one batch may be delivered to the callback again. The database supports transactions. The team needs to prevent duplicate committed output for the same batch. Which implementation addresses this requirement?",
+ "options_ja": [
+  "Use the supplied batchId as a durable deduplication key and atomically commit the output together with its processed-batch marker.",
+  "Use outputMode(\"append\"); that setting alone makes every external callback exactly once.",
+  "Generate a new random identifier on each callback invocation and treat every identifier as a new batch.",
+  "Store processed batch IDs only in a local Python set that is cleared when the driver restarts."
+ ],
+ "explanation_ja": "foreachBatchの既定保証はat-least-once。再試行されるbatchIdを永続的に識別し、外部DB内の出力と処理済markerを同一transactionで確定すれば再試行による二重commitを防げる。checkpointだけで任意外部処理までexactly-onceにはならない。",
+ "distractors_ja": [
+  "正答。永続batchIdと原子的な外部commitで再実行を冪等化する。",
+  "appendは出力modeでありcallbackの外部副作用を重複排除しない。",
+  "再試行を新規処理とみなすため重複を防げない。",
+  "driver再起動後に処理済情報が失われる。"
+ ],
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/structured-streaming-programming-guide.html#using-foreach-and-foreachbatch"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/structured-streaming-programming-guide.html#using-foreach-and-foreachbatch",
+ "validation": "公式文書と選択肢の整合性を確認。実行未検証。",
+ "revision": null,
+ "images": [],
+ "feedback_ja": {
+  "stem": "1つのマイクロバッチクエリが、foreachBatchを使って外部データベースに結果を追記します。障害後に同じチェックポイントから再開すると、同じバッチがコールバックに再び渡される場合があります。データベースはトランザクションをサポートします。同じバッチの出力を重複してコミットしないようにする必要があります。この要件に対応する実装はどれですか？",
+  "options": [
+   "渡されたbatchIdを永続的な重複排除キーにし、出力とバッチ処理済みの印を、まとめて原子的にコミットする。",
+   "outputMode(\"append\")を使用する。この設定だけで外部コールバックはすべてExactly-Onceになる。",
+   "コールバックの呼び出しごとにランダムな新しい識別子を生成し、それぞれを新しいバッチとして扱う。",
+   "処理済みのバッチIDを、Driverの再起動時に消去されるローカルなPythonのsetだけに保存する。"
+  ],
+  "explanation": "foreachBatchは既定ではat-least-onceです。同じbatchIdの再実行を永続的に識別し、出力と処理済み印を原子的に確定することで、二重出力を防ぎます。",
+  "reasons": [
+   "永続batchIdと原子的な外部commitで再実行を冪等化する。",
+   "appendは出力modeでありcallbackの外部副作用を重複排除しない。",
+   "再試行を新規処理とみなすため重複を防げない。",
+   "ドライバー再起動後に処理済情報が失われる。"
+  ]
+ }
+}

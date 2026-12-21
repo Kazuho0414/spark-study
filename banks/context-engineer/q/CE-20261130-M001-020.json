@@ -1,0 +1,30 @@
+{
+ "stem": "A travel-booking agent is close to its context limit after 40 turns. At step 6 a fare search returned a 9,000-token raw result, and the agent has already copied the chosen fare into its booking notes.\n\nWhich item should be cleared first?",
+ "options": [
+  "The traveler's message from step 2 that states the budget cap and the required departure date",
+  "The system prompt section that sets out the booking policy and the refund rules per fare class",
+  "The seat-map result from the latest step, which the agent is still reading to pick a seat",
+  "The raw fare search result from step 6, whose chosen fare is already saved in the agent's booking notes"
+ ],
+ "source_explanation": "Tool-result clearing removes raw tool outputs that sit deep in the message history and are no longer needed in full. A result whose key fact has already been written to notes is the clearest case, because the agent will never need to read the raw payload again.\n\nUser constraints, standing instructions and the result the agent is working on now all still shape the next steps.\n\nIn practice: clear consumed tool payloads first and leave messages and instructions alone.\n\nResources:\n• [Anthropic Engineering — Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
+ ],
+ "stem_ja": "旅行予約エージェントは40ターン後、入力上限に近づいています。手順6の運賃検索は9,000トークンの生の結果を返し、選んだ運賃はすでに予約メモにコピーされています。\n\n最初に削除すべきものはどれですか？",
+ "options_ja": [
+  "予算上限と必須の出発日を示す、手順2の旅行者のメッセージ。",
+  "予約方針と運賃クラスごとの払い戻しルールを示す、システムプロンプトの部分。",
+  "座席を選ぶため、現在まだ読んでいる最新手順の座席表。",
+  "選択した運賃がすでに予約メモにある、手順6の生の運賃検索結果。"
+ ],
+ "explanation_ja": "必要な内容をメモに移し終えた大きな生データから整理します。予算や出発日は有効な制約、予約・払い戻し方針は常時守る指示、座席表は進行中の作業に必要です。「使い終えた原データを消し、制約・規則・現在使う情報を残す」が判断の基準です。古いだけでは削除対象になりません。",
+ "distractors_ja": [
+  "予算と出発日は、その後の予約でも満たすべき条件です。",
+  "常に守る方針を削ると、不適切な予約判断につながります。",
+  "現在の座席選択に必要なので、まだ削除すべきではありません。",
+  "正解です。必要な運賃を保存済みで、大きな原データを残す必要がありません。"
+ ],
+ "validation": "提供されたMock Exam 1 問20。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

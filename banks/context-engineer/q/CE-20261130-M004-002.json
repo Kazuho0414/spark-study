@@ -1,0 +1,29 @@
+{
+ "stem": "A parcel-delivery company's quoting agent is connected to 38 tools from five departments.\n\nFor the request \"quote a 12 kg parcel from Leeds to Lyon\", the trace shows it calls forecast_warehouse_inventory, then get_rate_card, and blends the inventory forecast into the quote text. The session is 4,000 tokens long and both tools returned correct data.\n\nWhich failure mode is this?",
+ "options": [
+  "Context distraction, because the long list of tool definitions made the model over-focus on its context and neglect what it learned in training.",
+  "Context poisoning, because the inventory forecast is an error that entered the context and was then referenced again in the final quote.",
+  "Context clash, because the inventory tool's output and the rate card disagree, and the model merged the two conflicting sources into one quote.",
+  "Context confusion, because the superfluous tool definitions in the context led the model to call an irrelevant tool and use its output."
+ ],
+ "source_explanation": "Context confusion is when superfluous content in the context is used by the model and lowers the quality of the response. Models given many tools sometimes call ones that have nothing to do with the task, as happened with the inventory forecast here.\n\nThe session is short and the data is correct, which rules out distraction and poisoning.\n\nIn practice: give each agent only the tools its task needs; fewer definitions mean fewer wrong calls.\n\nResources:\n• [Drew Breunig — How Long Contexts Fail](https://www.dbreunig.com/2025/06/22/how-contexts-fail-and-how-to-fix-them.html)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf"
+ ],
+ "stem_ja": "ある宅配会社の見積もりエージェントは、五つの部門に属する38個のツールに接続されている。\n\n「LeedsからLyonまで12 kgの荷物を送る見積もり」という依頼に対し、トレースには forecast_warehouse_inventory を呼び出してから get_rate_card を呼び出し、在庫予測を見積もり文面に混ぜていることが示されている。セッションの長さは4,000トークンで、両ツールとも正しいデータを返した。\n\nこれはどの失敗モードか？",
+ "options_ja": [
+  "Context distraction。長いツール定義一覧によって、モデルがコンテキストに過度に注意を向け、学習時に得た知識を無視したためである。",
+  "Context poisoning。在庫予測という誤りがコンテキストに入り、最終的な見積もりでも再び参照されたためである。",
+  "Context clash。在庫ツールの出力と料金表が食い違い、モデルが矛盾する二つの情報源を一つの見積もりに統合したためである。",
+  "Context confusion。コンテキスト内の不要なツール定義に誘導され、モデルが無関係なツールを呼び出し、その出力を利用したためである。"
+ ],
+ "explanation_ja": "正しい情報でも、現在の仕事に不要なら回答を乱す。在庫予測は荷物の料金見積もりには無関係であり、不要なツールを選び、その結果まで使った点がContext confusionの手掛かり。誤情報の混入や情報源同士の矛盾ではない。対策は、仕事に関係するツールだけを提示すること。",
+ "distractors_ja": [
+  "トレースが示すのは不要なツールの選択と利用であり、学習知識の無視ではない。",
+  "在庫予測自体は正しいという条件なので、誤情報を再利用した診断には合わない。",
+  "両出力が矛盾しているという証拠はない。",
+  "正解。無関係なツールとその正しい出力が、回答に不要な内容を混入させている。"
+ ],
+ "validation": "提供されたMock Exam 4 問2。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

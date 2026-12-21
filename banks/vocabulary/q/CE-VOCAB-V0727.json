@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nreranker",
+ "stem_ja": "「reranker」の意味として最も適切なものを選んでください。",
+ "options": [
+  "検索候補を再順位付けする・リランカー",
+  "圧縮・コンパクション・文脈を整理する",
+  "捨てる・破棄する",
+  "取得する・検索して取り出す"
+ ],
+ "options_ja": [
+  "検索候補を再順位付けする・リランカー",
+  "圧縮・コンパクション・文脈を整理する",
+  "捨てる・破棄する",
+  "取得する・検索して取り出す"
+ ],
+ "explanation_ja": "reranker ＝ 検索候補を再順位付けする・リランカー。\nfilterは候補の除外、rankは順序、rerankは取得候補の再順位付け。",
+ "distractors_ja": [
+  "正解。reranker は「検索候補を再順位付けする・リランカー」です。",
+  "これは compact の意味です。reranker は「検索候補を再順位付けする・リランカー」です。",
+  "これは discard の意味です。reranker は「検索候補を再順位付けする・リランカー」です。",
+  "これは retrieve の意味です。reranker は「検索候補を再順位付けする・リランカー」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

@@ -1,0 +1,60 @@
+{
+ "stem": "A data engineer uses a broadcast join to distribute the rows of a small-side DataFrame containing millions of rows to all executors for lookup purposes.\n\nWhat is the likely outcome of this approach?",
+ "options": [
+  "A.\nThe job may fail if the memory available on each executor is insufficient to store the broadcasted DataFrame.",
+  "B.\nThe job may fail if the executors do not have enough CPU cores to process the broadcasted dataset.",
+  "C.\nThe job will hang indefinitely because Spark cannot distribute or serialize such a large broadcast variable.",
+  "D.\nThe job may fail because the driver does not have enough CPU cores to serialize the large DataFrame."
+ ],
+ "explanation_ja": "broadcast joinでも各executorのメモリに収まる必要がある。DataFrameをbroadcast変数として渡す操作とは区別する。",
+ "distractors_ja": [
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/rdd-programming-guide.html#broadcast-variables",
+ "source_explanation": null,
+ "source_option_explanations": null,
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/rdd-programming-guide.html#broadcast-variables",
+  "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.functions.broadcast.html",
+  "https://spark.apache.org/docs/latest/rdd-programming-guide.html#broadcast-variables"
+ ],
+ "images": [],
+ "revision": {
+  "id": "20261025-r1",
+  "reason": "Spark DataFrameオブジェクトをSparkContext.broadcastすることとbroadcast joinを混同しない。データがexecutorへ配布されるbroadcast joinとして明記。",
+  "sources": [
+   "https://spark.apache.org/docs/3.5.6/rdd-programming-guide.html#broadcast-variables",
+   "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.functions.broadcast.html"
+  ],
+  "original_stem": "A data engineer uses a broadcast variable to distribute a DataFrame containing millions of rows to all executors for lookup purposes.\n\nWhat is the likely outcome of this approach?",
+  "original_options": [
+   "A.\nThe job may fail if the memory available on each executor is insufficient to store the broadcasted DataFrame.",
+   "B.\nThe job may fail if the executors do not have enough CPU cores to process the broadcasted dataset.",
+   "C.\nThe job will hang indefinitely because Spark cannot distribute or serialize such a large broadcast variable.",
+   "D.\nThe job may fail because the driver does not have enough CPU cores to serialize the large DataFrame."
+  ],
+  "original_correct": [
+   "A"
+  ]
+ },
+ "validation": "公式仕様に基づき訂正。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "データエンジニアは、ルックアップのため、数百万行を含む小さい側のDataFrameの行をブロードキャスト結合ですべてのExecutorに配布します。\n\nこの方法では、どのような結果になる可能性がありますか？",
+  "options": [
+   "ブロードキャストされたDataFrameを保持するためのメモリが各Executorで不足すると、ジョブが失敗する可能性がある。",
+   "ブロードキャストされたデータセットを処理するCPUコアがExecutorに十分なければ、ジョブが失敗する可能性がある。",
+   "Sparkはこれほど大きなブロードキャスト変数を配布またはシリアライズできないため、ジョブは無期限に停止したままになる。",
+   "大きなDataFrameをシリアライズするCPUコアがDriverに十分ないため、ジョブが失敗する可能性がある。"
+  ],
+  "explanation": "ブロードキャスト側は各エグゼキューターに複製されるため、実データのサイズとメモリ使用量が重要です。行数だけで可否は決まりません。",
+  "reasons": [
+   "複製したデータがメモリを圧迫する可能性があります。",
+   "必要なコア数が行数に比例するという仕様はありません。",
+   "行数が多いことだけでシリアライズ不能にはなりません。",
+   "CPUコア数だけで失敗が確定するわけではありません。"
+  ]
+ }
+}

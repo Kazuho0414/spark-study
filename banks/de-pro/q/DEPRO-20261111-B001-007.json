@@ -1,0 +1,35 @@
+{
+ "stem": "Which Databricks-recommended method installs a Python package as a notebook-scoped library and keeps the notebook environment consistent across the nodes of its attached compute resource?",
+ "options": [
+  "A. Activate a virtual environment by running source env/bin/activate in a notebook setup script.",
+  "B. Call the legacy dbutils.library.installPyPI(...) method in a notebook cell.",
+  "C. Run %pip install <package> in a notebook cell.",
+  "D. Run %sh pip install <package> in a notebook cell.",
+  "E. Install the package from PyPI through the Compute UI."
+ ],
+ "stem_ja": "Pythonパッケージをノートブックスコープのライブラリとしてインストールし、接続先コンピュートのノード間でノートブック環境を整合させる、Databricks推奨の方法はどれですか。",
+ "options_ja": [
+  "ノートブックのセットアップスクリプトでsource env/bin/activateを実行し、仮想環境を有効化する。",
+  "ノートブックのセルから、旧式のdbutils.library.installPyPI(...)を呼び出す。",
+  "ノートブックのセルで%pip install <package>を実行する。",
+  "ノートブックのセルで%sh pip install <package>を実行する。",
+  "Compute UIからPyPIのパッケージをインストールする。"
+ ],
+ "explanation_ja": "ノートブック単位のPythonライブラリは`%pip`で管理します。Databricksが、そのノートブックの環境を実行ノードへ反映します。`%sh pip`は通常のシェル実行であり、同じ仕組みではありません。Compute UIからの導入はコンピュートスコープなので、設問の範囲と違います。",
+ "distractors_ja": [
+  "通常の仮想環境の有効化だけでは、ノートブックの分散環境を管理できません。",
+  "廃止されたライブラリ導入APIではなく、%pipを使用します。",
+  "ノートブックスコープのPython環境を管理する推奨コマンドです。",
+  "シェルからのpipでは、Databricksのノートブック環境管理を利用できません。",
+  "コンピュート全体のライブラリとなり、ノートブック単位の要件に合いません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/libraries/notebooks-python-libraries",
+ "references": [
+  "https://docs.databricks.com/aws/en/libraries/notebooks-python-libraries",
+  "https://docs.databricks.com/aws/en/libraries/",
+  "https://docs.databricks.com/aws/en/libraries",
+  "https://docs.databricks.com/aws/en/dev-tools/databricks-utils"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

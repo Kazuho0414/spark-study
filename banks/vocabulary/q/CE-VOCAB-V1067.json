@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nengine",
+ "stem_ja": "「engine」の意味として最も適切なものを選んでください。",
+ "options": [
+  "決定する・特定する",
+  "調査する・試験・検査",
+  "変換する・変換",
+  "エンジン・実行する基盤"
+ ],
+ "options_ja": [
+  "決定する・特定する",
+  "調査する・試験・検査",
+  "変換する・変換",
+  "エンジン・実行する基盤"
+ ],
+ "explanation_ja": "engine ＝ エンジン・実行する基盤。",
+ "distractors_ja": [
+  "これは determine の意味です。engine は「エンジン・実行する基盤」です。",
+  "これは examining の意味です。engine は「エンジン・実行する基盤」です。",
+  "これは conversion の意味です。engine は「エンジン・実行する基盤」です。",
+  "正解。engine は「エンジン・実行する基盤」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

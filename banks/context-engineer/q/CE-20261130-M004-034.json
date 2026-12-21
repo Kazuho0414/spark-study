@@ -1,0 +1,31 @@
+{
+ "stem": "A gaming studio runs an agent that backfills 90 days of player-event partitions into Delta tables, validating each day before moving to the next. The source system allows only one backfill reader at a time.\n\nThe work runs as a Lakeflow Jobs task for about three days, restarts after cluster maintenance, and uses compaction within its session to stay under the context limit. After restarts, the agent reprocesses days it had already validated, and after several compactions its summary lists some days as done that were never validated.\n\nWhich mismatch is causing this, and what should replace it?",
+ "options": [
+  "Compaction suits this task, but its summaries are too aggressive; make the compaction prompt keep the full list of validated days and row counts.",
+  "The days are independent, so run parallel sub-agents, one per day, that each return a condensed validation result to an orchestrator agent.",
+  "The session is lost on restart, so store the whole conversation history in Lakebase and reload it all into context when the job resumes.",
+  "Compaction keeps a lossy summary inside one session; progress must be exact across restarts, so log each validated day in a durable table."
+ ],
+ "source_explanation": "Compaction keeps the agent going inside one session by replacing history with a summary, and summaries can drift.\n\nThis backfill has clear milestones, one per day, and needs an exact record that survives a restart, which is what structured note-taking to an external store gives: the agent writes each validated day to a table and reads it back when it resumes. On Databricks, that store can be a Delta table or a Lakebase-backed memory store.\n\nIn practice: when progress must be exact across sessions, write it down outside the context instead of hoping a summary keeps it.\n\nResources:\n• [Anthropic Engineering — Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)\n• [Databricks Docs — Agent memory and sessions](https://docs.databricks.com/aws/en/agents/custom-agents/stateful-agents)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+  "https://docs.databricks.com/aws/en/agents/custom-agents/stateful-agents"
+ ],
+ "stem_ja": "あるゲームスタジオのエージェントは、90日分のプレイヤーイベントのパーティションをDeltaテーブルへバックフィルし、各日を検証してから次へ進む。ソースシステムは、一度に一つのバックフィル読み取り処理だけを許可する。\n\n処理はLakeflow Jobsのタスクとして約3日間動作し、クラスター保守後に再起動し、セッション内ではコンテキスト上限を守るためコンパクションを使う。再起動後に検証済みの日を再処理し、複数回のコンパクション後には、実際には未検証の日も要約で完了とされている。\n\n原因となる不適合は何で、何に置き換えるべきか？",
+ "options_ja": [
+  "コンパクションはこのタスクに適するが要約が強すぎるため、検証済みの日と行数の完全な一覧を保持するよう指示する。",
+  "各日は独立しているため、日ごとに一つのサブエージェントを並列実行し、検証結果の短い要約をオーケストレーターへ返す。",
+  "再起動でセッションが失われるため、会話履歴全体をLakebaseへ保存し、再開時にすべてコンテキストへロードする。",
+  "コンパクションは一つのセッション内に非可逆な要約を保持するが、進捗は再起動をまたいで正確である必要があるため、検証済みの日を耐久性のあるテーブルに記録する。"
+ ],
+ "explanation_ja": "90日分の完了状態は、近似的な文章要約に任せるべき情報ではない。日ごとの検証完了を永続テーブルへ記録し、再開時はその正確な記録から未完了分を決める。コンパクションは推論用の文脈削減、テーブルは処理状態の正本という役割を分ける。一つしか読めないソースへの並列化も条件に反する。",
+ "distractors_ja": [
+  "指示を強めても、要約の正確性や再起動をまたぐ状態管理を十分に保証できない。",
+  "ソースが同時に一つの読み取りしか許さないという制約に反する。",
+  "全履歴の再入力は重く、正確な検証済み一覧を直接管理するより不適切である。",
+  "正解。再起動後も使える正確な進捗を、検証完了時に表へ残す。"
+ ],
+ "validation": "提供されたMock Exam 4 問34。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\ncommitted",
+ "stem_ja": "「committed」の意味として最も適切なものを選んでください。",
+ "options": [
+  "中断する・中断",
+  "調整する・統括役・調整役",
+  "確定する・コミットされた",
+  "組み合わせる・統合したもの"
+ ],
+ "options_ja": [
+  "中断する・中断",
+  "調整する・統括役・調整役",
+  "確定する・コミットされた",
+  "組み合わせる・統合したもの"
+ ],
+ "explanation_ja": "committed ＝ 確定する・コミットされた。",
+ "distractors_ja": [
+  "これは interrupt の意味です。committed は「確定する・コミットされた」です。",
+  "これは coordinator の意味です。committed は「確定する・コミットされた」です。",
+  "正解。committed は「確定する・コミットされた」です。",
+  "これは combine の意味です。committed は「確定する・コミットされた」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

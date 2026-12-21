@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nout-of-order",
+ "stem_ja": "「out-of-order」の意味として最も適切なものを選んでください。",
+ "options": [
+  "セッション内で保持する状態",
+  "伝播する・後続へ引き継ぐ",
+  "障害のパターン・失敗の起こり方",
+  "順序が前後した・順不同の"
+ ],
+ "options_ja": [
+  "セッション内で保持する状態",
+  "伝播する・後続へ引き継ぐ",
+  "障害のパターン・失敗の起こり方",
+  "順序が前後した・順不同の"
+ ],
+ "explanation_ja": "out-of-order ＝ 順序が前後した・順不同の。",
+ "distractors_ja": [
+  "これは session state の意味です。out-of-order は「順序が前後した・順不同の」です。",
+  "これは propagate の意味です。out-of-order は「順序が前後した・順不同の」です。",
+  "これは failure mode の意味です。out-of-order は「順序が前後した・順不同の」です。",
+  "正解。out-of-order は「順序が前後した・順不同の」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

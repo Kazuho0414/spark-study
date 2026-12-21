@@ -1,0 +1,32 @@
+{
+ "stem": "A data engineer creates a compute resource using standard access mode and retains the default Spark configuration. The development team must be able to view its Spark driver logs when troubleshooting.\n\nWhat is the minimum compute permission the team requires?",
+ "options": [
+  "A. `CAN VIEW`",
+  "B. `CAN RESTART`",
+  "C. `CAN ATTACH TO`",
+  "D. `CAN MANAGE`"
+ ],
+ "stem_ja": "データエンジニアが標準アクセスモードのコンピュートを作成し、Spark設定を既定のままにしています。開発チームは、問題調査時にSparkドライバーログを表示できる必要があります。\n\n必要な最小のコンピュート権限はどれですか。",
+ "options_ja": [
+  "`CAN VIEW`",
+  "`CAN RESTART`",
+  "`CAN ATTACH TO`",
+  "`CAN MANAGE`"
+ ],
+ "explanation_ja": "標準アクセスモードの既定設定では、SparkドライバーログはCAN MANAGEを持つユーザーだけが表示できます。ログには機微な値が出る可能性があるため、Spark UIやメトリクスを見る権限と区別します。専用設定で緩和した場合や旧アクセスモードの条件を混同しません。",
+ "distractors_ja": [
+  "この条件のドライバーログ閲覧に必要な権限を満たしません。",
+  "再起動はできても、既定設定のドライバーログ閲覧権限は含まれません。",
+  "接続して処理する権限と、機微情報を含み得るドライバーログの閲覧は別です。",
+  "標準アクセスモードと既定設定という条件で、ドライバーログを見るために必要です。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/security/auth/access-control/#compute-acls",
+ "references": [
+  "https://docs.databricks.com/aws/en/security/auth/access-control/#compute-acls",
+  "https://docs.databricks.com/aws/en/compute/clusters-manage",
+  "https://docs.databricks.com/aws/en/compute/standard-overview",
+  "https://www.databricks.com/sites/default/files/2026-07/databricks-certified-data-engineer-professional-exam-guide-july-3-2026.pdf"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

@@ -1,0 +1,26 @@
+{
+ "stem": "この語彙は何か？\ndelta-backed",
+ "stem_ja": "「delta-backed」の意味として最も適切なものを選んでください。",
+ "options": [
+  "Deltaテーブルをデータ基盤として使う",
+  "データの妥当性確認",
+  "データへのアクセス・利用権限",
+  "Delta形式のテーブル"
+ ],
+ "options_ja": [
+  "Deltaテーブルをデータ基盤として使う",
+  "データの妥当性確認",
+  "データへのアクセス・利用権限",
+  "Delta形式のテーブル"
+ ],
+ "explanation_ja": "delta-backed ＝ Deltaテーブルをデータ基盤として使う。",
+ "distractors_ja": [
+  "正解。delta-backed は「Deltaテーブルをデータ基盤として使う」です。",
+  "これは data-validation の意味です。delta-backed は「Deltaテーブルをデータ基盤として使う」です。",
+  "これは data-access の意味です。delta-backed は「Deltaテーブルをデータ基盤として使う」です。",
+  "これは Delta table の意味です。delta-backed は「Deltaテーブルをデータ基盤として使う」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "retired": true
+}

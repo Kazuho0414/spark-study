@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nbuffer",
+ "stem_ja": "「buffer」の意味として最も適切なものを選んでください。",
+ "options": [
+  "余裕分・一時保存領域",
+  "短期の・同じスレッド内で使う",
+  "セッションをまたぐ長期記憶",
+  "現在の対話ターン"
+ ],
+ "options_ja": [
+  "余裕分・一時保存領域",
+  "短期の・同じスレッド内で使う",
+  "セッションをまたぐ長期記憶",
+  "現在の対話ターン"
+ ],
+ "explanation_ja": "buffer ＝ 余裕分・一時保存領域。",
+ "distractors_ja": [
+  "正解。buffer は「余裕分・一時保存領域」です。",
+  "これは short-term の意味です。buffer は「余裕分・一時保存領域」です。",
+  "これは long term memory の意味です。buffer は「余裕分・一時保存領域」です。",
+  "これは current-turn の意味です。buffer は「余裕分・一時保存領域」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

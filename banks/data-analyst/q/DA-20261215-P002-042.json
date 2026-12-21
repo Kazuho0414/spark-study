@@ -1,0 +1,30 @@
+{
+ "stem": "An analyst needs a scheduled ETL pipeline that ingests and transforms data from multiple sources. They want to write transformations in more than one language and accommodate new columns as source files arrive. Which approach best fits?",
+ "options": [
+  "Schedule Apache Spark notebooks with Databricks Workflows and manage schema changes manually.",
+  "Use Unity Catalog with manual ETL scripts and cron scheduling.",
+  "Store each source in a separate Delta table with a fixed schema.",
+  "Use Lakeflow Spark Declarative Pipelines with Auto Loader."
+ ],
+ "source_explanation": "Correct Answer: D\n\nExam Reasoning Explanation\n\nLakeflow pipelines support transformations in SQL and Python. Auto Loader incrementally ingests arriving files and can infer and evolve their schemas. A Lakeflow Job can schedule the pipeline.\n\nKey Exam Clues\n\nLook for scheduled ETL, multiple languages, and automatic handling of new columns. Together, these point to a pipeline with Auto Loader.\n\nWhy This Is Correct\n\nD combines declarative ingestion and transformation with Auto Loader’s configurable schema evolution. For scheduled runs, configure the pipeline as a task in Lakeflow Jobs.\n\nWhy the Other Options Are Not the Best Fit\n\n- A: Notebooks can be scheduled, but the option explicitly requires manual schema management.\n\n- B: Unity Catalog governs data; manual scripts and cron do not provide the requested pipeline and schema-evolution approach.\n\n- C: Fixed schemas conflict with the need to accommodate incoming schema changes.\n\nExam Trap\n\nAuto Loader is the schema-evolution clue. Scheduling alone does not make A the best answer, and schema evolution must be configured for the changes the source is expected to make.\n\nFoundation Concept\n\nLakeflow pipelines define how data is ingested and transformed. Auto Loader handles incremental file ingestion; Lakeflow Jobs provides scheduled orchestration.\n\nReal-World Connection\n\nA team could ingest new sales files with Auto Loader, transform them using SQL and Python pipeline definitions, and schedule the pipeline to run each morning.\n\nMemory Hook\n\nLakeflow transforms; Auto Loader ingests evolving files; Jobs schedules.\n\n30-Second Exam Takeaway\n\nChoose D for SQL/Python pipelines with incremental file ingestion and configurable schema evolution.\n\nOfficial References\n\n[Databricks — Apache Spark Declarative Pipelines.](https://docs.databricks.com/aws/en/ldp/concepts/spark-declarative-pipelines) Documents SQL and Python pipelines and automatic dependency orchestration.\n\n[Databricks — Configure schema inference and evolution in Auto Loader.](https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/schema) Documents detecting and accommodating new columns.\n\n[Databricks — How to use Lakeflow pipelines](https://docs.databricks.com/aws/en/ldp/concepts/how-to-use-pipelines). Recommends using jobs to schedule pipelines.\n\n[Databricks — Certified Data Analyst Associate Exam Guide.](https://www.databricks.com/sites/default/files/2025-10/databricks-certified-data-analyst-associate-oct-2025.pdf) Includes Auto Loader among the data-import approaches covered by the exam.",
+ "source_option_explanations": [
+  "A: Notebooks can be scheduled, but the option explicitly requires manual schema management.",
+  "B: Unity Catalog governs data; manual scripts and cron do not provide the requested pipeline and schema-evolution approach.",
+  "C: Fixed schemas conflict with the need to accommodate incoming schema changes.",
+  "Correct Answer: D\n\nExam Reasoning Explanation\n\nLakeflow pipelines support transformations in SQL and Python. Auto Loader incrementally ingests arriving files and can infer and evolve their schemas. A Lakeflow Job can schedule the pipeline.\n\nKey Exam Clues\n\nLook for scheduled ETL, multiple languages, and automatic handling of new columns. Together, these point to a pipeline with Auto Loader.\n\nWhy This Is Correct\n\nD combines declarative ingestion and transformation with Auto Loader’s configurable schema evolution. For scheduled runs, configure the pipeline as a task in Lakeflow Jobs."
+ ],
+ "references": [
+  "https://docs.databricks.com/aws/en/ldp/concepts/spark-declarative-pipelines",
+  "https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/schema",
+  "https://docs.databricks.com/aws/en/ldp/concepts/how-to-use-pipelines"
+ ],
+ "source_url": "https://www.udemy.com/course/databricks-certified-data-analyst-associate-practice-tests-z/",
+ "explanation_ja": "回答後の英語原文解説を参照してください。",
+ "distractors_ja": [
+  "原文解説を参照してください。",
+  "原文解説を参照してください。",
+  "原文解説を参照してください。",
+  "原文解説を参照してください。"
+ ],
+ "validation": "添付の英語原文と正答キーを保持。日本語の全文訳は未収録。原資料に由来する旧UI・用語を含みます。"
+}

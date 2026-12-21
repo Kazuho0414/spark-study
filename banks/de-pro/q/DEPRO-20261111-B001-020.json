@@ -1,0 +1,35 @@
+{
+ "stem": "A data governance team uses Delta Lake Change Data Feed to propagate GDPR deletion requests from `user_lookup` to the downstream `user_aggregates` table:\n\n```\n(spark.read\n    .format(\"delta\")\n    .option(\"readChangeFeed\", \"true\")\n    .option(\"startingTimestamp\", \"2021-08-22 00:00:00\")\n    .option(\"endingTimestamp\", \"2021-08-29 00:00:00\")\n    .table(\"user_lookup\")\n    .createOrReplaceTempView(\"changes\"))\n \nspark.sql(\"\"\"\n    DELETE FROM user_aggregates\n    WHERE user_id IN (\n        SELECT user_id\n        FROM changes\n        WHERE _change_type = 'delete'\n    )\n\"\"\")\n```\n\nAssume Change Data Feed was enabled before the specified interval, the interval contains every relevant deletion event, and the commands execute successfully.\n\nDoes this logic alone guarantee that the affected records have been physically erased and cannot be recovered from Delta table history or underlying files?",
+ "options": [
+  "A. No. A standalone Delta Lake `DELETE` is not ACID-compliant unless it is executed inside a `MERGE` operation.",
+  "B. No. `DELETE` removes rows from the current logical table state, but historical files—and, with deletion vectors, deleted data in current files—may remain until the applicable purge, retention, and `VACUUM` processes complete.",
+  "C. Yes. Change Data Feed automatically enforces foreign-key relationships and deletes matching records from every downstream table.",
+  "D. Yes. Delta Lake ACID guarantees mean that committing a `DELETE` immediately and irreversibly removes the affected bytes from cloud storage.",
+  "E. No. Change Data Feed records inserts and updates but does not capture deletion events."
+ ],
+ "stem_ja": "データガバナンスチームは、Delta Lakeの変更データフィードを使い、GDPRに基づく削除要求を`user_lookup`から下流の`user_aggregates`テーブルへ反映しています。\n\n```\n(spark.read\n    .format(\"delta\")\n    .option(\"readChangeFeed\", \"true\")\n    .option(\"startingTimestamp\", \"2021-08-22 00:00:00\")\n    .option(\"endingTimestamp\", \"2021-08-29 00:00:00\")\n    .table(\"user_lookup\")\n    .createOrReplaceTempView(\"changes\"))\n \nspark.sql(\"\"\"\n    DELETE FROM user_aggregates\n    WHERE user_id IN (\n        SELECT user_id\n        FROM changes\n        WHERE _change_type = 'delete'\n    )\n\"\"\")\n```\n\n変更データフィードは指定期間より前に有効化されており、この期間に関係するすべての削除イベントが含まれ、各コマンドは正常に実行されたものとします。\n\nこのロジックだけで、対象レコードが物理的に消去され、Deltaテーブルの履歴や基になるファイルから復元できなくなることを保証できますか。",
+ "options_ja": [
+  "いいえ。Delta Lakeの単独のDELETEは、MERGEの中で実行しない限りACIDに準拠しない。",
+  "いいえ。DELETEは現在の論理的なテーブル状態から行を除くが、適切なパージ・保持期間・VACUUMの処理が完了するまで、履歴ファイルや、削除ベクトルを使う場合は現行ファイル内の削除済みデータが残る可能性がある。",
+  "はい。変更データフィードは外部キー関係を自動的に強制し、すべての下流テーブルから対応レコードを削除する。",
+  "はい。Delta LakeのACID保証により、DELETEのコミット直後に対象のバイトがクラウドストレージから不可逆的に消去される。",
+  "いいえ。変更データフィードは挿入と更新を記録するが、削除イベントは記録しない。"
+ ],
+ "explanation_ja": "現在のクエリ結果から消す「論理削除」と、保存されたバイトを消す「物理削除」は別です。古いファイルは保持期間中に残り、削除ベクトルでは現行ファイル内にも元データが残り得ます。必要なパージ・ファイル再書き込みと、保持期間経過後のVACUUMまで考える必要があります。",
+ "distractors_ja": [
+  "単独のDELETEにもDeltaのACID保証があり、MERGEは前提ではありません。",
+  "履歴・削除ベクトル・物理ファイルの保持まで考慮した説明です。",
+  "CDFは変更を公開する機能で、外部キーによる連鎖削除を行いません。",
+  "ACIDの原子性と、保存ファイルの即時物理消去を混同しています。",
+  "CDFにはdeleteの変更種別も含まれます。"
+ ],
+ "source_url": "https://www.databricks.com/sites/default/files/2026-07/databricks-certified-data-engineer-professional-exam-guide-july-3-2026.pdf",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-07/databricks-certified-data-engineer-professional-exam-guide-july-3-2026.pdf",
+  "https://docs.databricks.com/aws/en/ldp/gdpr",
+  "https://docs.databricks.com/aws/en/tables/operations/vacuum",
+  "https://docs.databricks.com/aws/en/tables/features/change-data-feed"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

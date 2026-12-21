@@ -1,0 +1,63 @@
+{
+ "stem": "The following code block is intended to create a Python UDF named `assessPerformanceUDF` using the Python function `assessPerformance()` and then apply it to the column `customerSatisfaction` in the DataFrame `storesDF`.\n\nFill in the numbered blanks using the default UDF return type (StringType), without explicitly supplying a return type.\n\nCode block:\n\n```\nassessPerformanceUDF = _1_(_2_)\nstoresDF.withColumn(\"result\", _3_(_4_))\n```",
+ "options": [
+  "A.\n\nudf\n\nassessPerformance, IntegerType()\n\nassessPerformanceUDF\n\ncol(\"customerSatisfaction\")",
+  "B.\n\nudf\n\nassessPerformance\n\nassessPerformanceUDF\n\ncol(\"customerSatisfaction\")",
+  "C.\n\nspark.register.udf\n\nassessPerformanceUDF\n\nassessPerformance\n\ncol(\"customerSatisfaction\")",
+  "D.\n\nspark.register.udf\n\nassessPerformance, IntegerType()\n\nassessPerformanceUDF\n\ncol(\"customerSatisfaction\")",
+  "E.\n\nspark.register.udf\n\nassessPerformance\n\nassessPerformanceUDF\n\n\"customerSatisfaction\""
+ ],
+ "explanation_ja": "udf(func)は戻り型省略時にStringType。IntegerTypeを明示する選択肢とは要件が異なる。",
+ "distractors_ja": [
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.functions.udf.html",
+ "source_explanation": null,
+ "source_option_explanations": null,
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.functions.udf.html",
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.functions.udf.html"
+ ],
+ "images": [],
+ "revision": {
+  "id": "20261025-r1",
+  "reason": "戻り型を省略するUDFとIntegerTypeを明示するUDFは両方構文として有効。省略して既定StringTypeを使う意図を明記。",
+  "sources": [
+   "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.functions.udf.html"
+  ],
+  "original_stem": "The following code block is intended to create a Python UDF named `assessPerformanceUDF` using the Python function `assessPerformance()` and then apply it to the column `customerSatisfaction` in the DataFrame `storesDF`.\n\nFill in the numbered blanks correctly.\n\nCode block:\n\n```\nassessPerformanceUDF = _1_(_2_)\nstoresDF.withColumn(\"result\", _3_(_4_))\n```",
+  "original_options": [
+   "A.\n\nudf\n\nassessPerformance, IntegerType()\n\nassessPerformanceUDF\n\ncol(\"customerSatisfaction\")",
+   "B.\n\nudf\n\nassessPerformance\n\nassessPerformanceUDF\n\ncol(\"customerSatisfaction\")",
+   "C.\n\nspark.register.udf\n\nassessPerformanceUDF\n\nassessPerformance\n\ncol(\"customerSatisfaction\")",
+   "D.\n\nspark.register.udf\n\nassessPerformance, IntegerType()\n\nassessPerformanceUDF\n\ncol(\"customerSatisfaction\")",
+   "E.\n\nspark.register.udf\n\nassessPerformance\n\nassessPerformanceUDF\n\n\"customerSatisfaction\""
+  ],
+  "original_correct": [
+   "B"
+  ]
+ },
+ "validation": "公式仕様に基づき訂正。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "次のコードは、Python関数`assessPerformance()`から`assessPerformanceUDF`というPython UDFを作成し、DataFrame `storesDF`の`customerSatisfaction`列に適用することを目的としています。\n\n戻り値の型を明示的には指定せず、UDFのデフォルトの戻り値の型（StringType）を使用して、番号付きの空欄を埋めてください。\n\nコード：\n\n```\nassessPerformanceUDF = _1_(_2_)\nstoresDF.withColumn(\"result\", _3_(_4_))\n```\n\n",
+  "options": [
+   "udf\n\nassessPerformance, IntegerType()\n\nassessPerformanceUDF\n\ncol(\"customerSatisfaction\")",
+   "udf\n\nassessPerformance\n\nassessPerformanceUDF\n\ncol(\"customerSatisfaction\")",
+   "spark.register.udf\n\nassessPerformanceUDF\n\nassessPerformance\n\ncol(\"customerSatisfaction\")",
+   "spark.register.udf\n\nassessPerformance, IntegerType()\n\nassessPerformanceUDF\n\ncol(\"customerSatisfaction\")",
+   "spark.register.udf\n\nassessPerformance\n\nassessPerformanceUDF\n\n\"customerSatisfaction\""
+  ],
+  "explanation": "udf(関数)でUDFを作り、その戻り値を列へ適用します。戻り値型を省略した場合はStringTypeです。IntegerTypeを明示する選択肢は設問の条件に合いません。",
+  "reasons": [
+   "整数型を明示しているため、既定の文字列型を使う条件に反します。",
+   "UDFの作成と列への適用が正しく、型の省略条件も満たします。",
+   "spark.register.udfという呼び方は正しくありません。",
+   "登録APIの呼び方が誤りで、型も明示しています。",
+   "登録APIの呼び方が誤っています。"
+  ]
+ }
+}

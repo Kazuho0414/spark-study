@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nvalidate",
+ "stem_ja": "「validate」の意味として最も適切なものを選んでください。",
+ "options": [
+  "正しい・訂正する・正確性",
+  "検証する・妥当性確認",
+  "中断する・中断",
+  "統合する・集約する"
+ ],
+ "options_ja": [
+  "正しい・訂正する・正確性",
+  "検証する・妥当性確認",
+  "中断する・中断",
+  "統合する・集約する"
+ ],
+ "explanation_ja": "validate ＝ 検証する・妥当性確認。\nvalidは形式・条件に適合、correctは答えが正しい。",
+ "distractors_ja": [
+  "これは correct の意味です。validate は「検証する・妥当性確認」です。",
+  "正解。validate は「検証する・妥当性確認」です。",
+  "これは interrupt の意味です。validate は「検証する・妥当性確認」です。",
+  "これは consolidate の意味です。validate は「検証する・妥当性確認」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

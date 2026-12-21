@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\npre-retrieval",
+ "stem_ja": "「pre-retrieval」の意味として最も適切なものを選んでください。",
+ "options": [
+  "検索・情報取得が終わった後の",
+  "検索・情報取得の前の",
+  "モデルの推論実行が終わった後の",
+  "対話セッションをまたいで保持する"
+ ],
+ "options_ja": [
+  "検索・情報取得が終わった後の",
+  "検索・情報取得の前の",
+  "モデルの推論実行が終わった後の",
+  "対話セッションをまたいで保持する"
+ ],
+ "explanation_ja": "pre-retrieval ＝ 検索・情報取得の前の。\n対象範囲・期間・処理時機・比較の条件を取り違えない。\n取得不足・過剰取得・取得の実行時機を区別する。retrievalは取得で、retentionの保持とは異なる。",
+ "distractors_ja": [
+  "postは後、preは前です。retrievalは情報の検索・取得です。",
+  "正解。pre-retrieval は「検索・情報取得の前の」です。",
+  "推論実行の後ではありません。検索・取得が基準です。",
+  "cross-sessionの説明です。検索の前後とは別の区分です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

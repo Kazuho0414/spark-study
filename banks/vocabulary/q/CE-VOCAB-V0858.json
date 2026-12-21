@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nbelow",
+ "stem_ja": "「below」の意味として最も適切なものを選んでください。",
+ "options": [
+  "それにもかかわらず",
+  "患者を指定して対象範囲を限定した",
+  "両方の・どちらも",
+  "〜より下・〜未満"
+ ],
+ "options_ja": [
+  "それにもかかわらず",
+  "患者を指定して対象範囲を限定した",
+  "両方の・どちらも",
+  "〜より下・〜未満"
+ ],
+ "explanation_ja": "below ＝ 〜より下・〜未満。\n前後関係、期間、またぐ範囲、対象内に収まるかを確認する。",
+ "distractors_ja": [
+  "これは nevertheless の意味です。below は「〜より下・〜未満」です。",
+  "これは patient-scoped の意味です。below は「〜より下・〜未満」です。",
+  "これは both の意味です。below は「〜より下・〜未満」です。",
+  "正解。below は「〜より下・〜未満」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

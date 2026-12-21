@@ -1,0 +1,33 @@
+{
+ "stem": "Which statement correctly describes the retention and export of Lakeflow Jobs run history in Databricks?",
+ "options": [
+  "A. Run history is retained until the corresponding run logs are exported or manually deleted.",
+  "B. Job run history is stored for 30 days, during which logs can be delivered to DBFS or Amazon S3.",
+  "C. Run history is retained for up to 60 days, during which notebook run results can be exported as HTML.",
+  "D. Run history is retained for 60 days and is then automatically transferred to an archive.",
+  "E. Run history is retained for 90 days or until its run ID is reused by a custom run configuration."
+ ],
+ "stem_ja": "DatabricksにおけるLakeflow Jobsの実行履歴の保持とエクスポートを、正しく説明しているものはどれですか。",
+ "options_ja": [
+  "実行履歴は、対応する実行ログをエクスポートするか、手動で削除するまで保持される。",
+  "ジョブ実行履歴は30日間保存され、その間にログをDBFSまたはAmazon S3へ配信できる。",
+  "実行履歴は最大60日間保持され、その間にノートブックの実行結果をHTMLとしてエクスポートできる。",
+  "実行履歴は60日間保持され、その後、自動的にアーカイブへ移される。",
+  "実行履歴は90日間、またはカスタム実行設定でrun IDを再利用するまで保持される。"
+ ],
+ "explanation_ja": "ジョブの実行履歴は最大60日間です。長く残したいノートブック結果は、期限前にHTMLなどへエクスポートします。履歴の保持期間と、別途設定するコンピュートログの配信は異なる機能です。「60日を超えて残すなら自分で保存」と整理します。",
+ "distractors_ja": [
+  "エクスポートするまで無期限に保持される仕様ではありません。",
+  "30日という実行履歴の期間が誤りで、ログ配信とも別です。",
+  "履歴の保持期間と、ノートブック結果の保存手段を正しく示しています。",
+  "60日後の自動アーカイブは保証されません。",
+  "run IDは再利用するカウンターではなく、90日という期間も誤りです。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/jobs/monitor",
+ "references": [
+  "https://docs.databricks.com/aws/en/jobs/monitor",
+  "https://docs.databricks.com/aws/en/reference/jobs-2.0-api"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

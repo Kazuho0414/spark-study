@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\npage-level",
+ "stem_ja": "「page-level」の意味として最も適切なものを選んでください。",
+ "options": [
+  "テーブル単位の",
+  "状態情報の単位での",
+  "ページ単位の",
+  "スキーマ単位の"
+ ],
+ "options_ja": [
+  "テーブル単位の",
+  "状態情報の単位での",
+  "ページ単位の",
+  "スキーマ単位の"
+ ],
+ "explanation_ja": "page-level ＝ ページ単位の。",
+ "distractors_ja": [
+  "これは table-level の意味です。page-level は「ページ単位の」です。",
+  "これは state-level の意味です。page-level は「ページ単位の」です。",
+  "正解。page-level は「ページ単位の」です。",
+  "これは schema-level の意味です。page-level は「ページ単位の」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

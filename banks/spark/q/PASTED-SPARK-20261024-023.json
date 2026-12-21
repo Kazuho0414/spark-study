@@ -1,0 +1,46 @@
+{
+ "stem": "What occurs if a developer registers two different DataFrames with the same view name myView using the createOrReplaceTempView method?",
+ "options": [
+  "A.\nBoth DataFrames become accessible simultaneously under the same view name.",
+  "B.\nThe two DataFrames are merged into a single view named myView.",
+  "C.\nAn exception is raised indicating that a duplicate view named myView already exists.",
+  "D.\nThe existing view is replaced by the new DataFrame registered with the same view name."
+ ],
+ "explanation_ja": "createOrReplaceTempViewは同名viewを置き換える。DataFrame同士をunionしない。",
+ "distractors_ja": [
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/sql-getting-started.html#running-sql-queries-programmatically",
+ "source_explanation": "Correct Answer: D. The existing view is replaced by the new DataFrame registered with the same view name.\n\nExplanation:\n\nIn Apache Spark, the method `createOrReplaceTempView()` registers a DataFrame as a temporary view within the current SparkSession. The key behavior of this method is that it will create the view if it does not exist, or replace the existing view if a view with the same name already exists.\n\nExample behavior:\n\n```\ndf1.createOrReplaceTempView(\"myView\")\ndf2.createOrReplaceTempView(\"myView\")\n```\n\nAfter the second statement executes:\n\n- \nThe original view created from `df1` is replaced\n\n- \nThe view `myView` now references df2\n\nOnly one view with that name exists at any time within the session catalog.\n\nOfficial documentation:\n[https://spark.apache.org/docs/latest/sql-getting-started.html#running-sql-queries-programmatically](https://spark.apache.org/docs/latest/sql-getting-started.html#running-sql-queries-programmatically)\n\nWhy the other options are not the best choice:\n\nA. Both DataFrames become accessible simultaneously under the same view name.\nSpark does not allow multiple views with the same name within the same catalog namespace. Registering the second view replaces the first one.\n\nB. The two DataFrames are merged into a single view named myView.\n`createOrReplaceTempView()` does not merge datasets. It only registers a DataFrame as a SQL-accessible view.\n\nC. An exception is raised indicating that a duplicate view named myView already exists.\nAn exception would occur if the method `createTempView()` were used instead. However, `createOrReplaceTempView()` is specifically designed to avoid this error by replacing the existing view.\n\nNeed-to-know foundational concept:\n\nSpark provides two similar methods for creating temporary views:\n\n- \ncreateTempView()\n\n- \nFails if the view already exists\n\n- \ncreateOrReplaceTempView()\n\n- \nCreates the view or replaces the existing one\n\nThis behavior is useful in iterative workflows and notebooks where the same view name may be reused during data transformations.",
+ "source_option_explanations": [
+  "A. Both DataFrames become accessible simultaneously under the same view name.\nSpark does not allow multiple views with the same name within the same catalog namespace. Registering the second view replaces the first one.",
+  "B. The two DataFrames are merged into a single view named myView.\n`createOrReplaceTempView()` does not merge datasets. It only registers a DataFrame as a SQL-accessible view.",
+  "C. An exception is raised indicating that a duplicate view named myView already exists.\nAn exception would occur if the method `createTempView()` were used instead. However, `createOrReplaceTempView()` is specifically designed to avoid this error by replacing the existing view.",
+  "Correct Answer: D. The existing view is replaced by the new DataFrame registered with the same view name.\n\nExplanation:\n\nIn Apache Spark, the method `createOrReplaceTempView()` registers a DataFrame as a temporary view within the current SparkSession. The key behavior of this method is that it will create the view if it does not exist, or replace the existing view if a view with the same name already exists.\n\nExample behavior:\n\n```\ndf1.createOrReplaceTempView(\"myView\")\ndf2.createOrReplaceTempView(\"myView\")\n```\n\nAfter the second statement executes:\n\n- \nThe original view created from `df1` is replaced\n\n- \nThe view `myView` now references df2"
+ ],
+ "references": [
+  "https://spark.apache.org/docs/latest/sql-getting-started.html#running-sql-queries-programmatically"
+ ],
+ "images": [],
+ "revision": null,
+ "validation": "設問・全選択肢を静的確認。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "createOrReplaceTempViewを使い、異なる2つのDataFrameをmyViewという同じビュー名で登録すると、どうなりますか。",
+  "options": [
+   "両方のDataFrameを、同じビュー名で同時に参照できるようになる。",
+   "2つのDataFrameがmyViewという1つのビューへ結合される。",
+   "myViewという同名ビューが既に存在することを示す例外が発生する。",
+   "同じビュー名で新たに登録したDataFrameにより、既存のビューが置き換えられる。"
+  ],
+  "explanation": "OrReplaceは「存在していたら置き換える」です。データのunionやjoinではなく、ビュー名が指すDataFrameの定義を更新します。",
+  "reasons": [
+   "1つのビュー名が同時に2つの定義を持つことはありません。",
+   "行や列を自動結合する操作ではありません。",
+   "置換を許すAPIなので、同名という理由では失敗しません。",
+   "新しいDataFrameがmyViewの参照先になります。"
+  ]
+ }
+}

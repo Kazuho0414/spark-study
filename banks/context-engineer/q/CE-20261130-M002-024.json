@@ -1,0 +1,31 @@
+{
+ "stem": "A pharmacy chain is building one Genie Agent (formerly Genie space) for two groups: store managers and the payroll team.\n\nBoth ask about staffing from the employees managed table, and only payroll may see the hourly_rate column; payroll still needs to ask pay questions in the same Genie Agent.\n\nWhile testing, the author notices that format assistance builds representative values for eligible columns with the author's own data permissions and shares them as context for every user of the Genie Agent.\n\nThe team wants a single Genie Agent, no copies of the data, and no sample pay values reaching store managers.\n\nWhich object should the engineer curate into the Genie Agent?",
+ "options": [
+  "A view of the employees table that leaves out hourly_rate, added in place of the table, so pay never enters the Genie Agent at all.",
+  "The employees table with a Unity Catalog column mask on hourly_rate that reveals it only to payroll, since masked columns skip prompt matching.",
+  "The employees table with hourly_rate hidden in the Genie Agent, so the column leaves Genie's context but stays in the table for payroll.",
+  "A copy of the employees table without hourly_rate for managers, plus the original table for payroll, both added to the Genie Agent."
+ ],
+ "source_explanation": "Genie runs every generated query with the end user's own Unity Catalog permissions, so row filters and column masks apply per user.\n\nPrompt matching is the catch: format assistance builds sample values with the author's permissions and shares them with all users, but Databricks excludes masked columns from prompt matching.\n\nA managed table with a column mask therefore serves both groups from one object, while a view without the column, a hidden column or a copy each break one requirement.\n\nIn practice: protect sensitive columns with masks in Unity Catalog before you add a table to a shared Genie Agent.\n\nResources:\n• [Databricks Docs — Tune Genie Agent quality](https://docs.databricks.com/aws/en/genie-agents/tune-quality)\n• [Databricks Docs — Genie Agents concepts](https://docs.databricks.com/aws/en/genie-agents/concepts)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://docs.databricks.com/aws/en/genie-agents/tune-quality",
+  "https://docs.databricks.com/aws/en/genie-agents/concepts"
+ ],
+ "stem_ja": "薬局チェーンは、店長と給与チームの2グループで使うGenie Agent（旧Genie space）を1つ作成しています。\n\n両グループはemployeesマネージドテーブルで人員配置を質問しますが、hourly_rate列を見られるのは給与チームだけです。給与チームは同じGenie Agentで給与の質問もする必要があります。\n\nテストで作成者は、書式支援が、対象となる列について作成者自身のデータ権限で代表値を収集し、Genie Agentの全利用者にコンテキストとして共有すると気付きました。\n\nGenie Agentは1つ、データのコピーは作らず、店長に給与のサンプル値が届かないことが要件です。\n\nどのオブジェクトをGenie Agentに登録すべきですか？",
+ "options_ja": [
+  "hourly_rateを除外したemployeesのビューをテーブルの代わりに追加し、給与情報をGenie Agentに一切入れない。",
+  "給与チームだけに値を開示するUnity Catalog列マスクをhourly_rateに設定したemployeesテーブル。マスクされた列はプロンプトマッチングの対象から外れる。",
+  "Genie Agent内でhourly_rateを非表示にしたemployeesテーブル。列をGenieのコンテキストから外し、給与チーム用にはテーブルに残す。",
+  "店長向けにhourly_rateを除いたemployeesのコピーと、給与チーム向けの元のテーブルの両方をGenie Agentに追加する。"
+ ],
+ "explanation_ja": "同じテーブルを利用者の権限に応じて見せるには、Unity Catalogの列マスクを使います。給与チームの照会機能を保ちつつ、他の利用者に給与を開示しない構成です。Genieの表示上の非表示と、データのアクセス制御は別です。サンプル値を共有する機能の対象条件も確認して、安全なソースを設定します。",
+ "distractors_ja": [
+  "給与列を全員から除くため、給与チームの質問に答えられません。",
+  "正解です。利用者に応じた値の制御と、マスク列のサンプル取扱いを利用します。",
+  "列の非表示だけを、権限に応じた情報保護の代わりにはできません。",
+  "コピーを作らない要件に反し、1つのAgentに両方追加しても分離が明確になりません。"
+ ],
+ "validation": "提供されたMock Exam 2 問24。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

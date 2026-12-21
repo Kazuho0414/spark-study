@@ -1,0 +1,46 @@
+{
+ "stem": "What is the primary benefit of using Pandas API on Spark for performing data transformations?",
+ "options": [
+  "A.\nIt is available only in Python, which reduces the learning curve for developers.",
+  "B.\nIt executes computations immediately using eager execution, making it easier to use.",
+  "C.\nIt runs only on a single node and relies on memory-bound DataFrames, making it cost-efficient.",
+  "D.\nIt allows queries to run faster by utilizing all available cores across the cluster while still providing the rich functionality of the Pandas API."
+ ],
+ "explanation_ja": "pandasに近いAPIでSparkの分散処理を使える。常にpandasより速いという保証ではない。",
+ "distractors_ja": [
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/api/python/user_guide/pandas_on_spark/index.html",
+ "source_explanation": "Correct Answer: D. It allows queries to run faster by utilizing all available cores across the cluster while still providing the rich functionality of the Pandas API.\n\nExplanation:\n\nThe Pandas API on Spark (previously called Koalas) provides a familiar pandas-like interface while leveraging Spark’s distributed execution engine. This allows developers who are comfortable with pandas to write similar code while still benefiting from cluster-scale parallel processing.\n\nKey advantage:\n\n- \nDevelopers can use pandas-style syntax.\n\n- \nExecution occurs on Spark’s distributed cluster, not a single machine.\n\n- \nOperations can scale to large datasets that exceed single-machine memory limits.\n\nExample:\n\n```\nimport pyspark.pandas as ps\n \ndf = ps.read_parquet(\"/data/sales\")\nresult = df.groupby(\"region\")[\"sales\"].sum()\n```\n\nAlthough the syntax resembles pandas, the computation is executed using Spark’s distributed processing, enabling the use of all available cores across executors.\n\nOfficial documentation:\n[https://spark.apache.org/docs/latest/api/python/user_guide/pandas_on_spark/index.html](https://spark.apache.org/docs/latest/api/python/user_guide/pandas_on_spark/index.html)\n\nWhy the other options are not the best choice:\n\nA. It is available only in Python, which reduces the learning curve for developers.\nWhile the Pandas API on Spark is primarily used in Python, the primary benefit is scalability, not language exclusivity.\n\nB. It executes computations immediately using eager execution, making it easier to use.\nSpark operations are generally lazy, meaning transformations are recorded and executed when an action is triggered. The Pandas API on Spark still relies on Spark’s lazy execution model.\n\nC. It runs only on a single node and relies on memory-bound DataFrames, making it cost-efficient.\nThis describes standard pandas, not the Pandas API on Spark. The Pandas API on Spark runs on distributed clusters.\n\nNeed-to-know foundational concept:\n\nThree common data processing approaches:\n\n- \npandas\n\n- \nSingle machine\n\n- \nMemory-bound\n\n- \nPySpark DataFrames\n\n- \nDistributed\n\n- \nScales to large datasets\n\n- \nPandas API on Spark\n\n- \npandas-like syntax\n\n- \nDistributed execution using Spark\n\nThe Pandas API on Spark provides the ease of pandas with the scalability of Spark, making it ideal for large-scale analytics workloads.",
+ "source_option_explanations": [
+  "A. It is available only in Python, which reduces the learning curve for developers.\nWhile the Pandas API on Spark is primarily used in Python, the primary benefit is scalability, not language exclusivity.",
+  "B. It executes computations immediately using eager execution, making it easier to use.\nSpark operations are generally lazy, meaning transformations are recorded and executed when an action is triggered. The Pandas API on Spark still relies on Spark’s lazy execution model.",
+  "C. It runs only on a single node and relies on memory-bound DataFrames, making it cost-efficient.\nThis describes standard pandas, not the Pandas API on Spark. The Pandas API on Spark runs on distributed clusters.",
+  "Correct Answer: D. It allows queries to run faster by utilizing all available cores across the cluster while still providing the rich functionality of the Pandas API.\n\nExplanation:\n\nThe Pandas API on Spark (previously called Koalas) provides a familiar pandas-like interface while leveraging Spark’s distributed execution engine. This allows developers who are comfortable with pandas to write similar code while still benefiting from cluster-scale parallel processing.\n\nKey advantage:\n\n- \nDevelopers can use pandas-style syntax.\n\n- \nExecution occurs on Spark’s distributed cluster, not a single machine.\n\n- \nOperations can scale to large datasets that exceed single-machine memory limits."
+ ],
+ "references": [
+  "https://spark.apache.org/docs/latest/api/python/user_guide/pandas_on_spark/index.html"
+ ],
+ "images": [],
+ "revision": null,
+ "validation": "設問・全選択肢を静的確認。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "データ変換にpandas API on Sparkを使う主な利点は何ですか。",
+  "options": [
+   "Pythonでしか利用できないため、開発者の習得の負担が減る。",
+   "即時評価で計算をすぐに実行するため、使いやすい。",
+   "単一ノードだけで実行し、メモリ上のDataFrameに依存するため、コスト効率がよい。",
+   "pandas APIの豊富な機能を提供しながら、クラスター全体で利用可能な全コアを活用し、クエリを高速に実行できる。"
+  ],
+  "explanation": "pandasに慣れた操作で、Sparkの分散処理を利用できる点が中心です。すべての操作が必ず速くなるわけではなく、shuffleやdriverへの収集には注意が必要です。",
+  "reasons": [
+   "Python向けであることだけでは、分散処理の利点を説明できません。",
+   "Sparkの計算計画を使い、多くの処理は遅延評価されます。",
+   "通常のローカルpandasとは異なり、分散実行できます。",
+   "pandasの操作感と、Sparkによる分散実行を組み合わせます。"
+  ]
+ }
+}

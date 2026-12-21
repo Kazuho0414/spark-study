@@ -1,0 +1,30 @@
+{
+ "stem": "A pharmaceutical research team's agent runs with a sandboxed filesystem and code execution, and connects to three MCP servers with 45 tools in total.\n\nIts runtime offers no built-in tool search. The team wants the agent to discover tools in stages instead of receiving all 45 definitions at the start of each session.\n\nWhich approach fits these constraints?",
+ "options": [
+  "Write all 45 tool definitions into one reference file in the sandbox, and have the agent read that whole file once at the start of each new session.",
+  "Present each server as a folder with one code file per tool, so the agent lists the folders and then reads only the files for the tools it needs.",
+  "Give each server its own sub-agent that loads that server's tools, and have the main agent pass each request to all three sub-agents in turn.",
+  "Add a one-paragraph summary of each server to the system prompt, and keep all 45 full tool schemas registered for the agent to call directly."
+ ],
+ "source_explanation": "When an agent can run code, MCP servers can be presented as a file tree: one folder per server and one file per tool. The agent lists the folders to see what exists and reads a tool's file only when it plans to use it, which is staged discovery without a separate search feature.\n\nLoading everything from a file, a prompt or several sub-agents still puts every definition in front of a model.\n\nIn practice: if your agent has a sandbox, let the filesystem act as the tool catalog.\n\nResources:\n• [Anthropic Engineering — Code execution with MCP: Building more efficient agents](https://www.anthropic.com/engineering/code-execution-with-mcp)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://www.anthropic.com/engineering/code-execution-with-mcp"
+ ],
+ "stem_ja": "ある製薬研究チームのエージェントは、サンドボックス化されたファイルシステムとコード実行を利用でき、合計45個のツールを持つ三つのMCPサーバーに接続している。\n\nランタイムには組み込みのツール検索機能がない。チームはセッション開始時に45個すべての定義を渡す代わりに、段階的にツールを発見できるようにしたい。\n\nこの制約に合う方法はどれか？",
+ "options_ja": [
+  "45個すべてのツール定義をサンドボックス内の一つの参照ファイルに書き、各新規セッションの開始時にエージェントにそのファイル全体を一度読ませる。",
+  "各サーバーをフォルダーとして公開し、ツールごとに一つのコードファイルを置く。エージェントがフォルダーを一覧し、必要なツールのファイルだけを読むようにする。",
+  "各サーバー専用のサブエージェントを用意してそのサーバーのツールをロードさせ、メインエージェントがすべての依頼を三つのサブエージェントへ順番に渡す。",
+  "各サーバーの1段落の要約をシステムプロンプトへ追加し、エージェントが直接呼び出せるように45個すべての完全なツールスキーマを登録し続ける。"
+ ],
+ "explanation_ja": "組み込み検索がなくても、ファイルの一覧と必要なファイルの読み取りで段階的開示を実現できる。サーバー単位のフォルダーからツールを探し、選んだ定義だけを読む方式なら、全45個のスキーマを毎回入力せずに済む。重要なのは保存形式の変更だけでなく、実際に読み込む量を減らすこと。",
+ "distractors_ja": [
+  "毎回全文を読むので、モデルへ入力される定義の量は減らない。",
+  "正解。利用できるファイル操作を使って、必要な定義だけを遅延ロードする。",
+  "全依頼をすべてのサーバーへ渡す設計は、不要な処理と受け渡しを増やす。",
+  "要約を加えても全スキーマを登録するなら、段階的な読み込みにならない。"
+ ],
+ "validation": "提供されたMock Exam 4 問12。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

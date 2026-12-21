@@ -1,0 +1,38 @@
+{
+ "stem": "A data engineer must productionize a teammate’s Spark application. The application depends on numerous third-party libraries and requires specific system properties, environment variables, and Spark configuration parameters.\n\nWhich two methods provide an appropriate, centrally managed configuration? (Choose two.)",
+ "options": [
+  "A. Store and install the application’s library files from the DBFS root.",
+  "B. Configure the required libraries in a compute policy.",
+  "C. Store general application configuration as secrets referenced from initialization scripts.",
+  "D. Define system properties, environment variables, and Spark configuration parameters through a compute policy.",
+  "E. Create initialization scripts and store them in the DBFS root."
+ ],
+ "stem_ja": "データエンジニアは、同僚のSparkアプリケーションを本番運用へ移す必要があります。このアプリケーションは多数の外部ライブラリに依存し、特定のシステムプロパティ、環境変数、Spark設定パラメータが必要です。\n\n適切な設定を一元管理できる方法を2つ選んでください。",
+ "options_ja": [
+  "アプリケーションのライブラリファイルをDBFSルートに保存し、そこからインストールする。",
+  "必要なライブラリをコンピュートポリシーに設定する。",
+  "一般的なアプリケーション設定をシークレットとして保存し、初期化スクリプトから参照する。",
+  "システムプロパティ、環境変数、Spark設定パラメータをコンピュートポリシーで定義する。",
+  "初期化スクリプトを作成し、DBFSルートに保存する。"
+ ],
+ "explanation_ja": "多数のコンピュートへ共通の依存関係・設定を適用する場合、コンピュートポリシーでライブラリと設定を管理します。Spark設定や環境変数を統制し、個々の利用者による設定漏れを減らせます。DBFSルートをライブラリや初期化スクリプトの保存先とする旧方式と、現在の一元管理方式を混同しないことがポイントです。",
+ "distractors_ja": [
+  "DBFSルートへのライブラリ配置は推奨される現在の管理方法ではなく、設定全体の一元管理にもなりません。",
+  "ポリシーでライブラリを指定すれば、そのポリシーを使うコンピュートへ必要な依存関係を適用できます。",
+  "シークレットは機密値の管理用であり、一般設定全体をポリシーとして統制する仕組みではありません。",
+  "ポリシーで環境変数やSpark設定を統制し、必要な実行環境を一貫して適用できます。",
+  "DBFSルートに置く初期化スクリプトは現在の推奨方式ではなく、選択肢の保存先が不適切です。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/admin/clusters/policies/",
+ "references": [
+  "https://docs.databricks.com/aws/en/admin/clusters/policies/",
+  "https://docs.databricks.com/aws/en/compute/configure",
+  "https://www.databricks.com/sites/default/files/2025-11/databricks-certified-data-engineer-professional-exam-guide-november-30-2025_0.pdf?utm_source=chatgpt.com",
+  "https://www.databricks.com/sites/default/files/2025-11/databricks-certified-data-engineer-professional-exam-guide-november-30-2025_0.pdf",
+  "https://docs.databricks.com/aws/en/admin/clusters/policies",
+  "https://docs.databricks.com/aws/en/admin/clusters/policy-definition",
+  "https://docs.databricks.com/aws/en/init-scripts/"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

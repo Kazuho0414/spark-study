@@ -1,0 +1,30 @@
+{
+ "stem": "A coordinator rewrites the user's request into a short task for each sub-agent. The user asked for \"EMEA enterprise accounts, excluding trials\", but one sub-agent's task says only \"EMEA accounts\", and its totals conflict with the others.\n\nWhich context propagation change prevents this?",
+ "options": [
+  "Ask each sub-agent to restate its task back to the coordinator after it finishes, so any mismatch shows up in the final review.",
+  "Pass the user's original request word for word with each rewritten task, so no qualifier is lost.",
+  "Give each sub-agent a larger context window, so the coordinator can add its full planning notes to each task.",
+  "Have the synthesis step drop any sub-agent result whose totals differ from the others by a set margin."
+ ],
+ "source_explanation": "Each time a coordinator rewords a request, a qualifier can drop out, and the sub-agent then works on a different question from its siblings.\n\nPassing the user's original request next to each rewritten task is a cheap way to keep every agent anchored to the same scope. Checks after the fact can catch drift but cannot undo the wrong work.\n\nIn practice: pass the user's own words along with every summary or rewrite you hand to a sub-agent.\n\nResources:\n• [Anthropic Engineering — How we built our multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://www.anthropic.com/engineering/multi-agent-research-system"
+ ],
+ "stem_ja": "コーディネーターは、ユーザーの依頼を各サブエージェント向けの短いタスクに書き換える。ユーザーは「トライアルを除くEMEAのエンタープライズアカウント」を求めたが、あるサブエージェントのタスクには「EMEAのアカウント」とだけ書かれ、その集計値がほかと矛盾した。\n\nこれを防ぐコンテキスト伝播の変更はどれか？",
+ "options_ja": [
+  "完了後に各サブエージェントが自分のタスクをコーディネーターへ言い直すようにし、最終レビューで食い違いを見つける。",
+  "書き換えた各タスクにユーザーの元の依頼を逐語的に添えて、限定条件を失わないようにする。",
+  "コーディネーターの計画メモをすべて追加できるよう、各サブエージェントに大きなコンテキストウィンドウを与える。",
+  "合成ステップで、ほかの集計値から一定幅以上外れるサブエージェントの結果を捨てる。"
+ ],
+ "explanation_ja": "短い指示への書き換えで「エンタープライズ」と「トライアルを除く」が落ちると、別の母集団を正しく集計してしまう。元の依頼をそのまま添え、サブタスクの解釈と照合できるようにする。容量不足ではなく条件の伝達漏れであり、計算後の外れ値除去より、実行前に対象条件を保持するのが直接的である。",
+ "distractors_ja": [
+  "完了後に発見しても誤った集計が既に行われており、予防策として弱い。",
+  "正解。元の条件を各担当が確認でき、短縮時の欠落を防げる。",
+  "窓を大きくしても、失われた限定条件が自動で復元されるわけではない。",
+  "数値が違う理由を確認せず捨てると、正しい結果まで除外し得る。"
+ ],
+ "validation": "提供されたMock Exam 4 問26。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

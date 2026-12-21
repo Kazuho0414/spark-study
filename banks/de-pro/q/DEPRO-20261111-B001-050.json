@@ -1,0 +1,36 @@
+{
+ "stem": "A legacy Databricks workspace still uses the DBFS root and cloud object storage mounted through `dbutils.fs.mount()`.\n\nWhich statement correctly describes this architecture?",
+ "options": [
+  "A. DBFS provides a distributed filesystem abstraction that allows cloud object storage to be accessed through `dbfs:/` URIs and, on supported compute, POSIX-style paths.",
+  "B. By default, only workspace administrators can access the DBFS root and mounted storage.",
+  "C. DBFS root is the most secure production-data location because mounted storage requires public read and write access.",
+  "D. DBFS root and mounted storage cannot be accessed from `%sh` commands.",
+  "E. DBFS root stores data on ephemeral driver disks, while only mounted storage persists across cluster restarts."
+ ],
+ "stem_ja": "レガシーのDatabricksワークスペースが、引き続きDBFSルートと、`dbutils.fs.mount()`でマウントしたクラウドオブジェクトストレージを使用しています。\n\nこのアーキテクチャを正しく説明しているものはどれですか。",
+ "options_ja": [
+  "DBFSは分散ファイルシステムの抽象化を提供し、dbfs:/ URIや、対応するコンピュート上ではPOSIX形式のパスを通じて、クラウドオブジェクトストレージへアクセスできる。",
+  "既定ではワークスペース管理者だけが、DBFSルートとマウントされたストレージへアクセスできる。",
+  "マウント先は公開の読み書き権限を必要とするため、DBFSルートが本番データの最も安全な保存場所である。",
+  "DBFSルートとマウントされたストレージには、%shコマンドからアクセスできない。",
+  "DBFSルートは一時的なドライバーディスクへデータを保存し、マウント先だけがクラスターの再起動後も永続化される。"
+ ],
+ "explanation_ja": "DBFSはクラウドストレージをファイルシステムのように扱うための抽象化で、ドライバーの一時ディスクそのものではありません。対応コンピュートではdbfs:/と/dbfs/のような経路を使い分けます。これはレガシー構成の説明であり、新規構成ではUnity Catalogのボリュームなどを検討します。",
+ "distractors_ja": [
+  "クラウドストレージへのファイルシステム風のアクセスという役割を説明しています。",
+  "DBFSルートが既定で管理者専用という説明は誤りです。",
+  "マウントに公開アクセスは不要で、DBFSルートが最も安全とも言えません。",
+  "対応コンピュートではFUSEの/dbfs経由でシェルからアクセスできます。",
+  "DBFSルートもクラウド側に保存され、単なる一時ドライバーディスクではありません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/dbfs/",
+ "references": [
+  "https://docs.databricks.com/aws/en/dbfs/",
+  "https://docs.databricks.com/aws/en/dbfs/mounts",
+  "https://docs.databricks.com/aws/en/files/",
+  "https://docs.databricks.com/aws/en/volumes/",
+  "https://docs.databricks.com/aws/en/connect/unity-catalog/cloud-storage/external-locations"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nredundant",
+ "stem_ja": "「redundant」の意味として最も適切なものを選んでください。",
+ "options": [
+  "中間の・途中段階の",
+  "冗長な・重複して不要な",
+  "異なる・明確に区別できる",
+  "一字一句そのまま・逐語的に"
+ ],
+ "options_ja": [
+  "中間の・途中段階の",
+  "冗長な・重複して不要な",
+  "異なる・明確に区別できる",
+  "一字一句そのまま・逐語的に"
+ ],
+ "explanation_ja": "redundant ＝ 冗長な・重複して不要な。",
+ "distractors_ja": [
+  "これは intermediate の意味です。redundant は「冗長な・重複して不要な」です。",
+  "正解。redundant は「冗長な・重複して不要な」です。",
+  "これは distinct の意味です。redundant は「冗長な・重複して不要な」です。",
+  "これは verbatim の意味です。redundant は「冗長な・重複して不要な」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

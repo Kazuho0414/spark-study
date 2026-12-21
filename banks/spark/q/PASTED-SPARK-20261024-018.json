@@ -1,0 +1,46 @@
+{
+ "stem": "A developer is examining a DataFrame named df_epoch_time that contains a column called epoch_time, which stores Unix epoch timestamps (seconds since January 1, 1970, 00:00:00 UTC). The developer needs to extract the month from this timestamp and add it as a new column named month.\n\nWhich code snippet correctly accomplishes this requirement?",
+ "options": [
+  "A. df_epoch_time = df_epoch_time.withColumn(\"month\", from_unixtime(\"epoch_time\").substr(4,2))",
+  "B. df_epoch_time = df_epoch_time.withColumn(\"month\", month(from_unixtime(\"epoch_time\")))",
+  "C. df_epoch_time = df_epoch_time.withColumn(\"month\", month(\"epoch_time\"))",
+  "D. df_epoch_time = df_epoch_time.withColumn(\"month\", col(\"epoch_time\").substr(6,2))"
+ ],
+ "explanation_ja": "epoch秒を日時表現へ変換してmonthで月を取り出す。数値列にmonthを直接適用しない。",
+ "distractors_ja": [
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/sql-ref-functions-builtin.html",
+ "source_explanation": "Correct Answer: B.\n\nExplanation:\n\nThe column `epoch_time` contains Unix epoch timestamps, which represent the number of seconds since January 1, 1970 (UTC). To extract date components such as the month, the epoch value must first be converted into a timestamp.\n\nIn Spark, the function `from_unixtime()` converts Unix epoch seconds into a timestamp representation. Once converted, the `month()` function can be used to extract the month value.\n\nCorrect implementation:\n\n```\ndf_epoch_time = df_epoch_time.withColumn(\n    \"month\",\n    month(from_unixtime(\"epoch_time\"))\n)\n```\n\nExecution steps:\n\n- \n`from_unixtime(\"epoch_time\")` converts the epoch seconds into a timestamp.\n\n- \n`month()` extracts the month component from that timestamp.\n\n- \n`withColumn()` creates the new column named month.\n\nOfficial documentation:\n[https://spark.apache.org/docs/latest/sql-ref-functions-builtin.html](https://spark.apache.org/docs/latest/sql-ref-functions-builtin.html)\n\nWhy the other options are not the best choice:\n\nA.\n\n```\nfrom_unixtime(\"epoch_time\").substr(4,2)\n```\n\nThis approach converts the timestamp to a string representation and then extracts characters using substring. This is unreliable because the position of the month depends on the timestamp format and string parsing is inefficient compared to using built-in date functions.\n\nC.\n\n```\nmonth(\"epoch_time\")\n```\n\nThe `month()` function expects a date or timestamp column, not an integer representing epoch seconds. Since `epoch_time` is a numeric Unix timestamp, Spark cannot directly extract the month without converting it first.\n\nD.\n\n```\ncol(\"epoch_time\").substr(6,2)\n```\n\nThis treats the epoch timestamp as a string and attempts substring extraction, which is incorrect because epoch timestamps represent seconds, not formatted date strings.\n\nNeed-to-know foundational concept:\n\nSpark provides date and time extraction functions such as `year()`, `month()`, and `dayofmonth()`, which operate on timestamp or date types. When working with Unix epoch values, they must first be converted using functions like `from_unixtime()` before applying these date extraction functions.",
+ "source_option_explanations": [
+  "A.\n\n```\nfrom_unixtime(\"epoch_time\").substr(4,2)\n```\n\nThis approach converts the timestamp to a string representation and then extracts characters using substring. This is unreliable because the position of the month depends on the timestamp format and string parsing is inefficient compared to using built-in date functions.",
+  "Correct Answer: B.\n\nExplanation:\n\nThe column `epoch_time` contains Unix epoch timestamps, which represent the number of seconds since January 1, 1970 (UTC). To extract date components such as the month, the epoch value must first be converted into a timestamp.\n\nIn Spark, the function `from_unixtime()` converts Unix epoch seconds into a timestamp representation. Once converted, the `month()` function can be used to extract the month value.\n\nCorrect implementation:\n\n```\ndf_epoch_time = df_epoch_time.withColumn(\n    \"month\",\n    month(from_unixtime(\"epoch_time\"))\n)\n```\n\nExecution steps:\n\n- \n`from_unixtime(\"epoch_time\")` converts the epoch seconds into a timestamp.\n\n- \n`month()` extracts the month component from that timestamp.\n\n- \n`withColumn()` creates the new column named month.",
+  "C.\n\n```\nmonth(\"epoch_time\")\n```\n\nThe `month()` function expects a date or timestamp column, not an integer representing epoch seconds. Since `epoch_time` is a numeric Unix timestamp, Spark cannot directly extract the month without converting it first.",
+  "D.\n\n```\ncol(\"epoch_time\").substr(6,2)\n```\n\nThis treats the epoch timestamp as a string and attempts substring extraction, which is incorrect because epoch timestamps represent seconds, not formatted date strings."
+ ],
+ "references": [
+  "https://spark.apache.org/docs/latest/sql-ref-functions-builtin.html"
+ ],
+ "images": [],
+ "revision": null,
+ "validation": "設問・全選択肢を静的確認。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "開発者が、epoch_time列を持つdf_epoch_timeというDataFrameを確認しています。この列にはUNIX epochタイムスタンプ、すなわち1970年1月1日00:00:00 UTCからの経過秒数が格納されています。このタイムスタンプから月を取り出し、monthという新しい列として追加する必要があります。\n\nこの要件を正しく満たすコードはどれですか。",
+  "options": [
+   "df_epoch_time = df_epoch_time.withColumn(\"month\", from_unixtime(\"epoch_time\").substr(4,2))",
+   "df_epoch_time = df_epoch_time.withColumn(\"month\", month(from_unixtime(\"epoch_time\")))",
+   "df_epoch_time = df_epoch_time.withColumn(\"month\", month(\"epoch_time\"))",
+   "df_epoch_time = df_epoch_time.withColumn(\"month\", col(\"epoch_time\").substr(6,2))"
+  ],
+  "explanation": "まずUNIX秒を日時として解釈し、それから月を抽出します。文字の位置で取り出す方法よりも、日時専用の関数を使うことが判断の要点です。",
+  "reasons": [
+   "標準の日時文字列で、この文字位置は月を指しません。",
+   "UNIX秒から日時への変換と、月の抽出を順に行います。",
+   "UNIX秒の数値を、日時として変換せず渡しています。",
+   "秒数の桁位置と月の値には対応関係がありません。"
+  ]
+ }
+}

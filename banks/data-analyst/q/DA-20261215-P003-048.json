@@ -1,0 +1,29 @@
+{
+ "stem": "A data owner needs to grant a group permissions on schemas, tables, and views in Databricks. Which workspace area provides the controls for these data objects?",
+ "options": [
+  "Dashboards",
+  "Catalog Explorer",
+  "SQL warehouses",
+  "Settings"
+ ],
+ "source_explanation": "Correct Answer\n\nB. Catalog Explorer\n\nExam Reasoning Explanation\n\nThe required action is a group permission grant on data objects. Catalog Explorer is where an authorized user selects a schema, table, or view and manages its permissions.\n\nKey Exam Clues\n\n- “Grant a group permissions” — hard constraint: the task concerns access control.\n\n- “Schemas, tables, and views” — technical signal: these are Unity Catalog data objects.\n\nWhy This Is Correct\n\nIn Catalog Explorer, click Catalog, select the object, open Permissions, and choose Grant. The person making the grant must have the required authority, such as ownership or the `MANAGE` privilege.\n\nWhy the Other Options Are Not the Best Fit\n\n- Option A — Different Use Case: Dashboards present and share reports; selecting a dashboard does not grant permissions on its source tables.\n\n- Option C — Different Use Case: SQL warehouses provide query compute and have their own access controls; they are not the object permission interface.\n\n- Option D — Different Use Case: Settings covers workspace configuration, not the selected data object’s Permissions tab.\n\nExam Trap\n\nSQL warehouse permissions and data permissions are separate. If the task were to grant a group access to query compute, the SQL warehouse area would become relevant.\n\nFoundation Concept\n\nUnity Catalog permissions attach to governed objects and principals, including groups. A schema is the current Unity Catalog term for what the question may call a database.\n\nReal-World Connection\n\nA data owner can grant a reporting group access to a specific view in Catalog Explorer, allowing that group to query the approved view without broadly granting access to every table in its schema.\n\nMemory Hook\n\nFor group access to a data object, open Catalog → object → Permissions.\n\n30-Second Exam Takeaway\n\nWhen the target is a schema, table, or view, choose Catalog Explorer. Check that the person granting access owns the object or otherwise has permission to manage its grants.\n\nOfficial References\n\n- [Databricks — Manage privileges in Unity Catalog:](https://docs.databricks.com/aws/en/data-governance/unity-catalog/manage-privileges/)\n\nSupports: The Catalog Explorer steps for granting a group permissions and the authority required to make a grant.\n\n- [Databricks — What is Catalog Explorer?:](https://docs.databricks.com/aws/en/catalog-explorer)\n\nSupports: The current Catalog navigation and Catalog Explorer’s role in managing data-object permissions.\n\n- [Databricks — Certified Data Analyst Associate Exam Guide:](https://www.databricks.com/sites/default/files/2025-10/databricks-certified-data-analyst-associate-oct-2025.pdf)\n\nSupports: The exam objective covering access controls within the Catalog Explorer interface.",
+ "source_option_explanations": [
+  "Option A — Different Use Case: Dashboards present and share reports; selecting a dashboard does not grant permissions on its source tables.",
+  "Correct Answer\n\nB. Catalog Explorer\n\nExam Reasoning Explanation\n\nThe required action is a group permission grant on data objects. Catalog Explorer is where an authorized user selects a schema, table, or view and manages its permissions.\n\nKey Exam Clues\n\n- “Grant a group permissions” — hard constraint: the task concerns access control.\n\n- “Schemas, tables, and views” — technical signal: these are Unity Catalog data objects.\n\nWhy This Is Correct\n\nIn Catalog Explorer, click Catalog, select the object, open Permissions, and choose Grant. The person making the grant must have the required authority, such as ownership or the `MANAGE` privilege.",
+  "Option C — Different Use Case: SQL warehouses provide query compute and have their own access controls; they are not the object permission interface.",
+  "Option D — Different Use Case: Settings covers workspace configuration, not the selected data object’s Permissions tab."
+ ],
+ "references": [
+  "https://docs.databricks.com/aws/en/data-governance/unity-catalog/manage-privileges/",
+  "https://docs.databricks.com/aws/en/catalog-explorer"
+ ],
+ "source_url": "https://www.udemy.com/course/databricks-certified-data-analyst-associate-practice-tests-z/",
+ "explanation_ja": "回答後の英語原文解説を参照してください。",
+ "distractors_ja": [
+  "原文解説を参照してください。",
+  "原文解説を参照してください。",
+  "原文解説を参照してください。",
+  "原文解説を参照してください。"
+ ],
+ "validation": "添付の英語原文と正答キーを保持。日本語の全文訳は未収録。原資料に由来する旧UI・用語を含みます。"
+}

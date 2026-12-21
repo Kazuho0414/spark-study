@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\naverage",
+ "stem_ja": "「average」の意味として最も適切なものを選んでください。",
+ "options": [
+  "層・処理レイヤー",
+  "すでに長くなっている",
+  "平均・平均値",
+  "正確な・正確に・正確性"
+ ],
+ "options_ja": [
+  "層・処理レイヤー",
+  "すでに長くなっている",
+  "平均・平均値",
+  "正確な・正確に・正確性"
+ ],
+ "explanation_ja": "average ＝ 平均・平均値。\n数量・集計対象・費用や評価単位を確認する。",
+ "distractors_ja": [
+  "これは layer の意味です。average は「平均・平均値」です。",
+  "これは already-long の意味です。average は「平均・平均値」です。",
+  "正解。average は「平均・平均値」です。",
+  "これは accurate の意味です。average は「平均・平均値」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

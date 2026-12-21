@@ -1,0 +1,46 @@
+{
+ "stem": "Application A caches a large DataFrame on a cluster. Application B starts with a different SparkContext on the same worker machines and reads the same source path. No external cache service is configured. Can B directly reuse A executor cache just because the paths and worker machines match?",
+ "options": [
+  "No, because a cluster can run only one Spark application at a time.",
+  "Yes. DataFrame cache is automatically global to all SparkContexts on a worker.",
+  "Yes, but only when both applications use the same DataFrame variable name.",
+  "No. The applications have separate executor processes; cross-application data sharing requires an external mechanism."
+ ],
+ "stem_ja": "Application A caches a large DataFrame on a cluster. Application B starts with a different SparkContext on the same worker machines and reads the same source path. No external cache service is configured. Can B directly reuse A executor cache just because the paths and worker machines match?",
+ "options_ja": [
+  "No, because a cluster can run only one Spark application at a time.",
+  "Yes. DataFrame cache is automatically global to all SparkContexts on a worker.",
+  "Yes, but only when both applications use the same DataFrame variable name.",
+  "No. The applications have separate executor processes; cross-application data sharing requires an external mechanism."
+ ],
+ "explanation_ja": "Spark applicationごとに独立したexecutor processを持ち、通常のexecutor cacheは別applicationへそのまま共有されない。同じpathや変数名では共有されない。",
+ "distractors_ja": [
+  "複数applicationの実行自体は可能。",
+  "通常のDataFrame cacheが全SparkContextに公開されるわけではない。",
+  "Python変数名は別application間のcache共有keyではない。",
+  "正答。cacheの隔離はapplicationのprocess境界に従う。"
+ ],
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/cluster-overview.html#components"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/cluster-overview.html#components",
+ "validation": "公式文書と選択肢の整合性を確認。実行未検証。",
+ "revision": null,
+ "images": [],
+ "feedback_ja": {
+  "stem": "アプリケーションAがクラスター上で大きなDataFrameをキャッシュします。アプリケーションBは同じWorkerマシン上で別のSparkContextを使って起動し、同じソースパスを読み込みます。外部キャッシュサービスは設定されていません。パスとWorkerマシンが同じという理由だけで、BはAのExecutorのキャッシュを直接再利用できますか？",
+  "options": [
+   "できない。1つのクラスターでは同時に1つのSparkアプリケーションしか動かせないため。",
+   "できる。DataFrameのキャッシュは、Worker上のすべてのSparkContextに対して自動的に共有される。",
+   "できる。ただし、両方のアプリケーションが同じDataFrame変数名を使用している場合に限る。",
+   "できない。アプリケーションごとにExecutorプロセスは別であり、アプリケーション間でデータを共有するには外部の仕組みが必要になる。"
+  ],
+  "explanation": "Sparkアプリケーションごとにエグゼキュータープロセスが分かれます。通常のキャッシュは同じマシンや入力パスというだけでは共有されず、別アプリとの共有には外部の仕組みが必要です。",
+  "reasons": [
+   "複数アプリケーションの実行自体は可能。",
+   "通常のDataFrame cacheが全SparkContextに公開されるわけではない。",
+   "Python変数名は別アプリケーション間のcache共有keyではない。",
+   "cacheの隔離はアプリケーションのプロセス境界に従う。"
+  ]
+ }
+}

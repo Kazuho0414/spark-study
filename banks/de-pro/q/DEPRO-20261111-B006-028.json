@@ -1,0 +1,56 @@
+{
+ "stem": "A data engineer investigates a slow Spark query and finds substantial disk spill in the Spark UI. The worker instance type provides only 2 GB of memory per CPU core.\n\nWhich two actions can reduce per-task memory pressure or increase the memory available per task, thereby minimizing disk spill? Choose two.",
+ "options": [
+  "A. Increase `spark.sql.files.maxPartitionBytes`.",
+  "B. Select worker instances with additional local disk capacity.",
+  "C. Select worker instances with more memory per CPU core, such as increasing the ratio from 1 core:2 GB to 1 core:4 GB.",
+  "D. Reduce `spark.sql.files.maxPartitionBytes`.",
+  "E. Select worker instances with greater network bandwidth."
+ ],
+ "stem_ja": "遅いSparkクエリを調べると、Spark UIで大量のディスクスピルが見つかりました。ワーカーはCPU1コアあたり2GBのメモリしかありません。\n\nタスクのメモリ負荷を軽くしてスピルを抑える対応を2つ選んでください。",
+ "options_ja": [
+  "spark.sql.files.maxPartitionBytesを増やす。",
+  "ローカルディスク容量の大きいワーカーを選ぶ。",
+  "CPU1コアあたりのメモリが多いワーカーを選ぶ。例えば1コア:2GBから1コア:4GBへ増やす。",
+  "spark.sql.files.maxPartitionBytesを減らす。",
+  "ネットワーク帯域の大きいワーカーを選ぶ。"
+ ],
+ "explanation_ja": "スピル対策は「タスクが使えるメモリを増やす」か「タスクが扱うデータを小さくする」です。コアあたりメモリを増やすCと、ファイル読取りパーティションを小さくするDが対応します。maxPartitionBytesは入力ファイルの分割用であり、シャッフル後の偏りなら別にシャッフル分割やキー偏りも確認します。",
+ "distractors_ja": [
+  "読取りパーティションが大きくなり、1タスクのメモリ負荷を増やす可能性があります。",
+  "スピル先の容量は増えますが、メモリに収まらない原因やスピル量を直接減らしません。",
+  "同時実行タスクあたりのメモリ余裕を増やし、ディスクへの退避を減らす方向です。",
+  "入力ファイルの1パーティションを小さくし、タスクあたりの読取り負荷を減らせます。",
+  "ネットワークの改善は、タスクのメモリ不足によるスピルへの直接対策ではありません。"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.7/configuration.html",
+ "references": [
+  "https://spark.apache.org/docs/3.5.7/configuration.html",
+  "https://docs.databricks.com/aws/en/compute/cluster-config-best-practices",
+  "https://docs.databricks.com/aws/en/lakehouse-architecture/cost-optimization/best-practices",
+  "https://spark.apache.org/docs/latest/sql-performance-tuning.html",
+  "https://docs.databricks.com/aws/en/optimizations/spark-ui-guide/slow-spark-stage-low-io"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。",
+ "revision": {
+  "id": "DEPRO-JA-20261111",
+  "reason": "Cはデータ量でなく利用可能メモリを増やすため、問いをメモリ負荷軽減または利用可能メモリ増加へ修正。",
+  "original_correct": [
+   "C",
+   "D"
+  ],
+  "original_stem": "A data engineer investigates a slow Spark query and finds substantial disk spill in the Spark UI. The worker instance type provides only 2 GB of memory per CPU core.\n\nWhich two actions can reduce the amount of data that each task must hold in memory and thereby minimize disk spill? Choose two.",
+  "original_options": [
+   "A. Increase `spark.sql.files.maxPartitionBytes`.",
+   "B. Select worker instances with additional local disk capacity.",
+   "C. Select worker instances with more memory per CPU core, such as increasing the ratio from 1 core:2 GB to 1 core:4 GB.",
+   "D. Reduce `spark.sql.files.maxPartitionBytes`.",
+   "E. Select worker instances with greater network bandwidth."
+  ],
+  "sources": [
+   "https://spark.apache.org/docs/3.5.7/configuration.html",
+   "https://docs.databricks.com/aws/en/compute/cluster-config-best-practices"
+  ]
+ }
+}

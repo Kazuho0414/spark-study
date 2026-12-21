@@ -1,0 +1,46 @@
+{
+ "stem": "Consider the following code fragment:\n\n```\ndiv_by_2 = my_df.filter(\"number % 2 = 0\")\nprint(div_by_2)\n```\n\nThe output of this code is:\n\n```\nDataFrame[number: bigint]\n```\n\nWhich statement best explains this output in the context of Apache Spark’s execution model?",
+ "options": [
+  "A.\nThe `filter` transformation immediately triggers computation and returns only the rows that satisfy the condition.",
+  "B.\nAll transformations in Spark are lazy, meaning they do not compute results immediately.",
+  "C.\nAfter every transformation in Spark, the results are processed automatically using an action.",
+  "D.\nThe `filter` operation is an action in Spark and immediately executes the filtering operation on `my_df`, returning the results as `div_by_2`."
+ ],
+ "explanation_ja": "print(DataFrame)は通常スキーマの表現を示す。行を取得するactionとは別。",
+ "distractors_ja": [
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/rdd-programming-guide.html#transformations-and-actions",
+ "source_explanation": "Correct Answer: B. All transformations in Spark are lazy, meaning they do not compute results immediately.\n\nExplanation:\n\nApache Spark follows a lazy evaluation model. Transformations such as `filter()`, `map()`, `select()`, and `groupBy()` do not execute immediately. Instead, Spark builds a logical execution plan (DAG) describing the sequence of operations to perform.\n\nIn the code:\n\n```\ndiv_by_2 = my_df.filter(\"number % 2 = 0\")\nprint(div_by_2)\n```\n\n- \n`filter()` is a transformation.\n\n- \nSpark records the transformation but does not execute it yet.\n\n- \nThe variable `div_by_2` therefore holds a DataFrame representing the planned transformation, not the computed result.\n\nWhen `print(div_by_2)` is executed, Spark prints the DataFrame schema representation, which is why the output appears as:\n\n```\nDataFrame[number: bigint]\n```\n\nThe filtering operation will only be executed when an action is triggered, such as:\n\n- \n`show()`\n\n- \n`collect()`\n\n- \n`count()`\n\n- \n`write()`\n\nExample that triggers execution:\n\n```\ndiv_by_2.show()\n```\n\nAt that point, Spark executes the entire DAG and computes the results.\n\nDocumentation:\n[https://spark.apache.org/docs/latest/rdd-programming-guide.html#transformations-and-actions](https://spark.apache.org/docs/latest/rdd-programming-guide.html#transformations-and-actions)\n\nWhy the other options are not the best choice\n\nA. The filter transformation immediately triggers computation and returns only the rows that satisfy the condition.\nThis is incorrect because transformations are lazy and do not execute immediately.\n\nC. After every transformation in Spark, the results are processed automatically using an action.\nSpark does not automatically run actions after transformations. Actions must be explicitly called by the user.\n\nD. The filter operation is an action in Spark and immediately executes the filtering operation.\n`filter()` is a transformation, not an action. It only defines the computation plan.\n\nNeed-to-know foundational concept\n\nSpark operations are divided into two categories:\n\nTransformations\n\n- \nLazy operations that build a DAG\n\n- \nExamples: `filter`, `map`, `select`, `groupBy`\n\nActions\n\n- \nTrigger execution of the DAG\n\n- \nExamples: `show`, `count`, `collect`, `write`\n\nThis lazy execution model allows Spark to optimize the entire computation plan before execution, improving performance.",
+ "source_option_explanations": [
+  "A. The filter transformation immediately triggers computation and returns only the rows that satisfy the condition.\nThis is incorrect because transformations are lazy and do not execute immediately.",
+  "Correct Answer: B. All transformations in Spark are lazy, meaning they do not compute results immediately.\n\nExplanation:\n\nApache Spark follows a lazy evaluation model. Transformations such as `filter()`, `map()`, `select()`, and `groupBy()` do not execute immediately. Instead, Spark builds a logical execution plan (DAG) describing the sequence of operations to perform.\n\nIn the code:\n\n```\ndiv_by_2 = my_df.filter(\"number % 2 = 0\")\nprint(div_by_2)\n```\n\n- \n`filter()` is a transformation.\n\n- \nSpark records the transformation but does not execute it yet.\n\n- \nThe variable `div_by_2` therefore holds a DataFrame representing the planned transformation, not the computed result.\n\nWhen `print(div_by_2)` is executed, Spark prints the DataFrame schema representation, which is why the output appears as:\n\n```\nDataFrame[number: bigint]\n```\n\nThe filtering operation will only be executed when an action is triggered, such as:\n\n- \n`show()`\n\n- \n`collect()`\n\n- \n`count()`\n\n- \n`write()`",
+  "C. After every transformation in Spark, the results are processed automatically using an action.\nSpark does not automatically run actions after transformations. Actions must be explicitly called by the user.",
+  "D. The filter operation is an action in Spark and immediately executes the filtering operation.\n`filter()` is a transformation, not an action. It only defines the computation plan."
+ ],
+ "references": [
+  "https://spark.apache.org/docs/latest/rdd-programming-guide.html#transformations-and-actions"
+ ],
+ "images": [],
+ "revision": null,
+ "validation": "設問・全選択肢を静的確認。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "次のコードを考えてください。\n\n```\ndiv_by_2 = my_df.filter(\"number % 2 = 0\")\nprint(div_by_2)\n```\n\nこのコードの出力は次のとおりです。\n\n```\nDataFrame[number: bigint]\n```\n\nApache Sparkの実行モデルの観点から、この出力を最も適切に説明するものはどれですか。",
+  "options": [
+   "filter変換はすぐに計算を開始し、条件に一致する行だけを返す。",
+   "Sparkの変換は全て遅延評価であり、その場ですぐに結果を計算しない。",
+   "Sparkでは変換を行うたび、その結果がアクションで自動処理される。",
+   "Sparkのfilterはアクションであり、my_dfの絞り込みをすぐに実行し、その結果をdiv_by_2として返す。"
+  ],
+  "explanation": "filterは新しいDataFrameの計画を作ります。print(DataFrame)は行データの取得ではありません。行を見るにはshowやcollectなどのactionを使います。",
+  "reasons": [
+   "filterを定義しただけでは、結果行を取り出しません。",
+   "表示されたのはDataFrameの表現で、フィルター結果の行ではありません。",
+   "変換のたびにactionが自動追加されるわけではありません。",
+   "filterはactionではなく変換です。"
+  ]
+ }
+}

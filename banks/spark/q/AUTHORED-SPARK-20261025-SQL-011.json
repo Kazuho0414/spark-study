@@ -1,0 +1,46 @@
+{
+ "stem": "An inventory reconciliation uses bag semantics: each occurrence in the right input cancels one equal occurrence in the left input. The left single-column input contains x, x, x, y, and the right input contains x, x. What rows remain after SELECT item FROM left_input EXCEPT ALL SELECT item FROM right_input in Spark SQL?",
+ "options": [
+  "Three x rows and one y row",
+  "One x row and one y row",
+  "Only y",
+  "Two x rows and one y row"
+ ],
+ "stem_ja": "An inventory reconciliation uses bag semantics: each occurrence in the right input cancels one equal occurrence in the left input. The left single-column input contains x, x, x, y, and the right input contains x, x. What rows remain after SELECT item FROM left_input EXCEPT ALL SELECT item FROM right_input in Spark SQL?",
+ "options_ja": [
+  "Three x rows and one y row",
+  "One x row and one y row",
+  "Only y",
+  "Two x rows and one y row"
+ ],
+ "explanation_ja": "EXCEPT ALLは重複の出現回数を差し引く。xは3−2で1つ、yは右にないので1つ残る。EXCEPT DISTINCTとは違う。",
+ "distractors_ja": [
+  "右入力を差し引いていない。",
+  "正解。xが1出現とyが1出現残る。",
+  "EXCEPT DISTINCTのように、右にあるxをすべて除いた結果。",
+  "右のxを1出現しか差し引いていない。"
+ ],
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/sql-ref-syntax-qry-select-setops.html"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/sql-ref-syntax-qry-select-setops.html",
+ "validation": "公式文書と選択肢の整合性を確認。実行未検証。",
+ "revision": null,
+ "images": [],
+ "feedback_ja": {
+  "stem": "在庫の照合に多重集合（bag）の考え方を使います。右側の入力の各出現は、左側の等しい値の出現を1つ相殺します。1列の左入力にはx、x、x、yがあり、右入力にはx、xがあります。Spark SQLでSELECT item FROM left_input EXCEPT ALL SELECT item FROM right_inputを実行した後、どの行が残りますか？",
+  "options": [
+   "xが3行、yが1行。",
+   "xが1行、yが1行。",
+   "yだけ。",
+   "xが2行、yが1行。"
+  ],
+  "explanation": "EXCEPT ALLは出現回数を差し引きます。xは3−2=1行、yは右にないため1行残ります。EXCEPT DISTINCTのように、右にあるxを全て除くわけではありません。",
+  "reasons": [
+   "右入力を差し引いていない。",
+   "xが1出現とyが1出現残る。",
+   "EXCEPT DISTINCTのように、右にあるxをすべて除いた結果。",
+   "右のxを1出現しか差し引いていない。"
+  ]
+ }
+}

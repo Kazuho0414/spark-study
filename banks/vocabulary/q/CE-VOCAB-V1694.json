@@ -1,0 +1,26 @@
+{
+ "stem": "この語彙は何か？\nintent-specific",
+ "stem_ja": "「intent-specific」の意味として最も適切なものを選んでください。",
+ "options": [
+  "技法・手法",
+  "一貫した・整合性のある",
+  "部分集合・一部の対象",
+  "特定の意図に対応した"
+ ],
+ "options_ja": [
+  "技法・手法",
+  "一貫した・整合性のある",
+  "部分集合・一部の対象",
+  "特定の意図に対応した"
+ ],
+ "explanation_ja": "intent-specific ＝ 特定の意図に対応した。",
+ "distractors_ja": [
+  "これは technique の意味です。intent-specific は「特定の意図に対応した」です。",
+  "これは consistent の意味です。intent-specific は「特定の意図に対応した」です。",
+  "これは subset の意味です。intent-specific は「特定の意図に対応した」です。",
+  "正解。intent-specific は「特定の意図に対応した」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "retired": true
+}

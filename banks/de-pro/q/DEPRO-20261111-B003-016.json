@@ -1,0 +1,32 @@
+{
+ "stem": "A customer dimension must preserve every valid street address and the period during which each address was current. An architect proposes implementing SCD Type 1, overwriting addresses and relying on Delta Lake time travel for long-term auditing. A data engineer recommends SCD Type 2 instead.\n\nWhich consideration is most important when selecting the appropriate design?",
+ "options": [
+  "A. SCD Type 2 can corrupt data when an update that changes multiple validity fields fails partway through execution.",
+  "B. Combining shallow clones with SCD Type 1 provides a scalable long-term historical-query solution.",
+  "C. Time travel cannot query earlier Type 1 states because Delta Lake updates data files in place.",
+  "D. Delta Lake time travel is not designed to provide scalable, cost-efficient long-term business-history storage and querying."
+ ],
+ "stem_ja": "顧客ディメンションで、これまで有効だったすべての住所と、各住所が現住所だった期間を保存する必要があります。アーキテクトは、SCD Type 1で住所を上書きし、長期監査にはDelta Lakeのタイムトラベルを使う案を示しました。データエンジニアはSCD Type 2を勧めています。\n\n適切な設計を選ぶ際に、最も重要な考慮事項はどれですか。",
+ "options_ja": [
+  "複数の有効期間フィールドを変更する更新が途中で失敗すると、SCD Type 2はデータを破損する可能性がある。",
+  "浅いクローンとSCD Type 1を組み合わせれば、拡張性のある長期履歴クエリを実現できる。",
+  "Delta Lakeはデータファイルをその場で更新するため、タイムトラベルで以前のType 1の状態を照会できない。",
+  "Delta Lakeのタイムトラベルは、拡張性と費用効率を備えた長期の業務履歴保存・照会を目的とした機能ではない。"
+ ],
+ "explanation_ja": "必要なのは復旧用の過去スナップショットではなく、住所ごとの有効期間を持つ業務履歴です。SCD Type 2なら各版を行として保存し、期間条件で直接照会できます。タイムトラベルはログと古いファイルの保持に依存し、VACUUMなどで履歴参照ができなくなります。「短期の復旧はタイムトラベル、長期の業務履歴はType 2」と区別します。",
+ "distractors_ja": [
+  "Deltaのトランザクションで適切に書けば、失敗時に一部だけをコミットするわけではありません。",
+  "浅いクローンは元ファイルへの依存を持ち、住所と有効期間を体系的に長期保存する代替にはなりません。",
+  "Deltaは過去状態を照会できます。できない理由をファイルのその場更新に求める説明が誤りです。",
+  "長期の履歴を明示的に保持・照会する要件には、SCD Type 2の設計が適しています。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/tables/history",
+ "references": [
+  "https://docs.databricks.com/aws/en/tables/history",
+  "https://docs.databricks.com/aws/en/data-engineering/what-is-cdc",
+  "https://docs.databricks.com/aws/en/ldp/cdc",
+  "https://docs.databricks.com/aws/en/delta/vacuum"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

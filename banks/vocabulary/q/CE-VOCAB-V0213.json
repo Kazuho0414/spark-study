@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\ninstead",
+ "stem_ja": "「instead」の意味として最も適切なものを選んでください。",
+ "options": [
+  "代わりに",
+  "〜にもかかわらず",
+  "したがって",
+  "〜の間に"
+ ],
+ "options_ja": [
+  "代わりに",
+  "〜にもかかわらず",
+  "したがって",
+  "〜の間に"
+ ],
+ "explanation_ja": "instead ＝ 代わりに。\n比較・代替・対照のどちらを選ぶ記述か確認する。",
+ "distractors_ja": [
+  "正解。instead は「代わりに」です。",
+  "これは despite の意味です。instead は「代わりに」です。",
+  "これは therefore の意味です。instead は「代わりに」です。",
+  "これは during の意味です。instead は「代わりに」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

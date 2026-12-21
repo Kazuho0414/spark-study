@@ -1,0 +1,46 @@
+{
+ "stem": "In the following code snippet, `aggDf` represents the result of aggregation operations on a streaming DataFrame.\n\n```\naggDf\n  .writeStream \\\n  .outputMode(\"________\") \\\n  .format(\"console\") \\\n  .start()\n```\n\nWhich output mode should be specified so that the entire aggregated result table is written to the console on every trigger execution?",
+ "options": [
+  "A. complete",
+  "B. append",
+  "C. replace",
+  "D. aggregate"
+ ],
+ "explanation_ja": "complete output modeはtriggerごとに集計結果表全体を書き出す。",
+ "distractors_ja": [
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/structured-streaming-programming-guide.html#output-modes",
+ "source_explanation": "Correct Answer: A\n\ncomplete\n\nWhy this option is correct\n\nIn Spark Structured Streaming, the Complete output mode writes the entire result table to the sink on every trigger. This is particularly useful when working with aggregations, because the aggregated result may change as new data arrives.\n\nThe correct configuration is:\n\n```\naggDf \\\n  .writeStream \\\n  .outputMode(\"complete\") \\\n  .format(\"console\") \\\n  .start()\n```\n\nWith complete mode, Spark outputs the full aggregated table every time the streaming query processes a new micro-batch.\n\nFor example, if you have a streaming aggregation like:\n\n```\nstreaming_df.groupBy(\"Id\").count()\n```\n\nEach trigger will print the entire updated aggregation result.\n\nSpark documentation:\n[https://spark.apache.org/docs/latest/structured-streaming-programming-guide.html#output-modes](https://spark.apache.org/docs/latest/structured-streaming-programming-guide.html#output-modes)\n\nNeed-to-know foundational concept\n\nStructured Streaming supports three output modes:\n\nAppend mode\n\n• Only new rows added since the last trigger are written to the sink\n• Typically used for event streams without updates\n\nUpdate mode\n\n• Only rows that changed since the last trigger are written\n\nComplete mode\n\n• The entire result table is written every trigger\n\nAggregation queries often require complete mode because previously computed rows may change when new events arrive.\n\nWhy the other options are not the best choice\n\nB. append\n\nAppend mode only writes new rows that were added to the result table. It cannot output the entire aggregated result table, especially when aggregation results are continuously updated.\n\nC. replace\n\n`replace` is not a valid Structured Streaming output mode.\n\nD. aggregate\n\n`aggregate` is not an output mode in Spark Structured Streaming.\n\nKey takeaway for the exam\n\nStructured Streaming output modes:\n\nAppend → only new rows\nUpdate → only modified rows\nComplete → entire result table every trigger\n\nTherefore, when you need the full aggregated table printed every time, the correct mode is:\n\n```\noutputMode(\"complete\")\n```",
+ "source_option_explanations": [
+  "Correct Answer: A\n\ncomplete\n\nWhy this option is correct\n\nIn Spark Structured Streaming, the Complete output mode writes the entire result table to the sink on every trigger. This is particularly useful when working with aggregations, because the aggregated result may change as new data arrives.\n\nThe correct configuration is:\n\n```\naggDf \\\n  .writeStream \\\n  .outputMode(\"complete\") \\\n  .format(\"console\") \\\n  .start()\n```\n\nWith complete mode, Spark outputs the full aggregated table every time the streaming query processes a new micro-batch.\n\nFor example, if you have a streaming aggregation like:\n\n```\nstreaming_df.groupBy(\"Id\").count()\n```\n\nEach trigger will print the entire updated aggregation result.",
+  "B. append\n\nAppend mode only writes new rows that were added to the result table. It cannot output the entire aggregated result table, especially when aggregation results are continuously updated.",
+  "C. replace\n\n`replace` is not a valid Structured Streaming output mode.",
+  "D. aggregate\n\n`aggregate` is not an output mode in Spark Structured Streaming."
+ ],
+ "references": [
+  "https://spark.apache.org/docs/latest/structured-streaming-programming-guide.html#output-modes"
+ ],
+ "images": [],
+ "revision": null,
+ "validation": "設問・全選択肢を静的確認。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "次のコードで、`aggDf`はストリーミングDataFrameに対する集計処理の結果を表しています。\n\n```\naggDf\n  .writeStream \\\n  .outputMode(\"________\") \\\n  .format(\"console\") \\\n  .start()\n```\n\nトリガーが実行されるたびに集計結果のテーブル全体をコンソールに書き込むには、どの出力モードを指定すべきですか？",
+  "options": [
+   "complete",
+   "append",
+   "replace",
+   "aggregate"
+  ],
+  "explanation": "completeは、各トリガーで結果テーブル全体を出力します。appendは新しく確定した行、updateは更新された行という違いがあります。",
+  "reasons": [
+   "集約結果の全体を毎回出すモードです。",
+   "既存の集約結果全体を毎回出力する意味ではありません。",
+   "Structured Streamingの有効な出力モード名ではありません。",
+   "集約操作の名称であり、出力モード名ではありません。"
+  ]
+ }
+}

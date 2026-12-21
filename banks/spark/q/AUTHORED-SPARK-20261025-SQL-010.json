@@ -1,0 +1,46 @@
+{
+ "stem": "Two audit extracts have identical schemas. A row may occur repeatedly within either extract and may also occur in both. The combined audit must preserve every occurrence because repeated events are being investigated. No column reconciliation is required. Which Spark SQL operation satisfies this requirement without removing duplicate occurrences?",
+ "options": [
+  "SELECT * FROM audit_a UNION SELECT * FROM audit_b",
+  "SELECT * FROM audit_a UNION ALL SELECT * FROM audit_b",
+  "SELECT DISTINCT * FROM (SELECT * FROM audit_a UNION ALL SELECT * FROM audit_b) t",
+  "SELECT * FROM audit_a INTERSECT ALL SELECT * FROM audit_b"
+ ],
+ "stem_ja": "Two audit extracts have identical schemas. A row may occur repeatedly within either extract and may also occur in both. The combined audit must preserve every occurrence because repeated events are being investigated. No column reconciliation is required. Which Spark SQL operation satisfies this requirement without removing duplicate occurrences?",
+ "options_ja": [
+  "SELECT * FROM audit_a UNION SELECT * FROM audit_b",
+  "SELECT * FROM audit_a UNION ALL SELECT * FROM audit_b",
+  "SELECT DISTINCT * FROM (SELECT * FROM audit_a UNION ALL SELECT * FROM audit_b) t",
+  "SELECT * FROM audit_a INTERSECT ALL SELECT * FROM audit_b"
+ ],
+ "explanation_ja": "UNION ALLは両入力のすべての出現回数を保持する。UNIONはDISTINCTが既定で、同じ行を1行にまとめる。スキーマ不一致の解決ではなく重複の意味を問う。",
+ "distractors_ja": [
+  "UNIONは同一行を重複排除する。",
+  "正解。両extract内とextract間の重複出現をすべて保持する。",
+  "外側のDISTINCTで出現回数を失う。",
+  "両方にある行だけを残し、入力の単純連結にならない。"
+ ],
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/sql-ref-syntax-qry-select-setops.html"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/sql-ref-syntax-qry-select-setops.html",
+ "validation": "公式文書と選択肢の整合性を確認。実行未検証。",
+ "revision": null,
+ "images": [],
+ "feedback_ja": {
+  "stem": "2つの監査用抽出データのスキーマは同一です。同じ行が各抽出データ内に繰り返し現れることも、両方の抽出データに存在することもあります。繰り返し発生したイベントを調査しているため、結合後の監査データでは出現回数をすべて維持する必要があります。列の調整は不要です。重複した出現を削除せず、この要件を満たすSpark SQLの操作はどれですか？",
+  "options": [
+   "SELECT * FROM audit_a UNION SELECT * FROM audit_b",
+   "SELECT * FROM audit_a UNION ALL SELECT * FROM audit_b",
+   "SELECT DISTINCT * FROM (SELECT * FROM audit_a UNION ALL SELECT * FROM audit_b) t",
+   "SELECT * FROM audit_a INTERSECT ALL SELECT * FROM audit_b"
+  ],
+  "explanation": "UNION ALLは両入力の全ての出現を保持します。UNIONは既定で重複を除くため、同一イベントが何回現れたかという監査情報を失います。",
+  "reasons": [
+   "UNIONは同一行を重複排除する。",
+   "両extract内とextract間の重複出現をすべて保持する。",
+   "外側のDISTINCTで出現回数を失う。",
+   "両方にある行だけを残し、入力の単純連結にならない。"
+  ]
+ }
+}

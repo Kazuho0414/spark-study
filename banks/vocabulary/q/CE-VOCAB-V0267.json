@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nwrite",
+ "stem_ja": "「write」の意味として最も適切なものを選んでください。",
+ "options": [
+  "書き直す・再生成する",
+  "登録する・レジストリ",
+  "書き込む・記述する",
+  "中断する・中断"
+ ],
+ "options_ja": [
+  "書き直す・再生成する",
+  "登録する・レジストリ",
+  "書き込む・記述する",
+  "中断する・中断"
+ ],
+ "explanation_ja": "write ＝ 書き込む・記述する。",
+ "distractors_ja": [
+  "これは rewrite の意味です。write は「書き込む・記述する」です。",
+  "これは register の意味です。write は「書き込む・記述する」です。",
+  "正解。write は「書き込む・記述する」です。",
+  "これは interrupt の意味です。write は「書き込む・記述する」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

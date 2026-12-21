@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\ncode",
+ "stem_ja": "「code」の意味として最も適切なものを選んでください。",
+ "options": [
+  "コード・プログラム・識別番号",
+  "結論を出す・結論",
+  "モデル・LLM",
+  "モード・方式"
+ ],
+ "options_ja": [
+  "コード・プログラム・識別番号",
+  "結論を出す・結論",
+  "モデル・LLM",
+  "モード・方式"
+ ],
+ "explanation_ja": "code ＝ コード・プログラム・識別番号。",
+ "distractors_ja": [
+  "正解。code は「コード・プログラム・識別番号」です。",
+  "これは conclude の意味です。code は「コード・プログラム・識別番号」です。",
+  "これは model の意味です。code は「コード・プログラム・識別番号」です。",
+  "これは mode の意味です。code は「コード・プログラム・識別番号」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

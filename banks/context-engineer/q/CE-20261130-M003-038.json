@@ -1,0 +1,30 @@
+{
+ "stem": "A Genie Agent (formerly Genie space) serves a credit-card issuer's compliance team.\n\nEach month analysts ask for the chargeback ratio report for a merchant ID they type in. Auditors require that this answer comes from SQL the compliance lead approved, not from SQL Genie writes on the fly.\n\nWhich asset should the curator add for this question?",
+ "options": [
+  "A SQL expression measure named chargeback ratio, with synonyms, so Genie applies the approved formula whenever analysts mention the ratio in a question.",
+  "A general instruction holding the approved SQL text, telling Genie to copy it exactly and swap in the merchant ID the analyst types.",
+  "A common question for the report on the landing page, worded in the analysts' phrasing so Genie starts from the right interpretation.",
+  "An example SQL query with a :merchant_id parameter, so Genie runs the approved query text and returns a verified answer for that merchant."
+ ],
+ "source_explanation": "A parameterized example SQL query holds a placeholder such as :merchant_id that users fill at runtime. When Genie answers with the exact text of that query, the response is a verified answer, which is what an auditor needs: the SQL is the approved one and only the value changes.\n\nSQL expressions and instructions steer the SQL Genie writes, but Genie still writes it.\n\nIn practice: put recurring, regulated reports into parameterized example queries.\n\nResources:\n• [Databricks Docs — Tune Genie Agent quality](https://docs.databricks.com/aws/en/genie-agents/tune-quality)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://docs.databricks.com/aws/en/genie-agents/tune-quality"
+ ],
+ "stem_ja": "Genie Agent（旧Genie space）が、クレジットカード発行会社のコンプライアンスチームを支援しています。\n\n毎月、分析担当者は加盟店IDを入力し、その加盟店のチャージバック比率の報告書を求めます。監査担当者は、この回答に、Genieがその場で生成したSQLではなく、コンプライアンス責任者が承認したSQLを使うよう求めています。\n\nこの質問のために、管理担当者が追加すべきアセットはどれですか。",
+ "options_ja": [
+  "chargeback ratioという名前と同義語を持つSQL式のメジャー。質問にその比率が出るたびにGenieが承認済みの式を適用できるようにします。",
+  "承認済みSQLのテキストを含む一般指示。SQLをそのままコピーし、分析担当者が入力した加盟店IDへ置き換えるよう求めます。",
+  "ランディングページに、分析担当者の言い回しで報告書のよくある質問を追加し、Genieが正しく解釈し始められるようにします。",
+  ":merchant_idパラメーターを持つSQLクエリの例。承認済みのクエリ本文を実行し、その加盟店の検証済み回答を返せるようにします。"
+ ],
+ "explanation_ja": "パラメーター付きSQLの例に承認済みのクエリを保存すれば、加盟店IDだけを変えて同じ本文を利用できます。SQL式や文章の指示は生成を誘導するもので、承認されたクエリそのものの使用とは異なります。監査上の再現性が必要な定型報告には、自由生成より承認済みクエリとパラメーターを組み合わせます。",
+ "distractors_ja": [
+  "指標の式は統一できますが、結合や条件を含むクエリ全体はGenieが生成します。",
+  "コピーを促す文章より、実行できるパラメーター付きクエリアセットで管理するほうが要件に合います。",
+  "質問の入口を整えても、実行SQLが承認済みになるわけではありません。",
+  "承認済みのクエリ本文を保持し、入力値だけを変更する用途に適します。"
+ ],
+ "validation": "提供されたMock Exam 3 問38。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

@@ -1,0 +1,35 @@
+{
+ "stem": "An AI/BI dashboard executes the following query against a Delta table:\n\n```\nSELECT COUNT(*) FROM catalog.schema.events;\n```\n\nAssume the query-result cache is bypassed and the Delta table contains the standard row-count statistics recorded during writes. How can Databricks efficiently calculate the result?",
+ "options": [
+  "A. Scan every row in all active Parquet data files.",
+  "B. Return the previous dashboard result until `REFRESH TABLE` is executed.",
+  "C. Sum the record-count statistics for active files stored in the Delta transaction log.",
+  "D. Open and read the footer of every Parquet data file.",
+  "E. Retrieve an authoritative row count from the metastore"
+ ],
+ "stem_ja": "AI/BIダッシュボードが、Deltaテーブルに対して次のクエリを実行します。\n\n```\nSELECT COUNT(*) FROM catalog.schema.events;\n```\n\nクエリ結果キャッシュは使わず、Deltaテーブルには書き込み時に記録された標準の行数統計が含まれるものとします。Databricksは、どのように効率よく結果を計算できますか。",
+ "options_ja": [
+  "有効なすべてのParquetデータファイルの全行を走査する。",
+  "REFRESH TABLEを実行するまで、以前のダッシュボード結果を返す。",
+  "Deltaトランザクションログに保存された有効ファイルのレコード数統計を合計する。",
+  "すべてのParquetデータファイルを開き、フッターを読み取る。",
+  "メタストアから、正確な行数の確定値を取得する。"
+ ],
+ "explanation_ja": "条件のないCOUNT(*)では、現在のスナップショットで有効なファイルの行数統計を合計できます。必要な統計がDeltaログにあるなら、全データ行や各ファイルのフッターを読み直す必要はありません。ファイル単位のメタデータを使う最適化です。",
+ "distractors_ja": [
+  "統計が利用できるという条件では、全行走査は不要な負担です。",
+  "結果キャッシュは使わない前提であり、更新待ちの仕組みでもありません。",
+  "ログの有効ファイルと行数統計から、メタデータだけで計算できます。",
+  "各Parquetを開かなくても、Deltaログに必要な統計があります。",
+  "カタログのメタストアが、すべてのテーブルの確定行数を管理するわけではありません。"
+ ],
+ "source_url": "https://github.com/delta-io/delta/blob/master/PROTOCOL.md",
+ "references": [
+  "https://github.com/delta-io/delta/blob/master/PROTOCOL.md",
+  "https://docs.databricks.com/aws/en/delta/",
+  "https://docs.databricks.com/aws/en/sql/user/queries/query-caching",
+  "https://docs.databricks.com/aws/en/dashboards/caching"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

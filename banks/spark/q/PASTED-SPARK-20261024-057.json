@@ -1,0 +1,68 @@
+{
+ "stem": "A data engineer is working with Spark SQL and has a large JSON file stored at /data/input.json. The newline-delimited JSON file contains records with different fields but compatible field types, and the engineer wants to create an external table in Spark SQL that can query this file directly without first loading it into a DataFrame.\n\nThe engineer must:\n\n- \nCreate an external table named users that reads data from /data/input.json.\n\n- \nAllow Spark to infer the schema automatically.\n\n- \nHandle records with different schemas by merging them.\n\nAssume the built-in Spark 3.5.6 session catalog and that users does not yet exist. Which two statements accomplish this task through normal JSON schema inference without adding unnecessary schema-merging options? (Choose two.)",
+ "options": [
+  "A.\n\n```\nCREATE TABLE users USING json\nOPTIONS (path '/data/input.json')\n```",
+  "B.\n\n```\nCREATE TABLE users USING json\nLOCATION '/data/input.json'\n```",
+  "C.\n\n```\nCREATE EXTERNAL TABLE users USING json\nOPTIONS (path '/data/input.json', mergeSchema 'true')\n```",
+  "D.\n\n```\nCREATE EXTERNAL TABLE users USING json\nOPTIONS (path '/data/input.json', schemaMerge 'true')\n```"
+ ],
+ "explanation_ja": "AとB。既存の外部pathを指すJSONデータソース表は、OPTIONS(path ...)またはLOCATIONで定義できる。JSON readerは互換なfieldを推論するため、Parquet用mergeSchemaや未定義schemaMergeは不要。この設問は不要なschema-merging optionを加えない条件を明示している。BはLOCATION構文へ訂正。",
+ "distractors_ja": [
+  "正解。JSON providerと既存pathを指定し、schemaを推論する。",
+  "正解。LOCATIONで既存JSON pathを参照する外部表を定義する。",
+  "mergeSchemaはJSONでのschema推論のために必要なoptionではなく、設問の不要なoptionを加えない条件に合わない。",
+  "schemaMergeはJSONのschema推論用optionとして定義されておらず、設問の条件に合わない。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/sql-data-sources-json.html",
+ "source_explanation": "Correct Answer: C.\n\n```\nCREATE EXTERNAL TABLE users USING json\nOPTIONS (path '/data/input.json', mergeSchema 'true')\n```\n\nExplanation:\n\nThe requirements are:\n\n- \nCreate an external table\n\n- \nRead directly from a JSON file\n\n- \nInfer schema automatically\n\n- \nHandle records with varying schemas by merging them\n\nSpark SQL supports creating tables directly over file-based data sources using the Data Source Table syntax.\n\nIn this syntax:\n\n- \n`USING json` tells Spark to use the JSON data source\n\n- \n`OPTIONS (path '...')` specifies the file location\n\n- \n`mergeSchema 'true'` enables schema merging, allowing Spark to reconcile differences between records with varying structures\n\nSpark automatically infers the schema when it reads JSON files unless a schema is explicitly provided.\n\nDocumentation:\n[https://spark.apache.org/docs/latest/sql-data-sources-json.html](https://spark.apache.org/docs/latest/sql-data-sources-json.html)\n\nWhy the other options are not suitable:\n\nA.\n\n```\nCREATE TABLE users USING json\nOPTIONS (path '/data/input.json')\n```\n\nThis would create a table over the JSON file, but it does not enable schema merging, which is required when records contain varying schemas.\n\nB.\n\n```\nCREATE EXTERNAL TABLE users USING json\nOPTIONS (path '/data/input.json')\n```\n\nThis also reads the JSON file, but it does not handle schema evolution or varying schemas, which was explicitly required.\n\nD.\n\n```\nCREATE EXTERNAL TABLE users USING json\nOPTIONS (path '/data/input.json', schemaMerge 'true')\n```\n\n`scehmaMerge` is not a valid Spark option. The correct option name is `mergeSchema`.\n\nNeed-to-know foundational concept\n\nSpark supports schema inference for semi-structured data formats such as:\n\n- \nJSON\n\n- \nParquet\n\n- \nORC\n\nWhen working with evolving schemas, Spark can merge multiple schemas automatically. This is particularly useful when ingesting logs or event data where records may contain optional or newly introduced fields.\n\nSchema merging allows Spark to produce a unified schema across all records, preventing query failures due to structural differences.",
+ "source_option_explanations": [
+  "A.\n\n```\nCREATE TABLE users USING json\nOPTIONS (path '/data/input.json')\n```\n\nThis would create a table over the JSON file, but it does not enable schema merging, which is required when records contain varying schemas.",
+  "B.\n\n```\nCREATE EXTERNAL TABLE users USING json\nOPTIONS (path '/data/input.json')\n```\n\nThis also reads the JSON file, but it does not handle schema evolution or varying schemas, which was explicitly required.",
+  "Correct Answer: C.\n\n```\nCREATE EXTERNAL TABLE users USING json\nOPTIONS (path '/data/input.json', mergeSchema 'true')\n```\n\nExplanation:\n\nThe requirements are:\n\n- \nCreate an external table\n\n- \nRead directly from a JSON file\n\n- \nInfer schema automatically\n\n- \nHandle records with varying schemas by merging them\n\nSpark SQL supports creating tables directly over file-based data sources using the Data Source Table syntax.\n\nIn this syntax:\n\n- \n`USING json` tells Spark to use the JSON data source\n\n- \n`OPTIONS (path '...')` specifies the file location\n\n- \n`mergeSchema 'true'` enables schema merging, allowing Spark to reconcile differences between records with varying structures",
+  "D.\n\n```\nCREATE EXTERNAL TABLE users USING json\nOPTIONS (path '/data/input.json', schemaMerge 'true')\n```\n\n`scehmaMerge` is not a valid Spark option. The correct option name is `mergeSchema`."
+ ],
+ "references": [
+  "https://spark.apache.org/docs/latest/sql-data-sources-json.html",
+  "https://spark.apache.org/docs/3.5.6/sql-data-sources-json.html",
+  "https://spark.apache.org/docs/3.5.6/sql-ref-syntax-ddl-create-table-datasource.html",
+  "https://spark.apache.org/docs/3.5.6/sql-data-sources-load-save-functions.html"
+ ],
+ "images": [],
+ "revision": {
+  "id": "20261025-preserve147-r1",
+  "reason": "JSONにはmergeSchema不要。通常のデータソースDDLのpath/LOCATIONによる外部表作成を複数選択で問う形に修正し、保留を解除。不要なオプションを使わない条件を明記。",
+  "sources": [
+   "https://spark.apache.org/docs/3.5.6/sql-data-sources-json.html",
+   "https://spark.apache.org/docs/3.5.6/sql-ref-syntax-ddl-create-table-datasource.html",
+   "https://spark.apache.org/docs/3.5.6/sql-data-sources-load-save-functions.html"
+  ],
+  "original_stem": "A data engineer is working with Spark SQL and has a large JSON file stored at /data/input.json. The file contains records with varying schemas, and the engineer wants to create an external table in Spark SQL that can query this file directly without first loading it into a DataFrame.\n\nThe engineer must:\n\n- \nCreate an external table named users that reads data from /data/input.json.\n\n- \nAllow Spark to infer the schema automatically.\n\n- \nHandle records with different schemas by merging them.\n\nWhich code snippet should be used to accomplish this task?",
+  "original_options": [
+   "A.\n\n```\nCREATE TABLE users USING json\nOPTIONS (path '/data/input.json')\n```",
+   "B.\n\n```\nCREATE EXTERNAL TABLE users USING json\nOPTIONS (path '/data/input.json')\n```",
+   "C.\n\n```\nCREATE EXTERNAL TABLE users USING json\nOPTIONS (path '/data/input.json', mergeSchema 'true')\n```",
+   "D.\n\n```\nCREATE EXTERNAL TABLE users USING json\nOPTIONS (path '/data/input.json', schemaMerge 'true')\n```"
+  ],
+  "original_correct": [
+   "C"
+  ],
+  "previous_revision": null
+ },
+ "validation": "原文保存・採点保留",
+ "feedback_ja": {
+  "stem": "データエンジニアはSpark SQLを使用しており、/data/input.jsonに保存された大きなJSONファイルを扱っています。この改行区切りのJSONファイルには、フィールドの構成が異なるものの、フィールドの型には互換性があるレコードが含まれています。まずDataFrameに読み込むことなく、このファイルを直接クエリできる外部テーブルをSpark SQLで作成したいと考えています。\n\n次の要件を満たす必要があります。\n\n- /data/input.jsonからデータを読み取る、usersという名前の外部テーブルを作成する。\n- Sparkにスキーマを自動推論させる。\n- スキーマが異なるレコードを統合して扱う。\n\nSpark 3.5.6の組み込みセッションカタログを使用し、usersはまだ存在しないものとします。不要なスキーマ統合用オプションを追加せず、通常のJSONスキーマ推論によってこのタスクを実現する文はどれですか？（2つ選択）",
+  "options": [
+   "```\nCREATE TABLE users USING json\nOPTIONS (path '/data/input.json')\n```",
+   "```\nCREATE TABLE users USING json\nLOCATION '/data/input.json'\n```",
+   "```\nCREATE EXTERNAL TABLE users USING json\nOPTIONS (path '/data/input.json', mergeSchema 'true')\n```",
+   "```\nCREATE EXTERNAL TABLE users USING json\nOPTIONS (path '/data/input.json', schemaMerge 'true')\n```"
+  ],
+  "explanation": "JSONは入力を調べてfieldを含むschemaを推論できます。外部の既存パスはOPTIONS(path ...)でもLOCATIONでも指定でき、JSONのためにmergeSchemaを付ける必要はありません。",
+  "reasons": [
+   "外部パスを参照し、JSONのschema推論を使える指定です。",
+   "同じ外部パスをLOCATIONで指定する方法です。",
+   "mergeSchemaを追加しないという設問の条件に合いません。",
+   "schemaMergeはJSON推論用の標準optionではなく、条件に合いません。"
+  ]
+ }
+}

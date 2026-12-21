@@ -1,0 +1,49 @@
+{
+ "stem": "A Databricks SQL alert runs every minute against a query that returns five-minute temperature statistics grouped by sensor_id, including MEAN(temperature) for each sensor. Each execution completes in under 10 seconds. The alert checks the maximum of those sensor-level mean values and triggers when that value is greater than 120; while triggered, notifications repeat once per minute. Assume successful evaluations and notification delivery.\n\nIf notifications are sent for three consecutive minutes and then stop, what must have occurred during those three evaluations?",
+ "options": [
+  "A. The combined average temperature across every sensor exceeded 120 during all three executions.",
+  "B. At least one sensor had an average temperature greater than 120 during each of the three executions.",
+  "C. The query failed during all three executions and subsequently recovered.",
+  "D. At least one sensor had a maximum temperature greater than 120 during each of the three executions, although every sensor had an average temperature of 120 or less."
+ ],
+ "stem_ja": "Databricks SQLアラートが、sensor_idでグループ化し、センサーごとのMEAN(temperature)を含む5分間の温度統計を返すクエリを毎分実行します。各回は10秒未満で終わります。アラートはセンサー別平均値の最大値を調べ、それが120を超えると発火し、発火中は毎分1回通知します。評価と通知配信は正常とします。\n\n3分連続で通知され、その後止まった場合、その3回の評価では必ず何が起きていましたか。",
+ "options_ja": [
+  "全センサーを合わせた平均温度が、3回すべてで120を超えた。",
+  "3回それぞれで、少なくとも1センサーの平均温度が120を超えた。",
+  "3回ともクエリが失敗し、その後復旧した。",
+  "3回それぞれで少なくとも1センサーの最大温度が120を超えたが、すべてのセンサーの平均温度は120以下だった。"
+ ],
+ "explanation_ja": "センサー別平均の最大値が120を超えたなら、その回には少なくとも1センサーの平均が120を超えています。3回の通知は各回でこの条件を満たしたことを示します。同じセンサーが3回続けて超えたとは限りません。全センサーをまとめた平均や、最大温度だけの超過とは別の条件です。",
+ "distractors_ja": [
+  "センサー別の平均が超えても、全センサーを合わせた平均が超えるとは限りません。",
+  "センサー別の平均値を条件にするという、意図された通知理由に対応します。",
+  "正常な閾値通知はクエリ失敗を意味しません。",
+  "最大温度だけが高く、すべての平均が120以下なら、指定した平均値の最大という条件は満たしません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/sql/user/alerts/create",
+ "references": [
+  "https://docs.databricks.com/aws/en/sql/user/alerts/create",
+  "https://docs.databricks.com/aws/en/sql/user/alerts/legacy",
+  "https://docs.databricks.com/aws/en/sql/user/alerts"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。",
+ "revision": {
+  "id": "DEPRO-JA-20261111",
+  "reason": "平均が120超なら最大温度も120超であるため元のBとDが同時に真になる問題を修正。Dを最大のみ超過・全平均120以下へ変更し、アラートは結果列のMAXでセンサー別平均を評価することと正常通知を明記。",
+  "original_correct": [
+   "B"
+  ],
+  "original_stem": "A Databricks SQL alert runs every minute against a query that returns five-minute temperature statistics grouped by `sensor_id`. Each execution completes in under 10 seconds, and notifications can be repeated at most once per minute.\n\nThe alert condition is `MEAN(temperature) > 120`. If notifications are sent for three consecutive minutes and then stop, what must have occurred?",
+  "original_options": [
+   "A. The combined average temperature across every sensor exceeded 120 during all three executions.",
+   "B. At least one sensor had an average temperature greater than 120 during each of the three executions.",
+   "C. The query failed during all three executions and subsequently recovered.",
+   "D. At least one sensor had a maximum temperature greater than 120 during each of the three executions."
+  ],
+  "sources": [
+   "https://docs.databricks.com/aws/en/sql/user/alerts/create",
+   "https://docs.databricks.com/aws/en/sql/user/alerts/legacy"
+  ]
+ }
+}

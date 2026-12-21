@@ -1,0 +1,30 @@
+{
+ "stem": "A retail pricing coordinator agent sent a sub-agent to study competitor prices.\n\nThe sub-agent used 60,000 tokens and returned a 1,500-token summary with its findings and source tables, but its full transcript was also appended to the coordinator's context.\n\nWhich content is safe to remove?",
+ "options": [
+  "The returned summary, since the full transcript next to it holds the same findings in more detail.",
+  "The source table names in the summary, since the coordinator does not query those tables itself.",
+  "The sub-agent's raw searches and tool outputs, keeping the summary and sources it returned at the end.",
+  "The coordinator's original brief for the sub-agent, since that sub-task has now been completed."
+ ],
+ "source_explanation": "Sub-agents exist so their heavy exploration stays in their own context and only a condensed summary comes back.\n\nIf the raw transcript leaks into the coordinator's context, it is the obvious thing to remove, while the summary, its sources and the original brief stay.\n\nIn practice, return only the summary from a sub-agent instead of cleaning up its transcript afterwards.\n\nResources:\n• [Anthropic Engineering — Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
+ ],
+ "stem_ja": "ある小売の価格設定コーディネーターは、競合価格を調べるサブエージェントを派遣した。\n\nサブエージェントは60,000トークンを使い、調査結果と参照元テーブルを含む1,500トークンの要約を返したが、完全な会話記録もコーディネーターのコンテキストに追加された。\n\n安全に取り除ける内容はどれか？",
+ "options_ja": [
+  "返された要約。同時にある完全な会話記録に、同じ調査結果がより詳しく含まれるためである。",
+  "要約内の参照元テーブル名。コーディネーター自身はそれらの表をクエリしないためである。",
+  "サブエージェントの検索の生データとツール出力。最後に返した要約と参照元は保持する。",
+  "コーディネーターが最初にサブエージェントへ与えた調査指示。そのサブタスクは完了したためである。"
+ ],
+ "explanation_ja": "サブエージェントで調査を分離しても、生の会話履歴を親へ丸ごと戻すと分離の効果が失われる。親の統合判断には、凝縮した結論と出典を保持し、重複する検索・ツール結果を外す。元の依頼は成果の適合性を判断する基準なので、完了したからといって不要とは限らない。",
+ "distractors_ja": [
+  "要約を消して巨大な生履歴を残すと、主エージェントの注意負荷が高いままになる。",
+  "出典は確認や根拠の追跡に使うため、実際に再クエリしなくても有用である。",
+  "正解。結論と出典を残し、親に不要な調査の詳細を除く。",
+  "元の依頼は結果を評価し統合するための条件として必要になり得る。"
+ ],
+ "validation": "提供されたMock Exam 4 問22。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

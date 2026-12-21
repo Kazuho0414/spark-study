@@ -1,0 +1,30 @@
+{
+ "stem": "An energy utility's billing-dispute agent uses a clearing policy that deletes every tool result older than 15 steps, leaving no trace of the call.\n\nSince the change, traces show the agent calling `get_meter_reads` for account 7731 again and again, each time failing with the permission error it first hit at step 4, until the turn limit ends the run.\n\nWhich change fixes this while keeping tool-result clearing as the main way to save context?",
+ "options": [
+  "Turn clearing off and rely on compaction alone, so the history is summarized only once the window is nearly full",
+  "Raise the clearing threshold from 15 to 40 steps, so the tool results stay in context longer before they are removed",
+  "Add a system prompt rule telling the agent to stop calling a tool after two attempts within the same session",
+  "Replace each cleared result with a short stub of the call and its outcome, such as the error, and drop the payload"
+ ],
+ "source_explanation": "Clearing should remove the bulk of old tool results, not the agent's memory that a call happened and how it ended.\n\nWhen a result vanishes without a trace, the agent cannot tell it already tried the call and hit an error, so it repeats it. A short placeholder that records the call and its outcome costs a few tokens and stops the loop.\n\nIn practice: clear payloads but keep a one-line record of each call, and keep error outcomes until the agent has acted on them.\n\nResources:\n• [Anthropic Engineering — Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
+ ],
+ "stem_ja": "ある電力会社の料金異議申し立てエージェントは、15ステップより古いツール結果をすべて削除し、その呼び出しの痕跡も残さないクリアリング方針を使っている。\n\n変更後のトレースでは、ステップ4で最初に遭遇した権限エラーで毎回失敗するにもかかわらず、アカウント7731に対して `get_meter_reads` を何度も呼び出し、ターン数上限で実行が終了している。\n\nコンテキスト節約の主な方法としてツール結果のクリアリングを維持しつつ、この問題を直す変更はどれか？",
+ "options_ja": [
+  "クリアリングを無効にしてコンパクションだけに頼り、ウィンドウがほぼ満杯になった時点でのみ履歴を要約する。",
+  "削除するまで結果をより長く保持するため、クリアリングのしきい値を15ステップから40ステップに上げる。",
+  "同じセッションで二度試した後はツールの呼び出しを止める、というシステムプロンプト規則を加える。",
+  "削除対象の各結果を、エラーなどの呼び出しと成否を記した短い記録に置き換え、結果の本体は削除する。"
+ ],
+ "explanation_ja": "大きなツール結果は消してよいが、「何を試し、どう終わったか」まで消すと同じ失敗を繰り返す。短いスタブに呼び出し対象と権限エラーを残せば、結果本体を除いて節約しながら再試行の判断材料を保持できる。単に削除を遅らせるだけでは、削除後に同じ忘却が起こる。",
+ "distractors_ja": [
+  "クリアリングを主な節約方法として残す要件に合わない。",
+  "忘却のタイミングを遅らせるだけで、原因は残る。",
+  "試行回数の履歴まで消せば規則を適用しにくく、正常な再試行も一律に制限する。",
+  "正解。大きなペイロードを削除しても、失敗の最小履歴は保持する。"
+ ],
+ "validation": "提供されたMock Exam 4 問7。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

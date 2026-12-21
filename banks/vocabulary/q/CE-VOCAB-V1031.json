@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nratio",
+ "stem_ja": "「ratio」の意味として最も適切なものを選んでください。",
+ "options": [
+  "比率・割合",
+  "純額の・差し引き後の",
+  "総額の・控除前の",
+  "職員の配置比率"
+ ],
+ "options_ja": [
+  "比率・割合",
+  "純額の・差し引き後の",
+  "総額の・控除前の",
+  "職員の配置比率"
+ ],
+ "explanation_ja": "ratio ＝ 比率・割合。\n数量・集計対象・費用や評価単位を確認する。\nnetは控除後、grossは控除前。割合・差額・合計も区別する。",
+ "distractors_ja": [
+  "正解。ratio は「比率・割合」です。",
+  "これは net の意味です。ratio は「比率・割合」です。",
+  "これは gross の意味です。ratio は「比率・割合」です。",
+  "これは staffing-ratio の意味です。ratio は「比率・割合」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

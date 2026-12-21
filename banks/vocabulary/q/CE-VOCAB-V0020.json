@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nretrieve",
+ "stem_ja": "「retrieve」の意味として最も適切なものを選んでください。",
+ "options": [
+  "既に得た情報を失わないよう保持する",
+  "文章を短く要約して情報量を減らす",
+  "取得する・検索して取り出す",
+  "処理の最後に保存済み情報を削除する"
+ ],
+ "options_ja": [
+  "既に得た情報を失わないよう保持する",
+  "文章を短く要約して情報量を減らす",
+  "取得する・検索して取り出す",
+  "処理の最後に保存済み情報を削除する"
+ ],
+ "explanation_ja": "retrieve ＝ 取得する・検索して取り出す。\nretrieve＝取り出す、retain＝保持する。取得と保持を混同しない。",
+ "distractors_ja": [
+  "こちらはretain（保持する）です。retrieveは必要な情報を取り出します。",
+  "こちらはsummarize（要約する）です。取得する動作と短縮する動作を分けます。",
+  "正解。retrieve は「取得する・検索して取り出す」です。",
+  "こちらはdelete/discard（削除・破棄する）です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

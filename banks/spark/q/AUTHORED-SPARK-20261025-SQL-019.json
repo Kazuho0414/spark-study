@@ -1,0 +1,46 @@
+{
+ "stem": "A supplier sends comma-separated files with a header and correctly quoted text fields. A single quoted comment may contain a newline, so one logical record can span two physical lines. The existing delimiter, quote character, and schema are already correct. Which CSV reader option addresses split records without treating the entire file as one text value?",
+ "options": [
+  "wholetext=true",
+  "lineSep=','",
+  "inferSchema=true",
+  "multiLine=true"
+ ],
+ "stem_ja": "A supplier sends comma-separated files with a header and correctly quoted text fields. A single quoted comment may contain a newline, so one logical record can span two physical lines. The existing delimiter, quote character, and schema are already correct. Which CSV reader option addresses split records without treating the entire file as one text value?",
+ "options_ja": [
+  "wholetext=true",
+  "lineSep=','",
+  "inferSchema=true",
+  "multiLine=true"
+ ],
+ "explanation_ja": "CSVのmultiLine=trueは引用符で囲まれたfield内の改行を含むrecordを解析する。text sourceのwholetextとは違い、CSVの列構造を維持する。",
+ "distractors_ja": [
+  "wholetextはtext sourceでfile全体を1値に読む用途であり、CSV record解析の指定ではない。",
+  "commaは列区切りであり、行区切りにするとrecordを正しく分割できない。",
+  "型推論の有効化ではrecord境界の扱いを変更しない。",
+  "正解。複数の物理行にまたがるCSV recordを扱える。"
+ ],
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/sql-data-sources-csv.html"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/sql-data-sources-csv.html",
+ "validation": "公式文書と選択肢の整合性を確認。実行未検証。",
+ "revision": null,
+ "images": [],
+ "feedback_ja": {
+  "stem": "供給元から、ヘッダーを持ち、テキストフィールドが正しく引用符で囲まれたカンマ区切りファイルが届きます。引用符で囲まれた1つのコメントに改行が含まれる場合があるため、1つの論理レコードが物理的に2行にまたがることがあります。区切り文字、引用符文字、スキーマはすでに正しく設定されています。ファイル全体を1つのテキスト値として扱うことなく、分割されたレコードに対応するCSV読み込みオプションはどれですか？",
+  "options": [
+   "wholetext=true",
+   "lineSep=','",
+   "inferSchema=true",
+   "multiLine=true"
+  ],
+  "explanation": "CSVのmultiLine=trueは、引用符内の改行を含めて1レコードとして解析します。テキスト全体を1つの値にするwholetextとは違い、CSVの列構造を保ちます。",
+  "reasons": [
+   "wholetextはtext sourceでfile全体を1値に読む用途であり、CSV レコード解析の指定ではない。",
+   "commaは列区切りであり、行区切りにするとレコードを正しく分割できない。",
+   "型推論の有効化ではレコード境界の扱いを変更しない。",
+   "複数の物理行にまたがるCSV レコードを扱える。"
+  ]
+ }
+}

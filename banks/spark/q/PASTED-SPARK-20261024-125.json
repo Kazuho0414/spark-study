@@ -1,0 +1,55 @@
+{
+ "stem": "Which of the following operations can be used to return all rows from a Spark DataFrame?",
+ "options": [
+  "A.\nDataFrame.count()",
+  "B.\nDataFrame.head()",
+  "C.\nDataFrame.collect()",
+  "D.\nDataFrame.show()",
+  "E.\nDataFrame.take()"
+ ],
+ "explanation_ja": "collectは全行をdriverへ返す。大きいデータではメモリ容量に注意する。",
+ "distractors_ja": [
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.collect.html",
+ "source_explanation": "Correct Answer: C\n\n`DataFrame.collect()`\n\nWhy this option is correct\n\n`collect()` returns all rows from a Spark DataFrame to the driver program as a list of Row objects.\n\nExample:\n\n```\nrows = df.collect()\n```\n\nThis triggers a Spark action that executes the entire query plan and retrieves every row in the DataFrame from all partitions across the cluster.\n\nBecause it returns the entire dataset, it should only be used when the dataset is small enough to fit in the driver’s memory.\n\nDocumentation reference:\n[https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.collect.html](https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.collect.html)\n\nFoundational concept\n\nSpark operations fall into two categories:\n\nTransformations\n\n- \nReturn new DataFrames\n\n- \nLazy evaluation (not executed immediately)\n\nActions\n\n- \nTrigger execution\n\n- \nReturn results to the driver or external storage\n\n`collect()` is an action that gathers the entire distributed dataset from executors to the driver.\n\nThis is a common exam concept because retrieving large datasets with `collect()` can cause driver memory overflow.\n\nWhy the other options are not suitable\n\nA. `DataFrame.count()`\n\n`count()` returns only the number of rows, not the rows themselves. It performs a distributed aggregation and returns a single integer.\n\nDocumentation:\n[https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.count.html](https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.count.html)\n\nB. `DataFrame.head()`\n\n`head()` returns only the first row (or first n rows if specified), not all rows.\n\nExample:\n\n```\ndf.head(5)\n```\n\nDocumentation:\n[https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.head.html](https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.head.html)\n\nD. `DataFrame.show()`\n\n`show()` prints rows to the console for inspection but does not return the rows programmatically. It is mainly used for debugging and visualization.\n\nDocumentation:\n[https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.show.html](https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.show.html)\n\nE. `DataFrame.take()`\n\n`take(n)` returns only the first `n` rows, not the entire dataset.\n\nExample:\n\n```\ndf.take(10)\n```\n\nDocumentation:\n[https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.take.html](https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.take.html)\n\nKey takeaway for the exam\n\nTo retrieve all rows from a Spark DataFrame to the driver, use:\n\n```\ndf.collect()\n```\n\nHowever, in production environments this is often avoided for large datasets because it moves all distributed data into the driver’s memory, which can lead to performance or memory issues.",
+ "source_option_explanations": [
+  "A. `DataFrame.count()`\n\n`count()` returns only the number of rows, not the rows themselves. It performs a distributed aggregation and returns a single integer.",
+  "B. `DataFrame.head()`\n\n`head()` returns only the first row (or first n rows if specified), not all rows.\n\nExample:\n\n```\ndf.head(5)\n```",
+  "Correct Answer: C\n\n`DataFrame.collect()`\n\nWhy this option is correct\n\n`collect()` returns all rows from a Spark DataFrame to the driver program as a list of Row objects.\n\nExample:\n\n```\nrows = df.collect()\n```\n\nThis triggers a Spark action that executes the entire query plan and retrieves every row in the DataFrame from all partitions across the cluster.\n\nBecause it returns the entire dataset, it should only be used when the dataset is small enough to fit in the driver’s memory.",
+  null,
+  "E. `DataFrame.take()`\n\n`take(n)` returns only the first `n` rows, not the entire dataset.\n\nExample:\n\n```\ndf.take(10)\n```"
+ ],
+ "references": [
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.collect.html",
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.count.html",
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.head.html",
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.show.html",
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.take.html"
+ ],
+ "images": [],
+ "revision": null,
+ "validation": "設問・全選択肢を静的確認。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "Spark DataFrameのすべての行を返すために使用できる操作はどれですか？",
+  "options": [
+   "DataFrame.count()",
+   "DataFrame.head()",
+   "DataFrame.collect()",
+   "DataFrame.show()",
+   "DataFrame.take()"
+  ],
+  "explanation": "全行をRowのリストとして返すのはcollect()です。大きい結果を集めるとドライバーのメモリ不足につながるため、必要な行数ならtakeなどを使い分けます。",
+  "reasons": [
+   "返すのは行数です。",
+   "既定では先頭の1行など、指定した範囲を返します。",
+   "全行をドライバーへ取得します。",
+   "行を表示する操作で、全行のリストを返しません。",
+   "取得する件数の指定が必要で、全行取得のAPIではありません。"
+  ]
+ }
+}

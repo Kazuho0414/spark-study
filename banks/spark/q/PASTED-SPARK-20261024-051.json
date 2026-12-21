@@ -1,0 +1,46 @@
+{
+ "stem": "A data engineer observes that a Spark application is running slowly due to too many partitions in a DataFrame, resulting in a large number of small tasks.\n\nHow can the engineer reduce the number of partitions to improve performance without triggering a full shuffle?",
+ "options": [
+  "A.\nApply the `distinct()` transformation to merge similar partitions.",
+  "B.\nUse the `coalesce()` transformation with a smaller number of partitions.",
+  "C.\nUse the `sortBy()` transformation to reorganize the data.",
+  "D.\nUse the `repartition()` transformation with a smaller number of partitions."
+ ],
+ "explanation_ja": "小さいtaskが多すぎる場合はcoalesceでpartitionを減らす選択肢。極端な集約には注意する。",
+ "distractors_ja": [
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.coalesce.html",
+ "source_explanation": "Correct Answer: B. Use the coalesce() transformation with a smaller number of partitions.\n\nExplanation:\n\nThe problem described is:\n\n- \nThe DataFrame has too many partitions\n\n- \nThis creates many small tasks\n\n- \nThe goal is to reduce the number of partitions\n\n- \nAvoid a full shuffle\n\nThe correct solution in Spark is `coalesce()`.\n\n`coalesce()` reduces the number of partitions by merging existing partitions without performing a full shuffle. Because it minimizes data movement across the cluster, it is the most efficient method when decreasing partition counts.\n\nExample:\n\n```\ndf_reduced = df.coalesce(100)\n```\n\nExecution behavior:\n\n- \nExisting partitions are merged into fewer partitions.\n\n- \nData largely remains on the same nodes.\n\n- \nNo expensive shuffle stage is introduced.\n\nThis helps reduce scheduling overhead and improves performance when the DataFrame contains many small partitions.\n\nOfficial documentation:\n[https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.coalesce.html](https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.coalesce.html)\n\nWhy the other options are not the best choice:\n\nA. Apply the `distinct()` transformation to merge similar partitions.\n`distinct()` removes duplicate rows but does not change partition counts intentionally and may introduce shuffle operations.\n\nC. Use the `sortBy()` transformation to reorganize the data.\nSorting requires data shuffling and ordering across partitions, which is expensive and unrelated to reducing partition count.\n\nD. Use the `repartition()` transformation with a smaller number of partitions.\n`repartition()` always performs a full shuffle of the data, redistributing records across partitions. While it changes partition counts, it does not meet the requirement of avoiding a shuffle.\n\nNeed-to-know foundational concept:\n\nSpark provides two main methods for adjusting partition counts:\n\n- \ncoalesce()\n\n- \nUsed to reduce partitions\n\n- \nAvoids full shuffle\n\n- \nFaster when decreasing partitions\n\n- \nrepartition()\n\n- \nPerforms full shuffle\n\n- \nUsed when increasing partitions or redistributing data evenly\n\nFor reducing partitions efficiently, coalesce() is the recommended approach.",
+ "source_option_explanations": [
+  "A. Apply the `distinct()` transformation to merge similar partitions.\n`distinct()` removes duplicate rows but does not change partition counts intentionally and may introduce shuffle operations.",
+  "Correct Answer: B. Use the coalesce() transformation with a smaller number of partitions.\n\nExplanation:\n\nThe problem described is:\n\n- \nThe DataFrame has too many partitions\n\n- \nThis creates many small tasks\n\n- \nThe goal is to reduce the number of partitions\n\n- \nAvoid a full shuffle\n\nThe correct solution in Spark is `coalesce()`.\n\n`coalesce()` reduces the number of partitions by merging existing partitions without performing a full shuffle. Because it minimizes data movement across the cluster, it is the most efficient method when decreasing partition counts.",
+  "C. Use the `sortBy()` transformation to reorganize the data.\nSorting requires data shuffling and ordering across partitions, which is expensive and unrelated to reducing partition count.",
+  "D. Use the `repartition()` transformation with a smaller number of partitions.\n`repartition()` always performs a full shuffle of the data, redistributing records across partitions. While it changes partition counts, it does not meet the requirement of avoiding a shuffle."
+ ],
+ "references": [
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.coalesce.html"
+ ],
+ "images": [],
+ "revision": null,
+ "validation": "設問・全選択肢を静的確認。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "データエンジニアは、DataFrameのパーティションが多すぎるため小さなタスクが大量に発生し、Sparkアプリケーションの実行が遅くなっていることに気付きました。\n\n完全なシャッフルを発生させずにパーティション数を減らし、性能を改善するにはどうすればよいですか？",
+  "options": [
+   "`distinct()`変換を適用し、似たパーティションを結合する。",
+   "`coalesce()`変換を使用し、現在より少ないパーティション数を指定する。",
+   "`sortBy()`変換を使用してデータを再編成する。",
+   "`repartition()`変換を使用し、現在より少ないパーティション数を指定する。"
+  ],
+  "explanation": "目的は行の重複除去ではなく、実行単位を減らすことです。coalesceは既存パーティションをまとめ、shuffleの費用を抑えて数を減らせます。",
+  "reasons": [
+   "distinctは行の重複を除く処理で、目的と異なります。",
+   "パーティションを減らす操作と、shuffle回避の両方に合います。",
+   "並べ替えはこのパーティション数削減の指定ではありません。",
+   "数は減りますが、全体shuffleを行います。"
+  ]
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "stem": "Which statement about visualizations in Databricks is accurate?",
+ "options": [
+  "Every visualization on an AI/BI dashboard must use the same dataset.",
+  "Line charts are generally the best choice for comparing categories.",
+  "Different visualizations can communicate different insights from data.",
+  "Bar charts and histograms have no meaningful difference."
+ ],
+ "source_explanation": "Correct Answer\n\nC. Different visualizations can communicate different insights from data.\n\nExam Reasoning Explanation\n\nChoose a visualization according to the question the viewer needs to answer. Databricks provides different chart types for different purposes, such as comparing categories, showing change over time, and examining how values are distributed.\n\nKey Exam Clues\n\n- “Visualizations” — technical signal: The item tests what chart types communicate.\n\n- “Accurate” — selection instruction: Only one statement needs to hold across the stated dashboard use cases.\n\nWhy This Is Correct\n\nA bar chart can compare sales across stores, a line chart can show how sales change over time, and a histogram can show the distribution of sale amounts. Each presents a different view of the data.\n\nWhy the Other Options Are Not the Best Fit\n\n- Option A — Incorrect: An AI/BI dashboard can contain multiple datasets; an author selects the dataset for each visualization.\n\n- Option B — Incorrect: Databricks describes line charts as showing changes in metrics over time. Bar charts are suitable for comparing categories.\n\n- Option D — Incorrect: A histogram groups values into bins to show their frequency. A bar chart can compare metrics across categories, so the two are not interchangeable.\n\nExam Trap\n\nA histogram looks like a collection of bars, making D tempting. Check what the bars mean: histogram bins describe a value distribution, while a category bar chart compares named groups.\n\nFoundation Concept\n\nA chart’s visual form should match the relationship being explained: categories, time trends, or a distribution. The same underlying data can support more than one useful view.\n\nReal-World Connection\n\nA sales dashboard might use bars for revenue by store and a line for monthly revenue. Those views help stakeholders answer different questions without requiring identical datasets for every chart.\n\nMemory Hook\n\nCategories: bars. Time trends: lines. Value distributions: histograms.\n\n30-Second Exam Takeaway\n\nChoose C. Visualizations are selected for the insight they communicate, and dashboard charts can use different datasets.\n\nOfficial References\n\n[Databricks — Dashboard visualizations](https://docs.databricks.com/aws/en/dashboards/manage/visualizations):\n\nSupports: Choosing a dataset and visualization type for a dashboard chart.\n\n[Databricks — AI/BI dashboard visualization types](https://docs.databricks.com/aws/en/dashboards/manage/visualizations/types):\n\nSupports: The distinct uses of bar charts, line charts, and histograms.\n\n[Databricks — Certified Data Analyst Associate exam guide](https://www.databricks.com/sites/default/files/2025-10/databricks-certified-data-analyst-associate-oct-2025.pdf):\n\nSupports: The official dashboards and visualizations domain, including choosing effective visualization types.",
+ "source_option_explanations": [
+  "Option A — Incorrect: An AI/BI dashboard can contain multiple datasets; an author selects the dataset for each visualization.",
+  "Option B — Incorrect: Databricks describes line charts as showing changes in metrics over time. Bar charts are suitable for comparing categories.",
+  "Correct Answer\n\nC. Different visualizations can communicate different insights from data.\n\nExam Reasoning Explanation\n\nChoose a visualization according to the question the viewer needs to answer. Databricks provides different chart types for different purposes, such as comparing categories, showing change over time, and examining how values are distributed.\n\nKey Exam Clues\n\n- “Visualizations” — technical signal: The item tests what chart types communicate.\n\n- “Accurate” — selection instruction: Only one statement needs to hold across the stated dashboard use cases.\n\nWhy This Is Correct\n\nA bar chart can compare sales across stores, a line chart can show how sales change over time, and a histogram can show the distribution of sale amounts. Each presents a different view of the data.",
+  "Option D — Incorrect: A histogram groups values into bins to show their frequency. A bar chart can compare metrics across categories, so the two are not interchangeable."
+ ],
+ "references": [
+  "https://docs.databricks.com/aws/en/dashboards/manage/visualizations",
+  "https://docs.databricks.com/aws/en/dashboards/manage/visualizations/types"
+ ],
+ "source_url": "https://www.udemy.com/course/databricks-certified-data-analyst-associate-practice-tests-z/",
+ "explanation_ja": "回答後の英語原文解説を参照してください。",
+ "distractors_ja": [
+  "原文解説を参照してください。",
+  "原文解説を参照してください。",
+  "原文解説を参照してください。",
+  "原文解説を参照してください。"
+ ],
+ "validation": "添付の英語原文と正答キーを保持。日本語の全文訳は未収録。原資料に由来する旧UI・用語を含みます。"
+}

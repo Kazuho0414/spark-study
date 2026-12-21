@@ -1,0 +1,26 @@
+{
+ "stem": "この語彙は何か？\ntopically-related",
+ "stem_ja": "「topically-related」の意味として最も適切なものを選んでください。",
+ "options": [
+  "話題の上では関連している",
+  "関連性に基づいて対象範囲を絞った",
+  "両極端の中間案・折衷案",
+  "部分集合・一部の対象"
+ ],
+ "options_ja": [
+  "話題の上では関連している",
+  "関連性に基づいて対象範囲を絞った",
+  "両極端の中間案・折衷案",
+  "部分集合・一部の対象"
+ ],
+ "explanation_ja": "topically-related ＝ 話題の上では関連している。",
+ "distractors_ja": [
+  "正解。topically-related は「話題の上では関連している」です。",
+  "これは relevance-scoped の意味です。topically-related は「話題の上では関連している」です。",
+  "これは middle-ground の意味です。topically-related は「話題の上では関連している」です。",
+  "これは subset の意味です。topically-related は「話題の上では関連している」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "retired": true
+}

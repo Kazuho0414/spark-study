@@ -1,0 +1,46 @@
+{
+ "stem": "What happens when a negative value is passed to the `days` parameter in the Spark SQL function `date_sub(start, days)`?",
+ "options": [
+  "A.\nThe original start date is returned without any modification.",
+  "B.\nAn error is raised indicating that the parameter value is invalid.",
+  "C.\nThe specified number of days is added to the start date.",
+  "D.\nThe specified number of days is subtracted from the start date."
+ ],
+ "explanation_ja": "date_subに負数を渡すと減算の符号が反転して日付が進む。",
+ "distractors_ja": [
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/api/sql/index.html#date_sub",
+ "source_explanation": "Correct answer: C\n\nWhy this option is correct\n\nThe Spark SQL function `date_sub(start, days)` subtracts a specified number of days from a date. However, if the value provided for `days` is negative, the subtraction of a negative number mathematically becomes addition.\n\nTherefore:\n\n```\ndate_sub(start, -n)  =  start + n days\n```\n\nExample:\n\n```\nSELECT date_sub('2024-01-10', -5);\n```\n\nResult:\n\n```\n2024-01-15\n```\n\nExplanation:\n\n- \nNormally `date_sub(date, 5)` → subtracts 5 days\n\n- \nBut `date_sub(date, -5)` → subtracting -5 means adding 5 days\n\nSpark follows standard arithmetic behavior when handling the `days` parameter.\n\nOfficial documentation:\n[https://spark.apache.org/docs/latest/api/sql/index.html#date_sub](https://spark.apache.org/docs/latest/api/sql/index.html#date_sub)\n\nThe documentation states that `date_sub(start, days)` returns the date obtained by subtracting the specified number of days from the start date.\n\nWhy the other options are not the best choice\n\nOption A\n\nReturning the original start date would imply Spark ignores the parameter value. Spark does not ignore the argument; it evaluates it mathematically.\n\nOption B\n\nSpark does not restrict the `days` parameter to positive numbers. Negative values are valid and are interpreted mathematically, so no error occurs.\n\nOption D\n\nThis describes the behavior when `days` is positive. The question specifically asks what happens when a negative value is provided.\n\nNeed-to-know foundational concept\n\nSpark SQL date arithmetic functions follow standard numeric semantics.\n\nKey rules:\n\n- \n`date_add(date, n)` → adds n days\n\n- \n`date_sub(date, n)` → subtracts n days\n\n- \nIf n is negative, the operation reverses mathematically.\n\nExamples:\n\n```\ndate_sub('2024-01-10', 5)   → 2024-01-05\ndate_sub('2024-01-10', -5)  → 2024-01-15\ndate_add('2024-01-10', -5)  → 2024-01-05\n```\n\nUnderstanding this behavior is important when building date-based filters, time windows, and scheduling logic in Spark SQL queries.",
+ "source_option_explanations": [
+  "Option A\n\nReturning the original start date would imply Spark ignores the parameter value. Spark does not ignore the argument; it evaluates it mathematically.",
+  "Option B\n\nSpark does not restrict the `days` parameter to positive numbers. Negative values are valid and are interpreted mathematically, so no error occurs.",
+  "Correct answer: C\n\nWhy this option is correct\n\nThe Spark SQL function `date_sub(start, days)` subtracts a specified number of days from a date. However, if the value provided for `days` is negative, the subtraction of a negative number mathematically becomes addition.\n\nTherefore:\n\n```\ndate_sub(start, -n)  =  start + n days\n```\n\nExample:\n\n```\nSELECT date_sub('2024-01-10', -5);\n```\n\nResult:\n\n```\n2024-01-15\n```\n\nExplanation:\n\n- \nNormally `date_sub(date, 5)` → subtracts 5 days\n\n- \nBut `date_sub(date, -5)` → subtracting -5 means adding 5 days\n\nSpark follows standard arithmetic behavior when handling the `days` parameter.",
+  "Option D\n\nThis describes the behavior when `days` is positive. The question specifically asks what happens when a negative value is provided."
+ ],
+ "references": [
+  "https://spark.apache.org/docs/latest/api/sql/index.html#date_sub"
+ ],
+ "images": [],
+ "revision": null,
+ "validation": "設問・全選択肢を静的確認。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "Spark SQL関数`date_sub(start, days)`の`days`引数に負の値を渡すと、どうなりますか？",
+  "options": [
+   "元の開始日が変更されずに返される。",
+   "パラメーター値が無効であることを示すエラーが発生する。",
+   "指定した日数分が開始日に加算される。",
+   "指定した日数分が開始日から減算される。"
+  ],
+  "explanation": "date_subは開始日からdaysを引きます。たとえばdate_sub(日付,-3)は「マイナス3日を引く」ため、3日後の日付になります。",
+  "reasons": [
+   "負数も計算に使われるため、元のままではありません。",
+   "負の整数も指定できます。",
+   "負数の減算が加算になるので、日付が進みます。",
+   "正の日数を渡した場合の動きです。"
+  ]
+ }
+}

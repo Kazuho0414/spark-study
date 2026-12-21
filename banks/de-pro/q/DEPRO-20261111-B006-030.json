@@ -1,0 +1,31 @@
+{
+ "stem": "A data engineer needs to determine the total elapsed, or wall-clock, time required to execute a query.\n\nWhich method provides the correct measurement?",
+ "options": [
+  "A. In the Spark UI, use the duration of the longest-running job associated with the query.",
+  "B. In the Spark UI, add together the durations of every task across all stages and jobs associated with the query.",
+  "C. Open the Query Profile for the query and use the Query wall-clock duration metric.",
+  "D. Open the Query Profile for the query and use the Aggregated task time metric."
+ ],
+ "stem_ja": "データエンジニアは、クエリを実行するのにかかった実際の経過時間（wall-clock time）を確認する必要があります。\n\n正しい測定値を得る方法はどれですか。",
+ "options_ja": [
+  "Spark UIで、そのクエリに関連する最長ジョブの所要時間を見る。",
+  "Spark UIで、関連する全ステージ・ジョブの全タスクの時間を足す。",
+  "Query ProfileでQuery wall-clock durationを見る。",
+  "Query ProfileでAggregated task timeを見る。"
+ ],
+ "explanation_ja": "wall-clockは開始から終了まで時計で測る経過時間です。タスク時間の合計は並列実行分も足すため、経過時間より大きくなり得ます。最長ジョブだけでは、複数ジョブや待ち時間を含むクエリ全体を測れません。「経過時間」と「並列作業量の合計」を区別します。",
+ "distractors_ja": [
+  "最長ジョブの時間だけでは、クエリに属する他ジョブや待ち時間を含む全体を表せません。",
+  "並列タスクも全部加算するため、時計で測ったクエリの経過時間とは異なります。",
+  "クエリ全体の実時間を表す指標を直接確認する正しい方法です。",
+  "タスクの処理時間を集計した作業量であり、並列実行を考慮した経過時間ではありません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/sql/user/queries/query-profile",
+ "references": [
+  "https://docs.databricks.com/aws/en/sql/user/queries/query-profile",
+  "https://docs.databricks.com/aws/en/sql/user/queries/query-history",
+  "https://docs.databricks.com/aws/en/admin/system-tables/query-history"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

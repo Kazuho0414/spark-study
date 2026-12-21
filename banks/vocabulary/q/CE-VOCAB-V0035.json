@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nsummarize",
+ "stem_ja": "「summarize」の意味として最も適切なものを選んでください。",
+ "options": [
+  "抽出する・抽出",
+  "要約する・要約",
+  "統合する・情報をまとめて結論を作る",
+  "目的に応じて判断し、ツールなどを使って処理を実行する主体"
+ ],
+ "options_ja": [
+  "抽出する・抽出",
+  "要約する・要約",
+  "統合する・情報をまとめて結論を作る",
+  "目的に応じて判断し、ツールなどを使って処理を実行する主体"
+ ],
+ "explanation_ja": "summarize ＝ 要約する・要約。\ncompaction/compressionは短縮・整理。要約の読みやすさとタスク継続性を区別する。",
+ "distractors_ja": [
+  "これは extract の意味です。summarize は「要約する・要約」です。",
+  "正解。summarize は「要約する・要約」です。",
+  "これは synthesize の意味です。summarize は「要約する・要約」です。",
+  "これは agent の意味です。summarize は「要約する・要約」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

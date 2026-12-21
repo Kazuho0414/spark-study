@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\ntechnical",
+ "stem_ja": "「technical」の意味として最も適切なものを選んでください。",
+ "options": [
+  "技術的な",
+  "重要な・重大な",
+  "致命的ではない・主要でない",
+  "潜在的な・可能性のある"
+ ],
+ "options_ja": [
+  "技術的な",
+  "重要な・重大な",
+  "致命的ではない・主要でない",
+  "潜在的な・可能性のある"
+ ],
+ "explanation_ja": "technical ＝ 技術的な。",
+ "distractors_ja": [
+  "正解。technical は「技術的な」です。",
+  "これは critical の意味です。technical は「技術的な」です。",
+  "これは non-critical の意味です。technical は「技術的な」です。",
+  "これは potential の意味です。technical は「技術的な」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

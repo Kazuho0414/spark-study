@@ -1,0 +1,35 @@
+{
+ "stem": "A scheduled batch process appends Parquet records to a Delta Lake bronze table and adds ingestion metadata:\n\n```\nfrom pyspark.sql.functions import current_timestamp, input_file_name, col\nfrom pyspark.sql.column import Column\n \ndef ingest_daily_batch(\n    time_col: Column,\n    year: int,\n    month: int,\n    day: int\n):\n    (\n        spark.read\n            .format(\"parquet\")\n            .load(f\"/mnt/daily_batch/{year}/{month}/{day}\")\n            .select(\n                \"*\",\n                time_col.alias(\"ingest_time\"),\n                input_file_name().alias(\"source_file\")\n            )\n            .write\n            .mode(\"append\")\n            .saveAsTable(\"bronze\")\n    )\n```\n\nThe next pipeline stage must incrementally process records appended to `bronze` that have not already been handled by its streaming query. Which implementation provides the appropriate source DataFrame?\n\n```\ndef new_records():\n```",
+ "options": [
+  "A.\n\n```\nreturn spark.readStream.table(\"bronze\")\n```",
+  "B.\n\n```\nreturn spark.readStream.load(\"bronze\")\n```",
+  "C.\n\n```\nreturn (\n    spark.read\n        .table(\"bronze\")\n        .filter(col(\"ingest_time\") == current_timestamp())\n)\n```",
+  "D.\n\n```\nreturn (\n    spark.read\n        .option(\"readChangeFeed\", \"true\")\n        .table(\"bronze\")\n)\n```",
+  "E.\n\n```\nreturn (\n    spark.read\n        .table(\"bronze\")\n        .filter(\n            col(\"source_file\")\n            == f\"/mnt/daily_batch/{year}/{month}/{day}\"\n        )\n)\n```"
+ ],
+ "stem_ja": "スケジュールされたバッチ処理が、ParquetレコードをDelta Lakeのbronzeテーブルへ追記し、取り込みメタデータを加えています。\n\n```\nfrom pyspark.sql.functions import current_timestamp, input_file_name, col\nfrom pyspark.sql.column import Column\n \ndef ingest_daily_batch(\n    time_col: Column,\n    year: int,\n    month: int,\n    day: int\n):\n    (\n        spark.read\n            .format(\"parquet\")\n            .load(f\"/mnt/daily_batch/{year}/{month}/{day}\")\n            .select(\n                \"*\",\n                time_col.alias(\"ingest_time\"),\n                input_file_name().alias(\"source_file\")\n            )\n            .write\n            .mode(\"append\")\n            .saveAsTable(\"bronze\")\n    )\n```\n\n次の段階では、bronzeへ追記されたレコードのうち、そのストリーミングクエリがまだ処理していないものを増分処理する必要があります。適切なソースDataFrameを提供する実装はどれですか。\n\n```\ndef new_records():\n```",
+ "options_ja": [
+  "```\nreturn spark.readStream.table(\"bronze\")\n```",
+  "```\nreturn spark.readStream.load(\"bronze\")\n```",
+  "```\nreturn (\n    spark.read\n        .table(\"bronze\")\n        .filter(col(\"ingest_time\") == current_timestamp())\n)\n```",
+  "```\nreturn (\n    spark.read\n        .option(\"readChangeFeed\", \"true\")\n        .table(\"bronze\")\n)\n```",
+  "```\nreturn (\n    spark.read\n        .table(\"bronze\")\n        .filter(\n            col(\"source_file\")\n            == f\"/mnt/daily_batch/{year}/{month}/{day}\"\n        )\n)\n```"
+ ],
+ "explanation_ja": "readStream.table(\"bronze\")で、Deltaテーブルを増分ソースとして読みます。処理済みの位置を保持するのは、後続のwriteStreamクエリに設定する永続チェックポイントです。初回は現在のスナップショットを処理し、同じチェックポイントで再開すると新しい追記へ進みます。",
+ "distractors_ja": [
+  "登録済みのDeltaテーブルを、ストリーミングソースとして正しく指定します。",
+  "loadの引数は通常のファイルパスで、テーブル名を指定するtableとは違います。",
+  "取り込み時刻と現在時刻の完全一致では、未処理の全行を選べません。",
+  "バッチCDF読み取りだけでは、処理済み位置を自動的に継続管理しません。",
+  "ファイル名とディレクトリは一致せず、バッチ読み取りの未処理追跡にもなりません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/structured-streaming/delta-lake",
+ "references": [
+  "https://docs.databricks.com/aws/en/structured-streaming/delta-lake",
+  "https://docs.databricks.com/aws/en/structured-streaming/checkpoints",
+  "https://docs.databricks.com/aws/en/tables/features/change-data-feed",
+  "https://www.databricks.com/sites/default/files/2026-07/databricks-certified-data-engineer-professional-e"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

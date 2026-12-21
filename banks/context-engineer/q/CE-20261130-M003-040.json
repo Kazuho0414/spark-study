@@ -1,0 +1,31 @@
+{
+ "stem": "A media company trims its compaction prompt for precision, one change per round, using saved MLflow traces of long sessions.\n\nWhich check best shows that a trim went too far and removed something needed?",
+ "options": [
+  "Replay the traces from the compaction point and check that later steps still succeed.",
+  "Compare the summary's token count after the trim with the count from the round before.",
+  "Ask a reviewer to read the new summary and confirm it still reads clearly as a whole.",
+  "Score how closely the new summary's wording matches the summary from the round before."
+ ],
+ "source_explanation": "A compaction summary exists so the agent can carry on, so the test of a precision cut is whether later steps still work. Replaying saved traces from the compaction point with the new summary shows that directly, while size, readability or wording similarity do not. Anthropic advises tuning compaction prompts on complex agent traces for this reason.\n\nIn practice: keep a fixed set of hard traces and replay them after every trim.\n\nResources:\n• [Anthropic Engineering — Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)\n• [Databricks Docs — Evaluate and improve](https://docs.databricks.com/aws/en/mlflow3/genai/eval-monitor/)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+  "https://docs.databricks.com/aws/en/mlflow3/genai/eval-monitor/"
+ ],
+ "stem_ja": "メディア会社は、保存済みの長時間セッションのMLflowトレースを使い、各ラウンドで1つずつ変更しながら、コンパクション用プロンプトを精密に削減しています。\n\n削減しすぎて必要な情報を取り除いてしまったことを最もよく示す検証はどれですか。",
+ "options_ja": [
+  "コンパクションの時点からトレースを再実行し、後続のステップが引き続き成功するか確認します。",
+  "削減後の要約のトークン数を、前のラウンドのトークン数と比較します。",
+  "レビュー担当者に新しい要約を読み、全体として分かりやすく読めるか確認してもらいます。",
+  "新しい要約の表現が、前のラウンドの要約にどれほど似ているか採点します。"
+ ],
+ "explanation_ja": "コンパクションの目的は短い文章を作ることではなく、必要な状態を残して作業を続けることです。要約後から実行を再開し、後続の判断やツール使用が成功するか確認すれば、重要情報の欠落を直接評価できます。トークン数・読みやすさ・表現の類似度だけでは、継続に必要な条件が残ったかは分かりません。",
+ "distractors_ja": [
+  "実際の継続処理を試すため、削除した情報がタスク成功に必要だったか検証できます。",
+  "どれだけ短くなったかは分かりますが、必要な情報が失われたかは分かりません。",
+  "自然に読める要約でも、後の作業に不可欠な細かな条件を落としている場合があります。",
+  "表現が変わっても意味が保たれる場合があり、似ていても重要な1条件が欠ける場合があります。"
+ ],
+ "validation": "提供されたMock Exam 3 問40。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

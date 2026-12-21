@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\ncross-listing",
+ "stem_ja": "「cross-listing」の意味として最も適切なものを選んでください。",
+ "options": [
+  "最も可能性が高い・最もよく説明する",
+  "異なる商品や掲載案件をまたいだ",
+  "移動する・スライドする",
+  "分解する・タスクを小さく分ける"
+ ],
+ "options_ja": [
+  "最も可能性が高い・最もよく説明する",
+  "異なる商品や掲載案件をまたいだ",
+  "移動する・スライドする",
+  "分解する・タスクを小さく分ける"
+ ],
+ "explanation_ja": "cross-listing ＝ 異なる商品や掲載案件をまたいだ。\n前後関係・頻度・保持期間・対象範囲を確認する。",
+ "distractors_ja": [
+  "これは most likely の意味です。cross-listing は「異なる商品や掲載案件をまたいだ」です。",
+  "正解。cross-listing は「異なる商品や掲載案件をまたいだ」です。",
+  "これは sliding の意味です。cross-listing は「異なる商品や掲載案件をまたいだ」です。",
+  "これは decomposition の意味です。cross-listing は「異なる商品や掲載案件をまたいだ」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

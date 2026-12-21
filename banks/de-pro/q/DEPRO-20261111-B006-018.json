@@ -1,0 +1,33 @@
+{
+ "stem": "A data engineer is implementing Unity Catalog governance in a workspace used by multiple teams. Data scientists require shared interactive compute for basic exploration. Automated ETL jobs run under a dedicated service identity and require functionality that is unavailable on Standard compute.\n\nWhich configuration best enforces workload isolation, least privilege, and Unity Catalog compatibility?",
+ "options": [
+  "A. Configure all compute resources with No Isolation Shared access mode because Unity Catalog supports every access mode.",
+  "B. Allow users to create unrestricted compute resources and require them to select a Unity Catalog-compatible access mode manually.",
+  "C. Create compute policies that enforce Standard access mode for collaborative interactive workloads and Dedicated access mode for the automated jobs that require it.",
+  "D. Enforce Dedicated access mode for every interactive and automated workload, regardless of its requirements."
+ ],
+ "stem_ja": "データエンジニアは、複数チームが使うワークスペースにUnity Catalogの統制を導入しています。データサイエンティストは基本探索用の共有対話コンピュートを必要とし、自動ETLは専用サービスIDで動作してStandardで使えない機能を必要とします。\n\nワークロード分離、最小権限、Unity Catalog互換性を最もよく満たす構成はどれですか。",
+ "options_ja": [
+  "Unity Catalogは全アクセスモードへ対応するため、すべてNo Isolation Sharedにする。",
+  "制限のないコンピュート作成を許可し、利用者へUC対応モードを手動選択させる。",
+  "ポリシーで、共同対話処理にStandard、必要な自動ジョブにDedicatedアクセスモードを強制する。",
+  "要件に関係なく、全対話・自動処理でDedicatedを強制する。"
+ ],
+ "explanation_ja": "共同利用の基本処理はStandardで利用者間を分離し、Standardでは使えない機能が必要な専用ジョブにはDedicatedを使います。ポリシーで選択を強制すれば、手動の設定漏れを防げます。Unity Catalog対応であることと、すべてのアクセスモードが対応することは同じではありません。",
+ "distractors_ja": [
+  "No Isolation SharedはUnity Catalog対応の安全な共同利用モードではありません。",
+  "利用者任せでは互換性や分離を一貫して強制できず、最小権限の統制が弱くなります。",
+  "対話・専用処理の必要機能に応じたモードをポリシーで統制する適切な方法です。",
+  "基本探索の共同利用もすべてDedicatedへ限定する必要はなく、要件に応じた選択ではありません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/compute/standard-overview",
+ "references": [
+  "https://docs.databricks.com/aws/en/compute/standard-overview",
+  "https://docs.databricks.com/aws/en/compute/dedicated-overview",
+  "https://docs.databricks.com/aws/en/data-governance/unity-catalog/best-practices",
+  "https://docs.databricks.com/aws/en/compute/configure",
+  "https://docs.databricks.com/aws/en/admin/clusters/policy-definition"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

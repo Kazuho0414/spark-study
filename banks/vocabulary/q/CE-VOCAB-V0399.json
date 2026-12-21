@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nsufficient",
+ "stem_ja": "「sufficient」の意味として最も適切なものを選んでください。",
+ "options": [
+  "対象となる資格がある・適格性",
+  "必要な・不可欠な",
+  "十分な・必要量を満たす",
+  "利用可能な・可用性"
+ ],
+ "options_ja": [
+  "対象となる資格がある・適格性",
+  "必要な・不可欠な",
+  "十分な・必要量を満たす",
+  "利用可能な・可用性"
+ ],
+ "explanation_ja": "sufficient ＝ 十分な・必要量を満たす。\n対象が全部・片方・1つだけか、条件を満たす範囲を確認する。",
+ "distractors_ja": [
+  "これは eligible の意味です。sufficient は「十分な・必要量を満たす」です。",
+  "これは necessary の意味です。sufficient は「十分な・必要量を満たす」です。",
+  "正解。sufficient は「十分な・必要量を満たす」です。",
+  "これは available の意味です。sufficient は「十分な・必要量を満たす」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

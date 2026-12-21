@@ -1,0 +1,31 @@
+{
+ "stem": "A pharmaceutical company's safety team uses a research agent on Databricks in which a lead agent dispatches five sub-agents to survey published evidence on a drug class. The reviewer asked in the first turn for cardiac effects, long-term safety and pediatric use.\n\nThe lead agent's dispatch messages read like \"research cardiac side effects\" and \"research long-term safety\". MLflow traces show two sub-agents ran nearly identical searches on cardiac events in elderly patients, while no sub-agent covered pediatric use.\n\nEach sub-agent's context stayed under 30% of its window, every tool call succeeded, and the search tools have distinct descriptions. The lead agent's own context is at 40%.\n\nWhich diagnosis and change best explain and fix the duplicated and missing coverage?",
+ "options": [
+  "Effort scaling is too low, because five sub-agents are too few for a review this broad; raising the sub-agent count lets the lead agent give pediatric use a sub-agent of its own.",
+  "Tool confusion, because the search tools overlap in purpose and the sub-agents chose the same one; merging them into one tool with a clearer description stops repeated searches.",
+  "Orchestrator saturation, because the lead agent's context is too full to track who covers what; having sub-agents return shorter summaries frees room to replan coverage.",
+  "Vague delegation, because the one-line briefs give no scope limits or view of the plan, so work overlaps and gaps go unseen; stating each scope and exclusion closes both."
+ ],
+ "source_explanation": "A sub-agent cannot see the plan or the other sub-agents, so short instructions like \"research cardiac side effects\" leave it to guess where its work starts and stops. The result is a classic loss of reliability: duplicated searches and a topic the user asked for that nobody owns.\n\nThe trace rules out the other causes, because contexts are small, tools are distinct and the lead agent has room.\n\nIn practice: each brief should state the objective, the scope and what is out of scope, the output format and which sources to use, and the lead agent should check that the briefs together cover every requested topic.\n\nResources:\n• [Anthropic Engineering — How we built our multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system)\n• [Databricks Docs — Tracing overview](https://docs.databricks.com/aws/en/mlflow3/genai/tracing/)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://www.anthropic.com/engineering/multi-agent-research-system",
+  "https://docs.databricks.com/aws/en/mlflow3/genai/tracing/"
+ ],
+ "stem_ja": "製薬会社の安全性チームは、Databricksの調査エージェントで、リードエージェントから5つのサブエージェントに薬剤群の公開エビデンス調査を割り当てています。最初のターンで、レビュー担当者は心臓への影響、長期安全性、小児への使用を求めました。\n\nリードの依頼文は「心臓の副作用を調べる」「長期安全性を調べる」といった内容です。MLflowトレースでは、2つのサブエージェントが高齢患者の心臓イベントについてほぼ同じ検索をし、小児への使用は誰も調べていません。\n\n各サブエージェントの入力はウィンドウの30%未満で、すべてのツール呼び出しが成功し、検索ツールの説明も明確に異なります。リード自身の入力は40%です。\n\n重複と抜けを最もよく説明し、解消する診断と変更はどれですか？",
+ "options_ja": [
+  "作業量の拡張が不十分です。広いレビューに5つでは少なすぎるため、数を増やせば小児への使用にも専任を割り当てられる。",
+  "検索ツールの目的が重複し、同じものを選んだツール混同です。説明を明確にした1つのツールに統合して、重複検索を防ぐ。",
+  "リードの入力が一杯で担当を把握できない、調整役の飽和です。短い要約を返させ、範囲を再計画する余裕を作る。",
+  "1行の依頼では範囲の限界や全体計画が分からない、曖昧な委任です。各担当の範囲と除外事項を明記し、重複と抜けを防ぐ。"
+ ],
+ "explanation_ja": "容量やツールの失敗を示す証拠はなく、問題は分担の曖昧さです。各サブエージェントに担当領域、対象外の領域、全体で満たすべき項目を渡します。「何を調べるか」に加えて「何を調べないか」を明示すると、同じ領域への集中と未担当項目を減らせます。人数を増やすだけでは分担は改善しません。",
+ "distractors_ja": [
+  "担当の設計が曖昧なまま増員しても、重複や抜けが増える可能性があります。",
+  "ツールの説明は異なり、ツール混同を示す証拠がありません。",
+  "リードの入力は40%で、容量の飽和を示していません。",
+  "正解です。具体的な担当範囲と除外条件が、重複と未担当の直接対策です。"
+ ],
+ "validation": "提供されたMock Exam 2 問11。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

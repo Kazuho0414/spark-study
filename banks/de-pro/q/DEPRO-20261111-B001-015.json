@@ -1,0 +1,35 @@
+{
+ "stem": "A data engineer executes the following Databricks CLI command to trigger an existing job:\n\n```\ndatabricks jobs run-now <job-id>\n```\n\nAfter the request is accepted, the response contains a `run_id` field.\n\nWhat does the value of `run_id` represent?",
+ "options": [
+  "A. A value created by concatenating the job ID with the number of times that job has executed.",
+  "B. The total number of job runs completed in the workspace.",
+  "C. The execution sequence number of this particular job definition.",
+  "D. The identifier of the existing job definition that was triggered.",
+  "E. The globally unique identifier assigned to the newly triggered job run."
+ ],
+ "stem_ja": "データエンジニアが次のDatabricks CLIコマンドを実行し、既存のジョブを起動します。\n\n```\ndatabricks jobs run-now <job-id>\n```\n\nリクエストが受理されると、応答に`run_id`フィールドが含まれています。\n\n`run_id`の値は何を表しますか。",
+ "options_ja": [
+  "ジョブIDと、そのジョブの実行回数を連結して作成した値。",
+  "ワークスペース内で完了したジョブ実行の総数。",
+  "このジョブ定義における実行の連番。",
+  "起動した既存ジョブ定義の識別子。",
+  "新たに起動したジョブ実行へ割り当てられる、全実行を通じて一意な識別子。"
+ ],
+ "explanation_ja": "同じジョブを何度実行しても、定義のjob_idは変わりません。一方、各実行には別々のrun_idが割り当てられます。run_idは単なる実行回数や連番ではなく、その実行を取得・監視・キャンセルするための一意なIDです。",
+ "distractors_ja": [
+  "job_idと回数の文字列連結によって作るIDではありません。",
+  "全ジョブの実行件数を表すカウンターではありません。",
+  "ジョブごとの何回目かではなく、実行そのものを識別します。",
+  "定義のIDはjob_idであり、run_idとは別です。",
+  "今回作成された実行を、一意に識別するIDです。"
+ ],
+ "source_url": "https://www.databricks.com/sites/default/files/2026-07/databricks-certified-data-engineer-professional-exam-guide-july-3-2026.pdf",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-07/databricks-certified-data-engineer-professional-exam-guide-july-3-2026.pdf",
+  "https://docs.databricks.com/aws/en/dev-tools/cli/reference/jobs-commands",
+  "https://docs.databricks.com/api/jobs/v2/run-now",
+  "https://docs.databricks.com/api/jobs/v2/get-run"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

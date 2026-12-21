@@ -1,0 +1,31 @@
+{
+ "stem": "An insurer's claims-letter agent must follow a two-page house style guide on every request. Today the guide sits in a Databricks AI Search index, and the agent has a search tool to fetch it when it decides it needs it.\n\nTraces show the agent skips the call in about one letter out of five, and those letters break the style rules. The guide changes once a year.\n\nWhat should the team change?",
+ "options": [
+  "Rewrite the search tool's description so it tells the agent to call it before drafting each letter, and keep the guide in the index.",
+  "Retrieve the top 3 style-guide chunks with AI Search before each model call, using the letter request as the search query.",
+  "Load the full style guide into the system prompt at the start of every request, and drop the style-guide search tool from the agent.",
+  "Add a reviewer sub-agent that checks each finished letter against the indexed guide and lists any style rules that were broken."
+ ],
+ "source_explanation": "Just-in-time retrieval pays off when the agent needs a varying slice of a large or changing corpus.\n\nA short, stable document that applies to every request is the opposite case: loading it up front costs a fixed, small number of tokens and removes the chance that the agent never fetches it.\n\nPartial chunk retrieval would still miss rules that do not resemble the request.\n\nIn practice: put always-needed, compact guidance in the system prompt and keep tools for content the agent needs only sometimes.\n\nResources:\n• [Anthropic Engineering — Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)\n• [Databricks Docs — Connect agents to unstructured data](https://docs.databricks.com/aws/en/generative-ai/agent-framework/unstructured-retrieval-tools)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+  "https://docs.databricks.com/aws/en/generative-ai/agent-framework/unstructured-retrieval-tools"
+ ],
+ "stem_ja": "保険会社の請求通知書エージェントは、すべての依頼で2ページの社内文体ガイドに従う必要があります。現在、ガイドはDatabricks AI Searchインデックスにあり、エージェントが必要と判断したときに検索ツールで取得します。\n\nトレースでは、約5通に1通で検索が省略され、その通知書が文体ルールに違反しています。ガイドの改定は年1回です。\n\nチームは何を変更すべきですか？",
+ "options_ja": [
+  "文体ガイドをインデックスに残したまま、通知書の作成前に必ず呼び出すよう、検索ツールの説明を書き換える。",
+  "各モデル呼び出しの前に、通知書の依頼を検索クエリとして、AI Searchから上位3件の文体ガイドのチャンクを取得する。",
+  "各依頼の開始時に文体ガイド全文をシステムプロンプトに読み込み、文体ガイドの検索ツールをエージェントから削除する。",
+  "完成した各通知書をインデックス内のガイドと照合し、違反した文体ルールを列挙するレビュー用サブエージェントを追加する。"
+ ],
+ "explanation_ja": "毎回必要で短く、更新も少ない指示は、必要時検索に任せず最初から渡します。2ページのガイドなら全文をシステムプロンプトに置くことで、検索の呼び忘れと部分取得によるルール欠落を防げます。「常時必須は常時配置、条件付きの大きな資料は必要時取得」が基本です。",
+ "distractors_ja": [
+  "説明を強めても、モデルが検索を省略する可能性は残ります。",
+  "上位3チャンクだけでは、毎回守る必要があるガイド全文がそろうとは限りません。",
+  "正解です。短く常に必要なガイドを確実に入力できます。",
+  "追加の処理と費用が必要になり、最初の執筆でガイドが欠ける原因も残ります。"
+ ],
+ "validation": "提供されたMock Exam 2 問3。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

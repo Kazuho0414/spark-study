@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nboundary",
+ "stem_ja": "「boundary」の意味として最も適切なものを選んでください。",
+ "options": [
+  "境界・区切り",
+  "上限・境界・結び付けられた",
+  "予算・使えるトークンや時間の上限",
+  "範囲"
+ ],
+ "options_ja": [
+  "境界・区切り",
+  "上限・境界・結び付けられた",
+  "予算・使えるトークンや時間の上限",
+  "範囲"
+ ],
+ "explanation_ja": "boundary ＝ 境界・区切り。\n対象が全部・片方・1つだけか、条件を満たす範囲を確認する。",
+ "distractors_ja": [
+  "正解。boundary は「境界・区切り」です。",
+  "これは bound の意味です。boundary は「境界・区切り」です。",
+  "これは budget の意味です。boundary は「境界・区切り」です。",
+  "これは range の意味です。boundary は「境界・区切り」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

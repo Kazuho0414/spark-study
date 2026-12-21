@@ -1,0 +1,26 @@
+{
+ "stem": "この語彙は何か？\ndependency-heavy",
+ "stem_ja": "「dependency-heavy」の意味として最も適切なものを選んでください。",
+ "options": [
+  "実例の記述が多い",
+  "明示的な・はっきり示された",
+  "順序・一連の処理・順次の",
+  "手順間の依存関係が多い"
+ ],
+ "options_ja": [
+  "実例の記述が多い",
+  "明示的な・はっきり示された",
+  "順序・一連の処理・順次の",
+  "手順間の依存関係が多い"
+ ],
+ "explanation_ja": "dependency-heavy ＝ 手順間の依存関係が多い。",
+ "distractors_ja": [
+  "これは example-heavy の意味です。dependency-heavy は「手順間の依存関係が多い」です。",
+  "これは explicit の意味です。dependency-heavy は「手順間の依存関係が多い」です。",
+  "これは sequence の意味です。dependency-heavy は「手順間の依存関係が多い」です。",
+  "正解。dependency-heavy は「手順間の依存関係が多い」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "retired": true
+}

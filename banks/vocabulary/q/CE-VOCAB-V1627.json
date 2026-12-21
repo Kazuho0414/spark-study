@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nretrieval-augmented",
+ "stem_ja": "「retrieval-augmented」の意味として最も適切なものを選んでください。",
+ "options": [
+  "最も上位に順位付けされた",
+  "検索に使うインデックス",
+  "検索で取得した情報を加えて補強した",
+  "情報取得・検索の基盤"
+ ],
+ "options_ja": [
+  "最も上位に順位付けされた",
+  "検索に使うインデックス",
+  "検索で取得した情報を加えて補強した",
+  "情報取得・検索の基盤"
+ ],
+ "explanation_ja": "retrieval-augmented ＝ 検索で取得した情報を加えて補強した。\n取得不足・過剰取得・取得の実行時機を区別する。retrievalは取得で、retentionの保持とは異なる。",
+ "distractors_ja": [
+  "これは highest-ranked の意味です。retrieval-augmented は「検索で取得した情報を加えて補強した」です。",
+  "これは retrieval-index の意味です。retrieval-augmented は「検索で取得した情報を加えて補強した」です。",
+  "正解。retrieval-augmented は「検索で取得した情報を加えて補強した」です。",
+  "これは retrieval-infrastructure の意味です。retrieval-augmented は「検索で取得した情報を加えて補強した」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

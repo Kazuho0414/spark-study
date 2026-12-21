@@ -1,0 +1,46 @@
+{
+ "stem": "A developer needs to join two tables, `sales.purchases_fct` and `sales.customer_dim`, using the following code:\n\n```\nimport pyspark.sql.functions as F\npurch_df = spark.table(\"sales.purchases_fct\")\ncust_df = spark.table(\"sales.customer_dim\").dropDuplicates([\"cust_id\"])\nfact_df = purch_df.join(cust_df, F.col(\"customer_id\") == F.col(\"cust_id\"))\n```\n\nAfter reviewing the results, the developer notices that some customers present in the `purchases_fct` table are missing in the joined output because they do not exist in the `customer_dim` table.\n\nWhich modification should be made so that these customer records from `purchases_fct` are retained in the final dataset?",
+ "options": [
+  "A.\n`fact_df = purch_df.join(cust_df, F.col(\"customer_id\") == F.col(\"cust_id\"), \"left\")`",
+  "B.\n`fact_df = cust_df.join(purch_df, F.col(\"customer_id\") == F.col(\"cust_id\"))`",
+  "C.\n`fact_df = purch_df.join(cust_df, F.col(\"cust_id\") == F.col(\"customer_id\"))`",
+  "D.\n`fact_df = purch_df.join(cust_df, F.col(\"customer_id\") == F.col(\"cust_id\"), \"right_outer\")`"
+ ],
+ "explanation_ja": "左表の不一致行も保持するにはleft join。defaultのinner joinでは失われる。",
+ "distractors_ja": [
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.join.html",
+ "source_explanation": "Correct Answer: A\n\n```\nfact_df = purch_df.join(cust_df, F.col(\"customer_id\") == F.col(\"cust_id\"), \"left\")\n```\n\nWhy this option is correct\n\nThe current code performs a join without specifying a join type:\n\n```\nfact_df = purch_df.join(cust_df, F.col(\"customer_id\") == F.col(\"cust_id\"))\n```\n\nIn Apache Spark, when the join type is not specified, the default join type is `inner`. An inner join only returns rows where matching keys exist in both tables. Therefore, if a `customer_id` in `purchases_fct` does not exist in `customer_dim`, that record will be excluded from the result.\n\nTo retain all rows from the purchases_fct table, the developer should use a left join:\n\n```\nfact_df = purch_df.join(cust_df, F.col(\"customer_id\") == F.col(\"cust_id\"), \"left\")\n```\n\nA left join (left outer join) keeps:\n\n- \nall rows from the left DataFrame (`purch_df`)\n\n- \nmatching rows from the right DataFrame (`cust_df`)\n\n- \n`NULL` values where no match exists\n\nThis ensures that all purchase records remain in the final dataset, even if the customer does not exist in the dimension table.\n\nSpark documentation:\n[https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.join.html](https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.join.html)\n\nNeed-to-know foundational concept\n\nSpark supports multiple join types:\n\n• inner – returns only matching rows from both tables\n• left / left_outer – keeps all rows from the left table\n• right / right_outer – keeps all rows from the right table\n• full / full_outer – keeps all rows from both tables\n\nIn data warehousing and star schema modeling, fact tables are commonly joined with dimension tables using left joins so that fact records are never lost even if dimension data is missing.\n\nExample pattern:\n\n```\nfact_df = fact_table.join(dim_table, condition, \"left\")\n```\n\nWhy the other options are not the best choice\n\nB.\n\n```\nfact_df = cust_df.join(purch_df, F.col(\"customer_id\") == F.col(\"cust_id\"))\n```\n\nThis still performs an inner join, which will continue to drop records without matching customers.\n\nC.\n\n```\nfact_df = purch_df.join(cust_df, F.col(\"cust_id\") == F.col(\"customer_id\"))\n```\n\nThe join condition is logically equivalent to the original one. However, the join type remains inner, so unmatched purchase records will still be removed.\n\nD.\n\n```\nfact_df = purch_df.join(cust_df, F.col(\"customer_id\") == F.col(\"cust_id\"), \"right_outer\")\n```\n\nA right outer join keeps all rows from `cust_df`, not `purch_df`. This would ensure all customers appear, but it would not guarantee that all purchase records are retained, which is the requirement.\n\nKey takeaway for the exam\n\nWhen working with fact and dimension tables in Spark:\n\n• Fact table should usually be the left table\n• Use a left join to ensure fact records are preserved\n\nTypical pattern:\n\n```\nfact_df = fact_table.join(dim_table, condition, \"left\")\n```",
+ "source_option_explanations": [
+  "Correct Answer: A\n\n```\nfact_df = purch_df.join(cust_df, F.col(\"customer_id\") == F.col(\"cust_id\"), \"left\")\n```\n\nWhy this option is correct\n\nThe current code performs a join without specifying a join type:\n\n```\nfact_df = purch_df.join(cust_df, F.col(\"customer_id\") == F.col(\"cust_id\"))\n```\n\nIn Apache Spark, when the join type is not specified, the default join type is `inner`. An inner join only returns rows where matching keys exist in both tables. Therefore, if a `customer_id` in `purchases_fct` does not exist in `customer_dim`, that record will be excluded from the result.\n\nTo retain all rows from the purchases_fct table, the developer should use a left join:\n\n```\nfact_df = purch_df.join(cust_df, F.col(\"customer_id\") == F.col(\"cust_id\"), \"left\")\n```\n\nA left join (left outer join) keeps:\n\n- \nall rows from the left DataFrame (`purch_df`)\n\n- \nmatching rows from the right DataFrame (`cust_df`)\n\n- \n`NULL` values where no match exists\n\nThis ensures that all purchase records remain in the final dataset, even if the customer does not exist in the dimension table.",
+  "B.\n\n```\nfact_df = cust_df.join(purch_df, F.col(\"customer_id\") == F.col(\"cust_id\"))\n```\n\nThis still performs an inner join, which will continue to drop records without matching customers.",
+  "C.\n\n```\nfact_df = purch_df.join(cust_df, F.col(\"cust_id\") == F.col(\"customer_id\"))\n```\n\nThe join condition is logically equivalent to the original one. However, the join type remains inner, so unmatched purchase records will still be removed.",
+  "D.\n\n```\nfact_df = purch_df.join(cust_df, F.col(\"customer_id\") == F.col(\"cust_id\"), \"right_outer\")\n```\n\nA right outer join keeps all rows from `cust_df`, not `purch_df`. This would ensure all customers appear, but it would not guarantee that all purchase records are retained, which is the requirement."
+ ],
+ "references": [
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.join.html"
+ ],
+ "images": [],
+ "revision": null,
+ "validation": "設問・全選択肢を静的確認。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "開発者は、次のコードで`sales.purchases_fct`と`sales.customer_dim`という2つのテーブルを結合する必要があります。\n\n```\nimport pyspark.sql.functions as F\npurch_df = spark.table(\"sales.purchases_fct\")\ncust_df = spark.table(\"sales.customer_dim\").dropDuplicates([\"cust_id\"])\nfact_df = purch_df.join(cust_df, F.col(\"customer_id\") == F.col(\"cust_id\"))\n```\n\n結果を確認すると、`purchases_fct`には存在していても、`customer_dim`に存在しない顧客が、結合結果から欠落していることに気付きました。\n\nこれらの`purchases_fct`側の顧客レコードを最終データセットに残すには、どのように変更すべきですか？",
+  "options": [
+   "`fact_df = purch_df.join(cust_df, F.col(\"customer_id\") == F.col(\"cust_id\"), \"left\")`",
+   "`fact_df = cust_df.join(purch_df, F.col(\"customer_id\") == F.col(\"cust_id\"))`",
+   "`fact_df = purch_df.join(cust_df, F.col(\"cust_id\") == F.col(\"customer_id\"))`",
+   "`fact_df = purch_df.join(cust_df, F.col(\"customer_id\") == F.col(\"cust_id\"), \"right_outer\")`"
+  ],
+  "explanation": "残したいのは購入履歴側の全行なので、purch_dfを左側にしたleft結合を使います。マスターに一致しない行では、マスター側の列がnullになります。",
+  "reasons": [
+   "購入履歴の不一致行も残せます。",
+   "既定のinnerのままなので、不一致行は残りません。",
+   "等価条件を逆にしても、innerの結果は変わりません。",
+   "右側の顧客マスターを残す指定で、購入履歴の全行保持にはなりません。"
+  ]
+ }
+}

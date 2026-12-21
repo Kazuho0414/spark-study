@@ -1,0 +1,30 @@
+{
+ "stem": "A team is evaluating Z-Ordering for a Delta Lake table in Databricks. What does this feature primarily do?",
+ "options": [
+  "It colocates data by selected column values so filtered queries can skip irrelevant files.",
+  "It compresses Delta data files to reduce the table’s storage footprint.",
+  "It creates materialized views that precompute complex query results.",
+  "It distributes table partitions among compute nodes to increase parallelism."
+ ],
+ "source_explanation": "Correct Answer\n\nA. It colocates data by selected column values so filtered queries can skip irrelevant files.\n\nExam Reasoning Explanation\n\nThe question asks about a data layout feature. Z-Ordering places related column values near one another in the table’s files. When a query filters on those columns, Databricks can use file statistics to avoid reading files that cannot contain matching rows.\n\nKey Exam Clues\n\n- “Z-Ordering” — technical signal: a Delta Lake data layout technique.\n\n- “Primarily do” — decision instruction: identify its main performance mechanism, rather than an incidental effect of rewriting files.\n\nWhy This Is Correct\n\n`OPTIMIZE ... ZORDER BY` colocates data in files based on the selected columns. This can reduce data read by queries that filter on those columns, provided the necessary data-skipping statistics are collected.\n\nWhy the Other Options Are Not the Best Fit\n\n- Option B — Different Use Case: Compression addresses file size. Z-Ordering’s purpose is to improve data locality for file skipping.\n\n- Option C — Different Use Case: A materialized view stores precomputed query results. Z-Ordering reorganizes a Delta table’s data files.\n\n- Option D — Different Use Case: Distributing work across compute nodes concerns execution parallelism. Z-Ordering changes file layout for more selective reads.\n\nExam Trap\n\nZ-Ordering and liquid clustering both concern data layout, but they are distinct features. Z-Ordering remains a valid concept for applicable Delta tables; Databricks recommends liquid clustering for new tables and does not allow `ZORDER BY` on a liquid-clustered table.\n\nFoundation Concept\n\nData skipping uses statistics about each file to decide whether it might contain rows matching a filter. Colocating similar values can make those statistics more selective, reducing the files scanned without changing the query’s result.\n\nReal-World Connection\n\nIf analysts repeatedly filter a suitable Delta table by a high-cardinality customer identifier, Z-Ordering that column can reduce file reads. The team should weigh that benefit against the compute cost of reorganizing data and consider liquid clustering for a new table.\n\nMemory Hook\n\nZ-Ordering groups related values in files so filters can skip more files.\n\n30-Second Exam Takeaway\n\nChoose Z-Ordering when an option describes colocation for data skipping. It does not create views, set compression, or distribute work across nodes.\n\nOfficial References\n\n- [Databricks — OPTIMIZE:](https://docs.databricks.com/aws/en/sql/language-manual/delta-optimize)\n\nSupports: `ZORDER BY` syntax, colocation, data skipping, and its incompatibility with liquid clustering.\n\n- [Databricks — Data skipping:](https://docs.databricks.com/aws/en/tables/data-skipping)\n\nSupports: How file statistics and Z-Ordering reduce the data read by filtered queries.\n\n- [Databricks — Use liquid clustering for tables:](https://docs.databricks.com/aws/en/tables/clustering)\n\nSupports: The current recommendation for new tables and the distinction from Z-Ordering.\n\n- [Databricks — Certified Data Analyst Associate Exam Guide:](https://www.databricks.com/sites/default/files/2025-10/databricks-certified-data-analyst-associate-oct-2025.pdf)\n\nSupports: The Analyzing Queries domain’s objective concerning data layout and query performance.",
+ "source_option_explanations": [
+  "Correct Answer\n\nA. It colocates data by selected column values so filtered queries can skip irrelevant files.\n\nExam Reasoning Explanation\n\nThe question asks about a data layout feature. Z-Ordering places related column values near one another in the table’s files. When a query filters on those columns, Databricks can use file statistics to avoid reading files that cannot contain matching rows.\n\nKey Exam Clues\n\n- “Z-Ordering” — technical signal: a Delta Lake data layout technique.\n\n- “Primarily do” — decision instruction: identify its main performance mechanism, rather than an incidental effect of rewriting files.\n\nWhy This Is Correct\n\n`OPTIMIZE ... ZORDER BY` colocates data in files based on the selected columns. This can reduce data read by queries that filter on those columns, provided the necessary data-skipping statistics are collected.",
+  "Option B — Different Use Case: Compression addresses file size. Z-Ordering’s purpose is to improve data locality for file skipping.",
+  "Option C — Different Use Case: A materialized view stores precomputed query results. Z-Ordering reorganizes a Delta table’s data files.",
+  "Option D — Different Use Case: Distributing work across compute nodes concerns execution parallelism. Z-Ordering changes file layout for more selective reads."
+ ],
+ "references": [
+  "https://docs.databricks.com/aws/en/sql/language-manual/delta-optimize",
+  "https://docs.databricks.com/aws/en/tables/data-skipping",
+  "https://docs.databricks.com/aws/en/tables/clustering"
+ ],
+ "source_url": "https://www.udemy.com/course/databricks-certified-data-analyst-associate-practice-tests-z/",
+ "explanation_ja": "回答後の英語原文解説を参照してください。",
+ "distractors_ja": [
+  "原文解説を参照してください。",
+  "原文解説を参照してください。",
+  "原文解説を参照してください。",
+  "原文解説を参照してください。"
+ ],
+ "validation": "添付の英語原文と正答キーを保持。日本語の全文訳は未収録。原資料に由来する旧UI・用語を含みます。"
+}

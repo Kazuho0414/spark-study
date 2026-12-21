@@ -1,0 +1,30 @@
+{
+ "stem": "A wealth-management firm's portfolio-summary agent has a system prompt written over a year by three teams.\n\nSection 2 says \"Keep every reply under 80 words.\" Section 6, added later for advisers, says \"When asked about performance, include the full holding-by-holding breakdown.\"\n\nTraces show the agent alternating: some performance replies are cut off mid-table, while other replies ignore the word limit even for simple questions. Last month someone appended \"IMPORTANT: follow all instructions above\" at the end, with no effect.\n\nThe team wants the fix that resolves the behaviour without growing the prompt or adding components to maintain.\n\nWhich revision should they make?",
+ "options": [
+  "Edit the Section 2 rule so the 80-word limit applies to every reply except performance breakdowns, resolving the clash where it starts.",
+  "Repeat the Section 6 instruction in capitals at the end of the prompt, so the later and stronger wording wins on performance.",
+  "Route performance questions to a second agent with its own prompt holding Section 6, and keep the limit in the first agent.",
+  "Add two few-shot examples, a short reply and a full breakdown, so the agent learns which instruction fits which case."
+ ],
+ "source_explanation": "The agent alternates because two instructions conflict, and adding emphasis on top does not tell it which one wins. The targeted fix is at the source: give the word limit an explicit scope so the two rules no longer overlap.\n\nPrompts edited by several teams collect such clashes, which is one reason to keep them organised into clear sections.\n\nIn practice: when an agent flips between two behaviours, look for two instructions that cannot both be followed.\n\nResources:\n• [Anthropic Engineering — Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)\n• [Drew Breunig — How Long Contexts Fail](https://www.dbreunig.com/2025/06/22/how-contexts-fail-and-how-to-fix-them.html)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
+ ],
+ "stem_ja": "資産運用会社のポートフォリオ要約エージェントには、3つのチームが1年間にわたって作成したシステムプロンプトがあります。\n\n第2節には「すべての回答を80語未満にする」とあります。後からアドバイザー向けに追加された第6節には「パフォーマンスについて質問された場合は、保有銘柄ごとの完全な内訳を含める」とあります。\n\nトレースでは動作が交互に変わります。一部のパフォーマンス回答は表の途中で切れ、別の回答では単純な質問でも語数制限を無視します。先月、末尾に「重要：上記のすべての指示に従う」を追加しましたが効果はありませんでした。\n\nチームはプロンプトを長くしたり、保守対象のコンポーネントを追加したりせず、この動作を解決したいと考えています。\n\nどの修正を行うべきですか。",
+ "options_ja": [
+  "第2節を編集し、パフォーマンスの内訳を除くすべての回答に80語制限を適用して、競合の発生元で解決します。",
+  "第6節の指示をプロンプト末尾で大文字で繰り返し、パフォーマンスの質問では後ろの強い表現を優先させます。",
+  "第6節を含む独自プロンプトを持つ2つ目のエージェントへパフォーマンスの質問を振り分け、最初のエージェントには制限を残します。",
+  "短い回答と完全な内訳という2つのfew-shot例を追加し、どちらの指示をどの場合に適用するか学習させます。"
+ ],
+ "explanation_ja": "問題は注意の弱さではなく、「すべて80語未満」と「完全な内訳」の適用範囲の競合です。元の規則に例外を明記すると、短い回答と詳細な回答を使い分けられます。強調や例の追加で曖昧さを覆うより、競合する指示そのものを整え、条件を明確にすることが先です。",
+ "distractors_ja": [
+  "制限の例外を元の規則に明示するので、相反する要求を整理できます。",
+  "強調しても矛盾自体は残り、位置や表現の強さに依存した不安定な動作になります。",
+  "解決策にはなり得ますが、追加の保守対象を持たないという要件に合いません。",
+  "例は補助になりますが、矛盾する規則を残したままプロンプトを増やします。"
+ ],
+ "validation": "提供されたMock Exam 3 問16。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

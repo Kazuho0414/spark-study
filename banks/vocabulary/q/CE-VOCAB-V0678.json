@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\npartial",
+ "stem_ja": "「partial」の意味として最も適切なものを選んでください。",
+ "options": [
+  "完了する・完全な・すべて含む",
+  "同一の・完全に同じ",
+  "部分的な・一部だけの",
+  "類似した・類似度"
+ ],
+ "options_ja": [
+  "完了する・完全な・すべて含む",
+  "同一の・完全に同じ",
+  "部分的な・一部だけの",
+  "類似した・類似度"
+ ],
+ "explanation_ja": "partial ＝ 部分的な・一部だけの。\n対象が全部・片方・1つだけか、条件を満たす範囲を確認する。\nintermediateは途中の状態、finalは完成結果。部分結果を破棄しない条件に注意。",
+ "distractors_ja": [
+  "これは complete の意味です。partial は「部分的な・一部だけの」です。",
+  "これは identical の意味です。partial は「部分的な・一部だけの」です。",
+  "正解。partial は「部分的な・一部だけの」です。",
+  "これは similar の意味です。partial は「部分的な・一部だけの」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

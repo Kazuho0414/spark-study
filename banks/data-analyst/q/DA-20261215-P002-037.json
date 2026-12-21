@@ -1,0 +1,30 @@
+{
+ "stem": "Which feature is a distinguishing advantage of a Delta Lake–based lakehouse compared with a traditional enterprise data warehouse?",
+ "options": [
+  "Data stored using open source formats",
+  "Enforcement of table schemas",
+  "Support for ACID transactions",
+  "General query optimizations"
+ ],
+ "source_explanation": "Correct Answer: A\n\nExam Reasoning Explanation\n\nDelta Lake uses an open table format built on Parquet. This gives other compatible tools a way to access the data and reduces dependence on a proprietary warehouse format.\n\nKey Exam Clues\n\nThe question asks for an advantage over enterprise data warehouses, so the best answer must distinguish the architectures.\n\nWhy This Is Correct\n\nA identifies the open format advantage. Databricks describes Delta Lake as open source and notes that avoiding proprietary data formats helps reduce vendor lock-in.\n\nWhy the Other Options Are Not the Best Fit\n\n- B: Delta Lake enforces schemas, but traditional warehouses also enforce schemas.\n\n- C: Delta Lake supports ACID transactions, but these are also available in many warehousing systems.\n\n- D: Query optimization is valuable, but the option is too general to distinguish a lakehouse.\n\nExam Trap\n\nDo not select a genuine Delta Lake feature merely because it is true. The question asks which feature is an advantage relative to classic warehouses.\n\nFoundation Concept\n\nA Delta table stores data in Parquet files and tracks changes in a transaction log. The open format combines direct access to data with reliable table operations.\n\nReal-World Connection\n\nA team can use compatible engines to work with lakehouse data without first moving it into a warehouse’s proprietary storage format.\n\nMemory Hook\n\nOpen format distinguishes the lakehouse; ACID and schemas are shared strengths.\n\n30-Second Exam Takeaway\n\nChoose A. Open source formats are the clearest distinguishing advantage among these options.\n\nOfficial References\n\n[Databricks — The scope of the Databricks platform.](https://docs.databricks.com/aws/en/lakehouse-architecture/scope) Explains that Delta Lake is open source and avoids proprietary data formats.\n\n[Databricks — What is Delta Lake in Databricks?](https://docs.databricks.com/aws/en/delta) Describes Delta Lake’s Parquet files, open protocol, and transaction log.\n\n[Databricks — What are ACID guarantees on Databricks?](https://docs.databricks.com/aws/en/lakehouse/acid)Notes that many warehousing technologies also provide ACID transactions.\n\n[Databricks — Certified Data Analyst Associate Exam Guide.](https://www.databricks.com/sites/default/files/2025-10/databricks-certified-data-analyst-associate-oct-2025.pdf) Covers the platform’s core components in this domain.",
+ "source_option_explanations": [
+  "Correct Answer: A\n\nExam Reasoning Explanation\n\nDelta Lake uses an open table format built on Parquet. This gives other compatible tools a way to access the data and reduces dependence on a proprietary warehouse format.\n\nKey Exam Clues\n\nThe question asks for an advantage over enterprise data warehouses, so the best answer must distinguish the architectures.\n\nWhy This Is Correct\n\nA identifies the open format advantage. Databricks describes Delta Lake as open source and notes that avoiding proprietary data formats helps reduce vendor lock-in.",
+  "B: Delta Lake enforces schemas, but traditional warehouses also enforce schemas.",
+  "C: Delta Lake supports ACID transactions, but these are also available in many warehousing systems.",
+  "D: Query optimization is valuable, but the option is too general to distinguish a lakehouse."
+ ],
+ "references": [
+  "https://docs.databricks.com/aws/en/lakehouse-architecture/scope",
+  "https://docs.databricks.com/aws/en/delta",
+  "https://docs.databricks.com/aws/en/lakehouse/acid"
+ ],
+ "source_url": "https://www.udemy.com/course/databricks-certified-data-analyst-associate-practice-tests-z/",
+ "explanation_ja": "回答後の英語原文解説を参照してください。",
+ "distractors_ja": [
+  "原文解説を参照してください。",
+  "原文解説を参照してください。",
+  "原文解説を参照してください。",
+  "原文解説を参照してください。"
+ ],
+ "validation": "添付の英語原文と正答キーを保持。日本語の全文訳は未収録。原資料に由来する旧UI・用語を含みます。"
+}

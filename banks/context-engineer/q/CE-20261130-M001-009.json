@@ -1,0 +1,34 @@
+{
+ "stem": "An online travel agency runs a concierge agent on Databricks with agent sessions and a Lakebase-backed agent memory store.\n\nToday it uses static recall: before each run, application code searches the traveler's memory entries with the incoming message and appends the top five matches to the agent's instructions. Many turns are about flight times and seat maps, where no stored preference applies.\n\nThe team plans to switch to dynamic recall only, giving the model recall and remember tools bound to the traveler's actor_id and letting it decide when to search. Before the change, the context engineer lists the trade-offs for the design review.\n\nWhich two statements describe trade-offs of this switch correctly? Select TWO.",
+ "options": [
+  "Static recall runs a memory search on every turn and adds its entries to the instructions even when no stored preference applies, so it spends tokens and latency on those turns.",
+  "Static recall writes the recalled entries into the session store as new items, so the stored conversation history grows with repeated copies of the same memories on every turn.",
+  "Dynamic recall lets the model pick the actor_id on each tool call, so a single agent can look up the saved memories of any traveler who is mentioned in the conversation.",
+  "With dynamic recall the model decides when to search, so it can skip a stored preference unless the agent's instructions say when the recall and remember tools should be used.",
+  "Dynamic recall searches Lakebase by vector similarity instead of full-text ranking, so the exact words the traveler uses matter much less to which memory entries come back."
+ ],
+ "source_explanation": "Databricks describes two ways to bring agent memory into context: recall before each run, where code searches memory with the incoming message and adds the results to the instructions, and memory tools, where the model calls recall and remember when it decides to.\n\nStatic recall puts relevant memory in front of the model every time but pays a search and extra tokens on every turn, while dynamic recall only pays when it is used but depends on the model choosing to call it.\n\nEither way the search itself is full-text ranked and scoped to the actor_id set by your code, and recalled facts are not saved into the session.\n\nIn practice: inject when memory matters on most turns, use tools when it matters on a few, and combine them when both hold.\n\nResources:\n• [Databricks Docs — Tutorial: Add sessions and memory to an existing agent](https://docs.databricks.com/aws/en/agents/agent-memory/existing-agent-tutorial)\n• [Databricks Docs — Agent memory](https://docs.databricks.com/aws/en/agents/agent-memory/managed-memory)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://docs.databricks.com/aws/en/agents/agent-memory/existing-agent-tutorial",
+  "https://docs.databricks.com/aws/en/agents/agent-memory/managed-memory"
+ ],
+ "stem_ja": "あるオンライン旅行会社は、Databricksのagent sessionsとLakebaseを基盤にしたagent memory storeを使うコンシェルジュエージェントを運用する。\n\n現在は静的想起を使い、各実行前にアプリコードが入力メッセージで旅行者のメモリを検索し、上位五件を指示へ加える。フライト時刻や座席表など、保存された好みが関係しないターンも多い。\n\nチームは動的想起だけへ切り替える計画である。旅行者のactor_idに結び付けたrecallとrememberツールをモデルへ渡し、検索時点を判断させる。変更前にコンテキストエンジニアは設計レビュー用のトレードオフを整理している。\n\nこの切り替えのトレードオフを正しく述べる記述はどれか？二つ選べ。",
+ "options_ja": [
+  "静的想起は毎ターン検索を実行し、保存された好みが関係しなくても指示にメモリを加えるため、そのターンにもトークンと遅延を使う。",
+  "静的想起は想起した内容をsession storeの新しい項目として書くため、毎ターン同じメモリのコピーが蓄積して会話履歴が増える。",
+  "動的想起ではモデルが各呼び出しのactor_idを選ぶため、会話で言及されたどの旅行者のメモリでも一つのエージェントが照会できる。",
+  "動的想起ではモデルが検索時点を決めるため、recallとrememberをいつ使うか指示しないと、保存済みの好みを見落とす可能性がある。",
+  "動的想起は全文の順位付けでなくベクトル類似度でLakebaseを検索するため、旅行者が使う正確な語句が結果に与える影響は大幅に小さくなる。"
+ ],
+ "explanation_ja": "静的想起はアプリが毎回メモリを渡すので使い忘れにくいが、不要なターンにも検索と入力の費用がかかる。動的想起は必要時だけ呼べる一方、呼ばずに回答するリスクがある。切り替わるのは主に取得のタイミングと判断主体であり、actor_idの範囲や検索方式が自動で変わるわけではない。",
+ "distractors_ja": [
+  "正解。関係がないターンでも検索と追加コンテキストの費用を払う。",
+  "想起結果を指示へ追加することと、session storeへ新規保存することは別である。",
+  "actor_idはアプリで旅行者に結び付けられており、モデルが任意の人へ変える設計ではない。",
+  "正解。使う条件を指示しても、モデルによる呼び出し判断への依存が残る。",
+  "静的・動的という区別だけで、基盤の検索方式がベクトル検索へ切り替わるわけではない。"
+ ],
+ "validation": "提供されたMock Exam 1 問9。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nbilling-policies",
+ "stem_ja": "「billing-policies」の意味として最も適切なものを選んでください。",
+ "options": [
+  "請求に関する規程",
+  "規程・方針・ポリシー",
+  "規則・ルール",
+  "管理する・管理・管理者"
+ ],
+ "options_ja": [
+  "請求に関する規程",
+  "規程・方針・ポリシー",
+  "規則・ルール",
+  "管理する・管理・管理者"
+ ],
+ "explanation_ja": "billing-policies ＝ 請求に関する規程。\npolicy＝規程・方針、rule＝規則、instruction＝モデルへの指示。",
+ "distractors_ja": [
+  "正解。billing-policies は「請求に関する規程」です。",
+  "これは policy の意味です。billing-policies は「請求に関する規程」です。",
+  "これは rule の意味です。billing-policies は「請求に関する規程」です。",
+  "これは manage の意味です。billing-policies は「請求に関する規程」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

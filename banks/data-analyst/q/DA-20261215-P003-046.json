@@ -1,0 +1,29 @@
+{
+ "stem": "An analyst needs to audit changes to a Delta table by viewing its recorded operations, timestamps, and users. Which Databricks SQL command retrieves that history?",
+ "options": [
+  "Run `SELECT logs FROM table_name;`",
+  "Run `SHOW TRANSACTIONS table_name;`",
+  "Run `VACUUM table_name;`",
+  "Run `DESCRIBE HISTORY table_name;`"
+ ],
+ "source_explanation": "Correct Answer\n\nD. Run `DESCRIBE HISTORY table_name;`\n\nExam Reasoning Explanation\n\nThe task is to inspect recorded table operations. `DESCRIBE HISTORY` returns Delta table history, including write operations and their timestamps and users. The other commands either do not retrieve this metadata or serve a different purpose.\n\nKey Exam Clues\n\n- “Audit changes” — hard constraint: The analyst needs an operation record.\n\n- “Timestamps and users” — technical signal: These are fields returned by table history.\n\n- “SQL command” — technical signal: Choose the command that displays history directly.\n\nWhy This Is Correct\n\n`DESCRIBE HISTORY table_name;` lists recorded table operations in reverse chronological order. Table history is retained for 30 days by default, subject to the table’s log retention setting.\n\nWhy the Other Options Are Not the Best Fit\n\n- Option A — Incorrect: A `SELECT` reads a table column named `logs` if one exists; it does not retrieve Delta operation history.\n\n- Option B — Incorrect: `SHOW TRANSACTIONS` is not the documented Databricks SQL command for Delta table history.\n\n- Option C — Different Use Case: `VACUUM` removes unused data files past the retention threshold. It does not display the operations being audited.\n\nExam Trap\n\nDelta maintains a transaction log, but the SQL command for viewing its operation history is `DESCRIBE HISTORY`. `VACUUM` is a storage cleanup operation.\n\nFoundation Concept\n\nTable history describes what operations occurred. Querying table rows shows data contents; time travel reads an earlier table version.\n\nReal-World Connection\n\nAfter an unexpected change in sales totals, an analyst can run `DESCRIBE HISTORY` to identify recent writes and their timestamps before investigating the responsible pipeline or user. Retention settings matter if the investigation covers older operations.\n\nMemory Hook\n\nAudit Delta operations: `DESCRIBE HISTORY`.\n\n30-Second Exam Takeaway\n\nWhen the question asks who changed a Delta table, when, or through which recorded operation, choose `DESCRIBE HISTORY`. Use `VACUUM` for file cleanup, not history inspection.\n\nOfficial References\n\n[Databricks — DESCRIBE HISTORY:](https://docs.databricks.com/aws/en/sql/language-manual/delta-describe-history)\n\nSupports: The command syntax and the operation provenance it returns.\n\n[Databricks — Work with table history:](https://docs.databricks.com/aws/en/tables/history)\n\nSupports: Returned history details, ordering, retention, and the distinction from querying earlier data.\n\n[Databricks — Databricks Certified Data Analyst Associate Exam Guide:](https://www.databricks.com/sites/default/files/2025-10/databricks-certified-data-analyst-associate-oct-2025.pdf)\n\nSupports: The Analyzing Queries objective on auditing and viewing Delta Lake history.",
+ "source_option_explanations": [
+  "Option A — Incorrect: A `SELECT` reads a table column named `logs` if one exists; it does not retrieve Delta operation history.",
+  "Option B — Incorrect: `SHOW TRANSACTIONS` is not the documented Databricks SQL command for Delta table history.",
+  "Option C — Different Use Case: `VACUUM` removes unused data files past the retention threshold. It does not display the operations being audited.",
+  "Correct Answer\n\nD. Run `DESCRIBE HISTORY table_name;`\n\nExam Reasoning Explanation\n\nThe task is to inspect recorded table operations. `DESCRIBE HISTORY` returns Delta table history, including write operations and their timestamps and users. The other commands either do not retrieve this metadata or serve a different purpose.\n\nKey Exam Clues\n\n- “Audit changes” — hard constraint: The analyst needs an operation record.\n\n- “Timestamps and users” — technical signal: These are fields returned by table history.\n\n- “SQL command” — technical signal: Choose the command that displays history directly.\n\nWhy This Is Correct\n\n`DESCRIBE HISTORY table_name;` lists recorded table operations in reverse chronological order. Table history is retained for 30 days by default, subject to the table’s log retention setting."
+ ],
+ "references": [
+  "https://docs.databricks.com/aws/en/sql/language-manual/delta-describe-history",
+  "https://docs.databricks.com/aws/en/tables/history"
+ ],
+ "source_url": "https://www.udemy.com/course/databricks-certified-data-analyst-associate-practice-tests-z/",
+ "explanation_ja": "回答後の英語原文解説を参照してください。",
+ "distractors_ja": [
+  "原文解説を参照してください。",
+  "原文解説を参照してください。",
+  "原文解説を参照してください。",
+  "原文解説を参照してください。"
+ ],
+ "validation": "添付の英語原文と正答キーを保持。日本語の全文訳は未収録。原資料に由来する旧UI・用語を含みます。"
+}

@@ -1,0 +1,31 @@
+{
+ "stem": "A parcel carrier's Genie Agent (formerly Genie space) answers questions over three Unity Catalog tables: shipments, depots and drivers. Asked \"How many late shipments did each depot handle last week?\", Genie joins shipments to depots on depot_name, and the counts come out inflated because two depots in different regions share a name.\n\nBoth tables carry a depot_id column, but no primary or foreign key constraints are declared in Unity Catalog; the column descriptions are accurate.\n\nThe same three tables back two other Genie Agents owned by other teams, and the platform lead wants one metadata change that every Genie Agent picks up, not a fix repeated by hand in each one.\n\nWhich change has the highest impact on accuracy?",
+ "options": [
+  "Add a join relationship from shipments.depot_id to depots.depot_id in this Genie Agent's knowledge store, marked Many to one, so Genie uses the ID join here.",
+  "Add an example SQL query that joins shipments to depots on depot_id for the late-shipment question, so Genie copies that join for similar prompts.",
+  "Add a general text instruction saying shipments join to depots on depot_id rather than depot_name, so Genie applies the rule to all prompts.",
+  "Declare depot_id as the primary key of depots and as a foreign key on shipments in Unity Catalog, so Genie's knowledge mining saves the join itself."
+ ],
+ "source_explanation": "Genie turns questions into SQL from the Unity Catalog metadata of the tables attached to the Genie Agent, and declared primary and foreign keys are part of that metadata: knowledge mining saves them as join relationships automatically. Without them, Genie guesses the join from column names and picked depot_name, which is not unique.\n\nKnowledge store joins, example queries and instructions all work, but only inside the one Genie Agent where you add them.\n\nIn practice: declare the keys once in Unity Catalog for shared tables, and keep knowledge store joins for relationships that are specific to one Genie Agent.\n\nResources:\n• [Databricks Docs — Genie Agents concepts](https://docs.databricks.com/aws/en/genie-agents/concepts)\n• [Databricks Docs — Tune Genie Agent quality](https://docs.databricks.com/aws/en/genie-agents/tune-quality)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://docs.databricks.com/aws/en/genie-agents/concepts",
+  "https://docs.databricks.com/aws/en/genie-agents/tune-quality"
+ ],
+ "stem_ja": "宅配会社のGenie Agent（旧Genie space）は、Unity Catalogのshipments、depots、driversの3テーブルに回答します。「各拠点は先週何件の遅配を処理しましたか？」という質問で、shipmentsとdepotsをdepot_nameで結合し、異なる地域の2拠点が同名のため、件数が水増しされました。\n\n両テーブルにはdepot_idがありますが、Unity Catalogに主キー・外部キー制約は宣言されていません。列の説明は正確です。\n\n同じ3テーブルを別チーム所有の2つのGenie Agentも使うため、基盤責任者は、各Agentで手作業を繰り返さず、すべてが取り込む1つのメタデータ修正を望んでいます。\n\n正確さへの効果が最も高い変更はどれですか？",
+ "options_ja": [
+  "このGenie Agentのknowledge storeにshipments.depot_idからdepots.depot_idへの多対一の結合関係を追加する。",
+  "遅配の質問に対しdepot_idで結合するSQL例を追加し、似た依頼でその結合を使わせる。",
+  "shipmentsとdepotsはdepot_nameではなくdepot_idで結合するという一般テキスト指示を追加する。",
+  "Unity Catalogでdepotsのdepot_idを主キー、shipmentsのdepot_idを外部キーとして宣言し、Genieのknowledge miningに結合を保存させる。"
+ ],
+ "explanation_ja": "複数のGenieで共有する関係は、共通のUnity Catalogメタデータで定義します。IDによる主キー・外部キーの関係を示せば、名前の一致だけで結合する誤りを減らせます。「共有する意味や関係はカタログで一度定義」が基本です。Genie内だけの例や指示では、他のAgentにも同じ修正が必要になります。",
+ "distractors_ja": [
+  "このAgentでは役立ちますが、他のAgentへ共通に適用する修正ではありません。",
+  "この質問に近い例へ依存し、他のAgentには別途設定が必要です。",
+  "一般指示もこのAgent内にとどまり、共有メタデータの要件を満たしません。",
+  "正解です。共通のデータ関係をカタログに定義し、各Agentで活用します。"
+ ],
+ "validation": "提供されたMock Exam 1 問24。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

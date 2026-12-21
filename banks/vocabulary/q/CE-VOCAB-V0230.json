@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\ndecision",
+ "stem_ja": "「decision」の意味として最も適切なものを選んでください。",
+ "options": [
+  "互いに重ならない・独立した",
+  "決める・判断・意思決定",
+  "インシデント・障害案件",
+  "出典を示す・引用・出典参照"
+ ],
+ "options_ja": [
+  "互いに重ならない・独立した",
+  "決める・判断・意思決定",
+  "インシデント・障害案件",
+  "出典を示す・引用・出典参照"
+ ],
+ "explanation_ja": "decision ＝ 決める・判断・意思決定。",
+ "distractors_ja": [
+  "これは disjoint の意味です。decision は「決める・判断・意思決定」です。",
+  "正解。decision は「決める・判断・意思決定」です。",
+  "これは incident の意味です。decision は「決める・判断・意思決定」です。",
+  "これは citation の意味です。decision は「決める・判断・意思決定」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

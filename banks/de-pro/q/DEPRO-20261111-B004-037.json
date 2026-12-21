@@ -1,0 +1,33 @@
+{
+ "stem": "A Spark workload performs several wide transformations, including joins, sorts, and aggregations. Some partitions exceed the available execution memory and spill intermediate data to local disk.\n\nWhich two Spark UI pages provide the primary metrics for diagnosing this spill?",
+ "options": [
+  "A. The Stage detail page and the Query detail page.",
+  "B. The Stage detail page and executor log files.",
+  "C. Driver and executor log files.",
+  "D. The Executor detail page and executor log files."
+ ],
+ "stem_ja": "Sparkワークロードが、結合・ソート・集計などの広い変換を実行します。一部のパーティションが実行メモリを超え、中間データをローカルディスクへスピルします。\n\nこのスピルの診断で、主要メトリクスを得られるSpark UIの2ページの組合せはどれですか。",
+ "options_ja": [
+  "Stage detailページとQuery detailページ。",
+  "Stage detailページとエグゼキューターログファイル。",
+  "ドライバーとエグゼキューターのログファイル。",
+  "Executor detailページとエグゼキューターログファイル。"
+ ],
+ "explanation_ja": "ステージ詳細では、どのタスクがどれだけスピルしたかを確認できます。クエリ詳細の物理計画では、原因となったソートや集計等の演算子を特定できます。「タスク別の量」と「演算子の場所」を合わせて見る組合せです。",
+ "distractors_ja": [
+  "タスク・ステージ単位の量と、物理演算子単位の原因を対応させて調べられます。",
+  "ログも補助にはなりますが、主要な数値と演算子を一緒に確認する組合せではありません。",
+  "ログだけでは、タスク・ステージと演算子ごとの主要スピルメトリクスを直接比較しにくくなります。",
+  "エグゼキューターの概要とログより、ステージ・クエリ詳細の方が対象の処理へ直接対応します。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/optimizations/spark-ui-guide/",
+ "references": [
+  "https://docs.databricks.com/aws/en/optimizations/spark-ui-guide/",
+  "https://docs.databricks.com/aws/en/optimizations/spark-ui-guide/long-spark-stage-page",
+  "https://docs.databricks.com/aws/en/compute/troubleshooting/debugging-spark-ui",
+  "https://spark.apache.org/docs/latest/web-ui.html",
+  "https://docs.databricks.com/aws/en/optimizations/spark-ui-guide/spark-memory-issues"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

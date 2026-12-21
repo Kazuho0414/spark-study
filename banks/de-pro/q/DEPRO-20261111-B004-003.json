@@ -1,0 +1,33 @@
+{
+ "stem": "A data engineer runs an interactive notebook containing several wide transformations and a Cartesian join. The final result is rendered using:\n\n```\ndisplay(df.collect())\n```\n\nDuring execution, Databricks reports that the Spark driver stopped unexpectedly, is restarting, and will automatically reattach the notebook.\n\nWhich action most directly addresses the likely cause?",
+ "options": [
+  "A. Move the notebook to single-node compute so that the driver and executor run on the same machine.",
+  "B. Refactor the notebook to prevent a large result from being materialized in the driver’s memory.",
+  "C. Use the Spark UI to identify how many jobs were assigned to each stage because the workload has too few executors.",
+  "D. Use the compute metrics UI to determine whether executor memory utilization exceeded 90%."
+ ],
+ "stem_ja": "データエンジニアが、複数の広い変換と直積結合を含む対話型ノートブックを実行します。最終結果は次で表示します。\n\n```\ndisplay(df.collect())\n```\n\n実行中、Sparkドライバーが予期せず停止して再起動中であり、ノートブックを自動再接続するという通知が出ます。\n\n考えられる原因へ最も直接対処する方法はどれですか。",
+ "options_ja": [
+  "ドライバーとエグゼキューターを同じマシンにするため、単一ノードのコンピュートへ移す。",
+  "大量の結果をドライバーのメモリへ実体化しないよう、ノートブックを作り直す。",
+  "エグゼキューターが少なすぎるため、Spark UIで各ステージに割り当てられたジョブ数を調べる。",
+  "コンピュートメトリクスUIで、エグゼキューターメモリ使用率が90%を超えたかを調べる。"
+ ],
+ "explanation_ja": "collectは結果の全行をドライバーへ集めます。直積で増えた大量データを集約すると、ドライバーメモリ不足を起こし得ます。必要な分だけ表示する、分散のまま集計・保存するなど、収集量を減らすのが直接的な対策です。ワーカーを増やすだけでは収集先の容量は解決しません。",
+ "distractors_ja": [
+  "分散資源も失い、大量結果をドライバーへ集める問題は残ります。",
+  "停止したドライバーへ全件を集めるcollectを避け、原因に直接対処します。",
+  "ジョブとステージの関係が逆であり、全件収集によるドライバー負荷への対処にもなりません。",
+  "停止したのはドライバーです。エグゼキューターの使用率だけでは直接的な原因対処になりません。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.collect.html",
+ "references": [
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.collect.html",
+  "https://docs.databricks.com/aws/en/compute/configure",
+  "https://docs.databricks.com/aws/en/compute/troubleshooting/debugging-spark-ui?utm_source=chatgpt.com",
+  "https://docs.databricks.com/aws/en/compute/troubleshooting/debugging-spark-ui",
+  "https://docs.databricks.com/aws/en/compute/cluster-metrics"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

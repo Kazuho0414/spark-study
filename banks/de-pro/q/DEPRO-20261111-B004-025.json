@@ -1,0 +1,32 @@
+{
+ "stem": "A team is developing several datasets in a Lakeflow Spark Declarative Pipeline. Many datasets require the same expectations, and the team wants to maintain those rules centrally rather than duplicating them in every dataset declaration.\n\nWhich approach supports centrally managed, reusable data-quality rules?",
+ "options": [
+  "A. Apply constraints after pipeline execution by using a separate job that reads the pipeline configuration files.",
+  "B. Define rules as global Python variables and assume they are automatically shared across every pipeline notebook and source file.",
+  "C. Store the rules in a separate Databricks notebook and import that notebook as a Python library from every pipeline source file.",
+  "D. Store the rules in an external Delta table, identify that table through pipeline configuration, load the applicable rules into a dictionary, and apply them with expectation decorators."
+ ],
+ "stem_ja": "チームがLakeflow Spark Declarative Pipelineで複数のデータセットを開発しています。多数のデータセットで同じ期待値制約が必要なため、宣言ごとに複製せず中央で規則を管理したいと考えています。\n\n一元管理したデータ品質規則を再利用できる方法はどれですか。",
+ "options_ja": [
+  "パイプライン実行後に、設定ファイルを読む別ジョブで制約を適用する。",
+  "規則をグローバルPython変数にし、全ノートブックとソースファイルへ自動共有されると考える。",
+  "別Databricksノートブックへ規則を保存し、各パイプラインソースからPythonライブラリとしてそのノートブックをインポートする。",
+  "外部Deltaテーブルへ規則を保存し、パイプライン設定でその表を指定する。必要な規則を辞書へ読み込み、期待値デコレーターで適用する。"
+ ],
+ "explanation_ja": "規則を変換コードから分離し、Deltaテーブルなどの中央リポジトリーで管理します。各データセットは必要な名前と条件を辞書へ読み込み、expect_all等で適用できます。Pythonグローバル変数が全ファイルへ自動共有されるわけではありません。",
+ "distractors_ja": [
+  "実行後の別処理では、パイプライン内の期待値制約として中央規則を再利用する仕組みになりません。",
+  "グローバル変数は全ノートブック・ファイルへ自動共有されません。明示的な読込みが必要です。",
+  "ノートブック自体を通常のPythonライブラリとしてimportする前提が不適切です。",
+  "中央規則を設定と辞書を介して読み、各データセットの期待値へ再利用できます。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/ldp/expectations",
+ "references": [
+  "https://docs.databricks.com/aws/en/ldp/expectations",
+  "https://docs.databricks.com/aws/en/ldp/expectation-patterns",
+  "https://docs.databricks.com/aws/en/ldp/developer/ldp-python-ref-expectations",
+  "https://docs.databricks.com/aws/en/ldp/monitor-event-logs"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

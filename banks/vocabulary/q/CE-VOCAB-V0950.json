@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nreserved",
+ "stem_ja": "「reserved」の意味として最も適切なものを選んでください。",
+ "options": [
+  "保持する・損なわず残す",
+  "確保する・予約する・予約済みの",
+  "再発注する・順序を並べ直す",
+  "提供する・配信する・サービス"
+ ],
+ "options_ja": [
+  "保持する・損なわず残す",
+  "確保する・予約する・予約済みの",
+  "再発注する・順序を並べ直す",
+  "提供する・配信する・サービス"
+ ],
+ "explanation_ja": "reserved ＝ 確保する・予約する・予約済みの。",
+ "distractors_ja": [
+  "これは preserve の意味です。reserved は「確保する・予約する・予約済みの」です。",
+  "正解。reserved は「確保する・予約する・予約済みの」です。",
+  "これは reorder の意味です。reserved は「確保する・予約する・予約済みの」です。",
+  "これは serve の意味です。reserved は「確保する・予約する・予約済みの」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

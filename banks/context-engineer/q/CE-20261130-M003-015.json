@@ -1,0 +1,31 @@
+{
+ "stem": "A SaaS firm's service-desk agent keeps incident notes as memories in a Lakebase table with the columns ticket_id, entry_ts, author and note. To write a shift hand-off, it recalls the notes for one ticket through a Databricks AI Search similarity query on an index built from a Delta copy of that table. The trace shows:\n\n```\ntool: ai_search.query(\"notes for INC-48213\", num_results=5)\n  -> INC-48231  2026-10-12 09:14  \"restarted gateway pod\"\n  -> INC-48213  2026-10-12 08:02  \"customer reports 502s\"\n  -> INC-84213  2026-10-11 17:40  \"DNS change rolled back\"\n  -> INC-48213  2026-10-12 10:30  \"rollback requested\"\n  -> INC-48123  2026-10-10 11:05  \"cert renewed\"\n```\n\nTicket INC-48213 has seven notes. The hand-off goes to the next on-call engineer, who acts on it without opening the ticket system, so a missing note can lead to a repeated or conflicting fix.\n\nThe hand-off must contain every note of that ticket, in time order, and nothing from other tickets.\n\nWhich retrieval should the agent use?",
+ "options": [
+  "Keep the similarity search but raise num_results from 5 to 50, so that every note of INC-48213 is far more likely to appear among the returned results.",
+  "Query the Lakebase table with an equality predicate on ticket_id ordered by entry_ts, and keep AI Search for questions that are phrased by meaning.",
+  "Keep the similarity search but add a reranking step, so that the notes with the closest matching ticket number move to the top.",
+  "Rewrite the query text to repeat the ticket number several times, so that its embedding lands closer to the notes of that ticket."
+ ],
+ "source_explanation": "Similarity search ranks by how close the meaning of the text is, and ticket numbers that differ by a swapped digit look almost the same to an embedding, which is why notes from INC-48231 and INC-84213 came back. A ranked top-k list also cannot promise that all seven notes are returned.\n\nWhen the query names an exact key and needs every matching row in a fixed order, a structured query with an equality predicate and ORDER BY is the right mechanism.\n\nIn practice: route ID lookups and \"give me all of X\" requests to SQL, and keep AI Search for questions where the wording varies.\n\nResources:\n• [Databricks Docs — Query an AI Search index](https://docs.databricks.com/aws/en/vector-search/query-vector-search)\n• [Databricks Docs — Lakebase Postgres](https://docs.databricks.com/aws/en/oltp/projects/)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://docs.databricks.com/aws/en/vector-search/query-vector-search",
+  "https://docs.databricks.com/aws/en/oltp/projects/"
+ ],
+ "stem_ja": "SaaSのインシデント対応アシスタントは、Lakebaseにticket_id、entry_ts、author、noteを持つインシデントのメモを保存しています。意味検索のため、このデータのDeltaコピーからAI Searchインデックスも作成しています。\n\n```\ntool: ai_search.query(\"notes for INC-48213\", num_results=5)\n  -> INC-48231  2026-10-12 09:14  \"restarted gateway pod\"\n  -> INC-48213  2026-10-12 08:02  \"customer reports 502s\"\n  -> INC-84213  2026-10-11 17:40  \"DNS change rolled back\"\n  -> INC-48213  2026-10-12 10:30  \"rollback requested\"\n  -> INC-48123  2026-10-10 11:05  \"cert renewed\"\n```\n\n対象チケットには7件のメモがあります。次のエンジニアはチケットシステムを開かずに引き継ぎ内容だけで対応するため、メモを落とすと、修正を繰り返したり、矛盾する修正を行ったりします。必要なのは、対象チケットのすべてのメモを時刻順に、ほかのチケットを含めず取得することです。\n\nどの変更が適していますか。",
+ "options_ja": [
+  "num_resultsを5から50へ増やし、対象チケットのすべてのメモが検索結果に入る可能性を高めます。",
+  "Lakebaseをticket_idの完全一致で照会し、entry_tsで並べ替えます。意味による探索にはAI Searchを残します。",
+  "検索結果を再ランキングし、チケット番号が最も近いメモを優先します。",
+  "埋め込みが識別子を重視するように、クエリ内で対象チケットIDを何度も繰り返します。"
+ ],
+ "explanation_ja": "求めているのは意味が近い上位文書ではなく、特定IDの完全な集合を時刻順で取得することです。SQLでticket_idを完全一致させ、entry_tsで並べれば、件数上限や類似した別IDに左右されません。正確なID・期間・全件取得の条件がある場合は、意味検索より構造化検索を選びます。",
+ "distractors_ja": [
+  "上位件数を増やしても全件取得や別チケットの除外は保証されません。",
+  "完全一致の絞り込みと明示的な並べ替えが、全件・対象限定・時刻順という要件に直接対応します。",
+  "似た番号と正しい番号は別物です。再ランキングは集合の完全性を保証しません。",
+  "識別子を繰り返しても、類似検索は完全一致のデータベース照会にはなりません。"
+ ],
+ "validation": "提供されたMock Exam 3 問15。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

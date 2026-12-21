@@ -1,0 +1,52 @@
+{
+ "stem": "A data engineer continuously ingests JSON files with Databricks Auto Loader. The stream does not configure rescuedDataColumn and uses an explicitly declared schema and sends records considered invalid to `badRecordsPath`.\n\nSome quarantined records are syntactically valid JSON. What is the most likely explanation?",
+ "options": [
+  "A. One or more JSON fields contain values that cannot be parsed according to the declared `INT` data types.",
+  "B. The bad-records directory has accumulated many small files, causing valid records to be classified as invalid.",
+  "C. Auto Loader requires `cloudFiles.quarantineMode=\"rescue\"`, but this option was not configured.",
+  "D. The source must have changed from JSON Lines to multiline JSON."
+ ],
+ "stem_ja": "データエンジニアは、Databricks Auto LoaderでJSONファイルを継続的に取り込んでいます。rescuedDataColumnは設定せず、明示的なスキーマを使い、不正と判定されたレコードをbadRecordsPathへ送ります。\n\n隔離されたレコードの一部は、JSONの構文としては正しいものでした。最も考えられる理由はどれですか。",
+ "options_ja": [
+  "JSONの一部フィールドに、宣言されたINT型として解析できない値がある。",
+  "不正データディレクトリに小さなファイルが多くなり、正常レコードが不正扱いになった。",
+  "必須のcloudFiles.quarantineMode=\"rescue\"が設定されていない。",
+  "JSON Linesから複数行JSONへソースが変わったはずである。"
+ ],
+ "explanation_ja": "JSON文法が正しくても、宣言された型へ値を変換できなければ読取り上の不正データとなる場合があります。ただしrescuedDataColumnを使う場合、型不一致は救済列へ入り、badRecordsPathへ送られない点に注意が必要です。構文エラーとスキーマ不一致を分けて考える問題です。",
+ "distractors_ja": [
+  "構文が正しいJSONでも、文字列などを宣言された整数型へ変換できなければ問題になります。",
+  "保存先のファイル数は、入力レコードの型やJSON構文の正当性を変えません。",
+  "提示されたquarantineModeオプションは、Auto Loaderで必須の設定ではありません。",
+  "複数行形式の変更も解析問題の原因になりますが、設問から必ずそうだとは判断できません。"
+ ],
+ "source_url": "https://docs.databricks.com/gcp/en/ingestion/cloud-object-storage/auto-loader/schema",
+ "references": [
+  "https://docs.databricks.com/gcp/en/ingestion/cloud-object-storage/auto-loader/schema",
+  "https://docs.databricks.com/gcp/en/ldp/streaming-table-schema-evolution",
+  "https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/schema",
+  "https://docs.databricks.com/aws/en/query/formats/json",
+  "https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/best-practices",
+  "https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。",
+ "revision": {
+  "id": "DEPRO-JA-20261111",
+  "reason": "型不一致が救済列へ入る構成との曖昧さを避けるため、rescuedDataColumn未設定を明記。正解Aは維持。",
+  "original_correct": [
+   "A"
+  ],
+  "original_stem": "A data engineer continuously ingests JSON files with Databricks Auto Loader. The stream uses an explicitly declared schema and sends records considered invalid to `badRecordsPath`.\n\nSome quarantined records are syntactically valid JSON. What is the most likely explanation?",
+  "original_options": [
+   "A. One or more JSON fields contain values that cannot be parsed according to the declared `INT` data types.",
+   "B. The bad-records directory has accumulated many small files, causing valid records to be classified as invalid.",
+   "C. Auto Loader requires `cloudFiles.quarantineMode=\"rescue\"`, but this option was not configured.",
+   "D. The source must have changed from JSON Lines to multiline JSON."
+  ],
+  "sources": [
+   "https://docs.databricks.com/gcp/en/ingestion/cloud-object-storage/auto-loader/schema",
+   "https://docs.databricks.com/gcp/en/ldp/streaming-table-schema-evolution"
+  ]
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nentity",
+ "stem_ja": "「entity」の意味として最も適切なものを選んでください。",
+ "options": [
+  "エンティティ・識別可能な対象",
+  "キー・重要な",
+  "意味・意味に基づく・意味的に",
+  "中間の・途中段階の"
+ ],
+ "options_ja": [
+  "エンティティ・識別可能な対象",
+  "キー・重要な",
+  "意味・意味に基づく・意味的に",
+  "中間の・途中段階の"
+ ],
+ "explanation_ja": "entity ＝ エンティティ・識別可能な対象。",
+ "distractors_ja": [
+  "正解。entity は「エンティティ・識別可能な対象」です。",
+  "これは key の意味です。entity は「エンティティ・識別可能な対象」です。",
+  "これは semantic の意味です。entity は「エンティティ・識別可能な対象」です。",
+  "これは intermediate の意味です。entity は「エンティティ・識別可能な対象」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

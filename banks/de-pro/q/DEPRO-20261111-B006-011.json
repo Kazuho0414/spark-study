@@ -1,0 +1,32 @@
+{
+ "stem": "A healthcare claims pipeline stores its quality rules in a JSON metadata file. The file contains a separate list of named SQL constraints for each dataset, including:\n\n```\n{\n  \"claims\": [\n    {\n      \"name\": \"valid_patient_id\",\n      \"constraint\": \"patient_id IS NOT NULL\"\n    },\n    {\n      \"name\": \"non_negative_amount\",\n      \"constraint\": \"claim_amount >= 0\"\n    }\n  ]\n}\n```\n\nThe pipeline must load and apply the rules associated with `claims` without embedding each rule directly in the table declaration.\n\nWhich approach satisfies this requirement?",
+ "options": [
+  "A.\n\nDefine a SQL `CONSTRAINT` clause that directly references the path of the JSON metadata file.",
+  "B.\n\nLoad the JSON file, convert the `claims` entries into a Python dictionary, and pass that dictionary to `@dp.expect_all`.\n\n```\nclaims_rules = {\n    rule[\"name\"]: rule[\"constraint\"]\n    for rule in metadata[\"claims\"]\n}\n \n@dp.table\n@dp.expect_all(claims_rules)\ndef claims():\n    return spark.readStream.table(\"claims_bronze\")\n```",
+  "C.\n\nCall an external validation API for every record and send the JSON rules with each request.",
+  "D.\n\nWrite a separate `@dp.expect` decorator for every rule directly in the `claims` table definition."
+ ],
+ "stem_ja": "医療保険請求のパイプラインは、品質ルールをJSONメタデータファイルへ保存しています。データセットごとに、名前付きSQL制約のリストがあり、例は次のとおりです。\n\n```\n{\n  \"claims\": [\n    {\n      \"name\": \"valid_patient_id\",\n      \"constraint\": \"patient_id IS NOT NULL\"\n    },\n    {\n      \"name\": \"non_negative_amount\",\n      \"constraint\": \"claim_amount >= 0\"\n    }\n  ]\n}\n```\n\n各ルールをテーブル宣言へ直接埋め込まず、claims用のルールを読み込んで適用する必要があります。\n\n要件を満たす方法はどれですか。",
+ "options_ja": [
+  "JSONメタデータファイルのパスを直接参照するSQL CONSTRAINT句を定義する。",
+  "JSONを読み込み、claimsの項目をPython辞書へ変換し、@dp.expect_allへ渡す。\n\n```\nclaims_rules = {\n    rule[\"name\"]: rule[\"constraint\"]\n    for rule in metadata[\"claims\"]\n}\n\n@dp.table\n@dp.expect_all(claims_rules)\ndef claims():\n    return spark.readStream.table(\"claims_bronze\")\n```",
+  "全レコードで外部検証APIを呼び、毎回JSONルールを送る。",
+  "claimsのテーブル定義に、ルールごとの@dp.expectを直接記述する。"
+ ],
+ "explanation_ja": "expect_allは「期待値の名前→SQL条件」という辞書を受け取ります。JSONを読み、その辞書へ変換すれば、データセット別のルールを宣言から分離できます。SQL制約へJSONのパスを書くだけでルールが読まれるわけではありません。外部メタデータの形式とAPIが受け取る形式をつなぐ処理が必要です。",
+ "distractors_ja": [
+  "SQLのCONSTRAINTがJSONのパスからルールを自動読込みする構文ではありません。",
+  "メタデータを名前と条件の辞書へ変換し、まとめて期待値を適用できます。",
+  "行ごとの外部通信が増え、ルールを宣言から分離して適用する要件に対して過剰です。",
+  "ルールをテーブル定義へ直接埋め込むため、明示された要件に反します。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/ldp/expectations",
+ "references": [
+  "https://docs.databricks.com/aws/en/ldp/expectations",
+  "https://docs.databricks.com/aws/en/ldp/expectation-patterns",
+  "https://docs.databricks.com/aws/en/ldp/developer/ldp-python-ref-expectations",
+  "https://docs.databricks.com/aws/en/ldp/developer/python-ref"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

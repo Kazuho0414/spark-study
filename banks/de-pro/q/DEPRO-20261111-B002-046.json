@@ -1,0 +1,35 @@
+{
+ "stem": "An automation submits the following payload to the Databricks Jobs API endpoint `POST /api/2.0/jobs/create`:\n\n```\n{\n  \"name\": \"Ingest new data\",\n  \"existing_cluster_id\": \"6015-954420-peace720\",\n  \"notebook_task\": {\n    \"notebook_path\": \"/Prod/ingest.py\"\n  }\n}\n```\n\nAssume the referenced cluster and notebook exist and all necessary permissions are configured. What happens if the request is successfully submitted three separate times?",
+ "options": [
+  "A. Three jobs are created and automatically scheduled to run once per day.",
+  "B. The notebook runs three times on newly created job clusters based on the specified cluster.",
+  "C. Three distinct jobs named `Ingest new data` are created, but none starts running automatically.",
+  "D. One job is created, and subsequent requests update that job without running it.",
+  "E. The notebook runs three times on the specified existing all-purpose cluster."
+ ],
+ "stem_ja": "自動化処理が、Databricks Jobs APIのPOST /api/2.0/jobs/createへ、次のペイロードを送ります。\n\n```\n{\n  \"name\": \"Ingest new data\",\n  \"existing_cluster_id\": \"6015-954420-peace720\",\n  \"notebook_task\": {\n    \"notebook_path\": \"/Prod/ingest.py\"\n  }\n}\n```\n\n参照するクラスターとノートブックは存在し、必要な権限もすべて設定されているものとします。このリクエストを別々に3回送信し、すべて成功した場合、どうなりますか。",
+ "options_ja": [
+  "3つのジョブが作成され、毎日1回実行するよう自動的にスケジュールされる。",
+  "指定クラスターを基に新しく作られたジョブクラスター上で、ノートブックが3回実行される。",
+  "Ingest new dataという名前の別々のジョブが3つ作成されるが、どれも自動的には実行開始しない。",
+  "ジョブが1つ作成され、その後のリクエストはそれを更新するだけで、実行しない。",
+  "指定した既存の汎用クラスター上で、ノートブックが3回実行される。"
+ ],
+ "explanation_ja": "jobs/createはジョブ定義を新規作成するAPIで、起動のAPIではありません。同じ名前でも既存ジョブの更新とはならず、成功した呼び出しごとに別のjob_idができます。スケジュールもないため、作成した3つのジョブは自動実行されません。",
+ "distractors_ja": [
+  "scheduleが指定されておらず、毎日の自動実行は設定されません。",
+  "createは実行を開始せず、指定もexisting_cluster_idです。",
+  "定義を3つ新規作成し、実行開始とは分離されます。",
+  "名前による自動更新ではなく、新しいジョブが作成されます。",
+  "その場で実行するrun-nowやruns/submitの呼び出しではありません。"
+ ],
+ "source_url": "https://docs.databricks.com/api/workspace/jobs/create",
+ "references": [
+  "https://docs.databricks.com/api/workspace/jobs/create",
+  "https://docs.databricks.com/api/workspace/jobs/runnow",
+  "https://docs.databricks.com/aws/en/reference/jobs-2.0-api",
+  "https://docs.databricks.com/api/workspace/jobs/update"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

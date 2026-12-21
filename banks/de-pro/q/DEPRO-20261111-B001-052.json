@@ -1,0 +1,38 @@
+{
+ "stem": "A data science team frequently searches a `review STRING` column to determine whether any of 30 keywords appear in free-form customer reviews. The source data is currently stored in Parquet.\n\nA junior engineer suggests that simply converting the dataset to a Delta table will significantly accelerate these keyword searches.\n\nWhich response is correct?",
+ "options": [
+  "A. Converting to Delta alone will not materially accelerate keyword-containment queries because Delta’s standard file statistics are not a full-text index and are poorly suited to long, free-form text.",
+  "B. Delta tables cannot store free-form text.",
+  "C. Liquid clustering on the complete `review` column will automatically optimize searches for words appearing anywhere in the text.",
+  "D. The Delta transaction log automatically creates a term-document matrix for every string column.",
+  "E. Delta Lake collects statistics only for the first four columns of every table."
+ ],
+ "stem_ja": "データサイエンスチームが、自由記述の顧客レビューを含む`review STRING`列を頻繁に検索し、30個のキーワードのどれかが含まれるかを調べています。ソースデータは現在Parquetで保存されています。\n\n若手エンジニアは、データセットをDeltaテーブルへ変換するだけで、このキーワード検索を大幅に高速化できると提案しました。\n\n正しい回答はどれですか。",
+ "options_ja": [
+  "Deltaへ変換するだけでは、キーワードの包含検索は大きく高速化しない。Deltaの標準ファイル統計は全文索引ではなく、長い自由記述テキストには適しにくいためである。",
+  "Deltaテーブルには自由記述テキストを保存できない。",
+  "review列の全文を使ってリキッドクラスタリングすれば、文章の任意の位置に現れる単語の検索が自動的に最適化される。",
+  "Deltaトランザクションログは、すべての文字列列に対して単語・文書行列を自動作成する。",
+  "Delta Lakeは、どのテーブルでも先頭4列の統計だけを収集する。"
+ ],
+ "explanation_ja": "Deltaの標準統計は、ファイルごとの最小値・最大値・NULL数などであり、文章の各単語を索引化するものではありません。長い文字列に「単語が含まれるか」という条件は、この統計だけでは絞り込みにくい用途です。「Delta化＝全文検索索引の自動作成」ではありません。",
+ "distractors_ja": [
+  "統計によるデータスキッピングと、単語を探す全文検索を正しく区別しています。",
+  "STRING型で自由記述テキストを保存することはできます。",
+  "文字列全体による配置は、任意の内部キーワードの索引にはなりません。",
+  "標準のDeltaログが単語・文書行列を作る機能はありません。",
+  "先頭4列という説明は誤りで、統計対象は設定やテーブル種別にも依存します。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/tables/data-skipping",
+ "references": [
+  "https://docs.databricks.com/aws/en/tables/data-skipping",
+  "https://docs.databricks.com/aws/en/optimizations/full-text-search-indexes",
+  "https://docs.databricks.com/aws/en/delta/clustering",
+  "https://docs.databricks.com/aws/en/sql/language-manual/functions/search",
+  "https://docs.databricks.com/aws/en/sql/language-manual/functions/isearch",
+  "https://docs.databricks.com/aws/en/sql/language-manual/functions/contains",
+  "https://docs.databricks.com/aws/en/ai-search/ai-search"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

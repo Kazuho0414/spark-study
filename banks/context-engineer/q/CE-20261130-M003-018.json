@@ -1,0 +1,30 @@
+{
+ "stem": "A law firm's research agent must find which of 4,000 client contracts in a Unity Catalog volume renew in the next 60 days. Loading the full text of every contract into the prompt overflows the context, and loading only the top 10 similarity matches misses most renewals.\n\nWhich context should the agent start with?",
+ "options": [
+  "The top 50 contract chunks from AI Search for the query \"renewal date\", so the agent reads more candidate passages in one pass.",
+  "A summary of every contract written by an earlier batch job, placed in the system prompt so the whole set fits in context.",
+  "A table of contract paths with their renewal dates and a tool to open a file, so it reads only the due ones.",
+  "The full text of the 200 most recently modified contracts, since recent edits suggest a renewal is near."
+ ],
+ "source_explanation": "Some tasks need a complete, exact filter over many documents, which neither a full-text dump nor similarity search gives. Starting the agent with lightweight identifiers, such as file paths with useful metadata, lets it select the right documents and then load only those through a tool.\n\nThis is the just-in-time pattern: references in context, content on demand.\n\nIn practice: when a task filters on a field like a date, put that field in metadata the agent can scan, not in the text it has to read.\n\nResources:\n• [Anthropic Engineering — Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
+ ],
+ "stem_ja": "法律事務所の調査エージェントは、Unity Catalogボリュームにある4,000件の顧客契約のうち、今後60日以内に更新される契約を見つける必要があります。全契約の全文をプロンプトへ読み込むとコンテキストがあふれ、類似検索の上位10件だけを読み込むと大半の更新を見落とします。\n\nエージェントはどのコンテキストから開始すべきですか。",
+ "options_ja": [
+  "「更新日」というクエリに対するAI Searchの上位50個の契約チャンクを渡し、より多くの候補箇所を一度に読ませます。",
+  "先行するバッチ処理が書いた全契約の要約をシステムプロンプトに含め、集合全体がコンテキストに収まるようにします。",
+  "契約ファイルのパスと更新日のテーブル、およびファイルを開くツールを渡し、更新期日の来る契約だけを読ませます。",
+  "最近編集された契約は更新が近いと考え、最も最近変更された200件の契約の全文を渡します。"
+ ],
+ "explanation_ja": "「60日以内」は日付による正確な絞り込みであり、意味の近さや最近の編集順では全件を拾えません。更新日とファイルパスという軽量なメタデータを使い、対象が決まってから本文を必要時に取得します。「対象の特定は構造化条件、詳細の確認は必要時の読み込み」と分けるのが要点です。",
+ "distractors_ja": [
+  "件数を増やしても、期日に該当するすべての契約を取得できる保証はありません。",
+  "全契約の要約を常に渡す必要はなく、要約時の更新日の欠落や陳腐化も考慮が必要です。",
+  "正確な期日で対象を絞り、必要な契約の本文だけを取得するため、漏れと入力量の両方に対応できます。",
+  "編集日時と更新日は別の情報です。古い契約でも更新対象になり得ます。"
+ ],
+ "validation": "提供されたMock Exam 3 問18。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

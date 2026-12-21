@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nunavailable",
+ "stem_ja": "「unavailable」の意味として最も適切なものを選んでください。",
+ "options": [
+  "不要な",
+  "不十分な",
+  "利用できない・使用不可の",
+  "誤った・誤って"
+ ],
+ "options_ja": [
+  "不要な",
+  "不十分な",
+  "利用できない・使用不可の",
+  "誤った・誤って"
+ ],
+ "explanation_ja": "unavailable ＝ 利用できない・使用不可の。\n否定・限定・例外・必須条件を読み落とすと選択の向きが逆になる。",
+ "distractors_ja": [
+  "これは unnecessary の意味です。unavailable は「利用できない・使用不可の」です。",
+  "これは insufficient の意味です。unavailable は「利用できない・使用不可の」です。",
+  "正解。unavailable は「利用できない・使用不可の」です。",
+  "これは incorrect の意味です。unavailable は「利用できない・使用不可の」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

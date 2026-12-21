@@ -1,0 +1,32 @@
+{
+ "stem": "A security analytics workload enriches approximately five billion network events with country information. Each event contains:\n\n- \n`event_id`\n\n- \n`ip_int`, representing an IPv4 address numerically\n\nA reference dataset contains approximately two million ranges with:\n\n- \n`start_ip_int`\n\n- \n`end_ip_int`\n\n- \n`country`\n\nThe enrichment currently uses this point-in-interval join:\n\n```\nSELECT\n    n.event_id,\n    n.ip_int,\n    r.country\nFROM network_events AS n\nJOIN ip_ranges AS r\n  ON n.ip_int BETWEEN r.start_ip_int AND r.end_ip_int;\n```\n\nWhich modification is most likely to provide the greatest performance improvement while preserving the join’s result?",
+ "options": [
+  "A.\n\nIncrease the number of shuffle partitions:\n\n```\nSET spark.sql.shuffle.partitions = 10000;\n```",
+  "B.\n\nForce a sort-merge strategy:\n\n```\nSELECT /*+ MERGE(r) */ ...\n```",
+  "C.\n\nBroadcast the complete range dataset:\n\n```\nSELECT /*+ BROADCAST(r) */ ...\n```",
+  "D.\n\nEnable range-join optimization using the selected bin size:\n\n```\nSELECT /*+ RANGE_JOIN(r, 65536) */\n    n.event_id,\n    n.ip_int,\n    r.country\nFROM network_events AS n\nJOIN ip_ranges AS r\n  ON n.ip_int BETWEEN r.start_ip_int AND r.end_ip_int;\n```"
+ ],
+ "stem_ja": "セキュリティ分析処理は、約50億件のネットワークイベントへ国情報を付けます。各イベントにevent_idと、IPv4を数値化したip_intがあります。\n\n参照データは約200万範囲で、start_ip_int、end_ip_int、countryを持ちます。現在の付加処理は、次の点と区間の結合です。\n\n```\nSELECT\n    n.event_id,\n    n.ip_int,\n    r.country\nFROM network_events AS n\nJOIN ip_ranges AS r\n  ON n.ip_int BETWEEN r.start_ip_int AND r.end_ip_int;\n```\n\n結果を保ちながら、最も大きな性能改善が期待できる変更はどれですか。",
+ "options_ja": [
+  "シャッフルパーティションを増やす：\n\n```\nSET spark.sql.shuffle.partitions = 10000;\n```",
+  "ソートマージ方式を強制する：\n\n```\nSELECT /*+ MERGE(r) */ ...\n```",
+  "範囲データ全体をブロードキャストする：\n\n```\nSELECT /*+ BROADCAST(r) */ ...\n```",
+  "指定したbin sizeで範囲結合の最適化を有効にする：\n\n```\nSELECT /*+ RANGE_JOIN(r, 65536) */\n    n.event_id,\n    n.ip_int,\n    r.country\nFROM network_events AS n\nJOIN ip_ranges AS r\n  ON n.ip_int BETWEEN r.start_ip_int AND r.end_ip_int;\n```"
+ ],
+ "explanation_ja": "BETWEENによる点と区間の結合にはrange join最適化が適します。binで候補範囲を狭め、総当たりに近い比較を減らせます。65536が常に最適とは限らず、データに合わせた調整は必要です。ブロードキャストでも非等価結合は可能ですが、大量の範囲との比較をそれだけで効率化できるとは限りません。",
+ "distractors_ja": [
+  "分割数を増やすだけでは、点と多数の区間を照合する根本的な計算量を改善しません。",
+  "等価条件のない範囲結合へソートマージを強制する方法は、この問題の直接的な最適化ではありません。",
+  "配布コストを変えても非等価条件の大量比較が残り、範囲索引のような候補削減にはなりません。",
+  "範囲条件に特化した最適化で比較候補を絞るため、この規模の結合で有力な改善です。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/optimizations/range-join",
+ "references": [
+  "https://docs.databricks.com/aws/en/optimizations/range-join",
+  "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-qry-select-hints",
+  "https://docs.databricks.com/aws/en/transform/join",
+  "https://docs.databricks.com/aws/en/lakehouse-architecture/performance-efficiency/best-practices"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

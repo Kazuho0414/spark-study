@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nsearch",
+ "stem_ja": "「search」の意味として最も適切なものを選んでください。",
+ "options": [
+  "保存する・保存先・ストレージ",
+  "提供する・配信する・サービス",
+  "検索する・検索",
+  "ベクトル・数値表現"
+ ],
+ "options_ja": [
+  "保存する・保存先・ストレージ",
+  "提供する・配信する・サービス",
+  "検索する・検索",
+  "ベクトル・数値表現"
+ ],
+ "explanation_ja": "search ＝ 検索する・検索。\nsemantic/vector検索、keyword/full-text検索、hybrid検索の役割を区別する。",
+ "distractors_ja": [
+  "これは store の意味です。search は「検索する・検索」です。",
+  "これは serve の意味です。search は「検索する・検索」です。",
+  "正解。search は「検索する・検索」です。",
+  "これは vector の意味です。search は「検索する・検索」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

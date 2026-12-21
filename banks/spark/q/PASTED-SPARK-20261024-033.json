@@ -1,0 +1,46 @@
+{
+ "stem": "A data analyst at an e-commerce company needs to process daily sales data consisting of approximately 50,000 records stored in a single CSV file, with a total size of around 20 MB. The analyst must perform aggregations and generate a summary report.\n\nWhich approach would be most appropriate for this scenario?",
+ "options": [
+  "A.\nDeploy a real-time streaming pipeline using Spark Streaming to process the incoming data.",
+  "B.\nUse a local Python script with the pandas library to load and analyze the CSV file.",
+  "C.\nSet up Apache Spark on a distributed cluster to process the data in parallel.",
+  "D.\nConfigure a Hadoop ecosystem with HDFS and MapReduce to perform distributed processing."
+ ],
+ "explanation_ja": "20MB程度の単一ファイルでは、通常はpandas等の単一マシン処理のほうが構成負担が小さい。",
+ "distractors_ja": [
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。"
+ ],
+ "source_url": "https://pandas.pydata.org/docs/reference/api/pandas.read_csv.html",
+ "source_explanation": "Correct Answer: B. Use a local Python script with the pandas library to load and analyze the CSV file.\n\nExplanation:\n\nThe dataset described in the scenario is:\n\n- \n50,000 records\n\n- \n~20 MB file size\n\n- \nStored in a single CSV file\n\nThis is a small dataset that easily fits into memory on a single machine. Using distributed systems such as Spark or Hadoop would introduce unnecessary complexity and overhead.\n\nA simple Python script using pandas is the most appropriate solution because:\n\n- \npandas loads datasets directly into memory\n\n- \nIt provides efficient aggregation functions (`groupby`, `sum`, `mean`, etc.)\n\n- \nIt requires minimal setup\n\n- \nIt executes faster than distributed frameworks for small datasets\n\nExample approach:\n\n```\nimport pandas as pd\n \ndf = pd.read_csv(\"sales.csv\")\nsummary = df.groupby(\"region\")[\"sales_amount\"].sum()\nprint(summary)\n```\n\nFor datasets of this size, pandas is typically faster and simpler than Spark because Spark introduces overhead related to cluster coordination and distributed execution.\n\nOfficial documentation:\n[https://pandas.pydata.org/docs/reference/api/pandas.read_csv.html](https://pandas.pydata.org/docs/reference/api/pandas.read_csv.html)\n\nWhy the other options are not the best choice:\n\nA. Deploy a real-time streaming pipeline using Spark Streaming to process the incoming data.\nStreaming pipelines are used for continuous real-time data ingestion, not for processing a small static file.\n\nC. Set up Apache Spark on a distributed cluster to process the data in parallel.\nSpark is optimized for large-scale distributed datasets (GBs to PBs). Using Spark for a 20 MB dataset would introduce unnecessary overhead.\n\nD. Configure a Hadoop ecosystem with HDFS and MapReduce to perform distributed processing.\nHadoop and MapReduce are designed for massive distributed batch processing. Setting up such infrastructure for a 20 MB dataset would be excessive and inefficient.\n\nNeed-to-know foundational concept:\n\nData processing tools should be selected based on data size and workload complexity:\n\n- \nSmall datasets (MBs) → pandas / local scripts\n\n- \nMedium datasets (GBs) → single-node optimized processing\n\n- \nLarge datasets (TBs+) → distributed frameworks such as Spark\n\nUsing distributed systems for small workloads can actually reduce performance due to orchestration overhead.",
+ "source_option_explanations": [
+  "A. Deploy a real-time streaming pipeline using Spark Streaming to process the incoming data.\nStreaming pipelines are used for continuous real-time data ingestion, not for processing a small static file.",
+  "Correct Answer: B. Use a local Python script with the pandas library to load and analyze the CSV file.\n\nExplanation:\n\nThe dataset described in the scenario is:\n\n- \n50,000 records\n\n- \n~20 MB file size\n\n- \nStored in a single CSV file\n\nThis is a small dataset that easily fits into memory on a single machine. Using distributed systems such as Spark or Hadoop would introduce unnecessary complexity and overhead.\n\nA simple Python script using pandas is the most appropriate solution because:\n\n- \npandas loads datasets directly into memory\n\n- \nIt provides efficient aggregation functions (`groupby`, `sum`, `mean`, etc.)\n\n- \nIt requires minimal setup\n\n- \nIt executes faster than distributed frameworks for small datasets",
+  "C. Set up Apache Spark on a distributed cluster to process the data in parallel.\nSpark is optimized for large-scale distributed datasets (GBs to PBs). Using Spark for a 20 MB dataset would introduce unnecessary overhead.",
+  "D. Configure a Hadoop ecosystem with HDFS and MapReduce to perform distributed processing.\nHadoop and MapReduce are designed for massive distributed batch processing. Setting up such infrastructure for a 20 MB dataset would be excessive and inefficient."
+ ],
+ "references": [
+  "https://pandas.pydata.org/docs/reference/api/pandas.read_csv.html"
+ ],
+ "images": [],
+ "revision": null,
+ "validation": "設問・全選択肢を静的確認。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "EC企業のデータアナリストが、約50,000件、合計約20MBの日次売上データを処理する必要があります。データは1つのCSVファイルに保存されており、集約を行って概要レポートを作成します。\n\nこの状況に最も適した方法はどれですか。",
+  "options": [
+   "Spark Streamingを使うリアルタイムのストリーミングパイプラインを構築し、到着するデータを処理する。",
+   "pandasライブラリを使うローカルのPythonスクリプトで、CSVを読み込み分析する。",
+   "分散クラスターにApache Sparkを構築し、データを並列処理する。",
+   "HDFSとMapReduceを含むHadoop環境を構成し、分散処理を行う。"
+  ],
+  "explanation": "1台で十分扱える小規模なバッチ処理です。分散処理の起動や運用の費用より、ローカルpandasの単純さが有利な場面です。",
+  "reasons": [
+   "リアルタイム到着の要件がなく、構成が過剰です。",
+   "この規模なら通常は1台で扱え、手順も簡潔です。",
+   "処理は可能ですが、クラスターの準備や実行の負担が大きくなります。",
+   "このデータ量に対して運用が複雑になります。"
+  ]
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nassign",
+ "stem_ja": "「assign」の意味として最も適切なものを選んでください。",
+ "options": [
+  "連鎖・一連の処理",
+  "割り当てる・割り当て事項",
+  "分野・業務領域・ドメイン",
+  "シグナル・判断の手掛かり"
+ ],
+ "options_ja": [
+  "連鎖・一連の処理",
+  "割り当てる・割り当て事項",
+  "分野・業務領域・ドメイン",
+  "シグナル・判断の手掛かり"
+ ],
+ "explanation_ja": "assign ＝ 割り当てる・割り当て事項。",
+ "distractors_ja": [
+  "これは chain の意味です。assign は「割り当てる・割り当て事項」です。",
+  "正解。assign は「割り当てる・割り当て事項」です。",
+  "これは domain の意味です。assign は「割り当てる・割り当て事項」です。",
+  "これは signal の意味です。assign は「割り当てる・割り当て事項」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

@@ -1,0 +1,46 @@
+{
+ "stem": "A downstream reader rejects any output data file containing more than 500000 records. A Spark batch writes Parquet with many reasonably balanced partitions, but some partitions contain more records than that limit. The team does not require an exact file count or byte size. Which setting directly caps records per output file without forcing all data into one partition?",
+ "options": [
+  "spark.sql.files.maxPartitionBytes=500000",
+  "spark.sql.files.openCostInBytes=500000",
+  "spark.sql.files.maxRecordsPerFile=500000",
+  "spark.sql.shuffle.partitions=500000"
+ ],
+ "stem_ja": "A downstream reader rejects any output data file containing more than 500000 records. A Spark batch writes Parquet with many reasonably balanced partitions, but some partitions contain more records than that limit. The team does not require an exact file count or byte size. Which setting directly caps records per output file without forcing all data into one partition?",
+ "options_ja": [
+  "spark.sql.files.maxPartitionBytes=500000",
+  "spark.sql.files.openCostInBytes=500000",
+  "spark.sql.files.maxRecordsPerFile=500000",
+  "spark.sql.shuffle.partitions=500000"
+ ],
+ "explanation_ja": "maxRecordsPerFileは1出力fileへ書く最大record数を指定する。同じtaskから複数fileへ分割される場合があり、正確なfile数やbyteサイズを保証する設定ではない。",
+ "distractors_ja": [
+  "file読取時にpartitionへまとめるbyte数であり、出力record数の指定ではない。",
+  "file読取時のopen cost見積りであり、出力fileのrecord上限ではない。",
+  "正解。要求されたrecord数を直接上限指定する。",
+  "shuffle partition数であり各fileのrecord数を上限保証しない。"
+ ],
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/configuration.html"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/configuration.html",
+ "validation": "公式文書と選択肢の整合性を確認。実行未検証。",
+ "revision": null,
+ "images": [],
+ "feedback_ja": {
+  "stem": "下流の読み込みシステムは、500000件を超えるレコードを含む出力データファイルを拒否します。Sparkのバッチ処理は、比較的均等な多数のパーティションからParquetを書き込みますが、一部のパーティションのレコード数はこの制限を超えています。正確なファイル数やバイトサイズの指定は不要です。全データを1つのパーティションに集めることなく、出力ファイルごとのレコード数を直接制限する設定はどれですか？",
+  "options": [
+   "spark.sql.files.maxPartitionBytes=500000",
+   "spark.sql.files.openCostInBytes=500000",
+   "spark.sql.files.maxRecordsPerFile=500000",
+   "spark.sql.shuffle.partitions=500000"
+  ],
+  "explanation": "maxRecordsPerFileは1出力ファイルの最大行数です。同じタスクが複数ファイルを書くこともあり、ファイル数やバイト数を厳密に決める設定ではありません。",
+  "reasons": [
+   "file読取時にパーティションへまとめるbyte数であり、出力レコード数の指定ではない。",
+   "file読取時のopen cost見積りであり、出力fileのレコード上限ではない。",
+   "要求されたレコード数を直接上限指定する。",
+   "shuffle パーティション数であり各fileのレコード数を上限保証しない。"
+  ]
+ }
+}

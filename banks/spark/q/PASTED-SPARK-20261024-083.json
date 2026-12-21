@@ -1,0 +1,64 @@
+{
+ "stem": "A developer wants to experiment with Spark Connect using an existing Spark application. The developer prefers to connect to an already running local Spark Connect server without making any modifications to the existing application code.\n\nWhich two methods allow the developer to connect to that local Spark Connect server in this scenario? (Choose two.)",
+ "options": [
+  "A.\nStart the `pyspark` shell with the option `--remote \"https://localhost\"`.",
+  "B.\nStart the `pyspark` shell with the option `--remote \"sc://localhost\"`.",
+  "C.\nSet the environment variable `SPARK_REMOTE=\"sc://localhost\"` before launching the `pyspark` shell.",
+  "D.\nModify the application code by adding `.remote(\"sc://localhost\")` in the `SparkSession.builder` configuration.",
+  "E.\nSet the Spark configuration property `spark.connect.grpc.binding.port` to `15002` within the application code."
+ ],
+ "explanation_ja": "--remoteとSPARK_REMOTEは起動済みConnectサーバーへの接続指定。起動は別手順。",
+ "distractors_ja": [
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/spark-connect-overview.html",
+ "source_explanation": null,
+ "source_option_explanations": null,
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/spark-connect-overview.html",
+  "https://spark.apache.org/docs/latest/spark-connect-overview.html"
+ ],
+ "images": [],
+ "revision": {
+  "id": "20261025-r1",
+  "reason": "sc://localhostは起動済みサーバーへの接続指定。サーバー起動と取り違えた設問を修正。",
+  "sources": [
+   "https://spark.apache.org/docs/3.5.6/spark-connect-overview.html"
+  ],
+  "original_stem": "A developer wants to experiment with Spark Connect using an existing Spark application. The developer prefers to start a local Spark Connect server without making any modifications to the existing application code.\n\nWhich two methods allow the developer to start a local Spark Connect server in this scenario? (Choose two.)",
+  "original_options": [
+   "A.\nStart the `pyspark` shell with the option `--remote \"https://localhost\"`.",
+   "B.\nStart the `pyspark` shell with the option `--remote \"sc://localhost\"`.",
+   "C.\nSet the environment variable `SPARK_REMOTE=\"sc://localhost\"` before launching the `pyspark` shell.",
+   "D.\nModify the application code by adding `.remote(\"sc://localhost\")` in the `SparkSession.builder` configuration.",
+   "E.\nSet the Spark configuration property `spark.connect.grpc.binding.port` to `15002` within the application code."
+  ],
+  "original_correct": [
+   "B",
+   "C"
+  ]
+ },
+ "validation": "公式仕様に基づき訂正。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "開発者は、既存のSparkアプリケーションでSpark Connectを試したいと考えています。既存のアプリケーションコードを一切変更せず、すでに動作しているローカルのSpark Connectサーバーに接続することを希望しています。\n\nこの状況でローカルのSpark Connectサーバーに接続できる方法はどれですか？（2つ選択）",
+  "options": [
+   "`--remote \"https://localhost\"`オプションを付けて`pyspark`シェルを起動する。",
+   "`--remote \"sc://localhost\"`オプションを付けて`pyspark`シェルを起動する。",
+   "`pyspark`シェルを起動する前に、環境変数`SPARK_REMOTE=\"sc://localhost\"`を設定する。",
+   "`SparkSession.builder`の設定に`.remote(\"sc://localhost\")`を追加して、アプリケーションコードを変更する。",
+   "アプリケーションコード内で、Spark設定プロパティ`spark.connect.grpc.binding.port`を`15002`に設定する。"
+  ],
+  "explanation": "Connectの接続先はsc://形式です。コードを変更しない条件では、起動引数--remoteまたは環境変数SPARK_REMOTEで接続先を指定します。",
+  "reasons": [
+   "Connectの接続URLとして求められる形式ではありません。",
+   "実行時の引数で接続先を指定できます。",
+   "環境変数で接続先を指定できます。",
+   "有効な接続方法ですが、コードを変更しないという条件に反します。",
+   "サーバーの待受設定だけではクライアントの接続先を指定できません。"
+  ]
+ }
+}

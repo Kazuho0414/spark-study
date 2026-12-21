@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\njudge-prompt",
+ "stem_ja": "「judge-prompt」の意味として最も適切なものを選んでください。",
+ "options": [
+  "システムプロンプト・基本方針を与える指示",
+  "ツールの用途・入力・返却内容を説明する文",
+  "評価用LLMに渡す採点指示",
+  "会話の要約"
+ ],
+ "options_ja": [
+  "システムプロンプト・基本方針を与える指示",
+  "ツールの用途・入力・返却内容を説明する文",
+  "評価用LLMに渡す採点指示",
+  "会話の要約"
+ ],
+ "explanation_ja": "judge-prompt ＝ 評価用LLMに渡す採点指示。\nscoreは計算値、metricは測る尺度、evaluationは評価全体。",
+ "distractors_ja": [
+  "これは system-prompt の意味です。judge-prompt は「評価用LLMに渡す採点指示」です。",
+  "これは tool description の意味です。judge-prompt は「評価用LLMに渡す採点指示」です。",
+  "正解。judge-prompt は「評価用LLMに渡す採点指示」です。",
+  "これは conversation-summary の意味です。judge-prompt は「評価用LLMに渡す採点指示」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

@@ -1,0 +1,32 @@
+{
+ "stem": "A data engineering team wants its automated ETL process to assign multiple metadata tags to Unity Catalog tables through SQL.\n\nWhich statement correctly applies the tags to a table?",
+ "options": [
+  "A. `ALTER TABLE table_name SET TAGS ('key1' = 'value1', 'key2' = 'value2');`",
+  "B. `APPLY TAGS ON table_name VALUES ('key1' = 'value1', 'key2' = 'value2');`",
+  "C. `COMMENT ON TABLE table_name TAGS ('key1' = 'value1', 'key2' = 'value2');`",
+  "D. `SET TAGS FOR table_name AS ('key1' = 'value1', 'key2' = 'value2');`"
+ ],
+ "stem_ja": "データエンジニアリングチームは、自動ETLからSQLを使い、Unity Catalogテーブルへ複数のメタデータタグを付けたいと考えています。\n\nテーブルへ正しくタグを適用する文はどれですか。",
+ "options_ja": [
+  "`ALTER TABLE table_name SET TAGS ('key1' = 'value1', 'key2' = 'value2');`",
+  "`APPLY TAGS ON table_name VALUES ('key1' = 'value1', 'key2' = 'value2');`",
+  "`COMMENT ON TABLE table_name TAGS ('key1' = 'value1', 'key2' = 'value2');`",
+  "`SET TAGS FOR table_name AS ('key1' = 'value1', 'key2' = 'value2');`"
+ ],
+ "explanation_ja": "既存テーブルへタグを付ける構文はALTER TABLE ... SET TAGSです。括弧内へキーと値の組を並べます。コメントは自由な説明文、タグは分類・検索・ポリシーに利用する構造化された属性です。COMMENT文へTAGSを書き足す構文ではありません。",
+ "distractors_ja": [
+  "ALTER TABLEとSET TAGSを使い、複数のキー・値の組を設定する正しい構文です。",
+  "APPLY TAGS ON ... VALUESという構文は、このタグ設定のSQL文ではありません。",
+  "COMMENTはコメント設定用であり、提示されたTAGS句は適切な構文ではありません。",
+  "SET TAGS FOR ... ASという形ではなく、ALTER TABLE ... SET TAGSを使います。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/database-objects/tags",
+ "references": [
+  "https://docs.databricks.com/aws/en/database-objects/tags",
+  "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-ddl-set-tag",
+  "https://docs.databricks.com/aws/en/data-governance/unity-catalog/access-control/privileges-reference",
+  "https://docs.databricks.com/aws/en/admin/governed-tags/manage-permissions"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

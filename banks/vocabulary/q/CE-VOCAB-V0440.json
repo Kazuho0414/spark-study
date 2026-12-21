@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nrole",
+ "stem_ja": "「role」の意味として最も適切なものを選んでください。",
+ "options": [
+  "口座・アカウント・取引先",
+  "プロフィール・特性・プロファイリング",
+  "役割・ロール",
+  "置き換える"
+ ],
+ "options_ja": [
+  "口座・アカウント・取引先",
+  "プロフィール・特性・プロファイリング",
+  "役割・ロール",
+  "置き換える"
+ ],
+ "explanation_ja": "role ＝ 役割・ロール。\nrole＝役割または権限ロール、account＝口座またはアカウント。",
+ "distractors_ja": [
+  "これは account の意味です。role は「役割・ロール」です。",
+  "これは profile の意味です。role は「役割・ロール」です。",
+  "正解。role は「役割・ロール」です。",
+  "これは replace の意味です。role は「役割・ロール」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

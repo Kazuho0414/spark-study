@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nafter",
+ "stem_ja": "「after」の意味として最も適切なものを選んでください。",
+ "options": [
+  "〜より後で",
+  "〜より前に",
+  "〜の間に",
+  "〜以内で・〜の範囲内で"
+ ],
+ "options_ja": [
+  "〜より後で",
+  "〜より前に",
+  "〜の間に",
+  "〜以内で・〜の範囲内で"
+ ],
+ "explanation_ja": "after ＝ 〜より後で。\n前後関係、期間、またぐ範囲、対象内に収まるかを確認する。",
+ "distractors_ja": [
+  "正解。after は「〜より後で」です。",
+  "これは before の意味です。after は「〜より後で」です。",
+  "これは during の意味です。after は「〜より後で」です。",
+  "これは within の意味です。after は「〜より後で」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

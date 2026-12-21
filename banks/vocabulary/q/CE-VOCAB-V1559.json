@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nmodel-specific",
+ "stem_ja": "「model-specific」の意味として最も適切なものを選んでください。",
+ "options": [
+  "情報源に固有の",
+  "利用組織・テナントに固有の",
+  "特定のモデルに固有の",
+  "最も直接的に"
+ ],
+ "options_ja": [
+  "情報源に固有の",
+  "利用組織・テナントに固有の",
+  "特定のモデルに固有の",
+  "最も直接的に"
+ ],
+ "explanation_ja": "model-specific ＝ 特定のモデルに固有の。",
+ "distractors_ja": [
+  "これは source-specific の意味です。model-specific は「特定のモデルに固有の」です。",
+  "これは tenant-specific の意味です。model-specific は「特定のモデルに固有の」です。",
+  "正解。model-specific は「特定のモデルに固有の」です。",
+  "これは most directly の意味です。model-specific は「特定のモデルに固有の」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

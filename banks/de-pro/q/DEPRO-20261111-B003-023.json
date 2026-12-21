@@ -1,0 +1,33 @@
+{
+ "stem": "A data engineer is designing the `silver_device_recordings` table from deeply nested JSON containing 100 fields. Production dashboards and a machine-learning model currently consume 45 of those fields and require stable, reliable data types.\n\nWhich statement best describes the schema-design consideration for this table?",
+ "options": [
+  "A. Store every field as a JSON string because Databricks’ encoding makes strings universally more efficient than typed columns.",
+  "B. Allow field types to change freely because Delta Lake can evolve them by modifying Parquet footers in place.",
+  "C. Rely entirely on automatic schema inference and evolution because inferred types are guaranteed to match downstream application requirements.",
+  "D. Define explicit types or schema hints for the production fields because inference is based on observed input and cannot guarantee downstream semantics; an explicit schema provides stronger data-quality enforcement."
+ ],
+ "stem_ja": "データエンジニアは、100フィールドを含む深くネストしたJSONからsilver_device_recordingsテーブルを設計しています。本番ダッシュボードと機械学習モデルは、そのうち45フィールドを現在利用しており、安定して信頼できるデータ型を必要とします。\n\nこのテーブルのスキーマ設計で考慮すべきことを最もよく説明する記述はどれですか。",
+ "options_ja": [
+  "Databricksのエンコーディングでは文字列が型付き列より常に効率的なので、すべてのフィールドをJSON文字列で保存する。",
+  "Delta LakeはParquetフッターをその場で変更して型を進化させられるため、フィールドの型は自由に変えてよい。",
+  "推論された型は下流アプリケーションの要件と必ず一致するので、自動スキーマ推論と進化だけに任せる。",
+  "推論は観察した入力に基づき、下流の意味・要件までは保証しない。本番で使うフィールドには明示的な型またはスキーマヒントを指定し、スキーマによる品質保証を強める。"
+ ],
+ "explanation_ja": "スキーマ推論が分かるのは観測したデータの形であり、業務上の意味や下流が必要とする型ではありません。本番利用する45列に明示的な型やヒントを与えれば、安定したデータ契約と書込み時の検証を作れます。100列すべてを文字列へすることや、無制限な型変更に任せることは、信頼できる型という要件に逆行します。",
+ "distractors_ja": [
+  "文字列がすべての処理で常に最も効率的という保証はありません。型を使う下流処理にも不利です。",
+  "型変更には対応条件があります。フッターを書き換えるだけで任意の型を自由に変えられるわけではありません。",
+  "入力からの推論は、下流の業務要件や将来のデータに対する型の正しさを保証しません。",
+  "必要な型を明示することで、推論だけでは保証できない本番向けの安定性を高めます。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/schema",
+ "references": [
+  "https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/schema",
+  "https://docs.databricks.com/aws/en/tables/schema-enforcement",
+  "https://docs.databricks.com/aws/en/data-engineering/schema-evolution?utm_source=chatgpt.com",
+  "https://docs.databricks.com/aws/en/data-engineering/schema-evolution",
+  "https://docs.databricks.com/aws/en/semi-structured"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

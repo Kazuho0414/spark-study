@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nOLTP Postgres",
+ "stem_ja": "「OLTP Postgres」の意味として最も適切なものを選んでください。",
+ "options": [
+  "Postgresのテーブル",
+  "条件式・述語",
+  "オンライン取引処理に向いたPostgres",
+  "追加情報で拡張された・補強された"
+ ],
+ "options_ja": [
+  "Postgresのテーブル",
+  "条件式・述語",
+  "オンライン取引処理に向いたPostgres",
+  "追加情報で拡張された・補強された"
+ ],
+ "explanation_ja": "OLTP Postgres ＝ オンライン取引処理に向いたPostgres。",
+ "distractors_ja": [
+  "これは Postgres table の意味です。OLTP Postgres は「オンライン取引処理に向いたPostgres」です。",
+  "これは predicate の意味です。OLTP Postgres は「オンライン取引処理に向いたPostgres」です。",
+  "正解。OLTP Postgres は「オンライン取引処理に向いたPostgres」です。",
+  "これは augmented の意味です。OLTP Postgres は「オンライン取引処理に向いたPostgres」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

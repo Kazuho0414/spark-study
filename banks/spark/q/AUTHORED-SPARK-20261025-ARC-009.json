@@ -1,0 +1,46 @@
+{
+ "stem": "A developer submits a client-mode application from a laptop. The laptop can reach the cluster manager, but a firewall prevents every executor from opening a connection back to the driver. Executors are allocated successfully, yet the application cannot run tasks normally. Which requirement is missing?",
+ "options": [
+  "All executors must run on the same laptop as the driver.",
+  "The driver must be able to read every executor local disk directly.",
+  "The driver address and listening port must be reachable from the executors throughout the application.",
+  "The SQL warehouse directory must be a local folder on the laptop."
+ ],
+ "stem_ja": "A developer submits a client-mode application from a laptop. The laptop can reach the cluster manager, but a firewall prevents every executor from opening a connection back to the driver. Executors are allocated successfully, yet the application cannot run tasks normally. Which requirement is missing?",
+ "options_ja": [
+  "All executors must run on the same laptop as the driver.",
+  "The driver must be able to read every executor local disk directly.",
+  "The driver address and listening port must be reachable from the executors throughout the application.",
+  "The SQL warehouse directory must be a local folder on the laptop."
+ ],
+ "explanation_ja": "driverはexecutorからのconnectionを受け付ける必要がある。cluster managerへsubmitできることだけでは、driverとexecutorの双方向の必要通信を満たさない。",
+ "distractors_ja": [
+  "client modeでもexecutorはremote cluster上で実行できる。",
+  "driverがexecutor local diskを直接mountする要件ではない。",
+  "正答。driverはworker側からnetwork上で到達可能でなければならない。",
+  "warehouse pathの配置ではdriver接続拒否を解決しない。"
+ ],
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/cluster-overview.html#components"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/cluster-overview.html#components",
+ "validation": "公式文書と選択肢の整合性を確認。実行未検証。",
+ "revision": null,
+ "images": [],
+ "feedback_ja": {
+  "stem": "開発者はノートPCからクライアントモードのアプリケーションを投入します。ノートPCはクラスターマネージャーに接続できますが、ファイアウォールによって、すべてのExecutorからDriverへの接続が遮断されています。Executorの割り当てには成功しても、タスクは正常に実行できません。不足している要件はどれですか？",
+  "options": [
+   "すべてのExecutorがDriverと同じノートPCで動作しなければならない。",
+   "Driverが、各Executorのローカルディスクをすべて直接読み取れなければならない。",
+   "アプリケーションの実行中を通して、ExecutorからDriverのアドレスと待ち受けポートに接続できなければならない。",
+   "SQLのウェアハウスディレクトリが、ノートPC上のローカルフォルダーでなければならない。"
+  ],
+  "explanation": "clientモードでも、エグゼキューターからドライバーへ接続できる必要があります。送信元からクラスターマネージャーへ届くことと、実行中の通信要件は別です。",
+  "reasons": [
+   "client modeでもエグゼキューターはremote cluster上で実行できる。",
+   "ドライバーがエグゼキューター local diskを直接mountする要件ではない。",
+   "ドライバーはワーカー側からnetwork上で到達可能でなければならない。",
+   "warehouse pathの配置ではドライバー接続拒否を解決しない。"
+  ]
+ }
+}

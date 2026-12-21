@@ -1,0 +1,69 @@
+{
+ "stem": "A developer wants to create a DataFrame that includes a new column dayOfYear, which represents the numeric day of the year derived from the openDate column in the DataFrame storesDF.\n\nNote that openDate is stored as an integer representing a UNIX epoch timestamp (seconds since midnight, January 1, 1970).\n\nA sample of storesDF is shown below:\n\nstoreId | openDate\n0 | 1100746394\n1 | 1474410343\n2 | 1116610009\n3 | 1180035265\n4 | 1408024997\n... | ...\n\nLines of code (combine the selected lines into one chained expression; omit the line numbers):\n\n```\n1. storesDF.withColumn(\"openTimestamp\", col(\"openDate\").cast(\"Timestamp\")) \\\n2. storesDF.withColumn(\"dayOfYear\", dayofyear(col(\"openDate\")))\n3. storesDF.withColumn(\"openDateFormat\", col(\"openDate\").cast(\"Date\")) \\\n4. .withColumn(\"dayOfYear\", dayofyear(col(\"openTimestamp\")))\n5. .withColumn(\"dayOfYear\", dayofyear(col(\"openDateFormat\")))\n6. .withColumn(\"dayOfYear\", get_dayofyear(col(\"openDateFormat\")))\n```\n\nWhich sequence of code lines should be executed to correctly create the dayOfYear column?",
+ "options": [
+  "A. 3, 6",
+  "B. 2",
+  "C. 3, 5",
+  "D. 1, 6",
+  "E. 1, 4"
+ ],
+ "explanation_ja": "epoch秒をtimestampにcastし、作成したtimestamp列からdayofyearを取得する。",
+ "distractors_ja": [
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.functions.dayofyear.html",
+ "source_explanation": "Correct Answer: E\n\n1, 4\n\nWhy this option is correct\n\nThe column openDate contains a UNIX epoch timestamp stored as an integer (seconds since Jan 1, 1970). Spark date functions such as `dayofyear()` require the input column to be of type Timestamp or Date, not an integer.\n\nTherefore, the correct process is:\n\n- \nConvert the integer epoch value into a Timestamp\n\n- \nApply the `dayofyear()` function to the timestamp column\n\nCorrect sequence:\n\n```\nstoresDF.withColumn(\"openTimestamp\", col(\"openDate\").cast(\"Timestamp\"))\nstoresDF.withColumn(\"dayOfYear\", dayofyear(col(\"openTimestamp\")))\n```\n\nExplanation:\n\n• `cast(\"Timestamp\")` converts the UNIX epoch integer into a timestamp.\n• `dayofyear()` extracts the numeric day of the year (1–366) from the timestamp.\n\nDocumentation:\n[https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.functions.dayofyear.html](https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.functions.dayofyear.html)\n\nNeed-to-know foundational concept\n\nSpark date functions operate on date or timestamp columns, not raw integers.\n\nCommon workflow when working with epoch timestamps:\n\nEpoch (integer) → Timestamp → Date functions\n\nExample:\n\n```\ndf.withColumn(\"timestamp\", col(\"epochColumn\").cast(\"timestamp\"))\n  .withColumn(\"dayOfYear\", dayofyear(\"timestamp\"))\n```\n\nThe function `dayofyear()` extracts values from calendar-based date/time types, which is why conversion is required first.\n\nWhy the other options are not the best choice\n\nA. 3, 6\n\nLine 3 converts to a Date, which is acceptable, but line 6 uses `get_dayofyear()`, which does not exist in the Spark API.\n\nB. 2\n\n```\nstoresDF.withColumn(\"dayOfYear\", dayofyear(col(\"openDate\")))\n```\n\nThis attempts to apply `dayofyear()` directly to an integer column, which is invalid because Spark expects a Date or Timestamp.\n\nC. 3, 5\n\nLine 3 attempts to cast the epoch integer directly to Date, which does not correctly convert UNIX epoch seconds. The proper conversion should be to Timestamp first.\n\nD. 1, 6\n\nAlthough line 1 correctly converts to timestamp, line 6 uses `get_dayofyear()`, which is not a valid Spark function.\n\nKey takeaway for the exam\n\nWhen working with UNIX epoch timestamps in Spark:\n\n- \nConvert the integer to Timestamp\n\n- \nApply date functions like `dayofyear()`, `month()`, `year()`, etc.\n\nTypical pattern:\n\n```\ndf.withColumn(\"timestamp\", col(\"epoch\").cast(\"timestamp\")) \\\n  .withColumn(\"dayOfYear\", dayofyear(\"timestamp\"))\n```",
+ "source_option_explanations": [
+  "A. 3, 6\n\nLine 3 converts to a Date, which is acceptable, but line 6 uses `get_dayofyear()`, which does not exist in the Spark API.",
+  "B. 2\n\n```\nstoresDF.withColumn(\"dayOfYear\", dayofyear(col(\"openDate\")))\n```\n\nThis attempts to apply `dayofyear()` directly to an integer column, which is invalid because Spark expects a Date or Timestamp.",
+  "C. 3, 5\n\nLine 3 attempts to cast the epoch integer directly to Date, which does not correctly convert UNIX epoch seconds. The proper conversion should be to Timestamp first.",
+  "D. 1, 6\n\nAlthough line 1 correctly converts to timestamp, line 6 uses `get_dayofyear()`, which is not a valid Spark function.",
+  "Correct Answer: E\n\n1, 4\n\nWhy this option is correct\n\nThe column openDate contains a UNIX epoch timestamp stored as an integer (seconds since Jan 1, 1970). Spark date functions such as `dayofyear()` require the input column to be of type Timestamp or Date, not an integer.\n\nTherefore, the correct process is:\n\n- \nConvert the integer epoch value into a Timestamp\n\n- \nApply the `dayofyear()` function to the timestamp column\n\nCorrect sequence:\n\n```\nstoresDF.withColumn(\"openTimestamp\", col(\"openDate\").cast(\"Timestamp\"))\nstoresDF.withColumn(\"dayOfYear\", dayofyear(col(\"openTimestamp\")))\n```\n\nExplanation:\n\n• `cast(\"Timestamp\")` converts the UNIX epoch integer into a timestamp.\n• `dayofyear()` extracts the numeric day of the year (1–366) from the timestamp."
+ ],
+ "references": [
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.functions.dayofyear.html"
+ ],
+ "images": [],
+ "revision": {
+  "id": "FIX-138-20261026",
+  "reason": "行4〜6はDataFrameに続けるメソッド呼び出しのため、先頭に . が必要です。行1にも行継続のバックスラッシュを追加し、番号を除いて選んだ行を1つの式としてつなぐ前提を明記しました。正解の組み合わせ1→4と選択肢・正解キーは変更していません。",
+  "original_stem": "A developer wants to create a DataFrame that includes a new column dayOfYear, which represents the numeric day of the year derived from the openDate column in the DataFrame storesDF.\n\nNote that openDate is stored as an integer representing a UNIX epoch timestamp (seconds since midnight, January 1, 1970).\n\nA sample of storesDF is shown below:\n\nstoreId | openDate\n0 | 1100746394\n1 | 1474410343\n2 | 1116610009\n3 | 1180035265\n4 | 1408024997\n... | ...\n\nLines of code:\n\n```\n1. storesDF.withColumn(\"openTimestamp\", col(\"openDate\").cast(\"Timestamp\"))\n2. storesDF.withColumn(\"dayOfYear\", dayofyear(col(\"openDate\")))\n3. storesDF.withColumn(\"openDateFormat\", col(\"openDate\").cast(\"Date\")) \\\n4. withColumn(\"dayOfYear\", dayofyear(col(\"openTimestamp\")))\n5. withColumn(\"dayOfYear\", dayofyear(col(\"openDateFormat\")))\n6. withColumn(\"dayOfYear\", get_dayofyear(col(\"openDateFormat\")))\n```\n\nWhich sequence of code lines should be executed to correctly create the dayOfYear column?",
+  "original_options": [
+   "A. 3, 6",
+   "B. 2",
+   "C. 3, 5",
+   "D. 1, 6",
+   "E. 1, 4"
+  ],
+  "original_correct": [
+   "E"
+  ],
+  "sources": [
+   "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.withColumn.html",
+   "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.functions.dayofyear.html"
+  ]
+ },
+ "validation": "設問・全選択肢を静的確認。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "開発者は、DataFrame storesDFのopenDate列から、その年の何日目かを表す数値を求め、新しいdayOfYear列を含むDataFrameを作成したいと考えています。\n\nopenDateは、UNIXエポックタイムスタンプ（1970年1月1日午前0時からの経過秒数）を表す整数として格納されている点に注意してください。\n\nstoresDFのサンプルを次に示します。\n\nstoreId | openDate\n0 | 1100746394\n1 | 1474410343\n2 | 1116610009\n3 | 1180035265\n4 | 1408024997\n... | ...\n\nコードの各行（行番号を除き、選んだ行を1つの式としてメソッドチェーンでつなげてください）：\n\n```\n1. storesDF.withColumn(\"openTimestamp\", col(\"openDate\").cast(\"Timestamp\")) \\\n2. storesDF.withColumn(\"dayOfYear\", dayofyear(col(\"openDate\")))\n3. storesDF.withColumn(\"openDateFormat\", col(\"openDate\").cast(\"Date\")) \\\n4. .withColumn(\"dayOfYear\", dayofyear(col(\"openTimestamp\")))\n5. .withColumn(\"dayOfYear\", dayofyear(col(\"openDateFormat\")))\n6. .withColumn(\"dayOfYear\", get_dayofyear(col(\"openDateFormat\")))\n```\n\ndayOfYear列を正しく作成するには、どの順序でコードの行を実行すべきですか？",
+  "options": [
+   "3, 6",
+   "2",
+   "3, 5",
+   "1, 6",
+   "1, 4"
+  ],
+  "explanation": "epoch秒はまずTimestampに変換し、その列からdayofyearを取得します。整数をDateへ直接変換することや、存在しないget_dayofyearとの取り違えに注意します。 1行目と4行目は、行番号を除いてメソッドチェーンとしてつなぎます。4行目の先頭のドットは、1行目が返したDataFrameに対してwithColumnを呼び出すことを表します。",
+  "reasons": [
+   "整数のDateへの直接変換と関数名が不適切です。",
+   "epoch秒の整数をそのまま日付関数へ渡していませんか。先に時刻へ変換します。",
+   "整数からDateへの直接変換が適切ではありません。",
+   "作成していない列を参照し、関数名も誤っています。",
+   "Timestamp化してから、その列にdayofyearを適用します。"
+  ]
+ }
+}

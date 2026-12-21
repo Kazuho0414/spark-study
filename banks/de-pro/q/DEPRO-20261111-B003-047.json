@@ -1,0 +1,32 @@
+{
+ "stem": "A data engineer is testing cross-language behavior in an interactive Databricks notebook. The current schema initially contains only the `geo_lookup` and `sales` tables.\n\nThe engineer first runs this Python cell:\n\n```\n%python\n \ncountries_af = [\n    row[0]\n    for row in (\n        spark.table(\"geo_lookup\")\n             .filter(\"continent = 'AF'\")\n             .select(\"country\")\n             .collect()\n    )\n]\n```\n\nThe engineer then attempts to use the Python object directly in a SQL cell:\n\n```\n%sql\n \nCREATE VIEW sales_af AS\nSELECT *\nFROM sales\nWHERE country IN (countries_af);\n```\n\nWhat happens when these commands are executed in order?",
+ "options": [
+  "A. Both commands succeed, and `SHOW TABLES` displays `countries_af` and `sales_af` as views.",
+  "B. The Python command succeeds, and the SQL command searches accessible schemas for a relation named `countries_af`.",
+  "C. The Python command succeeds, but the SQL command fails because `countries_af` is a PySpark DataFrame variable.",
+  "D. The Python command succeeds, but the SQL command fails because `countries_af` is a Python variable containing a list of strings."
+ ],
+ "stem_ja": "データエンジニアは、対話型Databricksノートブックで言語間の動作を検証しています。現在のスキーマには最初、geo_lookupとsalesというテーブルだけがあります。\n\nまず次のPythonセルを実行します。\n\n```\n%python\n \ncountries_af = [\n    row[0]\n    for row in (\n        spark.table(\"geo_lookup\")\n             .filter(\"continent = 'AF'\")\n             .select(\"country\")\n             .collect()\n    )\n]\n```\n\n次に、PythonオブジェクトをSQLセルで直接使おうとします。\n\n```\n%sql\n \nCREATE VIEW sales_af AS\nSELECT *\nFROM sales\nWHERE country IN (countries_af);\n```\n\nこれらを順番に実行すると、どうなりますか。",
+ "options_ja": [
+  "両方成功し、SHOW TABLESにcountries_afとsales_afがビューとして表示される。",
+  "Pythonは成功し、SQLはアクセス可能なスキーマからcountries_afというリレーションを検索する。",
+  "Pythonは成功するが、countries_afはPySpark DataFrame変数なのでSQLは失敗する。",
+  "Pythonは成功するが、countries_afは文字列リストを持つPython変数なのでSQLは失敗する。"
+ ],
+ "explanation_ja": "collectの結果からリスト内包表記で作ったcountries_afは、ドライバー上のPythonリストです。SQLのビューや変数として自動登録されるわけではないため、%sqlからそのまま参照できません。結果としてPythonセルは成功し、CREATE VIEWは失敗します。「同じノートブックでも、Python変数とSQLオブジェクトは別の名前空間」と覚えます。",
+ "distractors_ja": [
+  "Pythonリストを作っても、countries_afというSQLビューは自動作成されません。SQL側の参照も失敗します。",
+  "IN内のPython名を、スキーマを横断して自動でリレーション検索する機能はありません。",
+  "失敗する結論は同じでも、オブジェクトの型が違います。これはDataFrameではなくリストです。",
+  "collectとリスト内包表記で作る文字列リストはSQLセルから直接見えないため、結果を正しく説明しています。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/notebooks/notebooks-code",
+ "references": [
+  "https://docs.databricks.com/aws/en/notebooks/notebooks-code",
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.createOrReplaceTempView.html",
+  "https://docs.databricks.com/aws/en/sql/language-manual/functions/in",
+  "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-parameter-marker"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

@@ -1,0 +1,59 @@
+{
+ "stem": "A developer observes that all post-shuffle partitions in a dataset are smaller than the threshold configured in `spark.sql.adaptive.maxShuffledHashJoinLocalMapThreshold`.\n\nAssume AQE is enabled, the join is eligible for shuffled hash join, and this threshold is not smaller than spark.sql.adaptive.advisoryPartitionSizeInBytes. Given this situation, which join strategy will Adaptive Query Execution (AQE) select?",
+ "options": [
+  "A.\nA Cartesian join",
+  "B.\nA shuffled hash join",
+  "C.\nA broadcast nested loop join",
+  "D.\nA sort-merge join"
+ ],
+ "explanation_ja": "AQEのshuffled hash join切替には各partitionのサイズとadvisoryサイズとの条件がある。",
+ "distractors_ja": [
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/sql-performance-tuning.html#converting-sort-merge-join-to-shuffled-hash-join",
+ "source_explanation": null,
+ "source_option_explanations": null,
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/sql-performance-tuning.html#converting-sort-merge-join-to-shuffled-hash-join",
+  "https://spark.apache.org/docs/latest/sql-performance-tuning.html#adaptive-query-execution",
+  "https://spark.apache.org/docs/latest/sql-ref-syntax-qry-select-join.html"
+ ],
+ "images": [],
+ "revision": {
+  "id": "20261025-r1",
+  "reason": "hash join優先にはadvisoryPartitionSizeInBytesとの大小条件もある。",
+  "sources": [
+   "https://spark.apache.org/docs/3.5.6/sql-performance-tuning.html#converting-sort-merge-join-to-shuffled-hash-join"
+  ],
+  "original_stem": "A developer observes that all post-shuffle partitions in a dataset are smaller than the threshold configured in `spark.sql.adaptive.maxShuffledHashJoinLocalMapThreshold`.\n\nGiven this situation, which join strategy will Adaptive Query Execution (AQE) select?",
+  "original_options": [
+   "A.\nA Cartesian join",
+   "B.\nA shuffled hash join",
+   "C.\nA broadcast nested loop join",
+   "D.\nA sort-merge join"
+  ],
+  "original_correct": [
+   "B"
+  ]
+ },
+ "validation": "公式仕様に基づき訂正。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "開発者は、データセット内のシャッフル後のすべてのパーティションが、`spark.sql.adaptive.maxShuffledHashJoinLocalMapThreshold`に設定したしきい値より小さいことを確認しました。\n\nAQEが有効で、この結合にはシャッフルハッシュ結合を適用でき、上記しきい値はspark.sql.adaptive.advisoryPartitionSizeInBytes以上であるものとします。この状況でAdaptive Query Execution（AQE）は、どの結合戦略を選択しますか？",
+  "options": [
+   "直積結合。",
+   "シャッフルハッシュ結合。",
+   "ブロードキャストネステッドループ結合。",
+   "ソートマージ結合。"
+  ],
+  "explanation": "各シャッフルパーティションが局所的なハッシュ表に収まる条件を満たすと、AQEはshuffled hash joinを優先できます。総データサイズと、各パーティションのサイズを区別します。",
+  "reasons": [
+   "直積を必要とする条件ではありません。",
+   "指定された閾値と適用条件に対応する結合方式です。",
+   "小さいテーブル全体を配布する方式への変更条件ではありません。",
+   "この条件では、ソートの負担を避けるシャッフルハッシュ結合が選ばれます。"
+  ]
+ }
+}

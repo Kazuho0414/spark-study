@@ -1,0 +1,30 @@
+{
+ "stem": "A bank chunks its policy documents into 2,000-token chunks and embeds them with a model whose maximum input is 512 tokens.\n\nQuestions about clauses near the end of a chunk are never answered.\n\nWhat is the most likely cause?",
+ "options": [
+  "The chunks are too small for broad questions, so each clause is retrieved without enough of its context.",
+  "The index uses ANN search, which returns approximate neighbours and misses clauses near chunk ends.",
+  "The chunks have no overlap, so a clause near the end is cut off from the start of the next chunk.",
+  "Text beyond the embedding model's input limit is truncated, so the end of each chunk is never embedded."
+ ],
+ "source_explanation": "Every embedding model has a maximum input length, and text beyond it is truncated before the vector is computed, so that part of the chunk cannot influence retrieval.\n\nChunks larger than the limit therefore lose information silently.\n\nIn practice: check the token limit of your embedding model first, and size chunks to stay under it.\n\nResources:\n• [Databricks Docs — Build an unstructured data pipeline for RAG](https://docs.databricks.com/aws/en/agents/tutorials/ai-cookbook/quality-data-pipeline-rag)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://docs.databricks.com/aws/en/agents/tutorials/ai-cookbook/quality-data-pipeline-rag"
+ ],
+ "stem_ja": "銀行は規定文書を2,000トークンのチャンクに分割し、最大入力が512トークンのモデルで埋め込みます。\n\nチャンクの終わり近くにある条項への質問には、一度も答えられません。\n\n最も考えられる原因はどれですか？",
+ "options_ja": [
+  "幅広い質問に対してチャンクが小さすぎ、各条項が周辺情報を十分に持たずに取得される。",
+  "ANN検索は近似的な近傍を返すため、チャンクの終わり近くにある条項を見落とす。",
+  "チャンク間に重複がなく、末尾の条項が次のチャンクの冒頭から切り離されている。",
+  "埋め込みモデルの入力上限を超える本文が切り詰められ、各チャンクの後半が埋め込まれていない。"
+ ],
+ "explanation_ja": "2,000トークンのチャンクは、512トークンの入力上限に収まりません。切り詰められる設定なら末尾の意味がベクトルに反映されず、その内容で検索できません。「チャンクは埋め込みモデルの入力上限内に」が基本です。境界の重複を工夫する前に、まず各チャンク全体をモデルが処理できる長さに分割します。",
+ "distractors_ja": [
+  "今回は小さすぎるのではなく、モデルが処理できる長さを超えています。",
+  "ANNの近似性は、常にチャンク末尾だけを失う直接の説明になりません。",
+  "重複は境界の文脈に役立ちますが、各チャンクが入力上限を超える問題は直しません。",
+  "正解です。選択肢では入力上限超過が直接の原因です。実際の超過時の動作も確認します。"
+ ],
+ "validation": "提供されたMock Exam 2 問45。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。上限超過時の動作はモデル・APIによって異なり、切り詰めではなくエラーになる場合もあります。入力が常に黙って切り詰められると一般化せず、入力上限内に分割し、取り込み時のエラーや切り詰め設定を確認してください。"
+}

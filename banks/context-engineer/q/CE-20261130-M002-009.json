@@ -1,0 +1,31 @@
+{
+ "stem": "A freight logistics company's dispatch agent handles long multi-turn conversations in which drivers change routes several times. The context engineer compares three context configurations in an MLflow 3 experiment, using the KnowledgeRetention judge:\n\n```\nrun          context                  eval dataset        KnowledgeRetention\ncfg_window8  last 8 turns             dispatch_eval_v1    0.81\ncfg_summary  rolling summary          dispatch_eval_v2    0.91\ncfg_memory   session + memory store   dispatch_eval_v1    0.88\n```\n\nEach run logged its context configuration as a parameter and was scored with the same judge settings.\n\nThe dataset notes say that dispatch_eval_v2 dropped the 40 longest conversations from v1 because they were slow to score. The team must pick the configuration that will be most reliable on the long conversations drivers actually have.\n\nWhich conclusion is correct?",
+ "options": [
+  "The runs are not all comparable; rerun cfg_summary on dispatch_eval_v1 before choosing, since v2 lacks the long conversations the task needs.",
+  "Choose cfg_summary, because it has the highest KnowledgeRetention score of the three runs and its run used the newer, cleaned-up version of the dataset.",
+  "Choose cfg_memory, because it beats cfg_window8 on the same dataset, and the cfg_summary run can be set aside as an outlier for now.",
+  "Choose only after rerunning cfg_window8 and cfg_memory on dispatch_eval_v2, so that all three runs are compared on the newest dataset version."
+ ],
+ "source_explanation": "An evaluation comparison is only meaningful when every configuration is scored on the same data, so that differences come from the configuration rather than the examples.\n\nHere cfg_summary was scored on a newer dataset that dropped exactly the long conversations where memory strategies differ most, so its higher score may just reflect easier examples. The right dataset is the one that matches the task, which is v1 with the long conversations, and cfg_summary must be rerun on it before a winner is picked.\n\nIn practice: pin one evaluation dataset version per comparison and check that it covers the task's hard cases.\n\nResources:\n• [Databricks Docs — Building MLflow evaluation datasets](https://docs.databricks.com/aws/en/mlflow3/genai/eval-monitor/build-eval-dataset)\n• [Databricks Docs — Built-in LLM judges](https://docs.databricks.com/aws/en/mlflow3/genai/eval-monitor/concepts/judges/)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://docs.databricks.com/aws/en/mlflow3/genai/eval-monitor/build-eval-dataset",
+  "https://docs.databricks.com/aws/en/mlflow3/genai/eval-monitor/concepts/judges/"
+ ],
+ "stem_ja": "貨物物流会社の配車エージェントは、運転手が何度も経路を変更する長い複数ターンの会話を処理します。コンテキストエンジニアはMLflow 3の実験で、KnowledgeRetention評価を使い、3つの構成を比較しています。\n\n```\nrun          context                  eval dataset        KnowledgeRetention\ncfg_window8  last 8 turns             dispatch_eval_v1    0.81\ncfg_summary  rolling summary          dispatch_eval_v2    0.91\ncfg_memory   session + memory store   dispatch_eval_v1    0.88\n```\n\n各実行はコンテキスト構成をパラメーターとして記録し、同じ評価設定で採点しています。\n\nデータセットの注記によると、dispatch_eval_v2では採点に時間がかかることを理由に、v1から最も長い会話40件を除外しています。チームは、運転手が実際に行う長い会話で最も信頼できる構成を選ぶ必要があります。\n\n正しい結論はどれですか？",
+ "options_ja": [
+  "すべての実行を同列には比較できません。v2には必要な長い会話がないため、選択前にcfg_summaryをdispatch_eval_v1で再評価する。",
+  "3構成の中でKnowledgeRetentionが最高で、より新しく整理されたデータセットを使っているため、cfg_summaryを選ぶ。",
+  "同じデータセットでcfg_window8を上回るためcfg_memoryを選び、cfg_summaryはひとまず外れ値として扱う。",
+  "最新データセットで3構成を比較するため、cfg_window8とcfg_memoryをdispatch_eval_v2で再評価してから選ぶ。"
+ ],
+ "explanation_ja": "同じ評価器でも、難しい長文を除いたデータセットの点数は直接比較できません。実運用で重要な長い会話を含むv1にそろえて、要約構成も再評価します。「条件をそろえる」に加え、「評価対象が本番を代表する」ことが重要です。新しいデータセットだから適切とは限りません。",
+ "distractors_ja": [
+  "正解です。同じ条件で、本番の重要な長文を含めて比較できます。",
+  "高得点でも、難しい長文を除いた影響を切り分けられません。",
+  "2構成の比較はできますが、未比較の要約構成を除外する根拠がありません。",
+  "公平にはなっても、運用上重要な長い会話を除いた評価になってしまいます。"
+ ],
+ "validation": "提供されたMock Exam 2 問9。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

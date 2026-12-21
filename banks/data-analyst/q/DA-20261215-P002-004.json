@@ -1,0 +1,30 @@
+{
+ "stem": "An analyst has saved several queries that track trends for a group of stakeholders. Which Databricks tool should the analyst use to present the queries’ results together in one shared view?",
+ "options": [
+  "A SQL warehouse",
+  "The Query History page",
+  "A dashboard",
+  "A query’s visualization tab"
+ ],
+ "source_explanation": "Correct Answer\n\nC. A dashboard\n\nExam Reasoning Explanation\n\nThe requirement is to combine results from several queries into one view and share it. A dashboard supports multiple datasets and visualizations on a canvas, so C meets both needs. [Databricks on AWS](https://docs.databricks.com/aws/en/dashboards)\n\nKey Exam Clues\n\n- “Several queries” — hard constraint: One query result alone is insufficient.\n\n- “Stakeholders” — sharing requirement: Others need access to the presentation.\n\n- “Together in one shared view” — hard constraint: The results must appear in a single report.\n\nWhy This Is Correct\n\nAn AI/BI dashboard can use datasets defined by custom SQL queries and display their results in multiple widgets. The analyst can publish the dashboard for stakeholders to view. Saved queries do not automatically appear on the dashboard; the analyst must configure its datasets and visualizations. [Databricks on AWS](https://docs.databricks.com/aws/en/dashboards)\n\nWhy the Other Options Are Not the Best Fit\n\n- Option A — Different Use Case: A SQL warehouse supplies compute for queries and dashboards. It is not the shared report.\n\n- Option B — Different Use Case: Query History helps inspect previous runs and troubleshoot queries; it does not arrange their findings into a stakeholder report.\n\n- Option D — Technically Possible but Not Best: A visualization tab displays a query result, but it does not provide the requested combined view of several queries.\n\nExam Trap\n\nA SQL warehouse may power every query behind the report, but compute and presentation serve different purposes. If the requirement were to select a resource to execute the queries, the SQL warehouse would fit. [Databricks on AWS](https://docs.databricks.com/aws/en/compute/sql-warehouse)\n\nFoundation Concept\n\nQueries produce results; a dashboard brings selected results and visualizations together for an audience.\n\nReal-World Connection\n\nThe analyst can define dashboard datasets from the saved SQL, place trend charts on one canvas, and publish it to stakeholders. The team can then set a refresh schedule appropriate to how often those trends need updating.\n\nMemory Hook\n\nSeveral query results, one shared view → dashboard.\n\n30-Second Exam Takeaway\n\nWhen stakeholders need to monitor multiple findings at once, choose a dashboard. Choose Query History for past executions and a SQL warehouse for compute.\n\nOfficial References\n\n[Databricks — Dashboards](https://docs.databricks.com/aws/en/dashboards):\n\nSupports: Dashboards combine datasets and visualizations and can be published and shared.\n\n[Databricks — Query history](https://docs.databricks.com/aws/en/sql/user/queries/query-history):\n\nSupports: Query History is for inspecting prior query runs and execution details.\n\n[Databricks — Connect to a SQL warehouse](https://docs.databricks.com/aws/en/compute/sql-warehouse):\n\nSupports: A SQL warehouse is the compute resource used to run queries.\n\n[Databricks — Data Analyst Associate Exam Guide](https://www.databricks.com/sites/default/files/2025-10/databricks-certified-data-analyst-associate-oct-2025.pdf):\n\nSupports: The domain covering dashboards with multiple datasets and visualizations.",
+ "source_option_explanations": [
+  "Option A — Different Use Case: A SQL warehouse supplies compute for queries and dashboards. It is not the shared report.",
+  "Option B — Different Use Case: Query History helps inspect previous runs and troubleshoot queries; it does not arrange their findings into a stakeholder report.",
+  "Correct Answer\n\nC. A dashboard\n\nExam Reasoning Explanation\n\nThe requirement is to combine results from several queries into one view and share it. A dashboard supports multiple datasets and visualizations on a canvas, so C meets both needs. [Databricks on AWS](https://docs.databricks.com/aws/en/dashboards)\n\nKey Exam Clues\n\n- “Several queries” — hard constraint: One query result alone is insufficient.\n\n- “Stakeholders” — sharing requirement: Others need access to the presentation.\n\n- “Together in one shared view” — hard constraint: The results must appear in a single report.\n\nWhy This Is Correct\n\nAn AI/BI dashboard can use datasets defined by custom SQL queries and display their results in multiple widgets. The analyst can publish the dashboard for stakeholders to view. Saved queries do not automatically appear on the dashboard; the analyst must configure its datasets and visualizations. [Databricks on AWS](https://docs.databricks.com/aws/en/dashboards)",
+  "Option D — Technically Possible but Not Best: A visualization tab displays a query result, but it does not provide the requested combined view of several queries."
+ ],
+ "references": [
+  "https://docs.databricks.com/aws/en/dashboards",
+  "https://docs.databricks.com/aws/en/compute/sql-warehouse",
+  "https://docs.databricks.com/aws/en/sql/user/queries/query-history"
+ ],
+ "source_url": "https://www.udemy.com/course/databricks-certified-data-analyst-associate-practice-tests-z/",
+ "explanation_ja": "回答後の英語原文解説を参照してください。",
+ "distractors_ja": [
+  "原文解説を参照してください。",
+  "原文解説を参照してください。",
+  "原文解説を参照してください。",
+  "原文解説を参照してください。"
+ ],
+ "validation": "添付の英語原文と正答キーを保持。日本語の全文訳は未収録。原資料に由来する旧UI・用語を含みます。"
+}

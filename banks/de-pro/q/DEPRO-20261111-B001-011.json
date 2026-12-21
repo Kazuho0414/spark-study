@@ -1,0 +1,36 @@
+{
+ "stem": "A production MLflow model is registered in Unity Catalog and referenced through the champion model alias. The model returns one DOUBLE prediction for each input row.\n\nThe following code creates a Spark UDF for the model and identifies its feature columns:\n\nimport mlflow\n\nmodel_uri = \"models:/main.ml.customer_model@champion\"\n\npredict = mlflow.pyfunc.spark_udf(\n\nspark,\n\nmodel_uri=model_uri,\n\nresult_type=\"double\"\n\n)\n\ndf = spark.table(\"main.customer.customers\")\n\nfeature_columns = [\"age\", \"income\", \"account_balance\"]\n\nThe customer_id column has type LONG. Which code produces a DataFrame with the schema customer_id LONG, predictions DOUBLE?",
+ "options": [
+  "A. df.map(lambda row: predict(row[feature_columns])).select(\"customer_id, predictions\")",
+  "B. df.select(\"customer_id\", predict(*feature_columns).alias(\"predictions\"))",
+  "C. predict.predict(df, feature_columns)",
+  "D. df.select(\"customer_id\", pandas_udf(predict, feature_columns).alias(\"predictions\"))",
+  "E. df.apply(predict, feature_columns).select(\"customer_id, predictions\""
+ ],
+ "stem_ja": "本番用のMLflowモデルがUnity Catalogに登録され、championモデルエイリアスで参照されています。このモデルは入力の各行に対してDOUBLE型の予測値を1つ返します。\n\n次のコードでモデル用のSpark UDFを作成し、特徴量の列を指定しています。\n\n```python\nimport mlflow\n\nmodel_uri = \"models:/main.ml.customer_model@champion\"\n\npredict = mlflow.pyfunc.spark_udf(\n    spark,\n    model_uri=model_uri,\n    result_type=\"double\"\n)\n\ndf = spark.table(\"main.customer.customers\")\n\nfeature_columns = [\"age\", \"income\", \"account_balance\"]\n```\n\ncustomer_id列はLONG型です。customer_id LONG, predictions DOUBLEというスキーマのDataFrameを生成するコードはどれですか。",
+ "options_ja": [
+  "df.map(lambda row: predict(row[feature_columns])).select(\"customer_id, predictions\")",
+  "df.select(\"customer_id\", predict(*feature_columns).alias(\"predictions\"))",
+  "predict.predict(df, feature_columns)",
+  "df.select(\"customer_id\", pandas_udf(predict, feature_columns).alias(\"predictions\"))",
+  "df.apply(predict, feature_columns).select(\"customer_id, predictions\""
+ ],
+ "explanation_ja": "`spark_udf()`の戻り値はSparkの列を受け取るUDFです。特徴量名のリストを`*feature_columns`で展開して渡し、予測列をaliasで命名します。selectにcustomer_idも指定すれば必要な2列が残ります。「リストを展開、列名を指定」と覚えます。",
+ "distractors_ja": [
+  "DataFrameにこの形のmapはなく、UDFを行オブジェクトへ直接適用する使い方でもありません。",
+  "特徴量を引数として渡し、IDと命名した予測列を正しく選択します。",
+  "predictはここではモデルオブジェクトではなく、生成したSpark UDFです。",
+  "既にUDFなのでpandas_udfで再度包む必要はなく、引数も不適切です。",
+  "この形のDataFrame.applyはなく、selectの文字列や括弧も不正です。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/dataframe.html",
+ "references": [
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/dataframe.html",
+  "https://docs.databricks.com/aws/en/mlflow/models",
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.functions.pandas_udf.html",
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.select.html",
+  "https://mlflow.org/docs/latest/ml/model-registry/"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

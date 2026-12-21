@@ -1,0 +1,32 @@
+{
+ "stem": "Which statement about enhancing the visual appeal of a chart in the Visualization Editor is false?",
+ "options": [
+  "The scale of a visualization can be adjusted.",
+  "Data labels can be formatted.",
+  "Colors can be changed.",
+  "Borders can be added.",
+  "Tooltips can be formatted."
+ ],
+ "source_explanation": "Correct Answer\n\nD. Borders can be added.\n\nExam Reasoning Explanation\n\nThe must-have here is spotting the one listed capability the Visualization Editor doesn't actually offer, among several it genuinely does. The editor's documented formatting controls cover axes/scale, data labels, colors, and tooltips — a fixed, specific set of options. Border styling for the chart itself is not part of that set, which makes D the false statement.\n\nKey Exam Clues\n\n- \"is incorrect\" / \"is false\" — decisive instruction: the correct choice is the one untrue statement, not a supported feature\n\n- \"Borders can be added\" (D) — technical signal naming a formatting capability absent from the editor's actual feature set\n\n- A, B, C, E each name a formatting control (scale, data labels, colors, tooltips) that is explicitly documented as supported\n\nWhy This Is Correct\n\nThe Visualization Editor's formatting options are limited to axes/scale, colors, data labels, and tooltips; there is no control anywhere in the editor for adding a border around a chart or its elements, which is exactly why this statement is the incorrect one.\n\nWhy the Other Options Are Not the Best Fit\n\nOption A — True, not the answer: chart axes support a configurable Scale Type (categorical, linear, or logarithmic), so visualization scale genuinely can be changed.\n\nOption B — True, not the answer: data labels have dedicated formatting settings, including number, percent, and date/time value formats.\n\nOption C — True, not the answer: colors are directly configurable, including picking exact colors per series/data point and choosing from predefined color schemes.\n\nOption E — True, not the answer: tooltips share the same number/percent/date formatting controls as data labels and can be customized.\n\nExam Trap\n\nBorders sound like a plausible, generic design feature since many charting and design tools do offer border/outline styling, and dashboard widgets do have their own container styling. The trap is conflating dashboard-level widget container appearance with the chart's own Visualization Editor controls — the Visualization Editor specifically governs scale, colors, labels, and tooltips, not a border property.\n\nFoundation Concept\n\nThe Visualization Editor exposes a defined, finite set of formatting controls meant to make a chart clearer and more visually engaging: axis/scale settings, series colors, data label formatting, and tooltip formatting. Recognizing that a statement names a capability outside that fixed set is the skill being tested here.\n\nReal-World Connection\n\nAn analyst building a revenue chart might use a logarithmic scale to handle a wide value range, color-code product lines, format data labels as currency, and customize tooltips to show percent-of-total — all achievable in the Visualization Editor — but if they want a bordered \"card\" look around the chart, that styling would have to come from the dashboard's layout/container options, not the chart's own Visualization Editor.\n\nMemory Hook\n\nScale, labels, colors, tooltips — yes; borders — no.\n\n30-Second Exam Takeaway\n\nWhen asked to spot the false formatting capability of the Visualization Editor, remember borders are the one common-sounding option it doesn't actually support — scale, data labels, colors, and tooltips all genuinely are.\n\nOfficial References\n\n[Databricks — Dashboard visualizations](https://docs.databricks.com/aws/en/dashboards/manage/visualizations/): Supports: the editor's formatting scope explicitly limited to \"axes, colors, labels, and tooltips,\" with no border option\n\n[Databricks — Chart options](https://docs.databricks.com/aws/en/visualizations/charts): Supports: detailed Scale Type, Data labels, Colors, and Tooltip configuration settings, confirming A, B, C, and E as genuine features",
+ "source_option_explanations": [
+  "Option A — True, not the answer: chart axes support a configurable Scale Type (categorical, linear, or logarithmic), so visualization scale genuinely can be changed.",
+  "Option B — True, not the answer: data labels have dedicated formatting settings, including number, percent, and date/time value formats.",
+  "Option C — True, not the answer: colors are directly configurable, including picking exact colors per series/data point and choosing from predefined color schemes.",
+  "Correct Answer\n\nD. Borders can be added.\n\nExam Reasoning Explanation\n\nThe must-have here is spotting the one listed capability the Visualization Editor doesn't actually offer, among several it genuinely does. The editor's documented formatting controls cover axes/scale, data labels, colors, and tooltips — a fixed, specific set of options. Border styling for the chart itself is not part of that set, which makes D the false statement.\n\nKey Exam Clues\n\n- \"is incorrect\" / \"is false\" — decisive instruction: the correct choice is the one untrue statement, not a supported feature\n\n- \"Borders can be added\" (D) — technical signal naming a formatting capability absent from the editor's actual feature set\n\n- A, B, C, E each name a formatting control (scale, data labels, colors, tooltips) that is explicitly documented as supported\n\nWhy This Is Correct\n\nThe Visualization Editor's formatting options are limited to axes/scale, colors, data labels, and tooltips; there is no control anywhere in the editor for adding a border around a chart or its elements, which is exactly why this statement is the incorrect one.",
+  "Option E — True, not the answer: tooltips share the same number/percent/date formatting controls as data labels and can be customized."
+ ],
+ "references": [
+  "https://docs.databricks.com/aws/en/dashboards/manage/visualizations/",
+  "https://docs.databricks.com/aws/en/visualizations/charts"
+ ],
+ "source_url": "https://www.udemy.com/course/databricks-certified-data-analyst-associate-practice-tests-z/",
+ "explanation_ja": "回答後の英語原文解説を参照してください。",
+ "distractors_ja": [
+  "原文解説を参照してください。",
+  "原文解説を参照してください。",
+  "原文解説を参照してください。",
+  "原文解説を参照してください。",
+  "原文解説を参照してください。"
+ ],
+ "validation": "添付の英語原文と正答キーを保持。日本語の全文訳は未収録。原資料に由来する旧UI・用語を含みます。"
+}

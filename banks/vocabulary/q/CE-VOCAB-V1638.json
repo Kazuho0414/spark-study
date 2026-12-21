@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nuser-scoped",
+ "stem_ja": "「user-scoped」の意味として最も適切なものを選んでください。",
+ "options": [
+  "セッションIDで対象範囲を限定した",
+  "対象範囲が広く設定された",
+  "ユーザーIDで対象範囲を限定した",
+  "適度に範囲を絞った"
+ ],
+ "options_ja": [
+  "セッションIDで対象範囲を限定した",
+  "対象範囲が広く設定された",
+  "ユーザーIDで対象範囲を限定した",
+  "適度に範囲を絞った"
+ ],
+ "explanation_ja": "user-scoped ＝ ユーザーIDで対象範囲を限定した。\n対象範囲・期間・処理時機・比較の条件を取り違えない。\nscope＝対象範囲、space＝領域やGenieの設定単位。綴りと用途を区別する。",
+ "distractors_ja": [
+  "元の「ユーザーIDで対象範囲を限定した」から対象・前後関係・条件などを変えた説明です。",
+  "これは broadly-scoped の意味です。user-scoped は「ユーザーIDで対象範囲を限定した」です。",
+  "正解。user-scoped は「ユーザーIDで対象範囲を限定した」です。",
+  "これは moderately-scoped の意味です。user-scoped は「ユーザーIDで対象範囲を限定した」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

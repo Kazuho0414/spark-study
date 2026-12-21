@@ -1,0 +1,33 @@
+{
+ "stem": "A data engineering team operates large-scale Databricks batch and streaming pipelines that process personally identifiable information across multiple datasets and compute nodes.\n\nWhat is the principal technical consideration for applying PII masking consistently throughout this distributed environment?",
+ "options": [
+  "A. Masking controls are necessary only for direct identifiers such as names and email addresses.",
+  "B. Dynamic masking operates only on stored data and therefore cannot affect query execution.",
+  "C. Masking logic must be standardized and centrally governed through Unity Catalog, with policies applied to every relevant dataset to prevent inconsistent exposure.",
+  "D. Databricks automatically propagates masking rules to every downstream table and external system."
+ ],
+ "stem_ja": "データエンジニアリングチームは、複数のデータセットとコンピュートノードにまたがりPIIを処理する、大規模なDatabricksバッチ・ストリーミングパイプラインを運用しています。\n\nこの分散環境全体にPIIマスキングを一貫して適用するうえで、主な技術的考慮点はどれですか。",
+ "options_ja": [
+  "マスキング制御は、氏名やメールなど直接識別子にだけ必要である。",
+  "動的マスキングは保存済みデータにだけ働くため、クエリ実行に影響しない。",
+  "Unity Catalogでマスキングロジックを標準化・一元統制し、関連するすべてのデータセットへ方針を適用して、露出の不整合を防ぐ。",
+  "Databricksがマスキングルールをすべての下流テーブルと外部システムへ自動伝播する。"
+ ],
+ "explanation_ja": "マスキングは、関係するデータセットやアクセス経路ごとに適用範囲を管理する必要があります。ロジックを標準化し、Unity Catalogで統制すれば、処理ごとのばらつきを減らせます。ただし下流へコピーしたデータや外部システムへ自動的に同じ制御が付くとは限りません。「中央で定義、対象ごとに適用確認」が要点です。",
+ "distractors_ja": [
+  "他の属性との組合せで識別可能になる情報もあり、直接識別子だけに限ってはいけません。",
+  "動的マスキングはクエリ時に適用され、実行計画や利用上の制約に関係する場合があります。",
+  "共通ロジックと適用範囲を一元管理して、データセット間の保護の抜けを防ぐ方針です。",
+  "データコピー先や外部システムまで無条件に自動伝播するわけではなく、適用確認が必要です。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/data-governance/unity-catalog/access-control/",
+ "references": [
+  "https://docs.databricks.com/aws/en/data-governance/unity-catalog/access-control/",
+  "https://docs.databricks.com/aws/en/data-governance/unity-catalog/filters-and-masks/",
+  "https://docs.databricks.com/aws/en/data-governance/unity-catalog/abac/policies",
+  "https://docs.databricks.com/aws/en/ldp/unity-catalog",
+  "https://docs.databricks.com/aws/en/external-access/"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

@@ -1,0 +1,26 @@
+{
+ "stem": "この語彙は何か？\nopen-ended",
+ "stem_ja": "「open-ended」の意味として最も適切なものを選んでください。",
+ "options": [
+  "進行中の・継続している",
+  "答えや進め方が固定されていない",
+  "複数の部分・要件から成る",
+  "変更のない・同じまま"
+ ],
+ "options_ja": [
+  "進行中の・継続している",
+  "答えや進め方が固定されていない",
+  "複数の部分・要件から成る",
+  "変更のない・同じまま"
+ ],
+ "explanation_ja": "open-ended ＝ 答えや進め方が固定されていない。",
+ "distractors_ja": [
+  "これは ongoing の意味です。open-ended は「答えや進め方が固定されていない」です。",
+  "正解。open-ended は「答えや進め方が固定されていない」です。",
+  "これは multi-part の意味です。open-ended は「答えや進め方が固定されていない」です。",
+  "これは unchanged の意味です。open-ended は「答えや進め方が固定されていない」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "retired": true
+}

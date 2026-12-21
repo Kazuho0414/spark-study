@@ -1,0 +1,36 @@
+{
+ "stem": "A Delta table containing weather records has the following schema:\n\n```\ndate DATE,\ndevice_id INT,\ntemp FLOAT,\nlatitude FLOAT,\nlongitude FLOAT\n```\n\nThe table is partitioned by `date`. For this workload, records inside the Arctic Circle are defined using the following filter:\n\n```\nWHERE latitude > 66.3\n```\n\nAssume that Delta file-level statistics are available for `latitude`.\n\nHow does the Databricks query engine identify the data files that might contain matching records?",
+ "options": [
+  "A. It loads all records into an operational database and then applies the filter.",
+  "B. It opens every Parquet file and scans its footer for the minimum and maximum `latitude` values.",
+  "C. It loads all records into attached storage before applying the filter.",
+  "D. It reads the per-file minimum and maximum `latitude` statistics recorded in the Delta transaction log and skips files that cannot satisfy the filter.",
+  "E. It queries the Hive metastore for per-file minimum and maximum `latitude` statistics."
+ ],
+ "stem_ja": "気象レコードを含むDeltaテーブルに、次のスキーマがあります。\n\n```\ndate DATE,\ndevice_id INT,\ntemp FLOAT,\nlatitude FLOAT,\nlongitude FLOAT\n```\n\nテーブルはdateでパーティション分割されています。この処理では、北極圏内のレコードを次のフィルターで定義します。\n\n```\nWHERE latitude > 66.3\n```\n\nlatitudeのDeltaファイル単位統計が利用可能なものとします。\n\nDatabricksのクエリエンジンは、条件に一致する行を含む可能性のあるデータファイルを、どのように特定しますか。",
+ "options_ja": [
+  "全レコードを運用データベースへロードしてから、フィルターを適用する。",
+  "すべてのParquetファイルを開き、latitudeの最小値と最大値をフッターから調べる。",
+  "全レコードを接続ストレージへロードしてから、フィルターを適用する。",
+  "Deltaトランザクションログに記録されたlatitudeのファイル単位の最小・最大統計を読み、条件に一致し得ないファイルをスキップする。",
+  "Hiveメタストアへクエリし、latitudeのファイル単位の最小・最大統計を取得する。"
+ ],
+ "explanation_ja": "latitudeのファイル統計がDeltaログにあるため、条件に一致し得ない範囲のファイルを除外できます。dateで分割されていても、別の列の統計を利用したスキップは可能です。全行や全Parquetフッターを読み込む前に絞れることが利点です。",
+ "distractors_ja": [
+  "別データベースへ全件ロードするのではなく、先に不要ファイルを除外します。",
+  "必要なファイル統計はDeltaログにあり、全フッターを開く必要はありません。",
+  "先に全件を読む方法では、読み取り削減になりません。",
+  "条件範囲とログのファイル統計を照合し、不要なファイルを除外します。",
+  "ファイル単位のDelta統計の確認先は、通常のHiveメタストアではありません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/delta",
+ "references": [
+  "https://docs.databricks.com/aws/en/delta",
+  "https://docs.databricks.com/aws/en/tables/data-skipping",
+  "https://docs.databricks.com/aws/en/lakehouse-architecture/performance-efficiency/best-practices",
+  "https://docs.databricks.com/aws/en/tables/table-properties",
+  "https://docs.databricks.com/aws/en/delta/optimize"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

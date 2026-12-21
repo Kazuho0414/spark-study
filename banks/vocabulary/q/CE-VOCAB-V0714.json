@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nlanguage",
+ "stem_ja": "「language」の意味として最も適切なものを選んでください。",
+ "options": [
+  "言語",
+  "ラベル・分類名",
+  "手順・処理手続き",
+  "平均・平均値"
+ ],
+ "options_ja": [
+  "言語",
+  "ラベル・分類名",
+  "手順・処理手続き",
+  "平均・平均値"
+ ],
+ "explanation_ja": "language ＝ 言語。",
+ "distractors_ja": [
+  "正解。language は「言語」です。",
+  "これは label の意味です。language は「言語」です。",
+  "これは procedure の意味です。language は「言語」です。",
+  "これは average の意味です。language は「言語」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

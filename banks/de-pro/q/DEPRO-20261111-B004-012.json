@@ -1,0 +1,49 @@
+{
+ "stem": "A data engineer wants to use a standard Python testing framework to test reusable functions currently defined across several production Databricks notebooks. These functions operate on data used by production workloads.\n\nWhich data-selection practice best protects production data while preserving realistic tests?",
+ "options": [
+  "A. Store the test functions in a separate Databricks notebook and import them into each production notebook.",
+  "B. Store the functions and their tests in Python source files within a Databricks Git folder.",
+  "C. Execute the functions against non-production test data that closely represents the production data.",
+  "D. Place each function and its corresponding unit tests together in the same production notebook."
+ ],
+ "stem_ja": "データエンジニアは、複数の本番Databricksノートブック内にある再利用可能な関数を、標準のPythonテストフレームワークでテストしたいと考えています。これらの関数は本番ワークロードで使うデータを操作します。\n\n本番データを保護しながら現実的な検証を行うため、テストデータの選び方として最も適切なのはどれですか。",
+ "options_ja": [
+  "テスト関数を別のDatabricksノートブックへ保存し、各本番ノートブックへインポートする。",
+  "関数とそのテストを、Databricks Gitフォルダー内のPythonソースファイルへ保存する。",
+  "本番データをよく再現した非本番のテストデータに対して、関数を実行する。",
+  "関数と対応するユニットテストを、同じ本番ノートブックへまとめて置く。"
+ ],
+ "explanation_ja": "本番データへの意図しない変更を防ぎながら、現実的なスキーマや境界値を検証できるテストデータを使います。関数とテストの保存場所を整理することも有用ですが、データの隔離はそれだけでは実現しません。この問題の選択意図は「本番に似せた非本番データで安全に検証する」です。",
+ "distractors_ja": [
+  "別ノートブックへの分離だけでは、テストが本番データを変更するリスクを防げません。",
+  "一般に有用なコード配置ですが、それだけでは本番データへの副作用を防げません。",
+  "本番に近い条件を検証しつつ、本番データの変更を防ぐため、設問の重要なリスクへ直接対処します。",
+  "本番ノートブック内にテストを混ぜることは、安全なデータ隔離を保証しません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/notebooks/testing",
+ "references": [
+  "https://docs.databricks.com/aws/en/notebooks/testing",
+  "https://docs.databricks.com/aws/en/files/python-unit-tests",
+  "https://docs.databricks.com/aws/en/notebooks/share-code",
+  "https://www.databricks.com/sites/default/files/2026-07/databricks-certified-data-engineer-professional-exam-guide-july-3-2026.pdf"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。",
+ "revision": {
+  "id": "DEPRO-JA-20261111",
+  "reason": "広い問いではBも有用な実践になるため、末尾を本番保護のためのテストデータ選択へ限定し、意図したCを一意に選べる形へ明確化。",
+  "original_correct": [
+   "C"
+  ],
+  "original_stem": "A data engineer wants to use a standard Python testing framework to test reusable functions currently defined across several production Databricks notebooks. These functions operate on data used by production workloads.\n\nWhich testing practice should the engineer follow?",
+  "original_options": [
+   "A. Store the test functions in a separate Databricks notebook and import them into each production notebook.",
+   "B. Store the functions and their tests in Python source files within a Databricks Git folder.",
+   "C. Execute the functions against non-production test data that closely represents the production data.",
+   "D. Place each function and its corresponding unit tests together in the same production notebook."
+  ],
+  "sources": [
+   "https://docs.databricks.com/aws/en/notebooks/testing"
+  ]
+ }
+}

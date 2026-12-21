@@ -1,0 +1,31 @@
+{
+ "stem": "A food retailer's coordinator dispatches four sub-agents to draft supplier orders, each with a short brief.\n\nTwenty minutes in, the buyer tells the coordinator to drop a dairy supplier after a product recall, and the coordinator records the decision in its own trace. Two of the sub-agents still running then place orders with that supplier.\n\nSub-agent window sizes must not grow.\n\nWhich root cause and fix apply?",
+ "options": [
+  "The order tools returned a cached supplier list that still includes the dairy supplier; refreshing the supplier table before each order call removes it from their results.",
+  "The sub-agents were distracted by long order histories and overlooked the recall note; compacting their histories mid-task keeps the coordinator's update in focus.",
+  "The sub-agents lack the coordinator's updated trace, so they need all of it; streaming each new coordinator turn into every running sub-agent keeps them current.",
+  "The decision reached only the coordinator's trace after dispatch; re-dispatching affected sub-agents with a refreshed brief fixes it."
+ ],
+ "source_explanation": "Sub-agents only know what their task message contained at dispatch time, so a decision the coordinator makes later stays in the coordinator's trace and never reaches work already under way.\n\nForwarding the coordinator's growing trace would carry the decision but would also grow every sub-agent's input. The targeted fix is to treat the brief as something the coordinator refreshes: when a decision changes, it stops or re-dispatches the affected sub-agents with a short updated brief.\n\nIn practice: track which sub-agents depend on each decision, so a change triggers a refreshed brief for just those agents.\n\nResources:\n• [Anthropic Engineering — How we built our multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system)\n• [Anthropic Engineering — Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://www.anthropic.com/engineering/multi-agent-research-system",
+  "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
+ ],
+ "stem_ja": "食品小売企業の調整役は、短い依頼文で4つのサブエージェントに仕入先への発注案を作らせています。\n\n20分後、商品回収を受けて、バイヤーはある乳製品の仕入先を外すよう調整役に伝え、調整役は自身のトレースに記録しました。しかし作業中だった2つのサブエージェントが、その仕入先へ発注してしまいました。\n\nサブエージェントの入力上限は増やせません。\n\n該当する原因と修正はどれですか？",
+ "options_ja": [
+  "発注ツールが、その乳製品会社を含むキャッシュ済み一覧を返しました。各発注前に仕入先テーブルを更新すれば結果から除ける。",
+  "長い発注履歴で注意が散って回収のメモを見落としました。作業途中に履歴を圧縮すれば、調整役の更新に集中できる。",
+  "更新された調整役のトレースが不足しています。新しい全ターンを全実行中サブエージェントへ配信し、最新に保つ。",
+  "委任後の決定が調整役のトレースにしか届いていません。影響のあるサブエージェントへ更新した短い依頼を渡し、再度割り当てる。"
+ ],
+ "explanation_ja": "委任時の依頼を渡しただけでは、その後の決定は実行中の担当へ自動伝達されません。影響する作業を停止・再割当し、短い依頼を最新化します。「決定の変更は、依存する担当にも届ける」がポイントです。調整役の全履歴を常に送る方法より、必要な更新だけを渡す方が容量を抑えられます。",
+ "distractors_ja": [
+  "ツールのキャッシュが原因という証拠はありません。",
+  "届いていない決定は、履歴を圧縮しても把握できません。",
+  "必要な更新は伝わりますが、全履歴の配信は入力を増やすため条件に合いません。",
+  "正解です。影響する担当にだけ最新の制約を渡し直します。"
+ ],
+ "validation": "提供されたMock Exam 1 問19。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

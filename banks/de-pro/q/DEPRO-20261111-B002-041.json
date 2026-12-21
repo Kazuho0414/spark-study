@@ -1,0 +1,37 @@
+{
+ "stem": "The `customer_churn_params` Delta table contains customer features derived from several upstream systems. A nightly batch currently overwrites the entire table with the latest valid customer records.\n\nThe production churn model is stable, and the machine-learning team needs to generate predictions only for customers whose feature records were inserted or updated during the previous 24 hours.\n\nWhich design most directly supports this incremental prediction requirement?",
+ "options": [
+  "A. Score every customer nightly and use an upsert to discard prediction rows whose predicted value has not changed.",
+  "B. Convert the overwrite operation to Structured Streaming in Complete mode and score every row returned by each complete output.",
+  "C. Compare the current feature table with the existing predictions table and score only customer IDs that do not already have predictions.",
+  "D. Add `current_timestamp()` to every row during the nightly overwrite and treat rows containing the latest timestamp as changed.",
+  "E. Replace the full overwrite with a `MERGE` that applies only actual inserts, updates, and deletes; consume the Delta Change Data Feed to score the inserted and updated records."
+ ],
+ "stem_ja": "customer_churn_paramsというDeltaテーブルには、複数の上流システムから作成した顧客の特徴量があります。現在は夜間バッチで、最新の有効な顧客レコードを使ってテーブル全体を上書きしています。\n\n本番の解約予測モデルは安定しており、機械学習チームは、直近24時間に特徴量レコードが挿入・更新された顧客だけを予測する必要があります。\n\nこの増分予測の要件を最も直接的に支える設計はどれですか。",
+ "options_ja": [
+  "毎晩全顧客を予測し、予測値が変わらない行をアップサートで捨てる。",
+  "上書き処理をCompleteモードの構造化ストリーミングへ変え、完全な出力で返る全行を予測する。",
+  "現在の特徴量テーブルと既存の予測テーブルを比較し、予測が存在しない顧客IDだけを予測する。",
+  "夜間上書きの際に全行へcurrent_timestamp()を追加し、最新時刻が入る行を変更済みとする。",
+  "全件上書きを、実際に必要な挿入・更新・削除だけを行うMERGEへ変え、Deltaの変更データフィードを読み取って挿入・更新されたレコードを予測する。"
+ ],
+ "explanation_ja": "全件上書きでは、値が同じ行も書き直されます。実際に変化した行だけをMERGEで反映し、CDFを有効にしてinsertとupdate_postimageを取得すれば、必要な予測に絞れます。予測結果の差ではなく、「特徴量が変わった顧客」を検出する点が重要です。",
+ "distractors_ja": [
+  "全顧客の予測計算を既に行うため、計算量削減の目的を満たしません。",
+  "Complete出力では全行を再び予測し、変更分だけにはなりません。",
+  "既存顧客の特徴量変更を取りこぼします。",
+  "毎回全行に新しい時刻が付き、実際の変更行を区別できません。",
+  "真の変更だけを適用し、その行単位の変更を増分予測へ使えます。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/structured-streaming/delta-lake",
+ "references": [
+  "https://docs.databricks.com/aws/en/structured-streaming/delta-lake",
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.functions.current_timestamp.html",
+  "https://docs.databricks.com/aws/en/tables/features/change-data-feed",
+  "https://docs.databricks.com/aws/en/sql/language-manual/delta-merge-into",
+  "https://docs.databricks.com/aws/en/sql/language-manual/functions/table_changes",
+  "https://docs.databricks.com/aws/en/tables/table-properties"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

@@ -1,0 +1,26 @@
+{
+ "stem": "この語彙は何か？\nrouting logic",
+ "stem_ja": "「routing logic」の意味として最も適切なものを選んでください。",
+ "options": [
+  "ツールの引数や構造の仕様",
+  "ツールの用途・入力・返却内容を説明する文",
+  "ツールから返ってきた出力",
+  "依頼をどこへ振り分けるかの判断規則"
+ ],
+ "options_ja": [
+  "ツールの引数や構造の仕様",
+  "ツールの用途・入力・返却内容を説明する文",
+  "ツールから返ってきた出力",
+  "依頼をどこへ振り分けるかの判断規則"
+ ],
+ "explanation_ja": "routing logic ＝ 依頼をどこへ振り分けるかの判断規則。\nrouteは振分け、orchestrateは全体統括、synthesizeは結果の統合。",
+ "distractors_ja": [
+  "これは tool schema の意味です。routing logic は「依頼をどこへ振り分けるかの判断規則」です。",
+  "これは tool description の意味です。routing logic は「依頼をどこへ振り分けるかの判断規則」です。",
+  "これは tool output の意味です。routing logic は「依頼をどこへ振り分けるかの判断規則」です。",
+  "正解。routing logic は「依頼をどこへ振り分けるかの判断規則」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "retired": true
+}

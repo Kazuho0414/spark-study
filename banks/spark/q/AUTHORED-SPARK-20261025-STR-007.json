@@ -1,0 +1,46 @@
+{
+ "stem": "A stateful aggregation has successfully run with spark.sql.shuffle.partitions=24 and a persistent checkpoint. The team stops the query and proposes restarting it from that same checkpoint with the setting changed to 48. The state and processed-source progress must be preserved. According to Spark 3.5.6's documented restrictions, which action is appropriate?",
+ "options": [
+  "Change outputMode to append; this makes the previous state partitioning irrelevant.",
+  "Keep the state-partition count compatible with the existing checkpoint; do not change this setting to 48 for that resumed stateful query.",
+  "Delete only the offset log files and retain the remaining checkpoint files so Spark can infer a new state partition count.",
+  "Change it to 48 because checkpoint recovery automatically repartitions all existing state without restrictions."
+ ],
+ "stem_ja": "A stateful aggregation has successfully run with spark.sql.shuffle.partitions=24 and a persistent checkpoint. The team stops the query and proposes restarting it from that same checkpoint with the setting changed to 48. The state and processed-source progress must be preserved. According to Spark 3.5.6's documented restrictions, which action is appropriate?",
+ "options_ja": [
+  "Change outputMode to append; this makes the previous state partitioning irrelevant.",
+  "Keep the state-partition count compatible with the existing checkpoint; do not change this setting to 48 for that resumed stateful query.",
+  "Delete only the offset log files and retain the remaining checkpoint files so Spark can infer a new state partition count.",
+  "Change it to 48 because checkpoint recovery automatically repartitions all existing state without restrictions."
+ ],
+ "explanation_ja": "stateはkeyのhashで物理partitionへ配置されるため、既存checkpointで再開するstateful queryのshuffle partition数は変更できない。新しい設定にはcheckpointを破棄し新queryとして始める必要があるが、問題は既存状態・進捗保持を必須としているため24と互換を保つ。",
+ "distractors_ja": [
+  "出力mode変更はstateの物理partition配置の互換制約を取り除かない。",
+  "正答。既存stateのpartition構成を維持する。",
+  "checkpoint内部の一部だけを削るのは整合性ある移行手順ではない。",
+  "既存stateの自動再partitionが無条件に保証されるわけではない。"
+ ],
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/structured-streaming-programming-guide.html#additional-information"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/structured-streaming-programming-guide.html#additional-information",
+ "validation": "公式文書と選択肢の整合性を確認。実行未検証。",
+ "revision": null,
+ "images": [],
+ "feedback_ja": {
+  "stem": "状態を持つ集計が、spark.sql.shuffle.partitions=24と永続チェックポイントを使って正常に動作していました。チームはクエリを停止し、設定を48に変えて、同じチェックポイントから再起動する案を考えています。状態と処理済みのソースの進捗は維持する必要があります。Spark 3.5.6の文書化された制約によると、適切な対応はどれですか？",
+  "options": [
+   "outputModeをappendに変更する。これによって以前の状態のパーティション分割は関係なくなる。",
+   "状態のパーティション数を既存チェックポイントと互換性のあるまま維持し、この状態付きクエリの再開時には設定を48へ変更しない。",
+   "オフセットログのファイルだけを削除して残りのチェックポイントファイルを残し、新しい状態パーティション数をSparkに推論させる。",
+   "チェックポイントからの復旧は制限なく既存の状態を自動的に再パーティション分割するため、48に変更する。"
+  ],
+  "explanation": "既存の状態はキーのハッシュで分割されています。同じチェックポイントから状態を保って再開する場合、shuffle.partitionsを24から48へ変更できません。互換のある分割数を維持します。",
+  "reasons": [
+   "出力mode変更はstateの物理パーティション配置の互換制約を取り除かない。",
+   "既存stateのパーティション構成を維持する。",
+   "checkpoint内部の一部だけを削るのは整合性ある移行手順ではない。",
+   "既存stateの自動再パーティションが無条件に保証されるわけではない。"
+  ]
+ }
+}

@@ -1,0 +1,58 @@
+{
+ "stem": "A data engineer is working on a Spark application with two DataFrames:\n\n- \nDataFrame A contains detailed transaction records for the past year and is 128 GB in size.\n\n- \nDataFrame B contains a user lookup table and is 1 GB in size.\n\nTo optimize performance, the engineer plans to use a broadcast join. Assume the driver and every executor have enough memory for DataFrame B and the broadcast size limit is satisfied.\n\nWhich strategy should the engineer use when deciding which DataFrame to broadcast?",
+ "options": [
+  "A.\nBroadcast DataFrame B because it is smaller and this avoids shuffling the broadcasted DataFrame itself.",
+  "B.\nBroadcast DataFrame B because it is smaller and this avoids shuffling DataFrame A during the join.",
+  "C.\nBroadcast DataFrame A because it is larger and this avoids shuffling DataFrame B.",
+  "D.\nBroadcast DataFrame A because it is smaller and this avoids shuffling the broadcasted DataFrame itself."
+ ],
+ "explanation_ja": "broadcast対象は収容可能な小さい側。大きい側のshuffleを避ける効果とbroadcast側の転送を区別する。",
+ "distractors_ja": [
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/sql-performance-tuning.html#join-strategy-hints-for-sql-queries",
+ "source_explanation": null,
+ "source_option_explanations": null,
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/sql-performance-tuning.html#join-strategy-hints-for-sql-queries",
+  "https://spark.apache.org/docs/latest/sql-performance-tuning.html#broadcast-hash-join"
+ ],
+ "images": [],
+ "revision": {
+  "id": "20261025-r1",
+  "reason": "1GBのbroadcastを無条件に推奨しない。driverと各executorに収容可能な前提を追記。",
+  "sources": [
+   "https://spark.apache.org/docs/3.5.6/sql-performance-tuning.html#join-strategy-hints-for-sql-queries"
+  ],
+  "original_stem": "A data engineer is working on a Spark application with two DataFrames:\n\n- \nDataFrame A contains detailed transaction records for the past year and is 128 GB in size.\n\n- \nDataFrame B contains a user lookup table and is 1 GB in size.\n\nTo optimize performance, the engineer plans to use a broadcast join.\n\nWhich strategy should the engineer use when deciding which DataFrame to broadcast?",
+  "original_options": [
+   "A.\nBroadcast DataFrame B because it is smaller and this avoids shuffling the broadcasted DataFrame itself.",
+   "B.\nBroadcast DataFrame B because it is smaller and this avoids shuffling DataFrame A during the join.",
+   "C.\nBroadcast DataFrame A because it is larger and this avoids shuffling DataFrame B.",
+   "D.\nBroadcast DataFrame A because it is smaller and this avoids shuffling the broadcasted DataFrame itself."
+  ],
+  "original_correct": [
+   "B"
+  ]
+ },
+ "validation": "公式仕様に基づき訂正。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "データエンジニアは、次の2つのDataFrameを使用するSparkアプリケーションを扱っています。\n\n- DataFrame A：過去1年間の詳細な取引レコードを含み、サイズは128 GB。\n- DataFrame B：ユーザーのルックアップテーブルを含み、サイズは1 GB。\n\n性能を最適化するため、ブロードキャスト結合を使用する予定です。DriverとすべてのExecutorにはDataFrame Bを保持する十分なメモリがあり、ブロードキャストのサイズ制限も満たしているものとします。\n\nどちらのDataFrameをブロードキャストするかを決める際、どの方針を採用すべきですか？",
+  "options": [
+   "DataFrame Bの方が小さく、ブロードキャストされるDataFrame自体のシャッフルを避けられるため、Bをブロードキャストする。",
+   "DataFrame Bの方が小さく、結合中のDataFrame Aのシャッフルを避けられるため、Bをブロードキャストする。",
+   "DataFrame Aの方が大きく、DataFrame Bのシャッフルを避けられるため、Aをブロードキャストする。",
+   "DataFrame Aの方が小さく、ブロードキャストされるDataFrame自体のシャッフルを避けられるため、Aをブロードキャストする。"
+  ],
+  "explanation": "小さいBを各エグゼキューターへ配布すれば、大きいAを結合キーで再分配する負担を避けられます。ブロードキャストも通信を伴うため、通信がゼロになるという意味ではありません。",
+  "reasons": [
+   "小さい側だけに注目しており、大きいAの再分配を避けるという主要な利点を表していません。",
+   "設問のメモリ条件のもとで、最も大きな通信コストを抑える説明です。",
+   "大きいAの複製はメモリと転送量の面で不利です。",
+   "サイズの大小が逆です。"
+  ]
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "stem": "A streaming media company moved its rarely used rights-clearance procedure out of the agent's system prompt into an Agent Skill.\n\nBaseline tokens fell by 30%, but traces show the skill is loaded for almost none of the rights questions, and their success rate dropped. The skill's frontmatter is:\n\n```\nname: helper-utils\ndescription: Miscellaneous helper steps.\n```\n\nWhich change restores success and keeps the lower baseline?",
+ "options": [
+  "Move the procedure back into the system prompt, since a capability that some requests need has to stay loaded",
+  "Preload the full SKILL.md body when each session starts, so the steps are in context before rights questions",
+  "Add sample rights questions to the system prompt, so the model learns which requests should trigger the skill",
+  "Rename the skill and rewrite its description to say it covers rights clearance and when the agent should use it"
+ ],
+ "source_explanation": "With Agent Skills, only each skill's name and description sit in the baseline context, and the agent reads them to decide when to load the full instructions.\n\nA vague description such as \"Miscellaneous helper steps\" gives the model no reason to connect it to a rights question, so the procedure never loads and tasks fail. Fixing the metadata keeps the low baseline and brings the success rate back.\n\nIn practice: write each skill description as a clear statement of what it does and when to use it.\n\nResources:\n• [Anthropic Engineering — Equipping agents for the real world with Agent Skills](https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills)\n• [Databricks Docs — Extend Genie Code with agent skills](https://docs.databricks.com/aws/en/genie-code/skills)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills",
+  "https://docs.databricks.com/aws/en/genie-code/skills"
+ ],
+ "stem_ja": "動画配信企業は、まれに使う権利処理の手順をシステムプロンプトからAgent Skillへ移しました。\n\n基本の入力トークンは30%減りましたが、トレースでは権利に関する質問でもほとんどスキルが読み込まれず、成功率が下がっています。スキルのfrontmatterは次のとおりです。\n\n```\nname: helper-utils\ndescription: Miscellaneous helper steps.\n```\n\n低い基本トークン数を維持しながら成功率を戻す変更はどれですか？",
+ "options_ja": [
+  "一部の依頼に必要な能力は常時読み込む必要があるため、手順をシステムプロンプトに戻す。",
+  "各セッションの開始時にSKILL.md本文全体を先に読み込み、権利の質問より前に手順を入力に置く。",
+  "どの依頼でスキルを使うべきか学べるよう、権利に関する質問の例をシステムプロンプトに追加する。",
+  "権利処理を扱い、どのとき使うべきか分かるよう、スキル名と説明を書き換える。"
+ ],
+ "explanation_ja": "遅延読込は、必要な能力をモデルが発見できて初めて機能します。汎用的すぎる名前と説明では、権利の質問と結び付きません。frontmatterに対象の作業と使用条件を明記し、本文は必要時に読み込みます。「短い説明で発見し、詳細な手順は後で読む」がAgent Skillsの重要な設計です。",
+ "distractors_ja": [
+  "元に戻すと、削減した基本トークン数も戻ってしまいます。",
+  "毎回本文を読み込めば、必要時読込による容量削減が失われます。",
+  "補助にはなりますが、発見に使うスキル自身の説明の不備を直接直していません。",
+  "正解です。基本の入力を抑えたまま、必要な依頼でスキルを選べるようにします。"
+ ],
+ "validation": "提供されたMock Exam 2 問20。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

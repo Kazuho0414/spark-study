@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nbehavior",
+ "stem_ja": "「behavior」の意味として最も適切なものを選んでください。",
+ "options": [
+  "明確な・消去する・明確に",
+  "少数の実例を使って行動を示す",
+  "動作する・振る舞い・行動上の",
+  "再発注する・順序を並べ直す"
+ ],
+ "options_ja": [
+  "明確な・消去する・明確に",
+  "少数の実例を使って行動を示す",
+  "動作する・振る舞い・行動上の",
+  "再発注する・順序を並べ直す"
+ ],
+ "explanation_ja": "behavior ＝ 動作する・振る舞い・行動上の。",
+ "distractors_ja": [
+  "これは clear の意味です。behavior は「動作する・振る舞い・行動上の」です。",
+  "これは few-shot の意味です。behavior は「動作する・振る舞い・行動上の」です。",
+  "正解。behavior は「動作する・振る舞い・行動上の」です。",
+  "これは reorder の意味です。behavior は「動作する・振る舞い・行動上の」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

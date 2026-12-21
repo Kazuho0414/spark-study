@@ -1,0 +1,30 @@
+{
+ "stem": "A low-cost airline's customer-care agent handles a passenger's refund request for a cancelled flight. Two days later the passenger reopens the case because no refund arrived.\n\nThe engineer extracts this excerpt from the MLflow trace:\n\n```\nStep 3  model: \"Booking AX-2291 was already refunded on 4 March.\"\n        (no tool call made; no refund record retrieved)\nStep 4  tool get_payments(\"AX-2291\") -> 1 charge, 0 refunds\nStep 6  model: \"Since AX-2291 was refunded, skip the refund step.\"\nStep 9  model: \"Close the case: refund already issued.\"\n```\n\nThe payment tool's result at step 4 is correct. The system prompt says nothing about earlier refunds, the agent has six tools, the retrieved policy documents do not mention this booking, and the session is only 9,000 tokens long.\n\nThe team is reviewing the trace to name the failure mode before choosing a fix.\n\nWhich failure mode does the trace show, and why?",
+ "options": [
+  "Context poisoning, because an unsupported claim the model made at step 3 entered the context and was referenced again in later steps, overriding the correct tool result.",
+  "Context clash, because the payment result at step 4 conflicts with an earlier statement, and the two conflicting pieces of information split the agent's answer.",
+  "Context distraction, because the history grew long enough that the model leaned on its own earlier messages instead of reasoning about the new result.",
+  "Context confusion, because superfluous content in the context, such as unused tool definitions, was pulled into the reasoning at step 6 of the trace."
+ ],
+ "source_explanation": "Context poisoning happens when a hallucination or other error gets into the context and is then referenced again and again.\n\nHere the model asserted a refund at step 3 with no tool call behind it, and steps 6 and 9 build on that claim even though the payment tool showed no refund.\n\nThe short session rules out distraction, and the reasoning cites the invented fact rather than irrelevant content.\n\nIn practice: when a trace shows a claim with no tool result behind it being reused, look for poisoning and remove or correct that entry.\n\nResources:\n• [Drew Breunig — How Long Contexts Fail](https://www.dbreunig.com/2025/06/22/how-contexts-fail-and-how-to-fix-them.html)\n• [Databricks Docs — Tracing overview](https://docs.databricks.com/aws/en/mlflow3/genai/tracing/overview)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://docs.databricks.com/aws/en/mlflow3/genai/tracing/overview"
+ ],
+ "stem_ja": "格安航空会社のカスタマーケアエージェントは、欠航便について乗客の返金要求を扱います。2日後、返金が届かないため、乗客は案件を再開しました。\n\nエンジニアがMLflowトレースから次の箇所を抽出しました。\n\n```\nStep 3  model: \"Booking AX-2291 was already refunded on 4 March.\"\n        (no tool call made; no refund record retrieved)\nStep 4  tool get_payments(\"AX-2291\") -> 1 charge, 0 refunds\nStep 6  model: \"Since AX-2291 was refunded, skip the refund step.\"\nStep 9  model: \"Close the case: refund already issued.\"\n```\n\nステップ4の決済ツールの結果は正しいものです。システムプロンプトは以前の返金に触れず、ツールは6個、取得したポリシー文書にもこの予約の記載はなく、セッションはわずか9,000トークンです。\n\nチームは対策を選ぶ前に、トレースから失敗モードを特定しようとしています。\n\nどの失敗モードで、その理由は何ですか。",
+ "options_ja": [
+  "コンテキスト汚染。モデルがステップ3で根拠なく述べた内容がコンテキストに入り、後で再参照され、正しいツール結果より優先されたためです。",
+  "コンテキストの競合。ステップ4の決済結果が以前の発言と矛盾し、その2つの情報によって回答が分かれたためです。",
+  "コンテキストの注意散漫。履歴が十分長くなり、新しい結果を推論せず自分の以前のメッセージへ依存したためです。",
+  "コンテキストの混乱。未使用のツール定義など不要な情報が、ステップ6の推論へ取り込まれたためです。"
+ ],
+ "explanation_ja": "根拠なく作られた「返金済み」が履歴へ入り、その後の判断で事実として再利用されています。正しい決済結果は返金0件なのに、誤った自己生成の発言を繰り返し信じた例です。トレースでは、どの主張がツールの証拠に基づくかをたどり、出所のない主張が後続の判断を汚していないか確認します。",
+ "distractors_ja": [
+  "最初の誤りが履歴に残り、後続判断へ伝播するという汚染の特徴に一致します。",
+  "表面的な矛盾はありますが、中心は根拠のない誤情報を繰り返し採用している点です。",
+  "長大化による反復という説明より、短い履歴内の具体的な誤情報の再利用が示されています。",
+  "無関係なツール定義ではなく、モデル自身が作った誤った返金情報を引用しています。"
+ ],
+ "validation": "提供されたMock Exam 1 問36。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

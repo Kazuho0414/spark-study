@@ -1,0 +1,34 @@
+{
+ "stem": "A Delta table named `user_ltv` has the following schema:\n\n```\nemail STRING, age INT, ltv INT\n```\n\nAnalysts access the data through this group-aware view:\n\n```\nCREATE VIEW email_ltv AS\nSELECT\n  CASE\n    WHEN is_member('marketing') THEN email\n    ELSE 'REDACTED'\n  END AS email,\n  ltv\nFROM user_ltv;\n```\n\nWhat does the following query return when it is executed by an analyst who does not belong to the `marketing` group?\n\n```\nSELECT * FROM email_ltv;\n```",
+ "options": [
+  "A. Three columns are returned, including a column named `REDACTED` whose values are all `NULL`.",
+  "B. The `email` and `ltv` columns are returned, but every value in `email` is `NULL`.",
+  "C. The `email` and `ltv` columns are returned with their original values from `user_ltv`.",
+  "D. The `email`, `age`, and `ltv` columns are returned with their original values.",
+  "E. The `email` and `ltv` columns are returned, with the literal value `REDACTED` in `email` for every row."
+ ],
+ "stem_ja": "user_ltvというDeltaテーブルのスキーマは次のとおりです。\n\n```\nemail STRING, age INT, ltv INT\n```\n\nアナリストは、所属グループを考慮する次のビューを通じてアクセスします。\n\n```\nCREATE VIEW email_ltv AS\nSELECT\n  CASE\n    WHEN is_member('marketing') THEN email\n    ELSE 'REDACTED'\n  END AS email,\n  ltv\nFROM user_ltv;\n```\n\nmarketingグループに所属していないアナリストが次を実行すると、何が返されますか。\n\n```\nSELECT * FROM email_ltv;\n```",
+ "options_ja": [
+  "3列が返され、その中に、値がすべてNULLのREDACTEDという列がある。",
+  "emailとltvの2列が返され、emailの値はすべてNULLになる。",
+  "emailとltvの2列が、user_ltvの元の値で返される。",
+  "email、age、ltvの3列が、元の値で返される。",
+  "emailとltvの2列が返され、すべての行のemailはREDACTEDという文字列になる。"
+ ],
+ "explanation_ja": "非メンバーなのでCASEのELSEが選ばれ、emailの値は文字列REDACTEDになります。AS emailで列名はemailのままです。SELECTにあるのはemailとltvだけなのでageは出ません。「列名」「返す値」「列数」を順番に追えば判断できます。",
+ "distractors_ja": [
+  "REDACTEDは列名ではなく値で、ビューは3列を選択していません。",
+  "ELSEはNULLではなく、REDACTEDという文字列を返します。",
+  "元のemailを返すのは、marketingに所属する場合です。",
+  "ageはビューのSELECTに含まれていません。",
+  "CASEの分岐と、ビューの2列の定義を正しく反映しています。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/views/dynamic",
+ "references": [
+  "https://docs.databricks.com/aws/en/views/dynamic",
+  "https://docs.databricks.com/aws/en/sql/language-manual/functions/is_member",
+  "https://www.databricks.com/sites/default/files/2026-07/databricks-certified-data-engineer-professional-e"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

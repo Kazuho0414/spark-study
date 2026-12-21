@@ -1,0 +1,46 @@
+{
+ "stem": "A product table has a non-null STRING column code. The analyst must select codes that begin with the literal characters A_ followed by any suffix, including an empty suffix. The underscore must not match an arbitrary character. Which Spark SQL predicate meets this requirement?",
+ "options": [
+  "code LIKE 'A_%'",
+  "code LIKE 'A$_%' ESCAPE '$'",
+  "code LIKE 'A$__%' ESCAPE '$'",
+  "code = 'A_%'"
+ ],
+ "explanation_ja": "LIKEでは_は任意の1文字、%は任意長の文字列。ESCAPE '$'を指定して$_と書くとアンダースコア自体を表す。A_から始まる文字列を選び、A_だけの値も含む。",
+ "distractors_ja": [
+  "_が任意の1文字になるためABなども一致する。",
+  "正解。$_でリテラルの_、最後の%で任意長の接尾辞を表す。",
+  "リテラルの_の後にもう1文字を要求するため、A_だけの値を取りこぼす。",
+  "等価比較では%はワイルドカードにならず、文字列A_%そのものだけを選ぶ。"
+ ],
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/sql-ref-syntax-qry-select-like.html"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/sql-ref-syntax-qry-select-like.html",
+ "images": [],
+ "revision": null,
+ "validation": "公式Spark 3.5.6文書・選択肢・既存問題との論点差を確認。Spark実行は未検証。",
+ "stem_ja": "A product table has a non-null STRING column code. The analyst must select codes that begin with the literal characters A_ followed by any suffix, including an empty suffix. The underscore must not match an arbitrary character. Which Spark SQL predicate meets this requirement?",
+ "options_ja": [
+  "code LIKE 'A_%'",
+  "code LIKE 'A$_%' ESCAPE '$'",
+  "code LIKE 'A$__%' ESCAPE '$'",
+  "code = 'A_%'"
+ ],
+ "feedback_ja": {
+  "stem": "商品テーブルには、非NULLのSTRING列codeがあります。アナリストは、文字そのものとしてのA_で始まり、その後に任意の接尾部が続くコードを選択する必要があります。接尾部が空でも対象です。アンダースコアを任意の1文字に一致させてはいけません。この要件を満たすSpark SQLの条件はどれですか？",
+  "options": [
+   "code LIKE 'A_%'",
+   "code LIKE 'A$_%' ESCAPE '$'",
+   "code LIKE 'A$__%' ESCAPE '$'",
+   "code = 'A_%'"
+  ],
+  "explanation": "LIKEの_は任意の1文字です。ESCAPE '$'を指定して$_と書けば、文字どおりのアンダースコアになります。末尾の%は0文字以上なので、A_だけの値も含みます。",
+  "reasons": [
+   "_が任意の1文字になるためABなども一致する。",
+   "$_でリテラルの_、最後の%で任意長の接尾辞を表す。",
+   "リテラルの_の後にもう1文字を要求するため、A_だけの値を取りこぼす。",
+   "等価比較では%はワイルドカードにならず、文字列A_%そのものだけを選ぶ。"
+  ]
+ }
+}

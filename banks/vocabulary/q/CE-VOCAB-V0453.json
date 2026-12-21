@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\napproved",
+ "stem_ja": "「approved」の意味として最も適切なものを選んでください。",
+ "options": [
+  "提供する・与える",
+  "末尾に追加する・追記する",
+  "承認する・承認済みの",
+  "生成する・作り出す・本番運用"
+ ],
+ "options_ja": [
+  "提供する・与える",
+  "末尾に追加する・追記する",
+  "承認する・承認済みの",
+  "生成する・作り出す・本番運用"
+ ],
+ "explanation_ja": "approved ＝ 承認する・承認済みの。",
+ "distractors_ja": [
+  "これは provide の意味です。approved は「承認する・承認済みの」です。",
+  "これは append の意味です。approved は「承認する・承認済みの」です。",
+  "正解。approved は「承認する・承認済みの」です。",
+  "これは produce の意味です。approved は「承認する・承認済みの」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

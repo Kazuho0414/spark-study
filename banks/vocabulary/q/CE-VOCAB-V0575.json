@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\ndistinguish",
+ "stem_ja": "「distinguish」の意味として最も適切なものを選んでください。",
+ "options": [
+  "注意散漫・無関係な情報に注意を奪われること",
+  "決定する・特定する",
+  "区別する・見分ける",
+  "訓練する・学習させる・学習"
+ ],
+ "options_ja": [
+  "注意散漫・無関係な情報に注意を奪われること",
+  "決定する・特定する",
+  "区別する・見分ける",
+  "訓練する・学習させる・学習"
+ ],
+ "explanation_ja": "distinguish ＝ 区別する・見分ける。",
+ "distractors_ja": [
+  "これは distraction の意味です。distinguish は「区別する・見分ける」です。",
+  "これは determine の意味です。distinguish は「区別する・見分ける」です。",
+  "正解。distinguish は「区別する・見分ける」です。",
+  "これは training の意味です。distinguish は「区別する・見分ける」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

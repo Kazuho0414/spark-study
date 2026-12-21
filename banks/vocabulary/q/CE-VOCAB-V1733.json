@@ -1,0 +1,26 @@
+{
+ "stem": "この語彙は何か？\nmid-task",
+ "stem_ja": "「mid-task」の意味として最も適切なものを選んでください。",
+ "options": [
+  "タスクの実行途中",
+  "ワークフロー・業務の流れ",
+  "パイプライン・一連の処理経路",
+  "ジョブ・仕事"
+ ],
+ "options_ja": [
+  "タスクの実行途中",
+  "ワークフロー・業務の流れ",
+  "パイプライン・一連の処理経路",
+  "ジョブ・仕事"
+ ],
+ "explanation_ja": "mid-task ＝ タスクの実行途中。\ntaskは目的の仕事、workflow/pipelineは工程、jobは実行単位。",
+ "distractors_ja": [
+  "正解。mid-task は「タスクの実行途中」です。",
+  "これは workflow の意味です。mid-task は「タスクの実行途中」です。",
+  "これは pipeline の意味です。mid-task は「タスクの実行途中」です。",
+  "これは job の意味です。mid-task は「タスクの実行途中」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "retired": true
+}

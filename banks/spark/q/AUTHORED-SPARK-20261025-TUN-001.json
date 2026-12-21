@@ -1,0 +1,46 @@
+{
+ "stem": "A batch job aborts with a message that serialized task results exceed spark.driver.maxResultSize during collect(). The detailed result is too large for the driver, but the application only needs a small summary locally; detailed rows may be stored in distributed storage. Which change best meets the requirement while retaining the result-size guard?",
+ "options": [
+  "Write detailed rows with a distributed DataFrame writer and collect only the small aggregate summary.",
+  "Increase spark.executor.memory and leave collect() unchanged.",
+  "Cache the complete result before collecting every detailed row.",
+  "Set spark.driver.maxResultSize to 0 and continue collecting every detailed row."
+ ],
+ "stem_ja": "A batch job aborts with a message that serialized task results exceed spark.driver.maxResultSize during collect(). The detailed result is too large for the driver, but the application only needs a small summary locally; detailed rows may be stored in distributed storage. Which change best meets the requirement while retaining the result-size guard?",
+ "options_ja": [
+  "Write detailed rows with a distributed DataFrame writer and collect only the small aggregate summary.",
+  "Increase spark.executor.memory and leave collect() unchanged.",
+  "Cache the complete result before collecting every detailed row.",
+  "Set spark.driver.maxResultSize to 0 and continue collecting every detailed row."
+ ],
+ "explanation_ja": "maxResultSizeはactionでdriverへ返るserialized resultの合計上限。0は無制限だがdriverで全結果を処理できる保証はない。詳細は分散出力し、必要な小さなsummaryだけ返せばguardを維持できる。",
+ "distractors_ja": [
+  "正解。driverに必要な結果量を要件に合わせて小さくする。",
+  "executor heapを増やしてもdriverへ返る合計結果サイズは減らない。",
+  "cacheはdriverへ収集する行数・結果サイズの上限を減らさない。",
+  "guardを無効にするうえ、driver容量の条件を解決しない。"
+ ],
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/configuration.html"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/configuration.html",
+ "validation": "公式文書と選択肢の整合性を確認。実行未検証。",
+ "revision": null,
+ "images": [],
+ "feedback_ja": {
+  "stem": "バッチジョブがcollect()の実行中に、シリアライズされたタスク結果がspark.driver.maxResultSizeを超えたというメッセージで中断しました。詳細な結果はDriverに収まらないほど大きいですが、アプリケーションがローカルに必要とするのは小さな集計結果だけで、詳細行は分散ストレージに保存してよいものとします。結果サイズの保護設定を維持しながら、この要件を最もよく満たす変更はどれですか？",
+  "options": [
+   "分散処理するDataFrameライターで詳細行を書き込み、小さな集計結果だけをcollectする。",
+   "spark.executor.memoryを増やし、collect()はそのままにする。",
+   "すべての詳細行をcollectする前に、結果全体をキャッシュする。",
+   "spark.driver.maxResultSizeを0に設定し、すべての詳細行を引き続きcollectする。"
+  ],
+  "explanation": "maxResultSizeはドライバーへ返す結果サイズの保護です。無制限にしてもメモリに収まるとは限りません。詳細は分散保存し、必要な小さい集計だけを取得します。",
+  "reasons": [
+   "ドライバーに必要な結果量を要件に合わせて小さくする。",
+   "エグゼキューター heapを増やしてもドライバーへ返る合計結果サイズは減らない。",
+   "cacheはドライバーへ収集する行数・結果サイズの上限を減らさない。",
+   "guardを無効にするうえ、ドライバー容量の条件を解決しない。"
+  ]
+ }
+}

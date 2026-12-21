@@ -1,0 +1,46 @@
+{
+ "stem": "A sales DataFrame contains store, channel, and amount. The only required channels are \"web\" and \"shop\". The result must have one row per store and separate web and shop columns containing summed amounts. The engineer also wants to supply the known pivot values explicitly. Which expression creates the required result?",
+ "options": [
+  "sales.groupBy(\"channel\").pivot(\"store\", [\"web\", \"shop\"]).sum(\"amount\")",
+  "sales.groupBy(\"store\").pivot(\"channel\", [\"web\", \"shop\"]).sum(\"amount\")",
+  "sales.groupBy(\"store\", \"channel\").sum(\"amount\")",
+  "sales.select(\"store\", \"web\", \"shop\").groupBy(\"store\").sum()"
+ ],
+ "stem_ja": "A sales DataFrame contains store, channel, and amount. The only required channels are \"web\" and \"shop\". The result must have one row per store and separate web and shop columns containing summed amounts. The engineer also wants to supply the known pivot values explicitly. Which expression creates the required result?",
+ "options_ja": [
+  "sales.groupBy(\"channel\").pivot(\"store\", [\"web\", \"shop\"]).sum(\"amount\")",
+  "sales.groupBy(\"store\").pivot(\"channel\", [\"web\", \"shop\"]).sum(\"amount\")",
+  "sales.groupBy(\"store\", \"channel\").sum(\"amount\")",
+  "sales.select(\"store\", \"web\", \"shop\").groupBy(\"store\").sum()"
+ ],
+ "explanation_ja": "storeをgroup key、channelをpivot列、既知のchannel値をpivot valuesとしてsumする。通常のgroupByだけではchannelが行のままになる。",
+ "distractors_ja": [
+  "group列とpivot列を逆にしておりstoreごとの結果にならない。",
+  "正答。channelの既知値を列へ変換してstore単位で集計する。",
+  "store×channelの行を作りweb/shopを別列にしない。",
+  "元DataFrameにwebとshopという列はなくselectできない。"
+ ],
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.GroupedData.pivot.html"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.GroupedData.pivot.html",
+ "validation": "公式文書と選択肢の整合性を確認。実行未検証。",
+ "revision": null,
+ "images": [],
+ "feedback_ja": {
+  "stem": "売上のDataFrameにはstore、channel、amountがあります。必要なchannelは\"web\"と\"shop\"だけです。結果はstoreごとに1行とし、金額合計を含むweb列とshop列を別々に持つ必要があります。また、既知のピボット値を明示的に指定したいと考えています。必要な結果を作る式はどれですか？",
+  "options": [
+   "sales.groupBy(\"channel\").pivot(\"store\", [\"web\", \"shop\"]).sum(\"amount\")",
+   "sales.groupBy(\"store\").pivot(\"channel\", [\"web\", \"shop\"]).sum(\"amount\")",
+   "sales.groupBy(\"store\", \"channel\").sum(\"amount\")",
+   "sales.select(\"store\", \"web\", \"shop\").groupBy(\"store\").sum()"
+  ],
+  "explanation": "groupByで店舗ごとの行を作り、pivotでchannelの値を列へ変え、金額を合計します。web・shopという既知の値を明示することで、必要な列も指定できます。",
+  "reasons": [
+   "グループ列とpivot列を逆にしておりstoreごとの結果にならない。",
+   "channelの既知値を列へ変換してstore単位で集計する。",
+   "store×channelの行を作りweb/shopを別列にしない。",
+   "元DataFrameにwebとshopという列はなくselectできない。"
+  ]
+ }
+}

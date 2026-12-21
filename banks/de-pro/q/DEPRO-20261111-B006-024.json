@@ -1,0 +1,50 @@
+{
+ "stem": "A data engineer must protect a sensitive column in a Unity Catalog-managed table. Users should see the original value only if they belong to a group authorized for the department associated with that row.\n\nThe group-to-department authorization rules are stored in a separate `group_access` mapping table and can change over time.\n\nWhich approach best enforces this requirement?",
+ "options": [
+  "A. Create a view that excludes the sensitive column.",
+  "B. Apply a column mask whose UDF queries the `group_access` mapping table.",
+  "C. Apply a column mask whose UDF contains hardcoded authorized groups.",
+  "D. Apply a row filter that dynamically evaluates the user’s group membership for the row’s department."
+ ],
+ "stem_ja": "Unity Catalog管理テーブルの機密列を保護する必要があります。その行の部署について権限を持つグループへ所属する利用者だけが、元の値を見られるようにします。\n\nグループと部署の対応は、変更される可能性のある別のgroup_accessマッピングテーブルへ保存されています。\n\n最も適切な方法はどれですか。",
+ "options_ja": [
+  "機密列を含まないビューを作る。",
+  "group_accessを参照するUDFを使い、列マスクを適用する。",
+  "権限を持つグループをUDFへ固定記述した列マスクを付ける。",
+  "利用者のグループ所属を、その行の部署に対して動的評価する行フィルターを付ける。"
+ ],
+ "explanation_ja": "元の値を返すか隠すかは列マスクで制御します。部署とグループの対応をマッピングテーブルから参照すれば、ルール変更のたびに関数を書き直さずに済みます。行フィルターはレコード全体の可視性を変える仕組みで、列の値だけを権限別に見せる目的とは異なります。",
+ "distractors_ja": [
+  "権限のある利用者にも機密列を見せられず、役割に応じた値の表示になりません。",
+  "変更可能な対応表と実行者の所属を使い、同じ行でも見せる列値を制御できます。",
+  "ルール変更のたびに関数を修正する必要があり、対応表にある最新の許可を反映しません。",
+  "行全体を隠す仕組みであり、対象の機密列だけを動的にマスクする要件とは違います。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/data-governance/unity-catalog/abac/mapping-tables",
+ "references": [
+  "https://docs.databricks.com/aws/en/data-governance/unity-catalog/abac/mapping-tables",
+  "https://docs.databricks.com/aws/en/data-governance/unity-catalog/filters-and-masks/manually-apply",
+  "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-ddl-column-mask",
+  "https://docs.databricks.com/aws/en/data-governance/unity-catalog/abac/performance"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。",
+ "revision": {
+  "id": "DEPRO-JA-20261111",
+  "reason": "選択肢Dに混入した壊れた断片を除去し、元の行フィルターという意味を維持。",
+  "original_correct": [
+   "B"
+  ],
+  "original_stem": "A data engineer must protect a sensitive column in a Unity Catalog-managed table. Users should see the original value only if they belong to a group authorized for the department associated with that row.\n\nThe group-to-department authorization rules are stored in a separate `group_access` mapping table and can change over time.\n\nWhich approach best enforces this requirement?",
+  "original_options": [
+   "A. Create a view that excludes the sensitive column.",
+   "B. Apply a column mask whose UDF queries the `group_access` mapping table.",
+   "C. Apply a column mask whose UDF contains hardcoded authorized groups.",
+   "D. Apply a row filter based on the user’s group membership.`up_access` and dynamically evaluates the user’s group membership for the row’s department."
+  ],
+  "sources": [
+   "https://docs.databricks.com/aws/en/data-governance/unity-catalog/abac/mapping-tables",
+   "https://docs.databricks.com/aws/en/data-governance/unity-catalog/filters-and-masks/manually-apply"
+  ]
+ }
+}

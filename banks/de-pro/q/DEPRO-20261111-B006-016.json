@@ -1,0 +1,30 @@
+{
+ "stem": "A data engineer is developing a Lakeflow Spark Declarative Pipeline in a Databricks workspace that still supports the legacy notebook editing experience. The notebook is directly connected to the pipeline. After adding table definitions and transformation logic, the engineer wants to detect syntax errors without processing source data or updating pipeline tables.\n\nWhich action should the engineer take?",
+ "options": [
+  "A. Open the notebook’s web terminal and run a shell-based pipeline validation command.",
+  "B. Disconnect the notebook from the pipeline, attach it to general-purpose compute, and run the notebook cells.",
+  "C. Select Validate in the notebook to perform a validation update without processing data.",
+  "D. Convert the notebook into a workspace file because pipeline validation is unavailable for notebooks."
+ ],
+ "stem_ja": "データエンジニアは、旧ノートブック編集画面にまだ対応するDatabricksワークスペースで、Lakeflow Spark Declarative Pipelineを開発しています。ノートブックはパイプラインへ直接接続済みです。テーブル定義・変換ロジックを追加した後、入力データを処理せず、テーブルも更新せず、構文エラーを検出したいと考えています。\n\n行うべき操作はどれですか。",
+ "options_ja": [
+  "ノートブックのWebターミナルで、シェルのパイプライン検証コマンドを実行する。",
+  "パイプラインから切り離し、汎用コンピュートへ接続してセルを実行する。",
+  "ノートブックのValidateを選び、データを処理しない検証更新を行う。",
+  "ノートブックは検証できないため、Workspace Filesへ変換する。"
+ ],
+ "explanation_ja": "指定された旧編集画面ではValidateにより、定義を確認する検証更新を実行できます。通常の更新のようにソースデータを処理・書込みしないため、構文や定義の問題を先に確認できます。画面は変わることがあるので、この問いは明示された旧ノートブック体験の操作として理解します。",
+ "distractors_ja": [
+  "問われた旧画面の正式な検証操作ではなく、ターミナルを開く必要はありません。",
+  "通常のセル実行へ切り替えると、パイプライン定義をデータ処理せず検証する目的に合いません。",
+  "指定の画面で検証更新を起動し、入力データを処理せず定義上のエラーを確認できます。",
+  "ノートブックでも検証できるため、ファイル形式へ変換する必要はありません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/ldp/notebook-devex",
+ "references": [
+  "https://docs.databricks.com/aws/en/ldp/notebook-devex",
+  "https://docs.databricks.com/aws/en/ldp/multi-file-editor"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

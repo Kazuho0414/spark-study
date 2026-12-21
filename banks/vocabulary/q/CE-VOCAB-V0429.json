@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nfunction",
+ "stem_ja": "「function」の意味として最も適切なものを選んでください。",
+ "options": [
+  "致命的ではない・主要でない",
+  "関数・機能・機能面の",
+  "取引・トランザクション・取引上の",
+  "重要な・重大な"
+ ],
+ "options_ja": [
+  "致命的ではない・主要でない",
+  "関数・機能・機能面の",
+  "取引・トランザクション・取引上の",
+  "重要な・重大な"
+ ],
+ "explanation_ja": "function ＝ 関数・機能・機能面の。",
+ "distractors_ja": [
+  "これは non-critical の意味です。function は「関数・機能・機能面の」です。",
+  "正解。function は「関数・機能・機能面の」です。",
+  "これは transaction の意味です。function は「関数・機能・機能面の」です。",
+  "これは critical の意味です。function は「関数・機能・機能面の」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

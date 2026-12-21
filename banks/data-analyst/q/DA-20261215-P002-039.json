@@ -1,0 +1,31 @@
+{
+ "stem": "Which project is a typical analytics use case for Databricks SQL?",
+ "options": [
+  "Enriching gold-layer data with information from an external source",
+  "Orchestrating a complex workflow of multiple notebook tasks",
+  "Validating data quality while source data is ingested",
+  "Training a clustering model to group similar customers"
+ ],
+ "source_explanation": "Correct Answer: A\n\nExam Reasoning Explanation\n\nDatabricks SQL is suited to querying and combining business-ready data for analysis. An analyst can join gold-layer data with an external source, including through Lakehouse Federation.\n\nKey Exam Clues\n\nGold-layer data is prepared for analytics, and external information can be combined with it through SQL queries.\n\nWhy This Is Correct\n\nA describes an analytical enrichment task: adding useful context to refined data so it can answer a business question.\n\nWhy the Other Options Are Not the Best Fit\n\n- B: Coordinating multiple notebook tasks is a Lakeflow Jobs orchestration use case.\n\n- C: Checking records during ingestion is primarily a data pipeline quality task.\n\n- D: Building a clustering algorithm is a data science and machine learning task.\n\nExam Trap\n\nAll four projects can take place on the Databricks platform. The question asks which is the best fit for Databricks SQL analytics.\n\nFoundation Concept\n\nGold-layer datasets serve downstream analytics. SQL joins can combine those datasets with other relevant data to produce richer results.\n\nReal-World Connection\n\nAn analyst might join a gold-layer sales table with externally maintained regional data to compare sales by market characteristics.\n\nMemory Hook\n\nGold data + external context → SQL analysis.\n\n30-Second Exam Takeaway\n\nChoose A. Enriching business-ready data for analysis is the clearest Databricks SQL use case.\n\nOfficial References\n\n- [Databricks — Data warehousing on Databricks.](https://docs.databricks.com/aws/en/sql) Describes Databricks SQL analytics and SQL-based data processing.\n\n- [Databricks — Federated queries (Lakehouse Federation).](https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-federated-queries) Documents querying external systems with Databricks SQL.\n\n- [Databricks — What is the medallion lakehouse architecture?](https://docs.databricks.com/aws/en/lakehouse/medallion) Describes gold-layer data as a source for downstream analytics.\n\n- [Databricks — Lakeflow Jobs](https://docs.databricks.com/aws/en/jobs). Documents orchestration of workflows with multiple tasks, including notebooks.\n\n- [Databricks — Certified Data Analyst Associate Exam Guide](https://www.databricks.com/sites/default/files/2025-10/databricks-certified-data-analyst-associate-oct-2025.pdf). Includes cross-system analytics queries in the Databricks SQL domain.",
+ "source_option_explanations": [
+  "Correct Answer: A\n\nExam Reasoning Explanation\n\nDatabricks SQL is suited to querying and combining business-ready data for analysis. An analyst can join gold-layer data with an external source, including through Lakehouse Federation.\n\nKey Exam Clues\n\nGold-layer data is prepared for analytics, and external information can be combined with it through SQL queries.\n\nWhy This Is Correct\n\nA describes an analytical enrichment task: adding useful context to refined data so it can answer a business question",
+  "B: Coordinating multiple notebook tasks is a Lakeflow Jobs orchestration use case.",
+  "C: Checking records during ingestion is primarily a data pipeline quality task.",
+  "D: Building a clustering algorithm is a data science and machine learning task."
+ ],
+ "references": [
+  "https://docs.databricks.com/aws/en/sql",
+  "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-federated-queries",
+  "https://docs.databricks.com/aws/en/lakehouse/medallion",
+  "https://docs.databricks.com/aws/en/jobs"
+ ],
+ "source_url": "https://www.udemy.com/course/databricks-certified-data-analyst-associate-practice-tests-z/",
+ "explanation_ja": "回答後の英語原文解説を参照してください。",
+ "distractors_ja": [
+  "原文解説を参照してください。",
+  "原文解説を参照してください。",
+  "原文解説を参照してください。",
+  "原文解説を参照してください。"
+ ],
+ "validation": "添付の英語原文と正答キーを保持。日本語の全文訳は未収録。原資料に由来する旧UI・用語を含みます。"
+}

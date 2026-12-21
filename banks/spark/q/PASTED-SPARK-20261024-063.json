@@ -1,0 +1,46 @@
+{
+ "stem": "A data engineer is working with a large JSON dataset containing order information stored in a distributed file system. The dataset needs to be loaded into a Spark DataFrame for analysis. The engineer wants to ensure that the schema is explicitly defined and that the data is read efficiently.\n\nWhich approach should be used to efficiently load the JSON data into a Spark DataFrame with a predefined schema?",
+ "options": [
+  "A.\nUse `spark.read.json()` to load the data, then call `DataFrame.printSchema()` to view the inferred schema, and finally use `DataFrame.cast()` to adjust the column data types.",
+  "B.\nUse `spark.read.json()` with the `inferSchema` option set to `true`.",
+  "C.\nUse `spark.read.format(\"json\").load()` and then apply `DataFrame.withColumn()` to cast each column to the required data type.",
+  "D.\nDefine a `StructType` schema and use `spark.read.schema(predefinedSchema).json()` to load the data."
+ ],
+ "explanation_ja": "読み込む前にschemaを定義してreaderへ渡す。後からcastする方法とは区別する。",
+ "distractors_ja": [
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/sql-data-sources-json.html",
+ "source_explanation": "Correct Answer: D. Define a StructType schema and use `spark.read.schema(predefinedSchema).json()` to load the data.\n\nExplanation:\n\nThe requirement specifies two important conditions:\n\n- \nThe schema must be explicitly defined\n\n- \nThe data should be read efficiently\n\nIn Spark, the most efficient way to load semi-structured data such as JSON with a known schema is to define the schema explicitly using `StructType` and provide it during the read operation.\n\nCorrect implementation:\n\n```\nfrom pyspark.sql.types import StructType, StructField, StringType, IntegerType\n \nschema = StructType([\n    StructField(\"order_id\", StringType(), True),\n    StructField(\"customer_id\", StringType(), True),\n    StructField(\"amount\", IntegerType(), True)\n])\n \ndf = spark.read.schema(schema).json(\"/path/orders.json\")\n```\n\nExecution behavior:\n\n- \nSpark does not scan the entire dataset to infer schema\n\n- \nSchema inference overhead is avoided\n\n- \nData is parsed directly using the provided schema\n\n- \nThis significantly improves performance for large datasets\n\nDocumentation:\n[https://spark.apache.org/docs/latest/sql-data-sources-json.html](https://spark.apache.org/docs/latest/sql-data-sources-json.html)\n\nWhy the other options are not suitable:\n\nA. Use `spark.read.json()` and later adjust schema with `cast()`.\nThis approach first infers the schema, then performs additional transformations to cast columns. It introduces extra computation and scanning, making it inefficient.\n\nB. Use `spark.read.json()` with `inferSchema=true`.\nSchema inference requires Spark to inspect a portion of the dataset, which can be expensive for large datasets. It also does not meet the requirement of explicitly defining the schema.\n\nC. Load the data and then cast columns using `withColumn()`.\nCasting columns after reading still requires schema inference first, resulting in unnecessary processing steps.\n\nNeed-to-know foundational concept:\n\nWhen reading large datasets in Spark:\n\n- \nSchema inference\n\n- \nRequires scanning the dataset\n\n- \nSlower for large files\n\n- \nCan produce inconsistent results\n\n- \nExplicit schema definition\n\n- \nFaster\n\n- \nMore reliable\n\n- \nRecommended for production pipelines\n\nBest practice for large-scale ingestion is:\n\n```\nspark.read.schema(schema).json(path)\n```\n\nThis avoids unnecessary data scans and ensures consistent schema enforcement.",
+ "source_option_explanations": [
+  "A. Use `spark.read.json()` and later adjust schema with `cast()`.\nThis approach first infers the schema, then performs additional transformations to cast columns. It introduces extra computation and scanning, making it inefficient.",
+  "B. Use `spark.read.json()` with `inferSchema=true`.\nSchema inference requires Spark to inspect a portion of the dataset, which can be expensive for large datasets. It also does not meet the requirement of explicitly defining the schema.",
+  "C. Load the data and then cast columns using `withColumn()`.\nCasting columns after reading still requires schema inference first, resulting in unnecessary processing steps.",
+  "Correct Answer: D. Define a StructType schema and use `spark.read.schema(predefinedSchema).json()` to load the data.\n\nExplanation:\n\nThe requirement specifies two important conditions:\n\n- \nThe schema must be explicitly defined\n\n- \nThe data should be read efficiently\n\nIn Spark, the most efficient way to load semi-structured data such as JSON with a known schema is to define the schema explicitly using `StructType` and provide it during the read operation.\n\nCorrect implementation:\n\n```\nfrom pyspark.sql.types import StructType, StructField, StringType, IntegerType\n \nschema = StructType([\n    StructField(\"order_id\", StringType(), True),\n    StructField(\"customer_id\", StringType(), True),\n    StructField(\"amount\", IntegerType(), True)\n])\n \ndf = spark.read.schema(schema).json(\"/path/orders.json\")\n```\n\nExecution behavior:\n\n- \nSpark does not scan the entire dataset to infer schema\n\n- \nSchema inference overhead is avoided\n\n- \nData is parsed directly using the provided schema\n\n- \nThis significantly improves performance for large datasets"
+ ],
+ "references": [
+  "https://spark.apache.org/docs/latest/sql-data-sources-json.html"
+ ],
+ "images": [],
+ "revision": null,
+ "validation": "設問・全選択肢を静的確認。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "データエンジニアは、分散ファイルシステムに保存された注文情報を含む大規模なJSONデータセットを扱っています。分析のために、このデータセットをSpark DataFrameに読み込む必要があります。スキーマを明示的に定義し、効率よくデータを読み込みたいと考えています。\n\n事前定義したスキーマを使用してJSONデータをSpark DataFrameに効率よく読み込むには、どの方法を使用すべきですか？",
+  "options": [
+   "`spark.read.json()`で読み込み、`DataFrame.printSchema()`で推論されたスキーマを確認した後、`DataFrame.cast()`で列のデータ型を調整する。",
+   "`spark.read.json()`を使用し、`inferSchema`オプションを`true`に設定する。",
+   "`spark.read.format(\"json\").load()`で読み込んだ後、`DataFrame.withColumn()`を適用し、各列を必要なデータ型にキャストする。",
+   "`StructType`でスキーマを定義し、`spark.read.schema(predefinedSchema).json()`でデータを読み込む。"
+  ],
+  "explanation": "型が決まっている場合は読み取り時にスキーマを渡します。型推論のための追加走査を避け、列の型も明示できます。",
+  "reasons": [
+   "printSchemaは表示用で、DataFrame全体をcastするAPIもありません。",
+   "型を推論する方法であり、事前定義したスキーマを渡していません。",
+   "読み込み後の型変換で、読み取り時のスキーマ指定とは異なります。",
+   "StructTypeをschemaに渡すと、指定した型で読み込めます。"
+  ]
+ }
+}

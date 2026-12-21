@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nplatform",
+ "stem_ja": "「platform」の意味として最も適切なものを選んでください。",
+ "options": [
+  "ひな型・テンプレート",
+  "エンドポイント・呼び出し先",
+  "基盤・プラットフォーム",
+  "最大〜まで・〜に至るまで"
+ ],
+ "options_ja": [
+  "ひな型・テンプレート",
+  "エンドポイント・呼び出し先",
+  "基盤・プラットフォーム",
+  "最大〜まで・〜に至るまで"
+ ],
+ "explanation_ja": "platform ＝ 基盤・プラットフォーム。",
+ "distractors_ja": [
+  "これは template の意味です。platform は「基盤・プラットフォーム」です。",
+  "これは endpoint の意味です。platform は「基盤・プラットフォーム」です。",
+  "正解。platform は「基盤・プラットフォーム」です。",
+  "これは up to の意味です。platform は「基盤・プラットフォーム」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

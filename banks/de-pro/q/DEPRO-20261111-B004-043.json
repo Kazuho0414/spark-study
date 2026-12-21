@@ -1,0 +1,32 @@
+{
+ "stem": "A static DataFrame named `userLookup` must be joined with a streaming DataFrame named `streamingDF`.\n\nAssuming every option is syntactically valid, which join is unsupported by the standard Structured Streaming stream–static join matrix?",
+ "options": [
+  "A. `userLookup.join(streamingDF, [\"user_id\"], how=\"right\")`",
+  "B. `streamingDF.join(userLookup, [\"user_id\"], how=\"inner\")`",
+  "C. `userLookup.join(streamingDF, [\"user_id\"], how=\"inner\")`",
+  "D. `userLookup.join(streamingDF, [\"user_id\"], how=\"left\")`"
+ ],
+ "stem_ja": "静的DataFrameのuserLookupと、ストリーミングDataFrameのstreamingDFを結合する必要があります。\n\n各選択肢の構文は有効と仮定します。標準の構造化ストリーミングのストリーム・静的結合対応表で、サポートされない結合はどれですか。",
+ "options_ja": [
+  "`userLookup.join(streamingDF, [\"user_id\"], how=\"right\")`",
+  "`streamingDF.join(userLookup, [\"user_id\"], how=\"inner\")`",
+  "`userLookup.join(streamingDF, [\"user_id\"], how=\"inner\")`",
+  "`userLookup.join(streamingDF, [\"user_id\"], how=\"left\")`"
+ ],
+ "explanation_ja": "ストリームと静的表の外部結合では、保存する側がストリームである必要があります。Dは左側の静的userLookupを保持するため不対応です。未一致の静的行が今後のストリームに一致しないと確定できないからです。innerは左右どちらの順でも使えます。",
+ "distractors_ja": [
+  "右外部結合で右のストリームを保持するため、対応する組合せです。",
+  "ストリームと静的表の内部結合はサポートされます。",
+  "内部結合は静的側を左へ置く形でもサポートされます。",
+  "左外部結合で静的側を保持するため、標準の対応表ではサポートされません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/transform/join",
+ "references": [
+  "https://docs.databricks.com/aws/en/transform/join",
+  "https://docs.databricks.com/aws/en/ldp/transform",
+  "https://docs.databricks.com/aws/en/structured-streaming/stateful-streaming",
+  "https://docs.databricks.com/aws/en/structured-streaming/watermarks"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nstock",
+ "stem_ja": "「stock」の意味として最も適切なものを選んでください。",
+ "options": [
+  "単一の値・スカラー値",
+  "独自の・カスタマイズした",
+  "在庫・在庫品",
+  "〜もまた〜ない"
+ ],
+ "options_ja": [
+  "単一の値・スカラー値",
+  "独自の・カスタマイズした",
+  "在庫・在庫品",
+  "〜もまた〜ない"
+ ],
+ "explanation_ja": "stock ＝ 在庫・在庫品。",
+ "distractors_ja": [
+  "これは scalar の意味です。stock は「在庫・在庫品」です。",
+  "これは custom の意味です。stock は「在庫・在庫品」です。",
+  "正解。stock は「在庫・在庫品」です。",
+  "これは nor の意味です。stock は「在庫・在庫品」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

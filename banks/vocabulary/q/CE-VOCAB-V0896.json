@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nimmediate",
+ "stem_ja": "「immediate」の意味として最も適切なものを選んでください。",
+ "options": [
+  "即時の・直ちに",
+  "監査で対象を選ぶ条件",
+  "引数・論じる",
+  "条件式・述語"
+ ],
+ "options_ja": [
+  "即時の・直ちに",
+  "監査で対象を選ぶ条件",
+  "引数・論じる",
+  "条件式・述語"
+ ],
+ "explanation_ja": "immediate ＝ 即時の・直ちに。",
+ "distractors_ja": [
+  "正解。immediate は「即時の・直ちに」です。",
+  "これは audit criteria の意味です。immediate は「即時の・直ちに」です。",
+  "これは arguments の意味です。immediate は「即時の・直ちに」です。",
+  "これは predicate の意味です。immediate は「即時の・直ちに」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

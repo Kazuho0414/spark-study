@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nparagraph",
+ "stem_ja": "「paragraph」の意味として最も適切なものを選んでください。",
+ "options": [
+  "平均・平均値",
+  "複数の部分・要件から成る",
+  "方針・戦略",
+  "段落"
+ ],
+ "options_ja": [
+  "平均・平均値",
+  "複数の部分・要件から成る",
+  "方針・戦略",
+  "段落"
+ ],
+ "explanation_ja": "paragraph ＝ 段落。",
+ "distractors_ja": [
+  "これは average の意味です。paragraph は「段落」です。",
+  "これは multi-part の意味です。paragraph は「段落」です。",
+  "これは strategy の意味です。paragraph は「段落」です。",
+  "正解。paragraph は「段落」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

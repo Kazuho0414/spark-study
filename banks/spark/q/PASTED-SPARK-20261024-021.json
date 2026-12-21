@@ -1,0 +1,46 @@
+{
+ "stem": "A data engineer has a PySpark DataFrame named sales_data that contains millions of records. They need to compute the total sales amount grouped by region and want to use Spark SQL to make the logic easier to read and maintain.\n\nWhich steps should the data engineer take to accomplish this task?",
+ "options": [
+  "A.\nWrite the aggregation directly on the DataFrame using PySpark’s `groupBy` and `agg` methods.",
+  "B.\nExport the DataFrame as a CSV file, load it into a relational database, and execute SQL queries there.",
+  "C.\nRegister `sales_data` as a temporary view using the `createOrReplaceTempView` method and then run the aggregation using Spark SQL.",
+  "D.\nConvert `sales_data` to a Pandas DataFrame and perform the grouping using SQL-like operations in Pandas."
+ ],
+ "explanation_ja": "DataFrameを一時viewに登録し、spark.sqlから集計できる。",
+ "distractors_ja": [
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/sql-getting-started.html",
+ "source_explanation": "Correct Answer: C. Register sales_data as a temporary view using the createOrReplaceTempView method and then run the aggregation using Spark SQL.\n\nExplanation:\n\nWhen a data engineer wants to use Spark SQL syntax on a DataFrame, the standard approach is to register the DataFrame as a temporary view within the SparkSession. Once registered, the DataFrame can be queried using SQL statements through `spark.sql()`.\n\nThe correct steps are:\n\n- \nRegister the DataFrame as a temporary view.\n\n- \nRun a SQL query to perform the aggregation.\n\nExample implementation:\n\n```\nsales_data.createOrReplaceTempView(\"sales_data\")\n \nspark.sql(\"\"\"\nSELECT region, SUM(sales_amount) AS total_sales\nFROM sales_data\nGROUP BY region\n\"\"\").show()\n```\n\nThis approach provides several benefits:\n\n- \nMaintains readability using SQL syntax.\n\n- \nExecutes queries using Spark’s distributed engine.\n\n- \nAllows DataFrame and SQL APIs to be used interchangeably.\n\nSpark SQL operates on the same underlying execution engine as DataFrame APIs, so performance remains distributed and scalable even when using SQL queries.\n\nOfficial documentation:\n[https://spark.apache.org/docs/latest/sql-getting-started.html](https://spark.apache.org/docs/latest/sql-getting-started.html)\n\nWhy the other options are not the best choice:\n\nA. Write the aggregation directly on the DataFrame using PySpark’s groupBy and agg methods.\nThis would technically work but does not satisfy the requirement to use Spark SQL for readability and maintainability.\n\nB. Export the DataFrame as a CSV file, load it into a relational database, and execute SQL queries there.\nThis approach is inefficient because it introduces unnecessary data movement and additional systems, defeating the purpose of using Spark for large-scale distributed processing.\n\nD. Convert sales_data to a Pandas DataFrame and perform the grouping using SQL-like operations in Pandas.\nPandas operates on a single machine in memory, which is unsuitable for a DataFrame containing millions of records in a distributed Spark environment. This could lead to memory exhaustion.\n\nNeed-to-know foundational concept:\n\nSpark provides two equivalent APIs for structured data processing:\n\n- \nDataFrame API\n\n- \nSpark SQL\n\nBoth APIs generate the same optimized execution plans using Catalyst Optimizer and the Tungsten execution engine, allowing developers to choose whichever interface improves code readability without sacrificing performance.",
+ "source_option_explanations": [
+  "A. Write the aggregation directly on the DataFrame using PySpark’s groupBy and agg methods.\nThis would technically work but does not satisfy the requirement to use Spark SQL for readability and maintainability.",
+  "B. Export the DataFrame as a CSV file, load it into a relational database, and execute SQL queries there.\nThis approach is inefficient because it introduces unnecessary data movement and additional systems, defeating the purpose of using Spark for large-scale distributed processing.",
+  "Correct Answer: C. Register sales_data as a temporary view using the createOrReplaceTempView method and then run the aggregation using Spark SQL.\n\nExplanation:\n\nWhen a data engineer wants to use Spark SQL syntax on a DataFrame, the standard approach is to register the DataFrame as a temporary view within the SparkSession. Once registered, the DataFrame can be queried using SQL statements through `spark.sql()`.\n\nThe correct steps are:\n\n- \nRegister the DataFrame as a temporary view.\n\n- \nRun a SQL query to perform the aggregation.\n\nExample implementation:\n\n```\nsales_data.createOrReplaceTempView(\"sales_data\")\n \nspark.sql(\"\"\"\nSELECT region, SUM(sales_amount) AS total_sales\nFROM sales_data\nGROUP BY region\n\"\"\").show()\n```\n\nThis approach provides several benefits:\n\n- \nMaintains readability using SQL syntax.\n\n- \nExecutes queries using Spark’s distributed engine.\n\n- \nAllows DataFrame and SQL APIs to be used interchangeably.",
+  "D. Convert sales_data to a Pandas DataFrame and perform the grouping using SQL-like operations in Pandas.\nPandas operates on a single machine in memory, which is unsuitable for a DataFrame containing millions of records in a distributed Spark environment. This could lead to memory exhaustion."
+ ],
+ "references": [
+  "https://spark.apache.org/docs/latest/sql-getting-started.html"
+ ],
+ "images": [],
+ "revision": null,
+ "validation": "設問・全選択肢を静的確認。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "データエンジニアが、数百万件のレコードを含むsales_dataというPySpark DataFrameを扱っています。地域ごとに売上金額の合計を求める必要があり、処理を読みやすく保守しやすくするためSpark SQLを使いたいと考えています。\n\nこの処理を実現するために行う手順はどれですか。",
+  "options": [
+   "PySparkのgroupByとaggメソッドを使い、DataFrameへ直接集約処理を書く。",
+   "DataFrameをCSVへ出力し、リレーショナルデータベースに読み込んで、そこでSQLクエリを実行する。",
+   "createOrReplaceTempViewでsales_dataを一時ビューとして登録し、Spark SQLで集約を実行する。",
+   "sales_dataをpandas DataFrameへ変換し、pandasでSQLに似た操作を使ってグループ化する。"
+  ],
+  "explanation": "DataFrameをSQLのFROM句から参照するには、一時ビュー名を付けます。データを外部DBやdriverのpandasへ移す必要はありません。",
+  "reasons": [
+   "計算は可能ですが、SQLを使うという要件を満たしません。",
+   "不要な書出しと外部DBへの移動が発生します。",
+   "ビュー名でDataFrameを参照し、SQLのGROUP BYを使えます。",
+   "全件をdriverへ集める負荷があり、Spark SQLでもありません。"
+  ]
+ }
+}

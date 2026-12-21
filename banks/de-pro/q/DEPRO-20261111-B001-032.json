@@ -1,0 +1,35 @@
+{
+ "stem": "An engineer uses the Databricks native compute metrics UI to evaluate three executor nodes during a sustained, CPU-bound workload.\n\nWhich observation most directly suggests that the executor VMs are being effectively utilized without remaining completely CPU-saturated?",
+ "options": [
+  "A. The five-minute server load remains flat throughout the workload.",
+  "B. Network bytes received remain below 80 MB per second.",
+  "C. Network throughput never spikes.",
+  "D. Total filesystem capacity remains constant.",
+  "E. CPU utilization remains around 75% across the executor nodes."
+ ],
+ "stem_ja": "エンジニアがDatabricks標準のコンピュートメトリクスUIを使い、継続的なCPU負荷の高いワークロードについて、3台のエグゼキューターノードを評価しています。\n\nエグゼキューターVMが、CPUを完全に飽和させ続けずに、有効利用されていることを最も直接的に示す観測結果はどれですか。",
+ "options_ja": [
+  "ワークロードの実行中、5分間のサーバーロードが横ばいで推移する。",
+  "ネットワークの受信量が毎秒80 MB未満である。",
+  "ネットワークスループットに急増が一度もない。",
+  "ファイルシステム全体の容量が一定である。",
+  "エグゼキューターノード全体のCPU使用率が約75%で推移する。"
+ ],
+ "explanation_ja": "CPU負荷が中心の処理なので、CPU使用率が最も直接的な判断材料です。約75%なら、処理を行いつつ一時的な増加に対応する余地もあります。ただし75%は万能な最適値ではありません。設問では、関連する指標と無関係な容量・通信量を見分けます。",
+ "distractors_ja": [
+  "横ばいでも高すぎる・低すぎる可能性があり、値そのものが分かりません。",
+  "通信量の上限だけでは、CPUが有効に働いているかは判断できません。",
+  "スパイクがないことと、計算資源を有効利用していることは別です。",
+  "総容量は通常ほぼ固定であり、CPUの稼働度を示しません。",
+  "CPU中心の処理で、活用度と残りの余力を直接確認できます。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/compute/cluster-metrics",
+ "references": [
+  "https://docs.databricks.com/aws/en/compute/cluster-metrics",
+  "https://docs.databricks.com/aws/en/data-engineering/observability-best-practices",
+  "https://docs.databricks.com/aws/en/admin/system-tables/compute",
+  "https://docs.databricks.com/aws/en/compute/cluster-config-best-practices"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

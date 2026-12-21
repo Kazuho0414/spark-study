@@ -1,0 +1,46 @@
+{
+ "stem": "A pricing DataFrame has integer columns `preferred` and `backup`. A zero preferred price is valid and must not be treated as missing. The developer computes:\n\n```python\nresult = df.select(\n    \"id\",\n    F.coalesce(\"preferred\", \"backup\", F.lit(-1)).alias(\"price\")\n)\n```\n\nThe input rows, written as `(id, preferred, backup)`, are `(1, NULL, 80)`, `(2, 0, 90)`, and `(3, NULL, NULL)`. After ordering by ID, which sequence of price values is produced?",
+ "options": [
+  "80, 90, 0",
+  "NULL, 0, NULL",
+  "80, 90, -1",
+  "80, 0, -1"
+ ],
+ "stem_ja": "A pricing DataFrame has integer columns `preferred` and `backup`. A zero preferred price is valid and must not be treated as missing. The developer computes:\n\n```python\nresult = df.select(\n    \"id\",\n    F.coalesce(\"preferred\", \"backup\", F.lit(-1)).alias(\"price\")\n)\n```\n\nThe input rows, written as `(id, preferred, backup)`, are `(1, NULL, 80)`, `(2, 0, 90)`, and `(3, NULL, NULL)`. After ordering by ID, which sequence of price values is produced?",
+ "options_ja": [
+  "80, 90, 0",
+  "NULL, 0, NULL",
+  "80, 90, -1",
+  "80, 0, -1"
+ ],
+ "explanation_ja": "functions.coalesceは引数順で最初の非NULLを選ぶ。0は有効な非NULL値なのでbackupの90へ置換しない。全列NULLなら最後のliteral -1になる。DataFrame.coalesceによるpartition数変更とは別API。",
+ "distractors_ja": [
+  "0の扱いも、全NULL時のliteral -1も誤り。",
+  "backupとliteralのfallbackを無視している。",
+  "0はNULLでないため90に置換しない。",
+  "正答。最初の非NULL値を順番に採用する。"
+ ],
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.functions.coalesce.html"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.functions.coalesce.html",
+ "validation": "公式文書と選択肢の整合性を確認。実行未検証。",
+ "revision": null,
+ "images": [],
+ "feedback_ja": {
+  "stem": "価格のDataFrameには、整数列preferredとbackupがあります。preferredの価格0は有効な値であり、欠損として扱ってはいけません。次の計算を行います。\n\n```python\nresult = df.select(\n    \"id\",\n    F.coalesce(\"preferred\", \"backup\", F.lit(-1)).alias(\"price\")\n)\n```\n\n入力行を(id, preferred, backup)と表すと、(1, NULL, 80)、(2, 0, 90)、(3, NULL, NULL)です。ID順に並べた場合、priceの値はどの順になりますか？",
+  "options": [
+   "80, 90, 0",
+   "NULL, 0, NULL",
+   "80, 90, -1",
+   "80, 0, -1"
+  ],
+  "explanation": "関数のcoalesceは左から最初の非nullを返します。0も非nullなので有効です。全てnullなら最後の定数-1を返します。パーティション数を減らすDataFrame.coalesceとは別のAPIです。",
+  "reasons": [
+   "0の扱いも、全NULL時のliteral -1も誤り。",
+   "backupとliteralのfallbackを無視している。",
+   "0はNULLでないため90に置換しない。",
+   "最初の非NULL値を順番に採用する。"
+  ]
+ }
+}

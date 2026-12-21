@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\naugmented",
+ "stem_ja": "「augmented」の意味として最も適切なものを選んでください。",
+ "options": [
+  "追加情報で拡張された・補強された",
+  "条件式・述語",
+  "構成要素・コンポーネント",
+  "口座・アカウント・取引先"
+ ],
+ "options_ja": [
+  "追加情報で拡張された・補強された",
+  "条件式・述語",
+  "構成要素・コンポーネント",
+  "口座・アカウント・取引先"
+ ],
+ "explanation_ja": "augmented ＝ 追加情報で拡張された・補強された。",
+ "distractors_ja": [
+  "正解。augmented は「追加情報で拡張された・補強された」です。",
+  "これは predicate の意味です。augmented は「追加情報で拡張された・補強された」です。",
+  "これは component の意味です。augmented は「追加情報で拡張された・補強された」です。",
+  "これは account の意味です。augmented は「追加情報で拡張された・補強された」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

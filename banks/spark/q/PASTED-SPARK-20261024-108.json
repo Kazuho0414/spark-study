@@ -1,0 +1,46 @@
+{
+ "stem": "What is the difference between df.cache() and df.persist() when working with a Spark DataFrame?",
+ "options": [
+  "A.\nBoth `cache()` and `persist()` can be used to configure the default storage level (MEMORY_AND_DISK_DESER).",
+  "B.\nBoth functions perform the same operation. However, `persist()` provides better performance because its default storage level is DISK_ONLY.",
+  "C.\n`persist()` persists the DataFrame using the default storage level (MEMORY_AND_DISK_DESER), while `cache()` allows specifying different storage levels for persisting the DataFrame.",
+  "D.\n`cache()` persists the DataFrame using the default storage level (MEMORY_AND_DISK_DESER), whereas `persist()` allows specifying different storage levels when persisting the DataFrame."
+ ],
+ "explanation_ja": "DataFrame.cacheの既定はMEMORY_AND_DISK_DESER。persistは別のstorage levelを指定できる。",
+ "distractors_ja": [
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.persist.html",
+ "source_explanation": "Correct answer: D\n\nWhy this option is correct\n\nBoth `cache()` and `persist()` are used to store a DataFrame in memory (or other storage levels) so that subsequent operations can reuse the computed results instead of recomputing them.\n\nThe key difference is:\n\n- \n`cache()` stores the DataFrame using the default storage level\n\n- \n`persist()` allows the developer to explicitly specify the storage level\n\nIn Spark, the default storage level for DataFrames is:\n\n```\nMEMORY_AND_DISK_DESER\n```\n\nExample of using `cache()`:\n\n```\ndf.cache()\n```\n\nThis is equivalent to:\n\n```\ndf.persist()\n```\n\nbecause `persist()` without parameters uses the same default storage level.\n\nHowever, `persist()` allows custom storage strategies:\n\n```\nfrom pyspark import StorageLevel\n \ndf.persist(StorageLevel.MEMORY_ONLY)\ndf.persist(StorageLevel.DISK_ONLY)\ndf.persist(StorageLevel.MEMORY_AND_DISK)\n```\n\nThis flexibility allows developers to optimize memory usage and performance depending on workload characteristics.\n\nOfficial documentation:\n[https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.persist.html](https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.persist.html)\n\nThe documentation states that `persist()` allows specifying the storage level, while `cache()` uses the default storage level.\n\nWhy the other options are not the best choice\n\nOption A\n\nThis is incorrect because only `persist()` allows configuring storage levels. `cache()` always uses the default storage level.\n\nOption B\n\nThis is incorrect because:\n\n- \n`persist()` does not default to `DISK_ONLY`\n\n- \nBoth `cache()` and `persist()` default to `MEMORY_AND_DISK_DESER` for DataFrames.\n\nOption C\n\nThis reverses the behavior. It incorrectly claims that `persist()` uses the default storage level while `cache()` allows custom levels. In reality, the opposite is true.\n\nNeed-to-know foundational concept\n\nSpark caching helps avoid recomputing expensive transformations in iterative or multi-step workflows.\n\nTypical workflow:\n\n```\ndf = spark.read.parquet(\"data\")\ndf.cache()\ndf.count()   # triggers caching\n```\n\nStorage levels define where the cached data is stored:\n\nCommon levels include:\n\n- \nMEMORY_ONLY\n\n- \nMEMORY_AND_DISK\n\n- \nMEMORY_AND_DISK_DESER\n\n- \nDISK_ONLY\n\nUsing caching strategically can significantly improve performance when the same DataFrame is reused across multiple actions or transformations.",
+ "source_option_explanations": [
+  "Option A\n\nThis is incorrect because only `persist()` allows configuring storage levels. `cache()` always uses the default storage level.",
+  "Option B\n\nThis is incorrect because:\n\n- \n`persist()` does not default to `DISK_ONLY`\n\n- \nBoth `cache()` and `persist()` default to `MEMORY_AND_DISK_DESER` for DataFrames.",
+  "Option C\n\nThis reverses the behavior. It incorrectly claims that `persist()` uses the default storage level while `cache()` allows custom levels. In reality, the opposite is true.",
+  "Correct answer: D\n\nWhy this option is correct\n\nBoth `cache()` and `persist()` are used to store a DataFrame in memory (or other storage levels) so that subsequent operations can reuse the computed results instead of recomputing them.\n\nThe key difference is:\n\n- \n`cache()` stores the DataFrame using the default storage level\n\n- \n`persist()` allows the developer to explicitly specify the storage level\n\nIn Spark, the default storage level for DataFrames is:\n\n```\nMEMORY_AND_DISK_DESER\n```\n\nExample of using `cache()`:\n\n```\ndf.cache()\n```\n\nThis is equivalent to:\n\n```\ndf.persist()\n```\n\nbecause `persist()` without parameters uses the same default storage level.\n\nHowever, `persist()` allows custom storage strategies:\n\n```\nfrom pyspark import StorageLevel\n \ndf.persist(StorageLevel.MEMORY_ONLY)\ndf.persist(StorageLevel.DISK_ONLY)\ndf.persist(StorageLevel.MEMORY_AND_DISK)\n```\n\nThis flexibility allows developers to optimize memory usage and performance depending on workload characteristics."
+ ],
+ "references": [
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.persist.html"
+ ],
+ "images": [],
+ "revision": null,
+ "validation": "設問・全選択肢を静的確認。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "Spark DataFrameで使用するdf.cache()とdf.persist()の違いは何ですか？",
+  "options": [
+   "`cache()`と`persist()`は、どちらもデフォルトのストレージレベル（MEMORY_AND_DISK_DESER）を設定するために使用できる。",
+   "どちらも同じ操作を行う。ただし、`persist()`のデフォルトのストレージレベルはDISK_ONLYなので、より高い性能が得られる。",
+   "`persist()`はデフォルトのストレージレベル（MEMORY_AND_DISK_DESER）でDataFrameを永続化し、`cache()`では永続化に使用するストレージレベルを指定できる。",
+   "`cache()`はデフォルトのストレージレベル（MEMORY_AND_DISK_DESER）でDataFrameを永続化し、`persist()`では永続化に使用するストレージレベルを指定できる。"
+  ],
+  "explanation": "DataFrame.cache()は既定の保存レベルを使う簡単な指定です。persist(StorageLevel...)は保存レベルを選べます。RDDのcacheの既定値と混同しないようにします。",
+  "reasons": [
+   "cacheはストレージレベルを引数に取るAPIではありません。",
+   "persistの既定はDISK_ONLYではなく、常に高速とも限りません。",
+   "レベルを指定できるAPIが逆です。",
+   "DataFrameの既定値とpersistの使い分けが正しい説明です。"
+  ]
+ }
+}

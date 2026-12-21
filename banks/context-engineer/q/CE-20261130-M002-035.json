@@ -1,0 +1,31 @@
+{
+ "stem": "A SaaS company's support agent has two MCP tools.\n\nIn the company's data, a customer is a paying company, and each customer has many users; find_customer actually looks up one user's account.\n\nWhen a support engineer asks why one user cannot sign in, the agent calls get_customer instead of find_customer:\n\n```\nget_customer   Returns details for a customer, incl. plan and seats.\n               input: { \"customer_id\": string }\nfind_customer  Returns a customer's profile and recent logins.\n               input: { \"customer_id\": string }\n```\n\nWhich overlap in the descriptions explains the wrong choice?",
+ "options": [
+  "The tool names differ only in their verbs, get and find, so the model needs service prefixes such as billing_ and identity_ to tell the two tools apart.",
+  "Both tools take one string parameter of the same type, so the model cannot use the input type to decide which tool fits the identifier it holds.",
+  "Both descriptions and both parameters use customer for two different things, a paying company and one of its users, and neither defines the term.",
+  "The descriptions list different return fields, plan and seats versus logins, so the model weighs the outputs rather than the stated purpose of each tool."
+ ],
+ "source_explanation": "Tool descriptions are read by the model as part of its context, so a word used two ways creates real ambiguity.\n\nHere customer means the paying company in one tool and an individual user in the other, and the shared customer_id parameter repeats the mix-up.\n\nRenaming find_customer to something like find_user, with a user_id parameter and a description that names the entity, removes the overlap.\n\nIn practice: define niche terms in tool descriptions and never let two tools use the same word for different things.\n\nResources:\n• [Anthropic Engineering — Writing effective tools for agents — with agents](https://www.anthropic.com/engineering/writing-tools-for-agents)\n• [Anthropic Engineering — Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://www.anthropic.com/engineering/writing-tools-for-agents",
+  "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
+ ],
+ "stem_ja": "SaaS企業のサポートエージェントには2つのMCPツールがあります。\n\nこの会社のデータではcustomerは料金を支払う企業を表し、各customerに多数のuserがいます。しかしfind_customerが実際に検索するのは1人のユーザーアカウントです。\n\nサポートエンジニアが、あるユーザーがサインインできない理由を尋ねると、エージェントはfind_customerではなくget_customerを呼び出します。\n\n```\nget_customer   顧客の詳細（プランと利用可能席数を含む）を返す。\n               input: { \"customer_id\": string }\nfind_customer  顧客のプロフィールと最近のログインを返す。\n               input: { \"customer_id\": string }\n```\n\n説明のどの重複が、誤った選択を説明しますか？",
+ "options_ja": [
+  "ツール名がgetとfindという動詞でしか違わないため、billing_やidentity_などのサービス接頭辞がないと区別できない。",
+  "両方とも同じ型の文字列引数1つを受け取るため、保持している識別子に適したツールを入力型で判別できない。",
+  "説明と引数の両方で、支払う企業とそのユーザーという別の対象にcustomerを使い、どちらも用語の意味を定義していない。",
+  "プランと席数、ログインという異なる戻り値を記載しているため、モデルが明示された目的より出力を重視してしまう。"
+ ],
+ "explanation_ja": "企業と個人ユーザーという別の業務対象を、同じcustomerという語で表していることが原因です。名前、説明、引数で対象を一貫させ、企業IDなのかユーザーIDなのかを明示します。「動詞の差より、何を扱うツールか」が重要です。同じ文字列型でも、意味が明確なら適切なツールを選べます。",
+ "distractors_ja": [
+  "接頭辞は改善案になり得ますが、根本は対象の意味が曖昧なことです。",
+  "同じ型の引数を持つこと自体は、ツール選択を不可能にしません。",
+  "正解です。同じ語で別のエンティティを指すため、対象を誤解します。",
+  "戻り値の違いはむしろ判断材料です。対象の定義が不足しています。"
+ ],
+ "validation": "提供されたMock Exam 2 問35。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

@@ -1,0 +1,32 @@
+{
+ "stem": "A data engineer wants to use Lakeflow Spark Declarative Pipelines expectations to verify that the `report` materialized view contains every expected record listed in the `validation_copy` reference table.\n\nThe following expectation cannot directly perform the required cross-dataset validation:\n\n```\nCREATE OR REFRESH MATERIALIZED VIEW report (\n  CONSTRAINT no_missing_records EXPECT (key IN validation_copy)\n)\nAS SELECT <...>;\n```\n\nWhich approach correctly detects records that are present in `validation_copy` but missing from `report`?",
+ "options": [
+  "A. Create a separate validation materialized view that left-outer-joins `validation_copy` to `report`, and add an expectation requiring the matched `report` key to be non-null.",
+  "B. Define a SQL UDF that performs the left outer join, and invoke it from an expectation attached directly to `report`.",
+  "C. Create a standard view that performs the left outer join, and reference it from an expectation attached directly to `report`.",
+  "D. Define a function that returns the left outer join and evaluate its output within an expectation attached directly to `report`."
+ ],
+ "stem_ja": "データエンジニアはLakeflow Spark Declarative Pipelinesの期待値制約を使い、reportマテリアライズドビューにvalidation_copy参照テーブルの期待レコードがすべて含まれるか検証したいと考えています。\n\n次の期待値制約は、必要なデータセット間検証を直接は実行できません。\n\n```\nCREATE OR REFRESH MATERIALIZED VIEW report (\n  CONSTRAINT no_missing_records EXPECT (key IN validation_copy)\n)\nAS SELECT <...>;\n```\n\nvalidation_copyにはあるがreportにないレコードを正しく検出する方法はどれですか。",
+ "options_ja": [
+  "validation_copyからreportへの左外部結合を行う検証用マテリアライズドビューを別に作り、一致したreportキーが非NULLという期待値制約を付ける。",
+  "左外部結合を行うSQL UDFを定義し、reportへ直接付ける期待値制約から呼び出す。",
+  "左外部結合を行う標準ビューを作り、reportへ直接付ける期待値制約からそのビューを参照する。",
+  "左外部結合を返す関数を定義し、reportへ直接付ける期待値制約の中で出力を評価する。"
+ ],
+ "explanation_ja": "reportに存在しない行は、report自身の行単位制約では検査できません。期待される全集合を左側にして外部結合すれば、欠損をreportキーがNULLの行として表現できます。その検証結果へ非NULLの期待値制約を付けるのが正しい向きです。",
+ "distractors_ja": [
+  "欠損を検査できる行に変換してから期待値を評価するため、reportにないキーも検出できます。",
+  "期待値内で別データセットの結合を実行するのではなく、先に検証データセットを作る必要があります。",
+  "reportにない行はreport上の期待値では評価できず、ビュー参照を条件へ入れるだけでは解決しません。",
+  "関数へ包んでも、存在しないreport行に制約を評価できないという問題は残ります。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/ldp/expectation-patterns#missing-record-detection",
+ "references": [
+  "https://docs.databricks.com/aws/en/ldp/expectation-patterns#missing-record-detection",
+  "https://docs.databricks.com/aws/en/ldp/expectations",
+  "https://docs.databricks.com/aws/en/ldp/concepts/where-is-dlt",
+  "https://www.databricks.com/sites/default/files/2026-07/databricks-certified-data-engineer-professional-exam-guid"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

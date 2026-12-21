@@ -1,0 +1,29 @@
+{
+ "stem": "In `my_table`, the `dollars_spent` column contains an array of amounts for each customer:\n\n- `Hex Sprockets`: `[125.34, 100.15, 9003.99]`\n\n- `Dented Fenders`: `[16.99, 200.85, 33.49, 88.17]`\n\nAn analyst wants a new array that divides each amount by 100. Which expression completes this query?\n\n```sql\nSELECT\n  customer_name,\n  _______\nFROM my_table;\n```",
+ "options": [
+  "`TRANSFORM(hundreds_spent, dollars_spent / 100)`",
+  "`TRANSFORM(dollars_spent, value / 100) AS hundreds_spent`",
+  "`TRANSFORM(dollars_spent, value -> value / 100) AS hundreds_spent`",
+  "`TRANSFORM(dollars_spent, dollars_spent / 100) AS hundreds_spent`"
+ ],
+ "source_explanation": "Correct Answer\n\nC. `TRANSFORM(dollars_spent, value -> value / 100) AS hundreds_spent`\n\nExam Reasoning Explanation\n\nThe query must produce one converted value for every element of `dollars_spent`. `TRANSFORM` takes an array and a lambda expression. Only C supplies both the array and an expression that divides each element by 100.\n\nKey Exam Clues\n\n- “Each amount” — hard constraint: the calculation applies element by element.\n\n- “Array” — technical signal: use an array transformation.\n\n- “Completes this query” — syntax requirement: the expression must be valid in the `SELECT` list.\n\nWhy This Is Correct\n\n`value -> value / 100` defines `value` as the lambda parameter for one array element. `TRANSFORM` applies that calculation to every element and returns the resulting array as `hundreds_spent`.\n\nWhy the Other Options Are Not the Best Fit\n\n- Option A — Incorrect: It puts `hundreds_spent` in the input-array position and supplies no lambda function.\n\n- Option B — Incorrect: `value / 100` does not define `value` as a lambda parameter.\n\n- Option D — Incorrect: `dollars_spent / 100` attempts to divide the array itself; `TRANSFORM` requires a lambda as its second argument.\n\nExam Trap\n\nNaming an element `value` is insufficient. The `->` operator is what defines the per-element calculation.\n\nFoundation Concept\n\nAn array transformation maps a function over an array and returns an array of results. In Databricks SQL, the pattern is `TRANSFORM(array, element -> expression)`.\n\nReal-World Connection\n\nAn analyst can convert every amount in an array within a SQL query while retaining one row per customer, avoiding a separate explode-and-regroup step.\n\nMemory Hook\n\nFor each array element, use `TRANSFORM(array, x -> calculation_using_x)`.\n\n30-Second Exam Takeaway\n\nLook for the choice that passes the array first and a lambda second. The lambda parameter represents each element, not the entire array.\n\nOfficial References\n\n- [Databricks — transform function:](https://docs.databricks.com/aws/en/sql/language-manual/functions/transform)\n\nSupports: The function’s array-and-lambda syntax and its per-element result.\n\n- [Databricks — Lambda functions:](https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-lambda-functions)\n\nSupports: The `parameter -> expression` syntax that distinguishes C from the other options.\n\n- [Databricks — Certified Data Analyst Associate Exam Guide:](https://www.databricks.com/sites/default/files/2025-10/databricks-certified-data-analyst-associate-oct-2025.pdf)\n\nSupports: The Analyzing Queries objective concerning correction of SQL to achieve the intended result.",
+ "source_option_explanations": [
+  "Option A — Incorrect: It puts `hundreds_spent` in the input-array position and supplies no lambda function.",
+  "Option B — Incorrect: `value / 100` does not define `value` as a lambda parameter.",
+  "Correct Answer\n\nC. `TRANSFORM(dollars_spent, value -> value / 100) AS hundreds_spent`\n\nExam Reasoning Explanation\n\nThe query must produce one converted value for every element of `dollars_spent`. `TRANSFORM` takes an array and a lambda expression. Only C supplies both the array and an expression that divides each element by 100.\n\nKey Exam Clues\n\n- “Each amount” — hard constraint: the calculation applies element by element.\n\n- “Array” — technical signal: use an array transformation.\n\n- “Completes this query” — syntax requirement: the expression must be valid in the `SELECT` list.\n\nWhy This Is Correct\n\n`value -> value / 100` defines `value` as the lambda parameter for one array element. `TRANSFORM` applies that calculation to every element and returns the resulting array as `hundreds_spent`.",
+  "Option D — Incorrect: `dollars_spent / 100` attempts to divide the array itself; `TRANSFORM` requires a lambda as its second argument."
+ ],
+ "references": [
+  "https://docs.databricks.com/aws/en/sql/language-manual/functions/transform",
+  "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-lambda-functions"
+ ],
+ "source_url": "https://www.udemy.com/course/databricks-certified-data-analyst-associate-practice-tests-z/",
+ "explanation_ja": "回答後の英語原文解説を参照してください。",
+ "distractors_ja": [
+  "原文解説を参照してください。",
+  "原文解説を参照してください。",
+  "原文解説を参照してください。",
+  "原文解説を参照してください。"
+ ],
+ "validation": "添付の英語原文と正答キーを保持。日本語の全文訳は未収録。原資料に由来する旧UI・用語を含みます。"
+}

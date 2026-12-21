@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\ndata-pipeline",
+ "stem_ja": "「data-pipeline」の意味として最も適切なものを選んでください。",
+ "options": [
+  "データの妥当性確認",
+  "データを取り込み・変換する一連の処理",
+  "データへのアクセス・利用権限",
+  "データ処理と人工知能の開発を扱うプラットフォーム"
+ ],
+ "options_ja": [
+  "データの妥当性確認",
+  "データを取り込み・変換する一連の処理",
+  "データへのアクセス・利用権限",
+  "データ処理と人工知能の開発を扱うプラットフォーム"
+ ],
+ "explanation_ja": "data-pipeline ＝ データを取り込み・変換する一連の処理。\ntaskは目的の仕事、workflow/pipelineは工程、jobは実行単位。",
+ "distractors_ja": [
+  "これは data-validation の意味です。data-pipeline は「データを取り込み・変換する一連の処理」です。",
+  "正解。data-pipeline は「データを取り込み・変換する一連の処理」です。",
+  "これは data-access の意味です。data-pipeline は「データを取り込み・変換する一連の処理」です。",
+  "これは databricks の意味です。data-pipeline は「データを取り込み・変換する一連の処理」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

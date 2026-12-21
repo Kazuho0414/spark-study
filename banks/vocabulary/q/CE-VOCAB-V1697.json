@@ -1,0 +1,26 @@
+{
+ "stem": "この語彙は何か？\npre-load",
+ "stem_ja": "「pre-load」の意味として最も適切なものを選んでください。",
+ "options": [
+  "事前に読み込む",
+  "事後に読み込む",
+  "前の・以前に",
+  "以前の・先行する"
+ ],
+ "options_ja": [
+  "事前に読み込む",
+  "事後に読み込む",
+  "前の・以前に",
+  "以前の・先行する"
+ ],
+ "explanation_ja": "pre-load ＝ 事前に読み込む。\n前後関係・頻度・保持期間・対象範囲を確認する。",
+ "distractors_ja": [
+  "正解。pre-load は「事前に読み込む」です。",
+  "元の「事前に読み込む」から対象・前後関係・条件などを変えた説明です。",
+  "これは previous の意味です。pre-load は「事前に読み込む」です。",
+  "これは prior の意味です。pre-load は「事前に読み込む」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "retired": true
+}

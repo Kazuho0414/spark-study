@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\ninterface",
+ "stem_ja": "「interface」の意味として最も適切なものを選んでください。",
+ "options": [
+  "トレース・実行過程の記録",
+  "ひな型・テンプレート",
+  "インターフェース・接続仕様",
+  "関数の引数・戻り値の仕様・署名"
+ ],
+ "options_ja": [
+  "トレース・実行過程の記録",
+  "ひな型・テンプレート",
+  "インターフェース・接続仕様",
+  "関数の引数・戻り値の仕様・署名"
+ ],
+ "explanation_ja": "interface ＝ インターフェース・接続仕様。",
+ "distractors_ja": [
+  "これは trace の意味です。interface は「インターフェース・接続仕様」です。",
+  "これは template の意味です。interface は「インターフェース・接続仕様」です。",
+  "正解。interface は「インターフェース・接続仕様」です。",
+  "これは signature の意味です。interface は「インターフェース・接続仕様」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

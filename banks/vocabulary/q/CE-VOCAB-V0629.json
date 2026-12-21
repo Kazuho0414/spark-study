@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nexpose",
+ "stem_ja": "「expose」の意味として最も適切なものを選んでください。",
+ "options": [
+  "公開する・利用可能な形で提供する",
+  "開示する・開示",
+  "段階的な・少しずつ開示する",
+  "最初は概要だけを示し、必要時に詳細を読み込むこと"
+ ],
+ "options_ja": [
+  "公開する・利用可能な形で提供する",
+  "開示する・開示",
+  "段階的な・少しずつ開示する",
+  "最初は概要だけを示し、必要時に詳細を読み込むこと"
+ ],
+ "explanation_ja": "expose ＝ 公開する・利用可能な形で提供する。\nexposeは機能を公開、discloseは情報を開示。権限の範囲を確認する。",
+ "distractors_ja": [
+  "正解。expose は「公開する・利用可能な形で提供する」です。",
+  "これは disclose の意味です。expose は「公開する・利用可能な形で提供する」です。",
+  "これは progressive の意味です。expose は「公開する・利用可能な形で提供する」です。",
+  "これは progressive disclosure の意味です。expose は「公開する・利用可能な形で提供する」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\ncompact",
+ "stem_ja": "「compact」の意味として最も適切なものを選んでください。",
+ "options": [
+  "捨てる・破棄する",
+  "圧縮・コンパクション・文脈を整理する",
+  "取得する・検索して取り出す",
+  "検索候補を再順位付けする・リランカー"
+ ],
+ "options_ja": [
+  "捨てる・破棄する",
+  "圧縮・コンパクション・文脈を整理する",
+  "取得する・検索して取り出す",
+  "検索候補を再順位付けする・リランカー"
+ ],
+ "explanation_ja": "compact ＝ 圧縮・コンパクション・文脈を整理する。\ncompaction/compressionは短縮・整理。要約の読みやすさとタスク継続性を区別する。",
+ "distractors_ja": [
+  "これは discard の意味です。compact は「圧縮・コンパクション・文脈を整理する」です。",
+  "正解。compact は「圧縮・コンパクション・文脈を整理する」です。",
+  "これは retrieve の意味です。compact は「圧縮・コンパクション・文脈を整理する」です。",
+  "これは reranker の意味です。compact は「圧縮・コンパクション・文脈を整理する」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

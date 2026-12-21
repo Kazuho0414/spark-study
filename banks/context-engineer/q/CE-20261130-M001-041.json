@@ -1,0 +1,31 @@
+{
+ "stem": "A logistics company runs an orchestrator agent on Databricks Apps that calls three sub-agents as tools.\n\nEach sub-agent returns the full SQL result sets and search hits it gathered, and MLflow traces show the orchestrator's context nearly full after one request.\n\nWhich sub-agent output change most reduces the orchestrator's load?",
+ "options": [
+  "Have each sub-agent return a condensed summary of its findings instead of the raw results it gathered.",
+  "Have each sub-agent return its full reasoning trace as well, so the orchestrator can check every step it took.",
+  "Move the orchestrator to a model with a larger context window and keep the outputs as they are.",
+  "Have the orchestrator clear older tool results only once its context window reaches capacity."
+ ],
+ "source_explanation": "In a multi-agent design, the point of a sub-agent is to explore in its own clean context and return a condensed result, often a thousand or two tokens, to the coordinator.\n\nWhen sub-agents pass back raw query results and search hits, the orchestrator ends up holding all of the detail it delegated, and its context saturates.\n\nIn practice: ask each sub-agent for a short summary of what it found, and keep the raw material where the sub-agent left it.\n\nResources:\n• [Anthropic Engineering — Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)\n• [Databricks Docs — Build a multi-agent system on Databricks Apps](https://docs.databricks.com/aws/en/generative-ai/agent-framework/multi-agent-apps)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+  "https://docs.databricks.com/aws/en/generative-ai/agent-framework/multi-agent-apps"
+ ],
+ "stem_ja": "物流会社は、3つのサブエージェントをツールとして呼ぶオーケストレーターエージェントを、Databricks Apps上で実行しています。\n\n各サブエージェントは収集したSQL結果セットと検索ヒットのすべてを返し、MLflowトレースでは1回のリクエスト後にオーケストレーターのコンテキストがほぼ満杯です。\n\nオーケストレーターの負荷を最も減らす、サブエージェント出力の変更はどれですか。",
+ "options_ja": [
+  "収集した生の結果ではなく、調査結果を凝縮した要約を各サブエージェントに返させます。",
+  "オーケストレーターが全ステップを確認できるように、各サブエージェントに完全な推論トレースも返させます。",
+  "より大きなコンテキストウィンドウのモデルへオーケストレーターを移し、出力はそのままにします。",
+  "コンテキストウィンドウが上限へ達したときにだけ、オーケストレーターに古いツール結果を消させます。"
+ ],
+ "explanation_ja": "サブエージェントを使う利点は、探索中の詳細をそれぞれのコンテキストへ隔離できることです。生データを全部返すと、委任した詳細が統合役へ戻ってしまいます。結論・重要な条件・根拠参照などの短い成果を返し、生データは必要時に参照できる場所へ残すことで、統合役の入力を小さく保ちます。",
+ "distractors_ja": [
+  "統合に必要な成果だけを渡し、探索で生じた大量の詳細を統合役へ持ち込まない設計です。",
+  "生データに加えて推論まで返すと、入力がさらに膨張します。",
+  "一時的な余裕は増えますが、返す情報量を減らす対策ではありません。",
+  "満杯になった後の削除より、不要な生データを最初から返さないほうが直接的です。"
+ ],
+ "validation": "提供されたMock Exam 1 問41。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

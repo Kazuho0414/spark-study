@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nrecognize",
+ "stem_ja": "「recognize」の意味として最も適切なものを選んでください。",
+ "options": [
+  "認識する・見分けられる・認識",
+  "コンパイルする・まとめて組み立てる",
+  "登録する・レジストリ",
+  "再利用する・再利用可能な"
+ ],
+ "options_ja": [
+  "認識する・見分けられる・認識",
+  "コンパイルする・まとめて組み立てる",
+  "登録する・レジストリ",
+  "再利用する・再利用可能な"
+ ],
+ "explanation_ja": "recognize ＝ 認識する・見分けられる・認識。",
+ "distractors_ja": [
+  "正解。recognize は「認識する・見分けられる・認識」です。",
+  "これは compile の意味です。recognize は「認識する・見分けられる・認識」です。",
+  "これは register の意味です。recognize は「認識する・見分けられる・認識」です。",
+  "これは reuse の意味です。recognize は「認識する・見分けられる・認識」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

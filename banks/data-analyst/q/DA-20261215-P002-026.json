@@ -1,0 +1,29 @@
+{
+ "stem": "Domain Name: Executing queries using Databricks SQL and Databricks SQL Warehouses\n\nWhich standard provides the basis for the default SQL behavior in Databricks SQL?",
+ "options": [
+  "Databricks SQL",
+  "Spark SQL",
+  "ANSI",
+  "Delta SQL"
+ ],
+ "source_explanation": "Correct Answer\n\nC. ANSI\n\nExam Reasoning Explanation\n\nThe question asks for a standard, rather than a product or implementation name. Databricks SQL supports ANSI SQL with Delta Lake extensions, and its `ANSI_MODE` setting enables SQL-standard behavior for operations such as arithmetic and type conversion.\n\nKey Exam Clues\n\n- “Standard” — technical signal: Points to ANSI SQL.\n\n- “Default” — qualification: Calls for the usual setting, subject to account history and configuration.\n\nWhy This Is Correct\n\nDatabricks documents `ANSI_MODE = TRUE` as the system default for accounts created on or after October 19, 2022. This mode follows SQL-standard behavior for certain operations and casts. ANSI is therefore the intended answer.\n\nWhy the Other Options Are Not the Best Fit\n\n- Option A — Incorrect: Databricks SQL names the product, not the underlying SQL standard.\n\n- Option B — Incorrect: Spark SQL is a related SQL implementation, not the standard the question asks for.\n\n- Option D — Incorrect: Delta Lake adds capabilities used with SQL; “Delta SQL” is not the default SQL standard.\n\nExam Trap\n\n“Default” is not universal across every account. Databricks documents a different `ANSI_MODE` system default for older accounts, and administrators or users can override the setting. The exam answer identifies the standard associated with the current default behavior.\n\nFoundation Concept\n\nA SQL implementation can support a standard while also offering extensions. ANSI SQL describes standard behavior; Databricks SQL is the product that implements SQL and adds platform-specific capabilities.\n\nReal-World Connection\n\nWhen moving a query from another database to Databricks SQL, an analyst should check casts and arithmetic that may fail under ANSI mode instead of silently returning a value. That can reveal invalid data earlier.\n\nMemory Hook\n\nAsked for the SQL standard? Choose ANSI.\n\n30-Second Exam Takeaway\n\nChoose C. ANSI when an exam asks for the standard behind Databricks SQL’s default SQL behavior. Check `ANSI_MODE` before relying on that behavior in a particular workspace.\n\nOfficial References\n\n[Databricks — Data warehousing on Databricks](https://docs.databricks.com/aws/en/sql):\n\nSupports: Databricks SQL’s support for ANSI SQL with Delta Lake extensions.\n\n[Databricks — ANSI_MODE](https://docs.databricks.com/aws/en/sql/language-manual/parameters/ansi_mode):\n\nSupports: ANSI behavior, the system default for newer accounts, and the ability to change the setting.\n\n[Databricks — Certified Data Analyst Associate exam guide](https://www.databricks.com/sites/default/files/2025-10/databricks-certified-data-analyst-associate-oct-2025.pdf):\n\nSupports: The official domain covering execution of queries with Databricks SQL.",
+ "source_option_explanations": [
+  "Option A — Incorrect: Databricks SQL names the product, not the underlying SQL standard.",
+  "Option B — Incorrect: Spark SQL is a related SQL implementation, not the standard the question asks for.",
+  "Correct Answer\n\nC. ANSI\n\nExam Reasoning Explanation\n\nThe question asks for a standard, rather than a product or implementation name. Databricks SQL supports ANSI SQL with Delta Lake extensions, and its `ANSI_MODE` setting enables SQL-standard behavior for operations such as arithmetic and type conversion.\n\nKey Exam Clues\n\n- “Standard” — technical signal: Points to ANSI SQL.\n\n- “Default” — qualification: Calls for the usual setting, subject to account history and configuration.\n\nWhy This Is Correct\n\nDatabricks documents `ANSI_MODE = TRUE` as the system default for accounts created on or after October 19, 2022. This mode follows SQL-standard behavior for certain operations and casts. ANSI is therefore the intended answer.",
+  "Option D — Incorrect: Delta Lake adds capabilities used with SQL; “Delta SQL” is not the default SQL standard."
+ ],
+ "references": [
+  "https://docs.databricks.com/aws/en/sql",
+  "https://docs.databricks.com/aws/en/sql/language-manual/parameters/ansi_mode"
+ ],
+ "source_url": "https://www.udemy.com/course/databricks-certified-data-analyst-associate-practice-tests-z/",
+ "explanation_ja": "回答後の英語原文解説を参照してください。",
+ "distractors_ja": [
+  "原文解説を参照してください。",
+  "原文解説を参照してください。",
+  "原文解説を参照してください。",
+  "原文解説を参照してください。"
+ ],
+ "validation": "添付の英語原文と正答キーを保持。日本語の全文訳は未収録。原資料に由来する旧UI・用語を含みます。"
+}

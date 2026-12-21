@@ -1,0 +1,49 @@
+{
+ "stem": "A Spark application developer is evaluating the performance of a job that performs multiple transformations on a large distributed dataset. The developer wants to determine which operation causes data shuffling, thereby introducing a new stage boundary in the Spark execution plan.\n\nWhich operation triggers a shuffle and results in a new stage?",
+ "options": [
+  "A.\nDataFrame.groupBy().agg()",
+  "B.\nDataFrame.filter()",
+  "C.\nDataFrame.withColumn()",
+  "D.\nDataFrame.select()"
+ ],
+ "explanation_ja": "通常のgroupBy集計はkeyごとのデータを集めるshuffleを伴う。既存partitioningで不要になる場合はある。",
+ "distractors_ja": [
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/rdd-programming-guide.html#shuffle-operations",
+ "source_explanation": "Correct answer: A\n\nWhy this option is correct\n\n`DataFrame.groupBy().agg()` triggers a shuffle operation because Spark must repartition data across executors so that all records belonging to the same grouping key are brought together. This redistribution of data across the cluster creates a shuffle boundary, which results in the creation of a new stage in the Spark execution plan.\n\nExample:\n\n```\ndf.groupBy(\"department\").agg({\"salary\": \"avg\"})\n```\n\nIf records with the same `department` value exist on multiple partitions, Spark must move data across the network to regroup them. This network data exchange is called a shuffle.\n\nIn Spark’s execution model:\n\n- \nTransformations that do not require data movement are called narrow transformations.\n\n- \nTransformations that require data to move between partitions are wide transformations.\n\n`groupBy()` is a wide transformation, and wide transformations introduce stage boundaries because Spark must complete one stage before starting the next.\n\nOfficial documentation:\n[https://spark.apache.org/docs/latest/rdd-programming-guide.html#shuffle-operations](https://spark.apache.org/docs/latest/rdd-programming-guide.html#shuffle-operations)\n\nThe documentation explains that operations such as groupByKey, reduceByKey, and aggregations require shuffling data across partitions, which creates new stages in Spark jobs.\n\nWhy the other options are not the best choice\n\nOption B — `DataFrame.filter()`\n\n`filter()` is a narrow transformation. Each partition processes its own rows independently without moving data across nodes. Because no data redistribution occurs, no shuffle and no new stage boundary is created.\n\nDocumentation:\n[https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.filter.html](https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.filter.html)\n\nOption C — `DataFrame.withColumn()`\n\n`withColumn()` simply adds or modifies a column based on existing data within the same partition. It does not require data exchange between executors. Therefore, it remains a narrow transformation and does not trigger a shuffle.\n\nDocumentation:\n[https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.withColumn.html](https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.withColumn.html)\n\nOption D — `DataFrame.select()`\n\n`select()` only projects or selects columns from the existing dataset. It operates within each partition independently and therefore does not require data movement.\n\nDocumentation:\n[https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.select.html](https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.select.html)\n\nNeed-to-know foundational concept\n\nSpark divides jobs into stages based on shuffle boundaries.\n\nKey rule:\n\n- \nNarrow transformations (e.g., `filter`, `select`, `withColumn`)\n\n- \nOperate within a single partition\n\n- \nDo not create new stages\n\n- \nWide transformations (e.g., `groupBy`, `join`, `distinct`, `repartition`)\n\n- \nRequire data redistribution across partitions\n\n- \nTrigger shuffle and create new stages\n\nUnderstanding wide vs narrow transformations is fundamental for optimizing Spark performance because shuffle operations are one of the most expensive operations in distributed data processing.",
+ "source_option_explanations": [
+  "Correct answer: A\n\nWhy this option is correct\n\n`DataFrame.groupBy().agg()` triggers a shuffle operation because Spark must repartition data across executors so that all records belonging to the same grouping key are brought together. This redistribution of data across the cluster creates a shuffle boundary, which results in the creation of a new stage in the Spark execution plan.\n\nExample:\n\n```\ndf.groupBy(\"department\").agg({\"salary\": \"avg\"})\n```\n\nIf records with the same `department` value exist on multiple partitions, Spark must move data across the network to regroup them. This network data exchange is called a shuffle.\n\nIn Spark’s execution model:\n\n- \nTransformations that do not require data movement are called narrow transformations.\n\n- \nTransformations that require data to move between partitions are wide transformations.\n\n`groupBy()` is a wide transformation, and wide transformations introduce stage boundaries because Spark must complete one stage before starting the next.",
+  "Option B — `DataFrame.filter()`\n\n`filter()` is a narrow transformation. Each partition processes its own rows independently without moving data across nodes. Because no data redistribution occurs, no shuffle and no new stage boundary is created.",
+  "Option C — `DataFrame.withColumn()`\n\n`withColumn()` simply adds or modifies a column based on existing data within the same partition. It does not require data exchange between executors. Therefore, it remains a narrow transformation and does not trigger a shuffle.",
+  "Option D — `DataFrame.select()`\n\n`select()` only projects or selects columns from the existing dataset. It operates within each partition independently and therefore does not require data movement."
+ ],
+ "references": [
+  "https://spark.apache.org/docs/latest/rdd-programming-guide.html#shuffle-operations",
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.filter.html",
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.withColumn.html",
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.select.html"
+ ],
+ "images": [],
+ "revision": null,
+ "validation": "設問・全選択肢を静的確認。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "Sparkアプリケーションの開発者は、大規模な分散データセットに複数の変換を行うジョブの性能を評価しています。どの操作がデータのシャッフルを発生させ、Sparkの実行計画に新しいステージ境界を作るのかを調べたいと考えています。\n\nシャッフルを発生させ、新しいステージを生じさせる操作はどれですか？",
+  "options": [
+   "DataFrame.groupBy().agg()",
+   "DataFrame.filter()",
+   "DataFrame.withColumn()",
+   "DataFrame.select()"
+  ],
+  "explanation": "キー別の集約では、別のパーティションにある同じキーのデータを集める必要があります。filterや通常の列計算は、各パーティション内で処理できます。",
+  "reasons": [
+   "同じキーをまとめるため、通常はシャッフルが発生します。",
+   "各行の条件判定であり、通常は再分配しません。",
+   "通常の列式の追加だけなら再分配は不要です。",
+   "通常の列選択だけではシャッフルしません。"
+  ]
+ }
+}

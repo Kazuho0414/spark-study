@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nprovide",
+ "stem_ja": "「provide」の意味として最も適切なものを選んでください。",
+ "options": [
+  "生成する・作り出す・本番運用",
+  "提供する・与える",
+  "解決する・解決結果",
+  "承認する・承認済みの"
+ ],
+ "options_ja": [
+  "生成する・作り出す・本番運用",
+  "提供する・与える",
+  "解決する・解決結果",
+  "承認する・承認済みの"
+ ],
+ "explanation_ja": "provide ＝ 提供する・与える。",
+ "distractors_ja": [
+  "これは produce の意味です。provide は「提供する・与える」です。",
+  "正解。provide は「提供する・与える」です。",
+  "これは resolve の意味です。provide は「提供する・与える」です。",
+  "これは approved の意味です。provide は「提供する・与える」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

@@ -1,0 +1,26 @@
+{
+ "stem": "この語彙は何か？\nsubtle",
+ "stem_ja": "「subtle」の意味として最も適切なものを選んでください。",
+ "options": [
+  "規模・尺度・スケーリング",
+  "部分集合・一部の対象",
+  "微妙な・見分けにくい",
+  "古くなった・最新ではない・陳腐化"
+ ],
+ "options_ja": [
+  "規模・尺度・スケーリング",
+  "部分集合・一部の対象",
+  "微妙な・見分けにくい",
+  "古くなった・最新ではない・陳腐化"
+ ],
+ "explanation_ja": "subtle ＝ 微妙な・見分けにくい。",
+ "distractors_ja": [
+  "これは scale の意味です。subtle は「微妙な・見分けにくい」です。",
+  "これは subset の意味です。subtle は「微妙な・見分けにくい」です。",
+  "正解。subtle は「微妙な・見分けにくい」です。",
+  "これは stale の意味です。subtle は「微妙な・見分けにくい」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "retired": true
+}

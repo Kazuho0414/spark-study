@@ -1,0 +1,46 @@
+{
+ "stem": "A DataFrame events has an event_id column and a payload StringType column. A payload value is {\"sku\":\"P8\",\"qty\":3}. The engineer must keep event_id and add a parsed struct column containing sku as STRING and qty as INT. The input is already a DataFrame, not a path to JSON files. Assume F is imported. Which expression is appropriate?",
+ "options": [
+  "events.withColumn(\"parsed\", F.col(\"payload\").cast(\"STRUCT<sku:STRING,qty:INT>\"))",
+  "events.withColumn(\"parsed\", F.to_json(\"payload\"))",
+  "spark.read.schema(\"sku STRING, qty INT\").json(\"payload\")",
+  "events.withColumn(\"parsed\", F.from_json(\"payload\", \"sku STRING, qty INT\"))"
+ ],
+ "stem_ja": "A DataFrame events has an event_id column and a payload StringType column. A payload value is {\"sku\":\"P8\",\"qty\":3}. The engineer must keep event_id and add a parsed struct column containing sku as STRING and qty as INT. The input is already a DataFrame, not a path to JSON files. Assume F is imported. Which expression is appropriate?",
+ "options_ja": [
+  "events.withColumn(\"parsed\", F.col(\"payload\").cast(\"STRUCT<sku:STRING,qty:INT>\"))",
+  "events.withColumn(\"parsed\", F.to_json(\"payload\"))",
+  "spark.read.schema(\"sku STRING, qty INT\").json(\"payload\")",
+  "events.withColumn(\"parsed\", F.from_json(\"payload\", \"sku STRING, qty INT\"))"
+ ],
+ "explanation_ja": "既存の文字列ColumnをJSON構造へparseするのはfrom_json。DataFrameReader.jsonはfile読取りであり、to_jsonは逆に構造を文字列化する。",
+ "distractors_ja": [
+  "StringTypeのJSONをstructへparseするにはcastではなくfrom_jsonを使う。",
+  "to_jsonはstruct等からJSON文字列を作る逆向きの関数。",
+  "payloadというpathを読もうとし元DataFrameのevent_idを保持する列変換ではない。",
+  "正答。payloadを指定schemaのstructへparseし元の列も保持する。"
+ ],
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.functions.from_json.html"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.functions.from_json.html",
+ "validation": "公式文書と選択肢の整合性を確認。実行未検証。",
+ "revision": null,
+ "images": [],
+ "feedback_ja": {
+  "stem": "DataFrame eventsにはevent_id列とStringTypeのpayload列があります。payloadの値の例は{\"sku\":\"P8\",\"qty\":3}です。event_idを維持し、skuをSTRING、qtyをINTとして解析したstruct列を追加する必要があります。入力はすでにDataFrameであり、JSONファイルのパスではありません。Fはインポート済みとします。適切な式はどれですか？",
+  "options": [
+   "events.withColumn(\"parsed\", F.col(\"payload\").cast(\"STRUCT<sku:STRING,qty:INT>\"))",
+   "events.withColumn(\"parsed\", F.to_json(\"payload\"))",
+   "spark.read.schema(\"sku STRING, qty INT\").json(\"payload\")",
+   "events.withColumn(\"parsed\", F.from_json(\"payload\", \"sku STRING, qty INT\"))"
+  ],
+  "explanation": "既存の文字列列をスキーマ付きJSON構造へ解析するのはfrom_jsonです。read.jsonはファイル読み取り、to_jsonは構造体などを文字列へ変える逆方向の操作です。",
+  "reasons": [
+   "StringTypeのJSONをstructへparseするにはcastではなくfrom_jsonを使う。",
+   "to_jsonはstruct等からJSON文字列を作る逆向きの関数。",
+   "payloadというpathを読もうとし元DataFrameのevent_idを保持する列変換ではない。",
+   "payloadを指定スキーマのstructへparseし元の列も保持する。"
+  ]
+ }
+}

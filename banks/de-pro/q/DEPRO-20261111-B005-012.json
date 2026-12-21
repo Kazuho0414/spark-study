@@ -1,0 +1,33 @@
+{
+ "stem": "A streaming pipeline consumes events from a message bus that provides at-least-once delivery. Every event contains a unique identifier, but duplicate copies of an event might arrive more than a week apart.\n\nThe configured streaming watermark expires deduplication state before some duplicates arrive. Nevertheless, the Delta target must contain only one record for each event identifier.\n\nWhich ingestion pattern should the engineer implement?",
+ "options": [
+  "A. Read the target table’s change data feed and use it to remove duplicate messages.",
+  "B. Compare Delta table versions with time travel and periodically delete repeated records.",
+  "C. Apply `dropDuplicates()` to the streaming DataFrame and rely on the configured watermark.",
+  "D. Use an insert-only `MERGE INTO` operation that matches source events to the Delta target using the unique event identifier."
+ ],
+ "stem_ja": "ストリーミングパイプラインはat-least-once配信のメッセージバスからイベントを読みます。各イベントには一意なIDがありますが、同じイベントの重複が1週間以上離れて届く場合があります。\n\n設定されたウォーターマークにより、一部の重複が届く前に重複排除の状態が期限切れになります。それでもDeltaターゲットにはイベントIDごとに1レコードだけを保持する必要があります。\n\n実装すべき取込みパターンはどれですか。",
+ "options_ja": [
+  "ターゲットの変更データフィードを読み、重複メッセージの削除に使う。",
+  "タイムトラベルでDeltaのバージョンを比較し、定期的に重複を削除する。",
+  "ストリーミングDataFrameにdropDuplicates()を適用し、設定済みウォーターマークに依存する。",
+  "一意なイベントIDでソースとDeltaターゲットを照合する、挿入専用のMERGE INTOを使う。"
+ ],
+ "explanation_ja": "状態の期限を過ぎた重複まで防ぐには、永続化されたターゲットのIDと照合します。挿入専用MERGEなら既存IDを再挿入せず、新しいIDだけ追加できます。なお同一マイクロバッチ内の重複はソース側でも除去します。覚え方は「ウォーターマークは有限の記憶、ターゲット照合は保存済みID」です。",
+ "distractors_ja": [
+  "CDFは変更の取得機能であり、到着したイベントを既存IDと照合して挿入を防ぐ仕組みではありません。",
+  "事後削除では重複が存在する期間が生じ、取込み時から1件だけという要件に合いません。",
+  "問題文で、ウォーターマークによる状態期限を超えて重複が届くと明示されています。",
+  "既存ターゲットのIDを照合して再挿入を防げます。同一バッチ内の重複排除も併用します。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/structured-streaming/watermarks",
+ "references": [
+  "https://docs.databricks.com/aws/en/structured-streaming/watermarks",
+  "https://docs.databricks.com/aws/en/pyspark/reference/classes/dataframe/dropDuplicatesWithinWatermark",
+  "https://docs.databricks.com/aws/en/structured-streaming/delta-lake",
+  "https://docs.databricks.com/aws/en/structured-streaming/foreach",
+  "https://docs.databricks.com/aws/en/sql/language-manual/delta-merge-into"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

@@ -1,0 +1,30 @@
+{
+ "stem": "A telecom operator's field-support agent has the full 900-page network equipment manual pasted into its system prompt.\n\nTechnicians ask narrow questions, such as the reset sequence for one router model, and the agent often mixes in steps from neighbouring models. The manual is already stored as chunked text in a Unity Catalog table.\n\nWhich technique most directly addresses this failure?",
+ "options": [
+  "Move the manual to the end of the system prompt, after the instructions, so the model reads the task before the reference material.",
+  "Add few-shot examples showing correct answers for the five router models technicians ask about most, next to the manual.",
+  "Index the chunks with Databricks AI Search and retrieve only the passages that match each question into the agent's context.",
+  "Enable compaction so the manual is summarized into a shorter version at the start of each session with a technician."
+ ],
+ "source_explanation": "Loading a whole manual for narrow questions fills the context with content that has nothing to do with the question, and the model pulls that content into its answer.\n\nRetrieval-augmented generation fixes this by putting only the passages that match the question into the context; the chunks are already in a Unity Catalog table, so a Databricks AI Search index over it is the natural step.\n\nIn practice: if users ask narrow questions over a large corpus, retrieve per question instead of preloading the corpus.\n\nResources:\n• [Drew Breunig — How to Fix Your Context](https://www.dbreunig.com/2025/06/26/how-to-fix-your-context.html)\n• [Databricks Docs — Databricks AI Search](https://docs.databricks.com/aws/en/ai-search/ai-search)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://docs.databricks.com/aws/en/ai-search/ai-search"
+ ],
+ "stem_ja": "通信事業者の現場サポートエージェントには、900ページのネットワーク機器マニュアル全文がシステムプロンプトに貼り付けられています。\n\n技術者は特定のルーターモデルのリセット手順など、狭い範囲の質問をしますが、エージェントは近隣モデルの手順を混ぜることがあります。マニュアルはすでにUnity Catalogテーブルにチャンク化したテキストとして保存されています。\n\nこの失敗に最も直接的に対応する手法はどれですか。",
+ "options_ja": [
+  "モデルが参照資料の前にタスクを読むように、マニュアルを指示の後、システムプロンプトの末尾へ移します。",
+  "技術者から最もよく質問される5つのルーターモデルの正しい回答を示すfew-shot例を、マニュアルの隣へ追加します。",
+  "チャンクをDatabricks AI Searchに索引化し、各質問に一致する箇所だけをエージェントのコンテキストへ取得します。",
+  "技術者との各セッションの開始時にマニュアルを短く要約するよう、コンパクションを有効にします。"
+ ],
+ "explanation_ja": "特定モデルの狭い質問へ、900ページ全体を毎回渡す必要はありません。すでにあるチャンクを索引化し、質問に合う手順を取得すれば、無関係なモデルの情報を減らして集中させられます。配置変更や全文の要約より先に、そもそも必要な情報だけを入れる予防的な対策を選びます。",
+ "distractors_ja": [
+  "全文は残るため、隣接モデルの手順が混ざる情報過多の原因を除けません。",
+  "頻出5モデルには役立っても、巨大な資料とほかのモデルの問題は残ります。",
+  "質問に関係するチャンクだけを入力し、混同を起こす不要な参照情報を減らせます。",
+  "全体要約で細かな操作手順を落とすおそれがあります。対象モデルの原文を検索するほうが適します。"
+ ],
+ "validation": "提供されたMock Exam 3 問30。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

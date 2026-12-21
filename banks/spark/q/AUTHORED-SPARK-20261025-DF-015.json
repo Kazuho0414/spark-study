@@ -1,0 +1,47 @@
+{
+ "stem": "A DataFrame has three StringType columns site, zone, and rack. A label must join the non-null values with a single hyphen, omitting null fields and their separators. For example, site=\"EU\", zone=NULL, rack=\"R7\" must produce \"EU-R7\". Assume F is imported. Which expression implements this behavior without a Python UDF?",
+ "options": [
+  "F.concat_ws(\"-\", \"site\", \"zone\", \"rack\")",
+  "F.concat_ws(\"-\", \"site\", F.coalesce(\"zone\", F.lit(\"\")), \"rack\")",
+  "F.concat_ws(\"\", \"site\", \"zone\", \"rack\")",
+  "F.concat(\"site\", F.lit(\"-\"), \"zone\", F.lit(\"-\"), \"rack\")"
+ ],
+ "stem_ja": "A DataFrame has three StringType columns site, zone, and rack. A label must join the non-null values with a single hyphen, omitting null fields and their separators. For example, site=\"EU\", zone=NULL, rack=\"R7\" must produce \"EU-R7\". Assume F is imported. Which expression implements this behavior without a Python UDF?",
+ "options_ja": [
+  "F.concat_ws(\"-\", \"site\", \"zone\", \"rack\")",
+  "F.concat_ws(\"-\", \"site\", F.coalesce(\"zone\", F.lit(\"\")), \"rack\")",
+  "F.concat_ws(\"\", \"site\", \"zone\", \"rack\")",
+  "F.concat(\"site\", F.lit(\"-\"), \"zone\", F.lit(\"-\"), \"rack\")"
+ ],
+ "explanation_ja": "concat_wsはNULL引数を飛ばして非NULLの値をseparatorで連結する。NULLを空文字へ置換してから連結すると空fieldのためseparatorが増える。",
+ "distractors_ja": [
+  "正答。NULL fieldを省略してEU-R7を作る。",
+  "NULLを空文字に変えるとEU--R7となり余分なseparatorが残る。",
+  "separatorが空文字のためEUとR7の間にhyphenがない。",
+  "concatはNULLを含むとこの要件のNULL省略連結にならない。"
+ ],
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.functions.concat_ws.html",
+  "https://spark.apache.org/docs/3.5.6/sql-ref-functions-builtin.html#string-functions"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.functions.concat_ws.html",
+ "validation": "公式文書と選択肢の整合性を確認。実行未検証。",
+ "revision": null,
+ "images": [],
+ "feedback_ja": {
+  "stem": "DataFrameには、StringType列site、zone、rackの3つがあります。非NULLの値を1つのハイフンで結び、NULLのフィールドとその区切りを省いたラベルが必要です。例えばsite=\"EU\"、zone=NULL、rack=\"R7\"なら、\"EU-R7\"にしなければなりません。Fはインポート済みとします。Python UDFを使わずに、この動作を実装する式はどれですか？",
+  "options": [
+   "F.concat_ws(\"-\", \"site\", \"zone\", \"rack\")",
+   "F.concat_ws(\"-\", \"site\", F.coalesce(\"zone\", F.lit(\"\")), \"rack\")",
+   "F.concat_ws(\"\", \"site\", \"zone\", \"rack\")",
+   "F.concat(\"site\", F.lit(\"-\"), \"zone\", F.lit(\"-\"), \"rack\")"
+  ],
+  "explanation": "concat_wsはnullを飛ばし、残りの値の間だけに区切りを置きます。nullを先に空文字へ変えると、その空欄の区切りが残ってEU--R7になるため注意します。",
+  "reasons": [
+   "NULL fieldを省略してEU-R7を作る。",
+   "NULLを空文字に変えるとEU--R7となり余分なseparatorが残る。",
+   "separatorが空文字のためEUとR7の間にhyphenがない。",
+   "concatはNULLを含むとこの要件のNULL省略連結にならない。"
+  ]
+ }
+}

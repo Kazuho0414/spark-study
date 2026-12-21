@@ -1,0 +1,31 @@
+{
+ "stem": "A media company's content-rights assistant uses three agents: a SQL agent for the rights tables, a search agent for contract PDFs indexed in Databricks AI Search, and a writer agent.\n\nEach title review needs SQL, then search, then SQL again, then writing, so one title causes four handoffs, and the SQL agent's context grows with every title it touches.\n\nWhich boundary placement failure explains both symptoms?",
+ "options": [
+  "A boundary drawn too coarsely around the writer agent, which holds every finished review and outgrows its window over a long batch.",
+  "A routing failure in the orchestrator, whose vague agent descriptions send search work to the SQL agent and add handoffs per title.",
+  "Context clash between the SQL and search agents, whose conflicting answers about rights windows make the writer ask both again.",
+  "Boundaries drawn along tools rather than subtasks, so each title crosses every agent and the SQL agent collects its context."
+ ],
+ "source_explanation": "Agent boundaries work best around subtasks that can be completed on their own, such as one title's rights review.\n\nWhen boundaries follow tools instead, each subtask has to visit every agent, which multiplies handoffs, and the agent behind the most-used tool collects context from all subtasks. Giving each title its own sub-agent with both tools would fix both symptoms at once.\n\nIn practice: split by unit of work, not by tool type.\n\nResources:\n• [Anthropic Engineering — Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)\n• [Anthropic Engineering — How we built our multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://www.anthropic.com/engineering/building-effective-agents",
+  "https://www.anthropic.com/engineering/multi-agent-research-system"
+ ],
+ "stem_ja": "メディア会社のコンテンツ権利アシスタントは、権利テーブル用のSQLエージェント、Databricks AI Searchに索引化した契約PDF用の検索エージェント、執筆エージェントという3つのエージェントを使います。\n\n各作品のレビューではSQL、検索、再びSQL、執筆が必要なため、1作品で4回の引き継ぎが発生します。SQLエージェントのコンテキストも、処理する作品ごとに増大します。\n\n両方の症状を説明する境界の設定ミスはどれですか。",
+ "options_ja": [
+  "執筆エージェントの境界が粗すぎて、完成したすべてのレビューを抱え、長いバッチでウィンドウを超えること。",
+  "オーケストレーターのエージェント説明が曖昧なため、検索作業をSQLエージェントへ誤って送信し、作品ごとの引き継ぎを増やす振り分けの失敗。",
+  "SQLと検索のエージェントが権利期間について矛盾した回答を返し、執筆エージェントが両方へ再確認するコンテキストの競合。",
+  "サブタスクではなくツールに沿って境界を設定したため、各作品がすべてのエージェントをまたぎ、SQLエージェントに各作品の文脈が蓄積すること。"
+ ],
+ "explanation_ja": "1つの作品を完成させる作業が、使うツールごとに分断されているため、引き継ぎと複数作品の履歴の蓄積が同時に起きています。独立した作品レビューをサブタスクとし、必要なSQLと検索をその担当へまとめる設計を検討します。エージェントの境界は、ツールの種類より作業の依存関係に合わせます。",
+ "distractors_ja": [
+  "問題文が示す増大はSQLエージェント側であり、この説明では両方の症状を説明できません。",
+  "誤った振り分けは示されておらず、正常に振り分けても作品ごとの複数往復が必要な設計です。",
+  "回答の矛盾は示されていません。問題はツール別の分割が作業のまとまりと合わない点です。",
+  "各作品がすべての境界をまたぐ設計と、SQL側へ文脈が集中する構造を同時に説明できます。"
+ ],
+ "validation": "提供されたMock Exam 3 問26。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

@@ -1,0 +1,28 @@
+{
+ "stem": "A data scientist asks an analyst to create histograms for every continuous variable in a dataset. Which description helps the analyst identify those variables?",
+ "options": [
+  "A quantitative variable whose value never stops changing over time",
+  "A quantitative variable with a finite or countably infinite set of possible values",
+  "A quantitative variable with an uncountable set of possible values",
+  "A categorical variable whose number of categories keeps increasing"
+ ],
+ "source_explanation": "Correct Answer\n\n: C\n\nExam Reasoning Explanation\n\nA continuous variable can, in principle, take any value within an interval. Such an interval contains uncountably many possible values.\n\nKey Exam Clues\n\nThe question asks about possible values, not whether observations change over time. Histograms group numerical observations into ranges.\n\nWhy This Is Correct\n\nC describes the mathematical model for a continuous measurement, such as weight or duration.\n\nWhy the Other Options Are Not the Best Fit\n\n- A: Continuous does not mean constantly changing over time.\n\n- B: Finite or countably infinite possibilities describe a discrete variable.\n\n- D: An increasing number of categories does not make a variable continuous.\n\nExam Trap\n\nA variable can have infinitely many possible values and still be discrete if those values are countable, like 0, 1, 2, and so on.\n\nFoundation Concept\n\nContinuous measurements are modeled over intervals, even though recorded values have limited precision. A histogram counts observations within numerical ranges called bins.\n\nReal-World Connection\n\nPackage weight is continuous in principle; the number of packages is discrete.\n\nMemory Hook\n\nContinuous values fill an interval; discrete values can be counted.\n\n30-Second Exam Takeaway\n\nChoose C: a continuous quantitative variable has an uncountable set of possible values.\n\nOfficial References\n\n[Penn State Statistics Online — Continuous Random Variables](https://online.stat.psu.edu/stat414/Lesson14). Supports the distinction between continuous and discrete possible values.\n\n[Databricks — AI/BI dashboard visualization types](https://docs.databricks.com/aws/en/dashboards/manage/visualizations/types). Describes histogram bins and frequency distributions.\n\n[Databricks — Certified Data Analyst Associate Exam Guide](https://www.databricks.com/sites/default/files/2025-10/databricks-certified-data-analyst-associate-oct-2025.pdf). Lists selecting effective visualizations under the dashboard and visualization domain.",
+ "source_option_explanations": [
+  "A: Continuous does not mean constantly changing over time.",
+  "B: Finite or countably infinite possibilities describe a discrete variable.",
+  "Correct Answer\n\n: C\n\nExam Reasoning Explanation\n\nA continuous variable can, in principle, take any value within an interval. Such an interval contains uncountably many possible values.\n\nKey Exam Clues\n\nThe question asks about possible values, not whether observations change over time. Histograms group numerical observations into ranges.\n\nWhy This Is Correct\n\nC describes the mathematical model for a continuous measurement, such as weight or duration.",
+  "D: An increasing number of categories does not make a variable continuous."
+ ],
+ "references": [
+  "https://docs.databricks.com/aws/en/dashboards/manage/visualizations/types"
+ ],
+ "source_url": "https://www.udemy.com/course/databricks-certified-data-analyst-associate-practice-tests-z/",
+ "explanation_ja": "回答後の英語原文解説を参照してください。",
+ "distractors_ja": [
+  "原文解説を参照してください。",
+  "原文解説を参照してください。",
+  "原文解説を参照してください。",
+  "原文解説を参照してください。"
+ ],
+ "validation": "添付の英語原文と正答キーを保持。日本語の全文訳は未収録。原資料に由来する旧UI・用語を含みます。"
+}

@@ -1,0 +1,32 @@
+{
+ "stem": "A Delta Lake feature table named `customer_churn_params` has Change Data Feed enabled. A nightly pipeline currently overwrites the entire table with the latest customer attributes. The production model should generate predictions only for customers whose feature records changed during the previous 24 hours.\n\nWhich approach most efficiently identifies those records?",
+ "options": [
+  "A. Score every customer and use an upsert to prevent unchanged predictions from being written.",
+  "B. Convert both processes to Structured Streaming and use Complete output mode.",
+  "C. Replace the full overwrite with a conditional `MERGE` that updates, inserts, or deletes only genuinely changed records, and score the relevant records exposed by Change Data Feed.",
+  "D. Add an ingestion timestamp to every row during each overwrite and use that timestamp to select records for scoring."
+ ],
+ "stem_ja": "customer_churn_paramsというDelta Lakeの特徴量テーブルで、変更データフィードを有効にしています。現在の夜間パイプラインは、最新の顧客属性でテーブル全体を上書きします。本番モデルでは、過去24時間に特徴量レコードが変わった顧客だけを予測する必要があります。\n\n対象レコードを最も効率よく特定する方法はどれですか。",
+ "options_ja": [
+  "全顧客を予測し、予測値が変わっていない行の書込みだけをupsertで防ぐ。",
+  "両方の処理を構造化ストリーミングへ変換し、Complete出力モードを使う。",
+  "全件上書きを、実際に変わったレコードだけを更新・挿入・削除する条件付きMERGEへ置き換え、変更データフィードに現れる該当レコードを予測する。",
+  "上書きのたびに全行へ取り込みタイムスタンプを追加し、その時刻で予測対象を選ぶ。"
+ ],
+ "explanation_ja": "全件上書きでは、値が同じ顧客まで新しい書込みとして扱われ、変更分だけを選ぶ利点が失われます。実際の差分だけを条件付きMERGEで反映し、CDFのinsertとupdate_postimageを予測対象にします。削除や更新前イメージをそのまま予測しないことも重要です。「差分だけ書く」ことと「CDFで差分だけ読む」を組み合わせます。",
+ "distractors_ja": [
+  "書込みを減らしても、モデルの全件予測という高コストな処理を残してしまいます。",
+  "Completeモードは全結果を出力する方式で、変更した顧客だけを選ぶ要件には直接合いません。",
+  "未変更行を触らず、CDFで実際の変更行を取得するため、増分予測の要件に合います。",
+  "全件上書きで全行に新しい時刻を付けるため、実際に特徴量が変わった顧客を区別できません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/tables/features/change-data-feed",
+ "references": [
+  "https://docs.databricks.com/aws/en/tables/features/change-data-feed",
+  "https://docs.databricks.com/aws/en/delta/merge",
+  "https://docs.databricks.com/aws/en/structured-streaming/output-mode",
+  "https://docs.databricks.com/aws/en/data-engineering/what-is-cdc"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

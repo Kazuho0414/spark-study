@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nPostgres table",
+ "stem_ja": "「Postgres table」の意味として最も適切なものを選んでください。",
+ "options": [
+  "オンライン取引処理に向いたPostgres",
+  "条件式・述語",
+  "追加情報で拡張された・補強された",
+  "Postgresのテーブル"
+ ],
+ "options_ja": [
+  "オンライン取引処理に向いたPostgres",
+  "条件式・述語",
+  "追加情報で拡張された・補強された",
+  "Postgresのテーブル"
+ ],
+ "explanation_ja": "Postgres table ＝ Postgresのテーブル。\nsourceは情報源、document/corpusは文書、indexは検索用構造。",
+ "distractors_ja": [
+  "これは OLTP Postgres の意味です。Postgres table は「Postgresのテーブル」です。",
+  "これは predicate の意味です。Postgres table は「Postgresのテーブル」です。",
+  "これは augmented の意味です。Postgres table は「Postgresのテーブル」です。",
+  "正解。Postgres table は「Postgresのテーブル」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

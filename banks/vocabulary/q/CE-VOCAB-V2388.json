@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\ncross-agent",
+ "stem_ja": "「cross-agent」の意味として最も適切なものを選んでください。",
+ "options": [
+  "一貫した・整合性のある",
+  "別の節や箇所が相互参照されている",
+  "SaaSサービスで生成された",
+  "エージェント間で・複数の担当をまたいで"
+ ],
+ "options_ja": [
+  "一貫した・整合性のある",
+  "別の節や箇所が相互参照されている",
+  "SaaSサービスで生成された",
+  "エージェント間で・複数の担当をまたいで"
+ ],
+ "explanation_ja": "cross-agent ＝ エージェント間で・複数の担当をまたいで。\n前後関係・頻度・保持期間・対象範囲を確認する。",
+ "distractors_ja": [
+  "これは consistent の意味です。cross-agent は「エージェント間で・複数の担当をまたいで」です。",
+  "これは cross-referenced の意味です。cross-agent は「エージェント間で・複数の担当をまたいで」です。",
+  "これは saas-generated の意味です。cross-agent は「エージェント間で・複数の担当をまたいで」です。",
+  "正解。cross-agent は「エージェント間で・複数の担当をまたいで」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nllm-judge",
+ "stem_ja": "「llm-judge」の意味として最も適切なものを選んでください。",
+ "options": [
+  "指標・計測値",
+  "得点・評価値・評価する",
+  "評価基準・採点基準",
+  "LLMを使った評価者"
+ ],
+ "options_ja": [
+  "指標・計測値",
+  "得点・評価値・評価する",
+  "評価基準・採点基準",
+  "LLMを使った評価者"
+ ],
+ "explanation_ja": "llm-judge ＝ LLMを使った評価者。\nscoreは計算値、metricは測る尺度、evaluationは評価全体。",
+ "distractors_ja": [
+  "これは metric の意味です。llm-judge は「LLMを使った評価者」です。",
+  "これは score の意味です。llm-judge は「LLMを使った評価者」です。",
+  "これは rubrics の意味です。llm-judge は「LLMを使った評価者」です。",
+  "正解。llm-judge は「LLMを使った評価者」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

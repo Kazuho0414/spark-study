@@ -1,0 +1,34 @@
+{
+ "stem": "A healthcare provider's platform team runs an agent task that converts 180 legacy SQL scripts into Lakeflow Jobs tasks over two days. The design dispatches parallel sub-agents, one per script.\n\nThe scripts build on one another: later scripts read tables that earlier ones create, and the naming and partitioning choices made for one script must hold for every script that depends on it. MLflow traces show sub-agents choosing different column names for the same tables, and converted jobs failing on missing upstream tables.\n\nEach conversion produces thousands of tokens, so no single context can hold all 180 results.\n\nWhich statements identify the mismatch and the replacement strategy? Select TWO.",
+ "options": [
+  "Parallel sub-agents fit independent subtasks; here each script depends on decisions made for earlier scripts, which isolated contexts cannot see.",
+  "Parallel sub-agents fit this task, but each one needs a larger context window so that it can hold every script in the repository at once.",
+  "Convert the scripts in dependency order with one agent that records each naming and partitioning decision in a progress table it re-reads after resets.",
+  "Keep the parallel sub-agents and add a final reviewer agent that renames conflicting columns after all 180 conversions have finished.",
+  "Replace the design with one agent that relies on compaction alone, summarizing older conversions whenever its context nears the limit."
+ ],
+ "source_explanation": "Long-horizon strategies fit different dependency structures: sub-agents for independent, parallel work, compaction for one continuous conversation, and structured note-taking for milestone work where exact progress must persist.\n\nHere each script depends on choices made earlier, so isolated parallel contexts produce conflicting names and broken order. One agent working in dependency order, writing decisions to a durable table it reads back, keeps every choice exact without holding all 180 results in context.\n\nIn practice: check whether subtasks depend on each other before you fan them out.\n\nResources:\n• [Anthropic Engineering — Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)\n• [Anthropic Engineering — How we built our multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+  "https://www.anthropic.com/engineering/multi-agent-research-system"
+ ],
+ "stem_ja": "医療提供組織の基盤チームは、2日間で180件の旧SQLスクリプトをLakeflow Jobsタスクへ変換するエージェント作業を実行します。設計ではスクリプトごとに1つのサブエージェントを並列起動します。\n\nしかし後のスクリプトは先のスクリプトが作るテーブルを読み、あるスクリプトで決めた命名やパーティション分割は、それに依存するすべてで一致する必要があります。MLflowトレースでは同じテーブルに異なる列名が選ばれ、上流テーブルの欠落で変換後のジョブが失敗しています。\n\n各変換結果は数千トークンのため、180件すべての結果を1つの入力には収められません。\n\n不一致の原因と代替戦略を示すものはどれですか？2つ選んでください。",
+ "options_ja": [
+  "並列のサブエージェントは独立した作業に向きます。今回は先のスクリプトの決定に依存し、分離した入力ではその決定を把握できない。",
+  "並列化は適していますが、各担当がリポジトリの全スクリプトを同時に保持できるよう、大きい入力上限が必要です。",
+  "1つのエージェントが依存順に変換し、命名とパーティションの決定を進捗テーブルへ記録して、リセット後に読み直す。",
+  "並列化を維持し、180件の完了後、最後のレビューエージェントに競合する列名を変更させる。",
+  "1つのエージェントに置き換え、上限に近づくたびに古い変換を要約する圧縮だけに依存する。"
+ ],
+ "explanation_ja": "依存する変換を独立したものとして並列化すると、前提となる名前や作成順がずれます。依存順に進め、正確な決定と進捗を外部テーブルへ記録すれば、全成果物を入力に保持する必要はありません。「独立なら並列、依存が強い長期作業は順序と永続記録」が判断の軸です。要約だけに正確な設定を任せないことも重要です。",
+ "distractors_ja": [
+  "正解です。分割した作業が独立でない点が根本的な不一致です。",
+  "全員に全スクリプトを渡しても、実行中の決定の同期や順序の問題が残ります。",
+  "正解です。依存順と構造化された決定記録を組み合わせます。",
+  "最後の修正では、途中の依存関係や設定の不一致が広く波及し得ます。",
+  "圧縮だけでは、正確な命名・設定・進捗の保持が不安定になります。"
+ ],
+ "validation": "提供されたMock Exam 1 問26。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

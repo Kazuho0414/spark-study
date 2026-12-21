@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nsimultaneously",
+ "stem_ja": "「simultaneously」の意味として最も適切なものを選んでください。",
+ "options": [
+  "一つずつ順番に",
+  "同時に",
+  "それぞれ別の時点に",
+  "後続の処理が終了した後に"
+ ],
+ "options_ja": [
+  "一つずつ順番に",
+  "同時に",
+  "それぞれ別の時点に",
+  "後続の処理が終了した後に"
+ ],
+ "explanation_ja": "simultaneously ＝ 同時に。\n処理順序・継続・依存する入力を取り違えない。",
+ "distractors_ja": [
+  "この説明ではありません。「同時に」という意味を押さえます。",
+  "正解。simultaneously は「同時に」です。",
+  "この説明ではありません。「同時に」という意味を押さえます。",
+  "この説明ではありません。「同時に」という意味を押さえます。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

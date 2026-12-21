@@ -1,0 +1,36 @@
+{
+ "stem": "A production Structured Streaming query uses a 10-second processing-time trigger. During normal traffic, each micro-batch completes in less than three seconds. During peak traffic, the larger micro-batches cause memory pressure and spill, making some batches take more than 30 seconds.\n\nTesting confirms that processing five seconds of incoming data at a time produces batches that complete within the required 10-second latency target. Holding the remaining variables constant, which adjustment should be made?",
+ "options": [
+  "A. Decrease the trigger interval to five seconds so that Spark can start the next micro-batch on idle executors while the previous micro-batch is still running.",
+  "B. Increase the interval to 30 seconds so that each trigger matches the longest observed processing time and prevents record loss.",
+  "C. Keep the interval unchanged because changing a trigger requires deleting the checkpoint; increase shuffle partitions instead.",
+  "D. Replace the continuous query with `Trigger.Once` and schedule a new Databricks job every 10 seconds.",
+  "E. Decrease the trigger interval to five seconds so that less data accumulates in each micro-batch, reducing backlog, memory pressure, and spill."
+ ],
+ "stem_ja": "本番の構造化ストリーミングクエリが、10秒のprocessing-timeトリガーを使用しています。通常は各マイクロバッチを3秒未満で処理できますが、ピーク時は大きなマイクロバッチがメモリを圧迫し、スピルによって30秒を超えることがあります。\n\nテストにより、到着データを5秒分ずつ処理すると、必要な10秒の遅延目標以内に完了することを確認しました。他の条件を一定とした場合、行うべき調整はどれですか。",
+ "options_ja": [
+  "前のマイクロバッチが実行中でも、空いているエグゼキューターで次を開始できるよう、トリガー間隔を5秒にする。",
+  "最長の処理時間に合わせて間隔を30秒にし、レコードの損失を防ぐ。",
+  "トリガー変更にはチェックポイントの削除が必要なので、間隔を変えず、シャッフルパーティション数を増やす。",
+  "継続クエリをTrigger.Onceへ置き換え、10秒ごとに新しいDatabricksジョブを起動する。",
+  "トリガー間隔を5秒にし、各マイクロバッチへ蓄積する量を減らして、滞留、メモリ圧迫、スピルを減らす。"
+ ],
+ "explanation_ja": "設問では、5秒分のバッチなら目標内に処理できると検証済みです。間隔を短くして1回の入力を小さくし、スピルの発生を抑えます。同じクエリのマイクロバッチを並行実行するためではありません。「短い間隔で小さく処理」と「並列バッチ」を区別します。",
+ "distractors_ja": [
+  "同じクエリのマイクロバッチが、前の処理中に並行開始するわけではありません。",
+  "大きいバッチと長い待ち時間を作り、10秒の目標を満たせません。",
+  "トリガー間隔は、通常は同じチェックポイントから変更可能です。",
+  "起動負担があり、10秒ごとのジョブ起動が必要な解決ではありません。",
+  "検証済みの小さいバッチにし、メモリ圧迫を減らす調整です。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/structured-streaming/checkpoints",
+ "references": [
+  "https://docs.databricks.com/aws/en/structured-streaming/checkpoints",
+  "https://docs.databricks.com/aws/en/structured-streaming/triggers?utm_source=chatgpt.com",
+  "https://docs.databricks.com/aws/en/structured-streaming/triggers",
+  "https://docs.databricks.com/aws/en/structured-streaming/stream-monitoring",
+  "https://docs.databricks.com/aws/en/structured-streaming/async-checkpointing"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

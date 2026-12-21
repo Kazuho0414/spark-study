@@ -1,0 +1,47 @@
+{
+ "stem": "In Apache Spark 3.5.6 using the built-in session catalog, an engineer registers existing Parquet files with CREATE TABLE raw.orders USING PARQUET LOCATION '/shared/orders'. Catalog metadata confirms that the table type is EXTERNAL. The engineer then executes DROP TABLE raw.orders without PURGE or custom cleanup hooks. What happens to the table's catalog entry and the Parquet files?",
+ "options": [
+  "The catalog entry remains, but the Parquet files are removed.",
+  "The catalog entry is removed, but the Parquet files remain at /shared/orders.",
+  "Both the catalog entry and the Parquet files are removed.",
+  "DROP TABLE fails because an external table cannot be dropped."
+ ],
+ "stem_ja": "In Apache Spark 3.5.6 using the built-in session catalog, an engineer registers existing Parquet files with CREATE TABLE raw.orders USING PARQUET LOCATION '/shared/orders'. Catalog metadata confirms that the table type is EXTERNAL. The engineer then executes DROP TABLE raw.orders without PURGE or custom cleanup hooks. What happens to the table's catalog entry and the Parquet files?",
+ "options_ja": [
+  "The catalog entry remains, but the Parquet files are removed.",
+  "The catalog entry is removed, but the Parquet files remain at /shared/orders.",
+  "Both the catalog entry and the Parquet files are removed.",
+  "DROP TABLE fails because an external table cannot be dropped."
+ ],
+ "explanation_ja": "EXTERNAL tableのDROPはmetastoreのmetadataを削除し、外部locationの実データは保持する。catalog entryの有無とParquet fileの寿命を分ける。managed tableの既定warehouse path削除や外部の独自cleanup hookへ一般化しない。",
+ "distractors_ja": [
+  "DROPはtableのcatalog entryを除く。metadataを残してfileだけを消す操作ではない。",
+  "正解。table定義だけが除かれ、外部locationのParquet fileは残る。",
+  "EXTERNAL tableでは実データを所有するmanaged tableと異なり、通常のDROPで外部fileは削除しない。",
+  "EXTERNAL tableもDROPできる。違いは外部locationのfileを保持すること。"
+ ],
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/sql-ref-syntax-ddl-drop-table.html",
+  "https://spark.apache.org/docs/3.5.6/sql-data-sources-load-save-functions.html"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/sql-ref-syntax-ddl-drop-table.html",
+ "validation": "公式文書と選択肢の整合性を確認。実行未検証。",
+ "revision": null,
+ "images": [],
+ "feedback_ja": {
+  "stem": "Apache Spark 3.5.6の組み込みセッションカタログで、エンジニアはCREATE TABLE raw.orders USING PARQUET LOCATION '/shared/orders'を実行し、既存のParquetファイルを登録します。カタログのメタデータで、テーブル種別はEXTERNALと確認されています。その後、PURGEも独自の削除フックも使わず、DROP TABLE raw.ordersを実行します。カタログの登録とParquetファイルはどうなりますか？",
+  "options": [
+   "カタログの登録は残るが、Parquetファイルは削除される。",
+   "カタログの登録は削除されるが、Parquetファイルは/shared/ordersに残る。",
+   "カタログの登録とParquetファイルの両方が削除される。",
+   "外部テーブルは削除できないため、DROP TABLEは失敗する。"
+  ],
+  "explanation": "この外部テーブルのDROPでは、カタログ登録だけが削除され、外部のParquetファイルは残ります。管理テーブルや独自の削除処理まで同じと一般化せず、EXTERNALという前提で判断します。",
+  "reasons": [
+   "DROPはtableのcatalog entryを除く。metadataを残してfileだけを消す操作ではない。",
+   "table定義だけが除かれ、外部locationのParquet fileは残る。",
+   "EXTERNAL tableでは実データを所有するmanaged tableと異なり、通常のDROPで外部fileは削除しない。",
+   "EXTERNAL tableもDROPできる。違いは外部locationのfileを保持すること。"
+  ]
+ }
+}

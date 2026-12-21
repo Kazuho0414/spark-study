@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nreturn",
+ "stem_ja": "「return」の意味として最も適切なものを選んでください。",
+ "options": [
+  "必要とする・必須条件",
+  "返す・返却する",
+  "実行する・1回の実行",
+  "登録する・レジストリ"
+ ],
+ "options_ja": [
+  "必要とする・必須条件",
+  "返す・返却する",
+  "実行する・1回の実行",
+  "登録する・レジストリ"
+ ],
+ "explanation_ja": "return ＝ 返す・返却する。\nreturn＝結果を返す／戻す／返品。関数の返却と業務処理を区別する。",
+ "distractors_ja": [
+  "これは require の意味です。return は「返す・返却する」です。",
+  "正解。return は「返す・返却する」です。",
+  "これは run の意味です。return は「返す・返却する」です。",
+  "これは register の意味です。return は「返す・返却する」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

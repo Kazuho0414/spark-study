@@ -1,0 +1,63 @@
+{
+ "stem": "Which of the following code snippets returns a new DataFrame where the managerName column contains the uppercase version of the existing managerName column from the DataFrame storesDF? Assume storesDF is the only defined variable.",
+ "options": [
+  "A.\nstoresDF.withColumn(\"managerName\", upper(managerName))",
+  "B.\nstoresDF.withColumn(\"managerName\", toupper(col(\"managerName\")))",
+  "C.\nstoresDF.withColumn(\"managerName\", upper(col(\"managerName\")))",
+  "D.\nstoresDF.withColumn(\"managerName\", col(\"managerName\").upper())",
+  "E.\nstoresDF.withColumn(\"managerName\", upper(\"managerName\"))"
+ ],
+ "explanation_ja": "upperは列名文字列もColumnも受け付ける。CとEが正解。",
+ "distractors_ja": [
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.functions.upper.html",
+ "source_explanation": null,
+ "source_option_explanations": null,
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.functions.upper.html",
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.functions.upper.html"
+ ],
+ "images": [],
+ "revision": {
+  "id": "20261025-r1",
+  "reason": "upperはColumnと列名文字列をどちらも受け付けるためCとEが有効。",
+  "sources": [
+   "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.functions.upper.html"
+  ],
+  "original_stem": "Which of the following code snippets returns a new DataFrame where the managerName column contains the uppercase version of the existing managerName column from the DataFrame storesDF? Assume storesDF is the only defined variable.",
+  "original_options": [
+   "A.\nstoresDF.withColumn(\"managerName\", upper(managerName))",
+   "B.\nstoresDF.withColumn(\"managerName\", toupper(col(\"managerName\")))",
+   "C.\nstoresDF.withColumn(\"managerName\", upper(col(\"managerName\")))",
+   "D.\nstoresDF.withColumn(\"managerName\", col(\"managerName\").upper())",
+   "E.\nstoresDF.withColumn(\"managerName\", upper(\"managerName\"))"
+  ],
+  "original_correct": [
+   "C"
+  ]
+ },
+ "validation": "公式仕様に基づき訂正。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "DataFrame storesDFの既存のmanagerName列を大文字に変換し、その結果をmanagerName列に格納した新しいDataFrameを返すコードはどれですか？ 定義済みの変数はstoresDFだけであるものとします。",
+  "options": [
+   "storesDF.withColumn(\"managerName\", upper(managerName))",
+   "storesDF.withColumn(\"managerName\", toupper(col(\"managerName\")))",
+   "storesDF.withColumn(\"managerName\", upper(col(\"managerName\")))",
+   "storesDF.withColumn(\"managerName\", col(\"managerName\").upper())",
+   "storesDF.withColumn(\"managerName\", upper(\"managerName\"))"
+  ],
+  "explanation": "upperはColumn式と列名文字列のどちらも受け付けます。文字列を渡したときは、文字列そのものを大文字にするのではなく、指定名の列に関数を適用します。",
+  "reasons": [
+   "引用符がなく、未定義のPython変数を参照します。",
+   "Sparkの関数名はtoupperではなくupperです。",
+   "Column式を渡す有効な書き方です。",
+   "upperはColumnのメソッドとしては呼びません。",
+   "列名文字列を渡す有効な書き方です。"
+  ]
+ }
+}

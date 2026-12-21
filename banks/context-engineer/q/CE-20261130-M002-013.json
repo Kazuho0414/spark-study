@@ -1,0 +1,30 @@
+{
+ "stem": "A bank's anti-money-laundering investigation agent works through a case for several hours, reading account records, transfers and company filings. Compaction runs with a prompt that caps each summary at 500 tokens and keeps only confirmed findings.\n\nIn a review of failed cases, investigators found that early side remarks, such as \"account 7 shares a director with account 22\", were dropped because they looked unimportant at the time, and the agent later missed links that those remarks would have revealed.\n\nWhich links matter is hard to predict in advance. The compliance lead says one missed link costs far more than the extra tokens a case uses.\n\nWhich change best fits this trade-off?",
+ "options": [
+  "Keep the 500-token cap but run compaction twice as often, so that each summary covers fewer turns and has to drop less from each of them.",
+  "Move to more conservative compaction that keeps every observed relationship between entities, accepting larger and costlier summaries.",
+  "Replace compaction with trimming of the oldest turns, keeping the latest 30 turns in full and dropping older ones by a fixed rule each time.",
+  "Clear only old raw tool results and stop summarizing, letting the conversation turns grow until the case is closed."
+ ],
+ "source_explanation": "Aggressive compaction saves tokens but drops details whose value only appears later, and in investigation work that is exactly how a case goes wrong.\n\nWhen the relevance of a detail cannot be judged at the time and a missed detail is expensive, conservative compaction is the better trade, even though each summary costs more.\n\nIn practice, let the cost of a mistake, not just the token bill, decide how aggressive the compaction prompt is.\n\nResources:\n• [Anthropic Engineering — Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
+ ],
+ "stem_ja": "銀行のマネーロンダリング対策調査エージェントは、口座記録、送金、企業の届出資料を読み、数時間にわたり案件を調べます。圧縮プロンプトは要約を500トークン以内に制限し、確認済みの発見だけを残します。\n\n失敗した案件の検証では、「口座7と口座22には共通の取締役がいる」など、最初は重要に見えなかった初期の補足が落とされ、それがあれば見つけられた関係を後で見逃していました。\n\nどの関係が重要になるかは事前に予測しにくく、コンプライアンス責任者は、1つの関連の見落としの損失が追加トークン費用をはるかに上回ると述べています。\n\nこのトレードオフに最も合う変更はどれですか？",
+ "options_ja": [
+  "500トークンの制限を保ち、圧縮を2倍の頻度で実行して、各要約が扱うターンを減らし、削除する内容を減らす。",
+  "要約の長さと費用の増加を受け入れ、観察したエンティティ間の関係をすべて保持する、より保守的な圧縮へ変更する。",
+  "圧縮をやめて古いターンを切り落とし、最新30ターンを全文残して、それ以前は一定の規則で削除する。",
+  "古い生のツール結果だけを削除して要約をやめ、案件が終わるまで会話ターンを増やし続ける。"
+ ],
+ "explanation_ja": "後で重要になる関係を予測できず、見落としが高くつくため、短さより情報の保持を優先します。確認済みの結論だけでなく、観察した関係を保守的に残す要約が適切です。「誤りの損失が大きいほど圧縮は慎重に」と覚えましょう。固定長や古さだけで削除すると、初期の重要な手掛かりが失われます。",
+ "distractors_ja": [
+  "短い上限と確認済みのみの方針が残るため、関係の消失を防げません。",
+  "正解です。見落としの損失を重視した保持方針になります。",
+  "古い手掛かりを一律に削除し、今回の見落としを悪化させます。",
+  "数時間の会話が無制限に増え、有限の入力容量を管理できません。"
+ ],
+ "validation": "提供されたMock Exam 2 問13。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

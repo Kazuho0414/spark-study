@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\ncumulative",
+ "stem_ja": "「cumulative」の意味として最も適切なものを選んでください。",
+ "options": [
+  "累積した・積み上げた",
+  "適度に範囲を絞った",
+  "分割の境界を置く位置の決め方",
+  "利用開始・導入時の手続き"
+ ],
+ "options_ja": [
+  "累積した・積み上げた",
+  "適度に範囲を絞った",
+  "分割の境界を置く位置の決め方",
+  "利用開始・導入時の手続き"
+ ],
+ "explanation_ja": "cumulative ＝ 累積した・積み上げた。",
+ "distractors_ja": [
+  "正解。cumulative は「累積した・積み上げた」です。",
+  "これは moderately-scoped の意味です。cumulative は「累積した・積み上げた」です。",
+  "これは boundary-placement の意味です。cumulative は「累積した・積み上げた」です。",
+  "これは onboarding の意味です。cumulative は「累積した・積み上げた」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

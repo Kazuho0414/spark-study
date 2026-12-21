@@ -1,0 +1,46 @@
+{
+ "stem": "Consider the following Spark code:\n\n`spark.sparkContext.setLogLevel(\"<log_level>\")`\n\nWhich set of values represents valid configuration options for the Spark driver log level?",
+ "options": [
+  "A.\nALL, DEBUG, FAIL, INFO",
+  "B.\nERROR, WARN, TRACE, OFF",
+  "C.\nWARN, NONE, ERROR, FATAL",
+  "D.\nFATAL, NONE, INFO, DEBUG"
+ ],
+ "explanation_ja": "ERROR/WARN/TRACE/OFFはいずれも有効なログレベル。NONEやFAILは指定値ではない。",
+ "distractors_ja": [
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/api/python/reference/api/pyspark.SparkContext.setLogLevel.html",
+ "source_explanation": "Correct answer: B\n\nWhy this option is correct\n\nThe method:\n\n```\nspark.sparkContext.setLogLevel(\"<log_level>\")\n```\n\ncontrols the logging level for the Spark driver and executors. Spark uses log4j logging levels, and the valid levels supported by this API are:\n\n```\nALL\nTRACE\nDEBUG\nINFO\nWARN\nERROR\nFATAL\nOFF\n```\n\nOption B contains only valid Spark logging levels:\n\n```\nERROR\nWARN\nTRACE\nOFF\n```\n\nEach level controls how verbose the logs are:\n\n- \nTRACE – most detailed logging\n\n- \nDEBUG – debugging information\n\n- \nINFO – general runtime information\n\n- \nWARN – potential issues\n\n- \nERROR – serious failures\n\n- \nFATAL – critical failures\n\n- \nOFF – disables logging\n\nExample usage:\n\n```\nspark.sparkContext.setLogLevel(\"ERROR\")\n```\n\nThis suppresses most informational logs and shows only errors.\n\nOfficial documentation:\n[https://spark.apache.org/docs/latest/api/python/reference/api/pyspark.SparkContext.setLogLevel.html](https://spark.apache.org/docs/latest/api/python/reference/api/pyspark.SparkContext.setLogLevel.html)\n\nWhy the other options are not the best choice\n\nOption A\n\n```\nALL, DEBUG, FAIL, INFO\n```\n\n`FAIL` is not a valid Spark log level. The correct level is FATAL, not FAIL.\n\nOption C\n\n```\nWARN, NONE, ERROR, FATAL\n```\n\n`NONE` is not a valid log level in Spark. The correct option for disabling logs is OFF.\n\nOption D\n\n```\nFATAL, NONE, INFO, DEBUG\n```\n\nAgain, `NONE` is not valid. Spark uses OFF instead.\n\nNeed-to-know foundational concept\n\nSpark logging is controlled through Log4j, which defines hierarchical logging levels.\n\nCommon production practice:\n\n```\nspark.sparkContext.setLogLevel(\"WARN\")\n```\n\nThis reduces noisy logs from INFO and DEBUG messages while still showing warnings and errors.\n\nProper log level configuration is important for:\n\n- \nDebugging Spark jobs\n\n- \nReducing excessive log output\n\n- \nImproving observability in production pipelines.",
+ "source_option_explanations": [
+  "Option A\n\n```\nALL, DEBUG, FAIL, INFO\n```\n\n`FAIL` is not a valid Spark log level. The correct level is FATAL, not FAIL.",
+  "Correct answer: B\n\nWhy this option is correct\n\nThe method:\n\n```\nspark.sparkContext.setLogLevel(\"<log_level>\")\n```\n\ncontrols the logging level for the Spark driver and executors. Spark uses log4j logging levels, and the valid levels supported by this API are:\n\n```\nALL\nTRACE\nDEBUG\nINFO\nWARN\nERROR\nFATAL\nOFF\n```\n\nOption B contains only valid Spark logging levels:\n\n```\nERROR\nWARN\nTRACE\nOFF\n```\n\nEach level controls how verbose the logs are:\n\n- \nTRACE – most detailed logging\n\n- \nDEBUG – debugging information\n\n- \nINFO – general runtime information\n\n- \nWARN – potential issues\n\n- \nERROR – serious failures\n\n- \nFATAL – critical failures\n\n- \nOFF – disables logging\n\nExample usage:\n\n```\nspark.sparkContext.setLogLevel(\"ERROR\")\n```\n\nThis suppresses most informational logs and shows only errors.",
+  "Option C\n\n```\nWARN, NONE, ERROR, FATAL\n```\n\n`NONE` is not a valid log level in Spark. The correct option for disabling logs is OFF.",
+  "Option D\n\n```\nFATAL, NONE, INFO, DEBUG\n```\n\nAgain, `NONE` is not valid. Spark uses OFF instead."
+ ],
+ "references": [
+  "https://spark.apache.org/docs/latest/api/python/reference/api/pyspark.SparkContext.setLogLevel.html"
+ ],
+ "images": [],
+ "revision": null,
+ "validation": "設問・全選択肢を静的確認。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "次のSparkコードを考えます。\n\n`spark.sparkContext.setLogLevel(\"<log_level>\")`\n\nSpark Driverのログレベルに指定できる有効な値の組み合わせはどれですか？",
+  "options": [
+   "ALL, DEBUG, FAIL, INFO",
+   "ERROR, WARN, TRACE, OFF",
+   "WARN, NONE, ERROR, FATAL",
+   "FATAL, NONE, INFO, DEBUG"
+  ],
+  "explanation": "ERROR・WARN・TRACE・OFFはすべて有効です。似ている英単語でも、FAILやNONEはsetLogLevelで使うレベル名ではありません。",
+  "reasons": [
+   "FAILが有効なレベル名ではありません。",
+   "すべて有効な設定値です。",
+   "NONEが有効なレベル名ではありません。",
+   "NONEが含まれるため、この組み合わせは不正です。"
+  ]
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nsemantic",
+ "stem_ja": "「semantic」の意味として最も適切なものを選んでください。",
+ "options": [
+  "機密性の高い・影響を受けやすい",
+  "資料・重要な・実質的な",
+  "意味・意味に基づく・意味的に",
+  "自動の・自動的に・自動化された"
+ ],
+ "options_ja": [
+  "機密性の高い・影響を受けやすい",
+  "資料・重要な・実質的な",
+  "意味・意味に基づく・意味的に",
+  "自動の・自動的に・自動化された"
+ ],
+ "explanation_ja": "semantic ＝ 意味・意味に基づく・意味的に。\nsemantic/vector検索、keyword/full-text検索、hybrid検索の役割を区別する。",
+ "distractors_ja": [
+  "これは sensitive の意味です。semantic は「意味・意味に基づく・意味的に」です。",
+  "これは material の意味です。semantic は「意味・意味に基づく・意味的に」です。",
+  "正解。semantic は「意味・意味に基づく・意味的に」です。",
+  "これは automatic の意味です。semantic は「意味・意味に基づく・意味的に」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

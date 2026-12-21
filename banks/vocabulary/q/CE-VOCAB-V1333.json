@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nnormalize",
+ "stem_ja": "「normalize」の意味として最も適切なものを選んでください。",
+ "options": [
+  "正規化する・尺度をそろえる",
+  "数値の・数に関する",
+  "質問に回答する処理",
+  "比較する・比較・比較可能な"
+ ],
+ "options_ja": [
+  "正規化する・尺度をそろえる",
+  "数値の・数に関する",
+  "質問に回答する処理",
+  "比較する・比較・比較可能な"
+ ],
+ "explanation_ja": "normalize ＝ 正規化する・尺度をそろえる。",
+ "distractors_ja": [
+  "正解。normalize は「正規化する・尺度をそろえる」です。",
+  "これは numerical の意味です。normalize は「正規化する・尺度をそろえる」です。",
+  "これは question-answering の意味です。normalize は「正規化する・尺度をそろえる」です。",
+  "これは compare の意味です。normalize は「正規化する・尺度をそろえる」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

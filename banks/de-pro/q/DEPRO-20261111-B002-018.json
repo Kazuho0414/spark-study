@@ -1,0 +1,35 @@
+{
+ "stem": "An incremental `updates` view contains new customer records and changes to existing customer attributes. The following Delta Lake `MERGE` statement applies those changes to the `customers` table:\n\n```\nMERGE INTO customers\nUSING (\n    SELECT updates.customer_id AS merge_key, updates.*\n    FROM updates\n \n    UNION ALL\n \n    SELECT NULL AS merge_key, updates.*\n    FROM updates\n    JOIN customers\n      ON updates.customer_id = customers.customer_id\n    WHERE customers.current = true\n      AND updates.address <> customers.address\n) staged_updates\nON customers.customer_id = staged_updates.merge_key\n \nWHEN MATCHED\n  AND customers.current = true\n  AND customers.address <> staged_updates.address\nTHEN UPDATE SET\n  current = false,\n  end_date = staged_updates.effective_date\n \nWHEN NOT MATCHED THEN\n  INSERT (\n    customer_id,\n    address,\n    current,\n    effective_date,\n    end_date\n  )\n  VALUES (\n    staged_updates.customer_id,\n    staged_updates.address,\n    true,\n    staged_updates.effective_date,\n    NULL\n  );\n```\n\nWhich data-modeling pattern does this logic implement?",
+ "options": [
+  "A. A Type 3 slowly changing dimension that stores previous attribute values in additional columns within the current record.",
+  "B. A Type 2 slowly changing dimension that retains previous versions by expiring the current record and inserting a new current version.",
+  "C. A Type 0 slowly changing dimension that appends records without modifying any existing versions.",
+  "D. A Type 1 slowly changing dimension that overwrites existing attribute values without retaining history.",
+  "E. A Type 2 slowly changing dimension that overwrites historical versions and appends records only for new customers."
+ ],
+ "stem_ja": "増分のupdatesビューには、新しい顧客レコードと既存顧客の属性変更が含まれます。次のDelta Lake MERGE文が、その変更をcustomersテーブルへ適用します。\n\n```\nMERGE INTO customers\nUSING (\n    SELECT updates.customer_id AS merge_key, updates.*\n    FROM updates\n \n    UNION ALL\n \n    SELECT NULL AS merge_key, updates.*\n    FROM updates\n    JOIN customers\n      ON updates.customer_id = customers.customer_id\n    WHERE customers.current = true\n      AND updates.address <> customers.address\n) staged_updates\nON customers.customer_id = staged_updates.merge_key\n \nWHEN MATCHED\n  AND customers.current = true\n  AND customers.address <> staged_updates.address\nTHEN UPDATE SET\n  current = false,\n  end_date = staged_updates.effective_date\n \nWHEN NOT MATCHED THEN\n  INSERT (\n    customer_id,\n    address,\n    current,\n    effective_date,\n    end_date\n  )\n  VALUES (\n    staged_updates.customer_id,\n    staged_updates.address,\n    true,\n    staged_updates.effective_date,\n    NULL\n  );\n```\n\nこのロジックが実装するデータモデリングのパターンはどれですか。",
+ "options_ja": [
+  "現在のレコードに追加の列を設け、以前の属性値を保存するSCDタイプ3。",
+  "現在のレコードを失効させ、新しい現在バージョンを挿入して、過去バージョンを保持するSCDタイプ2。",
+  "既存のバージョンを一切変更せず、レコードを追加するSCDタイプ0。",
+  "履歴を残さず、既存の属性値を上書きするSCDタイプ1。",
+  "履歴バージョンを上書きし、新規顧客についてだけレコードを追加するSCDタイプ2。"
+ ],
+ "explanation_ja": "変更した顧客について、キーが一致する行で旧版をcurrent=falseにし、merge_keyがNULLの行で新しいcurrent=trueの版を挿入します。1つの変更を「旧版終了」と「新版追加」に分けるSCDタイプ2です。住所をその場で上書きするタイプ1とは違います。",
+ "distractors_ja": [
+  "過去の値を別列へ保存せず、別の履歴行として保持しています。",
+  "旧版を失効させ、新版を追加する処理に対応します。",
+  "旧版のcurrentとend_dateを変更するため、無変更のタイプ0ではありません。",
+  "既存の住所を単純上書きせず、以前の行を履歴として残します。",
+  "既存顧客の変更でも新版を追加しており、履歴を上書きする説明は逆です。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/data-engineering/what-is-cdc",
+ "references": [
+  "https://docs.databricks.com/aws/en/data-engineering/what-is-cdc",
+  "https://docs.databricks.com/aws/en/sql/language-manual/delta-merge-into",
+  "https://docs.databricks.com/aws/en/delta/merge",
+  "https://www.databricks.com/sites/default/files/2026-07/databricks-certified-data-engineer-professional-"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

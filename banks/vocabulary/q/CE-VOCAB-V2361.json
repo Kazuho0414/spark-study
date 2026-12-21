@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nrow filter",
+ "stem_ja": "「row filter」の意味として最も適切なものを選んでください。",
+ "options": [
+  "顧客単位の・顧客ごとの",
+  "応答までの遅延・レイテンシー",
+  "行単位で見せるデータを絞る規則",
+  "文脈を短くして容量を減らすこと"
+ ],
+ "options_ja": [
+  "顧客単位の・顧客ごとの",
+  "応答までの遅延・レイテンシー",
+  "行単位で見せるデータを絞る規則",
+  "文脈を短くして容量を減らすこと"
+ ],
+ "explanation_ja": "row filter ＝ 行単位で見せるデータを絞る規則。\nfilterは候補の除外、rankは順序、rerankは取得候補の再順位付け。",
+ "distractors_ja": [
+  "これは client-level の意味です。row filter は「行単位で見せるデータを絞る規則」です。",
+  "これは latency の意味です。row filter は「行単位で見せるデータを絞る規則」です。",
+  "正解。row filter は「行単位で見せるデータを絞る規則」です。",
+  "これは context compression の意味です。row filter は「行単位で見せるデータを絞る規則」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

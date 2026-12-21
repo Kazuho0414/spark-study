@@ -1,0 +1,31 @@
+{
+ "stem": "A hospital network's analytics agent builds a readmission report over many steps, querying tables across several Unity Catalog catalogs. Before compaction it has worked with exact objects such as clinical_prod.inpatient.discharges_v2 and a saved cohort ID.\n\nAfter compaction, MLflow traces show the agent calling tools with names like inpatient.discharges and \"the high-risk cohort\", which fail or resolve to the wrong, older table. The compacted summary itself reads well and describes each object correctly in plain words.\n\nThe compaction prompt asks the model to \"write a concise narrative of progress for a colleague\". The team wants a fix that does not noticeably grow the summary.\n\nWhich diagnosis and revision should the team apply?",
+ "options": [
+  "The model ran short of window space, so raise the compaction trigger point so that it runs later and more of the original turns are kept unsummarized in context.",
+  "The summary lost the original user request, so add an instruction to repeat the user's first message in full at the top of every compacted summary.",
+  "The summary lost the tool definitions, so add an instruction to restate the full schema of every tool the agent has called before the progress narrative.",
+  "The summary paraphrased exact identifiers, so add an instruction to list every table name, path and ID in use verbatim in a short reference block."
+ ],
+ "source_explanation": "A summary written as a narrative for a person tends to describe objects in plain words, which is fine for a reader but useless for a tool call that needs the exact three-level Unity Catalog name or ID.\n\nThe category lost here is exact identifiers, an implementation detail later steps depend on. Asking the compaction prompt to copy them verbatim into a short reference list adds only a few lines.\n\nIn practice: tell the compaction prompt which strings must survive unchanged, such as table names, file paths and IDs, rather than trusting it to keep them.\n\nResources:\n• [Anthropic Engineering — Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)\n• [Databricks Docs — Tracing overview](https://docs.databricks.com/aws/en/mlflow3/genai/tracing/)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+  "https://docs.databricks.com/aws/en/mlflow3/genai/tracing/"
+ ],
+ "stem_ja": "病院ネットワークの分析エージェントは、複数のUnity Catalogカタログにあるテーブルを照会しながら、多数の手順で再入院レポートを作成しています。コンテキストの圧縮前には、clinical_prod.inpatient.discharges_v2のような正確なオブジェクト名や、保存済みのコホートIDを使用していました。\n\n圧縮後のMLflowトレースでは、inpatient.dischargesや「高リスクのコホート」のような名前でツールを呼び出し、失敗したり、別の古いテーブルに解決されたりしています。圧縮後の要約自体は読みやすく、各オブジェクトを平易な言葉で正しく説明しています。\n\n圧縮プロンプトは「同僚に向け、進捗を簡潔な文章にまとめる」よう求めています。チームは、要約を目立って長くしない修正を望んでいます。\n\nどのように原因を診断し、指示を修正すべきですか？",
+ "options_ja": [
+  "モデルのウィンドウ容量が不足したため、圧縮の実行基準を遅らせ、元のターンをより多く要約せずに残す。",
+  "要約から最初の依頼が失われたため、圧縮後の要約の冒頭に、ユーザーの最初のメッセージを毎回全文繰り返すよう指示する。",
+  "要約からツール定義が失われたため、進捗の説明の前に、使用した全ツールの完全なスキーマを再掲するよう指示する。",
+  "要約が正確な識別子を言い換えたため、使用中のすべてのテーブル名・パス・IDを、短い参照ブロックに一字一句変えず列挙するよう指示する。"
+ ],
+ "explanation_ja": "意味の説明が正しくても、ツール呼び出しに使う名前やIDが変われば別の対象になります。進捗は要約し、機械が参照する識別子は原文のまま短い一覧に分けて残します。「意味は圧縮、識別子は保持」と覚えましょう。全文の再掲や全ツールのスキーマ追加をせずに、失敗の直接原因を取り除けます。",
+ "distractors_ja": [
+  "実行を遅らせても、圧縮時に識別子を言い換える原因は残ります。",
+  "最初の依頼の欠落を示す証拠はなく、全文の再掲は余計な容量を使います。",
+  "問題はツールの定義ではなく、呼び出し引数に使う具体的な識別子です。",
+  "正解です。短い参照一覧で、完全修飾名やIDの正確さを保てます。"
+ ],
+ "validation": "提供されたMock Exam 2 問1。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

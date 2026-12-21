@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nsimilarity search",
+ "stem_ja": "「similarity search」の意味として最も適切なものを選んでください。",
+ "options": [
+  "全文を対象とした語句の検索",
+  "ベクトルなどの類似度を使う検索",
+  "単語や識別子への一致を使う検索",
+  "類似した・類似度"
+ ],
+ "options_ja": [
+  "全文を対象とした語句の検索",
+  "ベクトルなどの類似度を使う検索",
+  "単語や識別子への一致を使う検索",
+  "類似した・類似度"
+ ],
+ "explanation_ja": "similarity search ＝ ベクトルなどの類似度を使う検索。\nIDによる厳密な照会と、意味による類似検索を区別する。",
+ "distractors_ja": [
+  "これは full text search の意味です。similarity search は「ベクトルなどの類似度を使う検索」です。",
+  "正解。similarity search は「ベクトルなどの類似度を使う検索」です。",
+  "これは keyword search の意味です。similarity search は「ベクトルなどの類似度を使う検索」です。",
+  "これは similar の意味です。similarity search は「ベクトルなどの類似度を使う検索」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

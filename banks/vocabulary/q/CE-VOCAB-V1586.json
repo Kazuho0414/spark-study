@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\ninsurance-claims",
+ "stem_ja": "「insurance-claims」の意味として最も適切なものを選んでください。",
+ "options": [
+  "保険金請求・主張",
+  "保険金の請求",
+  "事例・案件・調査対象",
+  "不完全な・一部が欠けた"
+ ],
+ "options_ja": [
+  "保険金請求・主張",
+  "保険金の請求",
+  "事例・案件・調査対象",
+  "不完全な・一部が欠けた"
+ ],
+ "explanation_ja": "insurance-claims ＝ 保険金の請求。\ncase＝場合／調査案件、claim＝主張／保険金請求。業務の文脈で読む。",
+ "distractors_ja": [
+  "これは claim の意味です。insurance-claims は「保険金の請求」です。",
+  "正解。insurance-claims は「保険金の請求」です。",
+  "これは case の意味です。insurance-claims は「保険金の請求」です。",
+  "これは incomplete の意味です。insurance-claims は「保険金の請求」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

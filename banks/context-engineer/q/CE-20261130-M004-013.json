@@ -1,0 +1,31 @@
+{
+ "stem": "An energy utility's outage-analysis agent reads alarm logs, crew reports and weather feeds to explain each grid outage and recommend restoration steps.\n\nEarly in each task, the control-room operator states constraints, such as feeders that must not be switched.\n\nThe agent was evaluated on 200 recorded traces with two compaction prompts. MLflow traces record token usage per step, so the team compared both runs:\n\n```\nprompt A (aggressive, ~800-token summary):   tokens -55%\n  tasks under 40 steps: success 92% -> 92%\n  tasks over 40 steps:  success 91% -> 74%  (failures: early constraints lost)\nprompt B (conservative, ~4,000-token summary): tokens -12%\n  all tasks: success 91%\n```\n\nTasks over 40 steps make up most of the token spend. The budget requires a cut of at least 40% in tokens, and success on long tasks must stay at 88% or more.\n\nWhich approach best meets both requirements?",
+ "options": [
+  "Ship prompt A for every task, because it meets the token target and the drop on long tasks is offset by the unchanged short-task results.",
+  "Ship prompt B for every task, because it keeps success at 91% everywhere and the token target can be met later with a smaller model.",
+  "Use prompt A for tasks under 40 steps and prompt B for longer ones, so each task gets the compaction level its length calls for.",
+  "Revise prompt A to keep constraints and decisions word for word while still cutting raw tool output hard, then re-run the same 200 traces to confirm both targets."
+ ],
+ "source_explanation": "Aggressive and conservative do not have to be one global setting. A compaction prompt can be strict about the categories that later steps depend on, such as constraints and decisions, and aggressive with the bulky parts, such as raw tool output.\n\nHere the trace evidence shows the aggressive prompt failed for one reason, so fixing that category keeps most of its token saving. Re-running the same evaluation set shows whether both targets now hold.\n\nIn practice, use evaluation results to decide aggressiveness per content type instead of picking one level for everything.\n\nResources:\n• [Anthropic Engineering — Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)\n• [Databricks Docs — Tracing overview](https://docs.databricks.com/aws/en/mlflow3/genai/tracing/)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+  "https://docs.databricks.com/aws/en/mlflow3/genai/tracing/"
+ ],
+ "stem_ja": "ある電力会社の停電分析エージェントは、アラームログ、作業員の報告、気象フィードを読み、各停電の説明と復旧手順の提案を行う。\n\nタスクの初期に、制御室の担当者が「切り替えてはいけないフィーダー」などの制約を伝える。\n\n記録済みの200トレースを使い、二つのコンパクションプロンプトを評価した。MLflowはステップごとのトークン使用量を記録するため、チームは両実行を比較した。\n\n```\nプロンプトA（積極的、約800トークンの要約）：トークン -55%\n  40ステップ未満のタスク：成功率 92% -> 92%\n  40ステップ超のタスク：成功率 91% -> 74%（初期の制約を失って失敗）\nプロンプトB（保守的、約4,000トークンの要約）：トークン -12%\n  すべてのタスク：成功率91%\n```\n\nトークン費用の大部分は40ステップ超のタスクによる。予算上はトークンを少なくとも40%削減する必要があり、長いタスクの成功率を88%以上に保たなければならない。\n\n両要件に最もよく対応する方法はどれか？",
+ "options_ja": [
+  "すべてのタスクにプロンプトAを本番投入する。トークン削減目標を達成しており、長いタスクの悪化は短いタスクの成績が変わらないことで相殺されるためである。",
+  "すべてのタスクにプロンプトBを本番投入する。全体の成功率を91%に保ち、トークン削減目標は後で小さいモデルを使って達成できるためである。",
+  "40ステップ未満にはA、長いタスクにはBを使い、長さに応じた圧縮レベルを適用する。",
+  "制約と決定事項は逐語的に保持しながらツールの生出力は強く削るようAを改訂し、同じ200トレースで再評価して両目標を確認する。"
+ ],
+ "explanation_ja": "守るべきなのは要約の短さだけでなく、後続の判断に必要な制約である。Aは削減率を満たすが長期成功率が不足し、Bは品質を守るが削減不足。主な費用を占める長い仕事にBを使うだけでも不足し得る。Aの保持方針を直し、同じ200件で削減率と成功率の両方を再確認する。",
+ "distractors_ja": [
+  "長いタスクに独立した88%以上の条件があるため、短いタスクで相殺できない。",
+  "Bの12%削減は40%の要件を満たさず、小さいモデルに替えてもトークン数が減るとは限らない。",
+  "費用の大部分を占める長いタスクが12%削減のままなので、全体目標を満たす根拠がない。",
+  "正解。失われた制約を明示的に保持し、両条件を実測で検証する。"
+ ],
+ "validation": "提供されたMock Exam 4 問13。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

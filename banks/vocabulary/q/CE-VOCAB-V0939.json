@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\npredetermined",
+ "stem_ja": "「predetermined」の意味として最も適切なものを選んでください。",
+ "options": [
+  "事前に決めた",
+  "最近の・直近の",
+  "パターン・繰り返し現れる傾向",
+  "前の・以前に"
+ ],
+ "options_ja": [
+  "事前に決めた",
+  "最近の・直近の",
+  "パターン・繰り返し現れる傾向",
+  "前の・以前に"
+ ],
+ "explanation_ja": "predetermined ＝ 事前に決めた。",
+ "distractors_ja": [
+  "正解。predetermined は「事前に決めた」です。",
+  "これは recent の意味です。predetermined は「事前に決めた」です。",
+  "これは pattern の意味です。predetermined は「事前に決めた」です。",
+  "これは previous の意味です。predetermined は「事前に決めた」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

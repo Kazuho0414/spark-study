@@ -1,0 +1,26 @@
+{
+ "stem": "この語彙は何か？\ngenie-based",
+ "stem_ja": "「genie-based」の意味として最も適切なものを選んでください。",
+ "options": [
+  "Genieを基盤・手段として使う",
+  "影響・効果が最も大きい",
+  "利用者の意図に基づく",
+  "役割・ロールに基づく"
+ ],
+ "options_ja": [
+  "Genieを基盤・手段として使う",
+  "影響・効果が最も大きい",
+  "利用者の意図に基づく",
+  "役割・ロールに基づく"
+ ],
+ "explanation_ja": "genie-based ＝ Genieを基盤・手段として使う。",
+ "distractors_ja": [
+  "正解。genie-based は「Genieを基盤・手段として使う」です。",
+  "これは highest-impact の意味です。genie-based は「Genieを基盤・手段として使う」です。",
+  "これは intent-based の意味です。genie-based は「Genieを基盤・手段として使う」です。",
+  "これは role-based の意味です。genie-based は「Genieを基盤・手段として使う」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "retired": true
+}

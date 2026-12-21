@@ -1,0 +1,46 @@
+{
+ "stem": "A data scientist is working with a large dataset and has written a PySpark script that performs several transformations and actions on a DataFrame. The script ends with a collect() action to retrieve the results to the driver.\n\nHow does Apache Spark’s execution hierarchy process these operations when the script is executed?",
+ "options": [
+  "A.\nThe script is first divided into multiple applications, and each application is then divided into jobs, stages, and finally tasks.",
+  "B.\nThe entire script is executed as a single job, which is divided into multiple stages, and each stage is further divided into tasks according to data partitions.",
+  "C.\nThe collect() action triggers a job, which is split into stages at shuffle boundaries, and each stage is further divided into tasks that operate on individual data partitions.",
+  "D.\nSpark creates one task for every transformation and action, and these tasks are grouped into stages and jobs based on their dependencies."
+ ],
+ "explanation_ja": "collect actionが計算を要求し、shuffle境界でstage、各partitionにtaskを割り当てる。",
+ "distractors_ja": [
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/rdd-programming-guide.html#overview",
+ "source_explanation": "Correct answer: C\n\nWhy this option is correct\n\nSpark follows a well-defined execution hierarchy:\n\n```\nApplication → Job → Stage → Task\n```\n\nIn this scenario, the script ends with the action:\n\n```\ndf.collect()\n```\n\nWhen an action such as `collect()` is executed:\n\n- \nSpark triggers a job.\n\n- \nThe job is divided into stages based on shuffle boundaries (wide transformations such as `groupBy`, `join`, `reduceByKey`).\n\n- \nEach stage is further divided into tasks, where:\n\n- \nOne task processes one partition of data.\n\nExecution flow:\n\n```\ncollect() action\n      ↓\nSpark creates a Job\n      ↓\nJob is divided into Stages (based on shuffle boundaries)\n      ↓\nEach Stage contains multiple Tasks\n      ↓\nEach Task processes one partition\n```\n\nExample:\n\nIf a DataFrame has 200 partitions, then a stage may contain 200 tasks, allowing parallel execution across the cluster.\n\nOfficial documentation:\n[https://spark.apache.org/docs/latest/rdd-programming-guide.html#overview](https://spark.apache.org/docs/latest/rdd-programming-guide.html#overview)\n\nSpark documentation explains that actions trigger jobs, which are broken into stages and tasks for distributed execution.\n\nWhy the other options are not the best choice\n\nOption A\n\nSpark does not divide a script into multiple applications. An application corresponds to a single Spark driver program. The script itself represents one application.\n\nOption B\n\nA Spark script is not always executed as a single job. Each action triggers a separate job, so if the script contains multiple actions, multiple jobs will be created.\n\nOption D\n\nSpark does not create one task per transformation. Tasks correspond to data partitions, not transformations or actions.\n\nNeed-to-know foundational concept\n\nSpark's execution model is hierarchical:\n\n```\nApplication\n   ↓\nJob (triggered by actions)\n   ↓\nStage (split at shuffle boundaries)\n   ↓\nTask (one per partition)\n```\n\nKey rules:\n\n- \nActions trigger jobs\n\n- \nShuffle operations create stage boundaries\n\n- \nTasks process partitions\n\nExample parallelism:\n\n```\n200 partitions → 200 tasks per stage\n```\n\nUnderstanding this hierarchy is essential for:\n\n- \nDebugging Spark jobs\n\n- \nOptimizing performance\n\n- \nInterpreting Spark UI metrics",
+ "source_option_explanations": [
+  "Option A\n\nSpark does not divide a script into multiple applications. An application corresponds to a single Spark driver program. The script itself represents one application.",
+  "Option B\n\nA Spark script is not always executed as a single job. Each action triggers a separate job, so if the script contains multiple actions, multiple jobs will be created.",
+  "Correct answer: C\n\nWhy this option is correct\n\nSpark follows a well-defined execution hierarchy:\n\n```\nApplication → Job → Stage → Task\n```\n\nIn this scenario, the script ends with the action:\n\n```\ndf.collect()\n```\n\nWhen an action such as `collect()` is executed:\n\n- \nSpark triggers a job.\n\n- \nThe job is divided into stages based on shuffle boundaries (wide transformations such as `groupBy`, `join`, `reduceByKey`).\n\n- \nEach stage is further divided into tasks, where:\n\n- \nOne task processes one partition of data.\n\nExecution flow:\n\n```\ncollect() action\n      ↓\nSpark creates a Job\n      ↓\nJob is divided into Stages (based on shuffle boundaries)\n      ↓\nEach Stage contains multiple Tasks\n      ↓\nEach Task processes one partition\n```",
+  "Option D\n\nSpark does not create one task per transformation. Tasks correspond to data partitions, not transformations or actions."
+ ],
+ "references": [
+  "https://spark.apache.org/docs/latest/rdd-programming-guide.html#overview"
+ ],
+ "images": [],
+ "revision": null,
+ "validation": "設問・全選択肢を静的確認。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "データサイエンティストは大規模なデータセットを扱っており、DataFrameに複数の変換とアクションを行うPySparkスクリプトを書きました。スクリプトの最後ではcollect()アクションを実行して結果をDriverに取得します。\n\nスクリプトの実行時、Apache Sparkはこれらの操作をどのような実行階層で処理しますか？",
+  "options": [
+   "スクリプトは最初に複数のアプリケーションに分割され、各アプリケーションがジョブ、ステージ、最後にタスクへと分割される。",
+   "スクリプト全体が1つのジョブとして実行され、そのジョブは複数のステージに分割される。各ステージは、データのパーティションに応じてさらにタスクに分割される。",
+   "collect()アクションがジョブを起動し、そのジョブはシャッフル境界でステージに分割される。各ステージは、個々のデータパーティションを処理するタスクにさらに分割される。",
+   "Sparkは変換とアクションごとに1つのタスクを作成し、依存関係に基づいて、それらのタスクをステージとジョブにまとめる。"
+  ],
+  "explanation": "覚える順番はアプリケーション→ジョブ→ステージ→タスクです。アクションが計算を要求し、ステージ内では複数パーティションをタスクで並列処理します。",
+  "reasons": [
+   "1つのスクリプトが自動で複数アプリケーションになるわけではありません。",
+   "スクリプトには複数のアクションがあり得るため、全体が必ず1ジョブとは限りません。",
+   "ジョブ・ステージ・タスクの関係を正しく表しています。",
+   "タスク数は変換の数ではなく、主にステージで処理するパーティション数に対応します。"
+  ]
+ }
+}

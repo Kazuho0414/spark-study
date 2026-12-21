@@ -1,0 +1,32 @@
+{
+ "stem": "A data engineer examines a slow query using Databricks Query Profile. The Top operators panel identifies a sort operation with high execution time and peak memory consumption. The Spark UI also shows that tasks frequently spill intermediate data from memory to disk.\n\nWhich action is the most appropriate way to reduce this bottleneck?",
+ "options": [
+  "A. Reduce the DataFrame to one partition before performing the sort.",
+  "B. Replace the sort operation with a filtering transformation.",
+  "C. Implement a broadcast join so that the sort consumes less memory.",
+  "D. Increase the number of shuffle partitions so that the data is distributed across smaller partitions."
+ ],
+ "stem_ja": "データエンジニアは、Databricks Query Profileで遅いクエリを調べています。Top operatorsパネルではソートの実行時間とピークメモリ使用量が大きく、Spark UIでもタスクが中間データを頻繁にメモリからディスクへスピルしています。\n\nこのボトルネックを減らすため、最も適切な対応はどれですか。",
+ "options_ja": [
+  "ソート前にDataFrameを1パーティションへ減らす。",
+  "ソートをフィルター変換に置き換える。",
+  "ブロードキャスト結合を実装し、ソートのメモリ消費を減らす。",
+  "シャッフルパーティション数を増やし、より小さなパーティションへデータを分散する。"
+ ],
+ "explanation_ja": "スピルは、タスクが扱うデータがメモリに収まりきらない手掛かりです。シャッフルパーティションを増やすと、ソートするデータを細かく分け、タスクあたりのメモリ要求を下げられます。「スピルが多い→1タスクを小さく」が基本です。1パーティションへまとめると逆に負担が集中します。",
+ "distractors_ja": [
+  "すべてを1タスクへ集めるため、メモリ不足やディスクスピルを悪化させる可能性があります。",
+  "フィルターは並べ替えと意味が異なり、求めるクエリ結果を維持できません。",
+  "結合が原因という情報はなく、ソート自体のパーティション負荷を直接解消しません。",
+  "タスクが扱うデータ量を小さくし、ソートのメモリ不足とスピルを軽減する方向です。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/sql/user/queries/query-profile",
+ "references": [
+  "https://docs.databricks.com/aws/en/sql/user/queries/query-profile",
+  "https://docs.databricks.com/aws/en/optimizations/spark-ui-guide/spark-memory-issues",
+  "https://docs.databricks.com/aws/en/optimizations/spark-ui-guide/long-spark-stage-page",
+  "https://docs.databricks.com/aws/en/optimizations/spark-ui-guide/long-spark-stage-io"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

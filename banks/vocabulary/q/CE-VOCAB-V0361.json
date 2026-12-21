@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nreliable",
+ "stem_ja": "「reliable」の意味として最も適切なものを選んでください。",
+ "options": [
+  "リアルタイムの・稼働中の",
+  "利用できない・使用不可の",
+  "信頼できる・信頼性・確実に",
+  "部分的な・一部だけの"
+ ],
+ "options_ja": [
+  "リアルタイムの・稼働中の",
+  "利用できない・使用不可の",
+  "信頼できる・信頼性・確実に",
+  "部分的な・一部だけの"
+ ],
+ "explanation_ja": "reliable ＝ 信頼できる・信頼性・確実に。",
+ "distractors_ja": [
+  "これは live の意味です。reliable は「信頼できる・信頼性・確実に」です。",
+  "これは unavailable の意味です。reliable は「信頼できる・信頼性・確実に」です。",
+  "正解。reliable は「信頼できる・信頼性・確実に」です。",
+  "これは partial の意味です。reliable は「信頼できる・信頼性・確実に」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

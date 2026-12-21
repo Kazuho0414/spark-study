@@ -1,0 +1,26 @@
+{
+ "stem": "この語彙は何か？\ngeneral-purpose",
+ "stem_ja": "「general-purpose」の意味として最も適切なものを選んでください。",
+ "options": [
+  "〜の場合だけ・〜したときに限り",
+  "汎用の・用途を限定しない",
+  "全体の・すべて・全体性",
+  "すべての・〜ごとに"
+ ],
+ "options_ja": [
+  "〜の場合だけ・〜したときに限り",
+  "汎用の・用途を限定しない",
+  "全体の・すべて・全体性",
+  "すべての・〜ごとに"
+ ],
+ "explanation_ja": "general-purpose ＝ 汎用の・用途を限定しない。",
+ "distractors_ja": [
+  "これは only when の意味です。general-purpose は「汎用の・用途を限定しない」です。",
+  "正解。general-purpose は「汎用の・用途を限定しない」です。",
+  "これは entire の意味です。general-purpose は「汎用の・用途を限定しない」です。",
+  "これは every の意味です。general-purpose は「汎用の・用途を限定しない」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "retired": true
+}

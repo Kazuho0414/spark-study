@@ -1,0 +1,30 @@
+{
+ "stem": "An energy utility's billing agent has the system prompt \"Be helpful and accurate when answering billing questions.\"\n\nAuditors find that answers never state which tariff code the figures came from, which compliance requires.\n\nWhich revision fixes this at the lowest cost?",
+ "options": [
+  "Add one concrete instruction that every answer quoting an amount must name the tariff code it was calculated from.",
+  "Rewrite the prompt as a full billing policy manual so the agent has every rule it might need in future.",
+  "Switch to a larger model with extended thinking so it can work out what the auditors expect.",
+  "Add ten few-shot examples of billing answers that each show a tariff code in a different spot."
+ ],
+ "source_explanation": "The opposite failure to a brittle prompt is a vague one: \"be helpful and accurate\" gives the model no concrete signal about a required output element.\n\nThe cheapest targeted fix is one specific instruction that states the requirement.\n\nIn practice: when a required element is missing from every answer, check whether the prompt ever asks for it.\n\nResources:\n• [Anthropic Engineering — Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
+ ],
+ "stem_ja": "電力・ガス会社の請求エージェントには、「請求に関する質問には、役に立つ正確な回答をする」というシステムプロンプトが設定されています。\n\n監査担当者は、コンプライアンス上必要であるにもかかわらず、回答に金額の根拠となった料金コードが一切記載されていないことを発見しました。\n\n最も低いコストで修正する指示はどれですか？",
+ "options_ja": [
+  "金額を示すすべての回答で、その計算に使った料金コードを明記するという、具体的な指示を1つ追加する。",
+  "将来必要になりそうなすべての規則を渡すため、プロンプトを請求方針の完全なマニュアルに書き換える。",
+  "監査担当者の期待を推論できるよう、拡張思考に対応した大型モデルへ切り替える。",
+  "料金コードを異なる位置に記載した請求回答のfew-shot例を10件追加する。"
+ ],
+ "explanation_ja": "不足しているのは推論力ではなく、必須の出力項目を明示した指示です。金額と料金コードの関係を1文で指定すれば、入力や処理費用をほぼ増やさずに直接対処できます。単純な出力要件では、まず具体的なルールを追加し、大量の例示やモデル変更は必要性がある場合に検討します。",
+ "distractors_ja": [
+  "正解です。欠けている要件を、最小限の明確な指示で補えます。",
+  "今回の不備に不要な規則まで加わり、入力コストと注意の分散が増えます。",
+  "明示されていない監査要件を大型モデルに推測させる必要はありません。",
+  "10件の例を追加するより、必須項目を直接1文で指定する方が簡潔です。"
+ ],
+ "validation": "提供されたMock Exam 2 問6。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

@@ -1,0 +1,46 @@
+{
+ "stem": "A recommendation DataFrame has two non-null array<string> columns preferred and available. Each array may contain repeated values. The result needs a new array containing only values present in both arrays, with duplicates removed. The order of the resulting array is irrelevant. Assume pyspark.sql.functions is imported as F. Which expression meets this requirement?",
+ "options": [
+  "F.array_except(\"preferred\", \"available\")",
+  "F.concat(\"preferred\", \"available\")",
+  "F.array_union(\"preferred\", \"available\")",
+  "F.array_intersect(\"preferred\", \"available\")"
+ ],
+ "stem_ja": "A recommendation DataFrame has two non-null array<string> columns preferred and available. Each array may contain repeated values. The result needs a new array containing only values present in both arrays, with duplicates removed. The order of the resulting array is irrelevant. Assume pyspark.sql.functions is imported as F. Which expression meets this requirement?",
+ "options_ja": [
+  "F.array_except(\"preferred\", \"available\")",
+  "F.concat(\"preferred\", \"available\")",
+  "F.array_union(\"preferred\", \"available\")",
+  "F.array_intersect(\"preferred\", \"available\")"
+ ],
+ "explanation_ja": "array_intersectは両方の配列に存在する要素を重複なしで返す。出力順を条件に含めず集合積として判断する。",
+ "distractors_ja": [
+  "exceptはpreferredからavailableの要素を除く差集合。",
+  "concatは配列をつなぎ重複も残す。",
+  "unionはどちらかに存在する全要素を返し共通部分に限定しない。",
+  "正答。共通部分を重複なしで返す。"
+ ],
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.functions.array_intersect.html"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.functions.array_intersect.html",
+ "validation": "公式文書と選択肢の整合性を確認。実行未検証。",
+ "revision": null,
+ "images": [],
+ "feedback_ja": {
+  "stem": "推薦データのDataFrameには、非NULLのarray<string>列preferredとavailableがあります。各配列には重複した値が含まれる場合があります。両方の配列に存在する値だけを、重複を取り除いて含む新しい配列が必要です。結果の配列の順序は問いません。pyspark.sql.functionsはFとしてインポート済みとします。この要件を満たす式はどれですか？",
+  "options": [
+   "F.array_except(\"preferred\", \"available\")",
+   "F.concat(\"preferred\", \"available\")",
+   "F.array_union(\"preferred\", \"available\")",
+   "F.array_intersect(\"preferred\", \"available\")"
+  ],
+  "explanation": "array_intersectは両配列にある要素だけを、重複なしで返します。array_unionは和集合、array_exceptは差集合なので、求める集合を読み分けます。",
+  "reasons": [
+   "exceptはpreferredからavailableの要素を除く差集合。",
+   "concatは配列をつなぎ重複も残す。",
+   "unionはどちらかに存在する全要素を返し共通部分に限定しない。",
+   "共通部分を重複なしで返す。"
+  ]
+ }
+}

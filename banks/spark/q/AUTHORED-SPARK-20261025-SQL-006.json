@@ -1,0 +1,47 @@
+{
+ "stem": "A sensor report uses LAG(reading, 1, -1) OVER (PARTITION BY sensor ORDER BY seq). For one sensor, the unique seq values are 1, 2, 3 and their readings are 8, NULL, 12. The default RESPECT NULLS behavior is used. Which values does the expression return in seq order?",
+ "options": [
+  "-1, 8, NULL",
+  "-1, 8, 8",
+  "-1, 8, -1",
+  "NULL, 8, NULL"
+ ],
+ "stem_ja": "A sensor report uses LAG(reading, 1, -1) OVER (PARTITION BY sensor ORDER BY seq). For one sensor, the unique seq values are 1, 2, 3 and their readings are 8, NULL, 12. The default RESPECT NULLS behavior is used. Which values does the expression return in seq order?",
+ "options_ja": [
+  "-1, 8, NULL",
+  "-1, 8, 8",
+  "-1, 8, -1",
+  "NULL, 8, NULL"
+ ],
+ "explanation_ja": "第3引数の-1は参照する前行が存在しないときに使う。seq=3には前行が存在し、そのreadingがNULLなのでNULLを返す。既定ではNULLを飛ばさない。",
+ "distractors_ja": [
+  "正解。前行なし、8、既存前行のNULLの順。",
+  "IGNORE NULLSを指定していないため、8まで遡らない。",
+  "既存の前行のNULLをdefaultで置き換える動作ではない。",
+  "最初の行には明示defaultの-1が使われる。"
+ ],
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/sql-ref-functions-builtin.html",
+  "https://spark.apache.org/docs/3.5.6/sql-ref-syntax-qry-select-window.html"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/sql-ref-functions-builtin.html",
+ "validation": "公式文書と選択肢の整合性を確認。実行未検証。",
+ "revision": null,
+ "images": [],
+ "feedback_ja": {
+  "stem": "センサーレポートでLAG(reading, 1, -1) OVER (PARTITION BY sensor ORDER BY seq)を使用します。あるsensorには一意なseq値1、2、3があり、readingはそれぞれ8、NULL、12です。デフォルトのRESPECT NULLSの動作を使用します。この式はseq順にどの値を返しますか？",
+  "options": [
+   "-1, 8, NULL",
+   "-1, 8, 8",
+   "-1, 8, -1",
+   "NULL, 8, NULL"
+  ],
+  "explanation": "LAGの第3引数-1は、参照先の行が存在しないときの値です。3行目には前の行があり、そのreadingがnullなので、既定ではnullを返します。",
+  "reasons": [
+   "前行なし、8、既存前行のNULLの順。",
+   "IGNORE NULLSを指定していないため、8まで遡らない。",
+   "既存の前行のNULLをdefaultで置き換える動作ではない。",
+   "最初の行には明示defaultの-1が使われる。"
+  ]
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "stem": "この語彙は何か？\nindependent-subtask",
+ "stem_ja": "「independent-subtask」の意味として最も適切なものを選んでください。",
+ "options": [
+  "分割した小さなタスク",
+  "複数週にまたがる",
+  "週をまたぐ",
+  "ほかと依存しない独立したサブタスク"
+ ],
+ "options_ja": [
+  "分割した小さなタスク",
+  "複数週にまたがる",
+  "週をまたぐ",
+  "ほかと依存しない独立したサブタスク"
+ ],
+ "explanation_ja": "independent-subtask ＝ ほかと依存しない独立したサブタスク。",
+ "distractors_ja": [
+  "これは sub-task の意味です。independent-subtask は「ほかと依存しない独立したサブタスク」です。",
+  "これは multi-week の意味です。independent-subtask は「ほかと依存しない独立したサブタスク」です。",
+  "これは cross-week の意味です。independent-subtask は「ほかと依存しない独立したサブタスク」です。",
+  "正解。independent-subtask は「ほかと依存しない独立したサブタスク」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "retired": true
+}

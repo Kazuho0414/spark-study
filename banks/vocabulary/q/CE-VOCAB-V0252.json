@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\ninitial",
+ "stem_ja": "「initial」の意味として最も適切なものを選んでください。",
+ "options": [
+  "後続の・その後の",
+  "初期の・初期化する・再初期化する",
+  "現在の・現行の",
+  "前の・以前に"
+ ],
+ "options_ja": [
+  "後続の・その後の",
+  "初期の・初期化する・再初期化する",
+  "現在の・現行の",
+  "前の・以前に"
+ ],
+ "explanation_ja": "initial ＝ 初期の・初期化する・再初期化する。\n処理順序・継続・依存する入力を取り違えない。\nruntimeは実行時、initializationは初期化、deploymentは配備。",
+ "distractors_ja": [
+  "これは subsequent の意味です。initial は「初期の・初期化する・再初期化する」です。",
+  "正解。initial は「初期の・初期化する・再初期化する」です。",
+  "これは current の意味です。initial は「初期の・初期化する・再初期化する」です。",
+  "これは previous の意味です。initial は「初期の・初期化する・再初期化する」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

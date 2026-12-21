@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nverbatim",
+ "stem_ja": "「verbatim」の意味として最も適切なものを選んでください。",
+ "options": [
+  "一字一句そのまま・逐語的に",
+  "追跡可能性・根拠へたどれること",
+  "冗長な・重複して不要な",
+  "資料・重要な・実質的な"
+ ],
+ "options_ja": [
+  "一字一句そのまま・逐語的に",
+  "追跡可能性・根拠へたどれること",
+  "冗長な・重複して不要な",
+  "資料・重要な・実質的な"
+ ],
+ "explanation_ja": "verbatim ＝ 一字一句そのまま・逐語的に。",
+ "distractors_ja": [
+  "正解。verbatim は「一字一句そのまま・逐語的に」です。",
+  "これは traceability の意味です。verbatim は「一字一句そのまま・逐語的に」です。",
+  "これは redundant の意味です。verbatim は「一字一句そのまま・逐語的に」です。",
+  "これは material の意味です。verbatim は「一字一句そのまま・逐語的に」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

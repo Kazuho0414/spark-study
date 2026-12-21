@@ -1,0 +1,31 @@
+{
+ "stem": "An IT helpdesk agent writes its own SQL through a query tool that runs with the calling identity's Unity Catalog permissions.\n\nMLflow evaluation flags retrieved rows from main.hr.salary_bands as irrelevant. The agent's service principal holds SELECT on the whole main catalog.\n\nWhich action fixes this?",
+ "options": [
+  "Add a system prompt rule telling the agent to avoid tables in the hr schema when it writes SQL.",
+  "Apply the deprecated certification tag to main.hr.salary_bands so that the agent stops using it.",
+  "Revoke the catalog-wide SELECT and grant SELECT only on the helpdesk schema the agent needs.",
+  "Add a column mask to the salary columns so the agent sees redacted values when it reads the hr tables."
+ ],
+ "source_explanation": "The evaluation shows irrelevant context, and the Unity Catalog grants show why: a catalog-wide SELECT lets the agent's SQL reach tables far outside its task.\n\nBecause the SQL tool runs with the agent identity's permissions, the grant is the boundary of what the agent can retrieve. Granting only the schema the helpdesk needs fixes both the noise and the exposure.\n\nIn practice: give each agent identity least-privilege grants that match its task, not the broadest grant that makes it work.\n\nResources:\n• [Databricks Docs — Unity Catalog privileges reference](https://docs.databricks.com/aws/en/data-governance/unity-catalog/manage-privileges/privileges)\n• [Databricks Docs — Authentication for agents](https://docs.databricks.com/aws/en/agents/custom-agents/agent-authentication)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://docs.databricks.com/aws/en/data-governance/unity-catalog/manage-privileges/privileges",
+  "https://docs.databricks.com/aws/en/agents/custom-agents/agent-authentication"
+ ],
+ "stem_ja": "ITヘルプデスクのエージェントは、呼び出し元のUnity Catalog権限で実行するクエリツールを使い、自分でSQLを作成します。\n\nMLflow評価で、main.hr.salary_bandsから取得した行が無関係と指摘されました。エージェントのサービスプリンシパルは、mainカタログ全体のSELECT権限を持っています。\n\n修正する操作はどれですか？",
+ "options_ja": [
+  "SQLを書く際にhrスキーマのテーブルを避けるよう、システムプロンプトにルールを追加する。",
+  "main.hr.salary_bandsに非推奨の認定タグを付け、エージェントが使わないようにする。",
+  "カタログ全体のSELECTを取り消し、必要なヘルプデスクのスキーマだけにSELECTを付与する。",
+  "給与列に列マスクを追加し、hrテーブルを読むと伏せられた値が見えるようにする。"
+ ],
+ "explanation_ja": "エージェントに不要なデータを読ませないには、実行主体の権限を業務に必要な範囲へ絞ります。プロンプトやタグで避けるよう頼むだけでは、照会そのものを防げません。「読む必要がないなら、読める権限を与えない」が最小権限の原則です。列のマスクでは、不要なテーブルを参照する問題が残ります。",
+ "distractors_ja": [
+  "モデルへの指示だけでは、アクセスを強制的に制限できません。",
+  "タグはアクセス権を取り消すものではありません。",
+  "正解です。ツールの実行権限で、不要なスキーマへの照会を防げます。",
+  "値の一部は伏せられても、不要なデータへのアクセス範囲が広いままです。"
+ ],
+ "validation": "提供されたMock Exam 2 問39。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

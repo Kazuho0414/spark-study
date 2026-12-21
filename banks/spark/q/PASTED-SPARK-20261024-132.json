@@ -1,0 +1,46 @@
+{
+ "stem": "The following code block should return a new DataFrame with 4 partitions from the existing 8-partition DataFrame `storesDF`, without causing a shuffle.\n\nFill in the blanks to correctly complete the code.\n\nCode block:\n\n```\n_1_._2_(_3_)\n```",
+ "options": [
+  "A.\n\n1. storesDF\n\n2. coalesce\n\n3. `Nothing",
+  "B.\n\n1. storesDF\n\n2. coalesce\n\n3. 4",
+  "C.\n\n1. storesDF\n\n2. coalesce\n\n3.  4, \"storeId\"",
+  "D.\n\n1. storesDF\n\n2. coalesce\n\n3. \"storeId\""
+ ],
+ "explanation_ja": "shuffleせず8から4へ減らすならcoalesce(4)。",
+ "distractors_ja": [
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.coalesce.html",
+ "source_explanation": "Correct Answer: B\n\n1. storesDF\n2. coalesce\n3. 4\n\nCorrect completed code:\n\n```\nstoresDF.coalesce(4)\n```\n\nWhy this option is correct\n\nThe requirement is to reduce the number of partitions from 8 to 4 without causing a shuffle. In Apache Spark, the `coalesce()` method is specifically designed for this purpose.\n\n`coalesce(n)` reduces the number of partitions without triggering a full data shuffle, making it more efficient when decreasing partitions.\n\nExample:\n\n```\nstoresDF.coalesce(4)\n```\n\nThis reduces the DataFrame to 4 partitions, while avoiding expensive data redistribution across the cluster.\n\nDocumentation:\n[https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.coalesce.html](https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.coalesce.html)\n\nNeed-to-know foundational concept\n\nSpark provides two primary methods to change the number of partitions:\n\ncoalesce()\n\n• Used mainly to reduce partitions\n• Avoids shuffle when decreasing partitions\n• More efficient for simple partition reduction\n\nrepartition()\n\n• Can increase or decrease partitions\n• Always triggers a full shuffle\n• Used when even distribution across partitions is required\n\nExample comparison:\n\n```\ndf.coalesce(4)      # reduce partitions without shuffle\ndf.repartition(4)   # reshuffle data across cluster\n```\n\nBecause the question explicitly states without causing a shuffle, `coalesce()` is the correct method.\n\nWhy the other options are not the best choice\n\nA. `storesDF.coalesce(Nothing)`\n\nInvalid syntax. The method requires an integer representing the number of partitions.\n\nC. `storesDF.coalesce(4, \"storeId\")`\n\nIncorrect because `coalesce()` accepts only one argument, which is the target number of partitions. It does not support specifying columns.\n\nD. `storesDF.coalesce(\"storeId\")`\n\nIncorrect because the argument must be an integer, not a column name.\n\nKey takeaway for the exam\n\nTo reduce partitions without shuffle, use:\n\n```\ndf.coalesce(newPartitionCount)\n```\n\nTo increase partitions or force redistribution, use:\n\n```\ndf.repartition(newPartitionCount)\n```\n\nUnderstanding the difference between coalesce (no shuffle) and repartition (shuffle) is a commonly tested concept in the Databricks Certified Associate Developer for Apache Spark exam.",
+ "source_option_explanations": [
+  "A. `storesDF.coalesce(Nothing)`\n\nInvalid syntax. The method requires an integer representing the number of partitions.",
+  "Correct Answer: B\n\n1. storesDF\n2. coalesce\n3. 4\n\nCorrect completed code:\n\n```\nstoresDF.coalesce(4)\n```\n\nWhy this option is correct\n\nThe requirement is to reduce the number of partitions from 8 to 4 without causing a shuffle. In Apache Spark, the `coalesce()` method is specifically designed for this purpose.\n\n`coalesce(n)` reduces the number of partitions without triggering a full data shuffle, making it more efficient when decreasing partitions.\n\nExample:\n\n```\nstoresDF.coalesce(4)\n```\n\nThis reduces the DataFrame to 4 partitions, while avoiding expensive data redistribution across the cluster.",
+  "C. `storesDF.coalesce(4, \"storeId\")`\n\nIncorrect because `coalesce()` accepts only one argument, which is the target number of partitions. It does not support specifying columns.",
+  "D. `storesDF.coalesce(\"storeId\")`\n\nIncorrect because the argument must be an integer, not a column name."
+ ],
+ "references": [
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.coalesce.html"
+ ],
+ "images": [],
+ "revision": null,
+ "validation": "設問・全選択肢を静的確認。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "次のコードは、現在8個のパーティションを持つDataFrame `storesDF`から、シャッフルを発生させずに4個のパーティションを持つ新しいDataFrameを返すことを目的としています。\n\n空欄を埋めてコードを正しく完成させてください。\n\nコード：\n\n```\n_1_._2_(_3_)\n```\n\n",
+  "options": [
+   "1. storesDF\n\n2. coalesce\n\n3. `Nothing",
+   "1. storesDF\n\n2. coalesce\n\n3. 4",
+   "1. storesDF\n\n2. coalesce\n\n3.  4, \"storeId\"",
+   "1. storesDF\n\n2. coalesce\n\n3. \"storeId\""
+  ],
+  "explanation": "coalesceに減らしたいパーティション数を渡します。キーを指定して再分配するrepartitionとは異なり、coalesceは数を減らすために使います。",
+  "reasons": [
+   "パーティション数の引数が必要です。",
+   "8から4へ、通常シャッフルせずにまとめます。",
+   "coalesceはこのように列名を追加指定しません。",
+   "必要なのは列名ではなく整数のパーティション数です。"
+  ]
+ }
+}

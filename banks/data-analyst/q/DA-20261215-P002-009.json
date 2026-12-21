@@ -1,0 +1,30 @@
+{
+ "stem": "A Structured Streaming pipeline writes new data to gold tables in micro-batches every 10 minutes. Stakeholders want the dashboard built on those tables to show new gold-table data within 10 minutes of its arrival. Which configuration best supports that goal?",
+ "options": [
+  "Keep the dashboard’s SQL warehouse running continuously",
+  "Schedule dashboard refreshes at intervals of 10 minutes or less",
+  "Add the stakeholders as dashboard schedule subscribers",
+  "Use the Structured Streaming cluster to refresh the dashboard"
+ ],
+ "source_explanation": "Correct Answer\n\nB. Schedule dashboard refreshes at intervals of 10 minutes or less\n\nExam Reasoning Explanation\n\nThe pipeline updates the tables, but a table update does not automatically refresh the dashboard’s cached results. A dashboard schedule reruns its datasets at the configured interval and refreshes the results available to viewers. [Databricks on AWS](https://docs.databricks.com/aws/en/dashboards/share/schedule-subscribe)\n\nKey Exam Clues\n\nThe freshness requirement begins when data reaches the gold tables. The analyst therefore needs to control the dashboard’s refresh cadence, separately from the pipeline’s micro-batch cadence.\n\nWhy This Is Correct\n\nA refresh interval of no more than 10 minutes gives the dashboard a regular opportunity to pick up newly written data. For a strict within 10 minutes service guarantee, use a shorter interval and account for query execution and any delayed or failed scheduled runs; a 10-minute schedule alone does not guarantee that every update will be visible within exactly 10 minutes. [Databricks on AWS](https://docs.databricks.com/aws/en/dashboards/share/schedule-subscribe)\n\nWhy the Other Options Are Not the Best Fit\n\nA. An always-running SQL warehouse can avoid startup delay, but it does not set the dashboard’s refresh cadence.\nC. Subscribers receive snapshots from a schedule; adding recipients does not determine how often dashboard data refreshes.\nD. The streaming cluster updates the gold tables, while scheduled dashboard queries run using a SQL warehouse. [Databricks on AWS](https://docs.databricks.com/aws/en/dashboards/share/schedule-subscribe)\n\nExam Trap\n\nA 10-minute streaming trigger and a 10-minute dashboard refresh are separate schedules. Streaming new rows into a table does not itself invalidate the dashboard cache. [Databricks on Google Cloud](https://docs.databricks.com/gcp/en/dashboards/caching)\n\nFoundation Concept\n\nDashboard data freshness depends on when its datasets are queried and their cached results are refreshed, as well as when upstream data is written.\n\nReal-World Connection\n\nIf a micro-batch writes new sales totals just after a dashboard refresh, viewers may see the earlier totals until the next scheduled dashboard run finishes.\n\nMemory Hook\n\nGold table updated → dashboard schedule picks it up.\n\n30-Second Exam Takeaway\n\nChoose B. Set a dashboard refresh interval that meets the freshness target, allowing extra time for execution if the target is a firm deadline.\n\nOfficial References\n\n[Databricks — Manage scheduled dashboard updates and subscriptions](https://docs.databricks.com/aws/en/dashboards/share/schedule-subscribe)\nSupports: Scheduled refresh behavior, cadence, SQL warehouse selection, and subscribers.\n\n[Databricks — Dataset optimization and caching](https://docs.databricks.com/aws/en/dashboards/caching)\nSupports: Why changes to underlying tables do not automatically refresh dashboard results.\n\n[Databricks — Certified Data Analyst Associate Exam Guide](https://www.databricks.com/sites/default/files/2025-10/databricks-certified-data-analyst-associate-oct-2025.pdf)\nSupports: The exam objective to schedule an automatic dashboard refresh.",
+ "source_option_explanations": [
+  "A. An always-running SQL warehouse can avoid startup delay, but it does not set the dashboard’s refresh cadence.",
+  "Correct Answer\n\nB. Schedule dashboard refreshes at intervals of 10 minutes or less\n\nExam Reasoning Explanation\n\nThe pipeline updates the tables, but a table update does not automatically refresh the dashboard’s cached results. A dashboard schedule reruns its datasets at the configured interval and refreshes the results available to viewers. [Databricks on AWS](https://docs.databricks.com/aws/en/dashboards/share/schedule-subscribe)\n\nKey Exam Clues\n\nThe freshness requirement begins when data reaches the gold tables. The analyst therefore needs to control the dashboard’s refresh cadence, separately from the pipeline’s micro-batch cadence.\n\nWhy This Is Correct\n\nA refresh interval of no more than 10 minutes gives the dashboard a regular opportunity to pick up newly written data. For a strict within 10 minutes service guarantee, use a shorter interval and account for query execution and any delayed or failed scheduled runs; a 10-minute schedule alone does not guarantee that every update will be visible within exactly 10 minutes. [Databricks on AWS](https://docs.databricks.com/aws/en/dashboards/share/schedule-subscribe)",
+  "C. Subscribers receive snapshots from a schedule; adding recipients does not determine how often dashboard data refreshes.",
+  "D. The streaming cluster updates the gold tables, while scheduled dashboard queries run using a SQL warehouse. [Databricks on AWS](https://docs.databricks.com/aws/en/dashboards/share/schedule-subscribe)"
+ ],
+ "references": [
+  "https://docs.databricks.com/aws/en/dashboards/share/schedule-subscribe",
+  "https://docs.databricks.com/gcp/en/dashboards/caching",
+  "https://docs.databricks.com/aws/en/dashboards/caching"
+ ],
+ "source_url": "https://www.udemy.com/course/databricks-certified-data-analyst-associate-practice-tests-z/",
+ "explanation_ja": "回答後の英語原文解説を参照してください。",
+ "distractors_ja": [
+  "原文解説を参照してください。",
+  "原文解説を参照してください。",
+  "原文解説を参照してください。",
+  "原文解説を参照してください。"
+ ],
+ "validation": "添付の英語原文と正答キーを保持。日本語の全文訳は未収録。原資料に由来する旧UI・用語を含みます。"
+}

@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nhighest-scoring",
+ "stem_ja": "「highest-scoring」の意味として最も適切なものを選んでください。",
+ "options": [
+  "最も評価値が高い",
+  "最も評価値が低い",
+  "最も長い実行時間を持つ",
+  "最も新しく作成された"
+ ],
+ "options_ja": [
+  "最も評価値が高い",
+  "最も評価値が低い",
+  "最も長い実行時間を持つ",
+  "最も新しく作成された"
+ ],
+ "explanation_ja": "highest-scoring ＝ 最も評価値が高い。\n対象範囲・期間・処理時機・比較の条件を取り違えない。\nscoreは計算値、metricは測る尺度、evaluationは評価全体。",
+ "distractors_ja": [
+  "正解。highest-scoring は「最も評価値が高い」です。",
+  "この説明ではありません。「最も評価値が高い」という意味を押さえます。",
+  "この説明ではありません。「最も評価値が高い」という意味を押さえます。",
+  "この説明ではありません。「最も評価値が高い」という意味を押さえます。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

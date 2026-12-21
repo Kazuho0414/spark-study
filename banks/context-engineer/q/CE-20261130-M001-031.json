@@ -1,0 +1,31 @@
+{
+ "stem": "A retail bank is writing the first compaction prompt for a Databricks agent that prepares loan-review packs over long sessions.\n\nThe team has a set of saved MLflow traces of complex sessions and wants a method for tuning the prompt that avoids losing details the later steps need while still ending with a lean summary.\n\nWhich tuning order should the team follow?",
+ "options": [
+  "Start with a strict token cap on the summary, then raise the cap a little each round until the downstream task success on the saved traces stops improving.",
+  "Start with a prompt that captures everything later steps could need, confirm on the saved traces that the tasks succeed, then remove superfluous content round by round.",
+  "Start with a prompt tuned on short, simple sessions where failures are easy to read, then apply the same wording unchanged to the longer and more complex traces.",
+  "Start with several short prompts in parallel, keep whichever one yields the smallest summaries, then add back details only when users report errors."
+ ],
+ "source_explanation": "Anthropic's advice for compaction prompts is to tune them on complex agent traces, first maximizing recall so the summary captures every relevant piece of information, then improving precision by removing what is not needed.\n\nStarting lean means each missing detail shows up only as a later failure, which is slow and risky to find. Saved MLflow traces of long sessions make a good test set for both rounds.\n\nIn practice: get the summary complete first, then make it small.\n\nResources:\n• [Anthropic Engineering — Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)\n• [Databricks Docs — Tracing overview](https://docs.databricks.com/aws/en/mlflow3/genai/tracing/)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+  "https://docs.databricks.com/aws/en/mlflow3/genai/tracing/"
+ ],
+ "stem_ja": "リテール銀行は、長時間のセッションで融資審査資料を作成するDatabricksエージェント向けに、最初のコンパクション用プロンプトを書いています。\n\nチームは複雑なセッションの保存済みMLflowトレースを持ち、後続のステップに必要な詳細を失わず、最終的には無駄のない要約へ仕上げる調整方法を求めています。\n\nどの順序で調整すべきですか。",
+ "options_ja": [
+  "要約に厳しいトークン上限を設けることから始め、保存済みトレースでの後続タスク成功率が改善しなくなるまで、各ラウンドで少しずつ上限を増やします。",
+  "後続のステップで必要になり得る情報をすべて残すプロンプトから始め、保存済みトレースでタスクの成功を確認してから、ラウンドごとに不要な内容を削ります。",
+  "失敗を理解しやすい短く単純なセッションで調整し、その文面を変更せず、長く複雑なトレースにも適用します。",
+  "短いプロンプトを複数並列で試し、最小の要約を作るものを採用して、ユーザーから誤りの報告があったときだけ詳細を戻します。"
+ ],
+ "explanation_ja": "まず必要な情報を落とさないことを優先し、複雑な実行の後続処理が成功するか確認します。その後、不要な情報を少しずつ削って要約を小さくします。最初から短さを優先すると、重要な条件の欠落が後で発覚します。「先にRecallを確保し、次にPrecisionを改善する」という順序で覚えます。",
+ "distractors_ja": [
+  "狭い上限から始めると、必要な情報を欠いた状態で試行を重ねることになります。",
+  "情報の完全性を確認してから削るため、削除による失敗を評価で検出しやすくなります。",
+  "短い単純な作業では、長い実行で必要な判断や未完了状態を十分に検証できません。",
+  "要約の最小サイズは成功の指標ではありません。利用者への影響が出る前にトレースで検証します。"
+ ],
+ "validation": "提供されたMock Exam 1 問31。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

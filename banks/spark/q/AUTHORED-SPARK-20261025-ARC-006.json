@@ -1,0 +1,46 @@
+{
+ "stem": "An engineer uses a numeric accumulator to count invalid rows during a batch action. The engineer also wants each executor task to read the accumulator current total and stop when a global threshold is reached. Which statement accurately describes the accumulator contract?",
+ "options": [
+  "Tasks can add updates, while the driver reads the accumulated value; it is not a shared readable global threshold for tasks.",
+  "Reading an accumulator in a task automatically triggers a shuffle that synchronizes every task.",
+  "Only the cluster manager can update an accumulator.",
+  "All tasks can read and write the same globally synchronized accumulator value."
+ ],
+ "stem_ja": "An engineer uses a numeric accumulator to count invalid rows during a batch action. The engineer also wants each executor task to read the accumulator current total and stop when a global threshold is reached. Which statement accurately describes the accumulator contract?",
+ "options_ja": [
+  "Tasks can add updates, while the driver reads the accumulated value; it is not a shared readable global threshold for tasks.",
+  "Reading an accumulator in a task automatically triggers a shuffle that synchronizes every task.",
+  "Only the cluster manager can update an accumulator.",
+  "All tasks can read and write the same globally synchronized accumulator value."
+ ],
+ "explanation_ja": "accumulatorはtaskから加算しdriverで値を読む契約。task全体が読み書きする共有カウンタではなく、分散taskを止める同期しきい値として使えない。",
+ "distractors_ja": [
+  "正答。加算の集約とdriver側の読取りを分ける。",
+  "task内読取りをshuffle同期へ自動変換しない。",
+  "worker taskから加算できる。",
+  "taskで共通の現在値を同期読取りする契約ではない。"
+ ],
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/api/python/reference/api/pyspark.Accumulator.html"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/api/python/reference/api/pyspark.Accumulator.html",
+ "validation": "公式文書と選択肢の整合性を確認。実行未検証。",
+ "revision": null,
+ "images": [],
+ "feedback_ja": {
+  "stem": "エンジニアは、バッチアクション中に不正な行を数えるため、数値アキュムレーターを使用しています。さらに、各Executorのタスクがアキュムレーターの現在の合計を読み、全体のしきい値に達したら停止する仕組みも作りたいと考えています。アキュムレーターの仕様を正しく説明しているのはどれですか？",
+  "options": [
+   "タスクは更新を加算でき、Driverが集計値を読む。タスクが読み取れる共有の全体しきい値としては使えない。",
+   "タスク内でアキュムレーターを読むと、すべてのタスクを同期するシャッフルが自動的に発生する。",
+   "アキュムレーターを更新できるのはクラスターマネージャーだけである。",
+   "すべてのタスクが、全体で同期された同じアキュムレーター値を読み書きできる。"
+  ],
+  "explanation": "アキュムレーターはタスクから加算し、ドライバーで結果を読む仕組みです。全タスクが同じ現在値を同期して読む共有カウンターではないため、タスク全体の停止判定には使えません。",
+  "reasons": [
+   "加算の集約とドライバー側の読取りを分ける。",
+   "タスク内読取りをshuffle同期へ自動変換しない。",
+   "ワーカー タスクから加算できる。",
+   "タスクで共通の現在値を同期読取りする契約ではない。"
+  ]
+ }
+}

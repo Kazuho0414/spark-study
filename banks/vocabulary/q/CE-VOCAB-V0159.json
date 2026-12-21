@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nreplace",
+ "stem_ja": "「replace」の意味として最も適切なものを選んでください。",
+ "options": [
+  "各〜・それぞれ",
+  "関連のない",
+  "置き換える",
+  "新しさ・直近であること"
+ ],
+ "options_ja": [
+  "各〜・それぞれ",
+  "関連のない",
+  "置き換える",
+  "新しさ・直近であること"
+ ],
+ "explanation_ja": "replace ＝ 置き換える。",
+ "distractors_ja": [
+  "これは each の意味です。replace は「置き換える」です。",
+  "これは unrelated の意味です。replace は「置き換える」です。",
+  "正解。replace は「置き換える」です。",
+  "これは recency の意味です。replace は「置き換える」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

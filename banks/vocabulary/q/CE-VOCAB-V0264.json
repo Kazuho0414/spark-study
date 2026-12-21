@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nperform",
+ "stem_ja": "「perform」の意味として最も適切なものを選んでください。",
+ "options": [
+  "記録・レコード・記録する",
+  "強制的に適用する・遵守させる",
+  "実行する・性能・実績",
+  "存在すれば更新し、なければ追加する"
+ ],
+ "options_ja": [
+  "記録・レコード・記録する",
+  "強制的に適用する・遵守させる",
+  "実行する・性能・実績",
+  "存在すれば更新し、なければ追加する"
+ ],
+ "explanation_ja": "perform ＝ 実行する・性能・実績。",
+ "distractors_ja": [
+  "これは record の意味です。perform は「実行する・性能・実績」です。",
+  "これは enforce の意味です。perform は「実行する・性能・実績」です。",
+  "正解。perform は「実行する・性能・実績」です。",
+  "これは upsert の意味です。perform は「実行する・性能・実績」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

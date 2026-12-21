@@ -1,0 +1,30 @@
+{
+ "stem": "A big-box retailer's capacity-planning agent has worked through one long session for six hours, store by store. Early on, at around 60,000 tokens, it adapted its plan after each result and moved on to new stores. The plan calls for the replenishment analysis once the warehouse load is checked. The latest MLflow trace shows:\n\n```\nContext: 182,000 tokens (window 200,000)\nStep 212 tool run_query(\"warehouse_load_q3\") -> 48 rows\nStep 213 model: \"Next, run warehouse_load_q3 to check load.\"\nStep 214 tool run_query(\"warehouse_load_q3\") -> 48 rows\nStep 215 model: \"Next, run warehouse_load_q3 to check load.\"\n```\n\nNo tool returned wrong data, the system prompt and tool set have not changed since the session started, and nothing in the history contradicts the current plan.\n\nWhich failure mode does the trace show?",
+ "options": [
+  "Context distraction, because the very long history makes the model repeat its past actions instead of forming a new plan for the next step.",
+  "Context poisoning, because the 48-row query result has entered the context and is referenced repeatedly as if it were an instruction to run the query again.",
+  "Context confusion, because superfluous content from the earlier stores is used by the model to produce a low-quality next step for the current store.",
+  "Context clash, because the earlier store plans and the current replenishment plan conflict, so the agent cannot decide which plan to follow next."
+ ],
+ "source_explanation": "Context distraction is when a context grows so long that the model over-focuses on it and repeats past actions instead of planning anew. The agent planned well at 60,000 tokens and now, near 182,000, loops on the same query with correct data and no contradicting instructions, which matches that pattern.\n\nThe fix is to shrink the context, for example by compacting the history into a summary of finished stores and the next step.\n\nIn practice: a loop of repeated actions late in a very long session points to distraction.\n\nResources:\n• [Drew Breunig — How Long Contexts Fail](https://www.dbreunig.com/2025/06/22/how-contexts-fail-and-how-to-fix-them.html)\n• [Anthropic Engineering — Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
+ ],
+ "stem_ja": "大型小売店の能力計画エージェントは、店舗ごとに処理する1つの長いセッションを6時間続けています。約60,000トークンだった序盤では、結果ごとに計画を調整し、新しい店舗へ進んでいました。計画では、倉庫負荷の確認後に補充分析を行います。最新のMLflowトレースは次のとおりです。\n\n```\nContext: 182,000 tokens (window 200,000)\nStep 212 tool run_query(\"warehouse_load_q3\") -> 48 rows\nStep 213 model: \"Next, run warehouse_load_q3 to check load.\"\nStep 214 tool run_query(\"warehouse_load_q3\") -> 48 rows\nStep 215 model: \"Next, run warehouse_load_q3 to check load.\"\n```\n\n誤ったデータを返したツールはなく、セッション開始からシステムプロンプトとツール構成は変わらず、履歴内に現在の計画と矛盾する内容もありません。\n\nこのトレースが示す失敗モードはどれですか。",
+ "options_ja": [
+  "コンテキストの注意散漫。非常に長い履歴により、次のステップの新しい計画を立てずに過去の行動を繰り返すためです。",
+  "コンテキスト汚染。48行のクエリ結果がコンテキストに入り、クエリを再実行する指示として繰り返し参照されるためです。",
+  "コンテキストの混乱。以前の店舗の余計な情報を使い、現在の店舗に対する次のステップの品質が下がるためです。",
+  "コンテキストの競合。以前の店舗の計画と現在の補充計画が矛盾し、次にどちらへ従うか判断できないためです。"
+ ],
+ "explanation_ja": "履歴が短いときは進めていたのに、長大化した後は完了済みの同じ照会を繰り返しています。誤データや相反する指示ではなく、過去の流れに引きずられて次へ進めないパターンです。完了済み店舗と現在位置・次の行動へ履歴を圧縮し、不要な反復の材料を減らす対策を考えます。",
+ "distractors_ja": [
+  "非常に長い履歴に注意を奪われ、過去の行動を反復するという設問の症状に一致します。",
+  "結果が誤った指示になった証拠はなく、正しいデータでも長い履歴の影響で反復しています。",
+  "他店舗の事実を現在の店舗へ混ぜる例ではなく、同じ実行を繰り返すことが中心の症状です。",
+  "計画の矛盾は問題文で否定されています。"
+ ],
+ "validation": "提供されたMock Exam 3 問36。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

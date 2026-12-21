@@ -1,0 +1,34 @@
+{
+ "stem": "A PySpark notebook executes the following command:\n\n```\ndisplay(df.select(3 * \"heartrate\"))\n```\n\nThe DataFrame contains these columns:\n\n```\ndevice_id, heartrate, mrn, time\n```\n\nExecution produces the following relevant error:\n\n```\nAnalysisException: cannot resolve\n`heartrateheartrateheartrate` given input columns:\n[device_id, heartrate, mrn, time]\n```\n\nWhich explanation correctly identifies the cause?",
+ "options": [
+  "A. The command uses PySpark syntax but was executed in a Scala notebook.",
+  "B. Python produces the string `heartrateheartrateheartrate`, which Spark then attempts to resolve as a nonexistent column.",
+  "C. A type error occurs because a Spark `Column` cannot be multiplied by an integer.",
+  "D. A type error occurs because a Spark DataFrame cannot be multiplied by an integer.",
+  "E. A syntax error occurs because `heartrate` is not written as a valid column expression."
+ ],
+ "stem_ja": "PySparkノートブックで次のコマンドを実行します。\n\n```\ndisplay(df.select(3 * \"heartrate\"))\n```\n\nDataFrameには次の列があります。\n\n```\ndevice_id, heartrate, mrn, time\n```\n\n実行すると、次のエラーが発生します。\n\n```\nAnalysisException: cannot resolve\n`heartrateheartrateheartrate` given input columns:\n[device_id, heartrate, mrn, time]\n```\n\n原因を正しく説明しているものはどれですか。",
+ "options_ja": [
+  "PySpark構文のコマンドを、Scalaノートブックで実行した。",
+  "Pythonがheartrateheartrateheartrateという文字列を作り、Sparkがそれを存在しない列名として解決しようとした。",
+  "SparkのColumnに整数を掛けられないため、型エラーになった。",
+  "SparkのDataFrameに整数を掛けられないため、型エラーになった。",
+  "heartrateを有効な列式として書いていないため、構文エラーになった。"
+ ],
+ "explanation_ja": "Pythonでは`3 * \"heartrate\"`は文字列を3回繰り返す式です。先にその式が評価され、selectへ長い列名の文字列が渡ります。数値の列を3倍にしたいなら、文字列ではなく`3 * col(\"heartrate\")`のようなColumn式を使います。",
+ "distractors_ja": [
+  "示されたエラーは、Scalaでの言語構文エラーではなく列の名前解決エラーです。",
+  "Pythonの文字列反復から、存在しない列の参照へつながっています。",
+  "Columnの数値演算は可能です。ここではColumnを作っていません。",
+  "DataFrame全体の乗算ではなく、文字列の乗算をselectへ渡しています。",
+  "Pythonとして構文は有効で、Sparkの列名解決の段階で失敗しています。"
+ ],
+ "source_url": "https://docs.python.org/3/reference/expressions.html",
+ "references": [
+  "https://docs.python.org/3/reference/expressions.html",
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.select.html",
+  "https://docs.databricks.com/aws/en/error-messages/unresolved-column-error-class"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

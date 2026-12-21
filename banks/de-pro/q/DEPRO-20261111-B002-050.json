@@ -1,0 +1,35 @@
+{
+ "stem": "A security team wants to use Databricks Secrets to authenticate securely to an external database. The connection parameters were previously validated as plain-text values.\n\nThe database password is moved into the `db_creds` secret scope, and the active user receives the required permission. The JDBC read is then configured as follows:\n\n```\npassword = dbutils.secrets.get(\n    scope=\"db_creds\",\n    key=\"jdbc_password\"\n)\n \nprint(password)\n \ndf = (\n    spark.read\n    .format(\"jdbc\")\n    .option(\"url\", connection)\n    .option(\"dbtable\", tablename)\n    .option(\"user\", username)\n    .option(\"password\", password)\n    .load()\n)\n```\n\nAssuming the stored password and all other connection settings are valid, what happens when this code runs?",
+ "options": [
+  "A. The JDBC operation fails, while the notebook prints `[REDACTED]`.",
+  "B. The notebook requests interactive input and, after successful authentication, writes an encoded password to DBFS.",
+  "C. The notebook requests interactive input and then displays the entered password in plain text.",
+  "D. The JDBC DataFrame is created successfully, but the actual password is displayed in the notebook output.",
+  "E. The JDBC DataFrame is created successfully using the actual password, while the notebook displays `[REDACTED]` instead of the secret value."
+ ],
+ "stem_ja": "セキュリティチームがDatabricks Secretsで外部データベースへ安全に認証しようとしています。接続パラメーターは、以前に平文の値で検証済みです。\n\nデータベースのパスワードをdb_credsシークレットスコープへ移し、現在のユーザーに必要な権限を付与しました。その後、JDBCの読み取りを次のように設定しました。\n\n```\npassword = dbutils.secrets.get(\n    scope=\"db_creds\",\n    key=\"jdbc_password\"\n)\n \nprint(password)\n \ndf = (\n    spark.read\n    .format(\"jdbc\")\n    .option(\"url\", connection)\n    .option(\"dbtable\", tablename)\n    .option(\"user\", username)\n    .option(\"password\", password)\n    .load()\n)\n```\n\n保存したパスワードと他の接続設定はすべて有効なものとします。このコードを実行すると、どうなりますか。",
+ "options_ja": [
+  "JDBC操作は失敗し、ノートブックには[REDACTED]が表示される。",
+  "ノートブックが対話入力を要求し、認証成功後、エンコードしたパスワードをDBFSへ書き込む。",
+  "ノートブックが対話入力を要求し、入力したパスワードを平文で表示する。",
+  "JDBC DataFrameは正常作成されるが、本当のパスワードがノートブック出力に表示される。",
+  "実際のパスワードを使ってJDBC DataFrameが正常作成され、ノートブックにはシークレット値の代わりに[REDACTED]が表示される。"
+ ],
+ "explanation_ja": "secrets.getは本当の値をプログラムへ返すため、JDBCはその値で認証できます。表示時だけ元のシークレット値がREDACTEDに置き換わる仕組みです。「変数の値がREDACTEDになる」のではなく、「出力で隠す」と区別します。",
+ "distractors_ja": [
+  "出力のマスクは、JDBCへ渡す本当の認証情報を無効にしません。",
+  "シークレット取得は対話入力を求めず、DBFSへの自動保存もしません。",
+  "既存のシークレットを取得するため、ユーザーへの入力要求はありません。",
+  "元のシークレット値の直接表示は、通常マスクされます。",
+  "内部利用する値と、ノートブックに表示する値を正しく区別しています。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/security/secrets/example-secret-workflow",
+ "references": [
+  "https://docs.databricks.com/aws/en/security/secrets/example-secret-workflow",
+  "https://docs.databricks.com/aws/en/security/secrets",
+  "https://docs.databricks.com/aws/en/connect/spark-data-sources",
+  "https://www.databricks.com/sites/default/files/2026-07/databricks-certified-data-engineer-professional-exam-guide-july-3-2026.pdf"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

@@ -1,0 +1,47 @@
+{
+ "stem": "A report classifies a nullable INT score with this Spark SQL expression: CASE WHEN score IS NULL THEN 'missing' WHEN score >= 80 THEN 'high' WHEN score >= 50 THEN 'pass' ELSE 'low' END. For scores NULL, 90, 60, and 40, respectively, which labels are returned?",
+ "options": [
+  "missing, pass, pass, low",
+  "low, high, pass, low",
+  "missing, high, pass, low",
+  "NULL, high, pass, low"
+ ],
+ "explanation_ja": "CASEは上から条件を評価し、最初にTRUEとなった分岐を返す。NULLはIS NULLで明示的にmissingになり、90はhigh、60はpass、40はELSEのlowになる。",
+ "distractors_ja": [
+  "90は最初の該当条件score >= 80でhighになる。後のpassで上書きされない。",
+  "NULLを検出する最初のWHENが成立するためlowにはならない。",
+  "正解。NULLの明示処理と最初に成立した分岐を反映している。",
+  "IS NULLがTRUEになるため、SQL NULLのままにはならない。"
+ ],
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/sql-ref-syntax-qry-select-case.html",
+  "https://spark.apache.org/docs/3.5.6/sql-ref-null-semantics.html"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/sql-ref-syntax-qry-select-case.html",
+ "images": [],
+ "revision": null,
+ "validation": "公式Spark 3.5.6文書・選択肢・既存問題との論点差を確認。Spark実行は未検証。",
+ "stem_ja": "A report classifies a nullable INT score with this Spark SQL expression: CASE WHEN score IS NULL THEN 'missing' WHEN score >= 80 THEN 'high' WHEN score >= 50 THEN 'pass' ELSE 'low' END. For scores NULL, 90, 60, and 40, respectively, which labels are returned?",
+ "options_ja": [
+  "missing, pass, pass, low",
+  "low, high, pass, low",
+  "missing, high, pass, low",
+  "NULL, high, pass, low"
+ ],
+ "feedback_ja": {
+  "stem": "レポートでは、NULLになり得るINT型のscoreを、次のSpark SQL式で分類します。CASE WHEN score IS NULL THEN 'missing' WHEN score >= 80 THEN 'high' WHEN score >= 50 THEN 'pass' ELSE 'low' END。scoreがそれぞれNULL、90、60、40の場合、どのラベルが返されますか？",
+  "options": [
+   "missing, pass, pass, low",
+   "low, high, pass, low",
+   "missing, high, pass, low",
+   "NULL, high, pass, low"
+  ],
+  "explanation": "CASEは上から順に判定し、最初にtrueの分岐を返します。nullはmissing、90はhigh、60はpass、40はELSEのlowになります。",
+  "reasons": [
+   "90は最初の該当条件score >= 80でhighになる。後のpassで上書きされない。",
+   "NULLを検出する最初のWHENが成立するためlowにはならない。",
+   "NULLの明示処理と最初に成立した分岐を反映している。",
+   "IS NULLがTRUEになるため、SQL NULLのままにはならない。"
+  ]
+ }
+}

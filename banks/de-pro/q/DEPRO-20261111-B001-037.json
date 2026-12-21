@@ -1,0 +1,35 @@
+{
+ "stem": "A Delta Lake table named `activity_details` has the following enforced `CHECK` constraint:\n\n```\nALTER TABLE activity_details\nADD CONSTRAINT valid_coordinates\nCHECK (\n    latitude >= -90\n    AND latitude <= 90\n    AND longitude >= -180\n    AND longitude <= 180\n);\n```\n\nA batch write contains multiple records. One record has these coordinates:\n\n```\nlatitude  = 45.50\nlongitude = 212.67\n```\n\nWhat happens when the batch is written to `activity_details`?",
+ "options": [
+  "A. The write fails on the invalid record, but records processed before it remain committed.",
+  "B. The complete write transaction fails, and none of the batch’s records are committed.",
+  "C. Valid records are inserted, while invalid records are automatically redirected to a quarantine table.",
+  "D. All records are inserted, with failures recorded in a Boolean column named `valid_coordinates`.",
+  "E. Valid records are inserted, while invalid records are skipped and reported through a warning."
+ ],
+ "stem_ja": "`activity_details`というDelta Lakeテーブルに、強制される次の`CHECK`制約があります。\n\n```\nALTER TABLE activity_details\nADD CONSTRAINT valid_coordinates\nCHECK (\n    latitude >= -90\n    AND latitude <= 90\n    AND longitude >= -180\n    AND longitude <= 180\n);\n```\n\n複数レコードを含むバッチ書き込みの中に、次の座標のレコードが1つあります。\n\n```\nlatitude  = 45.50\nlongitude = 212.67\n```\n\nこのバッチをactivity_detailsへ書き込むと、どうなりますか。",
+ "options_ja": [
+  "無効なレコードで書き込みが失敗するが、それ以前に処理したレコードはコミットされたままになる。",
+  "書き込みトランザクション全体が失敗し、バッチのレコードは1件もコミットされない。",
+  "有効なレコードは挿入され、無効なレコードは隔離テーブルへ自動的に転送される。",
+  "すべてのレコードが挿入され、失敗はvalid_coordinatesというBoolean列へ記録される。",
+  "有効なレコードは挿入され、無効なレコードはスキップされて警告が出る。"
+ ],
+ "explanation_ja": "経度212.67は許容範囲-180〜180を超えています。DeltaのCHECK制約は書き込み時に強制され、違反があるとそのトランザクション全体が失敗します。部分的な挿入や自動隔離ではありません。「CHECK違反は書き込み全体を拒否」と覚えます。",
+ "distractors_ja": [
+  "原子性があるため、同じトランザクションの一部だけをコミットしません。",
+  "制約違反により、その書き込み全体が拒否されます。",
+  "通常のCHECK制約は、隔離先へ自動的に振り分ける機能ではありません。",
+  "制約名は列の追加ではなく、違反しても全件保存する設定ではありません。",
+  "違反行だけを捨てる動作ではなく、トランザクション全体が失敗します。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/tables/constraints",
+ "references": [
+  "https://docs.databricks.com/aws/en/tables/constraints",
+  "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-ddl-alter-table-add-constraint",
+  "https://docs.databricks.com/aws/en/lakehouse/acid",
+  "https://docs.databricks.com/aws/en/transform/validate"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

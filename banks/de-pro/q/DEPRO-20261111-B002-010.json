@@ -1,0 +1,35 @@
+{
+ "stem": "A new Databricks user is troubleshooting slow pipeline logic. During development, the user runs notebook cells individually, calls `display()` after adding each transformation, and executes each cell repeatedly to calculate an average duration.\n\nWhich adjustment provides a more representative assessment of how the code is likely to perform in production?",
+ "options": [
+  "A. Refactor all PySpark and Spark SQL logic into Scala JARs because only Scala can be benchmarked accurately in interactive notebooks.",
+  "B. Use production-scale data, production-scale compute, and Run All because this is the only meaningful way to measure notebook performance.",
+  "C. Develop production code exclusively in an IDE and benchmark it against local open-source Spark and Delta Lake installations.",
+  "D. Account for `display()` as an action, Spark transformations as lazy operations, and warmed caches when interpreting repeated interactive executions.",
+  "E. Periodically run the notebook through Lakeflow Jobs because Photon is available only on compute created for scheduled jobs."
+ ],
+ "stem_ja": "Databricksを使い始めたユーザーが、遅いパイプライン処理を調査しています。開発中、変換を追加するたびにdisplay()を呼び、ノートブックのセルを個別に実行し、それぞれ何度も繰り返して平均時間を求めています。\n\n本番での性能をより適切に評価するための調整はどれですか。",
+ "options_ja": [
+  "対話的ノートブックで正確に測定できるのはScalaだけなので、PySparkとSpark SQLをすべてScala JARへ書き直す。",
+  "意味のある唯一の測定方法なので、本番規模のデータとコンピュートを使い、Run Allを実行する。",
+  "本番コードはIDEだけで開発し、ローカルのオープンソースSparkとDelta Lakeで測定する。",
+  "繰り返しの対話実行を解釈するとき、display()がアクションであること、Sparkの変換が遅延評価されること、キャッシュが温まっていることを考慮する。",
+  "Photonはスケジュールされたジョブ用コンピュートでしか使えないため、定期的にLakeflow Jobsからノートブックを実行する。"
+ ],
+ "explanation_ja": "セルの記述時間と、データ処理にかかる時間は同じではありません。変換は遅延評価され、displayなどのアクションで実行されます。繰り返し実行ではキャッシュの影響もあるため、本番と同じ処理のまとまり・キャッシュ条件で比較することが重要です。",
+ "distractors_ja": [
+  "正確な性能測定がScalaに限られるわけではありません。",
+  "本番に近い条件は有用ですが、唯一の有意義な測定方法という断定は誤りです。",
+  "ローカルとDatabricksの環境差があり、IDEだけに限定する理由もありません。",
+  "実行の起点とキャッシュの影響を理解し、測定結果の誤解を防ぎます。",
+  "Photonはスケジュールジョブ専用ではないため、理由が誤りです。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/api/java/org/apache/spark/sql/Dataset.html",
+ "references": [
+  "https://spark.apache.org/docs/latest/api/java/org/apache/spark/sql/Dataset.html",
+  "https://docs.databricks.com/aws/en/optimizations/disk-cache",
+  "https://docs.databricks.com/aws/en/compute/photon",
+  "https://www.databricks.com/sites/default/files/2026-07/databricks-certified-data-engineer-professional-exam-guide-july-3-2026.pdf"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

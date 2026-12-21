@@ -1,0 +1,31 @@
+{
+ "stem": "A SaaS vendor's support agent serves two client firms from one Lakebase-backed agent memory store, with each end user's entries under their own actor_id.\n\nA security review now requires that one firm's agent cannot read or write the other firm's memories under any circumstances, and the vendor wants memory to keep working across sessions.\n\nWhich configuration meets the requirement?",
+ "options": [
+  "Use a composite actor_id of {tenant}:{user} in the shared store, so each firm's entries stay apart in list and search calls.",
+  "Create a separate memory store for each firm and grant only that firm's agent service principal access, since the store is the security boundary.",
+  "File each firm's entries under its own path prefix such as /{tenant}/, and filter every list call by that prefix.",
+  "Keep one shared store, and tell the agent in its instructions to search only entries for the firm named in the request."
+ ],
+ "source_explanation": "Agent memory scopes each search to an actor_id, but that separation is for organizing memories, not for security: any principal that can reach a store can read and write entries for every actor.\n\nThe store is the security boundary, so strict isolation between tenants means one store per tenant, each granted only to the service principal of that tenant's agent.\n\nIn practice: pick the store boundary from your security model first, then use actor_id and paths to organize memories inside it.\n\nResources:\n• [Databricks Docs — Agent memory](https://docs.databricks.com/aws/en/agents/agent-memory/managed-memory)\n• [Databricks Docs — Tutorial: Add sessions and memory to an existing agent](https://docs.databricks.com/aws/en/agents/agent-memory/existing-agent-tutorial)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://docs.databricks.com/aws/en/agents/agent-memory/managed-memory",
+  "https://docs.databricks.com/aws/en/agents/agent-memory/existing-agent-tutorial"
+ ],
+ "stem_ja": "SaaSベンダーのサポートエージェントは、Lakebaseを基盤とする1つのエージェントメモリストアから2つの顧客企業へサービスを提供し、各エンドユーザーのエントリをそれぞれのactor_idに保存しています。\n\nセキュリティレビューで、いかなる場合も一方の企業のエージェントが他方の企業のメモリを読み書きできないことが求められました。会話をまたぐメモリ機能は維持したいと考えています。\n\n要件を満たす構成はどれですか。",
+ "options_ja": [
+  "共有ストアで{tenant}:{user}という複合actor_idを使い、listやsearchの呼び出しで企業ごとのエントリを分離します。",
+  "ストアがセキュリティ境界なので、企業ごとに別のメモリストアを作り、その企業のエージェントのサービスプリンシパルだけへアクセスを付与します。",
+  "企業ごとのエントリを/{tenant}/などのパス接頭辞の下へ保存し、すべてのlist呼び出しをその接頭辞で絞り込みます。",
+  "共有ストアを維持し、リクエストで指定された企業のエントリだけを検索するようにエージェントへ指示します。"
+ ],
+ "explanation_ja": "actor_idやpathはストア内の情報を整理・検索するための区分で、アクセス制御ではありません。ストアにアクセスできるIDは、別actorのエントリも読み書きできます。厳密な企業間分離にはストアを分け、各エージェントのサービスプリンシパルに対応ストアだけを許可します。",
+ "distractors_ja": [
+  "検索上の区分にはなりますが、同じストアへのアクセス権を持つIDの読み書きを禁止する境界ではありません。",
+  "権限を付与するストア自体を分けるため、actor_idの指定間違いや変更に依存せずアクセスを分離できます。",
+  "パスのフィルターは読み方の規則です。別のパスを指定する呼び出しを権限で拒否することにはなりません。",
+  "プロンプト上の依頼はアクセス制御ではなく、厳密な分離要件を満たしません。"
+ ],
+ "validation": "提供されたMock Exam 3 問32。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

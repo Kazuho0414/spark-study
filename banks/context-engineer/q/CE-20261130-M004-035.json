@@ -1,0 +1,31 @@
+{
+ "stem": "An airline cargo agent has a dangerous-goods skill. Its SKILL.md holds the handling steps plus a 30,000-token table of rules for every substance class, yet each task needs one class only.\n\nHow should the skill be organized?",
+ "options": [
+  "Keep the full table inside SKILL.md, so every rule loads as soon as the skill is triggered",
+  "Move the table into the system prompt, so it is available before the skill is ever triggered",
+  "Split the table into one file per class, referenced from SKILL.md and read when needed",
+  "Shorten the skill's description to a list of class names, so the agent matches tasks faster"
+ ],
+ "source_explanation": "A skill can hold more than one file. When SKILL.md grows large and parts of it are rarely needed together, move those parts into separate files and reference them from SKILL.md, so the agent reads only what the task needs.\n\nHere one file per substance class means a task loads the steps and a single class of rules.\n\nIn practice: keep SKILL.md for the workflow and push bulky reference material into linked files.\n\nResources:\n• [Anthropic Engineering — Equipping agents for the real world with Agent Skills](https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills)\n• [Databricks Docs — Extend Genie Code with agent skills](https://docs.databricks.com/aws/en/genie-code/skills)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills",
+  "https://docs.databricks.com/aws/en/genie-code/skills"
+ ],
+ "stem_ja": "ある航空貨物エージェントには危険物取扱いスキルがある。SKILL.mdには手順に加えて、すべての物質区分の規則をまとめた30,000トークンの表が入っているが、各タスクで必要なのは一つの区分だけである。\n\nスキルをどう構成すべきか？",
+ "options_ja": [
+  "表全体をSKILL.md内に残し、スキルが起動したらすべての規則をロードする。",
+  "表をシステムプロンプトへ移し、スキルが起動する前から利用可能にする。",
+  "表を区分ごとに一つのファイルへ分割し、SKILL.mdから参照して必要なときだけ読む。",
+  "タスクとの照合を速くするため、スキルの説明を区分名の一覧に短縮する。"
+ ],
+ "explanation_ja": "スキルの基本手順と、特定の場合だけ必要な大量の参照資料を分ける。SKILL.mdには参照先と読み方を示し、対象の物質区分のファイルだけを必要時にロードすれば、30,000トークンの表を毎回読ませずに済む。スキルを見つける短い説明と、起動後に読む詳細資料は別の層として設計する。",
+ "distractors_ja": [
+  "一つの区分しか要らなくても、全区分の規則が毎回コンテキストを占める。",
+  "スキルを使わない依頼にも表が入力され、負荷がさらに広がる。",
+  "正解。必要な区分だけを段階的に読み込む。",
+  "説明を短くしても、起動時にロードする30,000トークンの表は減らない。"
+ ],
+ "validation": "提供されたMock Exam 4 問35。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

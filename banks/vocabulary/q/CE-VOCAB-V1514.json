@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nedge-case",
+ "stem_ja": "「edge-case」の意味として最も適切なものを選んでください。",
+ "options": [
+  "事例・案件・調査対象",
+  "境界条件やまれな例外のケース",
+  "保険金請求・主張",
+  "規模・尺度・スケーリング"
+ ],
+ "options_ja": [
+  "事例・案件・調査対象",
+  "境界条件やまれな例外のケース",
+  "保険金請求・主張",
+  "規模・尺度・スケーリング"
+ ],
+ "explanation_ja": "edge-case ＝ 境界条件やまれな例外のケース。\ncase＝場合／調査案件、claim＝主張／保険金請求。業務の文脈で読む。",
+ "distractors_ja": [
+  "これは case の意味です。edge-case は「境界条件やまれな例外のケース」です。",
+  "正解。edge-case は「境界条件やまれな例外のケース」です。",
+  "これは claim の意味です。edge-case は「境界条件やまれな例外のケース」です。",
+  "これは scale の意味です。edge-case は「境界条件やまれな例外のケース」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

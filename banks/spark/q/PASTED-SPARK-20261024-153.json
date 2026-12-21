@@ -1,0 +1,67 @@
+{
+ "stem": "A data engineer is analyzing the following Spark DataFrame:\n\n![画像](https://img-c.udemycdn.com/redactor/raw/practice_test_question/2026-03-12_07-53-18-f3d8ee122167985c66bdb9bd846df2ca.png)\n\n![画像](https://img-c.udemycdn.com/redactor/raw/practice_test_question/2026-03-12_07-53-18-f3d8ee122167985c66bdb9bd846df2ca.png)\n\nThe engineer needs to retrieve the distinct values from the Name column and return them as a list sorted alphabetically.\n\nWhich code snippet correctly achieves this?",
+ "options": [
+  "A.\ndf.select(\"Name\").orderBy(df[\"Name\"].asc())",
+  "B.\n[row[\"Name\"] for row in df.select(\"Name\").distinct().orderBy(\"Name\").collect()]",
+  "C.\ndf.select(\"Name\").distinct()",
+  "D.\ndf.select(\"Name\").distinct().orderBy(df[\"Name\"].desc())"
+ ],
+ "explanation_ja": "distinctしたNameを昇順にした後collectし、Rowから文字列を取り出してlistを作る。",
+ "distractors_ja": [
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.collect.html",
+ "source_explanation": null,
+ "source_option_explanations": null,
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.collect.html",
+  "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.distinct.html",
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.distinct.html",
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.orderBy.html"
+ ],
+ "images": [
+  {
+   "url": "https://img-c.udemycdn.com/redactor/raw/practice_test_question/2026-03-12_07-53-18-f3d8ee122167985c66bdb9bd846df2ca.png",
+   "local": "exam4-q153.png",
+   "alt": "設問153のデータ表"
+  }
+ ],
+ "revision": {
+  "id": "20261025-r1",
+  "reason": "distinct/orderByはDataFrameのまま。要求どおりPython listを返す処理を正解Bに追加。",
+  "sources": [
+   "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.collect.html",
+   "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.distinct.html"
+  ],
+  "original_stem": "A data engineer is analyzing the following Spark DataFrame:\n\n![画像](https://img-c.udemycdn.com/redactor/raw/practice_test_question/2026-03-12_07-53-18-f3d8ee122167985c66bdb9bd846df2ca.png)\n\n![画像](https://img-c.udemycdn.com/redactor/raw/practice_test_question/2026-03-12_07-53-18-f3d8ee122167985c66bdb9bd846df2ca.png)\n\nThe engineer needs to retrieve the distinct values from the Name column and return them as a list sorted alphabetically.\n\nWhich code snippet correctly achieves this?",
+  "original_options": [
+   "A.\ndf.select(\"Name\").orderBy(df[\"Name\"].asc())",
+   "B.\ndf.select(\"Name\").distinct().orderBy(df[\"Name\"])",
+   "C.\ndf.select(\"Name\").distinct()",
+   "D.\ndf.select(\"Name\").distinct().orderBy(df[\"Name\"].desc())"
+  ],
+  "original_correct": [
+   "B"
+  ]
+ },
+ "validation": "公式仕様に基づき訂正。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "データエンジニアは、次のSpark DataFrameを分析しています。\n\n![画像](https://img-c.udemycdn.com/redactor/raw/practice_test_question/2026-03-12_07-53-18-f3d8ee122167985c66bdb9bd846df2ca.png)\n\n![画像](https://img-c.udemycdn.com/redactor/raw/practice_test_question/2026-03-12_07-53-18-f3d8ee122167985c66bdb9bd846df2ca.png)\n\nName列から重複のない値を取り出し、アルファベット順に並べたリストとして返す必要があります。\n\nこれを正しく実現するコードはどれですか？",
+  "options": [
+   "df.select(\"Name\").orderBy(df[\"Name\"].asc())",
+   "[row[\"Name\"] for row in df.select(\"Name\").distinct().orderBy(\"Name\").collect()]",
+   "df.select(\"Name\").distinct()",
+   "df.select(\"Name\").distinct().orderBy(df[\"Name\"].desc())"
+  ],
+  "explanation": "必要な操作は、対象列の選択→重複除去→昇順→ドライバーへ取得→Rowから値を取り出す、の順です。DataFrameを返すだけではPythonリストになりません。",
+  "reasons": [
+   "重複が残り、戻り値もDataFrameです。",
+   "一意性・並び順・Pythonリストという3条件を満たします。",
+   "並び順が保証されず、Pythonリストでもありません。",
+   "並びが逆で、戻り値もDataFrameのままです。"
+  ]
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nendpoint",
+ "stem_ja": "「endpoint」の意味として最も適切なものを選んでください。",
+ "options": [
+  "分野・業務領域・ドメイン",
+  "基盤・プラットフォーム",
+  "バックエンド・裏側の処理基盤",
+  "エンドポイント・呼び出し先"
+ ],
+ "options_ja": [
+  "分野・業務領域・ドメイン",
+  "基盤・プラットフォーム",
+  "バックエンド・裏側の処理基盤",
+  "エンドポイント・呼び出し先"
+ ],
+ "explanation_ja": "endpoint ＝ エンドポイント・呼び出し先。",
+ "distractors_ja": [
+  "これは domain の意味です。endpoint は「エンドポイント・呼び出し先」です。",
+  "これは platform の意味です。endpoint は「エンドポイント・呼び出し先」です。",
+  "これは backend の意味です。endpoint は「エンドポイント・呼び出し先」です。",
+  "正解。endpoint は「エンドポイント・呼び出し先」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

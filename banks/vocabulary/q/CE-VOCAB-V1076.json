@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nhandler",
+ "stem_ja": "「handler」の意味として最も適切なものを選んでください。",
+ "options": [
+  "変更のない・同じまま",
+  "見出し・ヘッダー",
+  "処理を受け持つ関数・ハンドラー",
+  "〜よりも（比較対象を示す）"
+ ],
+ "options_ja": [
+  "変更のない・同じまま",
+  "見出し・ヘッダー",
+  "処理を受け持つ関数・ハンドラー",
+  "〜よりも（比較対象を示す）"
+ ],
+ "explanation_ja": "handler ＝ 処理を受け持つ関数・ハンドラー。",
+ "distractors_ja": [
+  "これは unchanged の意味です。handler は「処理を受け持つ関数・ハンドラー」です。",
+  "これは headers の意味です。handler は「処理を受け持つ関数・ハンドラー」です。",
+  "正解。handler は「処理を受け持つ関数・ハンドラー」です。",
+  "これは than の意味です。handler は「処理を受け持つ関数・ハンドラー」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

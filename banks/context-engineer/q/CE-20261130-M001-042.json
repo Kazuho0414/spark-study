@@ -1,0 +1,35 @@
+{
+ "stem": "An e-commerce support agent must tell a shopper how much they would get back if they returned one order. The shopper gives an order number such as `ORD-88213` and a return reason.\n\nThe team requires the agent to quote the amount without changing any data, because refunds are issued by staff after a check. Support leads also want the agent to work from the identifiers the shopper actually provides, without asking extra questions.\n\nThe agent has access to these Unity Catalog functions:\n\n```\nmain.support.get_order_status(order_id STRING) RETURNS STRING\n  COMMENT 'Current shipping status of one order'\nmain.support.calc_refund_quote(order_id STRING, reason STRING) RETURNS DECIMAL(10,2)\n  COMMENT 'Read-only: refund amount for one order and return reason'\nmain.support.issue_refund(order_id STRING, amount DECIMAL(10,2)) RETURNS STRING\n  COMMENT 'Creates a refund and sends it to the payment provider'\nmain.support.refunds_for_customer(customer_id BIGINT) RETURNS STRING\n  COMMENT 'Refund totals across all orders of one customer'\n```\n\nWhich TWO statements about tool selection for this agent are correct? Select TWO.",
+ "options": [
+  "Use refunds_for_customer, because it returns refund amounts and covers this order along with the others",
+  "Use calc_refund_quote, because it computes one order's amount from the order number and reason the shopper gives",
+  "Use get_order_status first, because the refund amount can be worked out from the shipping status alone",
+  "Leave out issue_refund, because it changes data even though its inputs match what the agent can supply",
+  "Register all four functions, because the model will choose the right one from the COMMENT text at run time"
+ ],
+ "source_explanation": "Choosing a Unity Catalog function as a tool means checking three things together.\n\nFunctional fit asks whether it produces what the task needs, here one order's refund amount. Input and output compatibility asks whether the agent can supply the parameters, an order ID string rather than a numeric customer ID. Task requirements rule out tools that would break a rule, so a function that creates refunds stays out even though its inputs match.\n\nIn practice: give the agent the smallest set of read-only functions that cover the task, and keep write functions for agents meant to act.\n\nResources:\n• [Databricks Docs — Create agent tools using Unity Catalog functions](https://docs.databricks.com/aws/en/generative-ai/agent-framework/create-custom-tool)\n• [Databricks Docs — Connect agents to structured data](https://docs.databricks.com/aws/en/agents/custom-agents/structured-retrieval-tools)\n• [Anthropic Engineering — Writing effective tools for AI agents—using AI agents](https://www.anthropic.com/engineering/writing-tools-for-agents)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://docs.databricks.com/aws/en/generative-ai/agent-framework/create-custom-tool",
+  "https://docs.databricks.com/aws/en/agents/custom-agents/structured-retrieval-tools",
+  "https://www.anthropic.com/engineering/writing-tools-for-agents"
+ ],
+ "stem_ja": "ECのサポートエージェントは、ある注文を返品した場合の返金見込額を買い物客へ伝える必要があります。買い物客はORD-88213などの注文番号と返品理由を伝えます。\n\n返金は担当者が確認後に行うため、エージェントはデータを変更せず金額を提示しなければなりません。サポート責任者は、追加質問をせず、実際に提供された識別子から処理することも求めています。\n\nエージェントは次のUnity Catalog関数へアクセスできます。\n\n```\nmain.support.get_order_status(order_id STRING) RETURNS STRING\n  COMMENT 'Current shipping status of one order'\nmain.support.calc_refund_quote(order_id STRING, reason STRING) RETURNS DECIMAL(10,2)\n  COMMENT 'Read-only: refund amount for one order and return reason'\nmain.support.issue_refund(order_id STRING, amount DECIMAL(10,2)) RETURNS STRING\n  COMMENT 'Creates a refund and sends it to the payment provider'\nmain.support.refunds_for_customer(customer_id BIGINT) RETURNS STRING\n  COMMENT 'Refund totals across all orders of one customer'\n```\n\nこのエージェントのツール選択について、正しい記述はどれですか。2つ選択してください。",
+ "options_ja": [
+  "refunds_for_customerを使います。返金金額を返し、ほかの注文とともにこの注文も含むためです。",
+  "calc_refund_quoteを使います。買い物客が伝える注文番号と理由から、その1注文の金額を計算するためです。",
+  "まずget_order_statusを使います。発送状況だけから返金額を算出できるためです。",
+  "issue_refundは含めません。エージェントが用意できる入力に一致していても、データを変更するためです。",
+  "4関数をすべて登録します。実行時にCOMMENTのテキストからモデルが正しいものを選ぶためです。"
+ ],
+ "explanation_ja": "ツールは、必要な結果を返すか、提供済みの値を引数にできるか、実行条件を守るかの3点で選びます。calc_refund_quoteは注文番号と理由で1注文の見込額を返す読み取り専用関数です。issue_refundは返金を実行する副作用があるため、提示だけを行うこのエージェントへ渡しません。",
+ "distractors_ja": [
+  "顧客IDは提供されておらず、注文1件ではなく顧客全体の過去の返金を返すため適合しません。",
+  "入力・出力・読み取り専用という条件が、要求に一致しています。",
+  "現在の発送状況だけでは、理由別の返金見込額を算出できるとはいえません。",
+  "この業務では金額の提示だけが許可されています。書き込み機能はツール集合から外します。",
+  "不要な書き込み機能も公開してしまいます。モデルの選択だけに任せず、タスクに必要な最小集合へ絞ります。"
+ ],
+ "validation": "提供されたMock Exam 1 問42。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

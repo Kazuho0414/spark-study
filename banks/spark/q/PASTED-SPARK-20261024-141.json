@@ -1,0 +1,54 @@
+{
+ "stem": "A data engineer is working with a Structured Streaming DataFrame named streaming_df that continuously receives the following streaming data:\n\n![画像](https://img-c.udemycdn.com/redactor/raw/practice_test_question/2026-03-11_09-55-16-f6a9a6fea888b7c8117b90c8c8e0b523.png)\n\n![画像](https://img-c.udemycdn.com/redactor/raw/practice_test_question/2026-03-11_09-55-16-f6a9a6fea888b7c8117b90c8c8e0b523.png)\n\nWhich of the following operations is supported on the streaming DataFrame streaming_df?",
+ "options": [
+  "A.\nstreaming_df.select(countDistinct(\"Name\"))",
+  "B.\nstreaming_df.groupby(\"Id\").count()",
+  "C.\nstreaming_df.orderBy(\"timestamp\").limit(4)",
+  "D.\nstreaming_df.filter(col(\"count\") < 30).show()"
+ ],
+ "explanation_ja": "streamingではgroupByのcountをqueryとして実行できる。streaming DataFrameのshowや一般のorderBy/limitには制約がある。",
+ "distractors_ja": [
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/structured-streaming-programming-guide.html",
+ "source_explanation": "Correct Answer: B\n\n`streaming_df.groupby(\"Id\").count()`\n\nWhy this option is correct\n\nIn Structured Streaming, Spark supports stateful aggregations such as `groupBy().count()` on streaming DataFrames. These aggregations maintain state across incoming micro-batches and continuously update results as new records arrive in the stream.\n\nThe following operation is valid:\n\n```\nstreaming_df.groupBy(\"Id\").count()\n```\n\nThis performs a running aggregation, where Spark maintains a state store to keep track of counts per `Id` as new data arrives in the stream.\n\nStructured Streaming supports aggregations such as:\n\n- \n`groupBy().count()`\n\n- \n`groupBy().agg()`\n\n- \nwindow-based aggregations with event-time windows\n\nDocumentation:\n[https://spark.apache.org/docs/latest/structured-streaming-programming-guide.html](https://spark.apache.org/docs/latest/structured-streaming-programming-guide.html)\n\nNeed-to-know foundational concept\n\nSpark Structured Streaming operates on unbounded data streams. Because the data is continuously arriving, certain operations must be incrementally computable.\n\nSupported operations generally include:\n\n• `select()`\n• `filter()`\n• `groupBy()` aggregations\n• window aggregations\n• joins (with constraints)\n\nSpark processes streaming data using a micro-batch execution model, where each batch updates the result table incrementally.\n\nWhy the other options are not the best choice\n\nA.\n`streaming_df.select(countDistinct(\"Name\"))`\n\n`countDistinct()` requires a global distinct aggregation, which is not supported directly on streaming DataFrames without special handling because it requires unbounded state tracking.\n\nDocumentation:\n[https://spark.apache.org/docs/latest/structured-streaming-programming-guide.html#unsupported-operations](https://spark.apache.org/docs/latest/structured-streaming-programming-guide.html#unsupported-operations)\n\nC.\n`streaming_df.orderBy(\"timestamp\").limit(4)`\n\nGlobal sorting operations such as `orderBy()` are not supported on streaming DataFrames because the dataset is unbounded and Spark cannot determine the global order of infinite incoming data.\n\nD.\n`streaming_df.filter(col(\"count\") < 30).show()`\n\nAlthough `filter()` is supported in streaming queries, `show()` is a batch DataFrame action and cannot be used on streaming DataFrames. Streaming queries must be started using `writeStream.start()`.\n\nDocumentation:\n[https://spark.apache.org/docs/latest/structured-streaming-programming-guide.html#starting-streaming-queries](https://spark.apache.org/docs/latest/structured-streaming-programming-guide.html#starting-streaming-queries)\n\nKey takeaway for the exam\n\nIn Structured Streaming:\n\nSupported operations include:\n\n• `filter()`\n• `select()`\n• `groupBy()` aggregations\n• window aggregations\n\nUnsupported operations generally include:\n\n• global sorting (`orderBy`)\n• global limits (`limit`)\n• batch actions like `show()`\n• unbounded distinct aggregations (`countDistinct`)\n\nTherefore, the correct supported operation is:\n\n```\nstreaming_df.groupBy(\"Id\").count()\n```",
+ "source_option_explanations": [
+  "A.\n`streaming_df.select(countDistinct(\"Name\"))`\n\n`countDistinct()` requires a global distinct aggregation, which is not supported directly on streaming DataFrames without special handling because it requires unbounded state tracking.",
+  "Correct Answer: B\n\n`streaming_df.groupby(\"Id\").count()`\n\nWhy this option is correct\n\nIn Structured Streaming, Spark supports stateful aggregations such as `groupBy().count()` on streaming DataFrames. These aggregations maintain state across incoming micro-batches and continuously update results as new records arrive in the stream.\n\nThe following operation is valid:\n\n```\nstreaming_df.groupBy(\"Id\").count()\n```\n\nThis performs a running aggregation, where Spark maintains a state store to keep track of counts per `Id` as new data arrives in the stream.\n\nStructured Streaming supports aggregations such as:\n\n- \n`groupBy().count()`\n\n- \n`groupBy().agg()`\n\n- \nwindow-based aggregations with event-time windows",
+  "C.\n`streaming_df.orderBy(\"timestamp\").limit(4)`\n\nGlobal sorting operations such as `orderBy()` are not supported on streaming DataFrames because the dataset is unbounded and Spark cannot determine the global order of infinite incoming data.",
+  "D.\n`streaming_df.filter(col(\"count\") < 30).show()`\n\nAlthough `filter()` is supported in streaming queries, `show()` is a batch DataFrame action and cannot be used on streaming DataFrames. Streaming queries must be started using `writeStream.start()`."
+ ],
+ "references": [
+  "https://spark.apache.org/docs/latest/structured-streaming-programming-guide.html",
+  "https://spark.apache.org/docs/latest/structured-streaming-programming-guide.html#unsupported-operations",
+  "https://spark.apache.org/docs/latest/structured-streaming-programming-guide.html#starting-streaming-queries"
+ ],
+ "images": [
+  {
+   "url": "https://img-c.udemycdn.com/redactor/raw/practice_test_question/2026-03-11_09-55-16-f6a9a6fea888b7c8117b90c8c8e0b523.png",
+   "local": "exam4-q141.png",
+   "alt": "設問141のデータ表"
+  }
+ ],
+ "revision": null,
+ "validation": "設問・全選択肢を静的確認。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "データエンジニアは、次のストリーミングデータを継続的に受け取る、streaming_dfというStructured Streaming DataFrameを扱っています。\n\n![画像](https://img-c.udemycdn.com/redactor/raw/practice_test_question/2026-03-11_09-55-16-f6a9a6fea888b7c8117b90c8c8e0b523.png)\n\n![画像](https://img-c.udemycdn.com/redactor/raw/practice_test_question/2026-03-11_09-55-16-f6a9a6fea888b7c8117b90c8c8e0b523.png)\n\nストリーミングDataFrame streaming_dfでサポートされる操作はどれですか？",
+  "options": [
+   "streaming_df.select(countDistinct(\"Name\"))",
+   "streaming_df.groupby(\"Id\").count()",
+   "streaming_df.orderBy(\"timestamp\").limit(4)",
+   "streaming_df.filter(col(\"count\") < 30).show()"
+  ],
+  "explanation": "ストリーミングでもキー別のcountなどの集約は可能です。実際の実行にはwriteStreamを使い、集約に合う出力モードを選びます。通常のバッチ用アクションを直接使うことはできません。",
+  "reasons": [
+   "ストリーミングの厳密なdistinct集約には制約があります。",
+   "サポートされるキー別の集約です。",
+   "無限に届くストリームの一般的な全体ソートとlimitは、この形では対応しません。",
+   "filterは使えても、streaming DataFrameへ直接showは呼べません。"
+  ]
+ }
+}

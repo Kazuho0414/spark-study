@@ -1,0 +1,46 @@
+{
+ "stem": "An application starts with spark.task.maxFailures set to 2 in spark-defaults.conf. The spark-submit command sets the same property to 3. Before constructing SparkContext, the program explicitly sets the property to 5 in the SparkConf passed to SparkContext. No renamed keys or later modifications are involved. Which value takes precedence?",
+ "options": [
+  "3, because command-line settings always override application code.",
+  "5, because values explicitly set in the supplied SparkConf have highest precedence.",
+  "The three values are added, producing 10.",
+  "2, because the configuration file is loaded first."
+ ],
+ "stem_ja": "An application starts with spark.task.maxFailures set to 2 in spark-defaults.conf. The spark-submit command sets the same property to 3. Before constructing SparkContext, the program explicitly sets the property to 5 in the SparkConf passed to SparkContext. No renamed keys or later modifications are involved. Which value takes precedence?",
+ "options_ja": [
+  "3, because command-line settings always override application code.",
+  "5, because values explicitly set in the supplied SparkConf have highest precedence.",
+  "The three values are added, producing 10.",
+  "2, because the configuration file is loaded first."
+ ],
+ "explanation_ja": "SparkConf内の明示設定はsubmit flagやdefaults fileより優先される。ここでは起動時heapのような例外ではなくtask retryのruntime propertyを指定している。",
+ "distractors_ja": [
+  "command lineより明示SparkConfの値が優先される。",
+  "正答。SparkConf、submit flag、defaultsの順に優先される。",
+  "同じpropertyの値を加算しない。",
+  "最初に読み込んだ値が最優先になる規則ではない。"
+ ],
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/configuration.html#dynamically-loading-spark-properties"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/configuration.html#dynamically-loading-spark-properties",
+ "validation": "公式文書と選択肢の整合性を確認。実行未検証。",
+ "revision": null,
+ "images": [],
+ "feedback_ja": {
+  "stem": "アプリケーションの設定ファイルspark-defaults.confではspark.task.maxFailuresが2です。spark-submitコマンドでは同じプロパティを3に設定しています。プログラムはSparkContextを作成する前に、SparkContextに渡すSparkConfで、このプロパティを明示的に5に設定します。名前が変更されたキーや、後からの設定変更はありません。どの値が優先されますか？",
+  "options": [
+   "3。コマンドラインの設定は常にアプリケーションコードより優先されるため。",
+   "5。渡されたSparkConfで明示的に設定した値が最も優先されるため。",
+   "3つの値を加算した10になる。",
+   "2。設定ファイルが最初に読み込まれるため。"
+  ],
+  "explanation": "この実行時設定では、明示したSparkConf、送信時の引数、defaultsファイルの順で優先されます。SparkContext作成前のSparkConfで5にしたため、最終値は5です。",
+  "reasons": [
+   "command lineより明示SparkConfの値が優先される。",
+   "SparkConf、submit flag、defaultsの順に優先される。",
+   "同じpropertyの値を加算しない。",
+   "最初に読み込んだ値が最優先になる規則ではない。"
+  ]
+ }
+}

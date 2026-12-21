@@ -1,0 +1,59 @@
+{
+ "stem": "A Spark developer wants to optimize the performance of an existing PySpark UDF that computes a SHAKE-256 hash. This hashing functionality is not available in the built-in Spark SQL functions library.\n\nThe current UDF implementation is:\n\n```\nimport hashlib\nimport pyspark.sql.functions as sf\nfrom pyspark.sql.types import StringType\n \ndef shake_256(raw: str) -> str:\n    return hashlib.shake_256(raw.encode()).hexdigest(20)\n \nshake_256_udf = sf.udf(shake_256, StringType())\n```\n\nTo improve performance, the developer attempts to convert the UDF into a Pandas UDF using the following definition:\n\n```\nshake_256_udf = sf.pandas_udf(shake_256, StringType())\n```\n\nHowever, Spark raises the error:\n\nUNSUPPORTED_SIGNATURE: Unsupported signature: (raw: str) -> str\n\nAfter rewriting the body to hash every element in a pandas Series and return a Series of the same length, which signature should be used for a Series → Series Pandas UDF?",
+ "options": [
+  "A.\n\n```\ndef shake_256(df: pd.Series) -> str\n```",
+  "B.\n\n```\ndef shake_256(df: Iterator[pd.Series]) -> Iterator[pd.Series]\n```",
+  "C.\n\n```\ndef shake_256(raw: str) -> str\n```",
+  "D.\n\n```\ndef shake_256(df: pd.Series) -> pd.Series\n```"
+ ],
+ "explanation_ja": "Series→Series型なら入力と出力はpandas Series。同時に関数本体も各要素をhashする処理へ変更する。",
+ "distractors_ja": [
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.functions.pandas_udf.html",
+ "source_explanation": null,
+ "source_option_explanations": null,
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.functions.pandas_udf.html",
+  "https://spark.apache.org/docs/latest/api/python/user_guide/sql/arrow_pandas.html#pandas-udfs",
+  "https://spark.apache.org/docs/latest/api/python/user_guide/sql/arrow_pandas.html#iterator-of-series-to-iterator-of-series-udf"
+ ],
+ "images": [],
+ "revision": {
+  "id": "20261025-r1",
+  "reason": "Pandas UDFはsignature変更だけでは動かない。Seriesを処理する本体も必要で、Iterator型も対応形なのでSeries→Seriesに要件を限定。",
+  "sources": [
+   "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.functions.pandas_udf.html"
+  ],
+  "original_stem": "A Spark developer wants to optimize the performance of an existing PySpark UDF that computes a SHAKE-256 hash. This hashing functionality is not available in the built-in Spark SQL functions library.\n\nThe current UDF implementation is:\n\n```\nimport hashlib\nimport pyspark.sql.functions as sf\nfrom pyspark.sql.types import StringType\n \ndef shake_256(raw):\n    return hashlib.shake_256(raw.encode()).hexdigest(20)\n \nshake_256_udf = sf.udf(shake_256, StringType())\n```\n\nTo improve performance, the developer attempts to convert the UDF into a Pandas UDF using the following definition:\n\n```\nshake_256_udf = sf.pandas_udf(shake_256, StringType())\n```\n\nHowever, Spark raises the error:\n\nUNSUPPORTED_SIGNATURE: Unsupported signature: (raw: str) -> str\n\nWhat should the function signature of `shake_256()` be changed to so that it works correctly with a Pandas UDF?",
+  "original_options": [
+   "A.\n\n```\ndef shake_256(df: pd.Series) -> str\n```",
+   "B.\n\n```\ndef shake_256(df: Iterator[pd.Series]) -> Iterator[pd.Series]\n```",
+   "C.\n\n```\ndef shake_256(raw: str) -> str\n```",
+   "D.\n\n```\ndef shake_256(df: pd.Series) -> pd.Series\n```"
+  ],
+  "original_correct": [
+   "D"
+  ]
+ },
+ "validation": "公式仕様に基づき訂正。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "Spark開発者は、SHAKE-256ハッシュを計算する既存のPySpark UDFの性能を最適化したいと考えています。このハッシュ機能はSpark SQLの組み込み関数ライブラリにはありません。\n\n現在のUDF実装は次のとおりです。\n\n```\nimport hashlib\nimport pyspark.sql.functions as sf\nfrom pyspark.sql.types import StringType\n \ndef shake_256(raw: str) -> str:\n    return hashlib.shake_256(raw.encode()).hexdigest(20)\n \nshake_256_udf = sf.udf(shake_256, StringType())\n```\n\n性能を改善するため、開発者は次の定義でPandas UDFに変換しようとしました。\n\n```\nshake_256_udf = sf.pandas_udf(shake_256, StringType())\n```\n\nしかしSparkで次のエラーが発生しました。\n\nUNSUPPORTED_SIGNATURE: Unsupported signature: (raw: str) -> str\n\n関数本体を、pandas Seriesの各要素のハッシュを計算し、同じ長さのSeriesを返すように書き換えた後、Series → Series形式のPandas UDFにはどのシグネチャを使用すべきですか？",
+  "options": [
+   "```\ndef shake_256(df: pd.Series) -> str\n```",
+   "```\ndef shake_256(df: Iterator[pd.Series]) -> Iterator[pd.Series]\n```",
+   "```\ndef shake_256(raw: str) -> str\n```",
+   "```\ndef shake_256(df: pd.Series) -> pd.Series\n```"
+  ],
+  "explanation": "Series→Seriesでは、入力も出力もpandas Seriesです。関数名やデコレーターだけでなく、スカラーのencodeではなく各要素を処理する本体も必要です。",
+  "reasons": [
+   "出力が単一の文字列となり、同じ長さのSeriesという条件に合いません。",
+   "有効な別方式ですが、設問が指定したSeries→Seriesではありません。",
+   "元のスカラーUDFの形で、pandas UDFの指定方式に合いません。",
+   "入力・出力ともSeriesで、各行に対応する値を返せます。"
+  ]
+ }
+}

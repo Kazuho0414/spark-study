@@ -1,0 +1,46 @@
+{
+ "stem": "A batch DataFrame contains one row per order. Some orders have no item IDs, but downstream auditing must retain those orders as rows with a NULL item. The input and transformation are:\n\n```python\ndf = spark.createDataFrame(\n    [(101, [7, 8]), (102, []), (103, None)],\n    \"order_id INT, items ARRAY<INT>\"\n)\nresult = df.select(\"order_id\", F.explode_outer(\"items\").alias(\"item\"))\n```\n\nAssuming `F` is `pyspark.sql.functions`, which description of `result` is correct?",
+ "options": [
+  "The transformation fails because empty arrays and NULL arrays cannot be processed together.",
+  "Two rows: orders 102 and 103 are removed.",
+  "Three rows: order 102 is removed, but order 103 produces a NULL item.",
+  "Four rows: order 101 produces two rows, and orders 102 and 103 each produce a NULL item."
+ ],
+ "stem_ja": "A batch DataFrame contains one row per order. Some orders have no item IDs, but downstream auditing must retain those orders as rows with a NULL item. The input and transformation are:\n\n```python\ndf = spark.createDataFrame(\n    [(101, [7, 8]), (102, []), (103, None)],\n    \"order_id INT, items ARRAY<INT>\"\n)\nresult = df.select(\"order_id\", F.explode_outer(\"items\").alias(\"item\"))\n```\n\nAssuming `F` is `pyspark.sql.functions`, which description of `result` is correct?",
+ "options_ja": [
+  "The transformation fails because empty arrays and NULL arrays cannot be processed together.",
+  "Two rows: orders 102 and 103 are removed.",
+  "Three rows: order 102 is removed, but order 103 produces a NULL item.",
+  "Four rows: order 101 produces two rows, and orders 102 and 103 each produce a NULL item."
+ ],
+ "explanation_ja": "explode_outerは配列要素を行に展開し、空配列もNULL配列もNULLを持つ1行として残す。101に2行、102と103に各1行の合計4行になる。",
+ "distractors_ja": [
+  "明示schemaによりARRAY<INT>のNULL値も扱える。",
+  "通常のexplodeに近い挙動であり、outer指定による親行保持を無視している。",
+  "空配列もouterでは残る。",
+  "正答。空/NULL配列を両方保持する。"
+ ],
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.functions.explode_outer.html"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.functions.explode_outer.html",
+ "validation": "公式文書と選択肢の整合性を確認。実行未検証。",
+ "revision": null,
+ "images": [],
+ "feedback_ja": {
+  "stem": "バッチDataFrameには、注文ごとに1行があります。品目IDを持たない注文もありますが、下流の監査では、それらの注文をitemがNULLの行として残す必要があります。入力と変換は次のとおりです。\n\n```python\ndf = spark.createDataFrame(\n    [(101, [7, 8]), (102, []), (103, None)],\n    \"order_id INT, items ARRAY<INT>\"\n)\nresult = df.select(\"order_id\", F.explode_outer(\"items\").alias(\"item\"))\n```\n\nFをpyspark.sql.functionsとすると、resultの説明として正しいものはどれですか？",
+  "options": [
+   "空配列とNULL配列を同時には処理できないため、変換は失敗する。",
+   "2行。注文102と103は削除される。",
+   "3行。注文102は削除されるが、注文103はitemがNULLの行になる。",
+   "4行。注文101は2行になり、注文102と103はそれぞれitemがNULLの行になる。"
+  ],
+  "explanation": "explode_outerは、空配列もnull配列も、値がnullの1行として残します。101から2行、102と103から各1行で、合計4行になります。",
+  "reasons": [
+   "明示スキーマによりARRAY<INT>のNULL値も扱える。",
+   "通常のexplodeに近い挙動であり、outer指定による親行保持を無視している。",
+   "空配列もouterでは残る。",
+   "空/NULL配列を両方保持する。"
+  ]
+ }
+}

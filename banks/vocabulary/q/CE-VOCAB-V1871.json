@@ -1,0 +1,26 @@
+{
+ "stem": "この語彙は何か？\ntask success rate",
+ "stem_ja": "「task success rate」の意味として最も適切なものを選んでください。",
+ "options": [
+  "割合・百分率",
+  "パーセントポイント・割合同士の差",
+  "タスクを成功した割合",
+  "評価する・評価・評価処理"
+ ],
+ "options_ja": [
+  "割合・百分率",
+  "パーセントポイント・割合同士の差",
+  "タスクを成功した割合",
+  "評価する・評価・評価処理"
+ ],
+ "explanation_ja": "task success rate ＝ タスクを成功した割合。\nnetは控除後、grossは控除前。割合・差額・合計も区別する。",
+ "distractors_ja": [
+  "これは percentage の意味です。task success rate は「タスクを成功した割合」です。",
+  "これは percentage-point の意味です。task success rate は「タスクを成功した割合」です。",
+  "正解。task success rate は「タスクを成功した割合」です。",
+  "これは evaluate の意味です。task success rate は「タスクを成功した割合」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "retired": true
+}

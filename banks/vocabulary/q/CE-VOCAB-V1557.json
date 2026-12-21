@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nstaffing-ratio",
+ "stem_ja": "「staffing-ratio」の意味として最も適切なものを選んでください。",
+ "options": [
+  "比率・割合",
+  "率・レート",
+  "職員の配置比率",
+  "指標・計測値"
+ ],
+ "options_ja": [
+  "比率・割合",
+  "率・レート",
+  "職員の配置比率",
+  "指標・計測値"
+ ],
+ "explanation_ja": "staffing-ratio ＝ 職員の配置比率。\nnetは控除後、grossは控除前。割合・差額・合計も区別する。",
+ "distractors_ja": [
+  "これは ratio の意味です。staffing-ratio は「職員の配置比率」です。",
+  "これは rate の意味です。staffing-ratio は「職員の配置比率」です。",
+  "正解。staffing-ratio は「職員の配置比率」です。",
+  "これは metric の意味です。staffing-ratio は「職員の配置比率」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

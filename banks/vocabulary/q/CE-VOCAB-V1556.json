@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\ntrusted-answer",
+ "stem_ja": "「trusted-answer」の意味として最も適切なものを選んでください。",
+ "options": [
+  "信頼できる・認定された回答",
+  "めったに起きない例外的な状況",
+  "利用組織・テナントに固有の",
+  "冗長な・重複して不要な"
+ ],
+ "options_ja": [
+  "信頼できる・認定された回答",
+  "めったに起きない例外的な状況",
+  "利用組織・テナントに固有の",
+  "冗長な・重複して不要な"
+ ],
+ "explanation_ja": "trusted-answer ＝ 信頼できる・認定された回答。",
+ "distractors_ja": [
+  "正解。trusted-answer は「信頼できる・認定された回答」です。",
+  "これは rare-edge-case の意味です。trusted-answer は「信頼できる・認定された回答」です。",
+  "これは tenant-specific の意味です。trusted-answer は「信頼できる・認定された回答」です。",
+  "これは redundant の意味です。trusted-answer は「信頼できる・認定された回答」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

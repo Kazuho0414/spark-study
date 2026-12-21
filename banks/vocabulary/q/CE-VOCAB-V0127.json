@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\ncorrect",
+ "stem_ja": "「correct」の意味として最も適切なものを選んでください。",
+ "options": [
+  "関連する・関連性が高い",
+  "接続する・接続",
+  "正しい・訂正する・正確性",
+  "組み込む・取り入れる"
+ ],
+ "options_ja": [
+  "関連する・関連性が高い",
+  "接続する・接続",
+  "正しい・訂正する・正確性",
+  "組み込む・取り入れる"
+ ],
+ "explanation_ja": "correct ＝ 正しい・訂正する・正確性。\naccurate/correctは正しさ、relevantは質問との関連性。もっともらしさとも分ける。",
+ "distractors_ja": [
+  "これは relevant の意味です。correct は「正しい・訂正する・正確性」です。",
+  "これは connect の意味です。correct は「正しい・訂正する・正確性」です。",
+  "正解。correct は「正しい・訂正する・正確性」です。",
+  "これは incorporate の意味です。correct は「正しい・訂正する・正確性」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

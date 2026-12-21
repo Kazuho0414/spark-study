@@ -1,0 +1,32 @@
+{
+ "stem": "A data engineer must transfer a 10% sample of a production `sales` table to a sandbox environment. The `user_email` column is the only PII field and the only attribute that can associate a record with an individual.\n\nBefore writing the sample to the sandbox, which transformation most effectively removes that identifying information?",
+ "options": [
+  "A. `df.withColumn(\"user_email\", F.expr(\"uuid()\"))`",
+  "B. `df.withColumn(\"user_email\", F.sha2(\"user_email\", 256))`",
+  "C. `df.withColumn(\"hashed_email\", F.sha2(\"user_email\", 256))`",
+  "D. `df.withColumn(\"user_email\", F.regexp_replace(\"user_email\", r\"@.*$\", \"@anonymized.com\"))`"
+ ],
+ "stem_ja": "データエンジニアは、本番の`sales`テーブルから10%のサンプルをサンドボックス環境へ移す必要があります。`user_email`列は唯一のPII（個人を特定できる情報）であり、レコードを個人に関連付けられる唯一の属性です。\n\nサンプルをサンドボックスへ書き込む前に、この識別情報を最も効果的に除去する変換はどれですか。",
+ "options_ja": [
+  "`df.withColumn(\"user_email\", F.expr(\"uuid()\"))`",
+  "`df.withColumn(\"user_email\", F.sha2(\"user_email\", 256))`",
+  "`df.withColumn(\"hashed_email\", F.sha2(\"user_email\", 256))`",
+  "`df.withColumn(\"user_email\", F.regexp_replace(\"user_email\", r\"@.*$\", \"@anonymized.com\"))`"
+ ],
+ "explanation_ja": "正解はメールアドレス自体をランダムなUUIDで置き換える方法です。この設問では他に個人と結び付ける列がないため、元の識別情報を取り除けます。ハッシュ化は同じ入力を同じ値へ変換するため照合可能性が残り、ドメインだけの置換はユーザー名を残します。「別列へ加工」では元列が残る点も見落とさないでください。",
+ "distractors_ja": [
+  "元のメール列をランダムな値で上書きするため、メールを使った個人との対応付けを取り除けます。",
+  "決定的なハッシュは同じメールを同じ値へ変換し、辞書照合やレコード間の対応付けの余地を残します。",
+  "新しい列を追加するだけなので、元のuser_email列に個人情報がそのまま残ります。",
+  "ドメイン以外の部分が残るため、メールのユーザー名から個人を特定できる可能性があります。"
+ ],
+ "source_url": "https://www.databricks.com/sites/default/files/2025-11/databricks-certified-data-engineer-professional-exam-guide-november-30-2025_0.pdf",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2025-11/databricks-certified-data-engineer-professional-exam-guide-november-30-2025_0.pdf",
+  "https://docs.databricks.com/aws/en/sql/language-manual/functions/uuid",
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.functions.sha2.html",
+  "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-sharing/anonymisation/pseudonymisation/"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

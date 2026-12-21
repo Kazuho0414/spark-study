@@ -1,0 +1,32 @@
+{
+ "stem": "A data architect is implementing Databricks Open Sharing, based on the Delta Sharing protocol, to provide governed data access to external partners and internal business units.\n\nSelected data-steward groups must be able to create and administer shares for their respective business domains without granting unnecessary workspace-wide administrative authority.\n\nWhich role or privilege enables a user to create a share?",
+ "options": [
+  "A. The user must be a workspace administrator because share management cannot be delegated.",
+  "B. The user must receive a workspace-level privilege named `MANAGE SHARES`.",
+  "C. The user must be a metastore administrator or have the `CREATE SHARE` privilege on the Unity Catalog metastore.",
+  "D. The user can create shares when granted `USE CATALOG` on a catalog containing the data."
+ ],
+ "stem_ja": "データアーキテクトは、Delta Sharingプロトコルに基づくDatabricks Open Sharingを使い、外部パートナーと社内事業部へ統制されたデータアクセスを提供しています。\n\n指定されたデータスチュワードのグループに、不必要なワークスペース全体の管理権限を与えず、担当領域の共有を作成・管理させたいと考えています。\n\n共有の作成を可能にするロールまたは権限はどれですか。",
+ "options_ja": [
+  "共有管理は委譲できないため、ワークスペース管理者でなければならない。",
+  "ワークスペースレベルのMANAGE SHARES権限を付与する。",
+  "メタストア管理者であるか、Unity CatalogメタストアのCREATE SHARE権限を持つ。",
+  "対象データを含むカタログのUSE CATALOGがあれば共有を作成できる。"
+ ],
+ "explanation_ja": "共有の作成はUnity CatalogメタストアのCREATE SHAREで委譲できます。ワークスペース管理者であることとは別の権限です。既存共有の管理や共有へオブジェクトを追加する際には、所有権や対象データの権限なども確認します。この設問では「作成できる権限」を選びます。",
+ "distractors_ja": [
+  "共有の作成はCREATE SHAREで委譲でき、ワークスペース管理者だけに限定されません。",
+  "共有作成に使う正式な権限はメタストアのCREATE SHAREであり、この名称ではありません。",
+  "メタストア管理者またはCREATE SHAREの付与により、共有の作成が可能になります。",
+  "カタログを使用する権限だけでは、メタストア上に共有を作成する権限は得られません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/opensharing/create-share",
+ "references": [
+  "https://docs.databricks.com/aws/en/opensharing/create-share",
+  "https://docs.databricks.com/aws/en/opensharing/set-up",
+  "https://docs.databricks.com/aws/en/data-governance/unity-catalog/access-control/privileges-reference",
+  "https://docs.databricks.com/aws/en/data-governance/unity-catalog/access-control/permissions-concepts"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\noutcome",
+ "stem_ja": "「outcome」の意味として最も適切なものを選んでください。",
+ "options": [
+  "結果・達成した成果",
+  "出所・来歴・情報の由来",
+  "出力の書式を示す実例",
+  "数える・件数"
+ ],
+ "options_ja": [
+  "結果・達成した成果",
+  "出所・来歴・情報の由来",
+  "出力の書式を示す実例",
+  "数える・件数"
+ ],
+ "explanation_ja": "outcome ＝ 結果・達成した成果。",
+ "distractors_ja": [
+  "正解。outcome は「結果・達成した成果」です。",
+  "これは provenance の意味です。outcome は「結果・達成した成果」です。",
+  "これは formatting-examples の意味です。outcome は「結果・達成した成果」です。",
+  "これは count の意味です。outcome は「結果・達成した成果」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

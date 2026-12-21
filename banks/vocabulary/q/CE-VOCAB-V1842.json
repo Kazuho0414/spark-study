@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\ntool output",
+ "stem_ja": "「tool output」の意味として最も適切なものを選んでください。",
+ "options": [
+  "ツールの引数や構造の仕様",
+  "ツールの用途・入力・返却内容を説明する文",
+  "依頼をどこへ振り分けるかの判断規則",
+  "ツールから返ってきた出力"
+ ],
+ "options_ja": [
+  "ツールの引数や構造の仕様",
+  "ツールの用途・入力・返却内容を説明する文",
+  "依頼をどこへ振り分けるかの判断規則",
+  "ツールから返ってきた出力"
+ ],
+ "explanation_ja": "tool output ＝ ツールから返ってきた出力。\nMCPはツール接続の規約、toolは呼び出す機能、serverは機能を提供する側。",
+ "distractors_ja": [
+  "これは tool schema の意味です。tool output は「ツールから返ってきた出力」です。",
+  "これは tool description の意味です。tool output は「ツールから返ってきた出力」です。",
+  "これは routing logic の意味です。tool output は「ツールから返ってきた出力」です。",
+  "正解。tool output は「ツールから返ってきた出力」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

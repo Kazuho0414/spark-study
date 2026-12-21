@@ -1,0 +1,46 @@
+{
+ "stem": "A quality check examines a DoubleType column reading that can contain ordinary numbers, IEEE NaN, or SQL NULL. The engineer needs a Boolean flag that is true only for NaN. It must not flag an ordinary number or SQL NULL as NaN. Assume pyspark.sql.functions is imported as F. Which expression should be selected?",
+ "options": [
+  "F.col(\"reading\").isNull()",
+  "F.col(\"reading\").isNotNull()",
+  "F.isnan(\"reading\")",
+  "~F.isnan(\"reading\")"
+ ],
+ "stem_ja": "A quality check examines a DoubleType column reading that can contain ordinary numbers, IEEE NaN, or SQL NULL. The engineer needs a Boolean flag that is true only for NaN. It must not flag an ordinary number or SQL NULL as NaN. Assume pyspark.sql.functions is imported as F. Which expression should be selected?",
+ "options_ja": [
+  "F.col(\"reading\").isNull()",
+  "F.col(\"reading\").isNotNull()",
+  "F.isnan(\"reading\")",
+  "~F.isnan(\"reading\")"
+ ],
+ "explanation_ja": "浮動小数のNaN判定にはisnanを使う。SQL NULLかどうかを判定するisNullとは別の条件。",
+ "distractors_ja": [
+  "isNullはSQL NULLを判定しNaNのflagではない。",
+  "isNotNullは通常の数値もtrueにする。",
+  "正答。isnanがNaNのみをtrueにする。",
+  "否定なのでNaN以外がtrueになる。"
+ ],
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.functions.isnan.html"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.functions.isnan.html",
+ "validation": "公式文書と選択肢の整合性を確認。実行未検証。",
+ "revision": null,
+ "images": [],
+ "feedback_ja": {
+  "stem": "品質チェックで、通常の数値、IEEE NaN、SQL NULLが入り得るDoubleType列readingを調べます。NaNの場合だけtrueとなるBooleanフラグが必要です。通常の数値やSQL NULLをNaNとして判定してはいけません。pyspark.sql.functionsはFとしてインポート済みとします。どの式を選択すべきですか？",
+  "options": [
+   "F.col(\"reading\").isNull()",
+   "F.col(\"reading\").isNotNull()",
+   "F.isnan(\"reading\")",
+   "~F.isnan(\"reading\")"
+  ],
+  "explanation": "NaNの判定にはisnanを使います。SQLのnullを判定するisNullとは別です。数値の異常と欠損を同じ条件で扱わないようにします。",
+  "reasons": [
+   "isNullはSQL NULLを判定しNaNのflagではない。",
+   "isNotNullは通常の数値もtrueにする。",
+   "isnanがNaNのみをtrueにする。",
+   "否定なのでNaN以外がtrueになる。"
+  ]
+ }
+}

@@ -1,0 +1,32 @@
+{
+ "stem": "A data engineering team is comparing Lakeflow Spark Declarative Pipelines with directly implemented Spark Structured Streaming applications. The solution contains multiple dependent streaming and batch transformations.\n\nWhich statement correctly describes the operational difference between these approaches?",
+ "options": [
+  "A. Lakeflow Spark Declarative Pipelines automatically support every type of schema evolution, whereas Structured Streaming always requires manual schema management.",
+  "B. Structured Streaming processes continuous data, whereas Lakeflow Spark Declarative Pipelines support only batch processing.",
+  "C. Lakeflow Spark Declarative Pipelines automatically determine and orchestrate dependencies among pipeline datasets, whereas multiple Structured Streaming queries must be coordinated explicitly through application code or an orchestration service.",
+  "D. Lakeflow Spark Declarative Pipelines can write to Delta Lake, whereas Structured Streaming cannot use Delta Lake as a sink."
+ ],
+ "stem_ja": "データエンジニアリングチームは、Lakeflow Spark Declarative Pipelinesと、直接実装したSpark Structured Streamingアプリを比較しています。複数の依存するストリーミング変換・バッチ変換が含まれます。\n\n両方式の運用上の違いを正しく説明したものはどれですか。",
+ "options_ja": [
+  "宣言型パイプラインはすべてのスキーマ進化に自動対応し、Structured Streamingは常に手動管理である。",
+  "Structured Streamingは継続処理、宣言型パイプラインはバッチだけに対応する。",
+  "宣言型パイプラインはデータセットの依存関係を自動判定して実行を調整し、複数のStructured Streamingクエリはコードやオーケストレーションサービスで明示的に調整する。",
+  "宣言型パイプラインはDelta Lakeへ書けるが、Structured StreamingはDeltaをシンクにできない。"
+ ],
+ "explanation_ja": "宣言型パイプラインは、データセットの定義と参照から依存関係を把握し、実行・更新を管理します。独立したStructured Streamingクエリを組み合わせる場合は、開始・順序・障害復旧などの連携を自分で設計します。対応する処理形式の違いではなく、管理・オーケストレーションの違いです。",
+ "distractors_ja": [
+  "すべてのスキーマ変更へ無条件対応するわけではなく、Structured Streamingにも自動化の設定があります。",
+  "宣言型パイプラインもストリーミングとバッチの両方を扱えるため、バッチ限定ではありません。",
+  "宣言から依存関係を管理する仕組みと、個別クエリを自分で連携する仕組みを正しく区別しています。",
+  "Structured StreamingもDelta Lakeをシンクとして使用できます。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/ldp/concepts",
+ "references": [
+  "https://docs.databricks.com/aws/en/ldp/concepts",
+  "https://docs.databricks.com/aws/en/data-engineering/procedural-vs-declarative",
+  "https://docs.databricks.com/aws/en/structured-streaming/delta-lake",
+  "https://docs.databricks.com/aws/en/ldp/workflows"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

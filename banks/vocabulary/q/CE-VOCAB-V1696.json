@@ -1,0 +1,26 @@
+{
+ "stem": "この語彙は何か？\nengineering-documentation",
+ "stem_ja": "「engineering-documentation」の意味として最も適切なものを選んでください。",
+ "options": [
+  "技術設計や仕様に関する文書",
+  "文書・文書化・ドキュメント",
+  "情報源・元データ・ソース",
+  "短い抜粋・コードや文書の断片"
+ ],
+ "options_ja": [
+  "技術設計や仕様に関する文書",
+  "文書・文書化・ドキュメント",
+  "情報源・元データ・ソース",
+  "短い抜粋・コードや文書の断片"
+ ],
+ "explanation_ja": "engineering-documentation ＝ 技術設計や仕様に関する文書。\nsourceは情報源、document/corpusは文書、indexは検索用構造。",
+ "distractors_ja": [
+  "正解。engineering-documentation は「技術設計や仕様に関する文書」です。",
+  "これは document の意味です。engineering-documentation は「技術設計や仕様に関する文書」です。",
+  "これは source の意味です。engineering-documentation は「技術設計や仕様に関する文書」です。",
+  "これは snippet の意味です。engineering-documentation は「技術設計や仕様に関する文書」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "retired": true
+}

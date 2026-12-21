@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nguidance",
+ "stem_ja": "「guidance」の意味として最も適切なものを選んでください。",
+ "options": [
+  "組み込みの・標準で備わっている",
+  "調整する・チューニング",
+  "対象となる資格がある・適格性",
+  "指針・案内する・ガイドライン"
+ ],
+ "options_ja": [
+  "組み込みの・標準で備わっている",
+  "調整する・チューニング",
+  "対象となる資格がある・適格性",
+  "指針・案内する・ガイドライン"
+ ],
+ "explanation_ja": "guidance ＝ 指針・案内する・ガイドライン。",
+ "distractors_ja": [
+  "これは built-in の意味です。guidance は「指針・案内する・ガイドライン」です。",
+  "これは tune の意味です。guidance は「指針・案内する・ガイドライン」です。",
+  "これは eligible の意味です。guidance は「指針・案内する・ガイドライン」です。",
+  "正解。guidance は「指針・案内する・ガイドライン」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

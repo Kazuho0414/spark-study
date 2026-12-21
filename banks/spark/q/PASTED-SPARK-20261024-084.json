@@ -1,0 +1,58 @@
+{
+ "stem": "A Spark application running in Client Mode is experiencing performance issues because the driver process is constrained by limited resources.\n\nThe client machine cannot be upgraded, while cluster nodes have sufficient driver resources. What is the best way to resolve this problem?",
+ "options": [
+  "A.\nAdd more executor instances to the cluster.",
+  "B.\nIncrease the driver memory on the client machine.",
+  "C.\nSwitch the deployment mode to cluster mode.",
+  "D.\nSwitch the deployment mode to local mode."
+ ],
+ "explanation_ja": "client側を増強できない条件ではdriverをクラスタ側へ移すcluster modeが選択肢。",
+ "distractors_ja": [
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/submitting-applications.html",
+ "source_explanation": null,
+ "source_option_explanations": null,
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/submitting-applications.html",
+  "https://spark.apache.org/docs/latest/submitting-applications.html#launching-applications-with-spark-submit"
+ ],
+ "images": [],
+ "revision": {
+  "id": "20261025-r1",
+  "reason": "driverメモリを増やす選択肢Bも状況によって有効なため、client側を増強できずclusterに余力がある前提を追記。",
+  "sources": [
+   "https://spark.apache.org/docs/3.5.6/submitting-applications.html"
+  ],
+  "original_stem": "A Spark application running in Client Mode is experiencing performance issues because the driver process is constrained by limited resources.\n\nWhat is the best way to resolve this problem?",
+  "original_options": [
+   "A.\nAdd more executor instances to the cluster.",
+   "B.\nIncrease the driver memory on the client machine.",
+   "C.\nSwitch the deployment mode to cluster mode.",
+   "D.\nSwitch the deployment mode to local mode."
+  ],
+  "original_correct": [
+   "C"
+  ]
+ },
+ "validation": "公式仕様に基づき訂正。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "クライアントモードで動作するSparkアプリケーションで、Driverプロセスがリソース不足に制約され、性能問題が発生しています。\n\nクライアントマシンは増強できませんが、クラスターノードにはDriverに十分なリソースがあります。解決する最もよい方法はどれですか？",
+  "options": [
+   "クラスターのExecutorインスタンス数を増やす。",
+   "クライアントマシンのDriverメモリを増やす。",
+   "デプロイモードをクラスターモードに切り替える。",
+   "デプロイモードをローカルモードに切り替える。"
+  ],
+  "explanation": "ドライバーの問題はエグゼキューターを増やすだけでは解消しません。clusterモードなら、資源のあるクラスター側にドライバーを配置できます。",
+  "reasons": [
+   "エグゼキューターの増加はドライバー自身のメモリを増やしません。",
+   "クライアントを増強できないという条件に反します。",
+   "利用可能なクラスター資源をドライバーに割り当てられます。",
+   "制約のあるクライアント上に処理を集めるため、目的に合いません。"
+  ]
+ }
+}

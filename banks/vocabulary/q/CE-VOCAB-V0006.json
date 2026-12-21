@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nwhich",
+ "stem_ja": "「which」の意味として最も適切なものを選んでください。",
+ "options": [
+  "各〜・それぞれ",
+  "〜かどうか",
+  "〜せずに・〜なしで",
+  "どの・どれが"
+ ],
+ "options_ja": [
+  "各〜・それぞれ",
+  "〜かどうか",
+  "〜せずに・〜なしで",
+  "どの・どれが"
+ ],
+ "explanation_ja": "which ＝ どの・どれが。",
+ "distractors_ja": [
+  "これは each の意味です。which は「どの・どれが」です。",
+  "これは whether の意味です。which は「どの・どれが」です。",
+  "これは without の意味です。which は「どの・どれが」です。",
+  "正解。which は「どの・どれが」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

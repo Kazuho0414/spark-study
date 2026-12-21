@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nuser feedback",
+ "stem_ja": "「user feedback」の意味として最も適切なものを選んでください。",
+ "options": [
+  "実験・評価実行のまとまり",
+  "データセット・評価用のデータ集合",
+  "得点・評価値・評価する",
+  "利用者からの評価や反応"
+ ],
+ "options_ja": [
+  "実験・評価実行のまとまり",
+  "データセット・評価用のデータ集合",
+  "得点・評価値・評価する",
+  "利用者からの評価や反応"
+ ],
+ "explanation_ja": "user feedback ＝ 利用者からの評価や反応。",
+ "distractors_ja": [
+  "これは experiment の意味です。user feedback は「利用者からの評価や反応」です。",
+  "これは dataset の意味です。user feedback は「利用者からの評価や反応」です。",
+  "これは score の意味です。user feedback は「利用者からの評価や反応」です。",
+  "正解。user feedback は「利用者からの評価や反応」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

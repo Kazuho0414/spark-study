@@ -1,0 +1,35 @@
+{
+ "stem": "Which Databricks Jobs REST API endpoint is specifically designed to retrieve a job definition so that the notebook tasks configured in a multi-task job can be inspected?",
+ "options": [
+  "A. `/jobs/runs/list`",
+  "B. `/jobs/list`",
+  "C. `/jobs/runs/get`",
+  "D. `/jobs/get`"
+ ],
+ "stem_ja": "複数タスクを持つジョブに設定されたノートブックタスクを確認するため、ジョブ定義を取得したいと考えています。この目的のために設計されたDatabricks Jobs REST APIのエンドポイントはどれですか。",
+ "options_ja": [
+  "`/jobs/runs/list`",
+  "`/jobs/list`",
+  "`/jobs/runs/get`",
+  "`/jobs/get`"
+ ],
+ "explanation_ja": "取得したいのは実行履歴ではなく、保存済みジョブの設定です。`/jobs/get`の応答に含まれるタスク設定から、notebook_pathなどを確認します。「ジョブ定義はjobs/get、個々の実行はjobs/runs/get」と区別します。",
+ "distractors_ja": [
+  "実行の一覧を取得するもので、特定ジョブの定義取得ではありません。",
+  "ジョブ一覧用であり、特定ジョブの設定取得にはjobs/getが直接的です。",
+  "実行情報を取得するエンドポイントで、保存済みの定義とは対象が違います。",
+  "指定したジョブの定義と、そのタスク設定を取得できます。"
+ ],
+ "source_url": "https://docs.databricks.com/api/workspace/jobs/get?utm_source=chatgpt.com",
+ "references": [
+  "https://docs.databricks.com/api/workspace/jobs/get?utm_source=chatgpt.com",
+  "https://docs.databricks.com/api/workspace/jobs/get",
+  "https://docs.databricks.com/api/workspace/jobs/list?utm_source=chatgpt.com",
+  "https://docs.databricks.com/api/workspace/jobs/list",
+  "https://docs.databricks.com/api/workspace/jobs/getrun?utm_source=chatgpt.com",
+  "https://docs.databricks.com/api/workspace/jobs/getrun",
+  "https://www.databricks.com/sites/default/files/2026-07/databricks-certified-data-engineer-professional-exam-guide-july-3-2026.pdf"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nground",
+ "stem_ja": "「ground」の意味として最も適切なものを選んでください。",
+ "options": [
+  "関連する・関連性が高い",
+  "正しい・訂正する・正確性",
+  "応答する・応答",
+  "根拠に結び付ける・根拠に基づく"
+ ],
+ "options_ja": [
+  "関連する・関連性が高い",
+  "正しい・訂正する・正確性",
+  "応答する・応答",
+  "根拠に結び付ける・根拠に基づく"
+ ],
+ "explanation_ja": "ground ＝ 根拠に結び付ける・根拠に基づく。\naccurate/correctは正しさ、relevantは質問との関連性。もっともらしさとも分ける。",
+ "distractors_ja": [
+  "これは relevant の意味です。ground は「根拠に結び付ける・根拠に基づく」です。",
+  "これは correct の意味です。ground は「根拠に結び付ける・根拠に基づく」です。",
+  "これは respond の意味です。ground は「根拠に結び付ける・根拠に基づく」です。",
+  "正解。ground は「根拠に結び付ける・根拠に基づく」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

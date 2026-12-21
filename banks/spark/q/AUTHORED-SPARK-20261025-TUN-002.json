@@ -1,0 +1,46 @@
+{
+ "stem": "A PySpark application runs in YARN containers. Executors are killed for exceeding container physical memory while JVM heap usage remains well below its limit. Logs show that Python worker processes consume most of the extra memory. spark.executor.pyspark.memory is not set. Which setting most directly increases the container allowance covering this non-JVM memory?",
+ "options": [
+  "spark.driver.memory",
+  "spark.sql.autoBroadcastJoinThreshold",
+  "spark.executor.memoryOverhead",
+  "spark.sql.shuffle.partitions"
+ ],
+ "stem_ja": "A PySpark application runs in YARN containers. Executors are killed for exceeding container physical memory while JVM heap usage remains well below its limit. Logs show that Python worker processes consume most of the extra memory. spark.executor.pyspark.memory is not set. Which setting most directly increases the container allowance covering this non-JVM memory?",
+ "options_ja": [
+  "spark.driver.memory",
+  "spark.sql.autoBroadcastJoinThreshold",
+  "spark.executor.memoryOverhead",
+  "spark.sql.shuffle.partitions"
+ ],
+ "explanation_ja": "YARNではexecutor memoryOverheadがJVM heap以外の追加メモリを確保する。executor.pyspark.memory未設定ならPython workerのメモリもこの枠を使う。JVM heap不足とcontainer physical memory超過を区別する。",
+ "distractors_ja": [
+  "driverのheapであり、executor containerのPython worker枠を増やさない。",
+  "joinのbroadcast判断サイズでありcontainer memory allowanceの設定ではない。",
+  "正解。条件にあるPython worker等の非JVM消費を含む追加枠を調整する。",
+  "shuffleのparallelism設定であり、非JVM枠そのものではない。"
+ ],
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/configuration.html"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/configuration.html",
+ "validation": "公式文書と選択肢の整合性を確認。実行未検証。",
+ "revision": null,
+ "images": [],
+ "feedback_ja": {
+  "stem": "PySparkアプリケーションがYARNコンテナーで動作しています。JVMヒープの使用量は上限を十分下回っているのに、コンテナーの物理メモリ上限を超えたため、Executorが強制終了されます。ログでは、追加のメモリの大部分をPython Workerプロセスが使用しています。spark.executor.pyspark.memoryは未設定です。このJVM外のメモリをカバーするコンテナーの許容量を、最も直接的に増やす設定はどれですか？",
+  "options": [
+   "spark.driver.memory",
+   "spark.sql.autoBroadcastJoinThreshold",
+   "spark.executor.memoryOverhead",
+   "spark.sql.shuffle.partitions"
+  ],
+  "explanation": "spark.executor.memoryOverheadは、JVMヒープ外も含む追加メモリの枠です。pyspark.memory未設定ならPythonワーカーもこの枠を使うため、ヒープ不足とコンテナー全体の不足を区別します。",
+  "reasons": [
+   "ドライバーのheapであり、エグゼキューター containerのPython ワーカー枠を増やさない。",
+   "joinのbroadcast判断サイズでありcontainer メモリ allowanceの設定ではない。",
+   "条件にあるPython ワーカー等の非JVM消費を含む追加枠を調整する。",
+   "shuffleのparallelism設定であり、非JVM枠そのものではない。"
+  ]
+ }
+}

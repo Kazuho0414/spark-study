@@ -1,0 +1,36 @@
+{
+ "stem": "An enterprise is migrating thousands of tables and views into a medallion architecture:\n\n- \nBronze contains raw data and is primarily accessed by production data-engineering workloads.\n\n- \nSilver contains validated and pseudonymized data used by data engineering and machine learning teams.\n\n- \nGold contains anonymized, business-ready data used for BI and reporting.\n\nPII exists throughout the architecture, but approved pseudonymization and anonymization controls apply to the silver and gold layers.\n\nWhich Unity Catalog design best balances security, storage isolation, discoverability, and collaboration?",
+ "options": [
+  "A. Organize the layers into appropriate Unity Catalog catalogs and schemas, apply group-based privileges at those boundaries, and configure separate managed storage locations where physical isolation is required.",
+  "B. Treat catalogs and schemas only as naming constructs because their organization does not affect security or discoverability.",
+  "C. Place every production table in one schema and grant all users access so they can discover all lakehouse data.",
+  "D. Store all production tables in the default schema and DBFS root because this provides the strongest managed-table security.",
+  "E. Create a separate catalog or schema for nearly every table because all tables must use the same storage container as their parent schema."
+ ],
+ "stem_ja": "企業が、数千のテーブルとビューをメダリオンアーキテクチャへ移行しています。\n\n- bronzeは生データを含み、主に本番のデータエンジニアリング処理が利用する。\n- silverは検証・仮名化されたデータを含み、データエンジニアリングと機械学習チームが利用する。\n- goldは匿名化された業務利用可能なデータを含み、BIとレポートで利用する。\n\nアーキテクチャ全体にPIIが存在しますが、silverとgoldには承認済みの仮名化・匿名化制御が適用されています。\n\nセキュリティ、ストレージ分離、発見しやすさ、共同作業を最もよく両立するUnity Catalogの設計はどれですか。",
+ "options_ja": [
+  "各層を適切なUnity Catalogのカタログとスキーマへ整理し、その境界でグループベースの権限を適用する。物理分離が必要な場合は、個別の管理ストレージ場所を設定する。",
+  "カタログとスキーマの構成は安全性や発見しやすさに影響しないため、名前付けだけの仕組みとして扱う。",
+  "Lakehouseの全データを見つけられるよう、全本番テーブルを1つのスキーマへ置き、全ユーザーにアクセス権を与える。",
+  "最も強い管理テーブルのセキュリティが得られるため、全本番テーブルをdefaultスキーマとDBFSルートへ保存する。",
+  "すべてのテーブルは親スキーマと同じストレージコンテナーを使う必要があるため、ほぼ各テーブルに専用のカタログまたはスキーマを作る。"
+ ],
+ "explanation_ja": "カタログ・スキーマは、名前の整理だけでなく権限の境界です。層や利用主体に合わせてまとめ、グループへ必要な権限を付与します。物理的な保存先も必要に応じて分離できます。全員へ広く開放する方法や、テーブルごとに過剰分割する方法を避けます。",
+ "distractors_ja": [
+  "権限・整理・必要な物理分離を、適切な粒度で設計できます。",
+  "権限の継承や探索の単位なので、単なるラベルではありません。",
+  "PIIを含む全データへの無制限アクセスは、安全性の要件に反します。",
+  "defaultやDBFSルートへの集約が、最も安全な設計になるわけではありません。",
+  "必ず同じコンテナーという前提が誤りで、過剰な分割は管理を複雑にします。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/data-governance/unity-catalog/best-practices",
+ "references": [
+  "https://docs.databricks.com/aws/en/data-governance/unity-catalog/best-practices",
+  "https://docs.databricks.com/aws/en/lakehouse-architecture/deployment-guide/unity-catalog",
+  "https://docs.databricks.com/aws/en/connect/unity-catalog/cloud-storage/managed-storage",
+  "https://docs.databricks.com/aws/en/lakehouse/medallion",
+  "https://docs.databricks.com/aws/en/data-governance/unity-catalog/manage-privileges"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

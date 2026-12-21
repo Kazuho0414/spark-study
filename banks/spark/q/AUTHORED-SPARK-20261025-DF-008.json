@@ -1,0 +1,46 @@
+{
+ "stem": "A developer needs to retain every source row whose ID appears in a reference DataFrame, without adding reference columns or multiplying rows because the reference contains duplicates:\n\n```python\nsource = spark.createDataFrame([(1, \"a\"), (1, \"b\"), (2, \"c\")], \"id INT, tag STRING\")\nreference = spark.createDataFrame([(1,), (1,)], \"id INT\")\nresult = source.join(reference, \"id\", \"left_semi\")\n```\n\nIgnoring row order, which rows and columns does `result` contain in Spark 3.5.6?",
+ "options": [
+  "Two rows: (1, \"a\") and (1, \"b\"); columns id and tag.",
+  "Three rows: (1, \"a\"), (1, \"b\"), and (2, \"c\"); columns id and tag.",
+  "One row: (1, \"a\"); columns id and tag.",
+  "Four rows: (1, \"a\") twice and (1, \"b\") twice; columns id and tag."
+ ],
+ "stem_ja": "A developer needs to retain every source row whose ID appears in a reference DataFrame, without adding reference columns or multiplying rows because the reference contains duplicates:\n\n```python\nsource = spark.createDataFrame([(1, \"a\"), (1, \"b\"), (2, \"c\")], \"id INT, tag STRING\")\nreference = spark.createDataFrame([(1,), (1,)], \"id INT\")\nresult = source.join(reference, \"id\", \"left_semi\")\n```\n\nIgnoring row order, which rows and columns does `result` contain in Spark 3.5.6?",
+ "options_ja": [
+  "Two rows: (1, \"a\") and (1, \"b\"); columns id and tag.",
+  "Three rows: (1, \"a\"), (1, \"b\"), and (2, \"c\"); columns id and tag.",
+  "One row: (1, \"a\"); columns id and tag.",
+  "Four rows: (1, \"a\") twice and (1, \"b\") twice; columns id and tag."
+ ],
+ "explanation_ja": "left_semiは右側の一致存在を判定し、左側行と左側列だけを返す。右側の重複による出力増殖はなく、左側でtagの異なる2行は両方保持される。",
+ "distractors_ja": [
+  "正答。一致がある左側2行を各1回保持する。",
+  "id=2は右側に一致がなく削除される。",
+  "左側行をid単位でdropDuplicatesする操作ではない。",
+  "通常inner joinの多対多増殖に近い結果でsemiとは異なる。"
+ ],
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.join.html"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.join.html",
+ "validation": "公式文書と選択肢の整合性を確認。実行未検証。",
+ "revision": null,
+ "images": [],
+ "feedback_ja": {
+  "stem": "開発者は、参照DataFrameにIDが存在する入力元の行をすべて残す必要があります。参照側の列を追加したり、参照側の重複によって行を増やしたりしてはいけません。\n\n```python\nsource = spark.createDataFrame([(1, \"a\"), (1, \"b\"), (2, \"c\")], \"id INT, tag STRING\")\nreference = spark.createDataFrame([(1,), (1,)], \"id INT\")\nresult = source.join(reference, \"id\", \"left_semi\")\n```\n\n行の順序を無視すると、Spark 3.5.6でresultにはどの行と列が含まれますか？",
+  "options": [
+   "2行：(1, \"a\")、(1, \"b\")。列はidとtag。",
+   "3行：(1, \"a\")、(1, \"b\")、(2, \"c\")。列はidとtag。",
+   "1行：(1, \"a\")。列はidとtag。",
+   "4行：(1, \"a\")が2回、(1, \"b\")が2回。列はidとtag。"
+  ],
+  "explanation": "left_semiは右側に一致が存在する左行だけを返し、右側の列は追加しません。右側が重複していても左行を増殖させず、左の2行はそれぞれ残ります。",
+  "reasons": [
+   "一致がある左側2行を各1回保持する。",
+   "id=2は右側に一致がなく削除される。",
+   "左側行をid単位でdropDuplicatesする操作ではない。",
+   "通常inner joinの多対多増殖に近い結果でsemiとは異なる。"
+  ]
+ }
+}

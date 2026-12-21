@@ -1,0 +1,32 @@
+{
+ "stem": "A data engineer has configured multiple deployment targets in a Declarative Automation Bundle’s `databricks.yml` file. The bundle has already been deployed to the production workspace.\n\nThe engineer now needs to trigger the deployed job whose bundle resource key is `my_project_job`, using the configuration associated with the `prod` target.\n\nWhich Databricks CLI command should the engineer run?",
+ "options": [
+  "A.\n\n```\ndatabricks job run my_project_job --env prod\n```",
+  "B.\n\n```\ndatabricks execute my_project_job -e prod\n```",
+  "C.\n\n```\ndatabricks run my_project_job -t prod\n```",
+  "D.\n\n```\ndatabricks bundle run my_project_job -t prod\n```"
+ ],
+ "stem_ja": "データエンジニアは、Declarative Automation Bundleのdatabricks.ymlに複数のデプロイターゲットを設定しています。バンドルは既に本番ワークスペースへデプロイ済みです。\n\nprodターゲットの設定を使い、リソースキーmy_project_jobで定義されたデプロイ済みジョブを起動する必要があります。\n\n実行するDatabricks CLIコマンドはどれですか。",
+ "options_ja": [
+  "```\ndatabricks job run my_project_job --env prod\n```",
+  "```\ndatabricks execute my_project_job -e prod\n```",
+  "```\ndatabricks run my_project_job -t prod\n```",
+  "```\ndatabricks bundle run my_project_job -t prod\n```"
+ ],
+ "explanation_ja": "デプロイ済みバンドルのジョブをリソースキーで動かす操作はdatabricks bundle runです。-t prodでターゲットを選びます。ワークスペースのジョブIDを直接使うjobs run-nowと、バンドルのリソースキーを解決するbundle runを区別してください。",
+ "distractors_ja": [
+  "databricks job runと--envは、このバンドル実行の正しいコマンド・オプションではありません。",
+  "databricks executeという形でバンドルリソースを実行するコマンドではありません。",
+  "bundleというコマンドグループが抜けており、リソースキーを指定する実行構文ではありません。",
+  "bundle runでリソースを実行し、-t prodで既存の本番ターゲットを選択します。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/dev-tools/cli/bundle-commands",
+ "references": [
+  "https://docs.databricks.com/aws/en/dev-tools/cli/bundle-commands",
+  "https://docs.databricks.com/aws/en/dev-tools/bundles/reference",
+  "https://docs.databricks.com/aws/en/dev-tools/bundles/work-tasks",
+  "https://docs.databricks.com/aws/en/dev-tools/bundles/settings"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

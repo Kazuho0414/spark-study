@@ -1,0 +1,60 @@
+{
+ "stem": "A data analyst is working with a DataFrame named dates_df and needs to create a new column called date, derived from the existing timestamp column. The new column must have Spark DateType.\n\nWhich code snippet should be used to extract the date portion from the timestamp?",
+ "options": [
+  "A.\ndates_df.withColumn(\"date\", f.unix_timestamp(\"timestamp\")).show()",
+  "B.\ndates_df.withColumn(\"date\", f.to_date(\"timestamp\")).show()",
+  "C.\ndates_df.withColumn(\"date\", f.date_format(\"timestamp\", \"yyyy-MM-dd\")).show()",
+  "D.\ndates_df.withColumn(\"date\", f.from_unixtime(\"timestamp\")).show()"
+ ],
+ "explanation_ja": "DateTypeが必要ならto_date。date_formatは文字列を作る。",
+ "distractors_ja": [
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.functions.to_date.html",
+ "source_explanation": null,
+ "source_option_explanations": null,
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.functions.to_date.html",
+  "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.functions.date_format.html",
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.functions.to_date.html"
+ ],
+ "images": [],
+ "revision": {
+  "id": "20261025-r1",
+  "reason": "date_formatは文字列を返すため、設問でDateTypeの出力を明記。",
+  "sources": [
+   "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.functions.to_date.html",
+   "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.functions.date_format.html"
+  ],
+  "original_stem": "A data analyst is working with a DataFrame named dates_df and needs to create a new column called date, derived from the existing timestamp column.\n\nWhich code snippet should be used to extract the date portion from the timestamp?",
+  "original_options": [
+   "A.\ndates_df.withColumn(\"date\", f.unix_timestamp(\"timestamp\")).show()",
+   "B.\ndates_df.withColumn(\"date\", f.to_date(\"timestamp\")).show()",
+   "C.\ndates_df.withColumn(\"date\", f.date_format(\"timestamp\", \"yyyy-MM-dd\")).show()",
+   "D.\ndates_df.withColumn(\"date\", f.from_unixtime(\"timestamp\")).show()"
+  ],
+  "original_correct": [
+   "B"
+  ]
+ },
+ "validation": "公式仕様に基づき訂正。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "データアナリストがdates_dfというDataFrameを扱っています。既存のtimestamp列からdateという新しい列を作成する必要があり、新しい列はSparkのDateTypeでなければなりません。\n\nタイムスタンプから日付部分を取り出すには、どのコードを使用しますか。",
+  "options": [
+   "dates_df.withColumn(\"date\", f.unix_timestamp(\"timestamp\")).show()",
+   "dates_df.withColumn(\"date\", f.to_date(\"timestamp\")).show()",
+   "dates_df.withColumn(\"date\", f.date_format(\"timestamp\", \"yyyy-MM-dd\")).show()",
+   "dates_df.withColumn(\"date\", f.from_unixtime(\"timestamp\")).show()"
+  ],
+  "explanation": "見た目が日付でも、文字列とDateTypeは別です。to_dateは日付型を返し、date_formatは書式化した文字列を返します。",
+  "reasons": [
+   "結果は秒数の数値で、日付型ではありません。",
+   "日付部分をDateTypeとして作ります。",
+   "日付に見えても結果はStringTypeです。",
+   "UNIX秒からの変換用で、今回のDateType生成に適しません。"
+  ]
+ }
+}

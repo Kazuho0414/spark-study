@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nrelevant",
+ "stem_ja": "「relevant」の意味として最も適切なものを選んでください。",
+ "options": [
+  "関連する・関連性が高い",
+  "正確な・正確に・正確性",
+  "もっともらしい・一見妥当に見える",
+  "忠実な・根拠に忠実であること"
+ ],
+ "options_ja": [
+  "関連する・関連性が高い",
+  "正確な・正確に・正確性",
+  "もっともらしい・一見妥当に見える",
+  "忠実な・根拠に忠実であること"
+ ],
+ "explanation_ja": "relevant ＝ 関連する・関連性が高い。\naccurate/correctは正しさ、relevantは質問との関連性。もっともらしさとも分ける。",
+ "distractors_ja": [
+  "正解。relevant は「関連する・関連性が高い」です。",
+  "これは accurate の意味です。relevant は「関連する・関連性が高い」です。",
+  "これは plausible の意味です。relevant は「関連する・関連性が高い」です。",
+  "これは faithfulness の意味です。relevant は「関連する・関連性が高い」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

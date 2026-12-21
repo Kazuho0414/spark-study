@@ -1,0 +1,29 @@
+{
+ "stem": "An analyst needs to identify the owner of a managed table. Where can they inspect the table’s Owner field?",
+ "options": [
+  "On the table’s details page in Catalog Explorer.",
+  "On the database’s details page in Catalog Explorer.",
+  "On the schema’s details page in Catalog Explorer.",
+  "On a table details page in the SQL editor."
+ ],
+ "source_explanation": "Correct Answer\n\nA. On the table’s details page in Catalog Explorer.\n\nExam Reasoning Explanation\n\nThe analyst needs the owner of a specific table. In Catalog Explorer, selecting that table opens its object details, where its owner is displayed.\n\nKey Exam Clues\n\n- “Managed table” — target object: The requested ownership belongs to the table.\n\n- “Owner field” — interface clue: Points to the object details page in Catalog Explorer.\n\nWhy This Is Correct\n\nDatabricks documents that Catalog Explorer displays an object’s owner on its details page, generally on the Overview tab. Selecting the table gives the analyst the table owner.\n\nWhy the Other Options Are Not the Best Fit\n\n- Option B — Incorrect: A database page shows information about the database, not the individual table’s Owner field.\n\n- Option C — Incorrect: A schema page shows the schema’s owner. A schema can contain tables with different owners.\n\n- Option D — Incorrect as worded: The SQL editor does not provide the described table details page. SQL can retrieve the owner by running `DESCRIBE TABLE EXTENDED`, but that is a different approach.\n\nExam Trap\n\nDo not substitute the parent schema’s owner for the table’s owner. Also distinguish the Catalog Explorer Owner field from ownership metadata returned by a SQL command.\n\nFoundation Concept\n\nUnity Catalog tracks ownership at the object level. A catalog, schema, and table each have an owner, so inspect the object whose ownership the task asks about.\n\nReal-World Connection\n\nBefore requesting a change to a managed table, an analyst can open that table in Catalog Explorer and identify its owner. This directs the request to the responsible person or group.\n\nMemory Hook\n\nNeed a table’s Owner field? Open the table in Catalog Explorer.\n\n30-Second Exam Takeaway\n\nChoose A. Match both the object level—table—and the interface that displays its Owner field—Catalog Explorer.\n\nOfficial References\n\n[Databricks — Manage privileges in Unity Catalog](https://docs.databricks.com/aws/en/data-governance/unity-catalog/manage-privileges):\n\nSupports: Viewing an object’s owner in Catalog Explorer and the separate SQL method.\n\n[Databricks — DESCRIBE TABLE](https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-aux-describe-table):\n\nSupports: The distinction that the SQL editor can return table ownership metadata through `DESCRIBE TABLE EXTENDED`.\n\n[Databricks — Certified Data Analyst Associate exam guide](https://www.databricks.com/sites/default/files/2025-10/databricks-certified-data-analyst-associate-oct-2025.pdf):\n\nSupports: The Securing Data domain’s table ownership objective.",
+ "source_option_explanations": [
+  "Correct Answer\n\nA. On the table’s details page in Catalog Explorer.\n\nExam Reasoning Explanation\n\nThe analyst needs the owner of a specific table. In Catalog Explorer, selecting that table opens its object details, where its owner is displayed.\n\nKey Exam Clues\n\n- “Managed table” — target object: The requested ownership belongs to the table.\n\n- “Owner field” — interface clue: Points to the object details page in Catalog Explorer.\n\nWhy This Is Correct\n\nDatabricks documents that Catalog Explorer displays an object’s owner on its details page, generally on the Overview tab. Selecting the table gives the analyst the table owner.",
+  "Option B — Incorrect: A database page shows information about the database, not the individual table’s Owner field.",
+  "Option C — Incorrect: A schema page shows the schema’s owner. A schema can contain tables with different owners.",
+  "Option D — Incorrect as worded: The SQL editor does not provide the described table details page. SQL can retrieve the owner by running `DESCRIBE TABLE EXTENDED`, but that is a different approach."
+ ],
+ "references": [
+  "https://docs.databricks.com/aws/en/data-governance/unity-catalog/manage-privileges",
+  "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-aux-describe-table"
+ ],
+ "source_url": "https://www.udemy.com/course/databricks-certified-data-analyst-associate-practice-tests-z/",
+ "explanation_ja": "回答後の英語原文解説を参照してください。",
+ "distractors_ja": [
+  "原文解説を参照してください。",
+  "原文解説を参照してください。",
+  "原文解説を参照してください。",
+  "原文解説を参照してください。"
+ ],
+ "validation": "添付の英語原文と正答キーを保持。日本語の全文訳は未収録。原資料に由来する旧UI・用語を含みます。"
+}

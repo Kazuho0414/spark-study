@@ -1,0 +1,31 @@
+{
+ "stem": "A security team replaces a hard-coded JDBC password with a value stored in a Databricks secret scope. The active user has permission to read the secret, and the remaining JDBC configuration is valid.\n\n```\npassword = dbutils.secrets.get(\n    scope=\"db_creds\",\n    key=\"jdbc_password\"\n)\n \nprint(password)\n \ndf = (\n    spark.read\n        .format(\"jdbc\")\n        .option(\"url\", connection)\n        .option(\"dbtable\", tablename)\n        .option(\"user\", username)\n        .option(\"password\", password)\n        .load()\n)\n```\n\nWhat happens when this code runs?",
+ "options": [
+  "A. The JDBC read can authenticate successfully, and the notebook displays `[REDACTED]` instead of the password.",
+  "B. The notebook requests the password interactively and then stores an encoded version in DBFS.",
+  "C. The notebook requests the password interactively and displays the entered value in plain text.",
+  "D. The JDBC read can authenticate successfully, but the notebook displays the password in plain text."
+ ],
+ "stem_ja": "セキュリティチームは、ハードコードされたJDBCパスワードをDatabricksのシークレットスコープに保存した値へ置き換えます。実行ユーザーはそのシークレットを読み取る権限を持ち、それ以外のJDBC設定も有効です。\n\n```\npassword = dbutils.secrets.get(\n    scope=\"db_creds\",\n    key=\"jdbc_password\"\n)\n \nprint(password)\n \ndf = (\n    spark.read\n        .format(\"jdbc\")\n        .option(\"url\", connection)\n        .option(\"dbtable\", tablename)\n        .option(\"user\", username)\n        .option(\"password\", password)\n        .load()\n)\n```\n\nこのコードを実行すると、どうなりますか。",
+ "options_ja": [
+  "JDBC読取りは正常に認証でき、ノートブックにはパスワードの代わりに[REDACTED]が表示される。",
+  "ノートブックが対話的にパスワードを要求し、エンコードした値をDBFSへ保存する。",
+  "ノートブックが対話的にパスワードを要求し、入力した値を平文で表示する。",
+  "JDBC読取りは正常に認証できるが、ノートブックにはパスワードが平文で表示される。"
+ ],
+ "explanation_ja": "dbutils.secrets.getが返す実際の値をJDBCの認証に使える一方、ノートブックへそのまま出力した値は[REDACTED]に置換されます。値自体がその文字列へ変わったわけではありません。また、出力のマスキングは権限管理の代替ではなく、値を加工したすべての出力や外部転送を防ぐ保証もありません。「実行では本物、表示は伏字」と覚えます。",
+ "distractors_ja": [
+  "実際のシークレットで接続しつつ、直接のノートブック表示を伏せる動作を正しく説明しています。",
+  "getは保存済みの値をプログラムから取得します。対話入力やDBFSへの自動保存は行いません。",
+  "このコードは入力プロンプトを表示せず、直接の出力はシークレットマスキングの対象です。",
+  "接続はできますが、直接印字したシークレットはノートブック上で伏せられるため、平文表示という部分が誤りです。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/security/secrets/",
+ "references": [
+  "https://docs.databricks.com/aws/en/security/secrets/",
+  "https://docs.databricks.com/aws/en/security/secrets/example-secret-workflow",
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrameReader"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

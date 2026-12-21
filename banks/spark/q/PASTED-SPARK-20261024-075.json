@@ -1,0 +1,46 @@
+{
+ "stem": "A CSV file contains the following records:\n\nbambi, hello\nalladin, 20\n\nConsider the following code snippet:\n\nfrom pyspark.sql.types import *\nschema = StructType([StructField(\"name\", StringType()), StructField(\"age\", IntegerType())])\nspark.read.schema(schema).csv(path).collect()\n\nWhat will be returned when this code is executed?",
+ "options": [
+  "A.\n[Row(name='bambi'), Row(name='alladin', age=20)]",
+  "B.\n[Row(name='alladin', age=20)]",
+  "C.\n[Row(name='bambi', age=None), Row(name='alladin', age=20)]",
+  "D.\nThe code fails with an error because the CSV data does not match the defined schema."
+ ],
+ "explanation_ja": "既定のPERMISSIVE読取では型に合わないageをNULLにし、他の列は保持する。",
+ "distractors_ja": [
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/sql-data-sources-csv.html",
+ "source_explanation": "Correct answer: C\n\nWhy this option is correct\n\nWhen Spark reads CSV data using an explicit schema, it attempts to parse each column according to the defined data type. If a value cannot be converted to the specified type, Spark does not fail the job by default. Instead, the value is set to `null`.\n\nIn the question:\n\nSchema defined:\n\n- \n`name` → `StringType`\n\n- \n`age` → `IntegerType`\n\nCSV records:\n\n```\nbambi, hello\nalladin, 20\n```\n\nRow-by-row behavior:\n\nRow 1\n\n```\nbambi, hello\n```\n\n- \n`\"bambi\"` → valid `StringType`\n\n- \n`\"hello\"` → cannot be converted to `IntegerType`\n\nSpark converts the invalid integer value to `null`.\n\nResult:\n\n```\nRow(name='bambi', age=None)\n```\n\nRow 2\n\n```\nalladin, 20\n```\n\n- \n`\"alladin\"` → valid `StringType`\n\n- \n`\"20\"` → valid integer\n\nResult:\n\n```\nRow(name='alladin', age=20)\n```\n\nFinal collected output:\n\n```\n[Row(name='bambi', age=None), Row(name='alladin', age=20)]\n```\n\nThis behavior is part of Spark’s permissive parsing mode, which tolerates type conversion failures by producing null values instead of failing the read operation.\n\nOfficial documentation:\n[https://spark.apache.org/docs/latest/sql-data-sources-csv.html](https://spark.apache.org/docs/latest/sql-data-sources-csv.html)\n\nThe documentation explains that Spark CSV parsing attempts type conversion and produces null when conversion fails in permissive mode.\n\nWhy the other options are not the best choice\n\nOption A\n\n```\n[Row(name='bambi'), Row(name='alladin', age=20)]\n```\n\nThis is incorrect because Spark does not drop schema fields when a value fails parsing. The schema explicitly defines two columns (`name`, `age`), so both columns will always appear in the resulting rows.\n\nOption B\n\n```\n[Row(name='alladin', age=20)]\n```\n\nThis assumes Spark drops rows with invalid values, which is incorrect. In permissive mode (default), Spark keeps the row and sets the invalid field to null instead of removing the row.\n\nOption D\n\nThe code does not fail with an error because Spark CSV reading is tolerant by default. Errors only occur if the CSV reader is configured with stricter modes such as `FAILFAST`. Since no such mode is specified, Spark proceeds and assigns `null` to the invalid integer value.\n\nNeed-to-know foundational concept\n\nSpark CSV parsing operates with three modes:\n\n- \nPERMISSIVE (default) – invalid values become `null`\n\n- \nDROPMALFORMED – rows with malformed records are dropped\n\n- \nFAILFAST – parsing errors cause the job to fail\n\nBecause the question does not change the mode, Spark uses PERMISSIVE, which leads to the `null` value in the first row’s `age` column.",
+ "source_option_explanations": [
+  "Option A\n\n```\n[Row(name='bambi'), Row(name='alladin', age=20)]\n```\n\nThis is incorrect because Spark does not drop schema fields when a value fails parsing. The schema explicitly defines two columns (`name`, `age`), so both columns will always appear in the resulting rows.",
+  "Option B\n\n```\n[Row(name='alladin', age=20)]\n```\n\nThis assumes Spark drops rows with invalid values, which is incorrect. In permissive mode (default), Spark keeps the row and sets the invalid field to null instead of removing the row.",
+  "Correct answer: C\n\nWhy this option is correct\n\nWhen Spark reads CSV data using an explicit schema, it attempts to parse each column according to the defined data type. If a value cannot be converted to the specified type, Spark does not fail the job by default. Instead, the value is set to `null`.\n\nIn the question:\n\nSchema defined:\n\n- \n`name` → `StringType`\n\n- \n`age` → `IntegerType`\n\nCSV records:\n\n```\nbambi, hello\nalladin, 20\n```\n\nRow-by-row behavior:\n\nRow 1\n\n```\nbambi, hello\n```\n\n- \n`\"bambi\"` → valid `StringType`\n\n- \n`\"hello\"` → cannot be converted to `IntegerType`",
+  "Option D\n\nThe code does not fail with an error because Spark CSV reading is tolerant by default. Errors only occur if the CSV reader is configured with stricter modes such as `FAILFAST`. Since no such mode is specified, Spark proceeds and assigns `null` to the invalid integer value."
+ ],
+ "references": [
+  "https://spark.apache.org/docs/latest/sql-data-sources-csv.html"
+ ],
+ "images": [],
+ "revision": null,
+ "validation": "設問・全選択肢を静的確認。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "CSVファイルに次のレコードが含まれています。\n\n```\nbambi, hello\nalladin, 20\n```\n\n次のコードを考えます。\n\n```\nfrom pyspark.sql.types import *\nschema = StructType([StructField(\"name\", StringType()), StructField(\"age\", IntegerType())])\nspark.read.schema(schema).csv(path).collect()\n```\n\nこのコードを実行すると、何が返されますか？",
+  "options": [
+   "[Row(name='bambi'), Row(name='alladin', age=20)]",
+   "[Row(name='alladin', age=20)]",
+   "[Row(name='bambi', age=None), Row(name='alladin', age=20)]",
+   "CSVデータが定義されたスキーマに一致しないため、コードはエラーで失敗する。"
+  ],
+  "explanation": "PERMISSIVEでは、整数に変換できないhelloはage列のnullになります。スキーマは共通なので、行ごとにage列そのものが消えるわけではありません。",
+  "reasons": [
+   "列はスキーマどおり存在し、変換できない値がnullになります。",
+   "不正な行を落とすDROPMALFORMEDとは異なります。",
+   "型変換できる20は整数、変換できないhelloはnullです。",
+   "不正な値で即座に失敗するのはFAILFASTです。"
+  ]
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "stem": "A data analyst wants a saved query to run on a schedule. The query is not part of a dashboard or alert. Where should the analyst configure its schedule?",
+ "options": [
+  "Catalog Explorer",
+  "The visualization editor",
+  "The SQL editor (query editor)",
+  "The dashboard editor"
+ ],
+ "source_explanation": "Correct Answer\n\nC. The SQL editor (query editor)\n\nExam Reasoning Explanation\n\nThe task is to schedule the query itself. Databricks directs users to open the query in the SQL editor and select Schedule > Add schedule. [Databricks on AWS](https://docs.databricks.com/aws/en/sql/user/queries/schedule-query)\n\nKey Exam Clues\n\n“Query” and “not part of a dashboard or alert” point to a schedule configured directly on the saved query.\n\nWhy This Is Correct\n\nThe SQL editor contains the query’s scheduling control. After setting the frequency and other options, the analyst selects Create to make the query run automatically. [Databricks on AWS](https://docs.databricks.com/aws/en/sql/user/queries/schedule-query)\n\nWhy the Other Options Are Not the Best Fit\n\nA. Catalog Explorer is for discovering and managing data assets; the original option’s name, Data Explorer, was changed to Catalog Explorer. B. The visualization editor configures how results appear. D. The dashboard editor concerns dashboards, while this query has no dashboard. [Databricks on AWS](https://docs.databricks.com/aws/en/catalog-explorer)\n\nExam Trap\n\nAn alert that uses a query runs on its own refresh schedule. That does not change where a standalone query schedule is configured. [Databricks on AWS](https://docs.databricks.com/aws/en/sql/user/queries/schedule-query)\n\nFoundation Concept\n\nA saved query can have a schedule that triggers its execution automatically. Queries have no schedule by default. [Databricks on AWS](https://docs.databricks.com/aws/en/sql/user/queries/schedule-query)\n\nReal-World Connection\n\nAn analyst could schedule a saved daily sales query from the SQL editor so its results are refreshed each morning.\n\nMemory Hook\n\nSchedule the query → SQL editor.\n\n30-Second Exam Takeaway\n\nChoose C. Open the query in the SQL editor, then select Schedule > Add schedule.\n\nOfficial References\n\n[Databricks — Schedule a query](https://docs.databricks.com/aws/en/sql/user/queries/schedule-query)\nSupports: The location and steps for configuring a query schedule.\n\n[Databricks — What is Catalog Explorer?](https://docs.databricks.com/aws/en/catalog-explorer)\nSupports: Catalog Explorer’s purpose as a data discovery and management interface.\n\n[Databricks — Certified Data Analyst Associate Exam Guide](https://www.databricks.com/sites/default/files/2025-10/databricks-certified-data-analyst-associate-oct-2025.pdf)\nSupports: The assigned exam domain.",
+ "source_option_explanations": [
+  "A. Catalog Explorer is for discovering and managing data assets; the original option’s name, Data Explorer, was changed to Catalog Explorer.",
+  "B. The visualization editor configures how results appear.",
+  "Correct Answer\n\nC. The SQL editor (query editor)\n\nExam Reasoning Explanation\n\nThe task is to schedule the query itself. Databricks directs users to open the query in the SQL editor and select Schedule > Add schedule. [Databricks on AWS](https://docs.databricks.com/aws/en/sql/user/queries/schedule-query)\n\nKey Exam Clues\n\n“Query” and “not part of a dashboard or alert” point to a schedule configured directly on the saved query.\n\nWhy This Is Correct\n\nThe SQL editor contains the query’s scheduling control. After setting the frequency and other options, the analyst selects Create to make the query run automatically. [Databricks on AWS](https://docs.databricks.com/aws/en/sql/user/queries/schedule-query)",
+  "D. The dashboard editor concerns dashboards, while this query has no dashboard. [Databricks on AWS](https://docs.databricks.com/aws/en/catalog-explorer)"
+ ],
+ "references": [
+  "https://docs.databricks.com/aws/en/sql/user/queries/schedule-query",
+  "https://docs.databricks.com/aws/en/catalog-explorer"
+ ],
+ "source_url": "https://www.udemy.com/course/databricks-certified-data-analyst-associate-practice-tests-z/",
+ "explanation_ja": "回答後の英語原文解説を参照してください。",
+ "distractors_ja": [
+  "原文解説を参照してください。",
+  "原文解説を参照してください。",
+  "原文解説を参照してください。",
+  "原文解説を参照してください。"
+ ],
+ "validation": "添付の英語原文と正答キーを保持。日本語の全文訳は未収録。原資料に由来する旧UI・用語を含みます。"
+}

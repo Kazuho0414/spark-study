@@ -1,0 +1,46 @@
+{
+ "stem": "A production Structured Streaming query reads JSON files from an input directory with an explicit schema. The upstream system currently writes directly into a file inside that directory while Spark may discover it. The team must prevent Spark from reading incomplete files. Which delivery pattern is recommended for a file source?",
+ "options": [
+  "Keep appending to one file in the input directory forever.",
+  "Repeatedly overwrite an already processed file under the same name.",
+  "Lower maxFilesPerTrigger to 1; this makes partially written files complete.",
+  "Write each new file completely outside the monitored directory, then publish it there atomically with a unique name using a storage mechanism that supports that operation."
+ ],
+ "explanation_ja": "ファイルソースでは、完全に書き終えた新しいファイルを監視先へatomicに配置する。これにより発見時点で内容が完成している。追記中ファイルの監視や処理済みパスの上書きをCDCの代わりにする設計は避ける。atomicに配置できる仕組みはストレージに応じて用意する。",
+ "distractors_ja": [
+  "書込み途中を読んだり、追記分を新規ファイルとして取り込めなかったりするため適切ではない。",
+  "処理済みの同じファイルを変更して再取込みさせる方式には依存できない。",
+  "1バッチのファイル数を制限するだけで、ファイルの書込み完了を保証しない。",
+  "正解。完成した新規ファイルをatomicに公開する。"
+ ],
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/structured-streaming-programming-guide.html#input-sources"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/structured-streaming-programming-guide.html#input-sources",
+ "images": [],
+ "revision": null,
+ "validation": "公式Spark 3.5.6文書・選択肢・既存問題との論点差を確認。Spark実行は未検証。",
+ "stem_ja": "A production Structured Streaming query reads JSON files from an input directory with an explicit schema. The upstream system currently writes directly into a file inside that directory while Spark may discover it. The team must prevent Spark from reading incomplete files. Which delivery pattern is recommended for a file source?",
+ "options_ja": [
+  "Keep appending to one file in the input directory forever.",
+  "Repeatedly overwrite an already processed file under the same name.",
+  "Lower maxFilesPerTrigger to 1; this makes partially written files complete.",
+  "Write each new file completely outside the monitored directory, then publish it there atomically with a unique name using a storage mechanism that supports that operation."
+ ],
+ "feedback_ja": {
+  "stem": "本番のStructured Streamingクエリが、明示的なスキーマを使い、入力ディレクトリからJSONファイルを読み込みます。現在、上流システムはそのディレクトリ内のファイルに直接書き込んでいるため、Sparkが書き込み途中のファイルを検出する可能性があります。未完成のファイルをSparkが読まないようにする必要があります。ファイルソースで推奨される受け渡し方法はどれですか？",
+  "options": [
+   "入力ディレクトリ内の1つのファイルに、永久に追記し続ける。",
+   "すでに処理済みのファイルを、同じ名前で繰り返し上書きする。",
+   "maxFilesPerTriggerを1に減らす。これによって書き込み途中のファイルが完成する。",
+   "各新規ファイルを監視対象ディレクトリの外で完全に書き終えてから、その操作をサポートするストレージの仕組みを使い、一意な名前で監視対象へ原子的に配置する。"
+  ],
+  "explanation": "ファイルを監視先の外で完成させてから、原子的に到着させます。発見時点で内容を完成させることが要点です。具体的な配置方法は、ストレージが対応する仕組みに合わせます。",
+  "reasons": [
+   "書込み途中を読んだり、追記分を新規ファイルとして取り込めなかったりするため適切ではない。",
+   "処理済みの同じファイルを変更して再取込みさせる方式には依存できない。",
+   "1バッチのファイル数を制限するだけで、ファイルの書込み完了を保証しない。",
+   "完成した新規ファイルをatomicに公開する。"
+  ]
+ }
+}

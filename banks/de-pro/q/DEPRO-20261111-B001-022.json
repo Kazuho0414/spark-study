@@ -1,0 +1,38 @@
+{
+ "stem": "A customer dimension must preserve every historical street address for long-term auditing. An architect proposes overwriting addresses using SCD Type 1 and querying previous Delta table versions. Another engineer recommends storing each address change as a new row using SCD Type 2.\n\nWhich fact most strongly supports using SCD Type 2?",
+ "options": [
+  "A. SCD Type 2 updates can partially commit and corrupt records.",
+  "B. Shallow clones make Type 1 history a durable, independent archive.",
+  "C. Type 1 updates modify Parquet files in place, preventing time travel.",
+  "D. Using time travel for long-term auditing requires retaining old files and transaction history, whereas SCD Type 2 stores history as directly queryable rows.",
+  "E. Delta Lake supports only insert-only Type 0 tables."
+ ],
+ "stem_ja": "長期間の監査のため、顧客ディメンションで過去の住所をすべて保持する必要があります。アーキテクトは、SCDタイプ1で住所を上書きし、Deltaテーブルの過去バージョンをクエリする方法を提案しています。別のエンジニアは、SCDタイプ2で住所変更のたびに新しい行を保存する方法を勧めています。\n\nSCDタイプ2を選ぶ根拠として最も適切なものはどれですか。",
+ "options_ja": [
+  "SCDタイプ2の更新は一部だけコミットされ、レコードが破損する可能性がある。",
+  "シャロークローンを使えば、タイプ1の履歴を耐久性のある独立したアーカイブにできる。",
+  "タイプ1の更新はParquetファイルを直接上書きするため、タイムトラベルできない。",
+  "タイムトラベルによる長期監査には古いファイルとトランザクション履歴の保持が必要だが、SCDタイプ2なら履歴を直接クエリできる行として保存する。",
+  "Delta Lakeでは、挿入専用のタイプ0テーブルしかサポートされない。"
+ ],
+ "explanation_ja": "SCDタイプ2は、過去の住所を現在のテーブル内の履歴行として保持します。タイムトラベルは古いログとデータファイルの保持に依存し、VACUUMなどの影響を受けます。「業務上の長期履歴は行で持つ、復旧用の過去版とは分ける」が判断の軸です。",
+ "distractors_ja": [
+  "タイプ2だから部分コミットになる、という説明はDeltaの原子性と矛盾します。",
+  "シャロークローンは元データファイルを参照し、独立したデータコピーではありません。",
+  "Deltaの通常の更新はファイルを新規作成し、タイムトラベルも可能です。",
+  "履歴を現在のテーブルに行として保持できる利点を説明しています。",
+  "Deltaはタイプ1の更新もタイプ2の履歴管理も実装できます。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/lakehouse/acid",
+ "references": [
+  "https://docs.databricks.com/aws/en/lakehouse/acid",
+  "https://docs.databricks.com/aws/en/tables/operations/clone",
+  "https://docs.databricks.com/aws/en/tables/history",
+  "https://docs.databricks.com/aws/en/ldp/cdc",
+  "https://docs.databricks.com/aws/en/tables/operations/vacuum",
+  "https://docs.databricks.com/aws/en/delta/merge?utm_source=chatgpt.com",
+  "https://docs.databricks.com/aws/en/delta/merge"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

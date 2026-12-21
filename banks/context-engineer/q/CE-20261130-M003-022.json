@@ -1,0 +1,31 @@
+{
+ "stem": "A literature-review agent at a pharmaceutical company screens clinical studies for a drug-safety report. For each study it finishes, it writes a structured summary (study ID, population, adverse events, verdict) to a Lakebase table through a tool, and it can read any summary back with a lookup tool.\n\nNinety minutes in, the context holds the full text of 14 finished studies, three open questions the agent raised in the chat for the medical reviewer, a correction from the reviewer given in a chat turn (\"exclude trials with fewer than 100 patients\"), and the citation table the agent is building turn by turn for the final report, which is not saved anywhere yet.\n\nContext pressure is building and compaction is about to run.\n\nWhich content can compaction remove without affecting the remaining screening and the final report?",
+ "options": [
+  "The three open questions for the reviewer, because the reviewer has not answered them yet and they add nothing until a reply arrives.",
+  "The reviewer's correction about small trials, because the studies screened so far already have saved verdicts.",
+  "The full text of the 14 finished studies, because their summaries are saved in the table and can be read back with the tool.",
+  "The citation table under construction, because the agent can rebuild it near the end from the study IDs it remembers from the session."
+ ],
+ "source_explanation": "Content that the agent has already written to an outside store and can read back with a tool is the safest to remove, because it can be brought back just in time when a later step needs it.\n\nAnything that exists only in the conversation, such as open questions, a mid-session correction or unsaved work in progress, has no other copy and is lost for good if compaction drops it.\n\nIn practice, ask of each item \"is there another copy the agent can reach?\" and cut only the ones where the answer is yes.\n\nResources:\n• [Anthropic Engineering — Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)\n• [Anthropic Engineering — How we built our multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+  "https://www.anthropic.com/engineering/multi-agent-research-system"
+ ],
+ "stem_ja": "製薬会社の文献レビューエージェントが、医薬品安全性報告書に使う臨床研究を選別します。各研究の処理が終わると、研究ID、対象集団、有害事象、判定を含む構造化要約をツールでLakebaseテーブルへ保存します。任意の要約を検索ツールで読み戻せます。\n\n90分後、コンテキストには、処理済みの14研究の全文、医療レビュー担当者にチャットで尋ねた未回答の質問3つ、担当者がチャットで伝えた訂正（「患者100人未満の試験を除外する」）、そして最終報告書のためにターンごとに作成中で、まだどこにも保存されていない引用表があります。\n\nコンテキストの圧迫が強まり、まもなくコンパクションを実行します。\n\n残りの選別と最終報告書に影響せずに、コンパクションで削除できる内容はどれですか。",
+ "options_ja": [
+  "レビュー担当者への未回答の質問3つ。まだ回答がなく、返答が来るまでは役に立たないためです。",
+  "少人数の試験についてのレビュー担当者の訂正。すでに選別済みの研究には判定が保存されているためです。",
+  "処理済みの14研究の全文。要約がテーブルに保存され、ツールで読み戻せるためです。",
+  "作成中の引用表。セッションで記憶している研究IDから、最後に再構築できるためです。"
+ ],
+ "explanation_ja": "処理済み研究の判断に必要な要約は外部保存され、必要時に再取得できます。一方、未回答の質問・今後も適用する100人の基準・未保存の引用表は、継続に必要な状態です。外部保存済みの情報を優先して減らします。ただし要約は原文全体の代わりではなく、正確な引用が必要なら原文への参照も保持します。",
+ "distractors_ja": [
+  "未回答だからこそ未完了の作業です。削除すると確認すべき事項を忘れます。",
+  "今後の研究にも適用する制約です。過去の判定が保存されていても削除できません。",
+  "処理済みの結果は検索可能な要約に残っています。この設問では未保存の作業状態より削除候補に適します。",
+  "唯一の作成途中の成果物であり、研究IDだけから内容を正確に再現できる保証はありません。"
+ ],
+ "validation": "提供されたMock Exam 3 問22。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。正答Cを維持。ただし保存済みの構造化要約から研究の全文を復元できるわけではありません。最終報告で逐語引用や再検証が必要なら、原文を再取得できる出典ID・パス等も保持するという条件で解釈します。"
+}

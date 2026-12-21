@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\ncontext compression",
+ "stem_ja": "「context compression」の意味として最も適切なものを選んでください。",
+ "options": [
+  "文脈を短くして容量を減らすこと",
+  "文脈内の情報や指示が衝突している状態",
+  "無関係な文脈に注意を取られること",
+  "誤った情報が文脈に入り後続の判断を汚すこと"
+ ],
+ "options_ja": [
+  "文脈を短くして容量を減らすこと",
+  "文脈内の情報や指示が衝突している状態",
+  "無関係な文脈に注意を取られること",
+  "誤った情報が文脈に入り後続の判断を汚すこと"
+ ],
+ "explanation_ja": "context compression ＝ 文脈を短くして容量を減らすこと。\ncontextは今回渡す文脈、historyは履歴、memoryは選び保存・再取得する記憶。",
+ "distractors_ja": [
+  "正解。context compression は「文脈を短くして容量を減らすこと」です。",
+  "これは context clash の意味です。context compression は「文脈を短くして容量を減らすこと」です。",
+  "これは context distraction の意味です。context compression は「文脈を短くして容量を減らすこと」です。",
+  "これは context poisoning の意味です。context compression は「文脈を短くして容量を減らすこと」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

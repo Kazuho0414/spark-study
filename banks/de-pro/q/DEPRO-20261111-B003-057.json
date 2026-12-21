@@ -1,0 +1,32 @@
+{
+ "stem": "Which statement accurately describes the scope and behavior of Spark configuration properties on Databricks?",
+ "options": [
+  "A. The Databricks Clusters API can modify Spark properties on running all-purpose compute without restarting the compute or interrupting active workloads.",
+  "B. A Spark property configured inside one notebook affects every Spark session using the same all-purpose compute resource.",
+  "C. When a property is defined at both the compute and notebook levels, the compute-level value always overrides the notebook-level value.",
+  "D. Spark properties configured for an all-purpose compute resource through the compute configuration UI apply to every notebook and job running on that compute."
+ ],
+ "stem_ja": "Databricks上のSpark設定プロパティの適用範囲と動作について、正しい記述はどれですか。",
+ "options_ja": [
+  "Databricks Clusters APIは、実行中の汎用コンピュートを再起動せず、実行中の処理も中断せずにSparkプロパティを変更できる。",
+  "1つのノートブック内で設定したSparkプロパティは、同じ汎用コンピュートを使うすべてのSparkセッションへ影響する。",
+  "同じプロパティをコンピュートとノートブックの両方に定義した場合、コンピュート側の値が必ず優先される。",
+  "コンピュート設定UIから汎用コンピュートへ設定したSparkプロパティは、そのコンピュートで実行する全ノートブックとジョブに適用される。"
+ ],
+ "explanation_ja": "コンピュート設定で指定するプロパティは、そのコンピュートを使うワークロードに共通する設定です。一方、ノートブック内の変更は通常そのSparkセッションに限られます。実行時変更が可能な設定と、起動時にしか変更できない設定も区別が必要です。「クラスター設定は共通の既定値、ノートブック設定はセッション」を基本にし、常にどちらが勝つという断定を避けます。",
+ "distractors_ja": [
+  "コンピュート構成の変更が、再起動も中断も一切不要とは保証できません。",
+  "ノートブック内のセッション設定を、他の全セッションへ自動で波及させるものではありません。",
+  "実行時変更可能な設定はセッションで上書きできる場合があり、コンピュートが必ず優先という断定は誤りです。",
+  "コンピュート設定UIからの指定は、そこへ接続するワークロードに共通する適用範囲を持ちます。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/spark/conf",
+ "references": [
+  "https://docs.databricks.com/aws/en/spark/conf",
+  "https://docs.databricks.com/api/workspace/clusters/edit",
+  "https://docs.databricks.com/aws/en/compute/configure",
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.conf.RuntimeConfig"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

@@ -1,0 +1,30 @@
+{
+ "stem": "An engineering consultancy's expense-review agent labels each travel claim approve, reject or escalate, and a finance system parses its output.\n\nThe system prompt holds three few-shot examples that show this output structure; all three are approved claims.\n\nEvaluation shows the agent approves about a third of the claims that reviewers rejected or escalated, although the written expense policy in the prompt covers those cases. The budget allows no more than three examples.\n\nWhich change to the examples addresses this?",
+ "options": [
+  "Keep the three approve examples and add a sentence telling the agent that rejecting or escalating a claim is also a valid outcome.",
+  "Replace the examples with three harder approve cases, such as multi-currency or split-trip claims, so the agent studies tougher claims.",
+  "Replace two of the examples with one clear reject case and one escalation case, so the three examples now show each possible outcome once.",
+  "Remove all three examples and rely on the written expense policy, which already says when a claim is rejected or escalated."
+ ],
+ "source_explanation": "The agent copies patterns in its examples, including the outcome they end in, so three approve examples teach it that approve is the normal answer.\n\nA diverse set, with one example per outcome, keeps the output structure demonstrated and removes the skew at the same token cost. Telling the agent other outcomes exist does not outweigh what the examples show.\n\nIn practice: check the label mix of your few-shot examples before blaming the policy text.\n\nResources:\n• [Anthropic Engineering — Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
+ ],
+ "stem_ja": "エンジニアリングコンサルティング会社の経費審査エージェントは、出張経費申請をapprove、reject、escalateのいずれかに分類し、財務システムがその出力を解析します。\n\nシステムプロンプトには出力構造を示す3つのfew-shot例がありますが、3つとも承認される申請です。\n\n評価では、プロンプト内の経費規定に該当ケースが記載されているにもかかわらず、審査担当者が却下または上申した申請の約3分の1をエージェントが承認します。例は予算上3つまでしか使えません。\n\nどの例の変更がこの問題に対応しますか。",
+ "options_ja": [
+  "3つのapprove例を維持し、rejectやescalateも有効な結果であると伝える文を追加します。",
+  "複数通貨や分割された旅程など、3つとも難しいapproveのケースへ置き換え、より難しい申請を学ばせます。",
+  "2つの例を明確なrejectの例1つとescalateの例1つに置き換え、3例で各結果を1回ずつ示します。",
+  "3つの例をすべて削除し、却下や上申の条件をすでに記載している経費規定だけに依存します。"
+ ],
+ "explanation_ja": "例が承認だけに偏ると、規定に却下条件があっても出力が承認へ寄りやすくなります。3例という上限では、承認・却下・上申を1例ずつ示し、判定条件と必要な出力形式の両方を網羅するのが効果的です。few-shotは数を増やすだけでなく、異なる判断を代表する例を選びます。",
+ "distractors_ja": [
+  "選択肢の存在は伝わりますが、例の偏りと、却下・上申の具体的な出力パターンは残ります。",
+  "難しさを上げても、示される結果が承認だけという偏りは解消しません。",
+  "限られた例数で3種類の判断と出力形式を示せます。",
+  "出力構造を学ぶための例も失います。代表的な例へ置き換えるほうが要件に適します。"
+ ],
+ "validation": "提供されたMock Exam 3 問27。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

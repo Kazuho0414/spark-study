@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nseparate",
+ "stem_ja": "「separate」の意味として最も適切なものを選んでください。",
+ "options": [
+  "組み合わせる・統合したもの",
+  "運用する・操作・動作・運用上の",
+  "分離する・別々の・別々に",
+  "まとめて一式にする・パッケージ"
+ ],
+ "options_ja": [
+  "組み合わせる・統合したもの",
+  "運用する・操作・動作・運用上の",
+  "分離する・別々の・別々に",
+  "まとめて一式にする・パッケージ"
+ ],
+ "explanation_ja": "separate ＝ 分離する・別々の・別々に。\n処理順序・継続・依存する入力を取り違えない。\ncompose/decompose、combine/separateなど、統合と分解の向きを分ける。",
+ "distractors_ja": [
+  "これは combine の意味です。separate は「分離する・別々の・別々に」です。",
+  "これは operate の意味です。separate は「分離する・別々の・別々に」です。",
+  "正解。separate は「分離する・別々の・別々に」です。",
+  "これは package の意味です。separate は「分離する・別々の・別々に」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

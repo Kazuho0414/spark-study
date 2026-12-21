@@ -1,0 +1,31 @@
+{
+ "stem": "A hospital network's scheduling agent runs sessions of about 30 model calls. The full definitions of its 90 MCP tools take about 54,000 tokens and are sent with every model call.\n\nA session uses about five tools, and the first of them is usually needed around call 10. An architect says staged tool loading saves more over a whole session than a single call suggests.\n\nWhich explanation is accurate?",
+ "options": [
+  "Upfront schemas are processed again on all 30 calls, while a staged schema is processed only on calls from the one where it is loaded.",
+  "Staged loading removes each schema from the context once its tool has been called, so the definition is read on that single call only.",
+  "Upfront schemas count once per session, so the gain comes only from the index being shorter than the full schemas on the first model call.",
+  "Staged loading lets the client cache each schema after first use, so the schema is billed on one call and then reused free on every later one."
+ ],
+ "source_explanation": "A model call reads the whole context each time, including every tool definition in it, so upfront definitions cost their full size on all 30 calls of the session.\n\nWith staged loading, the session carries a short index from the start and each full definition only from the call where it is loaded, here mostly from call 10 on. The saving per call multiplies by the number of calls, which is why long sessions gain the most.\n\nIn practice: estimate tool definition cost as size times the number of calls it is present for, not size alone.\n\nResources:\n• [Anthropic Engineering — Introducing advanced tool use on the Claude Developer Platform](https://www.anthropic.com/engineering/advanced-tool-use)\n• [Anthropic Engineering — Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://www.anthropic.com/engineering/advanced-tool-use",
+  "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
+ ],
+ "stem_ja": "病院ネットワークの予約調整エージェントは、約30回のモデル呼び出しで1セッションを処理します。90のMCPツールの完全な定義は約54,000トークンで、毎回のモデル呼び出しに送られています。\n\n1セッションで使うのは約5ツールで、最初に必要になるのは通常10回目の呼び出し前後です。設計担当者は、段階的なツール読込の節約効果は、単一呼び出しだけを見るよりセッション全体で大きいと言います。\n\n正確な説明はどれですか？",
+ "options_ja": [
+  "事前に読み込んだスキーマは30回すべてで再処理されますが、段階的に読んだスキーマは読込後の呼び出しでだけ処理される。",
+  "段階的読込では、ツールの実行直後にスキーマを消すため、その定義を読むのはその1回だけです。",
+  "事前のスキーマは1セッションで1回だけ数えられるため、節約は初回の一覧が完全定義より短いことだけから生じます。",
+  "段階的読込では初回使用後にクライアントがキャッシュし、スキーマが課金されるのは1回だけで、以後は無料です。"
+ ],
+ "explanation_ja": "モデルは呼び出しごとに、その時点の入力内にあるツール定義を処理します。最初から全定義を入れると不要な定義も30回分の負担になります。必要なときに読み込めば、使わない定義と、読込前の呼び出しでの負担を省けます。「定義の大きさ×入力に存在する呼び出し回数」で効果を考えましょう。",
+ "distractors_ja": [
+  "正解です。定義を載せる回数も減るため、長いセッションほど効果が積み上がります。",
+  "段階的読込が、使用後の自動削除まで意味するわけではありません。",
+  "定義が入力にある限り、後続の呼び出しでも処理対象です。",
+  "キャッシュは自動的な無料化を意味せず、段階的読込とは別の仕組みです。"
+ ],
+ "validation": "提供されたMock Exam 1 問28。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

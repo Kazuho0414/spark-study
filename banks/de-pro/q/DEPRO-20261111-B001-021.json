@@ -1,0 +1,34 @@
+{
+ "stem": "A table named `user_ltv` supports analysts from several teams and has this schema:\n\n```\nemail STRING, age INT, ltv INT\n```\n\nUsers belong to workspace-local groups. The following dynamic view applies row-level security based on membership in the `auditing` group:\n\n```\nCREATE VIEW user_ltv_no_minors AS\nSELECT email, age, ltv\nFROM user_ltv\nWHERE\n    CASE\n        WHEN is_member('auditing') THEN TRUE\n        ELSE age >= 18\n    END;\n```\n\nAn analyst who is not a member of `auditing` executes:\n\n```\nSELECT *\nFROM user_ltv_no_minors;\n```\n\nWhich result does the analyst receive?",
+ "options": [
+  "A. All three columns are returned, but only for rows where `age` is 18 or older.",
+  "B. Rows for users younger than 18 are returned with `age` replaced by `NULL`; other values remain unchanged.",
+  "C. All rows are returned, but `age` is replaced by `NULL` in every row.",
+  "D. Every row and column from `user_ltv` is returned without filtering.",
+  "E. All three columns are returned, but only for rows where `age` is strictly greater than 18."
+ ],
+ "stem_ja": "`user_ltv`というテーブルを複数チームのアナリストが利用しており、スキーマは次のとおりです。\n\n```\nemail STRING, age INT, ltv INT\n```\n\nユーザーはワークスペースローカルのグループに所属しています。次の動的ビューは、`auditing`グループへの所属に基づいて行レベルのセキュリティを適用します。\n\n```\nCREATE VIEW user_ltv_no_minors AS\nSELECT email, age, ltv\nFROM user_ltv\nWHERE\n    CASE\n        WHEN is_member('auditing') THEN TRUE\n        ELSE age >= 18\n    END;\n```\n\n`auditing`に所属していないアナリストが、次を実行します。\n\n```\nSELECT *\nFROM user_ltv_no_minors;\n```\n\nこのアナリストへ返される結果はどれですか。",
+ "options_ja": [
+  "3列すべてが返されるが、ageが18以上の行だけになる。",
+  "18歳未満のユーザーの行は、ageがNULLに置き換えられ、他の値はそのまま返される。",
+  "すべての行が返されるが、全行でageがNULLに置き換えられる。",
+  "user_ltvの全行・全列が、フィルタリングされずに返される。",
+  "3列すべてが返されるが、ageが18より大きい行だけになる。"
+ ],
+ "explanation_ja": "非メンバーなのでCASEのELSEが選ばれ、WHERE条件は`age >= 18`になります。WHEREは行を絞り込むだけで、列の値をNULLへ書き換えません。SELECTには3列とも残っています。18歳を含む`>=`と、含まない`>`の違いにも注意します。",
+ "distractors_ja": [
+  "非メンバーに適用されるage >= 18という条件を、そのまま満たします。",
+  "WHEREで除外される行は返らず、ageがNULLへ置き換わるわけではありません。",
+  "列のマスキングではなく行フィルターなので、全行のageは書き換わりません。",
+  "全行を許すTRUEになるのは、auditingのメンバーだけです。",
+  "条件は>=なので、ちょうど18歳の行も含みます。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/sql/language-manual/functions/is_member",
+ "references": [
+  "https://docs.databricks.com/aws/en/sql/language-manual/functions/is_member",
+  "https://docs.databricks.com/aws/en/views/dynamic",
+  "https://docs.databricks.com/aws/en/data-governance/unity-catalog/access-control/table-acls/object-privileges"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

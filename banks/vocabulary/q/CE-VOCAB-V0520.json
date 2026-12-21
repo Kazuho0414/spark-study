@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nlogic",
+ "stem_ja": "「logic」の意味として最も適切なものを選んでください。",
+ "options": [
+  "ロジック・判断や計算の規則",
+  "依頼をどこへ振り分けるかの判断規則",
+  "承認された判断・検証の規則",
+  "カタログ・管理対象の登録簿"
+ ],
+ "options_ja": [
+  "ロジック・判断や計算の規則",
+  "依頼をどこへ振り分けるかの判断規則",
+  "承認された判断・検証の規則",
+  "カタログ・管理対象の登録簿"
+ ],
+ "explanation_ja": "logic ＝ ロジック・判断や計算の規則。",
+ "distractors_ja": [
+  "正解。logic は「ロジック・判断や計算の規則」です。",
+  "これは routing logic の意味です。logic は「ロジック・判断や計算の規則」です。",
+  "これは approved control logic の意味です。logic は「ロジック・判断や計算の規則」です。",
+  "これは catalog の意味です。logic は「ロジック・判断や計算の規則」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

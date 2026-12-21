@@ -1,0 +1,30 @@
+{
+ "stem": "A pharmaceutical company's research agent prepares a competitive landscape brief.\n\nFor each of 12 drug candidates it searches trial registries, reads full study abstracts and queries internal Delta tables, all in one context.\n\nBy candidate 7, the window holds about 150,000 tokens of raw search results, and the brief starts mixing trial endpoints between candidates and skips the cross-candidate comparison that the plan called for. The research on each candidate is independent of the others, and the comparison needs only a short set of findings per candidate.\n\nWhich technique most directly addresses this failure?",
+ "options": [
+  "Enable compaction at 70% of the window so that the raw search results are summarized together with the plan and the comparison notes each time it runs.",
+  "Switch to a model with a larger context window so that the raw results for all 12 candidates fit, with room left over for the comparison step at the end.",
+  "Preload all 12 candidates' study abstracts when the task starts and retrieve the registry data just in time, one candidate at a time.",
+  "Dispatch one sub-agent per candidate in its own clean context, and have each one return a condensed summary of its findings to the lead agent."
+ ],
+ "source_explanation": "The candidates are independent and the final step needs only a short summary of each, which is the case for sub-agents: each one works in a clean context window and hands back a condensed summary, often 1,000 to 2,000 tokens, while its raw search results stay in its own context.\n\nThe lead agent then holds the plan and 12 summaries instead of 150,000 tokens of raw output.\n\nIn practice: when sub-tasks are independent and only their conclusions matter, isolate them in sub-agents.\n\nResources:\n• [Anthropic Engineering — Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)\n• [Drew Breunig — How to Fix Your Context](https://www.dbreunig.com/2025/06/26/how-to-fix-your-context.html)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
+ ],
+ "stem_ja": "ある製薬会社の研究エージェントは競合状況の概要を作成する。\n\n12の医薬品候補それぞれについて、試験登録情報を検索し、研究要旨の全文を読み、社内Deltaテーブルにクエリする作業を、すべて一つのコンテキストで実行している。\n\n候補7に達する頃には、ウィンドウに約150,000トークンの検索結果の生データが入り、概要では候補間で試験の評価項目を取り違え、計画にあった候補横断の比較も省略し始める。各候補の調査は互いに独立しており、比較には候補ごとの短い調査結果だけが必要である。\n\nこの失敗に最も直接対処する手法はどれか？",
+ "options_ja": [
+  "ウィンドウの70%でコンパクションを有効にし、実行するたびに検索結果の生データを計画や比較メモと一緒に要約する。",
+  "12候補すべての生データを収め、最後の比較ステップにも余裕を残せる、より大きなコンテキストウィンドウのモデルへ切り替える。",
+  "タスク開始時に12候補すべての研究要旨を先に読み込み、登録情報は候補ごとに必要な時点で取得する。",
+  "候補ごとにサブエージェントを割り当て、それぞれ独立した空のコンテキストで調査し、要点を絞った結果を主エージェントへ返す。"
+ ],
+ "explanation_ja": "独立した調査は別のコンテキストで進め、比較に必要な結論だけを集約できる。候補ごとのサブエージェントに生データを閉じ込めれば、主エージェントが150,000トークンを読み続けずに済み、候補間の取り違えも減らせる。複数エージェントは、仕事が独立して完了し、小さい結果で引き継げる境界に置く。",
+ "distractors_ja": [
+  "圧縮は助けになるが、独立した12調査の生データを同じ場所へ集める構造は残る。",
+  "収容容量を増やすだけでは、不要な生データへの注意や取り違えを抑えにくい。",
+  "全要旨の先読みは、必要前の大量コンテキストを増やす。",
+  "正解。独立した候補調査を分離し、横断比較に必要な要約だけを集められる。"
+ ],
+ "validation": "提供されたMock Exam 4 問17。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

@@ -1,0 +1,46 @@
+{
+ "stem": "A developer wants to refactor some legacy Spark code to take advantage of built-in functions introduced in Spark 3.5.0.\n\nThe developer encounters the following existing DataFrame code:\n\n```\nimport pyspark.sql.functions as F\n \nmin_price = 110.50\n \nresult_df = prices_df \\\n    .filter(F.col(\"spot_price\") >= F.lit(min_price)) \\\n    .agg(F.count(\"*\"))\n```\n\nWhich code snippet should the developer use to refactor this logic using the newer built-in functionality?",
+ "options": [
+  "A.\n\n```\nresult_df = prices_df \\\n    .withColumn(\"valid_price\",\n        F.when(F.col(\"spot_price\") > F.lit(min_price), 1).otherwise(0)\n    )\n```",
+  "B.\n\n```\nresult_df = prices_df \\\n    .agg(F.count_if(F.col(\"spot_price\") >= F.lit(min_price)))\n```",
+  "C.\n\n```\nresult_df = prices_df \\\n    .agg(F.min(\"spot_price\"), F.max(\"spot_price\"))\n```",
+  "D.\n\n```\nresult_df = prices_df \\\n    .agg(F.count(\"spot_price\").alias(\"spot_price\")) \\\n    .filter(F.col(\"spot_price\") > F.lit(\"min_price\"))\n```"
+ ],
+ "explanation_ja": "count_ifで条件がtrueの行を集計できる。filter後のcountと行数の意図を照合する。",
+ "distractors_ja": [
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.functions.count_if.html",
+ "source_explanation": "Correct Answer: B.\n\nExplanation:\n\nThe original code performs two operations:\n\n- \nFilter rows where `spot_price >= min_price`\n\n- \nCount the remaining rows\n\n```\nmin_price = 110.50\n \nresult_df = prices_df \\\n    .filter(F.col(\"spot_price\") >= F.lit(min_price)) \\\n    .agg(F.count(\"*\"))\n```\n\nIn Spark 3.5, a built-in function `count_if()` was introduced that directly counts rows satisfying a condition. This allows the filtering and counting logic to be combined into a single aggregation expression, simplifying the code and improving readability.\n\nRefactored version:\n\n```\nresult_df = prices_df \\\n    .agg(F.count_if(F.col(\"spot_price\") >= F.lit(min_price)))\n```\n\nExecution behavior:\n\n- \n`count_if()` evaluates the condition for each row.\n\n- \nOnly rows where the condition is true are counted.\n\n- \nThis removes the need for a separate `filter()` step.\n\nThis approach reduces code complexity and leverages Spark’s optimized built-in aggregation.\n\nDocumentation:\n[https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.functions.count_if.html](https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.functions.count_if.html)\n\nWhy the other options are not the best choice:\n\nA.\nThis creates a new column `valid_price` using `when()` but does not perform the aggregation or count the valid rows. It changes the logic rather than refactoring it.\n\nC.\nThis computes the minimum and maximum prices, which is unrelated to counting records above a threshold.\n\nD.\nThis counts all rows in `spot_price` first and then attempts to filter on the aggregated result, which does not represent the original filtering logic and incorrectly treats `\"min_price\"` as a string.\n\nNeed-to-know foundational concept:\n\nSpark continuously introduces higher-level built-in functions to simplify common patterns. Functions like `count_if()` allow conditional aggregation directly in the query plan, reducing unnecessary transformations and improving code clarity.",
+ "source_option_explanations": [
+  "A.\nThis creates a new column `valid_price` using `when()` but does not perform the aggregation or count the valid rows. It changes the logic rather than refactoring it.",
+  "Correct Answer: B.\n\nExplanation:\n\nThe original code performs two operations:\n\n- \nFilter rows where `spot_price >= min_price`\n\n- \nCount the remaining rows\n\n```\nmin_price = 110.50\n \nresult_df = prices_df \\\n    .filter(F.col(\"spot_price\") >= F.lit(min_price)) \\\n    .agg(F.count(\"*\"))\n```\n\nIn Spark 3.5, a built-in function `count_if()` was introduced that directly counts rows satisfying a condition. This allows the filtering and counting logic to be combined into a single aggregation expression, simplifying the code and improving readability.",
+  "C.\nThis computes the minimum and maximum prices, which is unrelated to counting records above a threshold.",
+  "D.\nThis counts all rows in `spot_price` first and then attempts to filter on the aggregated result, which does not represent the original filtering logic and incorrectly treats `\"min_price\"` as a string."
+ ],
+ "references": [
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.functions.count_if.html"
+ ],
+ "images": [],
+ "revision": null,
+ "validation": "設問・全選択肢を静的確認。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "開発者が、Spark 3.5.0で追加された組み込み関数を活用するため、古いSparkコードの書き換えを考えています。\n\n既存のDataFrameコードは次のとおりです。\n\n```\nimport pyspark.sql.functions as F\n \nmin_price = 110.50\n \nresult_df = prices_df \\\n    .filter(F.col(\"spot_price\") >= F.lit(min_price)) \\\n    .agg(F.count(\"*\"))\n```\n\n新しい組み込み機能を使って同じ処理へ書き換えるには、どのコードを使用しますか。",
+  "options": [
+   "```\nresult_df = prices_df \\\n    .withColumn(\"valid_price\",\n        F.when(F.col(\"spot_price\") > F.lit(min_price), 1).otherwise(0)\n    )\n```",
+   "```\nresult_df = prices_df \\\n    .agg(F.count_if(F.col(\"spot_price\") >= F.lit(min_price)))\n```",
+   "```\nresult_df = prices_df \\\n    .agg(F.min(\"spot_price\"), F.max(\"spot_price\"))\n```",
+   "```\nresult_df = prices_df \\\n    .agg(F.count(\"spot_price\").alias(\"spot_price\")) \\\n    .filter(F.col(\"spot_price\") > F.lit(\"min_price\"))\n```"
+  ],
+  "explanation": "count_ifは条件がTRUEの行を数えます。元の比較演算子「>=」も維持し、条件付き件数を1つの集約で表せる点を押さえます。",
+  "reasons": [
+   "判定列を作るだけで集約しておらず、比較も>へ変わっています。",
+   "条件を満たす行数という元の処理を直接表します。",
+   "欲しいのは価格の範囲ではなく条件付きの件数です。",
+   "非NULL数を数えた後の比較で、行ごとの条件判定になっていません。"
+  ]
+ }
+}

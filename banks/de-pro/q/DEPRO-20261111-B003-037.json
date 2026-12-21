@@ -1,0 +1,31 @@
+{
+ "stem": "Which statement accurately describes Delta Lake optimized writes?",
+ "options": [
+  "A. Before a jobs cluster terminates, Databricks runs `OPTIMIZE` on every table modified by the job.",
+  "B. After every write, an asynchronous job detects small files and runs `OPTIMIZE` with a universal 1-GB target.",
+  "C. Databricks shuffles data before writing so records are grouped more effectively, producing fewer and larger files instead of having each executor independently write numerous files.",
+  "D. Optimized writes replace physical directory partitions with logical metadata-only partitions."
+ ],
+ "stem_ja": "Delta Lakeの最適化された書込み（optimized writes）について、正しい説明はどれですか。",
+ "options_ja": [
+  "ジョブクラスターの終了前に、そのジョブが変更した全テーブルへDatabricksがOPTIMIZEを実行する。",
+  "各書込みの後、非同期ジョブが小さいファイルを検出し、常に1 GBを目標としてOPTIMIZEを実行する。",
+  "各エグゼキューターが多数のファイルを独立に書く代わりに、書込み前にデータをシャッフルして適切にまとめ、より少なく大きいファイルを作る。",
+  "物理ディレクトリーのパーティションを、メタデータだけの論理パーティションに置き換える。"
+ ],
+ "explanation_ja": "optimized writesは書込み前にデータを再分配し、小さい出力ファイルの大量発生を抑える仕組みです。追加のシャッフルで書込みの遅延が増える場合がある一方、後続読取りを効率化できます。既存の小ファイルを後からまとめるOPTIMIZEやauto compactionとはタイミングを分けます。「書く前にまとめる」が識別の鍵です。",
+ "distractors_ja": [
+  "ジョブ終了時に全変更テーブルへOPTIMIZEをかける機能を意味しません。",
+  "書込み後の小ファイル処理と混同しています。目標サイズも常に1 GB固定ではありません。",
+  "書込み前のシャッフルで出力ファイルを適切にまとめるという仕組みを正しく説明しています。",
+  "テーブルのパーティション方式をメタデータだけの方式へ置き換える機能ではありません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/tables/tune-file-size#optimized-writes",
+ "references": [
+  "https://docs.databricks.com/aws/en/tables/tune-file-size#optimized-writes",
+  "https://docs.databricks.com/aws/en/delta/optimize",
+  "https://docs.databricks.com/aws/en/optimizations/predictive-optimization"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

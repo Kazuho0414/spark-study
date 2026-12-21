@@ -1,0 +1,46 @@
+{
+ "stem": "A data engineer is developing a Structured Streaming pipeline and wants the application to recover from failures or planned shutdowns by continuing processing from the point where it previously stopped.\n\nHow can this behavior be implemented in Apache Spark?",
+ "options": [
+  "A.\nConfigure the option checkpointLocation during `readStream`.",
+  "B.\nConfigure the option recoveryLocation during SparkSession initialization.",
+  "C.\nConfigure the option recoveryLocation during `writeStream`.",
+  "D.\nConfigure the option checkpointLocation during `writeStream`."
+ ],
+ "explanation_ja": "checkpointLocationをwriteStreamに指定して同じqueryの回復に利用する。",
+ "distractors_ja": [
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/structured-streaming-programming-guide.html#checkpointing",
+ "source_explanation": "Correct answer: D\n\nWhy this option is correct\n\nIn Apache Spark Structured Streaming, fault tolerance and the ability to resume processing from the last successfully processed offset are achieved using checkpointing.\n\nCheckpointing stores important metadata such as:\n\n- \nSource offsets\n\n- \nStreaming progress information\n\n- \nState data for stateful operations\n\n- \nExecution metadata\n\nWhen a streaming query restarts, Spark reads the checkpoint directory and continues processing from the last committed offset, ensuring reliable recovery after failures or planned shutdowns.\n\nCheckpointing is configured in the `writeStream` configuration.\n\nExample:\n\n```\nquery = streaming_df.writeStream \\\n    .format(\"console\") \\\n    .outputMode(\"append\") \\\n    .option(\"checkpointLocation\", \"/path/to/checkpoint\") \\\n    .start()\n```\n\nExecution behavior:\n\n- \nSpark stores streaming progress in the checkpoint directory.\n\n- \nIf the application stops or crashes, the query restarts.\n\n- \nSpark reads checkpoint metadata and resumes processing from the previous position.\n\nOfficial documentation:\n[https://spark.apache.org/docs/latest/structured-streaming-programming-guide.html#checkpointing](https://spark.apache.org/docs/latest/structured-streaming-programming-guide.html#checkpointing)\n\nThe documentation explains that Structured Streaming uses checkpoint directories to recover state and offsets after failures.\n\nWhy the other options are not the best choice\n\nOption A — Configure checkpointLocation during readStream\n\n`readStream` defines the input source configuration, but checkpointing is associated with query output and state management, which is configured in `writeStream`.\n\nOption B — recoveryLocation during SparkSession initialization\n\n`recoveryLocation` is not a valid Spark configuration option.\n\nOption C — recoveryLocation during writeStream\n\nAgain, `recoveryLocation` is not a valid option in Spark Structured Streaming.\n\nNeed-to-know foundational concept\n\nStructured Streaming achieves fault tolerance using checkpointing and write-ahead logs.\n\nKey rule:\n\n```\ncheckpointLocation → required for reliable streaming recovery\n```\n\nCheckpoint directories store:\n\n- \nSource offsets\n\n- \nQuery progress metadata\n\n- \nState store data\n\nWithout checkpointing:\n\n- \nThe stream cannot recover from failures\n\n- \nProgress tracking is lost\n\n- \nExactly-once processing guarantees cannot be maintained\n\nTherefore, checkpointing is a mandatory best practice for production streaming pipelines.",
+ "source_option_explanations": [
+  "Option A — Configure checkpointLocation during readStream\n\n`readStream` defines the input source configuration, but checkpointing is associated with query output and state management, which is configured in `writeStream`.",
+  "Option B — recoveryLocation during SparkSession initialization\n\n`recoveryLocation` is not a valid Spark configuration option.",
+  "Option C — recoveryLocation during writeStream\n\nAgain, `recoveryLocation` is not a valid option in Spark Structured Streaming.\n\nNeed-to-know foundational concept",
+  "Correct answer: D\n\nWhy this option is correct\n\nIn Apache Spark Structured Streaming, fault tolerance and the ability to resume processing from the last successfully processed offset are achieved using checkpointing.\n\nCheckpointing stores important metadata such as:\n\n- \nSource offsets\n\n- \nStreaming progress information\n\n- \nState data for stateful operations\n\n- \nExecution metadata\n\nWhen a streaming query restarts, Spark reads the checkpoint directory and continues processing from the last committed offset, ensuring reliable recovery after failures or planned shutdowns.\n\nCheckpointing is configured in the `writeStream` configuration.\n\nExample:\n\n```\nquery = streaming_df.writeStream \\\n    .format(\"console\") \\\n    .outputMode(\"append\") \\\n    .option(\"checkpointLocation\", \"/path/to/checkpoint\") \\\n    .start()\n```\n\nExecution behavior:\n\n- \nSpark stores streaming progress in the checkpoint directory.\n\n- \nIf the application stops or crashes, the query restarts.\n\n- \nSpark reads checkpoint metadata and resumes processing from the previous position."
+ ],
+ "references": [
+  "https://spark.apache.org/docs/latest/structured-streaming-programming-guide.html#checkpointing"
+ ],
+ "images": [],
+ "revision": null,
+ "validation": "設問・全選択肢を静的確認。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "データエンジニアはStructured Streamingパイプラインを開発しています。障害や計画停止から復旧する際、以前停止した時点から処理を継続できるようにしたいと考えています。\n\nApache Sparkで、この動作をどのように実装できますか？",
+  "options": [
+   "`readStream`でcheckpointLocationオプションを設定する。",
+   "SparkSessionの初期化時にrecoveryLocationオプションを設定する。",
+   "`writeStream`でrecoveryLocationオプションを設定する。",
+   "`writeStream`でcheckpointLocationオプションを設定する。"
+  ],
+  "explanation": "ストリーミングクエリの出力側でcheckpointLocationを指定します。再開時も同じ適切なチェックポイントを使うことで、オフセットや状態の復旧に利用できます。",
+  "reasons": [
+   "クエリのチェックポイントを指定する場所はwriteStreamです。",
+   "この用途の設定キーはrecoveryLocationではありません。",
+   "設定場所は出力側ですが、キー名が誤っています。",
+   "クエリの復旧情報を保存する正しい設定です。"
+  ]
+ }
+}

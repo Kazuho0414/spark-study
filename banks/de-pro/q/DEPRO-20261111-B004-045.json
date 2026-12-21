@@ -1,0 +1,39 @@
+{
+ "stem": "A Delta table named `customer_churn_params` is rebuilt nightly using a complete overwrite. Immediately after a successful overwrite, the engineering team must compare the new table snapshot with the preceding snapshot.\n\nWhich method works with the existing implementation?",
+ "options": [
+  "A. Query the current and preceding table versions using Delta Lake time travel and calculate their differences.",
+  "B. Parse the Delta transaction log and compare the newly written data files.",
+  "C. Parse Spark event logs to obtain the rows inserted, updated, and deleted by the overwrite.",
+  "D. Run `DESCRIBE HISTORY customer_churn_params` because its operation metrics contain every changed record."
+ ],
+ "stem_ja": "customer_churn_paramsというDeltaテーブルを、毎晩の全件上書きで再構築しています。正常に上書きした直後、新しいスナップショットと直前のスナップショットを比較する必要があります。\n\n現在の実装のままで使える方法はどれですか。",
+ "options_ja": [
+  "Deltaタイムトラベルで現在と直前のテーブル版を照会し、その差を計算する。",
+  "Deltaログを解析し、新しく書かれたデータファイルを比較する。",
+  "Sparkイベントログを解析し、上書きで挿入・更新・削除された行を取得する。",
+  "DESCRIBE HISTORY customer_churn_paramsの操作メトリクスに全変更レコードがあるため、その文を実行する。"
+ ],
+ "explanation_ja": "保持された前版と現在版をVERSION AS OFなどで読み、キーや行の差分を計算できます。全件上書きでも直前のファイルが即座に消えるわけではありません。履歴のoperationMetricsは件数等であり、全変更行の一覧ではない点を区別します。",
+ "distractors_ja": [
+  "保持された2つのスナップショットの内容を直接比較でき、既存の全件上書き方式でも使えます。",
+  "新規ファイル一覧だけでは、どの行の値がどう変わったかを直接判定できません。",
+  "Sparkイベントログは実行診断の記録であり、変更行の完全なデータログではありません。",
+  "履歴メトリクスは操作情報や件数等です。全変更レコードの本体を含みません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/tables/history",
+ "references": [
+  "https://docs.databricks.com/aws/en/tables/history",
+  "https://docs.databricks.com/aws/en/sql/language-manual/delta-describe-history?utm_source=chatgpt.com",
+  "https://docs.databricks.com/aws/en/sql/language-manual/delta-describe-history",
+  "https://docs.databricks.com/aws/en/delta",
+  "https://docs.databricks.com/aws/en/delta/tutorial",
+  "https://docs.databricks.com/aws/en/tables/features/change-data-feed?utm_source=chatgpt.com",
+  "https://docs.databricks.com/aws/en/tables/features/change-data-feed",
+  "https://docs.databricks.com/aws/en/sql/language-manual/functions/table_changes?utm_source=chatgpt.com",
+  "https://docs.databricks.com/aws/en/sql/language-manual/functions/table_changes",
+  "https://docs.databricks.com/aws/en/sql/language-manual/delta-vacuum?utm_source=chatgpt.com",
+  "https://docs.databricks.com/aws/en/sql/language-manual/delta-vacuum"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

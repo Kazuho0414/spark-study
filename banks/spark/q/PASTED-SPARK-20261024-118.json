@@ -1,0 +1,70 @@
+{
+ "stem": "Assume storesDF has exactly one column of StringType and filePath does not already exist.\n\nWhich of the following code snippets writes the DataFrame storesDF to the path filePath as text files?",
+ "options": [
+  "A.\nstoresDF.write(filePath)",
+  "B.\nstoresDF.write.path(filePath)",
+  "C.\nstoresDF.write().text(filePath)",
+  "D.\nstoresDF.write.text(filePath)",
+  "E.\nstoresDF.write.option(\"text\").path(filePath)"
+ ],
+ "explanation_ja": "単一StringType列という前提でstoresDF.write.text(filePath)が正しい。複数列や非STRING列をそのままtext形式へ保存することはできない。",
+ "distractors_ja": [
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrameWriter.text.html",
+ "source_explanation": "Correct answer: D\n\nWhy this option is correct\n\nSpark provides the DataFrameWriter API for writing DataFrames to external storage in various formats. To write data as text files, Spark provides the `.text()` method.\n\nCorrect code:\n\n```\nstoresDF.write.text(filePath)\n```\n\nExecution behavior:\n\n- \n`write` creates a DataFrameWriter.\n\n- \n`.text(filePath)` writes the DataFrame to the specified path in text format.\n\n- \nEach row of the DataFrame becomes a line in the output text files.\n\nSpark documentation:\n[https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrameWriter.text.html](https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrameWriter.text.html)\n\nThe documentation confirms that `DataFrameWriter.text(path)` writes the DataFrame to text files at the specified path.\n\nWhy the other options are not the best choice\n\nOption A\n\n```\nstoresDF.write(filePath)\n```\n\nInvalid syntax. `write` returns a DataFrameWriter object, and it must be followed by methods such as `.format()`, `.json()`, `.parquet()`, `.csv()`, or `.text()`.\n\nOption B\n\n```\nstoresDF.write.path(filePath)\n```\n\n`path()` is not a valid method of `DataFrameWriter`.\n\nOption C\n\n```\nstoresDF.write().text(filePath)\n```\n\n`write` is a property, not a function. Calling `write()` results in a syntax error.\n\nOption E\n\n```\nstoresDF.write.option(\"text\").path(filePath)\n```\n\nThis is incorrect because:\n\n- \n`.option()` expects key–value pairs\n\n- \n`.path()` is not a valid write method\n\n- \nThe format must be specified via `.text()` or `.format(\"text\")`\n\nNeed-to-know foundational concept\n\nSpark uses the DataFrameWriter builder pattern for writing datasets.\n\nTwo common ways to specify format:\n\nShortcut method\n\n```\ndf.write.text(path)\n```\n\nExplicit format\n\n```\ndf.write.format(\"text\").save(path)\n```\n\nImportant note:\nWhen writing text files in Spark, the DataFrame must contain only one string column, because each row becomes a single line in the output file.",
+ "source_option_explanations": [
+  "Option A\n\n```\nstoresDF.write(filePath)\n```\n\nInvalid syntax. `write` returns a DataFrameWriter object, and it must be followed by methods such as `.format()`, `.json()`, `.parquet()`, `.csv()`, or `.text()`.",
+  "Option B\n\n```\nstoresDF.write.path(filePath)\n```\n\n`path()` is not a valid method of `DataFrameWriter`.",
+  "Option C\n\n```\nstoresDF.write().text(filePath)\n```\n\n`write` is a property, not a function. Calling `write()` results in a syntax error.",
+  "Correct answer: D\n\nWhy this option is correct\n\nSpark provides the DataFrameWriter API for writing DataFrames to external storage in various formats. To write data as text files, Spark provides the `.text()` method.\n\nCorrect code:\n\n```\nstoresDF.write.text(filePath)\n```\n\nExecution behavior:\n\n- \n`write` creates a DataFrameWriter.\n\n- \n`.text(filePath)` writes the DataFrame to the specified path in text format.\n\n- \nEach row of the DataFrame becomes a line in the output text files.",
+  "Option E\n\n```\nstoresDF.write.option(\"text\").path(filePath)\n```\n\nThis is incorrect because:\n\n- \n`.option()` expects key–value pairs\n\n- \n`.path()` is not a valid write method\n\n- \nThe format must be specified via `.text()` or `.format(\"text\")`"
+ ],
+ "references": [
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrameWriter.text.html",
+  "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrameWriter.text.html"
+ ],
+ "images": [],
+ "revision": {
+  "id": "20261025-preserve147-r1",
+  "reason": "text writerが要求する単一STRING列という前提を追加。選択肢は保持。",
+  "sources": [
+   "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrameWriter.text.html"
+  ],
+  "original_stem": "Which of the following code snippets writes the DataFrame storesDF to the path filePath as text files?",
+  "original_options": [
+   "A.\nstoresDF.write(filePath)",
+   "B.\nstoresDF.write.path(filePath)",
+   "C.\nstoresDF.write().text(filePath)",
+   "D.\nstoresDF.write.text(filePath)",
+   "E.\nstoresDF.write.option(\"text\").path(filePath)"
+  ],
+  "original_correct": [
+   "D"
+  ],
+  "previous_revision": null
+ },
+ "validation": "設問・全選択肢を静的確認。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "storesDFにはStringTypeの列がちょうど1つだけあり、filePathはまだ存在しないものとします。\n\nDataFrame storesDFをテキストファイルとしてfilePathに書き込むコードはどれですか？",
+  "options": [
+   "storesDF.write(filePath)",
+   "storesDF.write.path(filePath)",
+   "storesDF.write().text(filePath)",
+   "storesDF.write.text(filePath)",
+   "storesDF.write.option(\"text\").path(filePath)"
+  ],
+  "explanation": "writeはプロパティでWriterを取得し、text(path)でテキスト形式に保存します。テキスト出力には、文字列型の列が1つという条件が必要です。",
+  "reasons": [
+   "write自体を関数として呼ぶ書き方ではありません。",
+   "この用途のpathメソッドはありません。",
+   "writeの後の括弧が不要です。",
+   "設問の単一文字列列という条件で有効です。",
+   "optionにはキーと値が必要で、形式と保存先の指定も誤っています。"
+  ]
+ }
+}

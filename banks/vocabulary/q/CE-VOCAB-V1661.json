@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\ncross-referenced",
+ "stem_ja": "「cross-referenced」の意味として最も適切なものを選んでください。",
+ "options": [
+  "出所・来歴・情報の由来",
+  "出典を示す・引用・出典参照",
+  "別の節や箇所が相互参照されている",
+  "利用者の好み・設定方針"
+ ],
+ "options_ja": [
+  "出所・来歴・情報の由来",
+  "出典を示す・引用・出典参照",
+  "別の節や箇所が相互参照されている",
+  "利用者の好み・設定方針"
+ ],
+ "explanation_ja": "cross-referenced ＝ 別の節や箇所が相互参照されている。\n前後関係・頻度・保持期間・対象範囲を確認する。\nlineage/provenanceは来歴、citationは回答の出典、referenceは参照先。",
+ "distractors_ja": [
+  "これは provenance の意味です。cross-referenced は「別の節や箇所が相互参照されている」です。",
+  "これは citation の意味です。cross-referenced は「別の節や箇所が相互参照されている」です。",
+  "正解。cross-referenced は「別の節や箇所が相互参照されている」です。",
+  "これは user preference の意味です。cross-referenced は「別の節や箇所が相互参照されている」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

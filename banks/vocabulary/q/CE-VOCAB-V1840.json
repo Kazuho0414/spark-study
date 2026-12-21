@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\ntool description",
+ "stem_ja": "「tool description」の意味として最も適切なものを選んでください。",
+ "options": [
+  "ツールの引数や構造の仕様",
+  "ツールから返ってきた出力",
+  "依頼をどこへ振り分けるかの判断規則",
+  "ツールの用途・入力・返却内容を説明する文"
+ ],
+ "options_ja": [
+  "ツールの引数や構造の仕様",
+  "ツールから返ってきた出力",
+  "依頼をどこへ振り分けるかの判断規則",
+  "ツールの用途・入力・返却内容を説明する文"
+ ],
+ "explanation_ja": "tool description ＝ ツールの用途・入力・返却内容を説明する文。\nMCPはツール接続の規約、toolは呼び出す機能、serverは機能を提供する側。",
+ "distractors_ja": [
+  "これは tool schema の意味です。tool description は「ツールの用途・入力・返却内容を説明する文」です。",
+  "これは tool output の意味です。tool description は「ツールの用途・入力・返却内容を説明する文」です。",
+  "これは routing logic の意味です。tool description は「ツールの用途・入力・返却内容を説明する文」です。",
+  "正解。tool description は「ツールの用途・入力・返却内容を説明する文」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

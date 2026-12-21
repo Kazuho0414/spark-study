@@ -1,0 +1,32 @@
+{
+ "stem": "Which project is a common analytical task for Databricks SQL?",
+ "options": [
+  "Measuring the latency of a real-time streaming pipeline",
+  "Applying project-specific ETL to gold-layer tables before analysis",
+  "Automatically training time-series models to predict customer churn",
+  "Monitoring the performance of deployed machine learning models"
+ ],
+ "source_explanation": "Correct Answer\n\nB. Applying project-specific ETL to gold-layer tables before analysis\n\nExam Reasoning Explanation\n\nThis is last-mile ETL: an analyst uses SQL to make final, project-specific transformations to curated data before analyzing it. Databricks describes gold-layer data as the basis for downstream analytics and documents SQL analysts’ last-mile ETL work. [Databricks on AWS](https://docs.databricks.com/aws/en/lakehouse/medallion)\n\nKey Exam Clues\n\n“Gold-layer tables,” “project-specific,” and “before analysis” point to final analytical preparation.\n\nWhy This Is Correct\n\nDatabricks SQL can filter, join, and aggregate curated data into the form a particular analysis requires. The current exam guide covers these SQL operations and the creation of analytical datasets. [databricks.com](https://www.databricks.com/sites/default/files/2025-10/databricks-certified-data-analyst-associate-oct-2025.pdf)\n\nWhy the Other Options Are Not the Best Fit\n\n- A: Streaming latency is a pipeline-monitoring concern; Databricks provides Structured Streaming progress metrics for it. [Databricks on AWS](https://docs.databricks.com/aws/en/structured-streaming/stream-monitoring)\n\n- C: Automatically training predictive models is an AutoML task. Customer churn is ordinarily framed as a classification problem, whereas time-series forecasting predicts values over time. [Databricks on AWS](https://docs.databricks.com/aws/en/machine-learning/automl/classification)\n\n- D: Monitoring deployed models belongs to model-serving operations, for which Databricks provides endpoint health metrics and inference tables. [Databricks on AWS](https://docs.databricks.com/aws/en/machine-learning/model-serving/monitor-diagnose-endpoints)\n\nExam Trap\n\nThe other projects can occur on Databricks. The question asks which one represents analytical preparation commonly done with Databricks SQL.\n\nFoundation Concept\n\nGold tables contain refined, business-oriented data. An analyst may still need a final transformation for a particular question or report. [Databricks on AWS](https://docs.databricks.com/aws/en/lakehouse/medallion)\n\nReal-World Connection\n\nA finance analyst might filter a gold sales table to the current quarter and aggregate revenue by region for a specific report.\n\nMemory Hook\n\nGold data + final project-specific SQL = last-mile ETL.\n\n30-Second Exam Takeaway\n\nChoose B. Final SQL transformations on gold-layer data are a common analytics application.\n\nOfficial References\n\n[Databricks — Data discovery and collaboration in the lakehouse](https://docs.databricks.com/aws/en/lakehouse/collaboration)\nSupports: SQL analysts performing last-mile ETL.\n\n[Databricks — What is the medallion lakehouse architecture?](https://docs.databricks.com/aws/en/lakehouse/medallion)\nSupports: Gold-layer data as a source for downstream analytics.\n\n[Databricks — Monitoring Structured Streaming queries](https://docs.databricks.com/aws/en/structured-streaming/stream-monitoring)\nSupports: The streaming metrics relevant to option A.\n\n[Databricks — Classification with AutoML](https://docs.databricks.com/aws/en/machine-learning/automl/classification)\nSupports: The model-training distinction in option C.\n\n[Databricks — Monitor model quality and endpoint health](https://docs.databricks.com/aws/en/machine-learning/model-serving/monitor-diagnose-endpoints)\nSupports: The model-monitoring distinction in option D.\n\n[Databricks — Certified Data Analyst Associate Exam Guide](https://www.databricks.com/sites/default/files/2025-10/databricks-certified-data-analyst-associate-oct-2025.pdf)\nSupports: The current SQL query and dataset-creation exam objectives.",
+ "source_option_explanations": [
+  "A: Streaming latency is a pipeline-monitoring concern; Databricks provides Structured Streaming progress metrics for it. [Databricks on AWS](https://docs.databricks.com/aws/en/structured-streaming/stream-monitoring)",
+  "Correct Answer\n\nB. Applying project-specific ETL to gold-layer tables before analysis\n\nExam Reasoning Explanation\n\nThis is last-mile ETL: an analyst uses SQL to make final, project-specific transformations to curated data before analyzing it. Databricks describes gold-layer data as the basis for downstream analytics and documents SQL analysts’ last-mile ETL work. [Databricks on AWS](https://docs.databricks.com/aws/en/lakehouse/medallion)\n\nKey Exam Clues\n\n“Gold-layer tables,” “project-specific,” and “before analysis” point to final analytical preparation.\n\nWhy This Is Correct\n\nDatabricks SQL can filter, join, and aggregate curated data into the form a particular analysis requires. The current exam guide covers these SQL operations and the creation of analytical datasets. [databricks.com](https://www.databricks.com/sites/default/files/2025-10/databricks-certified-data-analyst-associate-oct-2025.pdf)",
+  "C: Automatically training predictive models is an AutoML task. Customer churn is ordinarily framed as a classification problem, whereas time-series forecasting predicts values over time. [Databricks on AWS](https://docs.databricks.com/aws/en/machine-learning/automl/classification)",
+  "D: Monitoring deployed models belongs to model-serving operations, for which Databricks provides endpoint health metrics and inference tables. [Databricks on AWS](https://docs.databricks.com/aws/en/machine-learning/model-serving/monitor-diagnose-endpoints)"
+ ],
+ "references": [
+  "https://docs.databricks.com/aws/en/lakehouse/medallion",
+  "https://docs.databricks.com/aws/en/structured-streaming/stream-monitoring",
+  "https://docs.databricks.com/aws/en/machine-learning/automl/classification",
+  "https://docs.databricks.com/aws/en/machine-learning/model-serving/monitor-diagnose-endpoints",
+  "https://docs.databricks.com/aws/en/lakehouse/collaboration"
+ ],
+ "source_url": "https://www.udemy.com/course/databricks-certified-data-analyst-associate-practice-tests-z/",
+ "explanation_ja": "回答後の英語原文解説を参照してください。",
+ "distractors_ja": [
+  "原文解説を参照してください。",
+  "原文解説を参照してください。",
+  "原文解説を参照してください。",
+  "原文解説を参照してください。"
+ ],
+ "validation": "添付の英語原文と正答キーを保持。日本語の全文訳は未収録。原資料に由来する旧UI・用語を含みます。"
+}

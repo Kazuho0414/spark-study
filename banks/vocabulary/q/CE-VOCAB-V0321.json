@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\ncitation",
+ "stem_ja": "「citation」の意味として最も適切なものを選んでください。",
+ "options": [
+  "出典を示す・引用・出典参照",
+  "出所・来歴・情報の由来",
+  "義務・契約上果たすべきこと",
+  "上位担当へ引き継ぐ・対応を強める"
+ ],
+ "options_ja": [
+  "出典を示す・引用・出典参照",
+  "出所・来歴・情報の由来",
+  "義務・契約上果たすべきこと",
+  "上位担当へ引き継ぐ・対応を強める"
+ ],
+ "explanation_ja": "citation ＝ 出典を示す・引用・出典参照。\nlineage/provenanceは来歴、citationは回答の出典、referenceは参照先。",
+ "distractors_ja": [
+  "正解。citation は「出典を示す・引用・出典参照」です。",
+  "これは provenance の意味です。citation は「出典を示す・引用・出典参照」です。",
+  "これは obligations の意味です。citation は「出典を示す・引用・出典参照」です。",
+  "これは escalation の意味です。citation は「出典を示す・引用・出典参照」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

@@ -1,0 +1,46 @@
+{
+ "stem": "A reconciliation joins incoming and reference on nullable key. The business defines two NULL keys as equal, but a NULL key must never match a non-null key. Duplicate keys are allowed and ordinary join multiplicity is acceptable. Which Spark SQL ON condition implements exactly that equality rule without replacing NULL with a sentinel value?",
+ "options": [
+  "incoming.key IS NULL OR reference.key IS NULL",
+  "incoming.key = reference.key",
+  "incoming.key <=> reference.key",
+  "COALESCE(incoming.key, 0) = COALESCE(reference.key, 0)"
+ ],
+ "stem_ja": "A reconciliation joins incoming and reference on nullable key. The business defines two NULL keys as equal, but a NULL key must never match a non-null key. Duplicate keys are allowed and ordinary join multiplicity is acceptable. Which Spark SQL ON condition implements exactly that equality rule without replacing NULL with a sentinel value?",
+ "options_ja": [
+  "incoming.key IS NULL OR reference.key IS NULL",
+  "incoming.key = reference.key",
+  "incoming.key <=> reference.key",
+  "COALESCE(incoming.key, 0) = COALESCE(reference.key, 0)"
+ ],
+ "explanation_ja": "<=>は両方NULLならTRUE、片方だけNULLならFALSE、非NULL同士は通常の等値比較になる。0等への置換は実際の0キーとの衝突を招く。",
+ "distractors_ja": [
+  "片方だけNULLでもTRUEとなり、非NULLキーと一致させてしまう。",
+  "通常の=はNULL同士でもUNKNOWNなので一致しない。",
+  "正解。NULL同士だけを等値として扱う。",
+  "実際の0とNULLを同じ値に変えてしまい、要求に反する一致が発生する。"
+ ],
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/sql-ref-null-semantics.html"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/sql-ref-null-semantics.html",
+ "validation": "公式文書と選択肢の整合性を確認。実行未検証。",
+ "revision": null,
+ "images": [],
+ "feedback_ja": {
+  "stem": "照合処理で、NULLになり得るkeyを使いincomingとreferenceを結合します。業務ルールでは2つのNULLキーを等しいと見なしますが、NULLキーを非NULLキーに一致させてはいけません。キーの重複は許可され、通常の結合による行の増加も許容されます。NULLを特別な代替値に置き換えず、この等価ルールを正確に実装するSpark SQLのON条件はどれですか？",
+  "options": [
+   "incoming.key IS NULL OR reference.key IS NULL",
+   "incoming.key = reference.key",
+   "incoming.key <=> reference.key",
+   "COALESCE(incoming.key, 0) = COALESCE(reference.key, 0)"
+  ],
+  "explanation": "<=>はnull安全な等価比較です。両方nullならtrue、片方だけnullならfalseになります。0などへの置換は、本物の0とnullを誤って一致させる恐れがあります。",
+  "reasons": [
+   "片方だけNULLでもTRUEとなり、非NULLキーと一致させてしまう。",
+   "通常の=はNULL同士でもUNKNOWNなので一致しない。",
+   "NULL同士だけを等値として扱う。",
+   "実際の0とNULLを同じ値に変えてしまい、要求に反する一致が発生する。"
+  ]
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nversion",
+ "stem_ja": "「version」の意味として最も適切なものを選んでください。",
+ "options": [
+  "許可する・権限",
+  "統制する・管理された・ガバナンス",
+  "版・バージョン・版管理",
+  "経験則・単純な規則による判断"
+ ],
+ "options_ja": [
+  "許可する・権限",
+  "統制する・管理された・ガバナンス",
+  "版・バージョン・版管理",
+  "経験則・単純な規則による判断"
+ ],
+ "explanation_ja": "version ＝ 版・バージョン・版管理。",
+ "distractors_ja": [
+  "これは permissions の意味です。version は「版・バージョン・版管理」です。",
+  "これは govern の意味です。version は「版・バージョン・版管理」です。",
+  "正解。version は「版・バージョン・版管理」です。",
+  "これは heuristic の意味です。version は「版・バージョン・版管理」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

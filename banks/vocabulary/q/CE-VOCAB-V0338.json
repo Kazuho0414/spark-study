@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nprior",
+ "stem_ja": "「prior」の意味として最も適切なものを選んでください。",
+ "options": [
+  "〜より後で",
+  "後続の・その後の",
+  "永続化する・永続的な",
+  "以前の・先行する"
+ ],
+ "options_ja": [
+  "〜より後で",
+  "後続の・その後の",
+  "永続化する・永続的な",
+  "以前の・先行する"
+ ],
+ "explanation_ja": "prior ＝ 以前の・先行する。\n前後関係、期間、またぐ範囲、対象内に収まるかを確認する。",
+ "distractors_ja": [
+  "これは after の意味です。prior は「以前の・先行する」です。",
+  "これは subsequent の意味です。prior は「以前の・先行する」です。",
+  "これは persist の意味です。prior は「以前の・先行する」です。",
+  "正解。prior は「以前の・先行する」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

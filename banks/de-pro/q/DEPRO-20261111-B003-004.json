@@ -1,0 +1,31 @@
+{
+ "stem": "A Spark table is explicitly persisted using the MEMORY_ONLY storage level. Which condition in the Spark UI’s Storage tab most directly indicates that the cache is incomplete and may cause slower processing?",
+ "options": [
+  "A. On-heap memory usage is within 75% of off-heap memory usage.",
+  "B. Cached Partitions is lower than the total partition count, resulting in a Fraction Cached value below 100%.",
+  "C. Size on Disk is greater than zero.",
+  "D. Cached Partitions is greater than the table’s total partition count."
+ ],
+ "stem_ja": "Sparkテーブルを `MEMORY_ONLY` ストレージレベルで明示的に永続化しました。Spark UIのStorageタブで、キャッシュが不完全であり、処理が遅くなる可能性を最も直接的に示す状態はどれですか。",
+ "options_ja": [
+  "オンヒープメモリ使用量が、オフヒープメモリ使用量の75%以内である。",
+  "Cached Partitionsが全パーティション数より少なく、Fraction Cachedが100%未満になっている。",
+  "Size on Diskが0より大きい。",
+  "Cached Partitionsがテーブルの全パーティション数を超えている。"
+ ],
+ "explanation_ja": "MEMORY_ONLYでは、メモリに収まらないパーティションをディスクへ退避して保持しません。必要になれば系譜から再計算するため、キャッシュ済み割合が100%未満だと追加の計算が発生し得ます。見るべき指標はCached PartitionsとFraction Cachedです。実行時のディスクスピルと、永続化データのディスク保存は別の概念です。",
+ "distractors_ja": [
+  "ヒープ内外の使用量を75%で比較する基準は、全パーティションをキャッシュできたかの判定になりません。",
+  "キャッシュ済み数が全体より少ないため、未キャッシュ部分の再計算が必要になり得ます。",
+  "MEMORY_ONLYはディスクをキャッシュの退避先にしません。不完全キャッシュの直接的指標として不適切です。",
+  "一意なキャッシュ済みパーティション数が元の全数を上回る、という判定は成立しません。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/web-ui.html",
+ "references": [
+  "https://spark.apache.org/docs/latest/web-ui.html",
+  "https://spark.apache.org/docs/latest/rdd-programming-guide.html",
+  "https://www.databricks.com/learn/certification/data-engineer-professional"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

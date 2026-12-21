@@ -1,0 +1,46 @@
+{
+ "stem": "An engineer needs to join two DataFrames, df1 and df2, using the columns employee_id and emp_id, respectively.\n\n```\n• df1 schema: employee_id INT, name STRING\n• df2 schema: emp_id INT, department STRING\n```\n\nThe engineer writes the following code to perform the join:\n\n`result = df1.join(df2, df1.employee_id == df2.emp_id, how=\"inner\")`\n\nWhat will be the behavior of this code?",
+ "options": [
+  "A.\nThe code fails because the column names employee_id and emp_id do not automatically match.",
+  "B.\nThe code fails because the join must explicitly specify `on='employee_id'`.",
+  "C.\nThe code fails because PySpark cannot join DataFrames that have different schemas.",
+  "D.\nThe code executes successfully because the join condition explicitly compares employee_id from df1 with emp_id from df2."
+ ],
+ "explanation_ja": "異なる列名でも等値条件を明示したjoinは成立する。",
+ "distractors_ja": [
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.join.html",
+ "source_explanation": "Correct answer: D\n\nWhy this option is correct\n\nSpark DataFrame joins allow developers to specify explicit join conditions using column expressions. When the join condition is explicitly defined, Spark does not require the column names to be identical.\n\nIn the provided code:\n\n```\nresult = df1.join(df2, df1.employee_id == df2.emp_id, how=\"inner\")\n```\n\nThe join condition explicitly compares:\n\n```\ndf1.employee_id == df2.emp_id\n```\n\nSpark evaluates this expression and performs an inner join where the values of the two columns match. Because the comparison is defined explicitly, Spark does not rely on matching column names.\n\nTherefore, the join executes successfully even though the columns have different names.\n\nOfficial documentation:\n[https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.join.html](https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.join.html)\n\nThe documentation explains that the `join()` function accepts a Column expression as the join condition, allowing joins between columns with different names.\n\nWhy the other options are not the best choice\n\nOption A\n\nSpark does not require column names to match when an explicit join condition is provided. Automatic matching is only relevant when using shorthand syntax such as:\n\n```\ndf1.join(df2, \"column_name\")\n```\n\nOption B\n\nThe `on=\"employee_id\"` syntax is used only when both DataFrames contain a column with the same name. In this scenario the columns are named differently (`employee_id` vs `emp_id`), so the engineer correctly used a boolean join condition instead.\n\nOption C\n\nSpark can join DataFrames with different schemas. The only requirement is that the join condition references compatible column types. In this case, both columns are integers, so the join works correctly.\n\nNeed-to-know foundational concept\n\nSpark supports two common join styles:\n\n1. Join using a column name (same column names)\n\n```\ndf1.join(df2, \"employee_id\")\n```\n\nSpark automatically matches columns with the same name.\n\n2. Join using a column expression (different column names)\n\n```\ndf1.join(df2, df1.employee_id == df2.emp_id)\n```\n\nThis approach allows joins when:\n\n- \nColumn names differ\n\n- \nComplex join conditions are required\n\n- \nMultiple conditions are involved\n\nUnderstanding these join patterns is essential for building flexible Spark DataFrame pipelines.",
+ "source_option_explanations": [
+  "Option A\n\nSpark does not require column names to match when an explicit join condition is provided. Automatic matching is only relevant when using shorthand syntax such as:\n\n```\ndf1.join(df2, \"column_name\")\n```",
+  "Option B\n\nThe `on=\"employee_id\"` syntax is used only when both DataFrames contain a column with the same name. In this scenario the columns are named differently (`employee_id` vs `emp_id`), so the engineer correctly used a boolean join condition instead.",
+  "Option C\n\nSpark can join DataFrames with different schemas. The only requirement is that the join condition references compatible column types. In this case, both columns are integers, so the join works correctly.",
+  "Correct answer: D\n\nWhy this option is correct\n\nSpark DataFrame joins allow developers to specify explicit join conditions using column expressions. When the join condition is explicitly defined, Spark does not require the column names to be identical.\n\nIn the provided code:\n\n```\nresult = df1.join(df2, df1.employee_id == df2.emp_id, how=\"inner\")\n```\n\nThe join condition explicitly compares:\n\n```\ndf1.employee_id == df2.emp_id\n```\n\nSpark evaluates this expression and performs an inner join where the values of the two columns match. Because the comparison is defined explicitly, Spark does not rely on matching column names.\n\nTherefore, the join executes successfully even though the columns have different names."
+ ],
+ "references": [
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.join.html"
+ ],
+ "images": [],
+ "revision": null,
+ "validation": "設問・全選択肢を静的確認。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "エンジニアは、df1とdf2という2つのDataFrameを、それぞれemployee_id列とemp_id列を使って結合する必要があります。\n\n```\n• df1 schema: employee_id INT, name STRING\n• df2 schema: emp_id INT, department STRING\n```\n\n次のコードで結合を行います。\n\n`result = df1.join(df2, df1.employee_id == df2.emp_id, how=\"inner\")`\n\nこのコードはどのように動作しますか？",
+  "options": [
+   "employee_idとemp_idという列名は自動では一致しないため、コードは失敗する。",
+   "結合では`on='employee_id'`を明示的に指定しなければならないため、コードは失敗する。",
+   "PySparkでは異なるスキーマのDataFrame同士を結合できないため、コードは失敗する。",
+   "結合条件でdf1のemployee_idとdf2のemp_idを明示的に比較しているため、コードは正常に実行される。"
+  ],
+  "explanation": "列名が違っていても、Column式で左右の列を比較すれば結合できます。共通の列名を文字列で指定する書き方だけがjoinの方法ではありません。",
+  "reasons": [
+   "列名の一致は、このように条件式を書く結合では必須ではありません。",
+   "onには列名だけでなく結合条件のColumn式も渡せます。",
+   "結合するDataFrame全体のスキーマが同じである必要はありません。",
+   "左右の列を明示した、有効な等価内部結合です。"
+  ]
+ }
+}

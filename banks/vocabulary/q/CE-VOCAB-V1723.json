@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\npolicy-document",
+ "stem_ja": "「policy-document」の意味として最も適切なものを選んでください。",
+ "options": [
+  "規程や方針を記した文書",
+  "文書・文書化・ドキュメント",
+  "情報源・元データ・ソース",
+  "法務文書・契約書など"
+ ],
+ "options_ja": [
+  "規程や方針を記した文書",
+  "文書・文書化・ドキュメント",
+  "情報源・元データ・ソース",
+  "法務文書・契約書など"
+ ],
+ "explanation_ja": "policy-document ＝ 規程や方針を記した文書。\nsourceは情報源、document/corpusは文書、indexは検索用構造。",
+ "distractors_ja": [
+  "正解。policy-document は「規程や方針を記した文書」です。",
+  "これは document の意味です。policy-document は「規程や方針を記した文書」です。",
+  "これは source の意味です。policy-document は「規程や方針を記した文書」です。",
+  "これは legal-document の意味です。policy-document は「規程や方針を記した文書」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

@@ -1,0 +1,35 @@
+{
+ "stem": "A data science team uses an MLflow model to calculate daily customer-churn probabilities. The model-loading and inference logic executes successfully and produces a batch Spark DataFrame named `preds` with this schema:\n\n```\ncustomer_id LONG, predictions DOUBLE, date DATE\n```\n\nThe prediction code is:\n\n```\nfrom pyspark.sql.functions import current_date\n \nmodel = mlflow.pyfunc.spark_udf(\n    spark,\n    model_uri=\"models:/churn/prod\"\n)\n \ndf = spark.table(\"customers\")\ncolumns = [\n    \"account_age\",\n    \"time_since_last_seen\",\n    \"app_rating\"\n]\n \npreds = (\n    df.select(\n        \"customer_id\",\n        model(*columns).alias(\"predictions\"),\n        current_date().alias(\"date\")\n    )\n)\n```\n\nPredictions run at most once each day. The team must retain every daily prediction set in a Delta Lake table for historical comparisons while avoiding unnecessary processing and checkpoint-management overhead.\n\nWhich implementation best satisfies these requirements?",
+ "options": [
+  "A.\n\n```\npreds.write.mode(\"append\").saveAsTable(\"churn_preds\")\n```",
+  "B.\n\n```\npreds.write.format(\"delta\").save(\"/preds/churn_preds\")\n```",
+  "C.\n\n```\n(\n    preds.writeStream\n    .outputMode(\"overwrite\")\n    .option(\"checkpointPath\", \"/_checkpoints/churn_preds\")\n    .start(\"/preds/churn_preds\")\n)\n```",
+  "D.\n\n```\n(\n    preds.write\n    .format(\"delta\")\n    .mode(\"overwrite\")\n    .saveAsTable(\"churn_preds\")\n)\n```",
+  "E.\n\n```\n(\n    preds.writeStream\n    .outputMode(\"append\")\n    .option(\"checkpointPath\", \"/_checkpoints/churn_preds\")\n    .table(\"churn_preds\")\n)\n```"
+ ],
+ "stem_ja": "データサイエンスチームがMLflowモデルで、毎日の顧客の解約確率を計算しています。モデルのロードと推論は正常に動作し、次のスキーマのバッチSpark DataFrameであるpredsを生成します。\n\n```\ncustomer_id LONG, predictions DOUBLE, date DATE\n```\n\n予測コードは次のとおりです。\n\n```\nfrom pyspark.sql.functions import current_date\n \nmodel = mlflow.pyfunc.spark_udf(\n    spark,\n    model_uri=\"models:/churn/prod\"\n)\n \ndf = spark.table(\"customers\")\ncolumns = [\n    \"account_age\",\n    \"time_since_last_seen\",\n    \"app_rating\"\n]\n \npreds = (\n    df.select(\n        \"customer_id\",\n        model(*columns).alias(\"predictions\"),\n        current_date().alias(\"date\")\n    )\n)\n```\n\n予測は1日あたり最大1回だけ実行します。過去比較のため、毎日の予測結果をすべてDelta Lakeテーブルへ残し、不要な処理やチェックポイント管理の負担を避ける必要があります。\n\n要件を最もよく満たす実装はどれですか。",
+ "options_ja": [
+  "```\npreds.write.mode(\"append\").saveAsTable(\"churn_preds\")\n```",
+  "```\npreds.write.format(\"delta\").save(\"/preds/churn_preds\")\n```",
+  "```\n(\n    preds.writeStream\n    .outputMode(\"overwrite\")\n    .option(\"checkpointPath\", \"/_checkpoints/churn_preds\")\n    .start(\"/preds/churn_preds\")\n)\n```",
+  "```\n(\n    preds.write\n    .format(\"delta\")\n    .mode(\"overwrite\")\n    .saveAsTable(\"churn_preds\")\n)\n```",
+  "```\n(\n    preds.writeStream\n    .outputMode(\"append\")\n    .option(\"checkpointPath\", \"/_checkpoints/churn_preds\")\n    .table(\"churn_preds\")\n)\n```"
+ ],
+ "explanation_ja": "predsはバッチDataFrameなので、通常のwriteを使います。過去の予測を残すにはappendで日々の行を追加し、saveAsTableでテーブルとして登録します。1日1回の結果保存にストリーミングとチェックポイントを持ち込む必要はありません。",
+ "distractors_ja": [
+  "バッチ結果をテーブルへ追記し、過去の日次予測を保持できます。",
+  "既存データへのappendを指定せず、テーブル登録も行っていません。",
+  "バッチDataFrameにwriteStreamは使えず、overwriteもストリームの出力モードではありません。",
+  "overwriteで既存の日次予測を置き換え、履歴保持の要件を満たしません。",
+  "バッチDataFrameにwriteStreamは使えず、checkpointPathという設定名も不適切です。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/delta/tutorial",
+ "references": [
+  "https://docs.databricks.com/aws/en/delta/tutorial",
+  "https://docs.databricks.com/gcp/en/pyspark/reference/classes/dataframewriter/saveAsTable",
+  "https://docs.databricks.com/aws/en/pyspark/reference/classes/dataframe/writeStream",
+  "https://www.databricks.com/sites/default/files/2026-07/databricks-certified-data-engineer-professional-exam-guide-july-3-2026.pdf"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

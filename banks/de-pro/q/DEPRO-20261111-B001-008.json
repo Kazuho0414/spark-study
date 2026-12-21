@@ -1,0 +1,34 @@
+{
+ "stem": "A sufficiently large existing Delta table uses legacy static partitioning and is frequently queried by calendar date. It has the following schema:\n\n```\nuser_id LONG,\npost_text STRING,\npost_id STRING,\nlongitude FLOAT,\nlatitude FLOAT,\npost_time TIMESTAMP,\ndate DATE\n```\n\nWhich column is the best partitioning candidate?",
+ "options": [
+  "A. `post_time`",
+  "B. `latitude`",
+  "C. `post_id`",
+  "D. `user_id`",
+  "E. `date`"
+ ],
+ "stem_ja": "既存の十分に大きいDeltaテーブルが、従来の静的パーティション分割を使用しています。このテーブルは暦日を条件として頻繁にクエリされ、スキーマは次のとおりです。\n\n```\nuser_id LONG,\npost_text STRING,\npost_id STRING,\nlongitude FLOAT,\nlatitude FLOAT,\npost_time TIMESTAMP,\ndate DATE\n```\n\nパーティション分割の列として最適なものはどれですか。",
+ "options_ja": [
+  "`post_time`",
+  "`latitude`",
+  "`post_id`",
+  "`user_id`",
+  "`date`"
+ ],
+ "explanation_ja": "静的パーティション分割では、よく絞り込む列を選び、細かく分けすぎないことが重要です。日付検索が多く、データ量も十分なので、日単位の`date`が適しています。時刻や一意IDは値の種類が多く、小さなパーティションを大量に作りやすいため不向きです。",
+ "distractors_ja": [
+  "TIMESTAMPは日付より細かく、多数の小さなパーティションを作りやすくなります。",
+  "緯度の値で細分化しても、頻繁な日付検索に合いません。",
+  "投稿IDは一意性が高く、パーティション数が過大になりやすい列です。",
+  "ユーザーIDも種類が多く、日付を使う検索条件と一致しません。",
+  "検索条件と一致し、時刻より適切な粒度で分割できます。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/tables/partitions",
+ "references": [
+  "https://docs.databricks.com/aws/en/tables/partitions",
+  "https://docs.databricks.com/aws/en/tables/clustering",
+  "https://docs.databricks.com/aws/en/tables/data-skipping"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\ndigest",
+ "stem_ja": "「digest」の意味として最も適切なものを選んでください。",
+ "options": [
+  "指示・従うべき命令",
+  "目的に応じて判断し、ツールなどを使って処理を実行する主体",
+  "指示する・指示",
+  "要約・要点の短いまとめ"
+ ],
+ "options_ja": [
+  "指示・従うべき命令",
+  "目的に応じて判断し、ツールなどを使って処理を実行する主体",
+  "指示する・指示",
+  "要約・要点の短いまとめ"
+ ],
+ "explanation_ja": "digest ＝ 要約・要点の短いまとめ。\ncompaction/compressionは短縮・整理。要約の読みやすさとタスク継続性を区別する。",
+ "distractors_ja": [
+  "これは directive の意味です。digest は「要約・要点の短いまとめ」です。",
+  "これは agent の意味です。digest は「要約・要点の短いまとめ」です。",
+  "これは instruct の意味です。digest は「要約・要点の短いまとめ」です。",
+  "正解。digest は「要約・要点の短いまとめ」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

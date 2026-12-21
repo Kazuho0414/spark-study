@@ -1,0 +1,31 @@
+{
+ "stem": "A third-party logistics provider's warehouse agent has nine MCP tools, including these two:\n\n```\nquery_inventory  Query inventory data for any warehouse, including\n                 stock levels, inbound receipts and transfers.\n                 input: { \"warehouse\": string, \"question\": string }\nget_stock_level  Get the current on-hand stock level for one SKU\n                 at one warehouse.\n                 input: { \"sku\": string, \"warehouse\": string }\n```\n\nFor \"how many units of SKU 88213 are on hand in the north depot?\", traces show the agent calls query_inventory in 55% of runs and get_stock_level in 45%.\n\nBoth tools work when called, but query_inventory answers are slower and sometimes count in-transit units. A teammate blames too many tools, yet the agent has only nine, and adding few-shot examples to the system prompt did not change the split.\n\nWhich overlap in the descriptions explains the inconsistent choice?",
+ "options": [
+  "The query_inventory description covers stock levels at any warehouse, so it holds the whole purpose of get_stock_level and never defers to it.",
+  "The two tools share a warehouse parameter with the same name and type, so the model treats them as interchangeable whenever a request names a warehouse.",
+  "The get_stock_level description says on-hand without saying whether in-transit units count, so the model doubts the narrow tool and falls back to the broader one.",
+  "The query_inventory input accepts a free-text question that echoes the user's wording, which pulls the model toward that tool on most requests about stock."
+ ],
+ "source_explanation": "When one tool's description is a superset of another's, every request the narrow tool handles also matches the broad one, so the model's choice drifts from run to run.\n\nThe fix is in the descriptions: narrow query_inventory to receipts, transfers and history, and say that current on-hand counts go to get_stock_level, or merge the two. Tool count and few-shot examples were ruled out by the trace, which points back to the overlap.\n\nIn practice: when two tools can both answer a request, make each description say what it does not cover.\n\nResources:\n• [Anthropic Engineering — Writing effective tools for agents — with agents](https://www.anthropic.com/engineering/writing-tools-for-agents)\n• [Anthropic Engineering — Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://www.anthropic.com/engineering/writing-tools-for-agents",
+  "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
+ ],
+ "stem_ja": "サードパーティ物流会社の倉庫エージェントには9個のMCPツールがあり、次の2つを含みます。\n\n```\nquery_inventory  Query inventory data for any warehouse, including\n                 stock levels, inbound receipts and transfers.\n                 input: { \"warehouse\": string, \"question\": string }\nget_stock_level  Get the current on-hand stock level for one SKU\n                 at one warehouse.\n                 input: { \"sku\": string, \"warehouse\": string }\n```\n\n「北倉庫でSKU 88213の手持ち在庫は何個ありますか」という質問に対し、トレースでは55%の実行でquery_inventory、45%でget_stock_levelを呼び出します。\n\nどちらのツールも呼べば動作しますが、query_inventoryは遅く、輸送中の在庫を数えることもあります。同僚はツールが多すぎるせいだと言いますが、9個しかなく、システムプロンプトへfew-shot例を追加しても割合は変わりませんでした。\n\nどの説明上の重複が、不安定な選択を説明しますか。",
+ "options_ja": [
+  "query_inventoryの説明は、任意の倉庫の在庫数量を対象としており、get_stock_levelの目的全体を含む一方、そのツールを優先する条件を示していません。",
+  "2つのツールは同じ名前と型のwarehouse引数を持つため、要求で倉庫が指定されるとモデルは互換だと考えます。",
+  "get_stock_levelの説明にはon-handとあるだけで輸送中の在庫を含むか明記されていないため、モデルが狭いツールを疑い、広いツールへ戻ります。",
+  "query_inventoryはユーザーの言葉をそのまま受けられる自由形式のquestion入力を持つため、ほとんどの在庫要求でそのツールへ引き寄せられます。"
+ ],
+ "explanation_ja": "広いツールの説明が狭いツールの用途をすべて含むと、同じ質問が両方に一致します。現在の手持ち在庫はget_stock_levelへ、入荷・移動・履歴はquery_inventoryへ、という担当範囲と除外条件を明示します。ツール数が少なくても用途が重なれば迷うため、例を追加する前に説明の境界を直します。",
+ "distractors_ja": [
+  "広い説明が狭い用途も含み、どちらを優先するかを区別できない点が直接の原因です。",
+  "共通の引数があっても用途の違いは説明できます。同名引数だけで互換になるわけではありません。",
+  "on-handは現時点の手持ち在庫を示しています。設問が強調するのは広い側の包含的な説明です。",
+  "自由形式入力の便利さだけでは、用途が同じように見える根本の重複を説明し切れません。"
+ ],
+ "validation": "提供されたMock Exam 3 問35。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

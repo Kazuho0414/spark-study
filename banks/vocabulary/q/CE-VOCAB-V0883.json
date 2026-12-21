@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nequivalent",
+ "stem_ja": "「equivalent」の意味として最も適切なものを選んでください。",
+ "options": [
+  "順序・一連の処理・順次の",
+  "エージェントごとの",
+  "同等の・等価な",
+  "無関係な・不要な"
+ ],
+ "options_ja": [
+  "順序・一連の処理・順次の",
+  "エージェントごとの",
+  "同等の・等価な",
+  "無関係な・不要な"
+ ],
+ "explanation_ja": "equivalent ＝ 同等の・等価な。",
+ "distractors_ja": [
+  "これは sequence の意味です。equivalent は「同等の・等価な」です。",
+  "これは per-agent の意味です。equivalent は「同等の・等価な」です。",
+  "正解。equivalent は「同等の・等価な」です。",
+  "これは irrelevant の意味です。equivalent は「同等の・等価な」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

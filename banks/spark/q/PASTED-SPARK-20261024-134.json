@@ -1,0 +1,73 @@
+{
+ "stem": "Which recommendation is least justified as a general way to reduce garbage collection (GC) overhead in Apache Spark?",
+ "options": [
+  "A.\nUse the G1GC garbage collector to improve performance when garbage collection becomes a bottleneck.",
+  "B.\nUse Structured APIs (DataFrame/Dataset) as much as possible to reduce memory pressure.",
+  "C.\nUse fewer transformations and more actions.",
+  "D.\nInspect GC frequency and tune object allocation and heap settings using the measurements.",
+  "E.\nTune young/old generation allocation based on measured GC behavior."
+ ],
+ "explanation_ja": "C。actionを増やすこと自体にGC削減の一般的根拠はなく、計算の再実行やdriverへの結果転送を増やすこともある。GCログ、object数、serializer、heapや世代設定などを実測に基づいて評価する。",
+ "distractors_ja": [
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/tuning.html#garbage-collection-tuning",
+ "source_explanation": "Correct Answer: C\n\nUse fewer transformations and more actions.\n\nWhy this option is correct\n\nThis strategy is ineffective for reducing garbage collection (GC) time in Apache Spark. In fact, increasing the number of actions can actually increase execution overhead, because each action triggers execution of the DAG and may cause additional jobs, stages, and intermediate data materialization.\n\nSpark’s lazy evaluation model means transformations are not executed immediately. Multiple transformations can often be pipelined together and optimized by the Catalyst optimizer and the physical planner before execution. Therefore, reducing transformations does not meaningfully reduce GC pressure, and replacing them with more actions is counterproductive.\n\nActions such as `collect()`, `count()`, or `write()` may cause:\n\n• additional job execution\n• materialization of intermediate data\n• increased memory pressure on executors and the driver\n\nThese effects can increase garbage collection overhead rather than reduce it.\n\nDocumentation:\n[https://spark.apache.org/docs/latest/tuning.html#garbage-collection-tuning](https://spark.apache.org/docs/latest/tuning.html#garbage-collection-tuning)\n\nNeed-to-know foundational concept\n\nGarbage collection issues in Spark typically arise when:\n\n• large objects are frequently created\n• executor memory is under pressure\n• shuffle data or cached data occupies memory\n• serialization/deserialization creates many short-lived objects\n\nSpark GC tuning strategies focus on reducing object creation and improving memory management, not changing the number of transformations versus actions.\n\nWhy the other options are not the best choice\n\nA. Use the G1GC garbage collector to improve performance when garbage collection becomes a bottleneck.\n\nThis is a valid GC optimization strategy. The G1GC collector is recommended for large heap sizes because it improves pause time behavior.\n\nDocumentation:\n[https://spark.apache.org/docs/latest/tuning.html#garbage-collection-tuning](https://spark.apache.org/docs/latest/tuning.html#garbage-collection-tuning)\n\nB. Use Structured APIs (DataFrame/Dataset) as much as possible to reduce memory pressure.\n\nThis is effective because DataFrame/Dataset APIs use the Catalyst optimizer and Tungsten execution engine, which operate on optimized binary formats and generate fewer Java objects, reducing GC pressure.\n\nDocumentation:\n[https://spark.apache.org/docs/latest/sql-programming-guide.html](https://spark.apache.org/docs/latest/sql-programming-guide.html)\n\nD. Check whether garbage collection is occurring too frequently.\n\nThis is a recommended diagnostic step when tuning Spark applications. Monitoring GC behavior helps determine whether memory or object allocation patterns need tuning.\n\nDocumentation:\n[https://spark.apache.org/docs/latest/tuning.html](https://spark.apache.org/docs/latest/tuning.html)\n\nE. Allocate more memory for major garbage collections.\n\nIncreasing executor memory can reduce GC pressure because it reduces the frequency of major collections, allowing objects to survive longer in memory.\n\nDocumentation:\n[https://spark.apache.org/docs/latest/configuration.html#memory-management](https://spark.apache.org/docs/latest/configuration.html#memory-management)\n\nKey takeaway for the exam\n\nEffective Spark GC optimization techniques include:\n\n• using DataFrame/Dataset APIs instead of RDD-heavy workloads\n• tuning the JVM garbage collector (e.g., G1GC)\n• monitoring GC behavior\n• adjusting executor memory settings\n\nChanging the ratio of transformations vs actions does not meaningfully reduce GC overhead, making option C the ineffective strategy.",
+ "source_option_explanations": [
+  "A. Use the G1GC garbage collector to improve performance when garbage collection becomes a bottleneck.\n\nThis is a valid GC optimization strategy. The G1GC collector is recommended for large heap sizes because it improves pause time behavior.",
+  "B. Use Structured APIs (DataFrame/Dataset) as much as possible to reduce memory pressure.\n\nThis is effective because DataFrame/Dataset APIs use the Catalyst optimizer and Tungsten execution engine, which operate on optimized binary formats and generate fewer Java objects, reducing GC pressure.",
+  "Correct Answer: C\n\nUse fewer transformations and more actions.\n\nWhy this option is correct\n\nThis strategy is ineffective for reducing garbage collection (GC) time in Apache Spark. In fact, increasing the number of actions can actually increase execution overhead, because each action triggers execution of the DAG and may cause additional jobs, stages, and intermediate data materialization.\n\nSpark’s lazy evaluation model means transformations are not executed immediately. Multiple transformations can often be pipelined together and optimized by the Catalyst optimizer and the physical planner before execution. Therefore, reducing transformations does not meaningfully reduce GC pressure, and replacing them with more actions is counterproductive.\n\nActions such as `collect()`, `count()`, or `write()` may cause:\n\n• additional job execution\n• materialization of intermediate data\n• increased memory pressure on executors and the driver\n\nThese effects can increase garbage collection overhead rather than reduce it.",
+  "D. Check whether garbage collection is occurring too frequently.\n\nThis is a recommended diagnostic step when tuning Spark applications. Monitoring GC behavior helps determine whether memory or object allocation patterns need tuning.",
+  "E. Allocate more memory for major garbage collections.\n\nIncreasing executor memory can reduce GC pressure because it reduces the frequency of major collections, allowing objects to survive longer in memory."
+ ],
+ "references": [
+  "https://spark.apache.org/docs/latest/tuning.html#garbage-collection-tuning",
+  "https://spark.apache.org/docs/latest/sql-programming-guide.html",
+  "https://spark.apache.org/docs/latest/tuning.html",
+  "https://spark.apache.org/docs/latest/configuration.html#memory-management",
+  "https://spark.apache.org/docs/3.5.6/tuning.html#garbage-collection-tuning"
+ ],
+ "images": [],
+ "revision": {
+  "id": "20261025-preserve147-r1",
+  "reason": "測定だけ・major GC用memoryという曖昧な選択肢を、GC診断に基づく調整として明確化。変換を減らしてactionを増やす案の不適切さを問う。",
+  "sources": [
+   "https://spark.apache.org/docs/3.5.6/tuning.html#garbage-collection-tuning"
+  ],
+  "original_stem": "Which of the following strategies for reducing garbage collection (GC) time in Apache Spark is ineffective?",
+  "original_options": [
+   "A.\nUse the G1GC garbage collector to improve performance when garbage collection becomes a bottleneck.",
+   "B.\nUse Structured APIs (DataFrame/Dataset) as much as possible to reduce memory pressure.",
+   "C.\nUse fewer transformations and more actions.",
+   "D.\nCheck whether garbage collection is occurring too frequently.",
+   "E.\nAllocate more memory for major garbage collections."
+  ],
+  "original_correct": [
+   "C"
+  ],
+  "previous_revision": null
+ },
+ "validation": "設問・全選択肢を静的確認。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "Apache Sparkのガベージコレクション（GC）の負担を減らすための一般的な方法として、最も妥当性が低い推奨事項はどれですか？",
+  "options": [
+   "ガベージコレクションがボトルネックになった場合、G1GCを使用して性能を改善する。",
+   "メモリへの負担を減らすため、構造化API（DataFrame/Dataset）をできるだけ使用する。",
+   "変換を減らし、アクションを増やす。",
+   "GCの頻度を確認し、測定結果に基づいてオブジェクトの割り当てやヒープ設定を調整する。",
+   "測定されたGCの動作に基づき、若い世代・古い世代へのメモリ割り当てを調整する。"
+  ],
+  "explanation": "アクションを増やすこと自体に、GCを減らす一般的な効果はありません。むしろ再計算やドライバーへの転送が増えることもあります。原因を測定して、オブジェクト数やメモリ設定を調整します。",
+  "reasons": [
+   "状況に応じて評価するGC対策の候補です。",
+   "構造化APIは効率的な内部表現を利用でき、メモリ圧力の軽減に役立ちます。",
+   "アクションの数とGC削減を直接結び付ける根拠がありません。",
+   "測定結果に基づく対策として妥当です。",
+   "利用するGC方式の特性も踏まえて、実測で検討する対策です。"
+  ]
+ }
+}

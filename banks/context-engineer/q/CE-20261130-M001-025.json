@@ -1,0 +1,30 @@
+{
+ "stem": "A home-improvement retailer's assistant runs a memory pipeline from its session store into a memory store.\n\nThe memory entries now fill with one-off details such as \"buying three tins of paint this week\", while lasting facts such as the customer's preferred paint brand are often missing.\n\nWhat should the team change?",
+ "options": [
+  "Switch the pipeline's trigger to scheduled so that it runs about every day",
+  "Raise the recall limit so that more memory entries come back on each turn",
+  "Add pipeline instructions that say which facts are durable and which ones to skip",
+  "Create a second memory store to hold the one-off project details apart"
+ ],
+ "source_explanation": "A memory pipeline distills durable facts from conversations into a memory store, and its instructions steer what to keep, what to skip and where to file entries.\n\nWhen the entries fill with short-lived details and miss lasting preferences, the fix is to tell the pipeline which is which; the change applies from the next run, and existing entries are not renamed to match a new layout.\n\nIn practice: write pipeline instructions that name the kinds of facts your agent needs in future conversations.\n\nResources:\n• [Databricks Docs — Agent memory pipelines](https://docs.databricks.com/aws/en/agents/agent-memory/memory-pipelines)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://docs.databricks.com/aws/en/agents/agent-memory/memory-pipelines"
+ ],
+ "stem_ja": "住宅改修用品の小売企業のアシスタントは、セッションストアからメモリストアへメモリパイプラインを実行しています。\n\n「今週ペンキを3缶買う」といった一度限りの情報でメモリが埋まり、顧客が好むペンキのブランドのような長期的な事実はよく欠落しています。\n\n何を変更すべきですか？",
+ "options_ja": [
+  "パイプラインをおよそ毎日実行する、予定されたトリガーへ切り替える。",
+  "各ターンで多くの情報を取得できるよう、メモリ想起の件数上限を増やす。",
+  "どの事実を長期的とみなし、何を保存しないかを指定するパイプラインの指示を追加する。",
+  "一度限りのプロジェクト情報を分けて保存する、2つ目のメモリストアを作る。"
+ ],
+ "explanation_ja": "問題は実行頻度や取得件数ではなく、何を長期メモリとして抽出するかという方針です。好みのブランドなど将来も役立つ事実と、今週だけの購入予定を明確に区別する指示を与えます。「不要な記憶は検索で隠す前に、書込み時に選ぶ」がポイントです。既存の不適切な記録の整理も別途確認します。",
+ "distractors_ja": [
+  "頻度を変えても、一時情報を抽出する基準は変わりません。",
+  "不要なメモリをさらに多く入力し、肝心の情報の欠落も直りません。",
+  "正解です。保存する事実と除外する情報の基準を抽出処理に伝えます。",
+  "保存先を増やしても、どの情報をどちらへ抽出するかの方針が不足しています。"
+ ],
+ "validation": "提供されたMock Exam 1 問25。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

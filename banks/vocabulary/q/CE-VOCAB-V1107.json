@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nuniquely",
+ "stem_ja": "「uniquely」の意味として最も適切なものを選んでください。",
+ "options": [
+  "根本にある・背景にある",
+  "一意の・固有の・一意に",
+  "技法・手法",
+  "中断のない・途切れず続く"
+ ],
+ "options_ja": [
+  "根本にある・背景にある",
+  "一意の・固有の・一意に",
+  "技法・手法",
+  "中断のない・途切れず続く"
+ ],
+ "explanation_ja": "uniquely ＝ 一意の・固有の・一意に。",
+ "distractors_ja": [
+  "これは underlying の意味です。uniquely は「一意の・固有の・一意に」です。",
+  "正解。uniquely は「一意の・固有の・一意に」です。",
+  "これは technique の意味です。uniquely は「一意の・固有の・一意に」です。",
+  "これは uninterrupted の意味です。uniquely は「一意の・固有の・一意に」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

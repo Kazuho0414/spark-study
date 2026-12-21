@@ -1,0 +1,30 @@
+{
+ "stem": "Domain Name: Executing queries using Databricks SQL and Databricks SQL Warehouses\n\nAn analyst needs to rank products by sales within each region, with the highest sales receiving rank 1. The rows in `sales_table` are:\n\n- `(WEST, A, 1880.59)`\n\n- `(EAST, A, 2045.99)`\n\n- `(EAST, B, 4583.23)`\n\n- `(WEST, B, 3391.19)`\n\nThe required `(region, product, rank)` values are `(EAST, B, 1)`, `(EAST, A, 2)`, `(WEST, B, 1)`, and `(WEST, A, 2)`, regardless of display order. Which query assigns these ranks?",
+ "options": [
+  "```sql\nSELECT region, product,\n       RANK() OVER (ORDER BY sales DESC) AS rank\nFROM sales_table;\n```",
+  "```sql\nSELECT region, product,\n       RANK() OVER (PARTITION BY product ORDER BY sales DESC) AS rank\nFROM sales_table;\n```",
+  "```sql\nSELECT region, product,\n       RANK() OVER (PARTITION BY region) AS rank\nFROM sales_table;\n```",
+  "```sql\nSELECT region, product,\n       RANK() OVER (PARTITION BY region ORDER BY sales DESC) AS rank\nFROM sales_table;\n```"
+ ],
+ "source_explanation": "Correct Answer\n\nD. `SELECT region, product, RANK() OVER (PARTITION BY region ORDER BY sales DESC) AS rank FROM sales_table;`\n\nExam Reasoning Explanation\n\nThe ranks must restart for every region, so the window needs `PARTITION BY region`. Within each region, higher sales must rank first, so it also needs `ORDER BY sales DESC`. Only D has both clauses.\n\nKey Exam Clues\n\n- “Within each region” — hard constraint: Defines where ranking restarts.\n\n- “Highest sales receiving rank 1” — ordering constraint: Requires descending sales order inside each region.\n\n- A rank 1 in both EAST and WEST — result signal: Confirms two separate ranking partitions.\n\nWhy This Is Correct\n\nIn EAST, product B’s `4583.23` exceeds A’s `2045.99`, giving B rank 1. In WEST, product B’s `3391.19` exceeds A’s `1880.59`, again giving B rank 1. D calculates those comparisons separately by region.\n\nWhy the Other Options Are Not the Best Fit\n\n- Option A — Incorrect: Without `PARTITION BY`, it ranks all four products together rather than restarting in each region.\n\n- Option B — Incorrect: It restarts ranks by product, so it compares a product’s sales across regions.\n\n- Option C — Incorrect: Although it partitions by region, Databricks requires an `ORDER BY` inside the `OVER` clause for `RANK()`.\n\nExam Trap\n\nThe `ORDER BY sales DESC` inside `OVER` determines rank values; it does not guarantee the order in which the final rows appear. To display rows in a particular sequence, add an outer `ORDER BY`. That display requirement is separate from the ranking tested here.\n\nFoundation Concept\n\nA ranking window has two decisions: `PARTITION BY` defines the comparison group, and `ORDER BY` defines the ranking direction. `RANK()` gives tied values the same rank and can leave gaps after ties.\n\nReal-World Connection\n\nA regional sales report can use this pattern to identify each region’s best-selling products. If products have equal sales, the shared rank makes that tie visible to report readers.\n\nMemory Hook\n\nRank within a group: partition by the group, then order by the measure.\n\n30-Second Exam Takeaway\n\nChoose D: `PARTITION BY region` restarts the ranks, and `ORDER BY sales DESC` places the highest seller first in each region.\n\nOfficial References\n\n[Databricks — rank ranking window function](https://docs.databricks.com/aws/en/sql/language-manual/functions/rank):\n\nSupports: `RANK()` behavior, its required window `ORDER BY`, and treatment of ties.\n\n[Databricks — Window functions](https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-window-functions):\n\nSupports: How `PARTITION BY` and window `ORDER BY` define the ranking scope and sequence.\n\n[Databricks — ORDER BY clause](https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-qry-select-orderby):\n\nSupports: The distinction between ranking order within a window and guaranteed display order of the final result.\n\n[Databricks — Certified Data Analyst Associate exam guide](https://www.databricks.com/sites/default/files/2025-10/databricks-certified-data-analyst-associate-oct-2025.pdf):\n\nSupports: The official SQL query and sorting domain.",
+ "source_option_explanations": [
+  "Option A — Incorrect: Without `PARTITION BY`, it ranks all four products together rather than restarting in each region.",
+  "Option B — Incorrect: It restarts ranks by product, so it compares a product’s sales across regions.",
+  "Option C — Incorrect: Although it partitions by region, Databricks requires an `ORDER BY` inside the `OVER` clause for `RANK()`.",
+  "Correct Answer\n\nD. `SELECT region, product, RANK() OVER (PARTITION BY region ORDER BY sales DESC) AS rank FROM sales_table;`\n\nExam Reasoning Explanation\n\nThe ranks must restart for every region, so the window needs `PARTITION BY region`. Within each region, higher sales must rank first, so it also needs `ORDER BY sales DESC`. Only D has both clauses.\n\nKey Exam Clues\n\n- “Within each region” — hard constraint: Defines where ranking restarts.\n\n- “Highest sales receiving rank 1” — ordering constraint: Requires descending sales order inside each region.\n\n- A rank 1 in both EAST and WEST — result signal: Confirms two separate ranking partitions.\n\nWhy This Is Correct\n\nIn EAST, product B’s `4583.23` exceeds A’s `2045.99`, giving B rank 1. In WEST, product B’s `3391.19` exceeds A’s `1880.59`, again giving B rank 1. D calculates those comparisons separately by region."
+ ],
+ "references": [
+  "https://docs.databricks.com/aws/en/sql/language-manual/functions/rank",
+  "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-window-functions",
+  "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-qry-select-orderby"
+ ],
+ "source_url": "https://www.udemy.com/course/databricks-certified-data-analyst-associate-practice-tests-z/",
+ "explanation_ja": "回答後の英語原文解説を参照してください。",
+ "distractors_ja": [
+  "原文解説を参照してください。",
+  "原文解説を参照してください。",
+  "原文解説を参照してください。",
+  "原文解説を参照してください。"
+ ],
+ "validation": "添付の英語原文と正答キーを保持。日本語の全文訳は未収録。原資料に由来する旧UI・用語を含みます。"
+}

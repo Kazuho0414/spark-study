@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nre-deriving",
+ "stem_ja": "「re-deriving」の意味として最も適切なものを選んでください。",
+ "options": [
+  "進行中の・継続している",
+  "非課税の・課税対象でない",
+  "もう一度導出・計算し直すこと",
+  "イベント発生を契機として動く"
+ ],
+ "options_ja": [
+  "進行中の・継続している",
+  "非課税の・課税対象でない",
+  "もう一度導出・計算し直すこと",
+  "イベント発生を契機として動く"
+ ],
+ "explanation_ja": "re-deriving ＝ もう一度導出・計算し直すこと。\nderive/inferは導く、extractは取り出す、generateは作る。",
+ "distractors_ja": [
+  "これは ongoing の意味です。re-deriving は「もう一度導出・計算し直すこと」です。",
+  "これは non-taxable の意味です。re-deriving は「もう一度導出・計算し直すこと」です。",
+  "正解。re-deriving は「もう一度導出・計算し直すこと」です。",
+  "これは event-driven の意味です。re-deriving は「もう一度導出・計算し直すこと」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

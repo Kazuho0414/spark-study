@@ -1,0 +1,30 @@
+{
+ "stem": "An agent has 12 rarely used capabilities packaged as Agent Skills to keep its baseline cost low.\n\nBefore any task starts, which part of each skill sits in the agent's context window by default?",
+ "options": [
+  "The full SKILL.md instructions, so the agent can follow any procedure without reading a file",
+  "The bundled scripts and reference files, so the agent can run them without a lookup first",
+  "A vector index of every skill file, which the agent searches before each model call",
+  "Only each skill's name and description, used to decide when to load the rest"
+ ],
+ "source_explanation": "Agent Skills use progressive disclosure. At the start, only each skill's name and description are placed in the system prompt, just enough for the agent to know when a skill applies.\n\nWhen a task matches, the agent reads the SKILL.md body, and it opens bundled files or runs scripts only if the task needs them.\n\nIn practice: package rarely used procedures as skills with clear, distinct descriptions, since each one adds only a short line of metadata to the baseline.\n\nResources:\n• [Anthropic Engineering — Equipping agents for the real world with Agent Skills](https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills"
+ ],
+ "stem_ja": "エージェントは基本費用を小さく保つため、めったに使わない12個の機能をAgent Skillsとしてパッケージ化しています。\n\nタスク開始前に、既定で各スキルのどの部分がエージェントのコンテキストウィンドウへ入りますか。",
+ "options_ja": [
+  "ファイルを読まずにどの手順にも従えるように、SKILL.mdの指示全文。",
+  "事前の参照なしに実行できるように、同梱のスクリプトと参照ファイル。",
+  "各モデル呼び出しの前に検索する、すべてのスキルファイルのベクトルインデックス。",
+  "残りを読み込むタイミングを判断するために使う、各スキルの名前と説明だけ。"
+ ],
+ "explanation_ja": "Skillsは段階的に情報を開示します。最初は名前と説明だけを見て、該当する作業でSKILL.mdを読み、必要な場合に参照資料やスクリプトへ進みます。使用頻度の低い手順を常に全文投入しないことで基本の入力を抑えます。「名前と説明→指示本文→必要な付属資料」の順序を覚えます。",
+ "distractors_ja": [
+  "全文はそのスキルが必要になった段階で読み込みます。すべての手順を初期投入する設計ではありません。",
+  "付属ファイルは必要に応じて参照・実行し、最初からすべてをコンテキストへ展開しません。",
+  "スキルの基本的な段階読み込みに、全ファイルのベクトル検索は必須ではありません。",
+  "小さなメタデータで適用すべきスキルを判断し、その後に必要な詳細を読みます。"
+ ],
+ "validation": "提供されたMock Exam 3 問42。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

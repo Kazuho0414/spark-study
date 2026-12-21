@@ -1,0 +1,32 @@
+{
+ "stem": "A data engineer is developing a fraud-detection pipeline that invokes OpenAI through a Python client library. The pipeline requires an API access token, which must be stored securely in a Databricks secret scope and retrieved during execution.\n\nWhich command and retrieval syntax use the correct scope-and-key order?",
+ "options": [
+  "A. `databricks secrets put-secret <key> <scope>`; `dbutils.secrets.get(<key>, <scope>)`",
+  "B. `databricks tokens put-token <scope> <key>`; `dbutils.tokens.get(<scope>, <key>)`",
+  "C. `databricks secrets put-secret <scope> <key>`; `dbutils.secrets.get(scope=<scope>, key=<key>)`",
+  "D. `databricks tokens put-token <key> <scope>`; `dbutils.secrets.get(<key>, <scope>)`"
+ ],
+ "stem_ja": "データエンジニアはPythonクライアントライブラリからOpenAIを呼び出す不正検知パイプラインを開発しています。必要なAPIアクセストークンは、Databricksのシークレットスコープに安全に保存し、実行中に取得する必要があります。\n\nスコープとキーの順序が正しいコマンドと取得構文の組合せはどれですか。",
+ "options_ja": [
+  "`databricks secrets put-secret <key> <scope>`; `dbutils.secrets.get(<key>, <scope>)`",
+  "`databricks tokens put-token <scope> <key>`; `dbutils.tokens.get(<scope>, <key>)`",
+  "`databricks secrets put-secret <scope> <key>`; `dbutils.secrets.get(scope=<scope>, key=<key>)`",
+  "`databricks tokens put-token <key> <scope>`; `dbutils.secrets.get(<key>, <scope>)`"
+ ],
+ "explanation_ja": "シークレットは「スコープという入れ物の中にキーで保存」します。CLIのput-secretはスコープ、キーの順で指定し、取得時もscopeとkeyを指定します。Databricks自身の認証トークンを管理するtokensコマンドと、外部APIの秘密情報を格納するsecretsコマンドを区別してください。名前付き引数なら順序の取り違えも防げます。",
+ "distractors_ja": [
+  "保存・取得の両方でキーとスコープが逆であり、目的のシークレットを指定できません。",
+  "外部APIの秘密情報はsecretsで管理します。提示されたtokensの保存・取得構文は適切ではありません。",
+  "CLIはscope→key、取得はscope=とkey=で明示するため、正しい秘密情報を指定できます。",
+  "tokensの操作はシークレット保存用ではなく、取得側もキーとスコープの順が逆です。"
+ ],
+ "source_url": "https://www.databricks.com/sites/default/files/2025-11/databricks-certified-data-engineer-professional-exam-guide-november-30-2025_0.pdf",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2025-11/databricks-certified-data-engineer-professional-exam-guide-november-30-2025_0.pdf",
+  "https://docs.databricks.com/aws/en/security/secrets/",
+  "https://docs.databricks.com/aws/en/dev-tools/databricks-utils",
+  "https://docs.databricks.com/aws/en/dev-tools/cli/reference/tokens-commands"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

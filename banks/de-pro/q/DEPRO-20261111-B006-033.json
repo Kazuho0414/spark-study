@@ -1,0 +1,32 @@
+{
+ "stem": "A data engineer is processing Kafka events using a stateful streaming operation in Databricks. Events frequently arrive out of order, and some records arrive later than their event-time windows.\n\nWhich approach should the engineer use to manage late-arriving events while controlling the amount of streaming state retained?",
+ "options": [
+  "A. Define an event-time watermark with an allowed-lateness threshold appropriate for the workload.",
+  "B. Use an `AUTO CDC` pipeline with batch tables to manage delayed events.",
+  "C. Schedule a Databricks Job that periodically reprocesses the complete historical dataset.",
+  "D. Replace the streaming pipeline with a batch process that overwrites the entire destination table during every run."
+ ],
+ "stem_ja": "データエンジニアは、Databricksの状態を持つストリーミング操作でKafkaイベントを処理しています。イベントは頻繁に順序を前後して届き、一部はイベント時刻のウィンドウより遅れて到着します。\n\n保持する状態量を制御しながら遅延イベントを扱うため、使うべき方法はどれですか。",
+ "options_ja": [
+  "ワークロードに合った許容遅延を指定し、イベント時刻のウォーターマークを定義する。",
+  "バッチテーブルを使うAUTO CDCパイプラインで遅延を管理する。",
+  "履歴データ全体を定期再処理するDatabricksジョブを組む。",
+  "ストリームをバッチへ置き換え、毎回ターゲット全体を上書きする。"
+ ],
+ "explanation_ja": "ウォーターマークは、どこまで遅れたイベントを考慮して状態を残すかを制御する基準です。許容遅延を長くすると遅延データを扱いやすくなる一方、状態の保持量が増えます。遅延許容と状態サイズのトレードオフを調整する設定として覚えます。",
+ "distractors_ja": [
+  "イベント時刻の遅延許容を定義し、ウィンドウなどの古い状態を掃除する基準を与えます。",
+  "CDCの変更順序管理は、状態付きストリームのウィンドウ保持量を調整する方法とは異なります。",
+  "全履歴の再処理では、ストリームの状態量と遅延許容を直接制御しません。",
+  "全体上書きのバッチへ変える必要はなく、継続処理の利点も失われます。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/structured-streaming/watermarks",
+ "references": [
+  "https://docs.databricks.com/aws/en/structured-streaming/watermarks",
+  "https://docs.databricks.com/aws/en/ldp/stateful-processing",
+  "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-qry-select-watermark",
+  "https://docs.databricks.com/aws/en/structured-streaming/stream-monitoring"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

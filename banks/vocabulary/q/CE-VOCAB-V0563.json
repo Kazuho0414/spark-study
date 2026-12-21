@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nautomatic",
+ "stem_ja": "「automatic」の意味として最も適切なものを選んでください。",
+ "options": [
+  "プログラムによる・コードからの",
+  "自動の・自動的に・自動化された",
+  "権威・信頼できる正式な情報源",
+  "意味・意味に基づく・意味的に"
+ ],
+ "options_ja": [
+  "プログラムによる・コードからの",
+  "自動の・自動的に・自動化された",
+  "権威・信頼できる正式な情報源",
+  "意味・意味に基づく・意味的に"
+ ],
+ "explanation_ja": "automatic ＝ 自動の・自動的に・自動化された。",
+ "distractors_ja": [
+  "これは programmatic の意味です。automatic は「自動の・自動的に・自動化された」です。",
+  "正解。automatic は「自動の・自動的に・自動化された」です。",
+  "これは authoritative の意味です。automatic は「自動の・自動的に・自動化された」です。",
+  "これは semantic の意味です。automatic は「自動の・自動的に・自動化された」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

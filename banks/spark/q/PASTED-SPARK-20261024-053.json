@@ -1,0 +1,46 @@
+{
+ "stem": "A data engineer has identified duplicate records in a Parquet table generated from ingesting IoT sensor data.\n\nThe table has the following schema:\n\n```\nevent_ts TIMESTAMP\nsensor_id STRING\nmetric_value LONG\ningest_ts TIMESTAMP\nsource_file_path STRING\n```\n\nEach IoT sensor event originally contains event_ts, sensor_id, and metric_value. During ingestion, additional fields ingest_ts and source_file_path are added. Analysis reveals that the ingestion process is creating duplicate records, even though the actual event fields remain the same.\n\nWhich code snippet should the engineer use to correctly remove duplicate records based on the original event fields?",
+ "options": [
+  "A.\ndedup_df = iot_bronze_df.dropDuplicates([\"ingest_ts\", \"sensor_id\", \"metric_value\", \"source_file_path\"])",
+  "B.\ndedup_df = iot_bronze_df.dropDuplicates()",
+  "C.\ndedup_df = iot_bronze_df.groupBy([\"event_ts\", \"sensor_id\", \"metric_value\"])",
+  "D.\ndedup_df = iot_bronze_df.dropDuplicates([\"event_ts\", \"sensor_id\", \"metric_value\"])"
+ ],
+ "explanation_ja": "元イベントの3列だけを重複判定キーにする。ingest時刻等を含めると同一イベントも別行になる。",
+ "distractors_ja": [
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.dropDuplicates.html",
+ "source_explanation": "Correct Answer: D. dedup_df = iot_bronze_df.dropDuplicates([\"event_ts\", \"sensor_id\", \"metric_value\"])\n\nExplanation:\n\nThe requirement is to remove duplicate IoT events based on the original event fields, which are:\n\n- \n`event_ts`\n\n- \n`sensor_id`\n\n- \n`metric_value`\n\nDuring ingestion, two additional metadata columns were added:\n\n- \n`ingest_ts`\n\n- \n`source_file_path`\n\nSince these metadata fields can differ between duplicate ingestions, they cannot be used to determine event uniqueness. Therefore, de-duplication must be performed using only the original event fields.\n\nCorrect implementation:\n\n```\ndedup_df = iot_bronze_df.dropDuplicates([\"event_ts\", \"sensor_id\", \"metric_value\"])\n```\n\nExecution behavior:\n\n- \nSpark compares rows based only on the specified columns.\n\n- \nRows with the same `event_ts`, `sensor_id`, and `metric_value` are treated as duplicates.\n\n- \nOnly one of the duplicate rows is retained.\n\nThis ensures duplicates created by repeated ingestion are removed correctly.\n\nOfficial documentation:\n[https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.dropDuplicates.html](https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.dropDuplicates.html)\n\nWhy the other options are not the best choice:\n\nA.\n\n```\ndropDuplicates([\"ingest_ts\", \"sensor_id\", \"metric_value\", \"source_file_path\"])\n```\n\nThis incorrectly includes ingestion metadata fields. Since `ingest_ts` and `source_file_path` differ between ingestions, duplicates would not be removed correctly.\n\nB.\n\n```\ndropDuplicates()\n```\n\nThis removes duplicates only if all columns match exactly. Because ingestion metadata differs, duplicate events would still remain.\n\nC.\n\n```\ngroupBy([\"event_ts\", \"sensor_id\", \"metric_value\"])\n```\n\n`groupBy()` creates grouped aggregations and does not return the original rows unless an aggregation function is applied. It is not a correct approach for simple deduplication.\n\nNeed-to-know foundational concept:\n\nSpark’s `dropDuplicates()` allows specifying a subset of columns that define record uniqueness. This is particularly important in ingestion pipelines where:\n\n- \nBusiness keys represent the true event identity.\n\n- \nMetadata fields vary between ingestion attempts.\n\nBest practice is to deduplicate based on the original event keys, not ingestion metadata.",
+ "source_option_explanations": [
+  "A.\n\n```\ndropDuplicates([\"ingest_ts\", \"sensor_id\", \"metric_value\", \"source_file_path\"])\n```\n\nThis incorrectly includes ingestion metadata fields. Since `ingest_ts` and `source_file_path` differ between ingestions, duplicates would not be removed correctly.",
+  "B.\n\n```\ndropDuplicates()\n```\n\nThis removes duplicates only if all columns match exactly. Because ingestion metadata differs, duplicate events would still remain.",
+  "C.\n\n```\ngroupBy([\"event_ts\", \"sensor_id\", \"metric_value\"])\n```\n\n`groupBy()` creates grouped aggregations and does not return the original rows unless an aggregation function is applied. It is not a correct approach for simple deduplication.",
+  "Correct Answer: D. dedup_df = iot_bronze_df.dropDuplicates([\"event_ts\", \"sensor_id\", \"metric_value\"])\n\nExplanation:\n\nThe requirement is to remove duplicate IoT events based on the original event fields, which are:\n\n- \n`event_ts`\n\n- \n`sensor_id`\n\n- \n`metric_value`\n\nDuring ingestion, two additional metadata columns were added:\n\n- \n`ingest_ts`\n\n- \n`source_file_path`\n\nSince these metadata fields can differ between duplicate ingestions, they cannot be used to determine event uniqueness. Therefore, de-duplication must be performed using only the original event fields."
+ ],
+ "references": [
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.dropDuplicates.html"
+ ],
+ "images": [],
+ "revision": null,
+ "validation": "設問・全選択肢を静的確認。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "データエンジニアは、IoTセンサーデータを取り込んで生成されたParquetテーブルに重複レコードがあることを発見しました。\n\nテーブルのスキーマは次のとおりです。\n\n```\nevent_ts TIMESTAMP\nsensor_id STRING\nmetric_value LONG\ningest_ts TIMESTAMP\nsource_file_path STRING\n```\n\n各IoTセンサーイベントには、もともとevent_ts、sensor_id、metric_valueが含まれています。取り込み時にingest_tsとsource_file_pathが追加されます。分析の結果、実際のイベントのフィールド値は同じであるにもかかわらず、取り込み処理が重複レコードを作成していることが分かりました。\n\n元のイベントのフィールドに基づいて重複を正しく削除するには、どのコードを使用すべきですか？",
+  "options": [
+   "dedup_df = iot_bronze_df.dropDuplicates([\"ingest_ts\", \"sensor_id\", \"metric_value\", \"source_file_path\"])",
+   "dedup_df = iot_bronze_df.dropDuplicates()",
+   "dedup_df = iot_bronze_df.groupBy([\"event_ts\", \"sensor_id\", \"metric_value\"])",
+   "dedup_df = iot_bronze_df.dropDuplicates([\"event_ts\", \"sensor_id\", \"metric_value\"])"
+  ],
+  "explanation": "重複の定義を元イベントの3列へ限定します。取込み時刻やファイルパスまで比較すると、同じイベントの別取込みを重複と判断できません。",
+  "reasons": [
+   "取込みごとに変わる列が含まれ、元イベントが同じでも別物になります。",
+   "追加されたメタデータまで一致しないと削除されません。",
+   "GroupedDataを作るだけで、重複排除済みDataFrameにはなりません。",
+   "業務上の同一性を判断する列だけで重複を除きます。"
+  ]
+ }
+}

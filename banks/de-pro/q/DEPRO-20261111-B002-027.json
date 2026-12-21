@@ -1,0 +1,54 @@
+{
+ "stem": "A data engineering pipeline reads three source tables, joins their current data, and constructs an enriched DataFrame:\n\n```\naccountDF = spark.table(\"accounts\")\norderDF = spark.table(\"orders\")\nitemDF = spark.table(\"items\")\n \norderWithItemDF = (\n    orderDF.join(\n        itemDF,\n        orderDF.itemID == itemDF.itemID\n    )\n    .select(\n        orderDF.accountID,\n        orderDF.itemID,\n        itemDF.itemName\n    )\n)\n \nfinalDF = (\n    accountDF.join(\n        orderWithItemDF,\n        accountDF.accountID == orderWithItemDF.accountID\n    )\n    .select(\n        orderWithItemDF[\"*\"],\n        accountDF.city\n    )\n)\n \n(\n    finalDF.write\n        .mode(\"overwrite\")\n        .saveAsTable(\"enriched_itemized_orders_by_account\")\n)\n```\n\nAssume the transformation is valid and all source tables contain verified, deduplicated data. What happens when this code runs?",
+ "options": [
+  "A. A batch operation compares records by `accountID` and updates only target rows whose values have changed.",
+  "B. The joined result derived from the current data in all three source tables completely replaces the contents of `enriched_itemized_orders_by_account`.",
+  "C. An incremental operation consults a state store and appends only records that do not already exist in the target table.",
+  "D. The pipeline identifies newly added source records, selectively recomputes affected results, and then overwrites the target table.",
+  "E. The target stores only the logical transformation plan, and the joins are evaluated whenever the target table is queried."
+ ],
+ "stem_ja": "データエンジニアリングパイプラインが3つのソーステーブルの現在のデータを読み取り、結合してエンリッチメント済みのDataFrameを作成しています。\n\n```\naccountDF = spark.table(\"accounts\")\norderDF = spark.table(\"orders\")\nitemDF = spark.table(\"items\")\n \norderWithItemDF = (\n    orderDF.join(\n        itemDF,\n        orderDF.itemID == itemDF.itemID\n    )\n    .select(\n        orderDF.accountID,\n        orderDF.itemID,\n        itemDF.itemName\n    )\n)\n \nfinalDF = (\n    accountDF.join(\n        orderWithItemDF,\n        accountDF.accountID == orderWithItemDF.accountID\n    )\n    .select(\n        orderWithItemDF[\"*\"],\n        accountDF.city\n    )\n)\n \n(\n    finalDF.write\n        .mode(\"overwrite\")\n        .saveAsTable(\"enriched_itemized_orders_by_account\")\n)\n```\n\n変換は有効で、すべてのソーステーブルには検証済み・重複除去済みのデータがあるものとします。このコードを実行すると、どうなりますか。",
+ "options_ja": [
+  "accountIDでレコードを比較するバッチ操作により、値が変わった出力先の行だけを更新する。",
+  "3つのソーステーブルの現在データから求めた結合結果で、enriched_itemized_orders_by_accountの内容全体を置き換える。",
+  "状態ストアを参照する増分操作により、出力先にまだ存在しないレコードだけを追記する。",
+  "新しく追加されたソースレコードを特定して影響する結果だけを再計算し、その後で出力先を上書きする。",
+  "出力先には論理変換計画だけを保存し、出力先をクエリするたびに結合を評価する。"
+ ],
+ "explanation_ja": "spark.tableによるバッチ読み取りで現在の3テーブルを結合し、overwriteで出力を置き換えます。MERGEやストリーミングのチェックポイントがないため、変更行だけの更新や増分処理にはなりません。論理計画だけを保存するビューでもありません。",
+ "distractors_ja": [
+  "キー照合による部分更新のMERGEは使っていません。",
+  "バッチ全体の結合結果で、保存先の内容を置き換えます。",
+  "readStreamやチェックポイントがなく、状態ストアは使いません。",
+  "新規行だけを検出する増分処理は実装されていません。",
+  "結果を物理テーブルへ書く処理で、ビューの作成ではありません。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrameWriter.saveAsTable.html",
+ "references": [
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrameWriter.saveAsTable.html",
+  "https://docs.databricks.com/aws/en/pyspark/reference/classes/dataframewriter",
+  "https://docs.databricks.com/aws/en/pyspark/reference/classes/dataframewriter/saveAsTable",
+  "https://spark.apache.org/docs/latest/api/scala/org/apache/spark/sql/Dataset.html",
+  "https://www.databricks.com/sites/default/files/2026-07/databricks-certified-data-engineer-professional-e"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。",
+ "revision": {
+  "id": "DEPRO-JA-20261111",
+  "reason": "原本のDataFrameWriter.tableは無効なAPIなのでsaveAsTableへ修正。overwriteによる全体置換という論点と正解Bは維持。",
+  "original_correct": [
+   "B"
+  ],
+  "original_stem": "A data engineering pipeline reads three source tables, joins their current data, and constructs an enriched DataFrame:\n\n```\naccountDF = spark.table(\"accounts\")\norderDF = spark.table(\"orders\")\nitemDF = spark.table(\"items\")\n \norderWithItemDF = (\n    orderDF.join(\n        itemDF,\n        orderDF.itemID == itemDF.itemID\n    )\n    .select(\n        orderDF.accountID,\n        orderDF.itemID,\n        itemDF.itemName\n    )\n)\n \nfinalDF = (\n    accountDF.join(\n        orderWithItemDF,\n        accountDF.accountID == orderWithItemDF.accountID\n    )\n    .select(\n        orderWithItemDF[\"*\"],\n        accountDF.city\n    )\n)\n \n(\n    finalDF.write\n        .mode(\"overwrite\")\n        .table(\"enriched_itemized_orders_by_account\")\n)\n```\n\nAssume the transformation is valid and all source tables contain verified, deduplicated data. What happens when this code runs?",
+  "original_options": [
+   "A. A batch operation compares records by `accountID` and updates only target rows whose values have changed.",
+   "B. The joined result derived from the current data in all three source tables completely replaces the contents of `enriched_itemized_orders_by_account`.",
+   "C. An incremental operation consults a state store and appends only records that do not already exist in the target table.",
+   "D. The pipeline identifies newly added source records, selectively recomputes affected results, and then overwrites the target table.",
+   "E. The target stores only the logical transformation plan, and the joins are evaluated whenever the target table is queried."
+  ],
+  "sources": [
+   "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrameWriter.saveAsTable.html"
+  ]
+ }
+}

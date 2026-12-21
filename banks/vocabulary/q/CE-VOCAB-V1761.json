@@ -1,0 +1,26 @@
+{
+ "stem": "この語彙は何か？\nrecent-message",
+ "stem_ja": "「recent-message」の意味として最も適切なものを選んでください。",
+ "options": [
+  "現在の・現行の",
+  "時間がたつにつれて・時間を通じて",
+  "最近のメッセージ",
+  "仮定する・前提とする"
+ ],
+ "options_ja": [
+  "現在の・現行の",
+  "時間がたつにつれて・時間を通じて",
+  "最近のメッセージ",
+  "仮定する・前提とする"
+ ],
+ "explanation_ja": "recent-message ＝ 最近のメッセージ。\n前後関係・頻度・保持期間・対象範囲を確認する。\ncurrent/latestは現時点・最新、recentは最近。必ずしも最新とは限らない。",
+ "distractors_ja": [
+  "これは current の意味です。recent-message は「最近のメッセージ」です。",
+  "これは over time の意味です。recent-message は「最近のメッセージ」です。",
+  "正解。recent-message は「最近のメッセージ」です。",
+  "これは assumes の意味です。recent-message は「最近のメッセージ」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "retired": true
+}

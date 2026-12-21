@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nchain",
+ "stem_ja": "「chain」の意味として最も適切なものを選んでください。",
+ "options": [
+  "割り当てる・割り当て事項",
+  "連鎖・一連の処理",
+  "〜よりも（比較対象を示す）",
+  "出典を示す・引用・出典参照"
+ ],
+ "options_ja": [
+  "割り当てる・割り当て事項",
+  "連鎖・一連の処理",
+  "〜よりも（比較対象を示す）",
+  "出典を示す・引用・出典参照"
+ ],
+ "explanation_ja": "chain ＝ 連鎖・一連の処理。",
+ "distractors_ja": [
+  "これは assign の意味です。chain は「連鎖・一連の処理」です。",
+  "正解。chain は「連鎖・一連の処理」です。",
+  "これは than の意味です。chain は「連鎖・一連の処理」です。",
+  "これは citation の意味です。chain は「連鎖・一連の処理」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

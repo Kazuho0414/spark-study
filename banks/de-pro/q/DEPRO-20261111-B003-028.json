@@ -1,0 +1,50 @@
+{
+ "stem": "Assume Spark 3.5 or a compatible Databricks Runtime supports dropDuplicatesWithinWatermark, order_schema is the valid source schema including a TIMESTAMP time column, and checkpoint_path is a durable checkpoint location reused on every run.\n\nAn hourly workflow first receives Parquet files in the mounted directory:\n\n```\n/mnt/raw_orders/\n```\n\nAfter the files arrive, a Databricks job runs this Structured Streaming query:\n\n```\n(\n    spark.readStream\n        .format(\"parquet\")\n        .schema(order_schema)\n        .load(\"/mnt/raw_orders/\")\n        .withWatermark(\"time\", \"2 hours\")\n        .dropDuplicatesWithinWatermark([\"customer_id\", \"order_id\"])\n        .writeStream\n        .option(\"checkpointLocation\", checkpoint_path)\n        .trigger(once=True)\n        .table(\"orders\")\n)\n```\n\nThe combination of `customer_id` and `order_id` uniquely identifies an order. The `time` column records when the upstream system queued each record.\n\nThe upstream system can enqueue duplicate records for the same order several hours apart. Which statement best describes the intended pipeline behavior?",
+ "options": [
+  "A. Duplicate orders separated by more than two hours might both be written, producing duplicate key combinations in `orders`.",
+  "B. Every incoming record is held in the state store for two hours before deduplication and writing occur.",
+  "C. The target retains only records from the latest two-hour period, and duplicates can never be written.",
+  "D. Duplicate keys can never appear, but every record arriving more than two hours late is discarded."
+ ],
+ "stem_ja": "Spark 3.5またはdropDuplicatesWithinWatermarkに対応するDatabricks Runtimeを使います。order_schemaはTIMESTAMP型のtime列を含む正しいソーススキーマで、checkpoint_pathは各実行で再利用する永続チェックポイントとします。\n\n毎時のワークフローで、まず次のマウント先ディレクトリーにParquetファイルを受け取ります。\n\n```\n/mnt/raw_orders/\n```\n\nファイル到着後、Databricksジョブが次の構造化ストリーミングクエリを実行します。\n\n```\n(\n    spark.readStream\n        .format(\"parquet\")\n        .schema(order_schema)\n        .load(\"/mnt/raw_orders/\")\n        .withWatermark(\"time\", \"2 hours\")\n        .dropDuplicatesWithinWatermark([\"customer_id\", \"order_id\"])\n        .writeStream\n        .option(\"checkpointLocation\", checkpoint_path)\n        .trigger(once=True)\n        .table(\"orders\")\n)\n```\n\ncustomer_idとorder_idの組合せが注文を一意に識別します。time列は上流システムが各レコードをキューへ入れた時刻です。\n\n上流は、同じ注文の重複レコードを数時間空けてキューへ入れることがあります。意図されたパイプライン動作を最もよく説明する記述はどれですか。",
+ "options_ja": [
+  "2時間より離れている重複注文は両方書き込まれる可能性があり、ordersに重複キーが生じ得る。",
+  "重複除去と書込みの前に、すべての入力レコードを状態ストアで2時間待機させる。",
+  "対象には直近2時間のレコードだけが残り、重複は決して書き込まれない。",
+  "重複キーは決して生じないが、2時間を超えて遅れて到着したレコードはすべて捨てられる。"
+ ],
+ "explanation_ja": "dropDuplicatesWithinWatermarkは、ウォーターマークに基づく限られた期間でキーの重複を除きます。状態が破棄された後に、十分に新しいイベント時刻で同じ注文が再度届けば、再挿入され得ます。これは対象テーブルの永久の一意性制約ではありません。ウォーターマークは全行を2時間待たせたり、対象の古い行を削除したりする設定でもありません。",
+ "distractors_ja": [
+  "期限外の重複まで永久に防ぐ保証はなく、状態削除後に再挿入される可能性があります。",
+  "ウォーターマークは全レコードを一律に2時間保留する待機タイマーではありません。",
+  "対象テーブルの保持期間を2時間へ制限する設定ではなく、永久の一意性制約でもありません。",
+  "遅延許容と永久の一意性は別です。期限内重複除去でも、期限外のすべての挙動をこのようには保証できません。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/streaming/apis-on-dataframes-and-datasets.html",
+ "references": [
+  "https://spark.apache.org/docs/latest/streaming/apis-on-dataframes-and-datasets.html",
+  "https://docs.databricks.com/aws/en/pyspark/reference/classes/dataframe/dropDuplicatesWithinWatermark",
+  "https://docs.databricks.com/aws/en/structured-streaming/watermarks",
+  "https://docs.databricks.com/aws/en/structured-streaming/checkpoints"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。",
+ "revision": {
+  "id": "DEPRO-JA-20261111",
+  "reason": "timeをキーに含めない旧dropDuplicatesでは意図した状態の期限管理にならないためdropDuplicatesWithinWatermarkへ修正。対応版、明示スキーマ、再利用する永続チェックポイントも追記。",
+  "original_correct": [
+   "A"
+  ],
+  "original_stem": "An hourly workflow first receives Parquet files in the mounted directory:\n\n```\n/mnt/raw_orders/\n```\n\nAfter the files arrive, a Databricks job runs this Structured Streaming query:\n\n```\n(\n    spark.readStream\n        .format(\"parquet\")\n        .load(\"/mnt/raw_orders/\")\n        .withWatermark(\"time\", \"2 hours\")\n        .dropDuplicates([\"customer_id\", \"order_id\"])\n        .writeStream\n        .trigger(once=True)\n        .table(\"orders\")\n)\n```\n\nThe combination of `customer_id` and `order_id` uniquely identifies an order. The `time` column records when the upstream system queued each record.\n\nThe upstream system can enqueue duplicate records for the same order several hours apart. Which statement best describes the intended pipeline behavior?",
+  "original_options": [
+   "A. Duplicate orders separated by more than two hours might both be written, producing duplicate key combinations in `orders`.",
+   "B. Every incoming record is held in the state store for two hours before deduplication and writing occur.",
+   "C. The target retains only records from the latest two-hour period, and duplicates can never be written.",
+   "D. Duplicate keys can never appear, but every record arriving more than two hours late is discarded."
+  ],
+  "sources": [
+   "https://spark.apache.org/docs/latest/streaming/apis-on-dataframes-and-datasets.html",
+   "https://docs.databricks.com/aws/en/pyspark/reference/classes/dataframe/dropDuplicatesWithinWatermark"
+  ]
+ }
+}

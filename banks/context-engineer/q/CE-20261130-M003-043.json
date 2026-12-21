@@ -1,0 +1,30 @@
+{
+ "stem": "A media company's HR assistant answers employee questions about leave and benefits. Its tool set was built from every function in one Unity Catalog schema, 58 in all, including payroll adjustments, vendor payments and ad-sales forecasts.\n\nTraces show the 58 tool definitions use more tokens than the conversation itself, and the agent sometimes considers finance tools.\n\nWhich proactive change addresses this?",
+ "options": [
+  "Shorten each of the 58 function descriptions to one line, so the definitions use fewer tokens and every capability stays available.",
+  "Enable tool result clearing so the outputs of older tool calls are removed from the history once the window is half full.",
+  "Add a routing instruction to the system prompt listing which of the 58 functions apply to HR questions and which to avoid.",
+  "Give the agent only the few leave and benefits functions it needs, grouped in a schema or tool list of their own."
+ ],
+ "source_explanation": "Every registered tool's name, description and parameters enter the context on every turn, used or not.\n\nA minimal viable tool set is a proactive strategy: the HR agent gets only the leave and benefits functions, so it spends fewer tokens on definitions and has fewer wrong tools to choose from. Trimming descriptions or adding routing rules keeps the irrelevant tools in place.\n\nIn practice: group the functions each agent needs in their own schema or tool list instead of exposing a whole shared schema.\n\nResources:\n• [Anthropic Engineering — Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)\n• [Drew Breunig — How to Fix Your Context](https://www.dbreunig.com/2025/06/26/how-to-fix-your-context.html)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
+ ],
+ "stem_ja": "メディア会社の人事アシスタントは、従業員の休暇や福利厚生の質問に答えます。ツール集合は1つのUnity Catalogスキーマのすべての関数から作られ、給与調整、仕入先への支払い、広告売上予測を含め、合計58個あります。\n\nトレースでは58個のツール定義が会話そのものより多くのトークンを使い、エージェントが財務ツールを検討することもあります。\n\nこの問題に予防的に対応する変更はどれですか。",
+ "options_ja": [
+  "58個すべての機能を使えるままにし、定義のトークンを減らすために各関数の説明を1行へ短縮します。",
+  "ウィンドウが半分埋まったら過去のツール出力を履歴から削除するように、ツール結果の削除を有効にします。",
+  "58個のうち人事の質問に適する関数と避ける関数を列挙する、振り分け指示をシステムプロンプトへ追加します。",
+  "必要な少数の休暇・福利厚生関数だけを、独自のスキーマまたはツール一覧へまとめてエージェントへ与えます。"
+ ],
+ "explanation_ja": "この構成では、登録したすべての定義が入力を占有し、不要な財務機能も選択肢になります。休暇・福利厚生に必要な最小の集合へ絞れば、定義のトークンと誤選択の両方を減らせます。説明の短縮や禁止指示を足す前に、そのエージェントが使わないツールを初期集合から外すことを考えます。",
+ "distractors_ja": [
+  "定義は短くなりますが、不要な機能が候補として残り、説明の削減で用途も曖昧になり得ます。",
+  "問題はツールの結果ではなく、多数のツール定義と不要な選択肢です。",
+  "指示を増やしても無関係な定義を読み続けます。不要なものを外すほうが直接的です。",
+  "業務に必要な機能だけを公開することで、入力費用と選択の曖昧さを減らせます。"
+ ],
+ "validation": "提供されたMock Exam 3 問43。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

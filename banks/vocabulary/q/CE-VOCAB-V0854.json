@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nattention",
+ "stem_ja": "「attention」の意味として最も適切なものを選んでください。",
+ "options": [
+  "障害の原因を調べて解決する",
+  "注意・モデルが注目すること",
+  "会話・対話・会話に関する",
+  "分割する・区画・パーティション"
+ ],
+ "options_ja": [
+  "障害の原因を調べて解決する",
+  "注意・モデルが注目すること",
+  "会話・対話・会話に関する",
+  "分割する・区画・パーティション"
+ ],
+ "explanation_ja": "attention ＝ 注意・モデルが注目すること。",
+ "distractors_ja": [
+  "これは troubleshooting の意味です。attention は「注意・モデルが注目すること」です。",
+  "正解。attention は「注意・モデルが注目すること」です。",
+  "これは conversation の意味です。attention は「注意・モデルが注目すること」です。",
+  "これは partition の意味です。attention は「注意・モデルが注目すること」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

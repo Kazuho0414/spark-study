@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nre-dispatch",
+ "stem_ja": "「re-dispatch」の意味として最も適切なものを選んでください。",
+ "options": [
+  "振り分ける・経路・ルーティング",
+  "必要な情報を改めて渡して再委任する",
+  "統合する・情報をまとめて結論を作る",
+  "派遣する・処理を振り分ける・振り分け役"
+ ],
+ "options_ja": [
+  "振り分ける・経路・ルーティング",
+  "必要な情報を改めて渡して再委任する",
+  "統合する・情報をまとめて結論を作る",
+  "派遣する・処理を振り分ける・振り分け役"
+ ],
+ "explanation_ja": "re-dispatch ＝ 必要な情報を改めて渡して再委任する。\nrouteは振分け、orchestrateは全体統括、synthesizeは結果の統合。",
+ "distractors_ja": [
+  "これは route の意味です。re-dispatch は「必要な情報を改めて渡して再委任する」です。",
+  "正解。re-dispatch は「必要な情報を改めて渡して再委任する」です。",
+  "これは synthesize の意味です。re-dispatch は「必要な情報を改めて渡して再委任する」です。",
+  "これは dispatch の意味です。re-dispatch は「必要な情報を改めて渡して再委任する」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

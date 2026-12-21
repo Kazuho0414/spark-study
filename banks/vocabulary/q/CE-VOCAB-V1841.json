@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\ntool schema",
+ "stem_ja": "「tool schema」の意味として最も適切なものを選んでください。",
+ "options": [
+  "ツールの用途・入力・返却内容を説明する文",
+  "ツールから返ってきた出力",
+  "ツールの引数や構造の仕様",
+  "依頼をどこへ振り分けるかの判断規則"
+ ],
+ "options_ja": [
+  "ツールの用途・入力・返却内容を説明する文",
+  "ツールから返ってきた出力",
+  "ツールの引数や構造の仕様",
+  "依頼をどこへ振り分けるかの判断規則"
+ ],
+ "explanation_ja": "tool schema ＝ ツールの引数や構造の仕様。\nMCPはツール接続の規約、toolは呼び出す機能、serverは機能を提供する側。",
+ "distractors_ja": [
+  "これは tool description の意味です。tool schema は「ツールの引数や構造の仕様」です。",
+  "これは tool output の意味です。tool schema は「ツールの引数や構造の仕様」です。",
+  "正解。tool schema は「ツールの引数や構造の仕様」です。",
+  "これは routing logic の意味です。tool schema は「ツールの引数や構造の仕様」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

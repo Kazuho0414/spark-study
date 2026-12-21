@@ -1,0 +1,36 @@
+{
+ "stem": "Which statement correctly describes Delta Lake auto compaction on Databricks?",
+ "options": [
+  "A. After every write, Databricks asynchronously launches a separate `OPTIMIZE` job that creates files with a fixed target size of 1 GB.",
+  "B. Before job compute terminates, Databricks executes `OPTIMIZE` against every table modified during the job.",
+  "C. Optimized writes replace physical table partitions with metadata-only partitions, eliminating the creation of small files.",
+  "D. Writes are buffered in a messaging service and committed as one large batch when the Spark job finishes.",
+  "E. After a successful write, auto compaction runs synchronously on the compute that performed the write and combines eligible small files; legacy `true` mode targets 128 MB, while the recommended `auto` mode dynamically tunes file size."
+ ],
+ "stem_ja": "Databricks上のDelta Lakeの自動コンパクションを、正しく説明しているものはどれですか。",
+ "options_ja": [
+  "すべての書き込み後に別のOPTIMIZEジョブを非同期起動し、固定1 GBを目標とするファイルを作る。",
+  "ジョブコンピュートを終了する前に、そのジョブで変更した全テーブルへOPTIMIZEを実行する。",
+  "最適化された書き込みが物理パーティションをメタデータだけのパーティションへ置き換え、小さいファイルを発生させなくする。",
+  "書き込みをメッセージサービスへバッファーし、Sparkジョブ完了時に1つの大きなバッチとしてコミットする。",
+  "正常な書き込みの後、その書き込みを行ったコンピュート上で同期的に実行され、条件を満たす小さいファイルをまとめる。従来のtrueモードは128 MBを目標とし、推奨のautoモードはサイズを動的に調整する。"
+ ],
+ "explanation_ja": "auto compactionは、書き込み後に同じコンピュート上で小さなファイルをまとめます。書き込み前にシャッフルするoptimized writesと、実行のタイミングが違います。固定1 GBの別ジョブではなく、autoではファイルサイズが調整される点を押さえます。",
+ "distractors_ja": [
+  "標準のauto compactionは、別ジョブによる非同期OPTIMIZEという動作ではありません。",
+  "ジョブ終了時に全テーブルを一律OPTIMIZEする機能ではありません。",
+  "書き込み最適化でも、物理パーティションをメタデータだけに置き換えません。",
+  "メッセージサービスへの蓄積と、最後の一括コミットではありません。",
+  "書き込み後・同じコンピュート・同期処理という特徴を正しく示しています。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/delta/optimize",
+ "references": [
+  "https://docs.databricks.com/aws/en/delta/optimize",
+  "https://docs.delta.io/optimizations-oss/",
+  "https://docs.databricks.com/aws/en/optimizations/predictive-optimization?utm_source=chatgpt.com",
+  "https://docs.databricks.com/aws/en/optimizations/predictive-optimization",
+  "https://docs.databricks.com/aws/en/tables/tune-file-size"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

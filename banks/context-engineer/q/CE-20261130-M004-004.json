@@ -1,0 +1,31 @@
+{
+ "stem": "A SaaS company's sales assistant answers one request per turn: it looks up the account, fetches open opportunities and drafts a short summary, three tool calls in about 20 seconds.\n\nNothing from the request is reused later, and if the call fails the user simply asks again. An engineer proposes writing each step's state to a Delta table.\n\nWhat should the context engineer decide?",
+ "options": [
+  "Keep the plan and intermediate results in an in-context scratchpad, because the state lives for one short turn and nothing else reads it.",
+  "Write each step to a Delta table, because the table history then keeps a record of every intermediate result the agent produced for the request.",
+  "Write each step to a Delta table, so that the agent can resume from its last finished tool call if the serving endpoint restarts mid-request.",
+  "Keep the state in an Agent memory store, so that the results of each request can be recalled in later conversations with the same user."
+ ],
+ "source_explanation": "A Delta-backed state object earns its cost when state must survive a restart, be shared with other agents or processes, be audited, or grow beyond what the context can hold.\n\nThis request has none of those needs: it is three quick tool calls inside one turn, and a failure is fixed by asking again. An in-context scratchpad keeps the plan and the intermediate results right where the model uses them, with no extra writes or reads.\n\nIn practice: start with an in-context scratchpad and move state to a table only when one of those needs appears.\n\nResources:\n• [Anthropic Engineering — Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)\n• [Databricks Docs — Agent memory and sessions](https://docs.databricks.com/aws/en/generative-ai/agent-framework/stateful-agents)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+  "https://docs.databricks.com/aws/en/generative-ai/agent-framework/stateful-agents"
+ ],
+ "stem_ja": "あるSaaS企業の営業アシスタントは、1ターンにつき一つの依頼に答える。アカウントを調べ、進行中の商談を取得し、短い要約を作成するという三回のツール呼び出しを約20秒で実行する。\n\nこの依頼の情報は後で再利用されず、呼び出しが失敗したらユーザーは単にもう一度依頼する。エンジニアが、各ステップの状態をDeltaテーブルに書き込むことを提案した。\n\nコンテキストエンジニアはどう判断すべきか？",
+ "options_ja": [
+  "計画と中間結果はコンテキスト内のスクラッチパッドに保持する。状態の寿命は短い1ターンだけで、ほかに読み取るものもないためである。",
+  "各ステップをDeltaテーブルに書き込む。そうすればテーブル履歴に、その依頼に対してエージェントが生成した中間結果をすべて記録できるためである。",
+  "各ステップをDeltaテーブルに書き込み、依頼の途中でサービングエンドポイントが再起動しても、最後に完了したツール呼び出しから再開できるようにする。",
+  "Agent memory storeに状態を保持し、同じユーザーとの後の会話で各依頼の結果を想起できるようにする。"
+ ],
+ "explanation_ja": "永続化は、再起動からの再開、他の処理との共有、監査、コンテキストを超える状態量などの必要性で選ぶ。この依頼は約20秒で終了し、後の再利用もなく失敗時は再実行できる。短い一時状態をスクラッチパッドに置けば、不要な読み書きを増やさず、その場の推論に利用できる。",
+ "distractors_ja": [
+  "正解。短い単一ターンの一時状態という条件に合う。",
+  "履歴を保存する仕組み自体はあるが、このケースには中間状態を監査する要件がない。",
+  "途中再開を必要とせず再依頼でよいという条件に対して過剰な設計である。",
+  "後の会話で再利用しない情報を長期メモリに保存する必要はない。"
+ ],
+ "validation": "提供されたMock Exam 4 問4。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

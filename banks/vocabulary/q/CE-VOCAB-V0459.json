@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nresolve",
+ "stem_ja": "「resolve」の意味として最も適切なものを選んでください。",
+ "options": [
+  "取り除く・削除する",
+  "保持する・損なわず残す",
+  "応答する・応答",
+  "解決する・解決結果"
+ ],
+ "options_ja": [
+  "取り除く・削除する",
+  "保持する・損なわず残す",
+  "応答する・応答",
+  "解決する・解決結果"
+ ],
+ "explanation_ja": "resolve ＝ 解決する・解決結果。",
+ "distractors_ja": [
+  "これは remove の意味です。resolve は「解決する・解決結果」です。",
+  "これは preserve の意味です。resolve は「解決する・解決結果」です。",
+  "これは respond の意味です。resolve は「解決する・解決結果」です。",
+  "正解。resolve は「解決する・解決結果」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

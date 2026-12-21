@@ -1,0 +1,47 @@
+{
+ "stem": "A compensation report must retain all employees in the two highest distinct salary levels within each department. Ties must be retained, so a department may return more than two employees. All salaries are non-null. Which expression should compute level_no in a subquery before the outer query filters level_no <= 2?",
+ "options": [
+  "ROW_NUMBER() OVER (PARTITION BY department ORDER BY salary DESC)",
+  "NTILE(2) OVER (PARTITION BY department ORDER BY salary DESC)",
+  "DENSE_RANK() OVER (PARTITION BY department ORDER BY salary DESC)",
+  "RANK() OVER (PARTITION BY department ORDER BY salary DESC)"
+ ],
+ "stem_ja": "A compensation report must retain all employees in the two highest distinct salary levels within each department. Ties must be retained, so a department may return more than two employees. All salaries are non-null. Which expression should compute level_no in a subquery before the outer query filters level_no <= 2?",
+ "options_ja": [
+  "ROW_NUMBER() OVER (PARTITION BY department ORDER BY salary DESC)",
+  "NTILE(2) OVER (PARTITION BY department ORDER BY salary DESC)",
+  "DENSE_RANK() OVER (PARTITION BY department ORDER BY salary DESC)",
+  "RANK() OVER (PARTITION BY department ORDER BY salary DESC)"
+ ],
+ "explanation_ja": "DENSE_RANKは同額を同順位にし、次の異なる金額へ欠番なしで進む。したがって上位2つの異なる給与水準を同額者も含めて残せる。",
+ "distractors_ja": [
+  "必ず各行に別番号を振るため同額者の一部を落とす。",
+  "行を2つのバケットに分ける機能であり、異なる給与水準の上位2つを表さない。",
+  "正解。同額と欠番なしの両要件を満たす。",
+  "同額が複数あると次順位に欠番が生じ、2番目の給与水準が順位3以上になることがある。"
+ ],
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/sql-ref-syntax-qry-select-window.html",
+  "https://spark.apache.org/docs/3.5.6/sql-ref-functions-builtin.html"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/sql-ref-syntax-qry-select-window.html",
+ "validation": "公式文書と選択肢の整合性を確認。実行未検証。",
+ "revision": null,
+ "images": [],
+ "feedback_ja": {
+  "stem": "給与レポートでは、部署ごとに、重複を除いた給与水準の上位2段階に該当する従業員をすべて残す必要があります。同額の従業員を残すため、部署によっては2人を超える結果になります。給与はすべて非NULLです。外側のクエリでlevel_no <= 2に絞り込む前に、サブクエリでlevel_noを計算する式はどれですか？",
+  "options": [
+   "ROW_NUMBER() OVER (PARTITION BY department ORDER BY salary DESC)",
+   "NTILE(2) OVER (PARTITION BY department ORDER BY salary DESC)",
+   "DENSE_RANK() OVER (PARTITION BY department ORDER BY salary DESC)",
+   "RANK() OVER (PARTITION BY department ORDER BY salary DESC)"
+  ],
+  "explanation": "DENSE_RANKは同額を同順位にし、次の給与水準へ欠番なしで進みます。そのため、上位2つの異なる給与水準に属する同額者を全員残せます。",
+  "reasons": [
+   "必ず各行に別番号を振るため同額者の一部を落とす。",
+   "行を2つのバケットに分ける機能であり、異なる給与水準の上位2つを表さない。",
+   "同額と欠番なしの両要件を満たす。",
+   "同額が複数あると次順位に欠番が生じ、2番目の給与水準が順位3以上になることがある。"
+  ]
+ }
+}

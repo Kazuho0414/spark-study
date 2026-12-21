@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\ncompliance",
+ "stem_ja": "「compliance」の意味として最も適切なものを選んでください。",
+ "options": [
+  "規程・方針・ポリシー",
+  "準拠する・法令や規則への適合",
+  "承認された判断・検証の規則",
+  "統制・制御・制御する"
+ ],
+ "options_ja": [
+  "規程・方針・ポリシー",
+  "準拠する・法令や規則への適合",
+  "承認された判断・検証の規則",
+  "統制・制御・制御する"
+ ],
+ "explanation_ja": "compliance ＝ 準拠する・法令や規則への適合。",
+ "distractors_ja": [
+  "これは policy の意味です。compliance は「準拠する・法令や規則への適合」です。",
+  "正解。compliance は「準拠する・法令や規則への適合」です。",
+  "これは approved control logic の意味です。compliance は「準拠する・法令や規則への適合」です。",
+  "これは control の意味です。compliance は「準拠する・法令や規則への適合」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

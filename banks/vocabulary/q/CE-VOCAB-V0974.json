@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nswitch",
+ "stem_ja": "「switch」の意味として最も適切なものを選んでください。",
+ "options": [
+  "試験・テストする",
+  "移動する・スライドする",
+  "分割する・分ける",
+  "切り替える"
+ ],
+ "options_ja": [
+  "試験・テストする",
+  "移動する・スライドする",
+  "分割する・分ける",
+  "切り替える"
+ ],
+ "explanation_ja": "switch ＝ 切り替える。",
+ "distractors_ja": [
+  "これは test の意味です。switch は「切り替える」です。",
+  "これは sliding の意味です。switch は「切り替える」です。",
+  "これは split の意味です。switch は「切り替える」です。",
+  "正解。switch は「切り替える」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

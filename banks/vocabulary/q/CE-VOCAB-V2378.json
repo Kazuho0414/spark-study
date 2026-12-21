@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\non-hand",
+ "stem_ja": "「on-hand」の意味として最も適切なものを選んでください。",
+ "options": [
+  "〜より多い・〜を超える",
+  "手元にある・実際に利用可能な在庫の",
+  "変化や更新の頻度が低い",
+  "より細かな粒度の"
+ ],
+ "options_ja": [
+  "〜より多い・〜を超える",
+  "手元にある・実際に利用可能な在庫の",
+  "変化や更新の頻度が低い",
+  "より細かな粒度の"
+ ],
+ "explanation_ja": "on-hand ＝ 手元にある・実際に利用可能な在庫の。",
+ "distractors_ja": [
+  "これは more than の意味です。on-hand は「手元にある・実際に利用可能な在庫の」です。",
+  "正解。on-hand は「手元にある・実際に利用可能な在庫の」です。",
+  "これは slow-changing の意味です。on-hand は「手元にある・実際に利用可能な在庫の」です。",
+  "これは finer-grained の意味です。on-hand は「手元にある・実際に利用可能な在庫の」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

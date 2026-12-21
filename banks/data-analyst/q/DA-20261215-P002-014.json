@@ -1,0 +1,30 @@
+{
+ "stem": "A stakeholder finds a chart created from a Databricks SQL query difficult to interpret. The analyst decides to change its y-axis scale. Where are the chart’s scale controls?",
+ "options": [
+  "SQL editor → Y axis",
+  "Dashboard editor → Axes → Y axis",
+  "Visualization editor → Y axis",
+  "Settings → User settings → Scaling"
+ ],
+ "source_explanation": "Correct Answer\n\nC. Visualization editor → Y axis\n\nExam Reasoning Explanation\n\nThe scale is a chart formatting setting. Databricks’ chart options direct the analyst to the visualization’s Y axis tab, where they can change the scale type or set a custom y-axis range. [Data](https://docs.databricks.com/aws/en/visualizations/charts?utm_source=chatgpt.com)[b](https://docs.databricks.com/aws/en/visualizations/charts)[ricks on AWS](https://docs.databricks.com/aws/en/visualizations/charts?utm_source=chatgpt.com)\n\nKey Exam Clues\n\nThe analyst needs to change how an existing visualization displays values, rather than change its underlying SQL results.\n\nWhy This Is Correct\n\nIn the visualization editor, select Y axis and adjust Scale Type or Custom Y axis range, as appropriate for the chart. [Databricks on AWS](https://docs.databricks.com/aws/en/visualizations/charts)\n\nWhy the Other Options Are Not the Best Fit\n\n- A: The SQL editor is where the query is written; the axis setting is in the chart’s visualization controls.\n\n- B: A chart on an AI/BI dashboard can also have its y-axis formatted, but Databricks places those controls in the widget’s visualization editing panel, not the stated “Axes” path. The question concerns a Databricks SQL query visualization. [Databricks on AWS](https://docs.databricks.com/aws/en/visualizations/charts)\n\n- D: User settings do not provide the scale control for an individual chart.\n\nExam Trap\n\nDo not confuse changing the values returned by SQL with changing the axis used to display those values.\n\nFoundation Concept\n\nAxis scale and range are visualization settings. Databricks documents categorical, linear, and logarithmic scale types for supported charts. [Databricks on AWS](https://docs.databricks.com/aws/en/visualizations/charts)\n\nReal-World Connection\n\nIf a chart compresses small values because a few values are much larger, an analyst can review the y-axis scale or range to make the chart easier to read.\n\nMemory Hook\n\nChart appearance → Visualization editor → Y axis.\n\n30-Second Exam Takeaway\n\nChoose C. Open the visualization’s Y axis settings to adjust its scale.\n\nOfficial References\n\n[Databricks — Chart options](https://docs.databricks.com/aws/en/visualizations/charts)\nSupports: The Y axis tab, scale types, and custom y-axis range for SQL editor visualizations.\n\n[Databricks — Dashboard visualizations](https://docs.databricks.com/aws/en/dashboards/manage/visualizations)\nSupports: Where axis formatting appears when the chart is an AI/BI dashboard widget.\n\n[Databricks — Certified Data Analyst Associate Exam Guide](https://www.databricks.com/sites/default/files/2025-10/databricks-certified-data-analyst-associate-oct-2025.pdf)\nSupports: The dashboards and visualizations exam domain.",
+ "source_option_explanations": [
+  "A: The SQL editor is where the query is written; the axis setting is in the chart’s visualization controls.",
+  "B: A chart on an AI/BI dashboard can also have its y-axis formatted, but Databricks places those controls in the widget’s visualization editing panel, not the stated “Axes” path. The question concerns a Databricks SQL query visualization. [Databricks on AWS](https://docs.databricks.com/aws/en/visualizations/charts)",
+  "Correct Answer\n\nC. Visualization editor → Y axis\n\nExam Reasoning Explanation\n\nThe scale is a chart formatting setting. Databricks’ chart options direct the analyst to the visualization’s Y axis tab, where they can change the scale type or set a custom y-axis range. [Data](https://docs.databricks.com/aws/en/visualizations/charts?utm_source=chatgpt.com)[b](https://docs.databricks.com/aws/en/visualizations/charts)[ricks on AWS](https://docs.databricks.com/aws/en/visualizations/charts?utm_source=chatgpt.com)\n\nKey Exam Clues\n\nThe analyst needs to change how an existing visualization displays values, rather than change its underlying SQL results.\n\nWhy This Is Correct\n\nIn the visualization editor, select Y axis and adjust Scale Type or Custom Y axis range, as appropriate for the chart. [Databricks on AWS](https://docs.databricks.com/aws/en/visualizations/charts)",
+  "D: User settings do not provide the scale control for an individual chart."
+ ],
+ "references": [
+  "https://docs.databricks.com/aws/en/visualizations/charts?utm_source=chatgpt.com",
+  "https://docs.databricks.com/aws/en/visualizations/charts",
+  "https://docs.databricks.com/aws/en/dashboards/manage/visualizations"
+ ],
+ "source_url": "https://www.udemy.com/course/databricks-certified-data-analyst-associate-practice-tests-z/",
+ "explanation_ja": "回答後の英語原文解説を参照してください。",
+ "distractors_ja": [
+  "原文解説を参照してください。",
+  "原文解説を参照してください。",
+  "原文解説を参照してください。",
+  "原文解説を参照してください。"
+ ],
+ "validation": "添付の英語原文と正答キーを保持。日本語の全文訳は未収録。原資料に由来する旧UI・用語を含みます。"
+}

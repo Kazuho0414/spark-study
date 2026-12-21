@@ -1,0 +1,58 @@
+{
+ "stem": "A data engineer notices that the upstream streaming source frequently sends duplicate records to the event table. After reviewing the production data, the engineer determines that the maximum time difference between duplicate records in the `event_timestamp` column is 30 minutes.\n\nAssume event_id identifies an event and the engineer adds the following code:\n\nevents.withWatermark(\"event_timestamp\", \"31 minutes\").dropDuplicatesWithinWatermark([\"event_id\"])\n\nWhat will be the outcome of this change?",
+ "options": [
+  "A.\nThe method cannot perform deduplication for this situation.",
+  "B. It removes duplicate event_id values within the configured watermark horizon; the 31-minute delay exceeds the 30-minute maximum timestamp difference.",
+  "C.\nIt removes every duplicate record, regardless of when it arrives.",
+  "D.\nWatermarks must be specified in seconds, so the code produces an error."
+ ],
+ "explanation_ja": "withWatermarkで遅延を設定し、WithinWatermarkには重複キーのlistを渡す。遅延幅は重複時刻差より大きく設定する。",
+ "distractors_ja": [
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.dropDuplicatesWithinWatermark.html",
+ "source_explanation": null,
+ "source_option_explanations": null,
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.dropDuplicatesWithinWatermark.html",
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.withWatermark.html"
+ ],
+ "images": [],
+ "revision": {
+  "id": "20261025-r1",
+  "reason": "WithinWatermarkの引数はsubsetでwatermarkは別途設定する。境界30分ではなくそれを超える31分を指定。",
+  "sources": [
+   "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.dropDuplicatesWithinWatermark.html"
+  ],
+  "original_stem": "A data engineer notices that the upstream streaming source frequently sends duplicate records to the event table. After reviewing the production data, the engineer determines that the maximum time difference between duplicate records in the `event_timestamp` column is 30 minutes.\n\nTo address the issue, the engineer adds the following code:\n\ndropDuplicatesWithinWatermark(\"event_timestamp\", \"30 minutes\")\n\nWhat will be the outcome of this change?",
+  "original_options": [
+   "A.\nThe method cannot perform deduplication for this situation.",
+   "B.\nIt removes duplicate records that arrive within the 30-minute watermark window.",
+   "C.\nIt removes every duplicate record, regardless of when it arrives.",
+   "D.\nWatermarks must be specified in seconds, so the code produces an error."
+  ],
+  "original_correct": [
+   "B"
+  ]
+ },
+ "validation": "公式仕様に基づき訂正。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "データエンジニアは、上流のストリーミングソースがイベントテーブルに重複レコードを頻繁に送っていることに気付きました。本番データを確認した結果、重複レコード間の`event_timestamp`列の時刻差は最大30分であることが分かりました。\n\nevent_idがイベントを識別するものとし、次のコードを追加します。\n\n```\nevents.withWatermark(\"event_timestamp\", \"31 minutes\").dropDuplicatesWithinWatermark([\"event_id\"])\n```\n\nこの変更の結果はどうなりますか？",
+  "options": [
+   "この状況では、このメソッドで重複を削除できない。",
+   "設定したウォーターマークの範囲内でevent_idの重複を削除する。31分の遅延設定は、時刻差の最大値である30分を上回っている。",
+   "到着時刻にかかわらず、すべての重複レコードを削除する。",
+   "ウォーターマークは秒単位で指定しなければならないため、コードはエラーになる。"
+  ],
+  "explanation": "dropDuplicatesWithinWatermarkでは、重複イベント間の時刻差より長い遅延閾値を選びます。状態は無期限に保持されないため、全期間に対する重複排除とは区別します。",
+  "reasons": [
+   "Spark 3.5で利用できるAPIです。",
+   "設問の最大差をカバーする閾値になっています。",
+   "watermarkを越えたデータまで無期限に保証するものではありません。",
+   "minutesなどの時間間隔を指定できます。"
+  ]
+ }
+}

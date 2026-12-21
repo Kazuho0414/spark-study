@@ -1,0 +1,30 @@
+{
+ "stem": "A SaaS company's support agent retrieves 8 chunks from a Databricks AI Search index on every turn, and the orchestration code appends them to the message history.\n\nMLflow traces of long sessions show grounded answers for the first four turns. At turn 5 the customer moves from billing to single sign-on, and from then on answers start citing billing chunks retrieved earlier; by turn 12 the history holds 96 chunks, about 40k tokens.\n\nThe same SSO questions asked in a new session are answered correctly, and each turn's own retrieval returns the right chunks. The conversation messages must stay in context.\n\nWhich change most directly restores answer quality?",
+ "options": [
+  "Compact the history once it passes 30,000 tokens, so earlier turns and their chunks become one shorter summary.",
+  "Replace the previous turn's chunks with the new turn's chunks, keeping the conversation messages as they are.",
+  "Lower the number of chunks per turn from 8 to 3, so the history grows more slowly over a long session.",
+  "Rerank all chunks in the history on each turn, so the most relevant ones move next to the newest question."
+ ],
+ "source_explanation": "The degradation starts at a clear point, the topic change at turn 5, and grows as chunks retrieved for earlier questions stay in context, even though each new retrieval is correct and a fresh session works.\n\nThe fix is context pruning: keep the conversation, but let each turn's retrieved chunks replace the ones from the turn before, since the agent can retrieve again whenever it needs older material.\n\nIn practice: treat retrieved context as per-turn working material, not as part of the permanent history.\n\nResources:\n• [Drew Breunig — How to Fix Your Context](https://www.dbreunig.com/2025/06/26/how-to-fix-your-context.html)\n• [Databricks Docs — Tracing overview](https://docs.databricks.com/aws/en/mlflow3/genai/tracing/)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://docs.databricks.com/aws/en/mlflow3/genai/tracing/"
+ ],
+ "stem_ja": "SaaS企業のサポートエージェントは、毎ターンDatabricks AI Searchから8チャンクを取得し、オーケストレーションコードがメッセージ履歴に追記しています。\n\n長いセッションのMLflowトレースでは、最初の4ターンは根拠に沿った回答をしています。5ターン目に話題が請求からシングルサインオンへ移ると、以前取得した請求チャンクを引用し始め、12ターン目には履歴が96チャンク、約40,000トークンになっています。\n\n同じSSOの質問を新規セッションで聞くと正しく答え、各ターン自身の検索でも正しいチャンクを取得しています。会話メッセージはコンテキストに残す必要があります。\n\n回答品質を最も直接的に回復する変更はどれですか？",
+ "options_ja": [
+  "履歴が30,000トークンを超えたら圧縮し、以前のターンとチャンクを1つの短い要約にする。",
+  "会話メッセージはそのまま保持し、前のターンのチャンクを新しいターンのチャンクに置き換える。",
+  "1ターンのチャンク数を8から3に減らし、長いセッションで履歴が増える速度を遅くする。",
+  "各ターンで履歴の全チャンクを再ランキングし、最も関連するものを最新の質問の近くへ移動する。"
+ ],
+ "explanation_ja": "検索自体が正しくても、過去の検索結果を追記し続けると、古い話題が新しい回答に干渉します。会話履歴を保ちつつ、検索用の作業領域は現在の質問に必要な結果に置き換えます。「会話は継続、検索結果は更新」がポイントです。件数削減や並べ替えだけでは、無関係な過去情報が残ります。",
+ "distractors_ja": [
+  "要約に古い請求情報が残り、現在の質問に不要な検索結果を除く直接対策になりません。",
+  "正解です。必要な会話を残し、古い検索チャンクの蓄積を防ぎます。",
+  "蓄積が遅くなるだけで、古い結果による干渉は続きます。",
+  "関連度順でも、不要な古い情報と入力の増加は解消しません。"
+ ],
+ "validation": "提供されたMock Exam 2 問17。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

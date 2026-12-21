@@ -1,0 +1,32 @@
+{
+ "stem": "A Hive metastore database is created with its storage location set to a mounted cloud object-storage container:\n\n```\nCREATE DATABASE finance_eda_db\nLOCATION '/mnt/finance_eda_bucket';\n```\n\nA finance-group member with `USAGE` and `CREATE` permissions then creates a table using CTAS without specifying a table-level `LOCATION`:\n\n```\nCREATE TABLE finance_eda_db.tx_sales AS\nSELECT *\nFROM sales\nWHERE state = \"TX\";\n```\n\nHow is `tx_sales` created?",
+ "options": [
+  "A. It is a logical table that stores only the query definition in the Hive metastore.",
+  "B. It is an external table whose data is written to `/mnt/finance_eda_bucket`.",
+  "C. It is a managed table whose data is stored in the default DBFS root warehouse.",
+  "D. It is a managed table whose data is stored in the mounted external storage container."
+ ],
+ "stem_ja": "Hive metastoreのデータベースを作成し、ストレージの場所に、マウントされたクラウドオブジェクトストレージのコンテナーを指定しました。\n\n```\nCREATE DATABASE finance_eda_db\nLOCATION '/mnt/finance_eda_bucket';\n```\n\nその後、USAGEとCREATE権限を持つfinanceグループのメンバーが、テーブル単位のLOCATIONを指定せず、CTASでテーブルを作成します。\n\n```\nCREATE TABLE finance_eda_db.tx_sales AS\nSELECT *\nFROM sales\nWHERE state = \"TX\";\n```\n\ntx_salesはどのように作成されますか。",
+ "options_ja": [
+  "クエリ定義だけをHive metastoreに保存する論理テーブルになる。",
+  "データを/mnt/finance_eda_bucketに書き込む外部テーブルになる。",
+  "データを既定のDBFSルートのウェアハウスへ保存するマネージドテーブルになる。",
+  "データをマウントされた外部ストレージコンテナーへ保存するマネージドテーブルになる。"
+ ],
+ "explanation_ja": "テーブルの種類と、ファイルの保存先を分けて考えます。Hive metastoreでテーブル単位のLOCATIONがないためマネージドテーブルです。保存先はデータベースに設定したLOCATION配下になります。外部のオブジェクトストレージにファイルがあることだけで、外部テーブルになるわけではありません。「テーブルのLOCATIONで種類、データベースのLOCATIONで既定保存先」を判断します。",
+ "distractors_ja": [
+  "CTASはSELECT結果を実際に保存します。クエリ定義だけを保存する標準ビューとは違います。",
+  "クラウド上のマウント先に保存することと、外部テーブルであることは同義ではありません。",
+  "データベースに明示したLOCATIONがあるため、既定のDBFSルートの保存先にはなりません。",
+  "テーブルにはLOCATIONがなく、保存先はデータベースのLOCATIONを継承するため正解です。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/database-objects/hive-metastore",
+ "references": [
+  "https://docs.databricks.com/aws/en/database-objects/hive-metastore",
+  "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-ddl-create-schema",
+  "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-ddl-create-table-using",
+  "https://docs.databricks.com/aws/en/data-governance/unity-catalog/managed-versus-external"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

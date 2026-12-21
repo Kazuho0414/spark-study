@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nsupersede",
+ "stem_ja": "「supersede」の意味として最も適切なものを選んでください。",
+ "options": [
+  "古いものに優先して置き換わる",
+  "〜を超えて・〜の範囲外で",
+  "手順ごとの・1手順当たり",
+  "インシデント・障害案件"
+ ],
+ "options_ja": [
+  "古いものに優先して置き換わる",
+  "〜を超えて・〜の範囲外で",
+  "手順ごとの・1手順当たり",
+  "インシデント・障害案件"
+ ],
+ "explanation_ja": "supersede ＝ 古いものに優先して置き換わる。",
+ "distractors_ja": [
+  "正解。supersede は「古いものに優先して置き換わる」です。",
+  "これは beyond の意味です。supersede は「古いものに優先して置き換わる」です。",
+  "これは per-step の意味です。supersede は「古いものに優先して置き換わる」です。",
+  "これは incident の意味です。supersede は「古いものに優先して置き換わる」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

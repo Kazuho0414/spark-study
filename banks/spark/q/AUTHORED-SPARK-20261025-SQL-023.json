@@ -1,0 +1,46 @@
+{
+ "stem": "Parquet files under /warehouse/clicks/day=2026-10-01 contain only user_id and event_type. The day value is encoded only in the directory name. An engineer reads just that day's directory but also needs day as a discovered partition column. Recursive file lookup is disabled. Which reader option preserves the partition column while restricting the input path to that directory?",
+ "options": [
+  "option('mergeSchema', 'true')",
+  "option('basePath', '/warehouse/clicks')",
+  "option('recursiveFileLookup', 'true')",
+  "option('inferSchema', 'true')"
+ ],
+ "stem_ja": "Parquet files under /warehouse/clicks/day=2026-10-01 contain only user_id and event_type. The day value is encoded only in the directory name. An engineer reads just that day's directory but also needs day as a discovered partition column. Recursive file lookup is disabled. Which reader option preserves the partition column while restricting the input path to that directory?",
+ "options_ja": [
+  "option('mergeSchema', 'true')",
+  "option('basePath', '/warehouse/clicks')",
+  "option('recursiveFileLookup', 'true')",
+  "option('inferSchema', 'true')"
+ ],
+ "explanation_ja": "partition discoveryは既定では指定された入力pathより下だけを見る。basePathをtableのrootにすると、入力day directoryの値もpartition columnとして認識する。入力path自体は当日のままなので他の日は読まない。",
+ "distractors_ja": [
+  "file内schemaの統合であり、入力pathの上位にあるpartition directoryの認識範囲を指定しない。",
+  "正解。partition discoveryを開始するrootを指定する。",
+  "recursiveFileLookupはpartition inferenceを無効にするため目的と逆。",
+  "Parquetのpartition discoveryのbaseを指定するoptionではない。"
+ ],
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/sql-data-sources-parquet.html"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/sql-data-sources-parquet.html",
+ "validation": "公式文書と選択肢の整合性を確認。実行未検証。",
+ "revision": null,
+ "images": [],
+ "feedback_ja": {
+  "stem": "/warehouse/clicks/day=2026-10-01内のParquetファイルには、user_idとevent_typeしか含まれていません。dayの値はディレクトリ名だけに表現されています。エンジニアはその日のディレクトリだけを読み込みますが、dayも検出されたパーティション列として必要です。再帰的なファイル検索は無効です。入力パスをそのディレクトリに限定しながら、パーティション列を維持する読み込みオプションはどれですか？",
+  "options": [
+   "option('mergeSchema', 'true')",
+   "option('basePath', '/warehouse/clicks')",
+   "option('recursiveFileLookup', 'true')",
+   "option('inferSchema', 'true')"
+  ],
+  "explanation": "basePathでテーブルの基点を指定すると、その下のday=...もパーティション列として検出できます。入力パスは当日のままなので、他の日まで読む必要はありません。",
+  "reasons": [
+   "file内スキーマの統合であり、入力pathの上位にあるパーティション directoryの認識範囲を指定しない。",
+   "パーティション discoveryを開始するrootを指定する。",
+   "recursiveFileLookupはパーティション inferenceを無効にするため目的と逆。",
+   "Parquetのパーティション discoveryのbaseを指定するoptionではない。"
+  ]
+ }
+}

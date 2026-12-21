@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nminimum",
+ "stem_ja": "「minimum」の意味として最も適切なものを選んでください。",
+ "options": [
+  "最小・最低限",
+  "最大・上限",
+  "平均・典型的な値",
+  "合計・累積値"
+ ],
+ "options_ja": [
+  "最小・最低限",
+  "最大・上限",
+  "平均・典型的な値",
+  "合計・累積値"
+ ],
+ "explanation_ja": "minimum ＝ 最小・最低限。\n比較級・最上級・上限と下限の向きを区別する。語形欄のmore/most、less/leastも確認。",
+ "distractors_ja": [
+  "正解。minimum は「最小・最低限」です。",
+  "こちらはmaximum（最大・上限）です。",
+  "こちらはaverage（平均）です。",
+  "こちらはtotal/cumulative（総計・累積値）です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

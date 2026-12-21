@@ -1,0 +1,32 @@
+{
+ "stem": "Four Spark cluster configurations provide the same total capacity: 400 GB of executor memory and 160 executor cores. Each worker VM runs one executor.\n\nAssuming the driver remains available, which configuration provides the greatest resilience for an extremely long-running job when one or more worker VMs might fail?",
+ "options": [
+  "A. 8 VMs, each with 50 GB of memory and 20 cores",
+  "B. 16 VMs, each with 25 GB of memory and 10 cores",
+  "C. 1 VM with 400 GB of memory and 160 cores",
+  "D. 4 VMs, each with 100 GB of memory and 40 cores"
+ ],
+ "stem_ja": "4つのSparkクラスター構成は、いずれもエグゼキュターメモリ合計400 GB、エグゼキューターコア合計160という同じ容量です。各ワーカーVMではエグゼキューターを1つ動かします。\n\nドライバーは利用可能なままと仮定します。1台以上のワーカーVMが故障する可能性がある非常に長時間のジョブに対し、最も高い耐障害性を提供する構成はどれですか。",
+ "options_ja": [
+  "8台のVM、それぞれ50 GBのメモリと20コア。",
+  "16台のVM、それぞれ25 GBのメモリと10コア。",
+  "1台のVM、400 GBのメモリと160コア。",
+  "4台のVM、それぞれ100 GBのメモリと40コア。"
+ ],
+ "explanation_ja": "同じ総容量なら、より多くのワーカーへ分散するほど、1台の故障で失う容量と実行中タスクを小さくできます。16台構成では1台あたり全体の6.25%です。Sparkは可能な範囲でタスクを再実行します。ただし台数増加は通信などのコストも伴うため、これは「同容量でワーカー故障時の損失を小さくする」という設問条件での判断です。",
+ "distractors_ja": [
+  "1台の故障で全体の12.5%を失います。16台構成より影響が大きくなります。",
+  "1台あたりの損失が6.25%と最小で、残りのワーカーに処理容量をより多く残せます。",
+  "唯一のワーカーが故障すると実行資源をすべて失います。単一障害点になります。",
+  "1台あたり全体の25%を持つため、故障時の容量損失が16台構成より大きくなります。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/compute/configure",
+ "references": [
+  "https://docs.databricks.com/aws/en/compute/configure",
+  "https://docs.databricks.com/aws/en/compute/cluster-config-best-practices",
+  "https://docs.databricks.com/aws/en/jobs/configure-task#set-a-retry-policy",
+  "https://spark.apache.org/docs/latest/rdd-programming-guide.html#rdd-persistence"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

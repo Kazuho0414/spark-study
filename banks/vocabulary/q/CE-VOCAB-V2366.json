@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nsession store",
+ "stem_ja": "「session store」の意味として最も適切なものを選んでください。",
+ "options": [
+  "キャッシュ・取得済みデータを一時保持する",
+  "会話のセッション履歴を保存する仕組み",
+  "記憶を永続的に保存する仕組み",
+  "セッション内で保持する状態"
+ ],
+ "options_ja": [
+  "キャッシュ・取得済みデータを一時保持する",
+  "会話のセッション履歴を保存する仕組み",
+  "記憶を永続的に保存する仕組み",
+  "セッション内で保持する状態"
+ ],
+ "explanation_ja": "session store ＝ 会話のセッション履歴を保存する仕組み。\nstoreは保存先・保存、cacheは再利用用の一時保持、archiveは参照用の保管。",
+ "distractors_ja": [
+  "これは cache の意味です。session store は「会話のセッション履歴を保存する仕組み」です。",
+  "正解。session store は「会話のセッション履歴を保存する仕組み」です。",
+  "これは memory store の意味です。session store は「会話のセッション履歴を保存する仕組み」です。",
+  "これは session state の意味です。session store は「会話のセッション履歴を保存する仕組み」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

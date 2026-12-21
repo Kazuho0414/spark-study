@@ -1,0 +1,32 @@
+{
+ "stem": "A Delta table contains social-media post metadata:\n\n```\nuser_id LONG,\npost_text STRING,\npost_id STRING,\nlongitude FLOAT,\nlatitude FLOAT,\npost_time TIMESTAMP,\ndate DATE\n```\n\nThe table is partitioned by `date`, and standard Delta file-level statistics have been collected. The following predicate is applied:\n\n```\nlongitude > -20 AND longitude < 20\n```\n\nHow will Delta Lake use this filter before reading the qualifying records?",
+ "options": [
+  "A. Delta-log statistics will identify only the `date` partitions that might contain matching longitude values.",
+  "B. No file skipping can occur because `longitude` has no relationship with the `date` partition column.",
+  "C. Delta Lake will inspect every Parquet footer to identify individual qualifying rows before reading the data.",
+  "D. Delta-log statistics will identify the data files that might contain longitude values within the requested range."
+ ],
+ "stem_ja": "Deltaテーブルにソーシャルメディア投稿のメタデータを保存しています。\n\n```\nuser_id LONG,\npost_text STRING,\npost_id STRING,\nlongitude FLOAT,\nlatitude FLOAT,\npost_time TIMESTAMP,\ndate DATE\n```\n\nテーブルはdateでパーティション分割され、標準のDeltaファイル単位統計が収集されています。次の述語を適用します。\n\n```\nlongitude > -20 AND longitude < 20\n```\n\nDelta Lakeは条件に一致するレコードを読む前に、このフィルターをどのように利用しますか。",
+ "options_ja": [
+  "Deltaログ統計から、指定範囲の経度を含む可能性があるdateパーティションだけを特定する。",
+  "longitudeはdateパーティション列と関係がないため、ファイルのスキップは一切できない。",
+  "データを読む前に、すべてのParquetフッターを調べて一致する個々の行を特定する。",
+  "Deltaログ統計から、指定範囲の経度を含む可能性があるデータファイルを特定する。"
+ ],
+ "explanation_ja": "パーティション列以外の条件でも、ファイルごとの最小値・最大値を使ってデータスキッピングができます。longitudeの範囲と絶対に交わらないファイルを、データ本体を開く前に除外します。統計は候補ファイルを絞るための情報であり、個々の一致行を確定するものではありません。「パーティションプルーニング」と「ファイルのスキップ」を分けます。",
+ "distractors_ja": [
+  "フィルター対象はlongitudeであり、ここで直接選別する単位はdateパーティションではなくデータファイルです。",
+  "非パーティション列にもファイル統計があれば、条件に合わないファイルを読み飛ばせます。",
+  "Deltaログに保持した統計を使います。毎回すべてのフッターを開いて個々の行を決める方式ではありません。",
+  "ファイル単位の統計で、範囲に一致し得ないファイルを除外する動作を正しく説明しています。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/tables/data-skipping",
+ "references": [
+  "https://docs.databricks.com/aws/en/tables/data-skipping",
+  "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-aux-analyze-compute-statistics",
+  "https://docs.databricks.com/aws/en/tables/table-properties",
+  "https://docs.databricks.com/aws/en/delta/optimize"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

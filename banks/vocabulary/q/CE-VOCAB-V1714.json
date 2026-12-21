@@ -1,0 +1,26 @@
+{
+ "stem": "この語彙は何か？\nmulti-part",
+ "stem_ja": "「multi-part」の意味として最も適切なものを選んでください。",
+ "options": [
+  "複数の部分・要件から成る",
+  "答えや進め方が固定されていない",
+  "複数日にまたがる",
+  "既定の・デフォルト"
+ ],
+ "options_ja": [
+  "複数の部分・要件から成る",
+  "答えや進め方が固定されていない",
+  "複数日にまたがる",
+  "既定の・デフォルト"
+ ],
+ "explanation_ja": "multi-part ＝ 複数の部分・要件から成る。",
+ "distractors_ja": [
+  "正解。multi-part は「複数の部分・要件から成る」です。",
+  "これは open-ended の意味です。multi-part は「複数の部分・要件から成る」です。",
+  "これは multi-day の意味です。multi-part は「複数の部分・要件から成る」です。",
+  "これは default の意味です。multi-part は「複数の部分・要件から成る」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "retired": true
+}

@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nfilter",
+ "stem_ja": "「filter」の意味として最も適切なものを選んでください。",
+ "options": [
+  "順位・順位付けする",
+  "得点・評価値・評価する",
+  "条件で絞り込む・フィルター",
+  "振り分ける・経路・ルーティング"
+ ],
+ "options_ja": [
+  "順位・順位付けする",
+  "得点・評価値・評価する",
+  "条件で絞り込む・フィルター",
+  "振り分ける・経路・ルーティング"
+ ],
+ "explanation_ja": "filter ＝ 条件で絞り込む・フィルター。\nfilterは候補の除外、rankは順序、rerankは取得候補の再順位付け。",
+ "distractors_ja": [
+  "これは rank の意味です。filter は「条件で絞り込む・フィルター」です。",
+  "これは score の意味です。filter は「条件で絞り込む・フィルター」です。",
+  "正解。filter は「条件で絞り込む・フィルター」です。",
+  "これは route の意味です。filter は「条件で絞り込む・フィルター」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

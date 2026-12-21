@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\ndirective",
+ "stem_ja": "「directive」の意味として最も適切なものを選んでください。",
+ "options": [
+  "要約・要点の短いまとめ",
+  "モデルの推論実行に関するログ",
+  "理由・推論・推論する",
+  "指示・従うべき命令"
+ ],
+ "options_ja": [
+  "要約・要点の短いまとめ",
+  "モデルの推論実行に関するログ",
+  "理由・推論・推論する",
+  "指示・従うべき命令"
+ ],
+ "explanation_ja": "directive ＝ 指示・従うべき命令。\npolicy＝規程・方針、rule＝規則、instruction＝モデルへの指示。",
+ "distractors_ja": [
+  "これは digest の意味です。directive は「指示・従うべき命令」です。",
+  "これは inference-log の意味です。directive は「指示・従うべき命令」です。",
+  "これは reasoning の意味です。directive は「指示・従うべき命令」です。",
+  "正解。directive は「指示・従うべき命令」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

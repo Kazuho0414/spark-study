@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\ncontract",
+ "stem_ja": "「contract」の意味として最も適切なものを選んでください。",
+ "options": [
+  "契約・契約書・契約上の",
+  "特定の契約に固有の",
+  "中間の・途中段階の",
+  "プログラムによる・コードからの"
+ ],
+ "options_ja": [
+  "契約・契約書・契約上の",
+  "特定の契約に固有の",
+  "中間の・途中段階の",
+  "プログラムによる・コードからの"
+ ],
+ "explanation_ja": "contract ＝ 契約・契約書・契約上の。",
+ "distractors_ja": [
+  "正解。contract は「契約・契約書・契約上の」です。",
+  "これは contract-specific の意味です。contract は「契約・契約書・契約上の」です。",
+  "これは intermediate の意味です。contract は「契約・契約書・契約上の」です。",
+  "これは programmatic の意味です。contract は「契約・契約書・契約上の」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

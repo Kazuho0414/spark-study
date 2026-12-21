@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\naware",
+ "stem_ja": "「aware」の意味として最も適切なものを選んでください。",
+ "options": [
+  "早い段階の・早めに",
+  "認識している・認識・把握",
+  "関数の引数・戻り値の仕様・署名",
+  "許容できない"
+ ],
+ "options_ja": [
+  "早い段階の・早めに",
+  "認識している・認識・把握",
+  "関数の引数・戻り値の仕様・署名",
+  "許容できない"
+ ],
+ "explanation_ja": "aware ＝ 認識している・認識・把握。",
+ "distractors_ja": [
+  "これは early の意味です。aware は「認識している・認識・把握」です。",
+  "正解。aware は「認識している・認識・把握」です。",
+  "これは signature の意味です。aware は「認識している・認識・把握」です。",
+  "これは unacceptable の意味です。aware は「認識している・認識・把握」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

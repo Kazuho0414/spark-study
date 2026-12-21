@@ -1,0 +1,30 @@
+{
+ "stem": "A smart-home company's device-troubleshooting agent uses agent memory on Lakebase. Each customer's entries are filed under paths such as /billing/, /devices/, /preferences/ and /tickets/.\n\nWhen a session starts, app code lists all of the customer's entries, often 300 or more, and adds them to the instructions.\n\nMLflow traces show answers about a thermostat mixing in an old billing dispute and the settings of a camera the customer returned. The entries are accurate, the session history is short, and the agent only ever needs device facts.\n\nWhich diagnosis and fix fit?",
+ "options": [
+  "Under-retrieval: the thermostat entry is buried among the others, so raise the list limit so that every device entry is included.",
+  "Context poisoning: the returned camera's settings are wrong facts, so delete those entries and validate facts before saving.",
+  "Over-retrieval: every category is loaded although only device facts are needed, so list entries under the /devices/ path prefix.",
+  "Context distraction: the context has grown too long overall, so compact the session history and keep the memory load as it is."
+ ],
+ "source_explanation": "Over-retrieval, or context pollution, means accurate but irrelevant memories crowd the context and pull answers off topic.\n\nAgent memory entries carry a filesystem-like path, and list calls can be filtered by a path prefix, so an agent that only needs device facts can load /devices/ instead of every category. Organizing entries by path is what makes this scoping possible.\n\nIn practice: file memories under paths that match how agents will need them, and load only the branch a given agent uses.\n\nResources:\n• [Databricks Docs — Agent memory](https://docs.databricks.com/aws/en/agents/agent-memory/managed-memory)\n• [Drew Breunig — How Long Contexts Fail](https://www.dbreunig.com/2025/06/22/how-contexts-fail-and-how-to-fix-them.html)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://docs.databricks.com/aws/en/agents/agent-memory/managed-memory"
+ ],
+ "stem_ja": "スマートホーム企業の機器トラブル対応エージェントは、Lakebase上のエージェントメモリを使います。顧客ごとのエントリは、/billing/、/devices/、/preferences/、/tickets/などのパスへ分類されています。\n\nセッション開始時にアプリケーションコードがその顧客の全エントリを列挙し、300件以上になることもある情報を指示へ追加します。\n\nMLflowトレースでは、サーモスタットの回答に、昔の請求への異議申し立てや、顧客が返品したカメラの設定が混ざります。エントリは正確で、セッション履歴は短く、エージェントに必要なのは機器に関する事実だけです。\n\n適した診断と修正はどれですか。",
+ "options_ja": [
+  "取得不足です。サーモスタットのエントリがほかに埋もれているので、すべての機器エントリを含めるためlistの上限を増やします。",
+  "コンテキスト汚染です。返品したカメラの設定は誤った事実なので、そのエントリを削除し、保存前に事実を検証します。",
+  "取得過多です。機器の事実しか不要なのに全カテゴリを読み込んでいるので、/devices/のパス接頭辞に限定してエントリを列挙します。",
+  "コンテキストの注意散漫です。全体が長すぎるので、メモリの読み込みは変えず、セッション履歴を圧縮します。"
+ ],
+ "explanation_ja": "事実が正しくても、対象業務と無関係なら入力を汚し、回答を脱線させます。パスで情報を分類してあるため、listのpath接頭辞を/devices/へ絞って必要な枝だけを読み込めます。これは情報の正誤ではなく、取得範囲の問題です。なおパスの絞り込みは、他者へのアクセスを防ぐセキュリティ境界とは別です。",
+ "distractors_ja": [
+  "すでに過剰に読んでいます。さらに増やしても、無関係な情報の混入は改善しません。",
+  "エントリは正確と明示されています。使うべきでない情報を取得する範囲が問題です。",
+  "パスによって業務に必要な機器情報へ絞り、不要なカテゴリの入力を減らせます。",
+  "履歴は短いので、変更すべきなのは過去メモリの読み込み範囲です。"
+ ],
+ "validation": "提供されたMock Exam 1 問37。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

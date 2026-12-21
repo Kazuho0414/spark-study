@@ -1,0 +1,26 @@
+{
+ "stem": "この語彙は何か？\nundocumented",
+ "stem_ja": "「undocumented」の意味として最も適切なものを選んでください。",
+ "options": [
+  "影響を受けていない",
+  "文書化されていない・記載がない",
+  "変更のない・同じまま",
+  "中断のない・途切れず続く"
+ ],
+ "options_ja": [
+  "影響を受けていない",
+  "文書化されていない・記載がない",
+  "変更のない・同じまま",
+  "中断のない・途切れず続く"
+ ],
+ "explanation_ja": "undocumented ＝ 文書化されていない・記載がない。\n否定・限定・例外・必須条件を読み落とすと選択の向きが逆になる。",
+ "distractors_ja": [
+  "これは unaffected の意味です。undocumented は「文書化されていない・記載がない」です。",
+  "正解。undocumented は「文書化されていない・記載がない」です。",
+  "これは unchanged の意味です。undocumented は「文書化されていない・記載がない」です。",
+  "これは uninterrupted の意味です。undocumented は「文書化されていない・記載がない」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "retired": true
+}

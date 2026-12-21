@@ -1,0 +1,54 @@
+{
+ "stem": "The code block below should return a new DataFrame from `storesDF` where the column numberOfManagers is assigned the constant integer value 1.\n\nFill in the numbered blanks to correctly complete the code.\n\nCode block:\n\n```\nstoresDF._1_(_2_, _3_(_4_))\n```",
+ "options": [
+  "A.\n\nwithColumn\n\n\"numberOfManagers\"\n\nlit\n\n1",
+  "B.\n\nwithColumn\n\n\"numberOfManagers\"\n\nIntegerType\n\n1",
+  "C.\n\nnewColumn\n\nnumberOfManagers\n\nIntegerType\n\n1",
+  "D.\n\nwithColumn\n\n\"numberOfManagers\"\n\ncol\n\n1",
+  "E.\n\n1. withColumn\n\n2. \"numberOfManagers\"\n\n3. lit\n\n4. \"1\""
+ ],
+ "explanation_ja": "定数1を列にするのはlit(1)。litの文字列1は整数1とは型が異なる。",
+ "distractors_ja": [
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.withColumn.html",
+ "source_explanation": "Correct Answer: A\n\n`withColumn`\n`\"numberOfManagers\"`\n`lit`\n`1`\n\nCorrect completed code:\n\n```\nstoresDF.withColumn(\"numberOfManagers\", lit(1))\n```\n\nWhy this option is correct\n\nIn Spark, the `withColumn()` method is used to create a new column or replace an existing column in a DataFrame. The method requires:\n\n- \nThe column name (as a string)\n\n- \nA Column expression\n\nSince we want to assign a constant value, Spark requires the constant to be converted into a Column object using the `lit()` function.\n\nTherefore:\n\n- \n`withColumn` → adds the column\n\n- \n`\"numberOfManagers\"` → name of the new column\n\n- \n`lit(1)` → creates a column containing the constant integer value `1`\n\nDocumentation reference:\n[https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.withColumn.html](https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.withColumn.html)\n\nThe `lit()` function converts a literal value into a Spark Column expression.\n\nDocumentation:\n[https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.functions.lit.html](https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.functions.lit.html)\n\nFoundational concept\n\nSpark DataFrames are immutable. Any transformation like `withColumn()` does not modify the original DataFrame. Instead, Spark returns a new DataFrame with the transformation applied.\n\nAdding constant values requires `lit()` because Spark operations must operate on Column objects, not raw Python values.\n\nWhy the other options are not suitable\n\nB.\n\n`IntegerType` is a data type, not a column expression. `withColumn()` requires a Column, so this would fail.\n\nDocumentation reference for Spark SQL data types:\n[https://spark.apache.org/docs/latest/sql-ref-datatypes.html](https://spark.apache.org/docs/latest/sql-ref-datatypes.html)\n\nC.\n\n`newColumn` is not a valid DataFrame API method in Spark. The correct method to add or replace a column is `withColumn()`.\n\nD.\n\n`col(1)` is invalid because the `col()` function expects a column name string, not a literal value. It is used to reference existing columns.\n\nDocumentation:\n[https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.functions.col.html](https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.functions.col.html)\n\nE.\n\n`lit(\"1\")` would assign a string value `\"1\"`, not the required integer value `1`. This changes the column type to string and does not satisfy the requirement.\n\nKey takeaway for the exam\n\nWhen adding a constant value column in Spark:\n\n- \nUse `withColumn()` to add the column\n\n- \nUse `lit()` to convert literals into Spark Column expressions\n\nCommon pattern:\n\n```\ndf.withColumn(\"newColumn\", lit(value))\n```",
+ "source_option_explanations": [
+  "Correct Answer: A\n\n`withColumn`\n`\"numberOfManagers\"`\n`lit`\n`1`\n\nCorrect completed code:\n\n```\nstoresDF.withColumn(\"numberOfManagers\", lit(1))\n```\n\nWhy this option is correct\n\nIn Spark, the `withColumn()` method is used to create a new column or replace an existing column in a DataFrame. The method requires:\n\n- \nThe column name (as a string)\n\n- \nA Column expression\n\nSince we want to assign a constant value, Spark requires the constant to be converted into a Column object using the `lit()` function.\n\nTherefore:\n\n- \n`withColumn` → adds the column\n\n- \n`\"numberOfManagers\"` → name of the new column\n\n- \n`lit(1)` → creates a column containing the constant integer value `1`",
+  "B.\n\n`IntegerType` is a data type, not a column expression. `withColumn()` requires a Column, so this would fail.",
+  "C.\n\n`newColumn` is not a valid DataFrame API method in Spark. The correct method to add or replace a column is `withColumn()`.",
+  "D.\n\n`col(1)` is invalid because the `col()` function expects a column name string, not a literal value. It is used to reference existing columns.",
+  "E.\n\n`lit(\"1\")` would assign a string value `\"1\"`, not the required integer value `1`. This changes the column type to string and does not satisfy the requirement."
+ ],
+ "references": [
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.withColumn.html",
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.functions.lit.html",
+  "https://spark.apache.org/docs/latest/sql-ref-datatypes.html",
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.functions.col.html"
+ ],
+ "images": [],
+ "revision": null,
+ "validation": "設問・全選択肢を静的確認。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "次のコードは、`storesDF`から、numberOfManagers列に整数の定数1を設定した新しいDataFrameを返すことを目的としています。\n\n番号付きの空欄を埋めて、コードを正しく完成させてください。\n\nコード：\n\n```\nstoresDF._1_(_2_, _3_(_4_))\n```\n\n",
+  "options": [
+   "withColumn\n\n\"numberOfManagers\"\n\nlit\n\n1",
+   "withColumn\n\n\"numberOfManagers\"\n\nIntegerType\n\n1",
+   "newColumn\n\nnumberOfManagers\n\nIntegerType\n\n1",
+   "withColumn\n\n\"numberOfManagers\"\n\ncol\n\n1",
+   "1. withColumn\n\n2. \"numberOfManagers\"\n\n3. lit\n\n4. \"1\""
+  ],
+  "explanation": "定数をColumn式にするにはlitを使います。lit(1)は整数、lit('1')は文字列なので、値が似ていても型の条件で区別します。",
+  "reasons": [
+   "withColumn('numberOfManagers',lit(1))となり、要件を満たします。",
+   "IntegerTypeは型の定義で、定数の列式を作りません。",
+   "newColumnというAPIではなく、列名も文字列にする必要があります。",
+   "colは既存列を参照する関数で、定数を作りません。",
+   "作成される値が文字列となり、整数の条件に合いません。"
+  ]
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nvetted",
+ "stem_ja": "「vetted」の意味として最も適切なものを選んでください。",
+ "options": [
+  "測定する・尺度・測定値",
+  "意図する・想定された",
+  "条件で絞り込む・フィルター",
+  "精査する・妥当性を確認した"
+ ],
+ "options_ja": [
+  "測定する・尺度・測定値",
+  "意図する・想定された",
+  "条件で絞り込む・フィルター",
+  "精査する・妥当性を確認した"
+ ],
+ "explanation_ja": "vetted ＝ 精査する・妥当性を確認した。",
+ "distractors_ja": [
+  "これは measure の意味です。vetted は「精査する・妥当性を確認した」です。",
+  "これは intended の意味です。vetted は「精査する・妥当性を確認した」です。",
+  "これは filter の意味です。vetted は「精査する・妥当性を確認した」です。",
+  "正解。vetted は「精査する・妥当性を確認した」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

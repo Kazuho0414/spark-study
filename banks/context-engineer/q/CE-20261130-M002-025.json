@@ -1,0 +1,31 @@
+{
+ "stem": "A broadband provider's support agent stores customer events as memories in a Lakebase table with the columns customer_id, event_type, created_at and note.\n\nA supervisor asks how many complaints this customer escalated in each month this year.\n\nWhich retrieval mechanism fits this query?",
+ "options": [
+  "A SQL query on the Lakebase table filtered to the customer's escalations this year, grouped by month with a count per group.",
+  "An AI Search similarity query for \"escalated complaint\" over the customer's memories, counting the results it returns.",
+  "An AI Search hybrid query for \"escalation\" filtered to this year, letting the model tally the results by month.",
+  "A keyword search for \"escalate\" across the customer's memories, returning the twenty best matches."
+ ],
+ "source_explanation": "Counting and grouping are jobs for a structured query, because they need every matching row, not the most relevant few.\n\nSimilarity, hybrid and keyword search all return a ranked list capped by the number of results requested, so any count taken from them depends on that cap. A SQL query on the Lakebase table filters on customer_id, event_type and created_at and lets the database do the counting.\n\nIn practice - when the question starts with \"how many\" or \"per month\", query the table rather than searching it.\n\nResources:\n• [Databricks Docs — Query an AI Search index](https://docs.databricks.com/aws/en/vector-search/query-vector-search)\n• [Databricks Docs — Lakebase Postgres](https://docs.databricks.com/aws/en/oltp/projects/)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://docs.databricks.com/aws/en/vector-search/query-vector-search",
+  "https://docs.databricks.com/aws/en/oltp/projects/"
+ ],
+ "stem_ja": "ブロードバンド事業者のサポートエージェントは、customer_id、event_type、created_at、note列を持つLakebaseテーブルに顧客イベントをメモリとして保存します。\n\n管理者は、この顧客が今年、各月に何件の苦情をエスカレーションしたかを尋ねています。\n\nこのクエリに適した取得方法はどれですか？",
+ "options_ja": [
+  "Lakebaseテーブルを、今年のその顧客のエスカレーションに絞り、月別にグループ化して件数を数えるSQLクエリ。",
+  "顧客のメモリに「エスカレーションした苦情」というAI Search類似度検索を行い、返された結果を数える。",
+  "今年に絞った「エスカレーション」のAI Searchハイブリッド検索を行い、モデルに月別の件数を数えさせる。",
+  "顧客メモリ全体で「escalate」をキーワード検索し、上位20件を返す。"
+ ],
+ "explanation_ja": "顧客、イベント種別、期間、月別件数はすべて構造化された条件です。SQLで対象行を漏れなく絞り、GROUP BYとCOUNTで集計します。類似検索の上位結果は、該当する全件とは限りません。「意味の近いものを探すなら検索、正確な条件と総件数ならSQL」と区別しましょう。",
+ "distractors_ja": [
+  "正解です。明確な条件に一致する全件を対象に、正確に月別集計できます。",
+  "類似度の上位結果の数は、実際のエスカレーション総数になりません。",
+  "検索結果には件数の制限や漏れがあり、モデルによる集計も不要です。",
+  "上位20件に限定され、年間の月別総数を求められません。"
+ ],
+ "validation": "提供されたMock Exam 2 問25。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

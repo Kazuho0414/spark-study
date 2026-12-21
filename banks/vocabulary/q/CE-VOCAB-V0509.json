@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nspecialist",
+ "stem_ja": "「specialist」の意味として最も適切なものを選んでください。",
+ "options": [
+  "特別な・専門家・専門的な",
+  "潜在的な・可能性のある",
+  "並列の・同時並行の",
+  "特定のモデルに固有の"
+ ],
+ "options_ja": [
+  "特別な・専門家・専門的な",
+  "潜在的な・可能性のある",
+  "並列の・同時並行の",
+  "特定のモデルに固有の"
+ ],
+ "explanation_ja": "specialist ＝ 特別な・専門家・専門的な。",
+ "distractors_ja": [
+  "正解。specialist は「特別な・専門家・専門的な」です。",
+  "これは potential の意味です。specialist は「特別な・専門家・専門的な」です。",
+  "これは parallel の意味です。specialist は「特別な・専門家・専門的な」です。",
+  "これは model-specific の意味です。specialist は「特別な・専門家・専門的な」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

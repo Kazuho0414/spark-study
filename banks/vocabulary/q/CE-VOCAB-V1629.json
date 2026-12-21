@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nconversation-summary",
+ "stem_ja": "「conversation-summary」の意味として最も適切なものを選んでください。",
+ "options": [
+  "会話の逐語記録",
+  "システムプロンプト・基本方針を与える指示",
+  "会話の要約",
+  "評価用LLMに渡す採点指示"
+ ],
+ "options_ja": [
+  "会話の逐語記録",
+  "システムプロンプト・基本方針を与える指示",
+  "会話の要約",
+  "評価用LLMに渡す採点指示"
+ ],
+ "explanation_ja": "conversation-summary ＝ 会話の要約。\ncontextは今回渡す文脈、historyは履歴、memoryは選び保存・再取得する記憶。",
+ "distractors_ja": [
+  "元の「会話の要約」から対象・前後関係・条件などを変えた説明です。",
+  "これは system-prompt の意味です。conversation-summary は「会話の要約」です。",
+  "正解。conversation-summary は「会話の要約」です。",
+  "これは judge-prompt の意味です。conversation-summary は「会話の要約」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

@@ -1,0 +1,46 @@
+{
+ "stem": "Which of the following code snippets writes the DataFrame storesDF to the file path filePath in JSON format, overwriting any existing data at that location?",
+ "options": [
+  "A.\nstoresDF.write(filePath, mode=\"overwrite\", source=\"json\")",
+  "B.\nstoresDF.write.mode(\"overwrite\").json(filePath)",
+  "C.\nstoresDF.write.mode(\"overwrite\").path(filePath)",
+  "D.\nstoresDF.write.option(\"json\", \"overwrite\").path(filePath)"
+ ],
+ "explanation_ja": "write.mode(overwrite).json(path)で既存出力を上書きする。",
+ "distractors_ja": [
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrameWriter.json.html",
+ "source_explanation": "Correct answer: B\n\nWhy this option is correct\n\nTo write a DataFrame in JSON format and overwrite any existing data, Spark provides the `DataFrameWriter` API. The correct approach is to set the write mode to overwrite and then specify the output format.\n\nCorrect code:\n\n```\nstoresDF.write.mode(\"overwrite\").json(filePath)\n```\n\nExecution behavior:\n\n- \n`write` creates a DataFrameWriter object.\n\n- \n`mode(\"overwrite\")` ensures that any existing data at the path is replaced.\n\n- \n`.json(filePath)` writes the DataFrame in JSON format to the specified path.\n\nSpark documentation:\n[https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrameWriter.json.html](https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrameWriter.json.html)\n\nThe documentation explains that `json(path)` writes the DataFrame to the specified location using the JSON data source.\n\nWhy the other options are not the best choice\n\nOption A\n\n```\nstoresDF.write(filePath, mode=\"overwrite\", source=\"json\")\n```\n\nThis is invalid because `write()` does not accept parameters directly. Instead, Spark uses a builder-style API with chained methods like `.mode()` and `.format()`.\n\nOption C\n\n```\nstoresDF.write.mode(\"overwrite\").path(filePath)\n```\n\nThis is incorrect because `path()` is not a DataFrameWriter method. Spark requires specifying the output format using `.json()`, `.parquet()`, `.csv()`, etc.\n\nOption D\n\n```\nstoresDF.write.option(\"json\", \"overwrite\").path(filePath)\n```\n\nThis is incorrect because:\n\n- \n`.option()` is used to configure data source options, not the format.\n\n- \n`.path()` is not a valid write method.\n\n- \nThe correct pattern requires specifying the format or using `.json()`.\n\nNeed-to-know foundational concept\n\nSpark writes data using the DataFrameWriter API, which follows a builder pattern:\n\n```\ndf.write\n  .format(\"json\")\n  .mode(\"overwrite\")\n  .save(path)\n```\n\nOr using a format shortcut:\n\n```\ndf.write.mode(\"overwrite\").json(path)\n```\n\nCommon write modes include:\n\n- \noverwrite – replaces existing data\n\n- \nappend – adds new records\n\n- \nignore – skips write if data exists\n\n- \nerror / errorIfExists – throws an error if data exists\n\nUnderstanding these write modes is important when building reliable Spark data pipelines.",
+ "source_option_explanations": [
+  "Option A\n\n```\nstoresDF.write(filePath, mode=\"overwrite\", source=\"json\")\n```\n\nThis is invalid because `write()` does not accept parameters directly. Instead, Spark uses a builder-style API with chained methods like `.mode()` and `.format()`.",
+  "Correct answer: B\n\nWhy this option is correct\n\nTo write a DataFrame in JSON format and overwrite any existing data, Spark provides the `DataFrameWriter` API. The correct approach is to set the write mode to overwrite and then specify the output format.\n\nCorrect code:\n\n```\nstoresDF.write.mode(\"overwrite\").json(filePath)\n```\n\nExecution behavior:\n\n- \n`write` creates a DataFrameWriter object.\n\n- \n`mode(\"overwrite\")` ensures that any existing data at the path is replaced.\n\n- \n`.json(filePath)` writes the DataFrame in JSON format to the specified path.\n\nSpark documentation:",
+  "Option C\n\n```\nstoresDF.write.mode(\"overwrite\").path(filePath)\n```\n\nThis is incorrect because `path()` is not a DataFrameWriter method. Spark requires specifying the output format using `.json()`, `.parquet()`, `.csv()`, etc.",
+  "Option D\n\n```\nstoresDF.write.option(\"json\", \"overwrite\").path(filePath)\n```\n\nThis is incorrect because:\n\n- \n`.option()` is used to configure data source options, not the format.\n\n- \n`.path()` is not a valid write method.\n\n- \nThe correct pattern requires specifying the format or using `.json()`."
+ ],
+ "references": [
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrameWriter.json.html"
+ ],
+ "images": [],
+ "revision": null,
+ "validation": "設問・全選択肢を静的確認。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "DataFrame storesDFをJSON形式でfilePathに書き込み、その場所に既存データがあれば上書きするコードはどれですか？",
+  "options": [
+   "storesDF.write(filePath, mode=\"overwrite\", source=\"json\")",
+   "storesDF.write.mode(\"overwrite\").json(filePath)",
+   "storesDF.write.mode(\"overwrite\").path(filePath)",
+   "storesDF.write.option(\"json\", \"overwrite\").path(filePath)"
+  ],
+  "explanation": "writeでWriterを取得し、modeで既存時の動作、jsonで出力形式とパスを指定します。APIの役割を順にたどると選べます。",
+  "reasons": [
+   "DataFrame.writeはこのように引数を渡して呼ぶ関数ではありません。",
+   "形式・上書きモード・保存先が正しく指定されています。",
+   "DataFrameWriterにこの用途のpathメソッドはありません。",
+   "形式と保存モードの指定方法が誤りです。"
+  ]
+ }
+}

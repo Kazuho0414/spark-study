@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\ningestion-fed",
+ "stem_ja": "「ingestion-fed」の意味として最も適切なものを選んでください。",
+ "options": [
+  "データを入れる・データの母集団",
+  "読み取り専用・データを変更しない",
+  "取り込み処理で継続的にデータが供給される",
+  "自然言語でデータへ問い合わせ、分析する機能"
+ ],
+ "options_ja": [
+  "データを入れる・データの母集団",
+  "読み取り専用・データを変更しない",
+  "取り込み処理で継続的にデータが供給される",
+  "自然言語でデータへ問い合わせ、分析する機能"
+ ],
+ "explanation_ja": "ingestion-fed ＝ 取り込み処理で継続的にデータが供給される。",
+ "distractors_ja": [
+  "これは populated の意味です。ingestion-fed は「取り込み処理で継続的にデータが供給される」です。",
+  "これは read-only の意味です。ingestion-fed は「取り込み処理で継続的にデータが供給される」です。",
+  "正解。ingestion-fed は「取り込み処理で継続的にデータが供給される」です。",
+  "これは genie の意味です。ingestion-fed は「取り込み処理で継続的にデータが供給される」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

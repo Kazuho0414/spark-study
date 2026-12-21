@@ -1,0 +1,52 @@
+{
+ "stem": "A data engineer is analyzing the following DataFrame `df`:\n\n![画像](https://img-c.udemycdn.com/redactor/raw/practice_test_question/2026-03-12_09-50-34-2c964a84fb12b4a9b914e8cf4bbefe8a.png)\n\n![画像](https://img-c.udemycdn.com/redactor/raw/practice_test_question/2026-03-12_09-50-34-2c964a84fb12b4a9b914e8cf4bbefe8a.png)\n\nThe engineer wants the rows ordered so that the highest `count` values appear first, followed by the next highest values, and so on.\n\nWhich code snippet correctly sorts the DataFrame using the Name and count columns to achieve this ordering?",
+ "options": [
+  "A.\n`df.select(\"Name\", \"count\").orderBy(\"count\", \"Name\", ascending=False)`",
+  "B.\n`df.select(\"Name\", \"count\").orderBy(\"count\")`",
+  "C.\n`df.select(\"Name\", \"count\").sort(\"Name\", \"count\")`",
+  "D.\n`df.select(\"Name\", \"count\").sort(\"Name\")`"
+ ],
+ "explanation_ja": "count降順を先に指定し、Nameは同count時の第2ソートキーになる。",
+ "distractors_ja": [
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.orderBy.html",
+ "source_explanation": "Correct answer: A\n\nWhy this option is correct\n\nThe requirement is to order rows so that the highest `count` values appear first. That means the DataFrame must be sorted in descending order by `count`.\n\nIn Apache Spark, the `orderBy()` or `sort()` transformation is used to sort rows in a DataFrame. When the parameter `ascending=False` is provided, Spark sorts the specified columns in descending order.\n\nOption A performs the following:\n\n- \nSelects the required columns: `Name` and `count`\n\n- \nSorts the DataFrame using `orderBy()`\n\n- \nSpecifies `ascending=False`, ensuring the largest count values appear first\n\nExample logic:\n\n- \nIf counts are `[50, 40, 30, 20, 10]`\n\n- \nUsing `ascending=False` results in the order\n`50 → 40 → 30 → 20 → 10`\n\nThis matches the requirement that highest values appear first.\n\nSpark documentation confirms that `orderBy()` sorts rows and supports specifying sort order through the `ascending` parameter.\n\nRelevant documentation:\n[https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.orderBy.html](https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.orderBy.html)\n\nFoundational concept (good to know)\n\n- \n`orderBy()` and `sort()` are aliases in Spark DataFrames.\n\n- \nBy default, sorting is ascending.\n\n- \nTo place the largest values first, descending order must be explicitly specified.\n\n- \nSorting is a wide transformation, meaning it can trigger a shuffle across partitions.\n\nUnderstanding default ordering behavior is important because many Spark bugs come from assuming descending order when the default is ascending.\n\nWhy the other options are not the best choice\n\nOption B\n\n`df.select(\"Name\", \"count\").orderBy(\"count\")`\n\nThis sorts by `count`, but the default order is ascending, meaning the lowest values appear first. This directly contradicts the requirement to show the highest values first.\n\nOption C\n\n`df.select(\"Name\", \"count\").sort(\"Name\", \"count\")`\n\nThis sorts primarily by Name, not by `count`. The requirement focuses on ordering rows by count values, so prioritizing `Name` does not meet the requirement.\n\nOption D\n\n`df.select(\"Name\", \"count\").sort(\"Name\")`\n\nThis sorts only by Name alphabetically and completely ignores the `count` column. Therefore, it does not satisfy the requirement of ordering rows based on highest count values.\n\nKey learning takeaway\n\nIn Spark DataFrames:\n\n- \n`orderBy()` and `sort()` are equivalent.\n\n- \nDefault sorting is ascending.\n\n- \nTo get largest values first, you must explicitly specify descending order using `ascending=False` or `desc()`.\n\nCorrect solution: A.",
+ "source_option_explanations": [
+  "Correct answer: A\n\nWhy this option is correct\n\nThe requirement is to order rows so that the highest `count` values appear first. That means the DataFrame must be sorted in descending order by `count`.\n\nIn Apache Spark, the `orderBy()` or `sort()` transformation is used to sort rows in a DataFrame. When the parameter `ascending=False` is provided, Spark sorts the specified columns in descending order.\n\nOption A performs the following:\n\n- \nSelects the required columns: `Name` and `count`\n\n- \nSorts the DataFrame using `orderBy()`\n\n- \nSpecifies `ascending=False`, ensuring the largest count values appear first\n\nExample logic:\n\n- \nIf counts are `[50, 40, 30, 20, 10]`\n\n- \nUsing `ascending=False` results in the order\n`50 → 40 → 30 → 20 → 10`\n\nThis matches the requirement that highest values appear first.\n\nSpark documentation confirms that `orderBy()` sorts rows and supports specifying sort order through the `ascending` parameter.",
+  "Option B\n\n`df.select(\"Name\", \"count\").orderBy(\"count\")`\n\nThis sorts by `count`, but the default order is ascending, meaning the lowest values appear first. This directly contradicts the requirement to show the highest values first.",
+  "Option C\n\n`df.select(\"Name\", \"count\").sort(\"Name\", \"count\")`\n\nThis sorts primarily by Name, not by `count`. The requirement focuses on ordering rows by count values, so prioritizing `Name` does not meet the requirement.",
+  "Option D\n\n`df.select(\"Name\", \"count\").sort(\"Name\")`\n\nThis sorts only by Name alphabetically and completely ignores the `count` column. Therefore, it does not satisfy the requirement of ordering rows based on highest count values."
+ ],
+ "references": [
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.orderBy.html"
+ ],
+ "images": [
+  {
+   "url": "https://img-c.udemycdn.com/redactor/raw/practice_test_question/2026-03-12_09-50-34-2c964a84fb12b4a9b914e8cf4bbefe8a.png",
+   "local": "exam4-q152.png",
+   "alt": "設問152のデータ表"
+  }
+ ],
+ "revision": null,
+ "validation": "設問・全選択肢を静的確認。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "データエンジニアは、次のDataFrame `df`を分析しています。\n\n![画像](https://img-c.udemycdn.com/redactor/raw/practice_test_question/2026-03-12_09-50-34-2c964a84fb12b4a9b914e8cf4bbefe8a.png)\n\n![画像](https://img-c.udemycdn.com/redactor/raw/practice_test_question/2026-03-12_09-50-34-2c964a84fb12b4a9b914e8cf4bbefe8a.png)\n\n`count`の値が最も大きい行を先頭にし、次に大きい行が続くように、行を並べ替える必要があります。\n\nName列とcount列を使用して、この順序に正しく並べ替えるコードはどれですか？",
+  "options": [
+   "`df.select(\"Name\", \"count\").orderBy(\"count\", \"Name\", ascending=False)`",
+   "`df.select(\"Name\", \"count\").orderBy(\"count\")`",
+   "`df.select(\"Name\", \"count\").sort(\"Name\", \"count\")`",
+   "`df.select(\"Name\", \"count\").sort(\"Name\")`"
+  ],
+  "explanation": "最優先のキーはcountで、降順を指定します。複数キーは左から優先されるため、Nameを先にすると件数の大小より名前が優先されます。",
+  "reasons": [
+   "countが主キーの降順になり、Nameは同件数のときの第2キーになります。",
+   "既定の昇順となり、小さい件数が先です。",
+   "Nameが最優先になり、countも昇順です。",
+   "件数による並び替えをしていません。"
+  ]
+ }
+}

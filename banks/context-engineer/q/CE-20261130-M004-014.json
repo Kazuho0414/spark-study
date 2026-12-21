@@ -1,0 +1,30 @@
+{
+ "stem": "An appliance maker's support agent drafts email replies to open warranty cases. For each draft it receives the customer's product record and the top five troubleshooting articles for the reported fault.\n\nCustomers complain that replies tell them to try steps they already said they tried, and ask again for the serial number they sent yesterday.\n\nWhich context element should be added to each draft request?",
+ "options": [
+  "The top ten troubleshooting articles instead of five, so the agent sees more of the possible fixes for the reported fault.",
+  "The messages already exchanged on this case, in order, so the agent sees which steps were tried and what the customer sent.",
+  "A summary of every case this customer opened in past years, so the agent knows their full support history with the brand.",
+  "The support team's tone and format guide for warranty replies, so every draft follows the expected structure."
+ ],
+ "source_explanation": "To act on a task, the agent needs the context that defines where the task stands, not just reference material about the topic.\n\nFor a reply on an open case, that is the case's own message thread: it records what was tried, what was sent and what is still open. More articles, older history or style rules add tokens without that state.\n\nIn practice: before adding more documents, check whether the agent has the record of the task it is continuing.\n\nResources:\n• [Anthropic Engineering — Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
+ ],
+ "stem_ja": "ある家電メーカーのサポートエージェントは、未解決の保証対応ケースに対するメール返信を下書きする。下書きごとに、顧客の製品レコードと、報告された不具合に関する上位五つのトラブルシューティング記事を受け取る。\n\n顧客は、既に試したと伝えた手順を再び案内され、昨日送ったシリアル番号も再度尋ねられると苦情を述べている。\n\n各下書き依頼に、どのコンテキスト要素を加えるべきか？",
+ "options_ja": [
+  "不具合に対する修正方法をより多く見られるよう、記事を上位五つから上位十個に増やす。",
+  "このケースで既にやり取りしたメッセージを順番に渡し、試した手順と顧客が送った情報を見られるようにする。",
+  "顧客とブランドのサポート履歴全体が分かるよう、過去数年間にこの顧客が開いた全ケースの要約を渡す。",
+  "すべての下書きが期待する構成になるよう、保証対応返信の文体と形式に関するサポートチームのガイドを渡す。"
+ ],
+ "explanation_ja": "記事は製品一般の対処法を教えるが、この顧客が何を試し何を送ったかは教えない。必要なのは現在のケースの会話履歴である。時系列のメッセージを渡せば、既実施の手順や受領済みシリアル番号を踏まえて返信できる。知識不足と、やり取りの状態が見えていない問題を区別する。",
+ "distractors_ja": [
+  "記事を増やしても、顧客が実施済みの手順は分からない。",
+  "正解。現在のケースにおける実施済み事項と受領済み情報を補える。",
+  "無関係な過去のケースより、今回のやり取りを直接渡す方が適切である。",
+  "文章の形式は整うが、既に伝えられた内容を把握できない。"
+ ],
+ "validation": "提供されたMock Exam 4 問14。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

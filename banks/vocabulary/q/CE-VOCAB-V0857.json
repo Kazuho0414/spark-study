@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nbasis",
+ "stem_ja": "「basis」の意味として最も適切なものを選んでください。",
+ "options": [
+  "根拠・基準",
+  "基準となるレート",
+  "率・レート",
+  "比率・割合"
+ ],
+ "options_ja": [
+  "根拠・基準",
+  "基準となるレート",
+  "率・レート",
+  "比率・割合"
+ ],
+ "explanation_ja": "basis ＝ 根拠・基準。",
+ "distractors_ja": [
+  "正解。basis は「根拠・基準」です。",
+  "これは reference-rate の意味です。basis は「根拠・基準」です。",
+  "これは rate の意味です。basis は「根拠・基準」です。",
+  "これは ratio の意味です。basis は「根拠・基準」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

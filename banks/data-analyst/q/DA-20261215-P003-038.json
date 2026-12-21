@@ -1,0 +1,29 @@
+{
+ "stem": "An analyst receives an unclear error while running a query in the Databricks SQL Editor and wants to diagnose it without leaving the editor. How can Genie Code help?",
+ "options": [
+  "It requires the analyst to move the query into a notebook before debugging it.",
+  "It supports Python debugging but cannot examine SQL queries.",
+  "It generates new queries but cannot investigate errors in existing ones.",
+  "It can examine the SQL error, suggest a likely fix, and propose revised SQL in the editor."
+ ],
+ "source_explanation": "Correct Answer\n\nD. It can examine the SQL error, suggest a likely fix, and propose revised SQL in the editor.\n\nExam Reasoning Explanation\n\nThe analyst needs help with an existing SQL error in the SQL Editor. Genie Code supports SQL debugging in that environment, so D meets both requirements. The other options incorrectly limit its location, language support, or debugging ability.\n\nKey Exam Clues\n\n- “Unclear error” — hard constraint: The task is diagnosis and correction.\n\n- “SQL Editor” — hard constraint: The analyst wants help in the current workspace surface.\n\n- “Without leaving the editor” — preference: A notebook-only workflow is unsuitable.\n\nWhy This Is Correct\n\nGenie Code can inspect SQL code and errors, explain a likely cause, and suggest a fix. The analyst can work with its suggestions in the SQL Editor. Generated fixes should be reviewed and tested before being relied on.\n\nWhy the Other Options Are Not the Best Fit\n\n- Option A — Incorrect: Genie Code is available in the SQL Editor as well as notebooks; switching environments is not required.\n\n- Option B — Incorrect: It supports SQL and Python code assistance.\n\n- Option C — Incorrect: Query generation is one capability, but Genie Code also helps identify and fix errors in existing code.\n\nExam Trap\n\nThe exam guide calls this capability Databricks Assistant. Databricks renamed it Genie Code in March 2026; the SQL debugging use case remains the same. Do not mistake a renamed assistant for a different feature.\n\nFoundation Concept\n\nAn AI coding assistant can use the query and error context to propose an explanation and edit. Its proposal is a debugging aid: the analyst remains responsible for checking that the revised query runs and returns the intended results.\n\nReal-World Connection\n\nIf a query refers to a column that does not exist, the analyst can ask Genie Code to diagnose the failure and review its suggested SQL change. Testing the revision catches a syntactically valid fix that might still select the wrong field.\n\nMemory Hook\n\nFor a SQL error in the SQL Editor, use Genie Code in the editor to diagnose and propose a fix.\n\n30-Second Exam Takeaway\n\nChoose the option that supports debugging existing SQL where the analyst is working. Genie Code can do more than generate queries, and its suggestions require validation.\n\nOfficial References\n\n[Databricks — Get coding help from Genie Code:](https://docs.databricks.com/aws/en/notebooks/code-assistant)\n\nSupports: SQL debugging, error diagnosis, suggested fixes, and code assistance in the SQL Editor.\n\n[Databricks — March 2026 platform release notes:](https://docs.databricks.com/aws/en/release-notes/product/2026/march)\n\nSupports: The official rename from Databricks Assistant to Genie Code.\n\n[Databricks — Certified Data Analyst Associate exam guide:](https://www.databricks.com/sites/default/files/2025-10/databricks-certified-data-analyst-associate-oct-2025.pdf)\n\nSupports: The objective covering assistant-assisted query writing and debugging in notebooks or the SQL\n\nEditor.",
+ "source_option_explanations": [
+  "Option A — Incorrect: Genie Code is available in the SQL Editor as well as notebooks; switching environments is not required.",
+  "Option B — Incorrect: It supports SQL and Python code assistance.",
+  "Option C — Incorrect: Query generation is one capability, but Genie Code also helps identify and fix errors in existing code.",
+  "Correct Answer\n\nD. It can examine the SQL error, suggest a likely fix, and propose revised SQL in the editor.\n\nExam Reasoning Explanation\n\nThe analyst needs help with an existing SQL error in the SQL Editor. Genie Code supports SQL debugging in that environment, so D meets both requirements. The other options incorrectly limit its location, language support, or debugging ability.\n\nKey Exam Clues\n\n- “Unclear error” — hard constraint: The task is diagnosis and correction.\n\n- “SQL Editor” — hard constraint: The analyst wants help in the current workspace surface.\n\n- “Without leaving the editor” — preference: A notebook-only workflow is unsuitable.\n\nWhy This Is Correct\n\nGenie Code can inspect SQL code and errors, explain a likely cause, and suggest a fix. The analyst can work with its suggestions in the SQL Editor. Generated fixes should be reviewed and tested before being relied on."
+ ],
+ "references": [
+  "https://docs.databricks.com/aws/en/notebooks/code-assistant",
+  "https://docs.databricks.com/aws/en/release-notes/product/2026/march"
+ ],
+ "source_url": "https://www.udemy.com/course/databricks-certified-data-analyst-associate-practice-tests-z/",
+ "explanation_ja": "回答後の英語原文解説を参照してください。",
+ "distractors_ja": [
+  "原文解説を参照してください。",
+  "原文解説を参照してください。",
+  "原文解説を参照してください。",
+  "原文解説を参照してください。"
+ ],
+ "validation": "添付の英語原文と正答キーを保持。日本語の全文訳は未収録。原資料に由来する旧UI・用語を含みます。"
+}

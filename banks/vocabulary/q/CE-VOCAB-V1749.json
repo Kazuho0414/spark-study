@@ -1,0 +1,26 @@
+{
+ "stem": "この語彙は何か？\nintent-interpretation",
+ "stem_ja": "「intent-interpretation」の意味として最も適切なものを選んでください。",
+ "options": [
+  "メモや覚え書きの生成",
+  "特定の意図に対応した",
+  "しかし・ただし",
+  "利用者の意図の解釈"
+ ],
+ "options_ja": [
+  "メモや覚え書きの生成",
+  "特定の意図に対応した",
+  "しかし・ただし",
+  "利用者の意図の解釈"
+ ],
+ "explanation_ja": "intent-interpretation ＝ 利用者の意図の解釈。",
+ "distractors_ja": [
+  "これは memo-generation の意味です。intent-interpretation は「利用者の意図の解釈」です。",
+  "これは intent-specific の意味です。intent-interpretation は「利用者の意図の解釈」です。",
+  "これは however の意味です。intent-interpretation は「利用者の意図の解釈」です。",
+  "正解。intent-interpretation は「利用者の意図の解釈」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "retired": true
+}

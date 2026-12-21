@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nauthorization",
+ "stem_ja": "「authorization」の意味として最も適切なものを選んでください。",
+ "options": [
+  "認証主体・権限を持つユーザーやサービス",
+  "アプリやサービスに付与する認証主体",
+  "認可・アクセスや操作を許可すること",
+  "統制する・管理された・ガバナンス"
+ ],
+ "options_ja": [
+  "認証主体・権限を持つユーザーやサービス",
+  "アプリやサービスに付与する認証主体",
+  "認可・アクセスや操作を許可すること",
+  "統制する・管理された・ガバナンス"
+ ],
+ "explanation_ja": "authorization ＝ 認可・アクセスや操作を許可すること。",
+ "distractors_ja": [
+  "これは principal の意味です。authorization は「認可・アクセスや操作を許可すること」です。",
+  "これは service principal の意味です。authorization は「認可・アクセスや操作を許可すること」です。",
+  "正解。authorization は「認可・アクセスや操作を許可すること」です。",
+  "これは govern の意味です。authorization は「認可・アクセスや操作を許可すること」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

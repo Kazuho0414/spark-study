@@ -1,0 +1,64 @@
+{
+ "stem": "A Data Engineer created a view named users_vw using the following code:\n\n```\ndf.createOrReplaceTempView(\"users_vw\")\n```\n\nWhich approach should be used before terminating the session to preserve its data for SQL access in a new session, without recreating the temporary view?",
+ "options": [
+  "A.\nQuery the users_vw view directly using Spark.",
+  "B.\nPersist the users_vw data as a table.",
+  "C.\nRecreate the users_vw view and then query it using Spark.",
+  "D.\nSave the definition of users_vw and query it later using Spark."
+ ],
+ "explanation_ja": "一時ビューは作成sessionの終了後には使えない。終了前にデータを永続テーブルとして保存すれば、新しいsessionからそのテーブルをSQL参照できる。設問は一時ビューの再作成を要件から除いているためB。",
+ "distractors_ja": [
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/sql-programming-guide.html#running-sql-queries-programmatically",
+ "source_explanation": "Correct Answer: B. Persist the users_vw data as a table.\n\nExplanation:\n\nThe view in the scenario is created using:\n\n```\ndf.createOrReplaceTempView(\"users_vw\")\n```\n\nThis creates a temporary view that exists only within the current SparkSession. Temporary views are stored in the session catalog and are automatically removed when the Spark session ends.\n\nTherefore, once the Spark session is terminated:\n\n- \nThe view users_vw no longer exists\n\n- \nIt cannot be queried again\n\nTo make the data accessible across sessions, the DataFrame must be persisted as a table in a metastore or storage system.\n\nExample:\n\n```\ndf.write.saveAsTable(\"users_table\")\n```\n\nThen it can be queried later using:\n\n```\nSELECT * FROM users_table\n```\n\nPersisting the DataFrame as a table ensures:\n\n- \nThe data is stored in persistent storage\n\n- \nThe table can be queried across Spark sessions\n\n- \nThe schema and metadata are maintained in the catalog\n\nDocumentation:\n[https://spark.apache.org/docs/latest/sql-programming-guide.html#running-sql-queries-programmatically](https://spark.apache.org/docs/latest/sql-programming-guide.html#running-sql-queries-programmatically)\n\nWhy the other options are not the best choice:\n\nA. Query the users_vw view directly using Spark.\nThis will not work because temporary views are removed when the Spark session ends.\n\nC. Recreate the users_vw view and then query it using Spark.\nWhile this could work, it requires re-running the original DataFrame creation logic, which may not always be possible if the underlying data or transformations are not readily available.\n\nD. Save the definition of users_vw and query it later using Spark.\nSpark does not automatically persist temporary view definitions across sessions. Without the underlying DataFrame or data source, the view cannot be queried.\n\nNeed-to-know foundational concept:\n\nSpark supports three types of views/tables:\n\nTemporary View\n\n- \nScope: Current Spark session only\n\n- \nCreated with `createOrReplaceTempView()`\n\nGlobal Temporary View\n\n- \nScope: All Spark sessions in the same application\n\n- \nStored in `global_temp` database\n\nPersistent Table\n\n- \nStored in the metastore\n\n- \nAvailable across sessions and applications\n\nFor long-term accessibility, data must be stored as a persistent table rather than a temporary view.",
+ "source_option_explanations": [
+  "A. Query the users_vw view directly using Spark.\nThis will not work because temporary views are removed when the Spark session ends.",
+  "Correct Answer: B. Persist the users_vw data as a table.\n\nExplanation:\n\nThe view in the scenario is created using:\n\n```\ndf.createOrReplaceTempView(\"users_vw\")\n```\n\nThis creates a temporary view that exists only within the current SparkSession. Temporary views are stored in the session catalog and are automatically removed when the Spark session ends.\n\nTherefore, once the Spark session is terminated:\n\n- \nThe view users_vw no longer exists\n\n- \nIt cannot be queried again\n\nTo make the data accessible across sessions, the DataFrame must be persisted as a table in a metastore or storage system.\n\nExample:\n\n```\ndf.write.saveAsTable(\"users_table\")\n```\n\nThen it can be queried later using:\n\n```\nSELECT * FROM users_table\n```\n\nPersisting the DataFrame as a table ensures:\n\n- \nThe data is stored in persistent storage\n\n- \nThe table can be queried across Spark sessions\n\n- \nThe schema and metadata are maintained in the catalog",
+  "C. Recreate the users_vw view and then query it using Spark.\nWhile this could work, it requires re-running the original DataFrame creation logic, which may not always be possible if the underlying data or transformations are not readily available.",
+  "D. Save the definition of users_vw and query it later using Spark.\nSpark does not automatically persist temporary view definitions across sessions. Without the underlying DataFrame or data source, the view cannot be queried."
+ ],
+ "references": [
+  "https://spark.apache.org/docs/latest/sql-programming-guide.html#running-sql-queries-programmatically",
+  "https://spark.apache.org/docs/3.5.6/sql-getting-started.html"
+ ],
+ "images": [],
+ "revision": {
+  "id": "20261025-preserve147-r1",
+  "reason": "session終了後の再作成も選べてしまう曖昧さを、終了前に永続化して新sessionでSQL参照する条件で解消。選択肢は保持。",
+  "sources": [
+   "https://spark.apache.org/docs/3.5.6/sql-getting-started.html"
+  ],
+  "original_stem": "A Data Engineer created a view named users_vw using the following code:\n\n```\ndf.createOrReplaceTempView(\"users_vw\")\n```\n\nWhich approach can be used to query the users_vw view after the Spark session has been terminated?",
+  "original_options": [
+   "A.\nQuery the users_vw view directly using Spark.",
+   "B.\nPersist the users_vw data as a table.",
+   "C.\nRecreate the users_vw view and then query it using Spark.",
+   "D.\nSave the definition of users_vw and query it later using Spark."
+  ],
+  "original_correct": [
+   "B"
+  ],
+  "previous_revision": null
+ },
+ "validation": "設問・全選択肢を静的確認。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "データエンジニアが、次のコードでusers_vwというビューを作成しました。\n\n```\ndf.createOrReplaceTempView(\"users_vw\")\n```\n\n一時ビューを再作成せず、新しいセッションでもSQLからデータを参照できるようにするには、現在のセッションを終了する前にどの方法を取りますか。",
+  "options": [
+   "Sparkを使ってusers_vwビューへ直接問い合わせる。",
+   "users_vwのデータをテーブルとして永続化する。",
+   "users_vwビューを再作成し、Sparkから問い合わせる。",
+   "users_vwの定義を保存し、後からSparkで問い合わせる。"
+  ],
+  "explanation": "一時ビューは作成元セッションの寿命に結び付きます。セッションを越えてデータを参照するには、終了前に永続テーブルなどへ保存しておきます。",
+  "reasons": [
+   "セッション終了後は、その一時ビューを直接参照できません。",
+   "新しいセッションからもSQLで参照できる永続化です。",
+   "今回は一時ビューを再作成しないことが条件です。",
+   "定義を保存するだけでは、永続テーブルとして参照可能にはなりません。"
+  ]
+ }
+}

@@ -1,0 +1,32 @@
+{
+ "stem": "A data engineer is building a Lakeflow Spark Declarative Pipeline that maintains `user_silver` from the `user_bronze` Delta table. When a source row is deleted, the corresponding target row must also be deleted during incremental pipeline processing.\n\nWhich configuration implements this requirement?",
+ "options": [
+  "A.\n\nRead `user_bronze` as a regular stream without Change Data Feed and configure `create_auto_cdc_flow()` to filter rows where `_soft_deleted` is true.",
+  "B.\n\nEnable Change Data Feed on `user_silver`, inspect its transaction log, and execute a custom `MERGE` to synchronize deleted rows.",
+  "C.\n\nEnable Change Data Feed on `user_bronze`, read its CDF as a stream, and use `create_auto_cdc_flow()` with `apply_as_deletes` to identify delete events applied to `user_silver`.",
+  "D.\n\nRun `VACUUM` on `user_bronze` to remove deleted files and periodically rebuild `user_silver` from the current source snapshot."
+ ],
+ "stem_ja": "データエンジニアは、user_bronzeというDeltaテーブルからuser_silverを維持するLakeflow Spark Declarative Pipelineを作っています。ソースの行が削除されたら、増分処理で対応するターゲット行も削除する必要があります。\n\nこの要件を実装する設定はどれですか。",
+ "options_ja": [
+  "CDFなしでuser_bronzeを通常のストリームとして読み、create_auto_cdc_flow()で_soft_deletedがtrueの行を除外する。",
+  "user_silverのCDFを有効にし、そのトランザクションログを調べて独自MERGEで削除を同期する。",
+  "user_bronzeのCDFを有効にしてストリームで読み、create_auto_cdc_flow()のapply_as_deletesでuser_silverへ適用する削除イベントを識別する。",
+  "user_bronzeにVACUUMを実行して削除済みファイルを除去し、現在スナップショットから定期的にuser_silverを再作成する。"
+ ],
+ "explanation_ja": "削除を下流へ伝えるには、ソースのCDFでdeleteイベントを取り出し、AUTO CDCのapply_as_deletesでターゲットの削除として適用します。削除イベントを単にフィルターで捨てると、ターゲットに削除が伝わりません。CDFを有効にする場所は変更の発生源であるBronzeです。",
+ "distractors_ja": [
+  "削除対象の行を除外するだけでは、既にSilverへ入った行を削除できません。",
+  "ターゲットのCDFだけではソースで起きた削除を取得できず、処理方向が逆です。",
+  "変更源から削除を取得し、AUTO CDCへ削除条件を明示して反映する正しい構成です。",
+  "VACUUMは不要ファイルの物理削除であり、下流行への削除イベント伝播ではありません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/ldp/cdc",
+ "references": [
+  "https://docs.databricks.com/aws/en/ldp/cdc",
+  "https://docs.databricks.com/aws/en/ldp/developer/ldp-python-ref-apply-changes",
+  "https://docs.databricks.com/aws/en/tables/features/change-data-feed",
+  "https://docs.databricks.com/aws/en/structured-streaming/delta-lake"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

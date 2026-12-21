@@ -1,0 +1,46 @@
+{
+ "stem": "A data engineer needs to write a DataFrame `df` to a Parquet file, partition the output by the country column, and overwrite any existing data at the target location.\n\nWhich code snippet should be used in Apache Spark to achieve this?",
+ "options": [
+  "A.\n\n```\ndf.write.mode(\"overwrite\").partitionBy(\"country\").parquet(\"/data/output\")\n```",
+  "B.\n\n```\ndf.write.mode(\"append\").partitionBy(\"country\").parquet(\"/data/output\")\n```",
+  "C.\n\n```\ndf.write.mode(\"overwrite\").parquet(\"/data/output\")\n```",
+  "D.\n\n```\ndf.write.partitionBy(\"country\").parquet(\"/data/output\")\n```"
+ ],
+ "explanation_ja": "overwrite・partitionBy・Parquetの3条件をすべて満たす必要がある。",
+ "distractors_ja": [
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrameWriter.partitionBy.html",
+ "source_explanation": "Correct Answer: A.\n\n```\ndf.write.mode(\"overwrite\").partitionBy(\"country\").parquet(\"/data/output\")\n```\n\nExplanation:\n\nThe requirement specifies three behaviors:\n\n- \nWrite the DataFrame to Parquet\n\n- \nPartition the output by `country`\n\n- \nOverwrite existing data\n\nSpark’s DataFrameWriter API supports these operations using:\n\n- \n`mode(\"overwrite\")` → replaces existing data at the target path\n\n- \n`partitionBy(\"country\")` → physically partitions the data by the specified column\n\n- \n`.parquet(path)` → writes the output in Parquet format\n\nCorrect implementation:\n\n```\ndf.write \\\n  .mode(\"overwrite\") \\\n  .partitionBy(\"country\") \\\n  .parquet(\"/data/output\")\n```\n\nExecution behavior:\n\nSpark creates a directory structure such as:\n\n```\n/data/output/\n   country=US/\n       part-00000.parquet\n   country=IN/\n       part-00001.parquet\n   country=UK/\n       part-00002.parquet\n```\n\nThis partitioning enables partition pruning, allowing Spark to read only relevant directories when filtering by `country`.\n\nOfficial documentation:\n[https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrameWriter.partitionBy.html](https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrameWriter.partitionBy.html)\n\nWhy the other options are not suitable:\n\nB.\n\n```\ndf.write.mode(\"append\").partitionBy(\"country\").parquet(\"/data/output\")\n```\n\n`append` adds new data to the existing dataset instead of replacing it. This does not meet the requirement to overwrite existing data.\n\nC.\n\n```\ndf.write.mode(\"overwrite\").parquet(\"/data/output\")\n```\n\nThis overwrites the data but does not partition by `country`, which is explicitly required.\n\nD.\n\n```\ndf.write.partitionBy(\"country\").parquet(\"/data/output\")\n```\n\nThis partitions the output but uses the default write mode (`errorIfExists`), meaning the operation will fail if data already exists at the target location.\n\nNeed-to-know foundational concept\n\nSpark supports several write modes:\n\n- \n`overwrite` → replaces existing data\n\n- \n`append` → adds new records\n\n- \n`ignore` → skips writing if data exists\n\n- \n`errorIfExists` → fails if the path exists\n\nPartitioning is widely used in data lakes and Delta tables because it allows Spark to skip irrelevant partitions, improving query performance.",
+ "source_option_explanations": [
+  "Correct Answer: A.\n\n```\ndf.write.mode(\"overwrite\").partitionBy(\"country\").parquet(\"/data/output\")\n```\n\nExplanation:\n\nThe requirement specifies three behaviors:\n\n- \nWrite the DataFrame to Parquet\n\n- \nPartition the output by `country`\n\n- \nOverwrite existing data\n\nSpark’s DataFrameWriter API supports these operations using:\n\n- \n`mode(\"overwrite\")` → replaces existing data at the target path\n\n- \n`partitionBy(\"country\")` → physically partitions the data by the specified column\n\n- \n`.parquet(path)` → writes the output in Parquet format\n\nCorrect implementation:\n\n```\ndf.write \\\n  .mode(\"overwrite\") \\\n  .partitionBy(\"country\") \\\n  .parquet(\"/data/output\")\n```\n\nExecution behavior:\n\nSpark creates a directory structure such as:\n\n```\n/data/output/\n   country=US/\n       part-00000.parquet\n   country=IN/\n       part-00001.parquet\n   country=UK/\n       part-00002.parquet\n```\n\nThis partitioning enables partition pruning, allowing Spark to read only relevant directories when filtering by `country`.",
+  "B.\n\n```\ndf.write.mode(\"append\").partitionBy(\"country\").parquet(\"/data/output\")\n```\n\n`append` adds new data to the existing dataset instead of replacing it. This does not meet the requirement to overwrite existing data.",
+  "C.\n\n```\ndf.write.mode(\"overwrite\").parquet(\"/data/output\")\n```\n\nThis overwrites the data but does not partition by `country`, which is explicitly required.",
+  "D.\n\n```\ndf.write.partitionBy(\"country\").parquet(\"/data/output\")\n```\n\nThis partitions the output but uses the default write mode (`errorIfExists`), meaning the operation will fail if data already exists at the target location."
+ ],
+ "references": [
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrameWriter.partitionBy.html"
+ ],
+ "images": [],
+ "revision": null,
+ "validation": "設問・全選択肢を静的確認。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "データエンジニアは、DataFrame `df`をParquetファイルに書き込み、出力をcountry列でパーティション分割し、出力先に既存のデータがあれば上書きする必要があります。\n\nApache Sparkでこれを実現するには、どのコードを使用すべきですか？",
+  "options": [
+   "```\ndf.write.mode(\"overwrite\").partitionBy(\"country\").parquet(\"/data/output\")\n```",
+   "```\ndf.write.mode(\"append\").partitionBy(\"country\").parquet(\"/data/output\")\n```",
+   "```\ndf.write.mode(\"overwrite\").parquet(\"/data/output\")\n```",
+   "```\ndf.write.partitionBy(\"country\").parquet(\"/data/output\")\n```"
+  ],
+  "explanation": "形式・保存モード・partition列の3条件を確認します。どれか1つが欠けても、指定された保存方法にはなりません。",
+  "reasons": [
+   "3つの条件すべてを満たします。",
+   "appendは追加であり、既存データの上書きではありません。",
+   "上書きと形式は正しくても、countryによる分割がありません。",
+   "既存パスを上書きする指定がありません。"
+  ]
+ }
+}

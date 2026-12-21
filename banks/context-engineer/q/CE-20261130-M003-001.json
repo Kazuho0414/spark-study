@@ -1,0 +1,30 @@
+{
+ "stem": "A national rail operator's timetable agent works with a planner for three-hour sessions. The planner's first message is a full brief: the corridor, the date range, crew rest rules and a ban on changing peak trains. Each later turn asks for one route's draft timetable, which the agent builds from the brief and that route's data; accepted drafts are written to a Delta table.\n\nThe current rule keeps the system prompt and the last 10 turns, dropping the rest as the window fills. MLflow traces show late-session drafts that break crew rest rules or change peak trains. An engineer proposes switching to model-written compaction.\n\nWhich assessment fits?",
+ "options": [
+  "The rule is not sufficient, since dropped middle turns may hold details, so the agent should switch to model-written compaction that summarizes each turn before it goes.",
+  "The rule is not sufficient, since accepted drafts may be needed again, so the agent should write notes on each turn to an external store and reread them every turn.",
+  "The rule fails only because the brief drops out, since later turns stand alone, so pin the first user message beside the last 10 turns and skip model-written compaction.",
+  "The rule is sufficient only with more history, since earlier drafts may guide later ones, so the agent should keep the last 40 turns instead of 10."
+ ],
+ "source_explanation": "A hard-coded trimming rule is enough when it matches where the relevant information sits. Here every constraint arrives in the opening brief and each later turn depends only on that brief and the current route, so a plain window fails once the brief scrolls out, and pinning the first message alongside the recent turns keeps everything the task needs.\n\nModel-written compaction is worth its cost and its risk of losing detail when relevant content is scattered unpredictably through the history, which is not the case here.\n\nIn practice: before paying for summarization, check whether pinning the message that holds the constraints fixes the failure.\n\nResources:\n• [Anthropic Engineering — Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
+ ],
+ "stem_ja": "全国規模の鉄道事業者の時刻表エージェントは、担当者と3時間にわたるセッションで作業します。担当者の最初のメッセージには、対象区間、日付の範囲、乗務員の休息規則、ピーク時間帯の列車を変更してはならないという制約を含む、完全な作業指示があります。その後の各ターンでは1つの路線の時刻表案を求め、エージェントは最初の指示とその路線のデータから案を作成します。承認された案はDeltaテーブルに書き込まれます。\n\n現在の規則は、ウィンドウが埋まるとシステムプロンプトと直近10ターンだけを残し、それ以外を削除します。MLflowトレースでは、セッション終盤の案が乗務員の休息規則に違反したり、ピーク時間帯の列車を変更したりしています。エンジニアは、モデルが要約を書くコンパクションへの切り替えを提案しています。\n\n適切な評価はどれですか。",
+ "options_ja": [
+  "途中で削除されるターンにも詳細が含まれる可能性があるため、この規則では不十分です。削除する前に各ターンをモデルが要約するコンパクションへ切り替えます。",
+  "承認済みの案が再び必要になる可能性があるため、この規則では不十分です。各ターンのメモを外部ストアへ書き込み、毎ターン読み直します。",
+  "後続のターンはそれぞれ独立しており、最初の指示が削除されることだけが原因です。最初のユーザーメッセージを直近10ターンとともに固定し、モデルによるコンパクションは使いません。",
+  "過去の案が後続の案の参考になる可能性があるため、より多くの履歴が必要です。直近10ターンではなく40ターンを保持します。"
+ ],
+ "explanation_ja": "必要な制約は最初のメッセージに集中しており、その後の路線案は互いに独立しています。したがって「最初の指示を固定し、直近の履歴を残す」で必要な情報を保持できます。要約を導入する前に、必要な情報の位置が既知で、単純な保持規則で解決できないか確認しましょう。",
+ "distractors_ja": [
+  "この設問では途中のターンに依存する条件は示されていません。全ターンの要約は追加の費用と情報欠落のリスクを増やします。",
+  "承認済みの案はDeltaテーブルに保存されており、後続の路線案に必須でもありません。毎ターンすべてのメモを読む必要はありません。",
+  "最初の指示を確実に保持すれば、失われていた制約を回復できます。関連情報の所在に合った最小限の対策です。",
+  "40ターンへ増やしても、十分に長いセッションでは最初の指示が削除されます。ターン数より情報の重要性で保持を決めます。"
+ ],
+ "validation": "提供されたMock Exam 3 問1。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

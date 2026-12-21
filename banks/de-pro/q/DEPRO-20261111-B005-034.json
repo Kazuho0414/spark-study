@@ -1,0 +1,31 @@
+{
+ "stem": "A data engineering team must calculate two data-quality measurements for a Databricks SQL alert:\n\n- \nThe percentage of customer records with a missing email address.\n\n- \nThe percentage of customer records with an invalid phone-number format.\n\nThe alert should ultimately trigger when the missing-email percentage exceeds 15% and the invalid-phone percentage exceeds 10%.\n\nWhich provided query correctly calculates the two required metrics?",
+ "options": [
+  "A. Return one count covering records with either a missing email or an invalid phone number.",
+  "B. Return individual customer rows where both the email and phone-number checks fail.",
+  "C. Use conditional aggregation to calculate and return the missing-email percentage and invalid-phone percentage as separate columns.",
+  "D. Return a `CASE` expression that references both percentages, even though its inner query defines only one incorrectly aliased metric."
+ ],
+ "stem_ja": "データエンジニアリングチームは、Databricks SQLアラート用に次の2つの品質指標を計算する必要があります。\n\n- メールアドレスが欠落した顧客レコードの割合。\n- 電話番号の形式が不正な顧客レコードの割合。\n\n最終的には、欠落メールの割合が15%を超え、かつ不正電話番号の割合が10%を超えたときに通知する予定です。\n\n必要な2指標を正しく計算するクエリはどれですか。",
+ "options_ja": [
+  "メール欠落または電話番号不正のレコードを、1つの件数にまとめて返す。",
+  "メールと電話の両方の検査に失敗する顧客行を個別に返す。",
+  "条件付き集計で、メール欠落率と電話番号不正率を別々の列として計算して返す。",
+  "内側のクエリが誤った別名の1指標しか定義していないのに、両割合を参照するCASE式を返す。"
+ ],
+ "explanation_ja": "2種類の割合をそれぞれ判定するには、それぞれの条件付き件数を全体件数で割り、別の指標として返します。設問は通知の設定ではなく、必要な指標を計算するクエリを聞いています。「ORで一つの件数」では、メール15%・電話10%という個別の閾値を判定できません。",
+ "distractors_ja": [
+  "別々の不良率が分からず、異なる2つの閾値をそれぞれ評価できません。",
+  "不正な行の一覧であり、全体を分母とする2種類の割合を返していません。",
+  "各検査条件の集計結果を全件数で割り、必要な2指標を別々に得られます。",
+  "定義されていない指標や誤った別名を参照するため、必要な計算が成立しません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/sql/user/alerts/query-patterns",
+ "references": [
+  "https://docs.databricks.com/aws/en/sql/user/alerts/query-patterns",
+  "https://docs.databricks.com/aws/en/sql/user/alerts/create",
+  "https://docs.databricks.com/aws/en/sql/user/alerts/"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

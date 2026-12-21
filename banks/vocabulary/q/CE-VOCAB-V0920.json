@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nnevertheless",
+ "stem_ja": "「nevertheless」の意味として最も適切なものを選んでください。",
+ "options": [
+  "〜より下・〜未満",
+  "すべての・〜ごとに",
+  "どちらも〜ない",
+  "それにもかかわらず"
+ ],
+ "options_ja": [
+  "〜より下・〜未満",
+  "すべての・〜ごとに",
+  "どちらも〜ない",
+  "それにもかかわらず"
+ ],
+ "explanation_ja": "nevertheless ＝ それにもかかわらず。\n条件・譲歩・例外・可能性と必須性の違いを確認する。",
+ "distractors_ja": [
+  "これは below の意味です。nevertheless は「それにもかかわらず」です。",
+  "これは every の意味です。nevertheless は「それにもかかわらず」です。",
+  "これは neither の意味です。nevertheless は「それにもかかわらず」です。",
+  "正解。nevertheless は「それにもかかわらず」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

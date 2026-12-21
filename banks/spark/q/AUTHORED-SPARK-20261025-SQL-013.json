@@ -1,0 +1,47 @@
+{
+ "stem": "A report must list every customer, with any paid invoice amount beside the customer. Customers with no paid invoices must still appear with a NULL invoice amount, even when they have unpaid invoices. Which Spark SQL query preserves those customers? Assume invoices.customer_id refers to customers.id, and multiple paid invoices may produce multiple rows.",
+ "options": [
+  "SELECT c.id, i.amount FROM customers c INNER JOIN invoices i ON c.id = i.customer_id AND i.status = 'paid'",
+  "SELECT c.id, i.amount FROM customers c LEFT JOIN invoices i ON c.id = i.customer_id WHERE i.status = 'paid' OR i.customer_id IS NULL",
+  "SELECT c.id, i.amount FROM customers c LEFT JOIN invoices i ON c.id = i.customer_id AND i.status = 'paid'",
+  "SELECT c.id, i.amount FROM customers c LEFT JOIN invoices i ON c.id = i.customer_id WHERE i.status = 'paid'"
+ ],
+ "stem_ja": "A report must list every customer, with any paid invoice amount beside the customer. Customers with no paid invoices must still appear with a NULL invoice amount, even when they have unpaid invoices. Which Spark SQL query preserves those customers? Assume invoices.customer_id refers to customers.id, and multiple paid invoices may produce multiple rows.",
+ "options_ja": [
+  "SELECT c.id, i.amount FROM customers c INNER JOIN invoices i ON c.id = i.customer_id AND i.status = 'paid'",
+  "SELECT c.id, i.amount FROM customers c LEFT JOIN invoices i ON c.id = i.customer_id WHERE i.status = 'paid' OR i.customer_id IS NULL",
+  "SELECT c.id, i.amount FROM customers c LEFT JOIN invoices i ON c.id = i.customer_id AND i.status = 'paid'",
+  "SELECT c.id, i.amount FROM customers c LEFT JOIN invoices i ON c.id = i.customer_id WHERE i.status = 'paid'"
+ ],
+ "explanation_ja": "paid条件をONへ置くと、paidと一致しないcustomerも左側の保持によりNULL補完される。WHEREは結合後の行を削除するため、不払い請求だけあるcustomerが失われる。",
+ "distractors_ja": [
+  "INNER JOINなのでpaid一致のないcustomerを保持しない。",
+  "未払いだけあるcustomerは実際に右行と一致済みなのでNULL補完行が作られず、WHEREで全行を落とす。",
+  "正解。paidに一致しなくてもcustomerをNULL補完で残す。",
+  "未一致行のstatusもNULLなのでWHEREを通らず、customerを失う。"
+ ],
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/sql-ref-syntax-qry-select-join.html",
+  "https://spark.apache.org/docs/3.5.6/sql-ref-null-semantics.html"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/sql-ref-syntax-qry-select-join.html",
+ "validation": "公式文書と選択肢の整合性を確認。実行未検証。",
+ "revision": null,
+ "images": [],
+ "feedback_ja": {
+  "stem": "レポートには、すべての顧客と、その顧客の支払済み請求書の金額を表示する必要があります。支払済み請求書がない顧客は、未払い請求書があっても、請求金額をNULLとして残さなければなりません。これらの顧客を維持するSpark SQLクエリはどれですか？ invoices.customer_idはcustomers.idを参照し、支払済み請求書が複数あれば複数行になってよいものとします。",
+  "options": [
+   "SELECT c.id, i.amount FROM customers c INNER JOIN invoices i ON c.id = i.customer_id AND i.status = 'paid'",
+   "SELECT c.id, i.amount FROM customers c LEFT JOIN invoices i ON c.id = i.customer_id WHERE i.status = 'paid' OR i.customer_id IS NULL",
+   "SELECT c.id, i.amount FROM customers c LEFT JOIN invoices i ON c.id = i.customer_id AND i.status = 'paid'",
+   "SELECT c.id, i.amount FROM customers c LEFT JOIN invoices i ON c.id = i.customer_id WHERE i.status = 'paid'"
+  ],
+  "explanation": "paid条件をLEFT JOINのONへ含めると、支払済み請求がない顧客もnull補完で残せます。結合後のWHEREでpaidに絞ると、未払い請求しかない顧客が消えます。",
+  "reasons": [
+   "INNER JOINなのでpaid一致のないcustomerを保持しない。",
+   "未払いだけあるcustomerは実際に右行と一致済みなのでNULL補完行が作られず、WHEREで全行を落とす。",
+   "paidに一致しなくてもcustomerをNULL補完で残す。",
+   "未一致行のstatusもNULLなのでWHEREを通らず、customerを失う。"
+  ]
+ }
+}

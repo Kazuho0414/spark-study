@@ -1,0 +1,33 @@
+{
+ "stem": "A junior data engineer is designing the schema for a Silver Delta table named `silver_device_recordings`. Its source contains approximately 100 fields in a deeply nested JSON structure.\n\nDownstream workloads will perform selective joins and filters on 15 frequently accessed fields. Assume the target is a Unity Catalog external Delta table—or another Delta table not using predictive optimization—and retains the default statistics configuration.\n\nWhich statement accurately describes a Databricks capability that should influence the schema design?",
+ "options": [
+  "A. Because Delta Lake stores data in Parquet files, the Delta transaction log directly references Parquet’s Dremel encoding metadata for nested fields.",
+  "B. Databricks schema inference and evolution guarantee that inferred field types will match the types expected by every downstream system.",
+  "C. Apache Spark’s Tungsten execution engine makes JSON strings the most efficient representation for nested fields in all query patterns.",
+  "D. Delta Lake collects file-skipping statistics for the first 32 schema columns by default, and Databricks uses those statistics to skip irrelevant files during selective queries."
+ ],
+ "stem_ja": "若手データエンジニアは、silver_device_recordingsというSilverのDeltaテーブルのスキーマを設計しています。ソースには深くネストしたJSONの約100フィールドがあります。\n\n下流では頻繁に使う15フィールドで選択的な結合とフィルターを行います。対象はUnity Catalogの外部Deltaテーブル、または予測最適化を使わない別のDeltaテーブルであり、統計設定は既定のままとします。\n\nスキーマ設計へ影響するDatabricksの機能を正しく説明する記述はどれですか。",
+ "options_ja": [
+  "Delta LakeはParquetを使うため、Deltaログはネストフィールド用のParquet Dremelエンコーディングメタデータを直接参照する。",
+  "スキーマ推論と進化により、推論したフィールド型がすべての下流システムの要求する型に一致することを保証する。",
+  "SparkのTungstenエンジンにより、すべてのクエリパターンでJSON文字列がネストフィールドの最も効率的な表現になる。",
+  "Delta Lakeは既定でスキーマの先頭32列のファイルスキッピング統計を収集し、選択的クエリで無関係なファイルを読み飛ばす。"
+ ],
+ "explanation_ja": "明示された既定設定では、先頭32列の統計を使ってファイルを絞ります。よく検索するフィールドが統計対象になるよう、列配置や統計列の設定を考慮します。予測最適化を使うUCマネージドテーブルとは条件を分ける必要があり、すべてのDeltaテーブルに32列固定と一般化しません。",
+ "distractors_ja": [
+  "Deltaの統計とParquetのネスト表現は別の情報です。ログがDremel構造をそのまま索引として使う説明ではありません。",
+  "推論は入力に基づくもので、下流が必要とする業務的な型まで保証しません。",
+  "JSON文字列が常に最も効率的という普遍的な規則はありません。",
+  "予測最適化なし・既定設定という条件における統計対象とファイルスキッピングを正しく説明しています。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/tables/data-skipping",
+ "references": [
+  "https://docs.databricks.com/aws/en/tables/data-skipping",
+  "https://docs.databricks.com/aws/en/tables/table-properties?utm_source=chatgpt.com",
+  "https://docs.databricks.com/aws/en/tables/table-properties",
+  "https://docs.databricks.com/aws/en/semi-structured",
+  "https://docs.databricks.com/aws/en/semi-structured/json"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

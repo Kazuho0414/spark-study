@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nunaffected",
+ "stem_ja": "「unaffected」の意味として最も適切なものを選んでください。",
+ "options": [
+  "変更のない・同じまま",
+  "文書化されていない・記載がない",
+  "中断のない・途切れず続く",
+  "影響を受けていない"
+ ],
+ "options_ja": [
+  "変更のない・同じまま",
+  "文書化されていない・記載がない",
+  "中断のない・途切れず続く",
+  "影響を受けていない"
+ ],
+ "explanation_ja": "unaffected ＝ 影響を受けていない。\n否定・限定・例外・必須条件を読み落とすと選択の向きが逆になる。",
+ "distractors_ja": [
+  "これは unchanged の意味です。unaffected は「影響を受けていない」です。",
+  "これは undocumented の意味です。unaffected は「影響を受けていない」です。",
+  "これは uninterrupted の意味です。unaffected は「影響を受けていない」です。",
+  "正解。unaffected は「影響を受けていない」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

@@ -1,0 +1,35 @@
+{
+ "stem": "Designing a PySpark application for unit testing can require additional planning or substantial refactoring of existing jobs. Which primary benefit justifies this effort?",
+ "options": [
+  "A. It directly improves the quality of the processed data.",
+  "B. It validates a complete application use case.",
+  "C. It simplifies troubleshooting because application steps can be isolated and tested independently.",
+  "D. It reduces both deployment duration and application execution time.",
+  "E. It verifies that all application steps interact correctly to produce the intended result."
+ ],
+ "stem_ja": "ユニットテスト可能なPySparkアプリケーションを設計するには、追加の計画や、既存ジョブの大幅なリファクタリングが必要になる場合があります。その労力を正当化する主な利点はどれですか。",
+ "options_ja": [
+  "処理するデータの品質を直接改善する。",
+  "アプリケーション全体のユースケースを検証する。",
+  "アプリケーションの各処理を分離し、独立してテストできるため、トラブルシューティングが容易になる。",
+  "デプロイ時間とアプリケーション実行時間の両方を短縮する。",
+  "アプリケーションのすべての処理が正しく連携し、意図した結果を生成することを検証する。"
+ ],
+ "explanation_ja": "処理を小さな関数へ分離すると、入力と期待値を用意して個別に確認できます。失敗時に原因を狭い範囲へ絞れることが、主な利点です。「部品単体」はユニットテスト、「部品間の連携」は統合テスト、「利用の流れ全体」はエンドツーエンドと区別します。",
+ "distractors_ja": [
+  "品質を間接的に守れますが、データそのものを直接修正する機能ではありません。",
+  "全体のユースケース確認は、主にエンドツーエンドテストです。",
+  "小さな処理単位で、不具合の所在を切り分けやすくなります。",
+  "テストしやすい設計だけで、実行速度やデプロイ時間の短縮は保証されません。",
+  "全処理の連携の確認は、ユニットテスト単体の役割ではありません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/notebooks/testing",
+ "references": [
+  "https://docs.databricks.com/aws/en/notebooks/testing",
+  "https://spark.apache.org/docs/latest/api/python/getting_started/testing_pyspark.html",
+  "https://docs.databricks.com/aws/en/machine-learning/mlops/mlops-workflow",
+  "https://www.databricks.com/sites/default/files/2026-07/databricks-certified-data-engineer-professional-exam-guide-july-3-2026.pdf"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

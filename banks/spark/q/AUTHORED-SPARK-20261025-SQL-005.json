@@ -1,0 +1,46 @@
+{
+ "stem": "A ledger contains account, seq, and balance. Within each account, seq is unique and all columns are non-null. Every output row must include the balance from the row with the greatest seq in that account. Which window expression guarantees that LAST_VALUE examines the entire account rather than stopping at the current row?",
+ "options": [
+  "LAST_VALUE(balance) OVER (PARTITION BY account ORDER BY seq ROWS BETWEEN CURRENT ROW AND CURRENT ROW)",
+  "LAST_VALUE(balance) OVER (ORDER BY seq ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING)",
+  "LAST_VALUE(balance) OVER (PARTITION BY account ORDER BY seq ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)",
+  "LAST_VALUE(balance) OVER (PARTITION BY account ORDER BY seq ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING)"
+ ],
+ "stem_ja": "A ledger contains account, seq, and balance. Within each account, seq is unique and all columns are non-null. Every output row must include the balance from the row with the greatest seq in that account. Which window expression guarantees that LAST_VALUE examines the entire account rather than stopping at the current row?",
+ "options_ja": [
+  "LAST_VALUE(balance) OVER (PARTITION BY account ORDER BY seq ROWS BETWEEN CURRENT ROW AND CURRENT ROW)",
+  "LAST_VALUE(balance) OVER (ORDER BY seq ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING)",
+  "LAST_VALUE(balance) OVER (PARTITION BY account ORDER BY seq ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)",
+  "LAST_VALUE(balance) OVER (PARTITION BY account ORDER BY seq ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING)"
+ ],
+ "explanation_ja": "UNBOUNDED FOLLOWINGまでframeを広げ、accountごとのseq最大行を含める。seqの一意性により終端行は明確。balanceの最大値を求める問題ではない。",
+ "distractors_ja": [
+  "現在行1行だけを見る。",
+  "accountによる分割がなく、別accountを含む全体の終端を参照する。",
+  "frameの末尾が現在行なので、その行のbalanceが返る。",
+  "正解。accountごとの全行をseq順で評価し、最後の値を全行へ付ける。"
+ ],
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/sql-ref-syntax-qry-select-window.html"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/sql-ref-syntax-qry-select-window.html",
+ "validation": "公式文書と選択肢の整合性を確認。実行未検証。",
+ "revision": null,
+ "images": [],
+ "feedback_ja": {
+  "stem": "台帳にはaccount、seq、balanceがあります。各account内でseqは一意で、すべての列は非NULLです。各出力行に、そのaccount内でseqが最大の行のbalanceを付ける必要があります。LAST_VALUEが現在行で止まらずaccount全体を調べることを保証するウィンドウ式はどれですか？",
+  "options": [
+   "LAST_VALUE(balance) OVER (PARTITION BY account ORDER BY seq ROWS BETWEEN CURRENT ROW AND CURRENT ROW)",
+   "LAST_VALUE(balance) OVER (ORDER BY seq ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING)",
+   "LAST_VALUE(balance) OVER (PARTITION BY account ORDER BY seq ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)",
+   "LAST_VALUE(balance) OVER (PARTITION BY account ORDER BY seq ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING)"
+  ],
+  "explanation": "LAST_VALUEで口座の最後の行を見るには、集計範囲をUNBOUNDED FOLLOWINGまで広げます。求めるのはseq最大行のbalanceであり、balance自体の最大値ではありません。",
+  "reasons": [
+   "現在行1行だけを見る。",
+   "accountによる分割がなく、別accountを含む全体の終端を参照する。",
+   "集計範囲の末尾が現在行なので、その行のbalanceが返る。",
+   "accountごとの全行をseq順で評価し、最後の値を全行へ付ける。"
+  ]
+ }
+}

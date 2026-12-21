@@ -1,0 +1,46 @@
+{
+ "stem": "A data scientist at an e-commerce company is working with subscriber information stored in a DataFrame named df_user. Before continuing with further processing, the scientist wants to create another DataFrame called df_user_non_pii that contains only non-PII columns.\n\nThe PII columns in df_user are first_name, last_name, email, and birthdate.\n\nWhich code snippet should be used to create df_user_non_pii with those columns removed?",
+ "options": [
+  "A.\ndf_user_non_pii = df_user.drop(\"first_name\", \"last_name\", \"email\", \"birthdate\")",
+  "B.\ndf_user_non_pii = df_user.drop(\"first_name\", last_name, email, birthdate)",
+  "C.\ndf_user_non_pii = df_user.dropfields(\"first_name\", \"last_name\", \"email\", \"birthdate\")",
+  "D.\ndf_user_non_pii = df_user.dropfields(\"first_name, last_name, email, birthdate\")"
+ ],
+ "explanation_ja": "不要な列名を文字列でdropに渡す。元DataFrameは変更されず新しいDataFrameが返る。",
+ "distractors_ja": [
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.drop.html",
+ "source_explanation": "Correct answer: A\n\nWhy this option is correct\n\nSpark DataFrames provide the `drop()` method to remove one or more columns from a DataFrame. The column names must be passed as string arguments.\n\nCorrect code:\n\n```\ndf_user_non_pii = df_user.drop(\"first_name\", \"last_name\", \"email\", \"birthdate\")\n```\n\nExecution behavior:\n\n- \nSpark creates a new DataFrame with the specified columns removed.\n\n- \nThe original DataFrame (`df_user`) remains unchanged because Spark DataFrames are immutable.\n\nExample schema transformation:\n\nBefore:\n\n```\nfirst_name | last_name | email | birthdate | user_id | country\n```\n\nAfter removing PII columns:\n\n```\nuser_id | country\n```\n\nOfficial documentation:\n[https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.drop.html](https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.drop.html)\n\nThe documentation confirms that `drop()` removes one or more columns from a DataFrame.\n\nWhy the other options are not the best choice\n\nOption B\n\n```\ndf_user.drop(\"first_name\", last_name, email, birthdate)\n```\n\nThis is incorrect because `last_name`, `email`, and `birthdate` are not provided as string literals. Python will interpret them as variables, which will cause an error unless those variables exist.\n\nOption C\n\n```\ndf_user.dropfields(...)\n```\n\nThis is invalid because `dropfields()` is not a Spark DataFrame API method.\n\nOption D\n\n```\ndf_user.dropfields(\"first_name, last_name, email, birthdate\")\n```\n\nThis is also incorrect because:\n\n- \n`dropfields()` does not exist.\n\n- \nPassing a comma-separated string would not correctly identify individual columns even if the method existed.\n\nNeed-to-know foundational concept\n\nSpark DataFrames are immutable, meaning transformations do not modify the original dataset. Instead, they return a new DataFrame.\n\nExample:\n\n```\ndf2 = df.drop(\"column_name\")\n```\n\nCommon column removal use cases include:\n\n- \nRemoving PII data\n\n- \nDropping unnecessary columns\n\n- \nReducing memory usage\n\nUnderstanding DataFrame immutability is fundamental to working effectively with Spark transformations.",
+ "source_option_explanations": [
+  "Correct answer: A\n\nWhy this option is correct\n\nSpark DataFrames provide the `drop()` method to remove one or more columns from a DataFrame. The column names must be passed as string arguments.\n\nCorrect code:\n\n```\ndf_user_non_pii = df_user.drop(\"first_name\", \"last_name\", \"email\", \"birthdate\")\n```\n\nExecution behavior:\n\n- \nSpark creates a new DataFrame with the specified columns removed.\n\n- \nThe original DataFrame (`df_user`) remains unchanged because Spark DataFrames are immutable.\n\nExample schema transformation:\n\nBefore:\n\n```\nfirst_name | last_name | email | birthdate | user_id | country\n```\n\nAfter removing PII columns:\n\n```\nuser_id | country\n```",
+  "Option B\n\n```\ndf_user.drop(\"first_name\", last_name, email, birthdate)\n```\n\nThis is incorrect because `last_name`, `email`, and `birthdate` are not provided as string literals. Python will interpret them as variables, which will cause an error unless those variables exist.",
+  "Option C\n\n```\ndf_user.dropfields(...)\n```\n\nThis is invalid because `dropfields()` is not a Spark DataFrame API method.",
+  "Option D\n\n```\ndf_user.dropfields(\"first_name, last_name, email, birthdate\")\n```\n\nThis is also incorrect because:\n\n- \n`dropfields()` does not exist.\n\n- \nPassing a comma-separated string would not correctly identify individual columns even if the method existed."
+ ],
+ "references": [
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.drop.html"
+ ],
+ "images": [],
+ "revision": null,
+ "validation": "設問・全選択肢を静的確認。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "電子商取引会社のデータサイエンティストは、df_userというDataFrameに格納された加入者情報を扱っています。以降の処理を進める前に、個人識別情報（PII）ではない列だけを含む、df_user_non_piiという別のDataFrameを作成したいと考えています。\n\ndf_user内のPII列はfirst_name、last_name、email、birthdateです。\n\nこれらの列を取り除いたdf_user_non_piiを作成するには、どのコードを使用すべきですか？",
+  "options": [
+   "df_user_non_pii = df_user.drop(\"first_name\", \"last_name\", \"email\", \"birthdate\")",
+   "df_user_non_pii = df_user.drop(\"first_name\", last_name, email, birthdate)",
+   "df_user_non_pii = df_user.dropfields(\"first_name\", \"last_name\", \"email\", \"birthdate\")",
+   "df_user_non_pii = df_user.dropfields(\"first_name, last_name, email, birthdate\")"
+  ],
+  "explanation": "最上位の列を削除するDataFrameのAPIはdropです。列名をそれぞれ文字列で指定すると、元のDataFrameを変更せず、対象列のない新しいDataFrameが返ります。",
+  "reasons": [
+   "4つの列を正しく除外します。",
+   "残りの名前が列名文字列ではなく、Python変数として評価されます。",
+   "DataFrameの最上位列を除くAPI名はdropです。",
+   "API名が誤りで、列名も1つの文字列に連結されています。"
+  ]
+ }
+}

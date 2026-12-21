@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nevaluation run",
+ "stem_ja": "「evaluation run」の意味として最も適切なものを選んでください。",
+ "options": [
+  "品質比較に使う評価データ集合",
+  "評価を行った1回の実行",
+  "評価する・評価・評価処理",
+  "同じ処理や評価をもう一度実行する"
+ ],
+ "options_ja": [
+  "品質比較に使う評価データ集合",
+  "評価を行った1回の実行",
+  "評価する・評価・評価処理",
+  "同じ処理や評価をもう一度実行する"
+ ],
+ "explanation_ja": "evaluation run ＝ 評価を行った1回の実行。\nrun・call・span・traceは実行の粒度が違う。1依頼に複数回のモデル呼出しがある。",
+ "distractors_ja": [
+  "これは evaluation dataset の意味です。evaluation run は「評価を行った1回の実行」です。",
+  "正解。evaluation run は「評価を行った1回の実行」です。",
+  "これは evaluate の意味です。evaluation run は「評価を行った1回の実行」です。",
+  "これは rerun の意味です。evaluation run は「評価を行った1回の実行」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

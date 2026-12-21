@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nfaithfulness",
+ "stem_ja": "「faithfulness」の意味として最も適切なものを選んでください。",
+ "options": [
+  "正確な・正確に・正確性",
+  "関連する・関連性が高い",
+  "忠実な・根拠に忠実であること",
+  "もっともらしい・一見妥当に見える"
+ ],
+ "options_ja": [
+  "正確な・正確に・正確性",
+  "関連する・関連性が高い",
+  "忠実な・根拠に忠実であること",
+  "もっともらしい・一見妥当に見える"
+ ],
+ "explanation_ja": "faithfulness ＝ 忠実な・根拠に忠実であること。\naccurate/correctは正しさ、relevantは質問との関連性。もっともらしさとも分ける。",
+ "distractors_ja": [
+  "これは accurate の意味です。faithfulness は「忠実な・根拠に忠実であること」です。",
+  "これは relevant の意味です。faithfulness は「忠実な・根拠に忠実であること」です。",
+  "正解。faithfulness は「忠実な・根拠に忠実であること」です。",
+  "これは plausible の意味です。faithfulness は「忠実な・根拠に忠実であること」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

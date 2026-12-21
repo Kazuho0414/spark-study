@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\ncompare",
+ "stem_ja": "「compare」の意味として最も適切なものを選んでください。",
+ "options": [
+  "計算する・計算資源",
+  "測定する・尺度・測定値",
+  "比較する・比較・比較可能な",
+  "正規化する・尺度をそろえる"
+ ],
+ "options_ja": [
+  "計算する・計算資源",
+  "測定する・尺度・測定値",
+  "比較する・比較・比較可能な",
+  "正規化する・尺度をそろえる"
+ ],
+ "explanation_ja": "compare ＝ 比較する・比較・比較可能な。\n比較・代替・対照のどちらを選ぶ記述か確認する。",
+ "distractors_ja": [
+  "これは compute の意味です。compare は「比較する・比較・比較可能な」です。",
+  "これは measure の意味です。compare は「比較する・比較・比較可能な」です。",
+  "正解。compare は「比較する・比較・比較可能な」です。",
+  "これは normalize の意味です。compare は「比較する・比較・比較可能な」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

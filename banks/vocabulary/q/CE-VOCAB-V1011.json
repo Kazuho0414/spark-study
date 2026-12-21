@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nearly",
+ "stem_ja": "「early」の意味として最も適切なものを選んでください。",
+ "options": [
+  "新しさ・直近であること",
+  "早い段階の・早めに",
+  "対象範囲を定める",
+  "複数日にまたがる"
+ ],
+ "options_ja": [
+  "新しさ・直近であること",
+  "早い段階の・早めに",
+  "対象範囲を定める",
+  "複数日にまたがる"
+ ],
+ "explanation_ja": "early ＝ 早い段階の・早めに。\n情報の時点・更新頻度・保持期間が要件に合うか確認する。",
+ "distractors_ja": [
+  "これは recency の意味です。early は「早い段階の・早めに」です。",
+  "正解。early は「早い段階の・早めに」です。",
+  "これは scope-defining の意味です。early は「早い段階の・早めに」です。",
+  "これは multi-day の意味です。early は「早い段階の・早めに」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

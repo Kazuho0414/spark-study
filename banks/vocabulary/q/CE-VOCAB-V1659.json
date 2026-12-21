@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\ncharacter-based",
+ "stem_ja": "「character-based」の意味として最も適切なものを選んでください。",
+ "options": [
+  "精密な・厳密な・適合率",
+  "新しさ・直近かどうかを基準にした",
+  "率・レート",
+  "文字数を基準にした"
+ ],
+ "options_ja": [
+  "精密な・厳密な・適合率",
+  "新しさ・直近かどうかを基準にした",
+  "率・レート",
+  "文字数を基準にした"
+ ],
+ "explanation_ja": "character-based ＝ 文字数を基準にした。",
+ "distractors_ja": [
+  "これは precise の意味です。character-based は「文字数を基準にした」です。",
+  "これは recency-based の意味です。character-based は「文字数を基準にした」です。",
+  "これは rate の意味です。character-based は「文字数を基準にした」です。",
+  "正解。character-based は「文字数を基準にした」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

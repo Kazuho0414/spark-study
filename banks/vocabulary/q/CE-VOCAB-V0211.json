@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nimplement",
+ "stem_ja": "「implement」の意味として最も適切なものを選んでください。",
+ "options": [
+  "配備する・デプロイ",
+  "生成する・生成処理",
+  "実装する・実装",
+  "実行する・実行処理"
+ ],
+ "options_ja": [
+  "配備する・デプロイ",
+  "生成する・生成処理",
+  "実装する・実装",
+  "実行する・実行処理"
+ ],
+ "explanation_ja": "implement ＝ 実装する・実装。",
+ "distractors_ja": [
+  "これは deployment の意味です。implement は「実装する・実装」です。",
+  "これは generate の意味です。implement は「実装する・実装」です。",
+  "正解。implement は「実装する・実装」です。",
+  "これは execute の意味です。implement は「実装する・実装」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

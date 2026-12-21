@@ -1,0 +1,40 @@
+{
+ "stem": "An upstream system generates change data capture (CDC) files in cloud object storage. Each change event contains:\n\n- \nThe operation type: `INSERT`, `UPDATE`, or `DELETE`\n\n- \nThe primary key: `pk_id`\n\n- \nThe field values after the change\n\n- \nA sequence number or timestamp that establishes the event order\n\nThe data governance team requires a permanent record of every source change for auditing. Analytical users require a table containing only the current state of each `pk_id`.\n\nA Databricks job processes the CDC files once per hour, and the same `pk_id` might change multiple times during an hourly batch.\n\nWhich solution meets both requirements?",
+ "options": [
+  "A. Create a separate history table for every `pk_id`, and construct the current state by unioning all history tables and selecting the latest record.",
+  "B. Apply inserts, updates, and deletes directly to a bronze table using `MERGE`, and use that table as the source for all downstream processing.",
+  "C. Apply each change sequentially to one Delta table and rely exclusively on Delta table history and time travel as the permanent audit record.",
+  "D. Use Delta Change Data Feed to automatically discover the external CDC files and propagate their changes to every dependent lakehouse table.",
+  "E. Append every CDC event to a bronze table, then process the events in sequence by `pk_id` and apply the resulting inserts, updates, and deletes to a silver SCD Type 1 table using `AUTO CDC` or an equivalent deduplicated `MERGE`."
+ ],
+ "stem_ja": "上流システムが、クラウドオブジェクトストレージに変更データキャプチャ（CDC）ファイルを生成します。各変更イベントには次が含まれます。\n\n- 操作種別：INSERT、UPDATE、DELETE\n- 主キー：pk_id\n- 変更後のフィールド値\n- イベントの順序を定める連番またはタイムスタンプ\n\nデータガバナンスチームは、監査のためソースの全変更を永続的に記録する必要があります。分析ユーザーは、pk_idごとの現在状態だけを持つテーブルを必要としています。\n\nDatabricksジョブはCDCファイルを毎時処理し、同じpk_idが1時間のバッチ内で複数回変更される可能性があります。\n\n両方の要件を満たす方法はどれですか。",
+ "options_ja": [
+  "pk_idごとに個別の履歴テーブルを作り、すべてをunionして最新行を選び、現在状態を構築する。",
+  "MERGEで挿入・更新・削除を直接bronzeへ適用し、そのテーブルをすべての下流処理の入力にする。",
+  "1つのDeltaテーブルへ各変更を順番に適用し、Deltaのテーブル履歴とタイムトラベルだけを永続的な監査記録として使う。",
+  "Delta CDFで外部CDCファイルを自動検出し、変更をすべての依存テーブルへ自動伝播する。",
+  "全CDCイベントをbronzeへ追記する。pk_idごとに順序を考慮し、AUTO CDCまたは同等の重複除去済みMERGEで、silverのSCDタイプ1テーブルへ必要な挿入・更新・削除を適用する。"
+ ],
+ "explanation_ja": "監査用の全履歴と、分析用の現在状態は分けます。bronzeへ原本イベントをすべて残し、順序を解決してsilverへ最新状態を反映します。同じキーの複数変更を、そのまま曖昧なMERGEへ渡さず、シーケンスや重複除去を扱うことが重要です。",
+ "distractors_ja": [
+  "キーごとにテーブルを作ると膨大になり、共通の履歴テーブルより管理が複雑です。",
+  "bronzeを現在状態へ上書きすると、全イベントの監査履歴を失います。",
+  "タイムトラベルは保持期限やVACUUMに依存し、永続監査の代わりになりません。",
+  "CDFはDelta内の変更を公開する機能で、外部ファイルの全自動処理ではありません。",
+  "全イベントの保持と、順序に沿った現在状態の更新を両立します。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/lakehouse/medallion",
+ "references": [
+  "https://docs.databricks.com/aws/en/lakehouse/medallion",
+  "https://docs.databricks.com/aws/en/ldp/best-practices",
+  "https://docs.databricks.com/aws/en/tables/history",
+  "https://docs.databricks.com/aws/en/tables/features/change-data-feed",
+  "https://docs.databricks.com/aws/en/data-engineering/what-is-cdc",
+  "https://docs.databricks.com/aws/en/ldp/cdc",
+  "https://docs.databricks.com/aws/en/ldp/developer/ldp-sql-ref-apply-changes-into",
+  "https://docs.databricks.com/aws/en/delta/merge",
+  "https://docs.databricks.com/aws/en/sql/language-manual/delta-merge-into"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

@@ -1,0 +1,33 @@
+{
+ "stem": "An IoT pipeline enforces a temperature range of `-100` to `200` degrees Celsius. A defective sensor produces a value of `-500`, causing an expectation configured with `FAIL UPDATE` to stop the affected pipeline flow. The engineer must preserve this invalid record for investigation without allowing it to contaminate the validated temperature dataset.\n\nWhat should the engineer do?",
+ "options": [
+  "A. Remove the pipeline’s expectations so future sensor anomalies cannot cause failures.",
+  "B. Rerun the pipeline without changing anything because the invalid record will be skipped automatically.",
+  "C. Update the pipeline to route invalid records into a quarantine dataset, keep them out of the validated table, and then rerun the pipeline.",
+  "D. Change the expectation from `FAIL UPDATE` to `WARN`, allowing the invalid record into the production table."
+ ],
+ "stem_ja": "IoTパイプラインは、摂氏-100〜200度の範囲を期待値で検査しています。故障センサーが-500を出し、FAIL UPDATEの期待値によって該当フローが停止しました。不正レコードを調査用に残しつつ、検証済み温度データには混ぜない必要があります。\n\nエンジニアはどう対応すべきですか。",
+ "options_ja": [
+  "異常が今後失敗を起こさないよう、期待値をすべて削除する。",
+  "不正レコードは自動でスキップされるため、変更せず再実行する。",
+  "不正レコードを隔離データセットへ振り分け、検証済みテーブルから除くよう変更し、再実行する。",
+  "FAIL UPDATEをWARNへ変え、不正レコードを本番テーブルへ入れる。"
+ ],
+ "explanation_ja": "FAIL UPDATEは不正レコードを自動的に捨てたり隔離したりせず、フローを失敗させます。調査用に残すには、正常・不正を別の出力へ振り分け、正常系へ不正値が入らない設計に変更します。WARNは処理を続けますが、不正行の混入を防ぐ機能ではありません。",
+ "distractors_ja": [
+  "検査をなくすと不正データが正常系へ混入し、品質保証を失います。",
+  "同じ入力・同じFAIL UPDATE条件なら再び失敗し、自動スキップはされません。",
+  "異常を保持しつつ正常データへ混ぜない、明示的な隔離経路を作る適切な対応です。",
+  "WARNでは不正レコードも出力へ残るため、検証済みデータを汚さない要件に反します。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/ldp/expectations",
+ "references": [
+  "https://docs.databricks.com/aws/en/ldp/expectations",
+  "https://docs.databricks.com/aws/en/ldp/expectation-patterns",
+  "https://docs.databricks.com/aws/en/ldp/best-practices",
+  "https://docs.databricks.com/aws/en/ldp/developer/ldp-python-ref-expectations",
+  "https://docs.databricks.com/aws/en/error-messages/expectation-violation-error-class"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

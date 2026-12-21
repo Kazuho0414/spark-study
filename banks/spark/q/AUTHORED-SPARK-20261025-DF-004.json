@@ -1,0 +1,46 @@
+{
+ "stem": "A DataFrame stores status codes in a map column. A developer needs to distinguish a stored zero from a key that is absent. The map contains only the two entries shown below:\n\n```python\ndf = spark.createDataFrame(\n    [({\"active\": 0, \"archived\": 1},)],\n    \"flags MAP<STRING, INT>\"\n)\nresult = df.select(\n    F.element_at(\"flags\", F.lit(\"active\")).alias(\"a\"),\n    F.element_at(\"flags\", F.lit(\"missing\")).alias(\"b\")\n)\n```\n\nWhat is the value of the output row `(a, b)` in Spark 3.5.6?",
+ "options": [
+  "(0, NULL)",
+  "(NULL, NULL)",
+  "The query fails because the second key is absent.",
+  "(0, 0)"
+ ],
+ "stem_ja": "A DataFrame stores status codes in a map column. A developer needs to distinguish a stored zero from a key that is absent. The map contains only the two entries shown below:\n\n```python\ndf = spark.createDataFrame(\n    [({\"active\": 0, \"archived\": 1},)],\n    \"flags MAP<STRING, INT>\"\n)\nresult = df.select(\n    F.element_at(\"flags\", F.lit(\"active\")).alias(\"a\"),\n    F.element_at(\"flags\", F.lit(\"missing\")).alias(\"b\")\n)\n```\n\nWhat is the value of the output row `(a, b)` in Spark 3.5.6?",
+ "options_ja": [
+  "(0, NULL)",
+  "(NULL, NULL)",
+  "The query fails because the second key is absent.",
+  "(0, 0)"
+ ],
+ "explanation_ja": "mapのelement_atは存在するキーの値を返し、存在しないキーではNULLを返す。格納値0はNULLと異なる。配列の添字エラー規則と混同しない。",
+ "distractors_ja": [
+  "正答。存在する0と欠落によるNULLを区別する。",
+  "activeには0が明示的に格納されている。",
+  "mapの未登録キー取得はNULLを返す。",
+  "欠落キーは0で自動補完されない。"
+ ],
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.functions.element_at.html"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.functions.element_at.html",
+ "validation": "公式文書と選択肢の整合性を確認。実行未検証。",
+ "revision": null,
+ "images": [],
+ "feedback_ja": {
+  "stem": "DataFrameでは、ステータスコードをmap列に保存しています。開発者は、保存されている0と、キーが存在しない場合を区別する必要があります。mapに含まれるのは、次に示す2つの要素だけです。\n\n```python\ndf = spark.createDataFrame(\n    [({\"active\": 0, \"archived\": 1},)],\n    \"flags MAP<STRING, INT>\"\n)\nresult = df.select(\n    F.element_at(\"flags\", F.lit(\"active\")).alias(\"a\"),\n    F.element_at(\"flags\", F.lit(\"missing\")).alias(\"b\")\n)\n```\n\nSpark 3.5.6で、出力行(a, b)の値はどうなりますか？",
+  "options": [
+   "(0, NULL)",
+   "(NULL, NULL)",
+   "2つ目のキーが存在しないため、クエリは失敗する。",
+   "(0, 0)"
+  ],
+  "explanation": "mapのelement_atは、存在するキーの値を返し、存在しないキーならnullを返します。格納されている0は有効な値であり、欠損ではありません。",
+  "reasons": [
+   "存在する0と欠落によるNULLを区別する。",
+   "activeには0が明示的に格納されている。",
+   "mapの未登録キー取得はNULLを返す。",
+   "欠落キーは0で自動補完されない。"
+  ]
+ }
+}

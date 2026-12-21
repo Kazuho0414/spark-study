@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\ncaptions",
+ "stem_ja": "「captions」の意味として最も適切なものを選んでください。",
+ "options": [
+  "階層・階層構造の",
+  "チャンク・文書を分割したまとまり",
+  "メタデータ・データの意味や属性情報",
+  "図表の説明文・キャプション"
+ ],
+ "options_ja": [
+  "階層・階層構造の",
+  "チャンク・文書を分割したまとまり",
+  "メタデータ・データの意味や属性情報",
+  "図表の説明文・キャプション"
+ ],
+ "explanation_ja": "captions ＝ 図表の説明文・キャプション。",
+ "distractors_ja": [
+  "これは hierarchy の意味です。captions は「図表の説明文・キャプション」です。",
+  "これは chunk の意味です。captions は「図表の説明文・キャプション」です。",
+  "これは metadata の意味です。captions は「図表の説明文・キャプション」です。",
+  "正解。captions は「図表の説明文・キャプション」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

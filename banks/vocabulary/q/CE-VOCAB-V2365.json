@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\ntotal token",
+ "stem_ja": "「total token」の意味として最も適切なものを選んでください。",
+ "options": [
+  "合計・総〜",
+  "実行全体で使うトークン",
+  "タスク・達成すべき仕事",
+  "結論を出す・結論"
+ ],
+ "options_ja": [
+  "合計・総〜",
+  "実行全体で使うトークン",
+  "タスク・達成すべき仕事",
+  "結論を出す・結論"
+ ],
+ "explanation_ja": "total token ＝ 実行全体で使うトークン。\nwindowは扱える範囲、budgetは割当、tokenは計数単位。語数や全実行量と分ける。",
+ "distractors_ja": [
+  "これは total の意味です。total token は「実行全体で使うトークン」です。",
+  "正解。total token は「実行全体で使うトークン」です。",
+  "これは task の意味です。total token は「実行全体で使うトークン」です。",
+  "これは conclude の意味です。total token は「実行全体で使うトークン」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

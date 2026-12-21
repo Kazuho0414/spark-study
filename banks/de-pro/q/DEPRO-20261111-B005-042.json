@@ -1,0 +1,32 @@
+{
+ "stem": "A Databricks job contains four independent tasks—X, Y, Z, and W—that process regional sales data concurrently. Following an update to the organization’s compute policy, Task Y fails because it requests an instance type that is no longer permitted.\n\nHow should the engineer recover Task Y without unnecessarily rerunning the successful tasks?",
+ "options": [
+  "A. Delete the failed run, disable the compute policy, and execute all four tasks again.",
+  "B. Create a new cluster manually, assign it to Task Y, and initiate a complete job rerun.",
+  "C. Change Task Y’s compute configuration to an allowed instance type and use Repair run to rerun only Task Y.",
+  "D. Modify the organization-wide compute policy to permit the restricted instance type and rerun the entire job."
+ ],
+ "stem_ja": "Databricksジョブには、地域別売上を並列処理する独立した4タスクX・Y・Z・Wがあります。組織のコンピュートポリシー変更後、許可されなくなったインスタンスタイプを要求するタスクYが失敗しました。\n\n成功したタスクを不要に再実行せず、Yを復旧する方法はどれですか。",
+ "options_ja": [
+  "失敗した実行を削除し、ポリシーを無効化して4タスクすべてを再実行する。",
+  "手動で新しいクラスターを作ってYへ割り当て、ジョブ全体を再実行する。",
+  "Yのコンピュート設定を許可されたインスタンスタイプへ変更し、Repair runでYだけを再実行する。",
+  "組織全体のポリシーで禁止タイプを再許可し、ジョブ全体を再実行する。"
+ ],
+ "explanation_ja": "失敗原因を直してからRepair runを使うと、成功済みタスクの結果を生かして必要部分だけをやり直せます。4タスクは独立しているため、この例ではYだけが再実行対象です。ポリシーを弱めたり、正常なタスクまで再計算したりする必要はありません。",
+ "distractors_ja": [
+  "必要なポリシーを無効にし、成功タスクまで実行するため、安全性・効率の両面で不適切です。",
+  "インスタンスタイプの問題を設定で直せばよく、全体再実行は不要です。",
+  "ポリシーに適合する設定へ直し、失敗タスクだけを修復実行する適切な方法です。",
+  "全体の統制を変更し、成功分もやり直すため、求められた局所的な復旧ではありません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/jobs/repair-job-failures",
+ "references": [
+  "https://docs.databricks.com/aws/en/jobs/repair-job-failures",
+  "https://docs.databricks.com/aws/en/jobs/run-classic-jobs",
+  "https://docs.databricks.com/aws/en/admin/clusters/policy-definition",
+  "https://docs.databricks.com/api/workspace/jobs/repairrun"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

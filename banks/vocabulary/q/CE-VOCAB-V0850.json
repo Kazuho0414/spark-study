@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\namount",
+ "stem_ja": "「amount」の意味として最も適切なものを選んでください。",
+ "options": [
+  "数える・件数",
+  "口座・アカウント・取引先",
+  "量・金額",
+  "候補・候補結果"
+ ],
+ "options_ja": [
+  "数える・件数",
+  "口座・アカウント・取引先",
+  "量・金額",
+  "候補・候補結果"
+ ],
+ "explanation_ja": "amount ＝ 量・金額。\n数量・集計対象・費用や評価単位を確認する。",
+ "distractors_ja": [
+  "これは count の意味です。amount は「量・金額」です。",
+  "これは account の意味です。amount は「量・金額」です。",
+  "正解。amount は「量・金額」です。",
+  "これは candidate の意味です。amount は「量・金額」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

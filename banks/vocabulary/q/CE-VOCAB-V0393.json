@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nexplicit",
+ "stem_ja": "「explicit」の意味として最も適切なものを選んでください。",
+ "options": [
+  "実例の記述が多い",
+  "手順間の依存関係が多い",
+  "モデルへ渡すコンテキスト内の",
+  "明示的な・はっきり示された"
+ ],
+ "options_ja": [
+  "実例の記述が多い",
+  "手順間の依存関係が多い",
+  "モデルへ渡すコンテキスト内の",
+  "明示的な・はっきり示された"
+ ],
+ "explanation_ja": "explicit ＝ 明示的な・はっきり示された。",
+ "distractors_ja": [
+  "これは example-heavy の意味です。explicit は「明示的な・はっきり示された」です。",
+  "これは dependency-heavy の意味です。explicit は「明示的な・はっきり示された」です。",
+  "これは in-context の意味です。explicit は「明示的な・はっきり示された」です。",
+  "正解。explicit は「明示的な・はっきり示された」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

@@ -1,0 +1,34 @@
+{
+ "stem": "A Lakeflow Spark Declarative Pipeline uses AUTO CDC to propagate inserts, updates, and deletions from a CDF-enabled source table into a target table. Because some change events are delayed, records for the same business key do not always arrive in their true logical order.\n\nHow does AUTO CDC prevent a late-arriving event from incorrectly reversing a deletion?",
+ "options": [
+  "A. It discards every deletion that arrives after an update for the same key.",
+  "B. It physically sorts each incoming micro-batch by event timestamp before writing it.",
+  "C. It runs `VACUUM` on the target to remove rows that conflict with deletion events.",
+  "D. It evaluates changes using `sequence_by` and temporarily retains deleted-row tombstones so older events cannot incorrectly restore deleted records."
+ ],
+ "stem_ja": "Lakeflow Spark Declarative PipelineはAUTO CDCを使い、CDFが有効なソースからターゲットへ挿入・更新・削除を反映します。一部の変更イベントが遅れるため、同じ業務キーのレコードが論理上の順序どおりに届くとは限りません。\n\nAUTO CDCは、遅れて届いたイベントで削除が誤って取り消されることを、どのように防ぎますか。",
+ "options_ja": [
+  "同じキーの更新より後に到着した削除を、すべて破棄する。",
+  "各マイクロバッチをイベント時刻順に物理ソートしてから書き込む。",
+  "ターゲットにVACUUMを実行し、削除イベントと競合する行を除去する。",
+  "sequence_byで変更を評価し、削除済み行のトゥームストーンを一時保持して、古いイベントによる復活を防ぐ。"
+ ],
+ "explanation_ja": "到着順と正しい更新順は別です。AUTO CDCはsequence_byで指定した論理順序を使い、削除済みキーのトゥームストーンを保持して古い更新を識別します。遅延イベントを受け入れる期間に合う保持設定も必要です。「順序はsequence_by、削除の記憶はトゥームストーン」と覚えます。",
+ "distractors_ja": [
+  "到着が遅い削除でも論理順序では新しい場合があります。到着順だけで削除を捨ててはいけません。",
+  "バッチ内のソートだけでは、別バッチに遅れて届く古いイベントを判定できません。",
+  "VACUUMはファイル保守であり、CDCイベントの論理順序や削除の優先関係を判断しません。",
+  "順序列と削除の記憶を組み合わせ、古いイベントが削除済み行を復活させることを防ぎます。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/ldp/cdc",
+ "references": [
+  "https://docs.databricks.com/aws/en/ldp/cdc",
+  "https://docs.databricks.com/aws/en/data-engineering/what-is-cdc",
+  "https://docs.databricks.com/aws/en/ldp/developer/ldp-python-ref-apply-changes",
+  "https://docs.databricks.com/aws/en/ldp/developer/ldp-sql-ref-apply-changes-into",
+  "https://docs.databricks.com/aws/en/ldp/best-practices/processing-guarantees",
+  "https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

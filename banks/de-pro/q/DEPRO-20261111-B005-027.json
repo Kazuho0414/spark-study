@@ -1,0 +1,34 @@
+{
+ "stem": "A platform team must monitor SQL warehouse consumption by individual users and business teams. Executives require an automatically refreshed daily report showing which users and workloads are driving warehouse activity and cost.\n\nWhich implementation best satisfies this requirement?",
+ "options": [
+  "A. Query billing and audit system tables, share the SQL queries, and require executives to execute them whenever they need updated results.",
+  "B. Query the relevant system tables, build an AI/BI dashboard from the results, schedule a daily refresh, and share the published dashboard with the executive team.",
+  "C. Prevent users from executing queries unless they manually submit attribution information for every statement.",
+  "D. Ask each team to calculate its own SQL warehouse usage and report it directly to executives."
+ ],
+ "stem_ja": "プラットフォームチームは、SQLウェアハウスの利用量を個人・業務チーム別に監視する必要があります。経営層は、どの利用者やワークロードが活動量とコストの要因か分かる、自動更新の日次レポートを求めています。\n\n最もよく満たす実装はどれですか。",
+ "options_ja": [
+  "課金・監査のシステムテーブルをクエリし、そのSQLを共有して、経営層が必要なときに毎回実行する。",
+  "関連するシステムテーブルをクエリしてAI/BIダッシュボードを作り、日次更新を設定して公開ダッシュボードを経営層と共有する。",
+  "利用者がすべてのSQLへ手動で帰属情報を提出するまで、クエリを実行させない。",
+  "各チームに自分たちのSQLウェアハウス利用量を計算させ、経営層へ直接報告させる。"
+ ],
+ "explanation_ja": "「自動更新」「経営層向け」「日次」が決め手です。システムテーブルで利用やクエリの情報を取得し、AI/BIダッシュボードの更新スケジュールと共有を使います。SQLを渡すだけでは自動化になりません。なお共有ウェアハウスの課金を個人へ厳密に配賦する場合は、利用者情報と稼働時間などの配賦ルールも必要です。",
+ "distractors_ja": [
+  "閲覧のたびに利用者が実行するため、求められた自動の日次更新になりません。",
+  "利用データの収集、可視化、更新、共有を一つの継続的な報告フローにできます。",
+  "手動入力を必須にしても、既存の利用状況を自動的に可視化するレポートにはなりません。",
+  "集計基準がチームごとに分かれ、自動更新と共通の可視化を満たせません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/admin/usage/system-tables",
+ "references": [
+  "https://docs.databricks.com/aws/en/admin/usage/system-tables",
+  "https://docs.databricks.com/aws/en/admin/system-tables/billing",
+  "https://docs.databricks.com/aws/en/admin/system-tables/query-history",
+  "https://docs.databricks.com/aws/en/compute/sql-warehouse/monitor/queries",
+  "https://docs.databricks.com/aws/en/dashboards/share/schedule-subscribe",
+  "https://docs.databricks.com/aws/en/admin/system-tables/"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

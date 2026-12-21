@@ -1,0 +1,38 @@
+{
+ "stem": "An engineer is parsing Spark driver log output and needs to identify structured text patterns such as timestamps, log levels, exception names, stage identifiers, and error messages.\n\nWhich technology is most directly suited to locating and extracting these patterns?",
+ "options": [
+  "A. Regular expressions",
+  "B. Julia",
+  "C. PySpark ML feature transformers",
+  "D. Scala Datasets",
+  "E. C++"
+ ],
+ "stem_ja": "エンジニアがSparkドライバーのログ出力を解析し、タイムスタンプ、ログレベル、例外名、ステージ識別子、エラーメッセージなど、一定の構造を持つ文字列パターンを見つける必要があります。\n\nこれらのパターンの検索と抽出に最も直接的に適した技術はどれですか。",
+ "options_ja": [
+  "正規表現。",
+  "Julia。",
+  "PySpark MLの特徴量変換器。",
+  "Scala Datasets。",
+  "C++。"
+ ],
+ "explanation_ja": "一定の形式を持つテキストから、該当箇所や部分文字列を見つける道具が正規表現です。日時やERRORなどのログレベルを、パターンとして指定して抽出できます。プログラミング言語やデータ処理APIも実装に使えますが、この用途そのものに対応する技術を選びます。",
+ "distractors_ja": [
+  "繰り返し現れる文字列の形式を指定し、必要な部分を抽出できます。",
+  "プログラミング言語の名前であり、文字列パターン抽出の仕組みそのものではありません。",
+  "機械学習用の特徴量変換は、このログ解析に直接対応する選択ではありません。",
+  "分散データ処理APIであり、文字列パターンを表す技術とは別です。",
+  "実装言語にはなりますが、パターン抽出の手段として最も直接的ではありません。"
+ ],
+ "source_url": "https://docs.python.org/3/library/re.html?utm_source=chatgpt.com",
+ "references": [
+  "https://docs.python.org/3/library/re.html?utm_source=chatgpt.com",
+  "https://docs.databricks.com/aws/en/sql/language-manual/functions/regexp_extract?utm_source=chatgpt.com",
+  "https://spark.apache.org/docs/latest/ml-features.html",
+  "https://docs.python.org/3/library/re.html",
+  "https://docs.databricks.com/aws/en/sql/language-manual/functions/regexp_extract",
+  "https://docs.databricks.com/aws/en/compute/troubleshooting/debugging-spark-ui",
+  "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-functions-builtin"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

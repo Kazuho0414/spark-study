@@ -1,0 +1,31 @@
+{
+ "stem": "A freight forwarder's route-planning agent was compared in two MLflow evaluation runs.\n\nRun A used prompt version 3 on the 200-row evaluation dataset. Run B used prompt version 4, which is 2,000 tokens longer, but the developer also switched the serving endpoint to a newer model and ran it on an updated 260-row dataset.\n\nRun B scores 0.12 higher on correctness. Before deciding, the product owner asks whether the longer prompt is worth its cost and which part of it is responsible for the gain.\n\nWhat should the engineer do?",
+ "options": [
+  "Rerun version 4 on the old model and the same 200-row dataset, then remove its additions one at a time to see which one moves the score.",
+  "Accept version 4, since a 0.12 gain across a larger dataset is strong evidence that the longer prompt is worth its extra input tokens per request.",
+  "Compare the span-level token usage of the two runs to find the prompt section that uses the most tokens and treat it as the driver.",
+  "Keep version 3 and adopt only the new model, since a newer model usually explains most of a gain like this one by itself."
+ ],
+ "source_explanation": "A comparison only answers a question about the prompt when the prompt is the only thing that changed. Run B changed the prompt, the model and the dataset, so its 0.12 gain cannot be split between them.\n\nRerunning version 4 with the old model on the same dataset and judges isolates the prompt, and removing its additions one at a time shows which element earns its tokens.\n\nIn practice: keep the evaluation dataset and model fixed when you compare prompt versions from the registry.\n\nResources:\n• [Databricks Docs — Tutorial: Evaluate and improve an agent](https://docs.databricks.com/aws/en/mlflow3/genai/eval-monitor/evaluate-app)\n• [Databricks Docs — Prompt Registry](https://docs.databricks.com/aws/en/mlflow3/genai/prompt-version-mgmt/prompt-registry/)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://docs.databricks.com/aws/en/mlflow3/genai/eval-monitor/evaluate-app",
+  "https://docs.databricks.com/aws/en/mlflow3/genai/prompt-version-mgmt/prompt-registry/"
+ ],
+ "stem_ja": "貨物輸送会社の経路計画エージェントが、2つのMLflow評価実行で比較されました。\n\n実行Aでは、200行の評価データセットにプロンプトのバージョン3を使いました。実行Bでは、2,000トークン長いバージョン4を使いましたが、開発者は同時にサービングエンドポイントを新しいモデルへ切り替え、更新された260行のデータセットで実行しました。\n\n実行Bの正確性スコアは0.12高くなりました。採用を決める前に、プロダクトオーナーは、長いプロンプトに費用をかける価値があるか、また、どの部分が改善を生んだのかを知りたいと考えています。\n\nエンジニアは何をすべきですか。",
+ "options_ja": [
+  "古いモデルと同じ200行のデータセットでバージョン4を再実行し、その追加部分を1つずつ取り除いて、どの部分でスコアが変わるか確認します。",
+  "より大きいデータセットで0.12改善したことは、リクエストごとの追加入力トークンに価値があるという強い証拠なので、バージョン4を採用します。",
+  "2つの実行のスパン単位のトークン使用量を比較し、最も多くのトークンを使うプロンプト部分を見つけ、それを改善の原因とみなします。",
+  "この程度の改善の大部分は通常、新しいモデルだけで説明できるため、バージョン3を維持して新しいモデルだけを採用します。"
+ ],
+ "explanation_ja": "実行Bはプロンプト・モデル・データセットを同時に変更しているため、0.12の改善をプロンプトの効果と断定できません。モデル、評価データ、評価方法をそろえた上で比較し、追加要素を1つずつ除去するアブレーションで寄与を調べます。「比較では条件を固定、要素の価値は切り分け」で覚えます。",
+ "distractors_ja": [
+  "他の条件をそろえるとプロンプト自体の効果を比較でき、追加部分の除去で改善の原因を調べられます。",
+  "データの難しさやモデルの変更でもスコアは変わります。大きいデータセットだけでは因果関係は分かりません。",
+  "トークン数は費用の手掛かりですが、正確性への寄与の大きさを示すものではありません。",
+  "新モデルの寄与も未検証です。推測で一方だけを採用せず、条件をそろえて測ります。"
+ ],
+ "validation": "提供されたMock Exam 3 問6。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

@@ -1,0 +1,46 @@
+{
+ "stem": "A developer has installed the Spark Connect client package and configured `SparkSession.builder.remote(\"sc://localhost:15002\")`. The local network is functioning, but the connection is refused because no process is listening on port 15002. The developer assumed that configuring the remote address would also launch a Spark Connect server. What should the developer do first?",
+ "options": [
+  "Set SPARK_REMOTE to the same address; this environment variable starts a server automatically.",
+  "Replace sc:// with https:// and keep all server processes stopped.",
+  "Start a Spark Connect server process using the matching Spark distribution and Connect package, then connect the client to its listening address.",
+  "Create additional remote SparkSession objects until one starts listening on the port."
+ ],
+ "stem_ja": "A developer has installed the Spark Connect client package and configured `SparkSession.builder.remote(\"sc://localhost:15002\")`. The local network is functioning, but the connection is refused because no process is listening on port 15002. The developer assumed that configuring the remote address would also launch a Spark Connect server. What should the developer do first?",
+ "options_ja": [
+  "Set SPARK_REMOTE to the same address; this environment variable starts a server automatically.",
+  "Replace sc:// with https:// and keep all server processes stopped.",
+  "Start a Spark Connect server process using the matching Spark distribution and Connect package, then connect the client to its listening address.",
+  "Create additional remote SparkSession objects until one starts listening on the port."
+ ],
+ "explanation_ja": "remote builderやSPARK_REMOTEはclientが接続する宛先の指定。サーバー起動は別の手順で、Spark distributionのstart-connect-server.sh等と対応packageを使用する。既にserverが動作する場合のclient接続方法を問う原問とは起動責任を区別。",
+ "distractors_ja": [
+  "SPARK_REMOTEも宛先設定でありserver起動命令ではない。",
+  "接続URIのschemeを書き換えてもserver processは発生しない。",
+  "正答。listenするserver processを先に用意する。",
+  "remote sessionを増やすことはserver process起動の代替にならない。"
+ ],
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/spark-connect-overview.html"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/spark-connect-overview.html",
+ "validation": "公式文書と選択肢の整合性を確認。実行未検証。",
+ "revision": null,
+ "images": [],
+ "feedback_ja": {
+  "stem": "開発者はSpark Connectのクライアントパッケージをインストールし、SparkSession.builder.remote(\"sc://localhost:15002\")を設定しました。ローカルネットワークは正常ですが、ポート15002で待ち受けるプロセスがないため、接続が拒否されます。開発者は、リモートアドレスを設定すればSpark Connectサーバーも起動すると考えていました。最初に何をすべきですか？",
+  "options": [
+   "SPARK_REMOTEに同じアドレスを設定する。この環境変数がサーバーを自動起動する。",
+   "すべてのサーバープロセスを停止したまま、sc://をhttps://に置き換える。",
+   "対応するSparkの配布物とConnectパッケージを使ってSpark Connectサーバープロセスを起動し、その待ち受けアドレスにクライアントを接続する。",
+   "どれかがポートで待ち受けるようになるまで、リモートのSparkSessionオブジェクトを追加作成する。"
+  ],
+  "explanation": "remoteやSPARK_REMOTEは接続先の指定で、サーバー起動ではありません。対応するSparkとConnectパッケージを使ってサーバーを起動し、待受先へ接続します。",
+  "reasons": [
+   "SPARK_REMOTEも宛先設定でありserver起動命令ではない。",
+   "接続URIのschemeを書き換えてもserver プロセスは発生しない。",
+   "listenするserver プロセスを先に用意する。",
+   "remote sessionを増やすことはserver プロセス起動の代替にならない。"
+  ]
+ }
+}

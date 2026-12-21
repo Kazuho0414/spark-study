@@ -1,0 +1,35 @@
+{
+ "stem": "The Databricks workspace administrator has configured all-purpose compute resources for separate data engineering groups. To control costs, each compute resource automatically terminates after 30 minutes of inactivity.\n\nUsers must be able to:\n\n- \nStart their assigned compute when it has terminated\n\n- \nAttach notebooks to the compute\n\n- \nExecute workloads at any time\n\nAssume that the compute access mode permits the user’s group and that the users are workspace members but currently have no compute permissions.\n\nWhat is the minimum compute permission required?",
+ "options": [
+  "A. `CAN MANAGE` on the assigned compute",
+  "B. Workspace administrator privileges, unrestricted compute creation, and `CAN ATTACH TO`",
+  "C. Unrestricted compute creation and `CAN ATTACH TO`",
+  "D. `CAN RESTART` on the assigned compute",
+  "E. Unrestricted compute creation and `CAN RESTART`"
+ ],
+ "stem_ja": "Databricksワークスペース管理者が、別々のデータエンジニアリンググループ用に、汎用コンピュートを構成しました。費用を抑えるため、各コンピュートは30分間の非活動で自動終了します。\n\nユーザーには次が必要です。\n\n- 割り当て先のコンピュートが停止していたら起動する。\n- そのコンピュートへノートブックを接続する。\n- いつでもワークロードを実行する。\n\nアクセスモードはユーザーのグループを許可しており、ユーザーはワークスペースのメンバーですが、現在コンピュート権限はありません。\n\n必要最小限のコンピュート権限はどれですか。",
+ "options_ja": [
+  "割り当て先コンピュートのCAN MANAGE。",
+  "ワークスペース管理者権限、無制限のコンピュート作成権限、CAN ATTACH TO。",
+  "無制限のコンピュート作成権限とCAN ATTACH TO。",
+  "割り当て先コンピュートのCAN RESTART。",
+  "無制限のコンピュート作成権限とCAN RESTART。"
+ ],
+ "explanation_ja": "停止済みの既存コンピュートを起動するにはCAN RESTARTが必要です。この権限には接続の権限も含まれます。新規作成は要求されていないため、無制限の作成権限や管理者権限を加える必要はありません。",
+ "distractors_ja": [
+  "実行は可能でも、構成変更などまで許すため最小権限ではありません。",
+  "管理者・作成権限が過剰で、CAN ATTACH TOだけでは再起動できません。",
+  "新規作成権限があっても、割り当て先へのCAN ATTACH TOだけでは起動できません。",
+  "既存コンピュートの起動・再起動と接続を、必要な範囲で許可します。",
+  "CAN RESTARTだけでよく、新しいコンピュートを無制限に作る権限は不要です。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/compute/use-compute",
+ "references": [
+  "https://docs.databricks.com/aws/en/compute/use-compute",
+  "https://docs.databricks.com/aws/en/security/auth/entitlements",
+  "https://docs.databricks.com/aws/en/compute/clusters-manage",
+  "https://docs.databricks.com/aws/en/compute/standard-overview"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

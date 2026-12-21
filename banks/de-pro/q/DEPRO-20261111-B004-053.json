@@ -1,0 +1,36 @@
+{
+ "stem": "A legacy Databricks workspace uses DBFS root and external cloud object storage exposed through DBFS mount points. Which statement correctly describes DBFS?",
+ "options": [
+  "A. DBFS provides a filesystem-style abstraction that allows cloud object-storage files to be accessed through familiar paths.",
+  "B. DBFS root and mounted storage are accessible only to workspace administrators by default.",
+  "C. DBFS root is the preferred location for sensitive data because mounted storage requires public access.",
+  "D. DBFS root stores files on temporary driver disks, whereas only mounted storage persists after compute termination."
+ ],
+ "stem_ja": "旧Databricksワークスペースで、DBFSルートと、DBFSマウントポイント経由の外部クラウドオブジェクトストレージを使っています。DBFSを正しく説明する記述はどれですか。",
+ "options_ja": [
+  "クラウドオブジェクトストレージ上のファイルへ、使い慣れたパスでアクセスできるファイルシステム風の抽象化を提供する。",
+  "DBFSルートとマウント先へアクセスできるのは、既定ではワークスペース管理者だけである。",
+  "マウント先は公開アクセスを必要とするため、機密データの推奨保存先はDBFSルートである。",
+  "DBFSルートは一時的なドライバーディスクへ保存し、コンピュート停止後に残るのはマウント先だけである。"
+ ],
+ "explanation_ja": "DBFSはクラウドオブジェクトストレージへファイルシステムのようなパスを与える仕組みです。ルートはドライバーの一時ディスクではなく、マウントも公開アクセスを必須にしません。現在はDBFSルートやマウントよりUCボリューム等が推奨ですが、ここでは旧構成の意味を問うています。",
+ "distractors_ja": [
+  "ファイル本体はクラウドストレージにあり、DBFSがアクセス用のパス抽象化を提供します。",
+  "旧DBFSルートやマウントは、既定で管理者だけという安全な隔離を保証するものではありません。",
+  "外部ストレージに公開アクセスは不要で、DBFSルートを機密データの推奨先とする説明も誤りです。",
+  "DBFSルートは永続クラウドストレージです。ドライバーの一時ローカルディスクとは違います。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/dbfs/mounts",
+ "references": [
+  "https://docs.databricks.com/aws/en/dbfs/mounts",
+  "https://docs.databricks.com/aws/en/dbfs/dbfs-root",
+  "https://docs.databricks.com/aws/en/connect/unity-catalog/cloud-storage",
+  "https://docs.databricks.com/aws/en/lakehouse-architecture/deployment-guide/storage",
+  "https://docs.databricks.com/aws/en/dbfs/dbfs-root?utm_source=chatgpt.com",
+  "https://docs.databricks.com/aws/en/volumes",
+  "https://docs.databricks.com/aws/en/files",
+  "https://docs.databricks.com/aws/en/dbfs/unity-catalog"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

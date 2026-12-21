@@ -1,0 +1,58 @@
+{
+ "stem": "A developer has a file named employee.csv that contains the columns ID, Name, and Salary. The developer needs to load this file into a DataFrame and explicitly define the schema so that the columns are interpreted as Integer, String, and Float types respectively.\n\nWhich code snippet correctly accomplishes this requirement?",
+ "options": [
+  "A.\n\n```\nschema = StructType([\n    StructField(\"ID\", IntegerType(), True),\n    StructField(\"Name\", StringType(), True)],\n    StructField(\"Salary\", FloatType(), True)\n)\n \ndf = spark.read.option(\"header\", \"true\") \\\n    .csv(\"employee.csv\")\n```",
+  "B.\n\n```\ndf = spark.read.option(\"inferSchema\", \"true\") \\\n    .csv(\"employee.csv\")\n```",
+  "C.\n\n```\ndf = spark.read.option(\"header\", \"true\") \\\n    .csv(\"employee.csv\", schema=\"ID INT, Name STRING, Salary FLOAT\")\n```",
+  "D.\n\n```\nschema = StructType([\n    StructField(\"ID\", IntegerType(), True),\n    StructField(\"Name\", StringType(), True),\n    StructField(\"Salary\", FloatType(), True)\n])\n \ndf = spark.read.option(\"header\", \"true\") \\\n    .csv(\"employee.csv\", schema=schema)\n```"
+ ],
+ "explanation_ja": "StructTypeとDDL文字列の両方で明示schemaを渡せる。型推論との違いを確認する。",
+ "distractors_ja": [
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrameReader.csv.html",
+ "source_explanation": null,
+ "source_option_explanations": null,
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrameReader.csv.html",
+  "https://spark.apache.org/docs/latest/sql-data-sources-csv.html"
+ ],
+ "images": [],
+ "revision": {
+  "id": "20261025-r1",
+  "reason": "CSV schemaはStructTypeだけでなくDDL文字列も受け付ける。CとDが有効。",
+  "sources": [
+   "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrameReader.csv.html"
+  ],
+  "original_stem": "A developer has a file named employee.csv that contains the columns ID, Name, and Salary. The developer needs to load this file into a DataFrame and explicitly define the schema so that the columns are interpreted as Integer, String, and Float types respectively.\n\nWhich code snippet correctly accomplishes this requirement?",
+  "original_options": [
+   "A.\n\n```\nschema = StructType([\n    StructField(\"ID\", IntegerType(), True),\n    StructField(\"Name\", StringType(), True)],\n    StructField(\"Salary\", FloatType(), True)\n)\n \ndf = spark.read.option(\"header\", \"true\") \\\n    .csv(\"employee.csv\")\n```",
+   "B.\n\n```\ndf = spark.read.option(\"inferSchema\", \"true\") \\\n    .csv(\"employee.csv\")\n```",
+   "C.\n\n```\ndf = spark.read.option(\"header\", \"true\") \\\n    .csv(\"employee.csv\", schema=\"ID INT, Name STRING, Salary FLOAT\")\n```",
+   "D.\n\n```\nschema = StructType([\n    StructField(\"ID\", IntegerType(), True),\n    StructField(\"Name\", StringType(), True),\n    StructField(\"Salary\", FloatType(), True)\n])\n \ndf = spark.read.option(\"header\", \"true\") \\\n    .csv(\"employee.csv\", schema=schema)\n```"
+  ],
+  "original_correct": [
+   "D"
+  ]
+ },
+ "validation": "公式仕様に基づき訂正。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "開発者がID・Name・Salary列を含むemployee.csvを持っています。このファイルをDataFrameへ読み込み、各列がそれぞれInteger・String・Float型として解釈されるよう、スキーマを明示的に定義する必要があります。\n\nこの要件を正しく満たすコードはどれですか。",
+  "options": [
+   "```\nschema = StructType([\n    StructField(\"ID\", IntegerType(), True),\n    StructField(\"Name\", StringType(), True)],\n    StructField(\"Salary\", FloatType(), True)\n)\n \ndf = spark.read.option(\"header\", \"true\") \\\n    .csv(\"employee.csv\")\n```",
+   "```\ndf = spark.read.option(\"inferSchema\", \"true\") \\\n    .csv(\"employee.csv\")\n```",
+   "```\ndf = spark.read.option(\"header\", \"true\") \\\n    .csv(\"employee.csv\", schema=\"ID INT, Name STRING, Salary FLOAT\")\n```",
+   "```\nschema = StructType([\n    StructField(\"ID\", IntegerType(), True),\n    StructField(\"Name\", StringType(), True),\n    StructField(\"Salary\", FloatType(), True)\n])\n \ndf = spark.read.option(\"header\", \"true\") \\\n    .csv(\"employee.csv\", schema=schema)\n```"
+  ],
+  "explanation": "schemaはStructTypeでもDDL形式の文字列でも指定できます。「文字列は常に不可」ではありません。明示指定とinferSchemaによる推論を区別します。",
+  "reasons": [
+   "StructTypeの組立てが不正で、読込みにもschemaを渡していません。",
+   "型を推論する方法であり、要求する3つの型の明示指定ではありません。",
+   "指定された列名・型をDDL文字列で明示しています。",
+   "同じスキーマをStructTypeで明示しています。"
+  ]
+ }
+}

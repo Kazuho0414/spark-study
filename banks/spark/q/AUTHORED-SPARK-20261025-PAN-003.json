@@ -1,0 +1,47 @@
+{
+ "stem": "A developer disables spark.sql.execution.arrow.pyspark.enabled while diagnosing conversion of Spark DataFrames to local pandas DataFrames. The same application defines a valid scalar Pandas UDF and has compatible pandas and PyArrow installed on the required nodes. The developer concludes that the configuration also turns that Pandas UDF into a standard row-by-row Python UDF. Which statement is correct?",
+ "options": [
+  "The configuration controls Arrow optimization for toPandas/createDataFrame conversions; it does not convert an explicitly defined Pandas UDF into an ordinary Python UDF.",
+  "The setting removes the declared Spark return type from every Pandas UDF.",
+  "All Pandas UDF calls must fail when this conversion optimization is disabled, even with dependencies correctly installed.",
+  "Every Pandas UDF automatically becomes a standard Python UDF whenever this setting is false."
+ ],
+ "stem_ja": "A developer disables spark.sql.execution.arrow.pyspark.enabled while diagnosing conversion of Spark DataFrames to local pandas DataFrames. The same application defines a valid scalar Pandas UDF and has compatible pandas and PyArrow installed on the required nodes. The developer concludes that the configuration also turns that Pandas UDF into a standard row-by-row Python UDF. Which statement is correct?",
+ "options_ja": [
+  "The configuration controls Arrow optimization for toPandas/createDataFrame conversions; it does not convert an explicitly defined Pandas UDF into an ordinary Python UDF.",
+  "The setting removes the declared Spark return type from every Pandas UDF.",
+  "All Pandas UDF calls must fail when this conversion optimization is disabled, even with dependencies correctly installed.",
+  "Every Pandas UDF automatically becomes a standard Python UDF whenever this setting is false."
+ ],
+ "explanation_ja": "spark.sql.execution.arrow.pyspark.enabledは主にtoPandasおよびpandasからcreateDataFrameする変換のArrow最適化を制御する。pandas_udfとして定義された関数のAPI種別を通常udfへ変換するスイッチではない。Pandas UDFに必要な依存や型・長さの契約は別途満たす。",
+ "distractors_ja": [
+  "正答。変換最適化設定と明示定義したPandas UDFの契約を区別する。",
+  "Spark return typeを消す設定ではない。",
+  "その設定だけを理由にPandas UDF全件が失敗するわけではない。",
+  "falseによってpandas_udfが通常udfへ書き換わるわけではない。"
+ ],
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/api/python/user_guide/sql/arrow_pandas.html#enabling-for-conversion-tofrom-pandas",
+  "https://spark.apache.org/docs/3.5.6/api/python/user_guide/sql/arrow_pandas.html#pandas-udfs-aka-vectorized-udfs"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/api/python/user_guide/sql/arrow_pandas.html#enabling-for-conversion-tofrom-pandas",
+ "validation": "公式文書と選択肢の整合性を確認。実行未検証。",
+ "revision": null,
+ "images": [],
+ "feedback_ja": {
+  "stem": "開発者は、Spark DataFrameからローカルのpandas DataFrameへの変換を調べるため、spark.sql.execution.arrow.pyspark.enabledを無効にしました。同じアプリケーションには有効なスカラーPandas UDFが定義されており、必要なノードには互換性のあるpandasとPyArrowがインストールされています。開発者は、この設定によってPandas UDFも、1行ずつ処理する標準のPython UDFに変わると結論付けました。正しい説明はどれですか？",
+  "options": [
+   "この設定はtoPandas/createDataFrameの変換でのArrow最適化を制御するものであり、明示的に定義したPandas UDFを通常のPython UDFに変えるものではない。",
+   "この設定は、すべてのPandas UDFから宣言済みのSparkの戻り値の型を削除する。",
+   "依存関係が正しくインストールされていても、この変換の最適化を無効にすると、すべてのPandas UDF呼び出しが必ず失敗する。",
+   "この設定がfalseになるたびに、すべてのPandas UDFは自動的に標準のPython UDFになる。"
+  ],
+  "explanation": "arrow.pyspark.enabledは主にtoPandasやcreateDataFrameの変換最適化の設定です。明示したpandas UDFの種類を、通常の行単位UDFへ変えるスイッチではありません。",
+  "reasons": [
+   "変換最適化設定と明示定義したPandas UDFの契約を区別する。",
+   "Spark return typeを消す設定ではない。",
+   "その設定だけを理由にPandas UDF全件が失敗するわけではない。",
+   "falseによってpandas_udfが通常udfへ書き換わるわけではない。"
+  ]
+ }
+}

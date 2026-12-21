@@ -1,0 +1,35 @@
+{
+ "stem": "A business intelligence dashboard presents store-level sales measures, including previous-day sales, seven-day totals, quarter-to-date and year-to-date totals, and their corresponding daily averages.\n\nThe dashboard requires this schema:\n\n```\nstore_id INT,\ntotal_sales_qtd FLOAT,\navg_daily_sales_qtd FLOAT,\ntotal_sales_ytd FLOAT,\navg_daily_sales_ytd FLOAT,\nprevious_day_sales FLOAT,\ntotal_sales_7d FLOAT,\navg_daily_sales_7d FLOAT,\nupdated TIMESTAMP\n```\n\nA validated fact table named `products_per_order` receives item-level sales incrementally:\n\n```\nstore_id INT,\norder_id INT,\nproduct_id INT,\nquantity INT,\nprice FLOAT,\norder_timestamp TIMESTAMP\n```\n\nThe summary metrics need to be updated only once per day. However, many users interactively query the dashboard throughout the day, so response times must remain fast while compute costs are minimized.\n\nWhich design best meets these requirements?",
+ "options": [
+  "A. Schedule a nightly batch job that calculates the required aggregates and replaces the persisted summary table.",
+  "B. Run a continuous Structured Streaming query in a notebook and build the dashboard directly on its results.",
+  "C. Configure a webhook that recomputes the aggregates from `products_per_order` whenever a user refreshes the dashboard.",
+  "D. Use Databricks disk caching for `products_per_order` and recalculate every metric during each dashboard query.",
+  "E. Create a standard view containing the aggregate query and configure the dashboard to query the view directly."
+ ],
+ "stem_ja": "BIダッシュボードが、店舗ごとの売上指標を表示します。指標には前日売上、直近7日間、四半期累計、年累計の売上合計と、それぞれの日次平均が含まれます。\n\nダッシュボードに必要なスキーマは次のとおりです。\n\n```\nstore_id INT,\ntotal_sales_qtd FLOAT,\navg_daily_sales_qtd FLOAT,\ntotal_sales_ytd FLOAT,\navg_daily_sales_ytd FLOAT,\nprevious_day_sales FLOAT,\ntotal_sales_7d FLOAT,\navg_daily_sales_7d FLOAT,\nupdated TIMESTAMP\n```\n\n検証済みのファクトテーブル`products_per_order`へ、商品単位の売上が増分で追加されています。\n\n```\nstore_id INT,\norder_id INT,\nproduct_id INT,\nquantity INT,\nprice FLOAT,\norder_timestamp TIMESTAMP\n```\n\nサマリー指標の更新は1日1回で十分です。ただし多数のユーザーが日中を通じてダッシュボードを対話的に利用するため、コンピュート費用を抑えながら、短い応答時間を維持する必要があります。\n\n要件を最もよく満たす設計はどれですか。",
+ "options_ja": [
+  "夜間バッチジョブで必要な集計を計算し、永続化されたサマリーテーブルを置き換える。",
+  "ノートブックで継続的な構造化ストリーミングクエリを実行し、その結果へ直接ダッシュボードを接続する。",
+  "ユーザーがダッシュボードを更新するたびに、Webhookでproducts_per_orderから集計し直す。",
+  "products_per_orderにDatabricksのディスクキャッシュを使用し、ダッシュボードの各クエリで全指標を計算し直す。",
+  "集計クエリを含む通常のビューを作成し、ダッシュボードからそのビューを直接クエリする。"
+ ],
+ "explanation_ja": "鮮度は1日単位でよい一方、閲覧は何度も発生します。集計を夜間に1回だけ計算して小さなサマリーテーブルへ保存すれば、閲覧時は結果を読むだけです。「更新頻度は低い、参照頻度は高い」なら、重い処理を事前計算して使い回す設計が有利です。",
+ "distractors_ja": [
+  "集計を使い回し、鮮度・応答速度・計算費用を両立します。",
+  "常時更新は、1日1回でよい鮮度に対して過剰な計算になり得ます。",
+  "閲覧のたびに集計すると、利用者が増えるほど同じ計算を繰り返します。",
+  "読み取りが速くても、各指標の集計を毎回行う負担は残ります。",
+  "通常のビューは結果を保存しないため、同じ集計が繰り返され得ます。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/lakehouse/medallion",
+ "references": [
+  "https://docs.databricks.com/aws/en/lakehouse/medallion",
+  "https://docs.databricks.com/aws/en/jobs/scheduled",
+  "https://docs.databricks.com/aws/en/ldp/dbsql/materialized",
+  "https://docs.databricks.com/aws/en/optimizations/disk-cache"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

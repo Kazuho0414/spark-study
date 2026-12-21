@@ -1,0 +1,32 @@
+{
+ "stem": "An external automation script must run only after a particular daily Databricks job has completed successfully. The engineers use the Databricks CLI to retrieve that job’s completed runs that started during the current day.\n\nWhich command contains the appropriate filtering options?",
+ "options": [
+  "A. databricks jobs list-runs --job-id JOB_ID --start-time-to TODAY_MIDNIGHT_EPOCH_MS --completed-only",
+  "B. databricks jobs list-runs --job-id JOB_ID --start-time-from TODAY_MIDNIGHT_EPOCH_MS --active-only",
+  "C. databricks jobs list-runs --job-id JOB_ID --start-time-to TODAY_MIDNIGHT_EPOCH_MS --active-only",
+  "D. databricks jobs list-runs --job-id JOB_ID --start-time-from TODAY_MIDNIGHT_EPOCH_MS --completed-only"
+ ],
+ "stem_ja": "外部自動化スクリプトは、特定の日次Databricksジョブが正常完了した後だけ実行する必要があります。エンジニアはDatabricks CLIで、そのジョブの当日開始した完了済み実行を取得します。\n\n適切な絞り込みオプションを含むコマンドはどれですか。",
+ "options_ja": [
+  "databricks jobs list-runs --job-id JOB_ID --start-time-to TODAY_MIDNIGHT_EPOCH_MS --completed-only",
+  "databricks jobs list-runs --job-id JOB_ID --start-time-from TODAY_MIDNIGHT_EPOCH_MS --active-only",
+  "databricks jobs list-runs --job-id JOB_ID --start-time-to TODAY_MIDNIGHT_EPOCH_MS --active-only",
+  "databricks jobs list-runs --job-id JOB_ID --start-time-from TODAY_MIDNIGHT_EPOCH_MS --completed-only"
+ ],
+ "explanation_ja": "今日の午前0時以降に開始した実行はstart-time-from、終了済み実行はcompleted-onlyで絞ります。ただし完了済みには失敗やキャンセルも含まれます。外部スクリプトを成功時だけ動かすには、取得後にresult_stateがSUCCESSであることを別途確認します。「完了」と「成功」は同じではありません。",
+ "distractors_ja": [
+  "start-time-toは指定時刻以前を対象にするため、当日午前0時以降という条件と逆です。",
+  "開始時刻の下限は正しいですが、active-onlyでは実行中のものを返してしまいます。",
+  "開始時刻の方向も、実行中を選ぶ点も、当日開始・完了済みの条件と合いません。",
+  "当日午前0時以降の開始と完了済みを指定できます。成功判定は返却結果で追加確認します。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/dev-tools/cli/reference/jobs-commands",
+ "references": [
+  "https://docs.databricks.com/aws/en/dev-tools/cli/reference/jobs-commands",
+  "https://docs.databricks.com/api/jobs/v2/list-runs",
+  "https://docs.databricks.com/aws/en/reference/jobs-2.0-api",
+  "https://docs.databricks.com/aws/en/dev-tools/cli"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

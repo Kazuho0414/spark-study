@@ -1,0 +1,46 @@
+{
+ "stem": "A data scientist at a large e-commerce company must process and analyze 2 TB of daily customer transaction data. The organization plans to enable real-time fraud detection and personalized product recommendations. Currently, the data is processed using a traditional relational database system that is struggling to keep up with the growing data volume and processing speed requirements.\n\nWhich Apache Spark feature most effectively solves the challenge described in this scenario?",
+ "options": [
+  "A. The ability to efficiently process small datasets.",
+  "B. Support for SQL queries on structured datasets.",
+  "C. In-memory computation combined with parallel processing capabilities.",
+  "D.Built-in machine learning libraries."
+ ],
+ "explanation_ja": "大規模データを複数マシンで並列処理できる点が中心。in-memory処理はデータ全体が必ずメモリに載る保証ではない。",
+ "distractors_ja": [
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/cluster-overview.html",
+ "source_explanation": "Correct Answer: C. In-memory computation combined with parallel processing capabilities.\n\nExplanation:\n\nThe main challenge described in the scenario is:\n\n- \nProcessing 2 TB of daily transaction data\n\n- \nEnabling real-time fraud detection\n\n- \nSupporting fast analytics for recommendations\n\n- \nOvercoming limitations of a traditional relational database\n\nApache Spark addresses this problem primarily through in-memory distributed computation combined with parallel processing across a cluster.\n\nSpark processes data by dividing it into partitions distributed across multiple nodes in a cluster. Each node executes tasks in parallel, allowing very large datasets to be processed much faster than traditional single-node systems. Additionally, Spark can cache intermediate results in memory, reducing disk I/O and significantly improving performance for iterative workloads such as analytics and machine learning.\n\nThis architecture makes Spark highly suitable for:\n\n- \nLarge-scale data processing\n\n- \nReal-time analytics\n\n- \nIterative computations used in recommendation systems and fraud detection\n\nOfficial documentation:\n[https://spark.apache.org/docs/latest/cluster-overview.html](https://spark.apache.org/docs/latest/cluster-overview.html)\n\nWhy the other options are not the best choice:\n\nA. The ability to efficiently process small datasets.\nSpark is optimized for large-scale distributed processing, not specifically for small datasets. The scenario involves 2 TB of daily data, which requires distributed computing capabilities.\n\nB. Support for SQL queries on structured datasets.\nSpark SQL allows querying structured data using SQL syntax, but SQL support alone does not address the performance and scalability challenges of processing massive datasets in real time.\n\nD. Built-in machine learning libraries.\nSpark MLlib provides machine learning capabilities, but the core problem described is handling large-scale data processing and speed requirements, which is solved by Spark’s distributed and in-memory architecture rather than its ML libraries.\n\nNeed-to-know foundational concept:\n\nApache Spark’s performance advantage comes from two key architectural features:\n\n- \nIn-memory computation\n\n- \nFrequently used data can be cached in RAM\n\n- \nReduces expensive disk reads and writes\n\n- \nDistributed parallel processing\n\n- \nData is partitioned across many nodes\n\n- \nTasks execute simultaneously across executors\n\nThese features allow Spark to process terabytes or petabytes of data efficiently, making it ideal for large-scale analytics workloads.",
+ "source_option_explanations": [
+  "A. The ability to efficiently process small datasets.\nSpark is optimized for large-scale distributed processing, not specifically for small datasets. The scenario involves 2 TB of daily data, which requires distributed computing capabilities.",
+  "B. Support for SQL queries on structured datasets.\nSpark SQL allows querying structured data using SQL syntax, but SQL support alone does not address the performance and scalability challenges of processing massive datasets in real time.",
+  "Correct Answer: C. In-memory computation combined with parallel processing capabilities.\n\nExplanation:\n\nThe main challenge described in the scenario is:\n\n- \nProcessing 2 TB of daily transaction data\n\n- \nEnabling real-time fraud detection\n\n- \nSupporting fast analytics for recommendations\n\n- \nOvercoming limitations of a traditional relational database\n\nApache Spark addresses this problem primarily through in-memory distributed computation combined with parallel processing across a cluster.\n\nSpark processes data by dividing it into partitions distributed across multiple nodes in a cluster. Each node executes tasks in parallel, allowing very large datasets to be processed much faster than traditional single-node systems. Additionally, Spark can cache intermediate results in memory, reducing disk I/O and significantly improving performance for iterative workloads such as analytics and machine learning.",
+  "D. Built-in machine learning libraries.\nSpark MLlib provides machine learning capabilities, but the core problem described is handling large-scale data processing and speed requirements, which is solved by Spark’s distributed and in-memory architecture rather than its ML libraries."
+ ],
+ "references": [
+  "https://spark.apache.org/docs/latest/cluster-overview.html"
+ ],
+ "images": [],
+ "revision": null,
+ "validation": "設問・全選択肢を静的確認。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "大手EC企業のデータサイエンティストが、毎日2TBの顧客取引データを処理・分析する必要があります。組織は、リアルタイムの不正検知と、顧客ごとに個別化した商品推薦を実現する予定です。現在は従来のリレーショナルデータベースで処理していますが、増え続けるデータ量と処理速度の要件に対応できなくなっています。\n\nこの状況の課題を最も効果的に解決するApache Sparkの機能はどれですか。",
+  "options": [
+   "小規模なデータセットを効率よく処理できること。",
+   "構造化データセットに対するSQLクエリをサポートすること。",
+   "インメモリ計算と並列処理の機能を組み合わせられること。",
+   "機械学習ライブラリが組み込まれていること。"
+  ],
+  "explanation": "この問題の中心は、大量のデータを短時間で処理する能力です。Sparkは複数マシンの並列性とメモリの活用で対応します。全データが必ずメモリに収まるという意味ではありません。",
+  "reasons": [
+   "課題は小規模データではなく、日次2TBの処理です。",
+   "SQLの有無だけでは、処理量と速度の課題を説明しきれません。",
+   "データ量と計算負荷を分散できる点が要件に直結します。",
+   "推薦には役立ちますが、大量データ処理の基盤となる特徴を問う問題です。"
+  ]
+ }
+}

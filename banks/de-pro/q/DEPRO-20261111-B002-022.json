@@ -1,0 +1,39 @@
+{
+ "stem": "A data architect requires every newly created table to be an external Delta table governed by Unity Catalog. The required cloud-storage paths have already been registered as Unity Catalog external locations.\n\nWhich table-creation practice satisfies this requirement?",
+ "options": [
+  "A. Configure a `MANAGED LOCATION` whenever a catalog or schema is created.",
+  "B. Configure an external data warehouse and use Databricks only to perform ELT operations.",
+  "C. Create each table with `USING DELTA` and a `LOCATION` clause that references an authorized external storage path.",
+  "D. Include only the `EXTERNAL` keyword in every `CREATE TABLE` statement.",
+  "E. Mount external cloud object storage to DBFS before creating the tables."
+ ],
+ "stem_ja": "データアーキテクトは、新しく作るすべてのテーブルを、Unity Catalogで管理される外部Deltaテーブルにする必要があります。必要なクラウドストレージのパスは、既にUnity Catalogの外部ロケーションとして登録されています。\n\nこの要件を満たすテーブル作成方法はどれですか。",
+ "options_ja": [
+  "カタログやスキーマを作るたびに、MANAGED LOCATIONを設定する。",
+  "外部データウェアハウスを構成し、DatabricksはELT操作の実行だけに使う。",
+  "各テーブルをUSING DELTAで作成し、認可された外部保存パスをLOCATION句で指定する。",
+  "すべてのCREATE TABLE文に、EXTERNALキーワードだけを含める。",
+  "テーブル作成前に、外部クラウドオブジェクトストレージをDBFSへマウントする。"
+ ],
+ "explanation_ja": "外部テーブルでは、データの場所をLOCATIONで明示します。Unity Catalogの外部ロケーションで認可されたパスを使い、Delta形式を指定します。MANAGED LOCATIONは管理テーブル用の保存先で、外部テーブルの指定とは違います。",
+ "distractors_ja": [
+  "管理ストレージの場所を設定するもので、外部テーブルの作成にはなりません。",
+  "外部データウェアハウスへ保存することは、外部Deltaテーブルの作成方法ではありません。",
+  "Delta形式と明示的な保存先を指定し、外部テーブルとして登録できます。",
+  "EXTERNALだけでなく、外部テーブルの保存場所も必要です。",
+  "マウントしたという事実だけでは、テーブルの管理区分は決まりません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/connect/unity-catalog/cloud-storage/managed-storage?utm_source=chatgpt.com",
+ "references": [
+  "https://docs.databricks.com/aws/en/connect/unity-catalog/cloud-storage/managed-storage?utm_source=chatgpt.com",
+  "https://docs.databricks.com/aws/en/connect/unity-catalog/cloud-storage/managed-storage",
+  "https://docs.databricks.com/aws/en/tables/types",
+  "https://docs.databricks.com/aws/en/tables/external",
+  "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-ddl-create-table-using",
+  "https://docs.databricks.com/aws/en/dbfs/mounts",
+  "https://docs.databricks.com/aws/en/data-governance/unity-catalog/managed-versus-external",
+  "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-external-locations"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

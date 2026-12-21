@@ -1,0 +1,26 @@
+{
+ "stem": "この語彙は何か？\nre-summarizing",
+ "stem_ja": "「re-summarizing」の意味として最も適切なものを選んでください。",
+ "options": [
+  "要約をもう一度作り直すこと",
+  "逐語記録をもう一度作り直すこと",
+  "引き継ぎ時に必要情報を残して文脈を圧縮すること",
+  "圧縮する・圧縮処理"
+ ],
+ "options_ja": [
+  "要約をもう一度作り直すこと",
+  "逐語記録をもう一度作り直すこと",
+  "引き継ぎ時に必要情報を残して文脈を圧縮すること",
+  "圧縮する・圧縮処理"
+ ],
+ "explanation_ja": "re-summarizing ＝ 要約をもう一度作り直すこと。\ncompaction/compressionは短縮・整理。要約の読みやすさとタスク継続性を区別する。",
+ "distractors_ja": [
+  "正解。re-summarizing は「要約をもう一度作り直すこと」です。",
+  "元の「要約をもう一度作り直すこと」から対象・前後関係・条件などを変えた説明です。",
+  "これは handoff-compression の意味です。re-summarizing は「要約をもう一度作り直すこと」です。",
+  "これは compressing の意味です。re-summarizing は「要約をもう一度作り直すこと」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "retired": true
+}

@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\npartition",
+ "stem_ja": "「partition」の意味として最も適切なものを選んでください。",
+ "options": [
+  "制限する・制約・制限事項",
+  "注意・モデルが注目すること",
+  "分割する・区画・パーティション",
+  "規定・条項・リソースを用意する"
+ ],
+ "options_ja": [
+  "制限する・制約・制限事項",
+  "注意・モデルが注目すること",
+  "分割する・区画・パーティション",
+  "規定・条項・リソースを用意する"
+ ],
+ "explanation_ja": "partition ＝ 分割する・区画・パーティション。",
+ "distractors_ja": [
+  "これは restrict の意味です。partition は「分割する・区画・パーティション」です。",
+  "これは attention の意味です。partition は「分割する・区画・パーティション」です。",
+  "正解。partition は「分割する・区画・パーティション」です。",
+  "これは provisions の意味です。partition は「分割する・区画・パーティション」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

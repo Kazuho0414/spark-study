@@ -1,0 +1,42 @@
+{
+ "stem": "A data engineer is migrating a star-schema workload from a traditional relational database to the Databricks Lakehouse. The source system relies on enforced primary and foreign key constraints and atomic multi-table writes to validate data.\n\nWhich consideration must guide the migration design?",
+ "options": [
+  "A. Databricks permits foreign keys only when columns contain hashed identifiers.",
+  "B. Spark SQL and JDBC compatibility allow all relational database logic to be migrated without modification.",
+  "C. Multi-table operations always acquire table locks and therefore risk database deadlocks.",
+  "D. Primary and foreign key constraints are informational rather than enforced, so validation must be implemented in the ingestion process; atomic multi-table writes also require supported Unity Catalog tables and transaction features.",
+  "E. Foreign key enforcement requires implementing every multi-table insert as a Delta `MERGE`"
+ ],
+ "stem_ja": "データエンジニアが、従来のリレーショナルデータベースからDatabricks Lakehouseへ、スタースキーマを使うワークロードを移行しています。移行元では、強制される主キー・外部キー制約と、複数テーブルへのアトミックな書き込みを使ってデータを検証しています。\n\n移行設計で考慮すべきことはどれですか。",
+ "options_ja": [
+  "Databricksでは、列にハッシュ化された識別子が含まれる場合だけ外部キーを使用できる。",
+  "Spark SQLとJDBCの互換性により、リレーショナルデータベースのすべてのロジックを変更せずに移行できる。",
+  "複数テーブルの操作では常にテーブルロックが取得され、データベースのデッドロックが発生するおそれがある。",
+  "主キーと外部キーは強制されない情報用制約なので、取り込み処理に検証を実装する必要がある。複数テーブルへのアトミックな書き込みにも、対応するUnity Catalogテーブルとトランザクション機能が必要である。",
+  "外部キー制約を強制するには、複数テーブルへのすべての挿入をDelta MERGEとして実装する必要がある。"
+ ],
+ "explanation_ja": "主キー・外部キーを宣言しても、参照先の存在や一意性が自動的に検証されるとは限りません。移行元が制約で守っていた整合性を、取り込み時の検証などで補います。また複数テーブルの原子性は、対応機能・テーブル条件を確認し、単一テーブルのACIDと区別します。",
+ "distractors_ja": [
+  "外部キーの宣言に、ハッシュ化IDという条件はありません。",
+  "SQLや接続方式の互換性だけで、制約やトランザクションの動作まで同じにはなりません。",
+  "Deltaを従来型の二相ロックのデータベースとして扱う説明は不適切です。",
+  "制約の強制の有無と、複数テーブルのトランザクション条件を区別しています。",
+  "MERGEは参照整合性を自動的に強制する仕組みではありません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-ddl-create-table-constraint",
+ "references": [
+  "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-ddl-create-table-constraint",
+  "https://docs.databricks.com/aws/en/connect/jdbc-connection",
+  "https://docs.databricks.com/aws/en/transactions/",
+  "https://docs.databricks.com/aws/en/tables/constraints",
+  "https://docs.databricks.com/aws/en/lakehouse/acid",
+  "https://docs.databricks.com/aws/en/transactions/transaction-modes",
+  "https://docs.databricks.com/aws/en/delta/merge?utm_source=chatgpt.com",
+  "https://docs.databricks.com/aws/en/delta/merge",
+  "https://docs.databricks.com/aws/en/transform/validate",
+  "https://docs.databricks.com/aws/en/tables/constraints?utm_source=chatgpt.com",
+  "https://docs.databricks.com/aws/en/transform/data-modeling"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

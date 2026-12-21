@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nknowledge-store",
+ "stem_ja": "「knowledge-store」の意味として最も適切なものを選んでください。",
+ "options": [
+  "知識を保存する仕組み・保存先",
+  "復元する・元へ戻す",
+  "新鮮な・最新状態の・鮮度",
+  "履歴・過去の"
+ ],
+ "options_ja": [
+  "知識を保存する仕組み・保存先",
+  "復元する・元へ戻す",
+  "新鮮な・最新状態の・鮮度",
+  "履歴・過去の"
+ ],
+ "explanation_ja": "knowledge-store ＝ 知識を保存する仕組み・保存先。\nstoreは保存先・保存、cacheは再利用用の一時保持、archiveは参照用の保管。",
+ "distractors_ja": [
+  "正解。knowledge-store は「知識を保存する仕組み・保存先」です。",
+  "これは restore の意味です。knowledge-store は「知識を保存する仕組み・保存先」です。",
+  "これは fresh の意味です。knowledge-store は「知識を保存する仕組み・保存先」です。",
+  "これは history の意味です。knowledge-store は「知識を保存する仕組み・保存先」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

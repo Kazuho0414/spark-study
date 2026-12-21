@@ -1,0 +1,46 @@
+{
+ "stem": "A Hive-metastore table has stale catalog size statistics after a data refresh. The optimizer uses an unrealistic size estimate when planning a join. Before forcing a join strategy, the engineer wants to recompute the table's size in bytes without scanning all row values. Which command directly collects that statistic in Spark SQL?",
+ "options": [
+  "REFRESH TABLE warehouse.dimension",
+  "DESCRIBE TABLE EXTENDED warehouse.dimension",
+  "ANALYZE TABLE warehouse.dimension COMPUTE STATISTICS NOSCAN",
+  "ANALYZE TABLE warehouse.dimension COMPUTE STATISTICS FOR ALL COLUMNS"
+ ],
+ "stem_ja": "A Hive-metastore table has stale catalog size statistics after a data refresh. The optimizer uses an unrealistic size estimate when planning a join. Before forcing a join strategy, the engineer wants to recompute the table's size in bytes without scanning all row values. Which command directly collects that statistic in Spark SQL?",
+ "options_ja": [
+  "REFRESH TABLE warehouse.dimension",
+  "DESCRIBE TABLE EXTENDED warehouse.dimension",
+  "ANALYZE TABLE warehouse.dimension COMPUTE STATISTICS NOSCAN",
+  "ANALYZE TABLE warehouse.dimension COMPUTE STATISTICS FOR ALL COLUMNS"
+ ],
+ "explanation_ja": "ANALYZE TABLE ... COMPUTE STATISTICS NOSCANはtableのsize in bytesを収集する。NOSCANは全rowをscanせずsizeを求める指定。統計を得る操作と既存統計を表示する操作を区別する。",
+ "distractors_ja": [
+  "data/metadata cacheのrefreshであり、この命令自体がtable size統計を収集する指定ではない。",
+  "既存metadataを表示するが、統計を再収集しない。",
+  "正解。行値を全scanせずbyte size統計を収集する。",
+  "column statistics収集はrow値のscanが必要で、NOSCAN要件を満たさない。"
+ ],
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/sql-ref-syntax-aux-analyze-table.html"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/sql-ref-syntax-aux-analyze-table.html",
+ "validation": "公式文書と選択肢の整合性を確認。実行未検証。",
+ "revision": null,
+ "images": [],
+ "feedback_ja": {
+  "stem": "Hiveメタストアのテーブルで、データ更新後もカタログのサイズ統計が古いままです。オプティマイザーは結合計画時に現実的でないサイズを見積もります。結合戦略を強制する前に、すべての行の値を走査せず、テーブルのバイトサイズを再計算したいと考えています。Spark SQLで、この統計を直接収集するコマンドはどれですか？",
+  "options": [
+   "REFRESH TABLE warehouse.dimension",
+   "DESCRIBE TABLE EXTENDED warehouse.dimension",
+   "ANALYZE TABLE warehouse.dimension COMPUTE STATISTICS NOSCAN",
+   "ANALYZE TABLE warehouse.dimension COMPUTE STATISTICS FOR ALL COLUMNS"
+  ],
+  "explanation": "COMPUTE STATISTICS NOSCANは、全行の値を走査せず、テーブルのバイト数を収集します。統計を作り直すANALYZEと、既存情報を表示するDESCRIBEを区別します。",
+  "reasons": [
+   "data/metadata cacheのrefreshであり、この命令自体がtable size統計を収集する指定ではない。",
+   "既存metadataを表示するが、統計を再収集しない。",
+   "行値を全scanせずbyte size統計を収集する。",
+   "column statistics収集はrow値のscanが必要で、NOSCAN要件を満たさない。"
+  ]
+ }
+}

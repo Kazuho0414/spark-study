@@ -1,0 +1,39 @@
+{
+ "stem": "A developer is testing a mathematical function that numerically calculates the area under a curve. The function is invoked with a deterministic input, and its result is compared with a known expected value:\n\n```\nimport math\n \nresult = my_integrate(lambda x: x * x, 0, 3)[0]\nassert math.isclose(result, 9.0, rel_tol=1e-9)\n```\n\nWhat kind of test does this represent?",
+ "options": [
+  "A. Unit test",
+  "B. Manual test",
+  "C. Functional test",
+  "D. Integration test",
+  "E. End-to-end test"
+ ],
+ "stem_ja": "開発者が、曲線の下の面積を数値計算する数学関数をテストしています。決定的な入力で関数を呼び出し、結果を既知の期待値と比較します。\n\n```\nimport math\n \nresult = my_integrate(lambda x: x * x, 0, 3)[0]\nassert math.isclose(result, 9.0, rel_tol=1e-9)\n```\n\nこれは、どの種類のテストですか。",
+ "options_ja": [
+  "ユニットテスト。",
+  "手動テスト。",
+  "機能テスト。",
+  "統合テスト。",
+  "エンドツーエンドテスト。"
+ ],
+ "explanation_ja": "1つの関数に制御した入力を渡し、出力が期待値に近いかをassertで確認しています。外部システムや複数コンポーネントの連携を試していないため、ユニットテストです。浮動小数点の誤差を考慮し、完全一致ではなくmath.iscloseを使っている点も確認します。",
+ "distractors_ja": [
+  "小さな独立単位である1関数の振る舞いを、自動的に確認しています。",
+  "人が結果を目視判定する形ではなく、assertで検証しています。",
+  "広い意味では機能確認でも、ここでは1関数を対象にするユニットテストが最も具体的です。",
+  "my_integrateという名前にintegrateがあっても、システム間の統合テストではありません。",
+  "入口から出口までアプリ全体を通すテストではありません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/notebooks/testing",
+ "references": [
+  "https://docs.databricks.com/aws/en/notebooks/testing",
+  "https://docs.pytest.org/en/stable/how-to/assert.html",
+  "https://docs.databricks.com/aws/en/dev-tools/databricks-connect/python/troubleshooting",
+  "https://docs.databricks.com/aws/en/developers/best-practices",
+  "https://docs.databricks.com/aws/en/files/python-unit-tests",
+  "https://docs.python.org/3/tutorial/floatingpoint.html",
+  "https://docs.pytest.org/en/stable/explanation/anatomy.html",
+  "https://docs.python.org/3/tutorial/floatingpoint.html?utm_source=chatgpt.com"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

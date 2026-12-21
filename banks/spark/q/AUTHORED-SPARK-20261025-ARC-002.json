@@ -1,0 +1,46 @@
+{
+ "stem": "A PySpark application runs on a remote cluster. A driver-side Python list named seen is captured by a function passed to an RDD foreach action. Each task appends identifiers to that list. After foreach finishes successfully, the driver list is still empty. Which explanation is correct?",
+ "options": [
+  "foreach is a transformation, so no tasks have executed yet.",
+  "Spark only copies mutations back when the list contains fewer than 1,000 elements.",
+  "Executor tasks modify serialized copies of the closure state, not the original list in the driver process.",
+  "The driver must enable broadcast joins before Python lists can be modified."
+ ],
+ "stem_ja": "A PySpark application runs on a remote cluster. A driver-side Python list named seen is captured by a function passed to an RDD foreach action. Each task appends identifiers to that list. After foreach finishes successfully, the driver list is still empty. Which explanation is correct?",
+ "options_ja": [
+  "foreach is a transformation, so no tasks have executed yet.",
+  "Spark only copies mutations back when the list contains fewer than 1,000 elements.",
+  "Executor tasks modify serialized copies of the closure state, not the original list in the driver process.",
+  "The driver must enable broadcast joins before Python lists can be modified."
+ ],
+ "explanation_ja": "executorで実行するclosureはdriverとは別の変数コピーを使う。外部listへの変更をdriver共有メモリへの書込みとして扱えない。",
+ "distractors_ja": [
+  "foreachはactionであり、成功終了までにtaskは実行される。",
+  "listの要素数で変更がdriverへ反映される仕組みはない。",
+  "正答。driverとexecutorは別processのためコピーの変更は戻らない。",
+  "broadcast joinはPython closureの可変状態共有を有効化しない。"
+ ],
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/rdd-programming-guide.html#understanding-closures"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/rdd-programming-guide.html#understanding-closures",
+ "validation": "公式文書と選択肢の整合性を確認。実行未検証。",
+ "revision": null,
+ "images": [],
+ "feedback_ja": {
+  "stem": "PySparkアプリケーションがリモートクラスターで動作しています。Driver側のseenというPythonリストを、RDDのforeachアクションに渡す関数のクロージャに含めています。各タスクはこのリストに識別子を追加します。foreachは正常終了しましたが、Driverのリストは空のままです。正しい説明はどれですか？",
+  "options": [
+   "foreachは変換なので、タスクはまだ実行されていない。",
+   "リストの要素数が1,000未満の場合だけ、Sparkは変更を元のリストに反映する。",
+   "Executorのタスクは、Driverプロセス内の元のリストではなく、シリアライズされたクロージャ状態のコピーを変更する。",
+   "Pythonリストを変更するには、Driverでブロードキャスト結合を有効にする必要がある。"
+  ],
+  "explanation": "タスクへ送られる関数と変数は、ドライバーとは別プロセスのコピーです。エグゼキューター内でリストを書き換えても、ドライバーの元リストへ変更は戻りません。",
+  "reasons": [
+   "foreachはactionであり、成功終了までにタスクは実行される。",
+   "listの要素数で変更がドライバーへ反映される仕組みはない。",
+   "ドライバーとエグゼキューターは別プロセスのためコピーの変更は戻らない。",
+   "broadcast joinはPython closureの可変状態共有を有効化しない。"
+  ]
+ }
+}

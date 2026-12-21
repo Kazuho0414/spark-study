@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nretrieval-index",
+ "stem_ja": "「retrieval-index」の意味として最も適切なものを選んでください。",
+ "options": [
+  "検索に使うインデックス",
+  "取得する・検索して取り出す",
+  "情報取得・検索の基盤",
+  "索引・インデックス・索引化する"
+ ],
+ "options_ja": [
+  "検索に使うインデックス",
+  "取得する・検索して取り出す",
+  "情報取得・検索の基盤",
+  "索引・インデックス・索引化する"
+ ],
+ "explanation_ja": "retrieval-index ＝ 検索に使うインデックス。\nretrieve＝取り出す、retain＝保持する。取得と保持を混同しない。",
+ "distractors_ja": [
+  "正解。retrieval-index は「検索に使うインデックス」です。",
+  "これは retrieve の意味です。retrieval-index は「検索に使うインデックス」です。",
+  "これは retrieval-infrastructure の意味です。retrieval-index は「検索に使うインデックス」です。",
+  "これは index の意味です。retrieval-index は「検索に使うインデックス」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

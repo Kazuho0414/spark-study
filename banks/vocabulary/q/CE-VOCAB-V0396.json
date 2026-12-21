@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nmode",
+ "stem_ja": "「mode」の意味として最も適切なものを選んでください。",
+ "options": [
+  "モデル・LLM",
+  "深さ・詳しさ",
+  "古くなった・現行仕様に合わない",
+  "モード・方式"
+ ],
+ "options_ja": [
+  "モデル・LLM",
+  "深さ・詳しさ",
+  "古くなった・現行仕様に合わない",
+  "モード・方式"
+ ],
+ "explanation_ja": "mode ＝ モード・方式。",
+ "distractors_ja": [
+  "これは model の意味です。mode は「モード・方式」です。",
+  "これは depth の意味です。mode は「モード・方式」です。",
+  "これは outdated の意味です。mode は「モード・方式」です。",
+  "正解。mode は「モード・方式」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

@@ -1,0 +1,31 @@
+{
+ "stem": "A data engineering team is migrating from a legacy Hadoop platform that stores data in ORC and RCFile formats. After converting a representative dataset to Delta Lake, benchmark queries run substantially faster and scan fewer files. The Delta query plans use shuffle hash joins, whereas the legacy queries use sort-merge joins.\n\nWhich optimization most directly explains why the Delta Lake queries scan less data and perform better?",
+ "options": [
+  "A. The ORC tables use dynamic data skipping but cannot use dynamic file pruning.",
+  "B. The Delta Lake tables can use dynamic file pruning to eliminate files that cannot contain matching rows.",
+  "C. Delta Lake performs data skipping exclusively through its vectorized Parquet reader.",
+  "D. A shuffle hash join is always faster than a sort-merge join."
+ ],
+ "stem_ja": "データエンジニアリングチームは、ORC・RCFileを使う旧Hadoop基盤から移行しています。代表データをDelta Lakeへ変換したところ、ベンチマークが大幅に速くなり、読むファイルも減りました。Deltaの計画はshuffle hash join、旧計画はsort-merge joinを使っています。\n\nDeltaクエリの読取り量減少と性能改善を最も直接説明する最適化はどれですか。",
+ "options_ja": [
+  "ORCは動的データスキッピングを使うが、動的ファイルプルーニングは使えない。",
+  "Delta Lakeで動的ファイルプルーニングを使い、一致行を含まないファイルを除ける。",
+  "Delta Lakeはベクトル化Parquetリーダーだけでデータスキッピングを行う。",
+  "shuffle hash joinはsort-merge joinより常に速い。"
+ ],
+ "explanation_ja": "ファイルの読取りが減った点が手掛かりです。動的ファイルプルーニングは結合時の情報などを使い、条件に一致しないファイルの走査を減らします。結合方式の名前だけから速度を断定できません。「行を速く読む」と「ファイル自体を読まない」は別の最適化です。",
+ "distractors_ja": [
+  "旧形式についての一律の制限を述べるだけで、観測したDelta側のファイル削減を直接説明しません。",
+  "実行時の条件から不要なファイルを除外し、スキャン量を削減する効果を説明できます。",
+  "スキッピングはDeltaのファイル統計などを利用し、Parquetリーダーのベクトル化だけではありません。",
+  "性能はデータ量・分布・メモリなどに依存し、常に一方が速いとは言えません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/optimizations/dynamic-file-pruning",
+ "references": [
+  "https://docs.databricks.com/aws/en/optimizations/dynamic-file-pruning",
+  "https://docs.databricks.com/aws/en/tables/data-skipping",
+  "https://docs.databricks.com/aws/en/lakehouse-architecture/performance-efficiency/best-practices"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

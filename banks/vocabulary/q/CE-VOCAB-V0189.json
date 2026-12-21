@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nstrategy",
+ "stem_ja": "「strategy」の意味として最も適切なものを選んでください。",
+ "options": [
+  "〜ではなく・〜よりもむしろ",
+  "タグ・分類ラベル",
+  "分類・カテゴリー",
+  "方針・戦略"
+ ],
+ "options_ja": [
+  "〜ではなく・〜よりもむしろ",
+  "タグ・分類ラベル",
+  "分類・カテゴリー",
+  "方針・戦略"
+ ],
+ "explanation_ja": "strategy ＝ 方針・戦略。",
+ "distractors_ja": [
+  "これは rather than の意味です。strategy は「方針・戦略」です。",
+  "これは tag の意味です。strategy は「方針・戦略」です。",
+  "これは category の意味です。strategy は「方針・戦略」です。",
+  "正解。strategy は「方針・戦略」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\ndispatch",
+ "stem_ja": "「dispatch」の意味として最も適切なものを選んでください。",
+ "options": [
+  "派遣する・処理を振り分ける・振り分け役",
+  "統合する・情報をまとめて結論を作る",
+  "捨てる・破棄する",
+  "調べる・点検する・検査"
+ ],
+ "options_ja": [
+  "派遣する・処理を振り分ける・振り分け役",
+  "統合する・情報をまとめて結論を作る",
+  "捨てる・破棄する",
+  "調べる・点検する・検査"
+ ],
+ "explanation_ja": "dispatch ＝ 派遣する・処理を振り分ける・振り分け役。\nrouteは振分け、orchestrateは全体統括、synthesizeは結果の統合。",
+ "distractors_ja": [
+  "正解。dispatch は「派遣する・処理を振り分ける・振り分け役」です。",
+  "これは synthesize の意味です。dispatch は「派遣する・処理を振り分ける・振り分け役」です。",
+  "これは discard の意味です。dispatch は「派遣する・処理を振り分ける・振り分け役」です。",
+  "これは inspect の意味です。dispatch は「派遣する・処理を振り分ける・振り分け役」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

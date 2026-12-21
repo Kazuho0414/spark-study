@@ -1,0 +1,30 @@
+{
+ "stem": "Before deploying a finance agent, a team must choose which of 400 tables in Unity Catalog the agent may retrieve from. Data stewards have already flagged the trusted tables in Unity Catalog.\n\nHow should the team find them?",
+ "options": [
+  "Open each table's Lineage tab and keep the tables that have the most downstream consumers.",
+  "Query the information schema for tables whose comment contains the word trusted.",
+  "Search the workspace with type:table certificationStatus:certified to list them.",
+  "Sort the tables by recent query activity and keep the ones used most often."
+ ],
+ "source_explanation": "Unity Catalog records the stewards' verdict in the system.certification_status governed tag, with the values certified and deprecated.\n\nWorkspace search can filter on it, so the team gets the authoritative list directly instead of guessing from lineage, comments or popularity. That list then becomes the allow-list for the agent's grants and tools.\n\nIn practice: certify authoritative assets first, then build the agent's retrieval scope from the certified set.\n\nResources:\n• [Databricks Docs — Flag data as certified or deprecated](https://docs.databricks.com/aws/en/data-governance/unity-catalog/certify-deprecate-data)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://docs.databricks.com/aws/en/data-governance/unity-catalog/certify-deprecate-data"
+ ],
+ "stem_ja": "財務エージェントのデプロイ前に、チームはUnity Catalogの400テーブルのうち、どこから情報を取得してよいかを選ぶ必要があります。データ管理者はすでに、信頼できるテーブルをUnity Catalogでマークしています。\n\nどのように見つけるべきですか。",
+ "options_ja": [
+  "各テーブルのLineageタブを開き、下流の利用者が最も多いテーブルを残します。",
+  "コメントにtrustedという単語を含むテーブルを、情報スキーマで照会します。",
+  "ワークスペースでtype:table certificationStatus:certifiedを検索し、一覧を取得します。",
+  "最近のクエリ活動で並べ替え、最も頻繁に使われるテーブルを残します。"
+ ],
+ "explanation_ja": "管理者の認証結果はsystem.certification_statusという管理されたタグに記録され、certifiedとdeprecatedを使い分けます。検索のcertificationStatus条件で、明示的に認証された表を探せます。利用頻度・リネージ・自由記述から信頼性を推測せず、この集合を権限やツールの許可範囲の設計に使います。",
+ "distractors_ja": [
+  "利用先が多くても、その組織の認証基準を満たすと判断されたとは限りません。",
+  "コメントの自由な単語検索は、正式な認証タグの状態とは一致しません。",
+  "テーブル種別と認証状態を公式の検索条件として指定する方法です。",
+  "人気や最近の利用は、データ管理者が認証したかどうかの代わりにはなりません。"
+ ],
+ "validation": "提供されたMock Exam 1 問39。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

@@ -1,0 +1,36 @@
+{
+ "stem": "Several notebooks and scheduled jobs use the same classic all-purpose compute resource. An administrator wants to configure a supported Spark property for every workload running on that compute.\n\nWhich statement correctly describes the scope of Spark configuration properties on Databricks?",
+ "options": [
+  "A. The REST API can modify the Spark configuration of running compute without requiring a restart or disrupting active workloads.",
+  "B. A Spark property set inside one notebook automatically affects every SparkSession using the same compute.",
+  "C. Spark properties for all-purpose compute can be configured only through a global init script.",
+  "D. Spark properties configured at the compute level through the Compute UI apply to all notebooks and jobs running on that compute.",
+  "E. When the same modifiable property is configured at the compute and notebook levels, the notebook setting is always ignored."
+ ],
+ "stem_ja": "複数のノートブックとスケジュールされたジョブが、同じクラシックの汎用コンピュートを使用しています。管理者は、そのコンピュート上で動くすべてのワークロードに、サポートされるSparkプロパティを設定したいと考えています。\n\nDatabricksのSpark設定の適用範囲を正しく説明するものはどれですか。",
+ "options_ja": [
+  "REST APIを使えば、再起動も実行中ワークロードへの影響もなく、稼働中のコンピュートのSpark設定を変更できる。",
+  "あるノートブック内で設定したSparkプロパティは、同じコンピュート上のすべてのSparkSessionに自動的に適用される。",
+  "汎用コンピュートのSparkプロパティは、グローバルinitスクリプトからしか設定できない。",
+  "Compute UIでコンピュートレベルに設定したSparkプロパティは、そのコンピュート上で動くすべてのノートブックとジョブに適用される。",
+  "同じ変更可能なプロパティをコンピュートとノートブックの両方で設定した場合、ノートブック側の設定は常に無視される。"
+ ],
+ "explanation_ja": "共通の初期設定はコンピュートレベルへ置き、個別ノートブックの変更はそのSparkSessionの範囲と考えます。変更可能な設定はセッション側で上書きできるものもあるので、「コンピュート設定は必ず変更不能」とは覚えません。ここでは全ワークロードへの適用範囲を問うDが適切です。",
+ "distractors_ja": [
+  "コンピュートの構成変更には再起動が必要になるものがあり、無影響とは限りません。",
+  "ノートブック内の設定は、他の独立したSparkSessionへ自動伝播しません。",
+  "Compute UIやAPIでも設定でき、initスクリプトだけに限りません。",
+  "全体に適用する共通設定を、コンピュートレベルへ置く方法です。",
+  "変更可能なセッション設定まで常に無視される、という説明は誤りです。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/compute/clusters-manage",
+ "references": [
+  "https://docs.databricks.com/aws/en/compute/clusters-manage",
+  "https://docs.databricks.com/aws/en/spark/conf",
+  "https://docs.databricks.com/aws/en/compute/configure",
+  "https://docs.databricks.com/aws/en/pyspark/reference/classes/runtimeconfig",
+  "https://docs.databricks.com/aws/en/compute/use-compute"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

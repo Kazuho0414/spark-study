@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\narchitecture",
+ "stem_ja": "「architecture」の意味として最も適切なものを選んでください。",
+ "options": [
+  "ほとんど変更されない",
+  "厳格な・厳密に",
+  "構成・アーキテクチャ",
+  "引数・パラメーター"
+ ],
+ "options_ja": [
+  "ほとんど変更されない",
+  "厳格な・厳密に",
+  "構成・アーキテクチャ",
+  "引数・パラメーター"
+ ],
+ "explanation_ja": "architecture ＝ 構成・アーキテクチャ。",
+ "distractors_ja": [
+  "これは rarely-changing の意味です。architecture は「構成・アーキテクチャ」です。",
+  "これは strict の意味です。architecture は「構成・アーキテクチャ」です。",
+  "正解。architecture は「構成・アーキテクチャ」です。",
+  "これは parameter の意味です。architecture は「構成・アーキテクチャ」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

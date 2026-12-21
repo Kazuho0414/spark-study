@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nterm",
+ "stem_ja": "「term」の意味として最も適切なものを選んでください。",
+ "options": [
+  "長期の・複数セッションをまたぐ",
+  "用語・期間・条件",
+  "〜より後で",
+  "短期の・同じスレッド内で使う"
+ ],
+ "options_ja": [
+  "長期の・複数セッションをまたぐ",
+  "用語・期間・条件",
+  "〜より後で",
+  "短期の・同じスレッド内で使う"
+ ],
+ "explanation_ja": "term ＝ 用語・期間・条件。",
+ "distractors_ja": [
+  "これは long-term の意味です。term は「用語・期間・条件」です。",
+  "正解。term は「用語・期間・条件」です。",
+  "これは after の意味です。term は「用語・期間・条件」です。",
+  "これは short-term の意味です。term は「用語・期間・条件」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

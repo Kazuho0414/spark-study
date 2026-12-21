@@ -1,0 +1,32 @@
+{
+ "stem": "A data engineer runs a PySpark aggregation that calculates total sales revenue for each region. The Spark execution plan shows substantial data movement between executors during the aggregation stage.\n\nWhich technique is the best available option for organizing the data by the aggregation key?",
+ "options": [
+  "A. Reduce the aggregated result to one partition by calling `coalesce(1)`.",
+  "B. Cache the original sales DataFrame before running the aggregation.",
+  "C. Broadcast the sales DataFrame before calculating regional totals.",
+  "D. Repartition the DataFrame using `region` before performing the aggregation."
+ ],
+ "stem_ja": "データエンジニアは、地域ごとの売上合計を計算するPySpark集計を実行します。実行計画では、集計ステージでエグゼキューター間の大量のデータ移動が見られます。\n\n選択肢のうち、集計キーに沿ってデータを配置する最も適切な手法はどれですか。",
+ "options_ja": [
+  "集計結果にcoalesce(1)を適用し、1パーティションへ減らす。",
+  "集計前に元の売上DataFrameをキャッシュする。",
+  "地域別集計の前に売上DataFrameをブロードキャストする。",
+  "集計前にregionを指定してDataFrameをrepartitionする。"
+ ],
+ "explanation_ja": "regionでrepartitionすると、同じ地域の行を同じパーティションへ集められます。ただしrepartition自体がシャッフルを発生させるため、「先にrepartitionすれば必ず総シャッフル量が減る」とは限りません。この設問は性能改善の保証ではなく、キーで明示的に配置する操作を識別する問題です。",
+ "distractors_ja": [
+  "集計後のパーティション数を減らすだけで、集計前のキー配置を整えません。",
+  "再利用時の再計算を減らせますが、同じregionの行を同じパーティションへ集める操作ではありません。",
+  "ブロードキャストは主に結合で使う手段であり、単一データセットの地域別配置を作りません。",
+  "regionをパーティションキーとして再配置します。ただしその処理自体にもシャッフルが必要です。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/pyspark/reference/classes/dataframe/repartition",
+ "references": [
+  "https://docs.databricks.com/aws/en/pyspark/reference/classes/dataframe/repartition",
+  "https://docs.databricks.com/aws/en/pyspark/reference/classes/dataframe/coalesce",
+  "https://spark.apache.org/docs/latest/sql-performance-tuning",
+  "https://spark.apache.org/docs/latest/tuning"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

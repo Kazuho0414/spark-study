@@ -1,0 +1,32 @@
+{
+ "stem": "A Lakeflow Job ingests data from three independent sources using three notebook tasks. Each task takes approximately one hour. During a scheduled run, two tasks succeed, but the third fails because its notebook was changed to require a new parameter that was not added to the task configuration.\n\nThe team must recover the failed ingestion as quickly as possible and prevent the same configuration failure during future scheduled runs.\n\nWhich action should the team take?",
+ "options": [
+  "A. Add the missing task parameter and manually start an entirely new job run.",
+  "B. Notify the notebook owner and wait for the owner to correct the configuration.",
+  "C. Repair the failed run by supplying the missing parameter only for that repair attempt.",
+  "D. Add the missing parameter to the saved task configuration and repair the failed run using the required parameter."
+ ],
+ "stem_ja": "Lakeflow Jobは、独立した3つのノートブックタスクで3ソースから取り込みます。各タスクは約1時間です。定期実行で2つは成功しましたが、残りはノートブックが要求する新パラメータをタスク設定へ追加し忘れたため失敗しました。\n\nできるだけ速く失敗分を復旧し、今後の定期実行で同じ設定エラーを防ぐ必要があります。\n\n行うべき対応はどれですか。",
+ "options_ja": [
+  "不足パラメータを追加し、ジョブ全体の新しい実行を手動開始する。",
+  "ノートブック所有者に通知し、所有者が設定を直すまで待つ。",
+  "今回の修復実行だけに不足パラメータを渡してRepairする。",
+  "保存されたタスク設定へ不足パラメータを追加し、必要なパラメータで失敗実行をRepairする。"
+ ],
+ "explanation_ja": "最速の復旧は成功分を残して失敗タスクだけをRepairすることです。さらに保存済みのタスク設定も直せば、次のスケジュールでも同じ入力不足を起こしません。今回だけパラメータを渡すと再発防止が欠けます。「一時的な復旧」と「永続設定の修正」の両方を選びます。",
+ "distractors_ja": [
+  "次回の設定は直せますが、成功した2タスクも再実行するため、最速の復旧ではありません。",
+  "設定を直せる担当者が対応し、Repairすればよく、待つだけでは迅速に復旧できません。",
+  "今回の実行は回復しても、保存設定が同じなら次回も同じエラーになります。",
+  "永続設定を直して再発を防ぎ、成功分を再計算せず失敗部分を修復できます。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/jobs/repair-job-failures",
+ "references": [
+  "https://docs.databricks.com/aws/en/jobs/repair-job-failures",
+  "https://docs.databricks.com/aws/en/jobs/configure-job",
+  "https://docs.databricks.com/aws/en/jobs/job-parameters",
+  "https://docs.databricks.com/aws/en/jobs/dynamic-value-references"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

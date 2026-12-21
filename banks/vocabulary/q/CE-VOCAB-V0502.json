@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nsatisfy",
+ "stem_ja": "「satisfy」の意味として最も適切なものを選んでください。",
+ "options": [
+  "特定する・識別子・識別",
+  "指定する・仕様・明示する",
+  "満たす・条件に適合する",
+  "開示する・開示"
+ ],
+ "options_ja": [
+  "特定する・識別子・識別",
+  "指定する・仕様・明示する",
+  "満たす・条件に適合する",
+  "開示する・開示"
+ ],
+ "explanation_ja": "satisfy ＝ 満たす・条件に適合する。\n対象が全部・片方・1つだけか、条件を満たす範囲を確認する。",
+ "distractors_ja": [
+  "これは identify の意味です。satisfy は「満たす・条件に適合する」です。",
+  "これは specify の意味です。satisfy は「満たす・条件に適合する」です。",
+  "正解。satisfy は「満たす・条件に適合する」です。",
+  "これは disclose の意味です。satisfy は「満たす・条件に適合する」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

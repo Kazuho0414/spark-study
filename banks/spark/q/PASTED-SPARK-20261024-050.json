@@ -1,0 +1,52 @@
+{
+ "stem": "A data engineering team is evaluating different technology stacks for big data processing. The team needs a framework that can process large-scale datasets, provide high-level APIs for SQL-based querying, and efficiently support both batch and streaming workloads.\n\nWhich two advantages of Apache Spark best satisfy these requirements? (Choose two.)",
+ "options": [
+  "A.\nIt operates using a serverless architecture, removing the need to manage clusters.",
+  "B.\nIt integrates seamlessly with web development frameworks for building front-end applications.",
+  "C.\nIt provides built-in distributed machine learning model training capabilities out of the box.",
+  "D.\nIt includes native support for SQL-based querying through Spark SQL.",
+  "E.\nIt offers mature APIs such as DataFrames and Datasets for structured data processing and manipulation."
+ ],
+ "explanation_ja": "SQLとstructured data APIが要件に対応する。MLlib自体は存在するがこの要件の主眼ではない。",
+ "distractors_ja": [
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/sql-programming-guide.html",
+ "source_explanation": "Correct Answers: D and E\n\nExplanation:\n\nThe requirements in the scenario are:\n\n- \nProcess large-scale datasets\n\n- \nProvide SQL-based querying\n\n- \nSupport batch and streaming workloads\n\n- \nProvide high-level APIs for structured data processing\n\nTwo Apache Spark capabilities that directly satisfy these requirements are Spark SQL and the DataFrame/Dataset APIs.\n\nD. It includes native support for SQL-based querying through Spark SQL.\n\nSpark SQL enables users to run SQL queries on large distributed datasets. It supports structured data processing using familiar SQL syntax and integrates with the Spark engine for distributed execution.\n\nSpark SQL also includes the Catalyst Optimizer, which improves query performance through optimizations such as:\n\n- \nPredicate pushdown\n\n- \nJoin optimization\n\n- \nColumn pruning\n\nExample:\n\n```\nSELECT region, SUM(sales)\nFROM transactions\nGROUP BY region\n```\n\nDocumentation:\n[https://spark.apache.org/docs/latest/sql-programming-guide.html](https://spark.apache.org/docs/latest/sql-programming-guide.html)\n\nE. It offers mature APIs such as DataFrames and Datasets for structured data processing and manipulation.\n\nSpark provides high-level APIs like DataFrames and Datasets that simplify large-scale data transformations. These APIs allow developers to perform operations such as:\n\n- \nFiltering\n\n- \nAggregations\n\n- \nJoins\n\n- \nTransformations\n\nExample:\n\n```\ndf.groupBy(\"region\").sum(\"sales\")\n```\n\nThese APIs are optimized using Spark’s execution engine and allow developers to build scalable batch and streaming pipelines.\n\nDocumentation:\n[https://spark.apache.org/docs/latest/sql-programming-guide.html#dataframes](https://spark.apache.org/docs/latest/sql-programming-guide.html#dataframes)\n\nWhy the other options are not the best choice:\n\nA. It operates using a serverless architecture, removing the need to manage clusters.\nApache Spark requires cluster resources (or local mode) and is not inherently serverless.\n\nB. It integrates seamlessly with web development frameworks for building front-end applications.\nSpark is designed for data processing and analytics, not for building front-end applications.\n\nC. It provides built-in distributed machine learning model training capabilities out of the box.\nSpark MLlib does provide machine learning features, but this capability does not directly address the requirements of SQL querying and structured data processing stated in the scenario.\n\nNeed-to-know foundational concept:\n\nSpark provides multiple modules for different workloads:\n\n- \nSpark SQL → Structured data processing and SQL queries\n\n- \nDataFrames / Datasets → High-level APIs for transformations\n\n- \nStructured Streaming → Streaming workloads\n\n- \nMLlib → Machine learning\n\n- \nGraphX → Graph analytics\n\nFor structured analytics pipelines involving SQL and transformations, Spark SQL and DataFrame APIs are the primary components used.",
+ "source_option_explanations": [
+  "A. It operates using a serverless architecture, removing the need to manage clusters.\nApache Spark requires cluster resources (or local mode) and is not inherently serverless.",
+  "B. It integrates seamlessly with web development frameworks for building front-end applications.\nSpark is designed for data processing and analytics, not for building front-end applications.",
+  "C. It provides built-in distributed machine learning model training capabilities out of the box.\nSpark MLlib does provide machine learning features, but this capability does not directly address the requirements of SQL querying and structured data processing stated in the scenario.",
+  "D. It includes native support for SQL-based querying through Spark SQL.\n\nSpark SQL enables users to run SQL queries on large distributed datasets. It supports structured data processing using familiar SQL syntax and integrates with the Spark engine for distributed execution.\n\nSpark SQL also includes the Catalyst Optimizer, which improves query performance through optimizations such as:\n\n- \nPredicate pushdown\n\n- \nJoin optimization\n\n- \nColumn pruning\n\nExample:\n\n```\nSELECT region, SUM(sales)\nFROM transactions\nGROUP BY region\n```",
+  "E. It offers mature APIs such as DataFrames and Datasets for structured data processing and manipulation.\n\nSpark provides high-level APIs like DataFrames and Datasets that simplify large-scale data transformations. These APIs allow developers to perform operations such as:\n\n- \nFiltering\n\n- \nAggregations\n\n- \nJoins\n\n- \nTransformations\n\nExample:\n\n```\ndf.groupBy(\"region\").sum(\"sales\")\n```"
+ ],
+ "references": [
+  "https://spark.apache.org/docs/latest/sql-programming-guide.html",
+  "https://spark.apache.org/docs/latest/sql-programming-guide.html#dataframes"
+ ],
+ "images": [],
+ "revision": null,
+ "validation": "設問・全選択肢を静的確認。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "データエンジニアリングチームが、ビッグデータ処理に使う技術構成を比較しています。大規模データセットを処理し、SQLによる問い合わせの高水準APIを提供し、バッチとストリーミングの両方の処理を効率よくサポートする基盤が必要です。\n\nこの要件を最もよく満たすApache Sparkの利点を2つ選んでください。",
+  "options": [
+   "サーバーレスの仕組みで動くため、クラスターを管理する必要がない。",
+   "フロントエンドアプリケーションを作るためのWeb開発フレームワークと容易に連携する。",
+   "分散した機械学習モデルの学習機能が標準で組み込まれている。",
+   "Spark SQLを通じ、SQLによる問い合わせを標準でサポートする。",
+   "構造化データの処理と操作のため、DataFrameやDatasetなどの成熟したAPIを提供する。"
+  ],
+  "explanation": "SQLと構造化データのAPIが、今回の処理要件に直結します。Sparkを使うことと、特定サービスのserverless構成を使うことは同じではありません。",
+  "reasons": [
+   "Apache Sparkそのものが常にserverlessであるわけではありません。",
+   "今回の要件はフロントエンド開発ではありません。",
+   "機械学習機能はありますが、提示された要件の中心ではありません。",
+   "SQLによる問合せという要件に対応します。",
+   "大規模データの変換や集約を高水準APIで記述できます。"
+  ]
+ }
+}

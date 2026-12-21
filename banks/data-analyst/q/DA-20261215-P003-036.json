@@ -1,0 +1,29 @@
+{
+ "stem": "An analyst needs to locate Unity Catalog tables carrying the exact tag key `confidential` before reviewing their permissions. What should they enter in the Databricks workspace search bar?",
+ "options": [
+  "`confidential:true`",
+  "`tag=confidential`",
+  "`tag:confidential`",
+  "`search tag = ‘confidential’`"
+ ],
+ "source_explanation": "Correct Answer\n\nC. `tag:confidential`\n\nExam Reasoning Explanation\n\nThe question supplies a tag key, not a tag value. Databricks documents `tag:<tag_key>` as the workspace search syntax for a key-only search. Substituting `confidential` gives option C.\n\nKey Exam Clues\n\n- “Exact tag key” — technical signal: Search by key alone, without assuming a value.\n\n- “Workspace search bar” — hard constraint: Use workspace search syntax rather than a SQL statement.\n\nWhy This Is Correct\n\n`tag:confidential` finds searchable objects carrying the `confidential` tag key. On the results page, the analyst can select the Tables type to focus on tables. Results are limited to objects the analyst has permission to discover.\n\nWhy the Other Options Are Not the Best Fit\n\n- Option A — Incorrect: It omits the required `tag:` prefix and assumes a `true` value that the question does not specify.\n\n- Option B — Incorrect: Workspace tag search uses a colon after `tag`, not an equals sign.\n\n- Option D — Incorrect: This is neither the documented workspace search expression nor a command for searching tags.\n\nExam Trap\n\nA tag key and its value are separate. If the requirement specified the key `confidential` and the value `true`, the documented form would be `tag:confidential:true`; searching the key alone does not distinguish between its possible values.\n\nFoundation Concept\n\nUnity Catalog tags are metadata with a key and an optional value. Workspace search can match an exact key with `tag:<key>` or an exact key–value pair with `tag:<key>:<value>`.\n\nReal-World Connection\n\nThe analyst can search for `tag:confidential`, filter the results to tables, and inspect each visible table’s permissions. The tag helps locate assets; it does not itself grant the analyst access to inspect every table.\n\nMemory Hook\n\nSearch a tag key with `tag:<key>`; add `:<value>` only when the value matters.\n\n30-Second Exam Takeaway\n\nFor Unity Catalog tag searches in the workspace bar, recognize the `tag:` prefix. A key-only question calls for `tag:<tag_key>`.\n\nOfficial References\n\n[Databricks — Search for workspace objects:](https://docs.databricks.com/aws/en/search)\n\nSupports: The exact tag search syntax, the Tables result filter, and search visibility limits.\n\n[Databricks — Apply tags to Unity Catalog securable objects:](https://docs.databricks.com/aws/en/database-objects/tags)\n\nSupports: The distinction between tag keys and optional values.\n\n[Databricks — Certified Data Analyst Associate exam guide:](https://www.databricks.com/sites/default/files/2025-10/databricks-certified-data-analyst-associate-oct-2025.pdf)\n\nSupports: The Managing Data objectives covering Unity Catalog data discovery and tagging.",
+ "source_option_explanations": [
+  "Option A — Incorrect: It omits the required `tag:` prefix and assumes a `true` value that the question does not specify.",
+  "Option B — Incorrect: Workspace tag search uses a colon after `tag`, not an equals sign.",
+  "Correct Answer\n\nC. `tag:confidential`\n\nExam Reasoning Explanation\n\nThe question supplies a tag key, not a tag value. Databricks documents `tag:<tag_key>` as the workspace search syntax for a key-only search. Substituting `confidential` gives option C.\n\nKey Exam Clues\n\n- “Exact tag key” — technical signal: Search by key alone, without assuming a value.\n\n- “Workspace search bar” — hard constraint: Use workspace search syntax rather than a SQL statement.\n\nWhy This Is Correct\n\n`tag:confidential` finds searchable objects carrying the `confidential` tag key. On the results page, the analyst can select the Tables type to focus on tables. Results are limited to objects the analyst has permission to discover.",
+  "Option D — Incorrect: This is neither the documented workspace search expression nor a command for searching tags."
+ ],
+ "references": [
+  "https://docs.databricks.com/aws/en/search",
+  "https://docs.databricks.com/aws/en/database-objects/tags"
+ ],
+ "source_url": "https://www.udemy.com/course/databricks-certified-data-analyst-associate-practice-tests-z/",
+ "explanation_ja": "回答後の英語原文解説を参照してください。",
+ "distractors_ja": [
+  "原文解説を参照してください。",
+  "原文解説を参照してください。",
+  "原文解説を参照してください。",
+  "原文解説を参照してください。"
+ ],
+ "validation": "添付の英語原文と正答キーを保持。日本語の全文訳は未収録。原資料に由来する旧UI・用語を含みます。"
+}

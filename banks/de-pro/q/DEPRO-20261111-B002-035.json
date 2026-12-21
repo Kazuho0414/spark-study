@@ -1,0 +1,35 @@
+{
+ "stem": "When Spark reads data from file-based sources such as Parquet, JSON, CSV, or ORC, which configuration directly controls the maximum number of bytes Spark packs into a single input partition?",
+ "options": [
+  "A. `spark.sql.files.maxPartitionBytes`",
+  "B. `spark.sql.autoBroadcastJoinThreshold`",
+  "C. `spark.sql.files.openCostInBytes`",
+  "D. `spark.sql.adaptive.coalescePartitions.minPartitionNum`",
+  "E. `spark.sql.adaptive.advisoryPartitionSizeInBytes`"
+ ],
+ "stem_ja": "SparkがParquet、JSON、CSV、ORCなどのファイルソースを読み取るとき、1つの入力パーティションへまとめる最大バイト数を直接制御する設定はどれですか。",
+ "options_ja": [
+  "`spark.sql.files.maxPartitionBytes`",
+  "`spark.sql.autoBroadcastJoinThreshold`",
+  "`spark.sql.files.openCostInBytes`",
+  "`spark.sql.adaptive.coalescePartitions.minPartitionNum`",
+  "`spark.sql.adaptive.advisoryPartitionSizeInBytes`"
+ ],
+ "explanation_ja": "ファイル入力の分割サイズはspark.sql.files.maxPartitionBytesです。値を小さくすると一般に入力パーティションが増え、大きくすると減る方向に働きます。ブロードキャストの閾値やAQEのシャッフルサイズ設定とは、制御する段階が違います。",
+ "distractors_ja": [
+  "ファイルスキャンで、1つの入力パーティションにまとめるバイト数を制御します。",
+  "小さい側をブロードキャストする判断の閾値で、入力ファイル分割ではありません。",
+  "ファイルを開くコストの見積りであり、求める最大サイズの直接指定ではありません。",
+  "AQEのパーティション統合に関する設定で、ファイル入力の上限ではありません。",
+  "主にAQEのシャッフル後の目標サイズで、ファイル入力の分割とは異なります。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/sql/language-manual/parameters/max_partition_bytes",
+ "references": [
+  "https://docs.databricks.com/aws/en/sql/language-manual/parameters/max_partition_bytes",
+  "https://spark.apache.org/docs/latest/sql-performance-tuning.html",
+  "https://docs.databricks.com/aws/en/optimizations/aqe",
+  "https://docs.databricks.com/aws/en/spark/conf"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

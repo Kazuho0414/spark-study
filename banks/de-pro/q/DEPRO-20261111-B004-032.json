@@ -1,0 +1,34 @@
+{
+ "stem": "An organization is migrating thousands of production tables and views into a Databricks lakehouse using the medallion architecture:\n\n- \nBronze contains raw data, including PII, and is primarily used by data engineers.\n\n- \nSilver contains validated and pseudonymized data used by engineering and machine-learning teams.\n\n- \nGold contains anonymized aggregates used for BI and reporting.\n\nWhich design best supports least-privilege access, data discovery, and manageable storage organization?",
+ "options": [
+  "A. Organize Bronze, Silver, and Gold objects into separate schemas so privileges can be granted at the schema level and managed storage locations can be separated.",
+  "B. Place objects anywhere because schemas are only logical constructs and do not affect security or discoverability.",
+  "C. Store all production objects in one schema and grant every user access to simplify discovery.",
+  "D. Store all managed tables in the default schema and DBFS root because this provides the strongest security."
+ ],
+ "stem_ja": "組織は、数千の本番テーブルとビューを、メダリオンアーキテクチャのDatabricksレイクハウスへ移行しています。\n\n- BronzeはPIIを含む生データで、主にデータエンジニアが使用します。\n- Silverは検証・仮名化したデータで、エンジニアリングと機械学習チームが使います。\n- Goldは匿名化した集計で、BIとレポートで使います。\n\n最小権限、データ探索、管理しやすいストレージ構成を最もよく支える設計はどれですか。",
+ "options_ja": [
+  "Bronze、Silver、Goldを別スキーマへ整理し、スキーマ単位で権限を与え、マネージドストレージの場所も分離できるようにする。",
+  "スキーマは論理的なだけでセキュリティや探索性に影響しないため、どこへ置いてもよい。",
+  "探索を簡単にするため、全本番オブジェクトを1スキーマへ置き、全ユーザーへアクセスを与える。",
+  "最も安全なので、全マネージドテーブルを既定スキーマとDBFSルートに置く。"
+ ],
+ "explanation_ja": "品質と利用者の異なる層をスキーマへ分ければ、必要な範囲へ権限を与えやすく、名前からデータを見つけやすくなります。保存先の設計も分離できます。PIIがあるBronzeまで全員に読ませるのではなく、利用目的に応じた境界を作ることが重要です。",
+ "distractors_ja": [
+  "データの層と利用者に沿った権限・発見・保存先の管理境界を作れます。",
+  "スキーマは権限付与や探索のまとまりとして重要で、影響しないという説明は誤りです。",
+  "全員へアクセスを与えると、PII等への最小権限を満たしません。",
+  "既定スキーマやDBFSルートへ集約するだけで最も安全になるわけではありません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/lakehouse/medallion",
+ "references": [
+  "https://docs.databricks.com/aws/en/lakehouse/medallion",
+  "https://docs.databricks.com/aws/en/data-governance/unity-catalog/securable-objects",
+  "https://docs.databricks.com/aws/en/lakehouse-architecture/data-governance/best-practices",
+  "https://docs.databricks.com/aws/en/lakehouse-architecture/deployment-guide/unity-catalog",
+  "https://docs.databricks.com/aws/en/connect/unity-catalog/cloud-storage/managed-storage",
+  "https://docs.databricks.com/aws/en/data-governance/unity-catalog/access-control/privileges-reference"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

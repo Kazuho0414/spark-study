@@ -1,0 +1,57 @@
+{
+ "stem": "A data engineer needs to write a Streaming DataFrame to Parquet files.\n\nThe code template is as follows:\n\n```\ndf\n.writeStream\n// -- insert code here --\n.option(\"checkpointLocation\", \"path/to/checkpoint/dir\")\n.start()\n```\n\nWhich code fragment should be inserted to correctly write the streaming output as Parquet files?",
+ "options": [
+  "A.\n.format(\"parquet\")\n.option(\"location\", \"path/to/destination/dir\")",
+  "B.\n.format(\"format\", \"parquet\")\n.option(\"destination\", \"path/to/destination/dir\")",
+  "C.\n.format(\"format\", \"parquet\")\n.option(\"location\", \"path/to/destination/dir\")",
+  "D.\n.format(\"parquet\")\n.option(\"path\", \"path/to/destination/dir\")"
+ ],
+ "explanation_ja": "streamingファイル出力はformatとpathを指定し、checkpointLocationはoptionで渡す。",
+ "distractors_ja": [
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.ss/api/pyspark.sql.streaming.DataStreamWriter.option.html",
+ "source_explanation": null,
+ "source_option_explanations": null,
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.ss/api/pyspark.sql.streaming.DataStreamWriter.option.html"
+ ],
+ "images": [],
+ "revision": {
+  "id": "20261025-r1",
+  "reason": "PySpark DataStreamWriterにcheckpointLocationメソッドはない。optionで指定する。",
+  "sources": [
+   "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.ss/api/pyspark.sql.streaming.DataStreamWriter.option.html"
+  ],
+  "original_stem": "A data engineer needs to write a Streaming DataFrame to Parquet files.\n\nThe code template is as follows:\n\n```\ndf\n.writeStream\n// -- insert code here --\n.checkpointLocation(\"path/to/checkpoint/dir\")\n.start()\n```\n\nWhich code fragment should be inserted to correctly write the streaming output as Parquet files?",
+  "original_options": [
+   "A.\n.format(\"parquet\")\n.option(\"location\", \"path/to/destination/dir\")",
+   "B.\n.format(\"format\", \"parquet\")\n.option(\"destination\", \"path/to/destination/dir\")",
+   "C.\n.format(\"format\", \"parquet\")\n.option(\"location\", \"path/to/destination/dir\")",
+   "D.\n.format(\"parquet\")\n.option(\"path\", \"path/to/destination/dir\")"
+  ],
+  "original_correct": [
+   "D"
+  ]
+ },
+ "validation": "公式仕様に基づき訂正。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "データエンジニアは、Streaming DataFrameをParquetファイルに書き込む必要があります。\n\nコードのひな型は次のとおりです。\n\n```\ndf\n.writeStream\n// -- insert code here --\n.option(\"checkpointLocation\", \"path/to/checkpoint/dir\")\n.start()\n```\n\nストリーミング出力をParquetファイルとして正しく書き込むには、どのコード片を挿入すべきですか？",
+  "options": [
+   ".format(\"parquet\")\n.option(\"location\", \"path/to/destination/dir\")",
+   ".format(\"format\", \"parquet\")\n.option(\"destination\", \"path/to/destination/dir\")",
+   ".format(\"format\", \"parquet\")\n.option(\"location\", \"path/to/destination/dir\")",
+   ".format(\"parquet\")\n.option(\"path\", \"path/to/destination/dir\")"
+  ],
+  "explanation": "ファイルシンクの形式はformat('parquet')、出力先はpathで指定します。checkpointLocationは復旧用の保存先で、出力データのpathとは役割が異なります。",
+  "reasons": [
+   "出力先を指定するキーはlocationではなくpathです。",
+   "formatの引数と出力先オプションがどちらも誤りです。",
+   "formatは形式名を1つ渡し、出力先はpathに指定します。",
+   "Parquetファイルシンクの正しい形式と出力先の指定です。"
+  ]
+ }
+}

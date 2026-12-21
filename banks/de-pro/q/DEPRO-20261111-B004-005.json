@@ -1,0 +1,51 @@
+{
+ "stem": "A Unity Catalog table named `users` contains an `ssn` column classified as personally identifiable information. A SQL masking function named `ssn_mask` has already been created. It returns the original SSN for authorized HR administrators and `***-**-****` for everyone else.\n\nWhich statement correctly attaches this function to the existing `ssn` column?",
+ "options": [
+  "A. Create the `users` table without the `ssn` column, and then use `CREATE COLUMN` and `CREATE MASK`.",
+  "B. Create the `ssn` column and place the group-membership expression directly in an `ALTER COLUMN ... CREATE MASK` statement.",
+  "C. Define `ssn` as an integer column using the `MASKED` keyword.",
+  "D. Apply the existing masking function to the existing compatible ssn column using ALTER COLUMN ... SET MASK."
+ ],
+ "stem_ja": "Unity Catalogのusersテーブルに、個人情報として分類されたssn列があります。SQLマスキング関数ssn_maskは作成済みで、権限を持つHR管理者には元のSSN、それ以外には***-**-****を返します。\n\n既存のssn列へこの関数を正しく設定する文はどれですか。",
+ "options_ja": [
+  "ssn列のないusersテーブルを作り、CREATE COLUMNとCREATE MASKを使う。",
+  "ssn列を作成し、ALTER COLUMN ... CREATE MASK文へグループ所属の式を直接置く。",
+  "MASKEDキーワードを使ってssnを整数列として定義する。",
+  "既存の互換性のあるssn列へ、ALTER COLUMN ... SET MASKで既存のマスキング関数を適用する。"
+ ],
+ "explanation_ja": "既存列へ列マスク関数を付ける構文はALTER TABLE users ALTER COLUMN ssn SET MASK ssn_maskです。マスクのロジックはSQL関数に定義し、列にはその関数を関連付けます。表示にハイフン等を含むSSNは文字列として扱うのが適切です。",
+ "distractors_ja": [
+  "この用途のCREATE COLUMNやCREATE MASKという手順ではありません。既存列に関数を関連付けます。",
+  "関連付けの構文はSET MASKです。関数内の条件式をCREATE MASKへ直接書く形ではありません。",
+  "MASKEDという指定や整数型への変更でマスク関数を設定するものではありません。",
+  "文字列列に対しALTER COLUMN ... SET MASKで作成済み関数を設定する構文が対応します。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-ddl-column-mask",
+ "references": [
+  "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-ddl-column-mask",
+  "https://docs.databricks.com/aws/en/data-governance/unity-catalog/filters-and-masks/manually-apply",
+  "https://docs.databricks.com/aws/en/data-governance/unity-catalog/filters-and-masks",
+  "https://docs.databricks.com/aws/en/sql/language-manual/functions/is_member",
+  "https://docs.databricks.com/aws/en/sql/language-manual/functions/is_account_group_member",
+  "https://docs.databricks.com/aws/en/data-governance/unity-catalog/abac/policies"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。",
+ "revision": {
+  "id": "DEPRO-JA-20261111",
+  "reason": "既存列への関数関連付けを問うため、Dの不要な新規列作成を既存列へのSET MASKに最小修正。",
+  "original_correct": [
+   "D"
+  ],
+  "original_stem": "A Unity Catalog table named `users` contains an `ssn` column classified as personally identifiable information. A SQL masking function named `ssn_mask` has already been created. It returns the original SSN for authorized HR administrators and `***-**-****` for everyone else.\n\nWhich statement correctly attaches this function to the existing `ssn` column?",
+  "original_options": [
+   "A. Create the `users` table without the `ssn` column, and then use `CREATE COLUMN` and `CREATE MASK`.",
+   "B. Create the `ssn` column and place the group-membership expression directly in an `ALTER COLUMN ... CREATE MASK` statement.",
+   "C. Define `ssn` as an integer column using the `MASKED` keyword.",
+   "D. Create `ssn` as a string column and apply the function using `ALTER COLUMN ... SET MASK`."
+  ],
+  "sources": [
+   "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-ddl-column-mask"
+  ]
+ }
+}

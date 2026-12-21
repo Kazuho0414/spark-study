@@ -1,0 +1,46 @@
+{
+ "stem": "A data engineer is building a real-time analytics pipeline using Apache Spark Structured Streaming. The engineer wants the system to process incoming data in micro-batches that run at a fixed interval of 5 seconds. The trigger should control when each micro-batch execution starts.\n\nWhich code snippet satisfies this requirement?",
+ "options": [
+  "A.\n\n```\nquery = df.writeStream \\\n    .outputMode(\"append\") \\\n    .trigger(continuous=\"5 seconds\") \\\n    .start()\n```",
+  "B.\n\n```\nquery = df.writeStream \\\n    .outputMode(\"append\") \\\n    .trigger() \\\n    .start()\n```",
+  "C.\n\n```\nquery = df.writeStream \\\n    .outputMode(\"append\") \\\n    .trigger(processingTime=\"5 seconds\") \\\n    .start()\n```",
+  "D.\n\n```\nquery = df.writeStream \\\n    .outputMode(\"append\") \\\n    .trigger(processingTime=5000) \\\n    .start()\n```"
+ ],
+ "explanation_ja": "固定間隔のmicro-batchはprocessingTimeの文字列で指定する。continuousは別実行方式。",
+ "distractors_ja": [
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/structured-streaming-programming-guide.html#triggers",
+ "source_explanation": "Correct Answer: C.\n\nExplanation:\n\nIn Spark Structured Streaming, the trigger determines when each micro-batch is executed. To run micro-batches at a fixed interval, Spark provides the processing time trigger.\n\nThe correct syntax is:\n\n```\nquery = df.writeStream \\\n    .outputMode(\"append\") \\\n    .trigger(processingTime=\"5 seconds\") \\\n    .start()\n```\n\nExecution behavior:\n\n- \nSpark checks for new data every 5 seconds.\n\n- \nA micro-batch job is triggered at that interval.\n\n- \nEach batch processes any newly available data.\n\nThis is the most common trigger used for fixed-interval micro-batch streaming pipelines.\n\nOfficial documentation:\n[https://spark.apache.org/docs/latest/structured-streaming-programming-guide.html#triggers](https://spark.apache.org/docs/latest/structured-streaming-programming-guide.html#triggers)\n\nWhy the other options are not the best choice:\n\nA.\n\n```\n.trigger(continuous=\"5 seconds\")\n```\n\nThis refers to continuous processing mode, which is different from micro-batch processing and is used for low-latency continuous execution rather than fixed micro-batch scheduling.\n\nB.\n\n```\n.trigger()\n```\n\nThis uses the default trigger, which processes data as soon as possible rather than at a fixed interval.\n\nD.\n\n```\n.trigger(processingTime=5000)\n```\n\nThe `processingTime` parameter expects a time duration string such as `\"5 seconds\"` or `\"10 minutes\"`. Passing an integer like `5000` is not valid syntax.\n\nNeed-to-know foundational concept:\n\nSpark Structured Streaming supports several trigger types:\n\n- \nprocessingTime\n\n- \nRuns micro-batches at a fixed interval (most common)\n\n- \nonce\n\n- \nProcesses all available data once and stops\n\n- \navailableNow\n\n- \nProcesses all available data in micro-batches and stops\n\n- \ncontinuous\n\n- \nLow-latency continuous processing mode\n\nFor fixed micro-batch intervals, `processingTime` is the correct trigger configuration.",
+ "source_option_explanations": [
+  "A.\n\n```\n.trigger(continuous=\"5 seconds\")\n```\n\nThis refers to continuous processing mode, which is different from micro-batch processing and is used for low-latency continuous execution rather than fixed micro-batch scheduling.",
+  "B.\n\n```\n.trigger()\n```\n\nThis uses the default trigger, which processes data as soon as possible rather than at a fixed interval.",
+  "Correct Answer: C.\n\nExplanation:\n\nIn Spark Structured Streaming, the trigger determines when each micro-batch is executed. To run micro-batches at a fixed interval, Spark provides the processing time trigger.\n\nThe correct syntax is:\n\n```\nquery = df.writeStream \\\n    .outputMode(\"append\") \\\n    .trigger(processingTime=\"5 seconds\") \\\n    .start()\n```\n\nExecution behavior:\n\n- \nSpark checks for new data every 5 seconds.\n\n- \nA micro-batch job is triggered at that interval.\n\n- \nEach batch processes any newly available data.",
+  "D.\n\n```\n.trigger(processingTime=5000)\n```\n\nThe `processingTime` parameter expects a time duration string such as `\"5 seconds\"` or `\"10 minutes\"`. Passing an integer like `5000` is not valid syntax."
+ ],
+ "references": [
+  "https://spark.apache.org/docs/latest/structured-streaming-programming-guide.html#triggers"
+ ],
+ "images": [],
+ "revision": null,
+ "validation": "設問・全選択肢を静的確認。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "データエンジニアが、Apache Spark Structured Streamingでリアルタイム分析パイプラインを作成しています。到着するデータを、5秒という一定間隔で実行するマイクロバッチとして処理したいと考えています。トリガーで、各マイクロバッチの実行を開始するタイミングを制御する必要があります。\n\nこの要件を満たすコードはどれですか。",
+  "options": [
+   "```\nquery = df.writeStream \\\n    .outputMode(\"append\") \\\n    .trigger(continuous=\"5 seconds\") \\\n    .start()\n```",
+   "```\nquery = df.writeStream \\\n    .outputMode(\"append\") \\\n    .trigger() \\\n    .start()\n```",
+   "```\nquery = df.writeStream \\\n    .outputMode(\"append\") \\\n    .trigger(processingTime=\"5 seconds\") \\\n    .start()\n```",
+   "```\nquery = df.writeStream \\\n    .outputMode(\"append\") \\\n    .trigger(processingTime=5000) \\\n    .start()\n```"
+  ],
+  "explanation": "micro-batchの起動間隔にはprocessingTimeを使い、Pythonでは期間の文字列を渡します。処理が5秒以上かかった場合まで、必ず5秒ごとに重複起動するわけではありません。",
+  "reasons": [
+   "continuousは別の実行方式で、値はmicro-batchの起動間隔ではありません。",
+   "有効なtrigger指定がなく、5秒間隔を設定できません。",
+   "期間文字列でmicro-batchの間隔を指定しています。",
+   "このPython APIではprocessingTimeに整数を渡せません。"
+  ]
+ }
+}

@@ -1,0 +1,50 @@
+{
+ "stem": "A dynamic view uses the current user’s group membership to control row visibility:\n\n```\nCREATE VIEW user_ltv_no_minors AS\nSELECT email, age, ltv\nFROM user_ltv\nWHERE\n    CASE\n        WHEN is_member(\"auditing\") THEN TRUE\n        ELSE age >= 18\n    END;\n```\n\nWhat does an analyst who is not a member of the `auditing` group receive when querying the view?",
+ "options": [
+  "A. All three columns are returned with their original values, but only for rows where age is at least 18.",
+  "B. Rows for minors are returned, but their `age` values are replaced with `NULL`.",
+  "C. Every row is returned with `NULL` in the `age` column.",
+  "D. All three columns are returned with their original values, but only for rows where `age` is greater than 18."
+ ],
+ "stem_ja": "動的ビューが現在のユーザーのグループ所属に基づいて行の表示を制御します。\n\n```\nCREATE VIEW user_ltv_no_minors AS\nSELECT email, age, ltv\nFROM user_ltv\nWHERE\n    CASE\n        WHEN is_member(\"auditing\") THEN TRUE\n        ELSE age >= 18\n    END;\n```\n\nauditingグループに所属しないアナリストがビューをクエリすると、どの結果を受け取りますか。",
+ "options_ja": [
+  "ageが18以上の行についてのみ、3列すべてが元の値で返される。",
+  "未成年者の行も返されるが、そのageの値はNULLになる。",
+  "すべての行が返され、age列はNULLになる。",
+  "ageが18より大きい行についてのみ、3列すべてが元の値で返される。"
+ ],
+ "explanation_ja": "auditingのメンバーでなければWHEREのCASEはELSEのage >= 18になります。WHEREは行を絞るため、通過した行のemail・age・ltvは元の値です。満18歳も含み、NULLのageは通過しません。「行を除くWHERE」と「値を置き換えるマスク」を分けます。",
+ "distractors_ja": [
+  "ELSEのage >= 18に一致し、18歳の行も含む正しい結果です。",
+  "WHEREは行を除外する条件です。列値をNULLへ置換するマスキングではありません。",
+  "条件を満たさない行が除外されるので、全行を返してageをNULLにする動作ではありません。",
+  "age > 18は18歳を除外します。元の条件age >= 18には18歳を含めます。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-qry-select",
+ "references": [
+  "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-qry-select",
+  "https://docs.databricks.com/aws/en/sql/language-manual/functions/is_member",
+  "https://docs.databricks.com/aws/en/views/dynamic",
+  "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-qry-select-where",
+  "https://docs.databricks.com/en/sql/language-manual/functions/case"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。",
+ "revision": {
+  "id": "DEPRO-JA-20261111",
+  "reason": "型が不明なageで「17より大きい」と「18以上」を同値とする曖昧さを除き、選択肢Aを18以上へ修正。",
+  "original_correct": [
+   "A"
+  ],
+  "original_stem": "A dynamic view uses the current user’s group membership to control row visibility:\n\n```\nCREATE VIEW user_ltv_no_minors AS\nSELECT email, age, ltv\nFROM user_ltv\nWHERE\n    CASE\n        WHEN is_member(\"auditing\") THEN TRUE\n        ELSE age >= 18\n    END;\n```\n\nWhat does an analyst who is not a member of the `auditing` group receive when querying the view?",
+  "original_options": [
+   "A. All three columns are returned with their original values, but only for rows where `age` is greater than 17.",
+   "B. Rows for minors are returned, but their `age` values are replaced with `NULL`.",
+   "C. Every row is returned with `NULL` in the `age` column.",
+   "D. All three columns are returned with their original values, but only for rows where `age` is greater than 18."
+  ],
+  "sources": [
+   "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-qry-select"
+  ]
+ }
+}

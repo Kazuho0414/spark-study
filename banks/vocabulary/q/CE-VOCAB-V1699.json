@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nfx-rate",
+ "stem_ja": "「fx-rate」の意味として最も適切なものを選んでください。",
+ "options": [
+  "為替レート",
+  "純売上・控除後の収益",
+  "総売上・控除前の収益",
+  "パーセントポイント・割合同士の差"
+ ],
+ "options_ja": [
+  "為替レート",
+  "純売上・控除後の収益",
+  "総売上・控除前の収益",
+  "パーセントポイント・割合同士の差"
+ ],
+ "explanation_ja": "fx-rate ＝ 為替レート。\nnetは控除後、grossは控除前。割合・差額・合計も区別する。",
+ "distractors_ja": [
+  "正解。fx-rate は「為替レート」です。",
+  "これは net-revenue の意味です。fx-rate は「為替レート」です。",
+  "これは gross-revenue の意味です。fx-rate は「為替レート」です。",
+  "これは percentage-point の意味です。fx-rate は「為替レート」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

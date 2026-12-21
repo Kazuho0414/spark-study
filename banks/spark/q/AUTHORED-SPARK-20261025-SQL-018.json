@@ -1,0 +1,46 @@
+{
+ "stem": "A database named reporting contains permanent tables sales_daily, sales_monthly, archive_2025, and users. There are no temporary views. An engineer wants a catalog listing of table names that start with sales or archive, without querying their data. Which Spark SQL command uses the SHOW TABLES matching syntax correctly?",
+ "options": [
+  "DESCRIBE TABLE reporting.sales*",
+  "SHOW TABLES IN reporting WHERE tableName LIKE 'sales%' OR tableName LIKE 'archive%'",
+  "SHOW TABLES IN reporting LIKE 'sales%|archive%'",
+  "SHOW TABLES IN reporting LIKE 'sales*|archive*'"
+ ],
+ "stem_ja": "A database named reporting contains permanent tables sales_daily, sales_monthly, archive_2025, and users. There are no temporary views. An engineer wants a catalog listing of table names that start with sales or archive, without querying their data. Which Spark SQL command uses the SHOW TABLES matching syntax correctly?",
+ "options_ja": [
+  "DESCRIBE TABLE reporting.sales*",
+  "SHOW TABLES IN reporting WHERE tableName LIKE 'sales%' OR tableName LIKE 'archive%'",
+  "SHOW TABLES IN reporting LIKE 'sales%|archive%'",
+  "SHOW TABLES IN reporting LIKE 'sales*|archive*'"
+ ],
+ "explanation_ja": "SHOW TABLESのLIKE patternは通常のSQL LIKEと異なる。*は任意長の文字、|は複数patternの代替を表すのでsales*|archive*で両prefixを列挙できる。",
+ "distractors_ja": [
+  "DESCRIBEは単一tableの説明であり、このwildcardによる一覧を取得する構文ではない。",
+  "SHOW TABLES文にこのWHERE句は追加できない。",
+  "SHOW TABLESのpatternで%はSQL LIKEのワイルドカードとして働かない。",
+  "正解。*と|を使うSHOW TABLESの構文に合う。"
+ ],
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/sql-ref-syntax-aux-show-tables.html"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/sql-ref-syntax-aux-show-tables.html",
+ "validation": "公式文書と選択肢の整合性を確認。実行未検証。",
+ "revision": null,
+ "images": [],
+ "feedback_ja": {
+  "stem": "reportingというデータベースには、永続テーブルsales_daily、sales_monthly、archive_2025、usersがあります。一時ビューはありません。エンジニアはデータをクエリせず、salesまたはarchiveで始まるテーブル名をカタログから一覧取得したいと考えています。SHOW TABLESの照合構文を正しく使うSpark SQLコマンドはどれですか？",
+  "options": [
+   "DESCRIBE TABLE reporting.sales*",
+   "SHOW TABLES IN reporting WHERE tableName LIKE 'sales%' OR tableName LIKE 'archive%'",
+   "SHOW TABLES IN reporting LIKE 'sales%|archive%'",
+   "SHOW TABLES IN reporting LIKE 'sales*|archive*'"
+  ],
+  "explanation": "SHOW TABLESのLIKEでは、任意長の一致に*、候補の区切りに|を使います。通常のSQL述語LIKEの%と混同せず、sales*|archive*と指定します。",
+  "reasons": [
+   "DESCRIBEは単一tableの説明であり、このwildcardによる一覧を取得する構文ではない。",
+   "SHOW TABLES文にこのWHERE句は追加できない。",
+   "SHOW TABLESのpatternで%はSQL LIKEのワイルドカードとして働かない。",
+   "*と|を使うSHOW TABLESの構文に合う。"
+  ]
+ }
+}

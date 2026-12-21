@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\ncomment",
+ "stem_ja": "「comment」の意味として最も適切なものを選んでください。",
+ "options": [
+  "構成要素・コンポーネント",
+  "内容・コンテンツ",
+  "標本・例・サンプリング",
+  "コメント・説明注記"
+ ],
+ "options_ja": [
+  "構成要素・コンポーネント",
+  "内容・コンテンツ",
+  "標本・例・サンプリング",
+  "コメント・説明注記"
+ ],
+ "explanation_ja": "comment ＝ コメント・説明注記。",
+ "distractors_ja": [
+  "これは component の意味です。comment は「コメント・説明注記」です。",
+  "これは content の意味です。comment は「コメント・説明注記」です。",
+  "これは sample の意味です。comment は「コメント・説明注記」です。",
+  "正解。comment は「コメント・説明注記」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

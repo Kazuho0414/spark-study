@@ -1,0 +1,49 @@
+{
+ "stem": "A data engineering team uses Databricks data profiling to track hourly `percent_null` values for a critical Delta table column. The metrics are stored in:\n\n```\nprod_catalog.prod_schema.customer_data_profile_metrics\n```\n\nFor this report, the relation contains only hourly, unsliced metrics for the monitored column, and percent_null has been normalized to percentage points from 0 to 100. The alert must trigger when the daily average exceeds 5% for each of the three previous completed days. It must not repeatedly notify users while the issue remains unresolved.\n\nWhich configuration satisfies these requirements?",
+ "options": [
+  "A.\n\n```\nSELECT AVG(percent_null) AS three_day_avg\nFROM prod_catalog.prod_schema.customer_data_profile_metrics\nWHERE window.end >= CURRENT_TIMESTAMP() - INTERVAL 3 DAYS;\n```\n\nCondition: `three_day_avg > 5`\nNotifications: Each evaluation",
+  "B.\n\n```\nSELECT percent_null\nFROM prod_catalog.prod_schema.customer_data_profile_metrics\nWHERE window.end >= CURRENT_TIMESTAMP() - INTERVAL 1 DAY;\n```\n\nCondition: `percent_null > 5`\nNotifications: At most every 24 hours",
+  "C.\n\n```\nSELECT COUNT_IF(percent_null > 5) AS violation_count\nFROM prod_catalog.prod_schema.customer_data_profile_metrics\nWHERE window.end >= CURRENT_TIMESTAMP() - INTERVAL 3 DAYS;\n```\n\nCondition: `violation_count >= 3`\nNotifications: Just once",
+  "D.\n\n```\nWITH d AS (\n  SELECT DATE(window.end) AS day, AVG(percent_null) AS avg_null\n  FROM prod_catalog.prod_schema.customer_data_profile_metrics\n  WHERE window.end >= CURRENT_DATE() - INTERVAL 3 DAYS\n    AND window.end < CURRENT_DATE()\n  GROUP BY DATE(window.end)\n)\nSELECT COUNT(*) = 3 AND MIN(avg_null) > 5 AS alert_triggered\nFROM d;\n```\n\nCondition: `alert_triggered = true`\nNotifications: Just once"
+ ],
+ "stem_ja": "データエンジニアリングチームは、Databricksのデータプロファイリングで、重要なDeltaテーブル列の時間別percent_nullを追跡しています。指標の保存先は次のとおりです。\n\n```\nprod_catalog.prod_schema.customer_data_profile_metrics\n```\n\nこのレポートでは、対象列のスライスなしの時間別指標だけを含み、percent_nullは0〜100の百分率へ正規化されているものとします。\n\n直前の完了した3日間について、毎日の平均がそれぞれ5%を超えたときにアラートを出します。問題が未解決の間、繰り返し通知してはいけません。\n\n要件を満たす設定はどれですか。",
+ "options_ja": [
+  "```\nSELECT AVG(percent_null) AS three_day_avg\nFROM prod_catalog.prod_schema.customer_data_profile_metrics\nWHERE window.end >= CURRENT_TIMESTAMP() - INTERVAL 3 DAYS;\n```\n条件：three_day_avg > 5\n通知：評価のたびに送信",
+  "```\nSELECT percent_null\nFROM prod_catalog.prod_schema.customer_data_profile_metrics\nWHERE window.end >= CURRENT_TIMESTAMP() - INTERVAL 1 DAY;\n```\n条件：percent_null > 5\n通知：最大24時間ごと",
+  "```\nSELECT COUNT_IF(percent_null > 5) AS violation_count\nFROM prod_catalog.prod_schema.customer_data_profile_metrics\nWHERE window.end >= CURRENT_TIMESTAMP() - INTERVAL 3 DAYS;\n```\n条件：violation_count >= 3\n通知：1回だけ",
+  "```\nWITH d AS (\n  SELECT DATE(window.end) AS day, AVG(percent_null) AS avg_null\n  FROM prod_catalog.prod_schema.customer_data_profile_metrics\n  WHERE window.end >= CURRENT_DATE() - INTERVAL 3 DAYS\n    AND window.end < CURRENT_DATE()\n  GROUP BY DATE(window.end)\n)\nSELECT COUNT(*) = 3 AND MIN(avg_null) > 5 AS alert_triggered\nFROM d;\n```\n条件：alert_triggered = true\n通知：1回だけ"
+ ],
+ "explanation_ja": "当日を除く直前3日を日単位で集計し、3日そろっていて、その最小平均も5を超えることを確認します。これで「3日とも超過」を表せます。通知はJust onceで同じ異常の継続中の再通知を避けます。全期間の平均や、時間別の超過件数とは条件が違います。",
+ "distractors_ja": [
+  "3日全体の平均では、特定の1日が5%以下でも条件を満たし得ます。通知も繰り返されます。",
+  "直前1日の値だけで、完了した3日間それぞれの日平均を確認していません。",
+  "時間別の超過が3件あるだけで、3日すべての日平均が超えるとは限りません。",
+  "完了した3日分を確保し、全日で平均超過を確認して、継続中の通知を1回に抑えます。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/data-governance/unity-catalog/data-quality-monitoring/data-profiling/monitor-output",
+ "references": [
+  "https://docs.databricks.com/aws/en/data-governance/unity-catalog/data-quality-monitoring/data-profiling/monitor-output",
+  "https://docs.databricks.com/aws/en/data-governance/unity-catalog/data-quality-monitoring",
+  "https://docs.databricks.com/aws/en/sql/user/alerts/create",
+  "https://docs.databricks.com/aws/en/sql/user/alerts/legacy"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。",
+ "revision": {
+  "id": "DEPRO-JA-20261111",
+  "reason": "percent_nullの単位と対象列・粒度の前提を明記し、閾値5およびAVG集計の意味を一意にした。",
+  "original_correct": [
+   "D"
+  ],
+  "original_stem": "A data engineering team uses Databricks data profiling to track hourly `percent_null` values for a critical Delta table column. The metrics are stored in:\n\n```\nprod_catalog.prod_schema.customer_data_profile_metrics\n```\n\nThe alert must trigger when the daily average exceeds 5% for each of the three previous completed days. It must not repeatedly notify users while the issue remains unresolved.\n\nWhich configuration satisfies these requirements?",
+  "original_options": [
+   "A.\n\n```\nSELECT AVG(percent_null) AS three_day_avg\nFROM prod_catalog.prod_schema.customer_data_profile_metrics\nWHERE window.end >= CURRENT_TIMESTAMP() - INTERVAL 3 DAYS;\n```\n\nCondition: `three_day_avg > 5`\nNotifications: Each evaluation",
+   "B.\n\n```\nSELECT percent_null\nFROM prod_catalog.prod_schema.customer_data_profile_metrics\nWHERE window.end >= CURRENT_TIMESTAMP() - INTERVAL 1 DAY;\n```\n\nCondition: `percent_null > 5`\nNotifications: At most every 24 hours",
+   "C.\n\n```\nSELECT COUNT_IF(percent_null > 5) AS violation_count\nFROM prod_catalog.prod_schema.customer_data_profile_metrics\nWHERE window.end >= CURRENT_TIMESTAMP() - INTERVAL 3 DAYS;\n```\n\nCondition: `violation_count >= 3`\nNotifications: Just once",
+   "D.\n\n```\nWITH d AS (\n  SELECT DATE(window.end) AS day, AVG(percent_null) AS avg_null\n  FROM prod_catalog.prod_schema.customer_data_profile_metrics\n  WHERE window.end >= CURRENT_DATE() - INTERVAL 3 DAYS\n    AND window.end < CURRENT_DATE()\n  GROUP BY DATE(window.end)\n)\nSELECT COUNT(*) = 3 AND MIN(avg_null) > 5 AS alert_triggered\nFROM d;\n```\n\nCondition: `alert_triggered = true`\nNotifications: Just once"
+  ],
+  "sources": [
+   "https://docs.databricks.com/aws/en/data-governance/unity-catalog/data-quality-monitoring/data-profiling/monitor-output"
+  ]
+ }
+}

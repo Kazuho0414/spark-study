@@ -1,0 +1,46 @@
+{
+ "stem": "In the Apache Spark architecture, which components are responsible for executing tasks once they are assigned?",
+ "options": [
+  "A. CPU Cores",
+  "B. Driver Nodes",
+  "C. Worker Nodes",
+  "D. Executors"
+ ],
+ "explanation_ja": "taskを実際に処理するプロセスがexecutor。driverは計画・スケジュールを担当する。",
+ "distractors_ja": [
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/cluster-overview.html",
+ "source_explanation": "Correct Answer: D. Executors\n\nExplanation:\n\nIn Apache Spark, once a job is submitted, the Driver program creates a logical execution plan and divides the work into tasks. These tasks are then scheduled on executors, which are the processes responsible for actually running the computations on worker machines.\n\nExecutors run inside worker nodes and perform the following responsibilities:\n\n- \nExecute the tasks assigned by the driver\n\n- \nStore data in memory or disk for caching\n\n- \nReturn the computation results back to the driver\n\nExecution flow in Spark:\n\n- \nThe Driver converts the application into stages and tasks.\n\n- \nThe Cluster Manager allocates resources on worker nodes.\n\n- \nExecutors are launched on worker nodes.\n\n- \nExecutors run the tasks in parallel using CPU cores.\n\nThus, the actual execution of tasks is performed by executors, making them the correct answer.\n\nOfficial documentation:\n[https://spark.apache.org/docs/latest/cluster-overview.html](https://spark.apache.org/docs/latest/cluster-overview.html)\n\nWhy the other options are not the best choice:\n\nA. CPU Cores\nCPU cores provide the parallel processing capacity inside executors, but they do not independently manage or execute Spark tasks. Tasks are executed by executors using their available CPU cores, not by cores as standalone components in the architecture.\n\nB. Driver Nodes\nThe driver is responsible for coordinating the application. It creates the DAG, schedules tasks, and communicates with executors, but it does not execute distributed tasks across the cluster.\n\nC. Worker Nodes\nWorker nodes are the machines that host executors, but they do not directly execute tasks. The actual execution is performed by the executor processes running inside those worker nodes.\n\nNeed-to-know foundational concept:\n\nSpark follows a Driver–Executor architecture:\n\n- \nDriver: orchestrates the application and schedules tasks\n\n- \nExecutors: distributed processes that execute tasks\n\n- \nWorker nodes: machines that host executors\n\n- \nCPU cores: allow executors to run multiple tasks in parallel\n\nTherefore, executors are the components responsible for executing tasks in Apache Spark.",
+ "source_option_explanations": [
+  "A. CPU Cores\nCPU cores provide the parallel processing capacity inside executors, but they do not independently manage or execute Spark tasks. Tasks are executed by executors using their available CPU cores, not by cores as standalone components in the architecture.",
+  "B. Driver Nodes\nThe driver is responsible for coordinating the application. It creates the DAG, schedules tasks, and communicates with executors, but it does not execute distributed tasks across the cluster.",
+  "C. Worker Nodes\nWorker nodes are the machines that host executors, but they do not directly execute tasks. The actual execution is performed by the executor processes running inside those worker nodes.",
+  "Correct Answer: D. Executors\n\nExplanation:\n\nIn Apache Spark, once a job is submitted, the Driver program creates a logical execution plan and divides the work into tasks. These tasks are then scheduled on executors, which are the processes responsible for actually running the computations on worker machines.\n\nExecutors run inside worker nodes and perform the following responsibilities:\n\n- \nExecute the tasks assigned by the driver\n\n- \nStore data in memory or disk for caching\n\n- \nReturn the computation results back to the driver\n\nExecution flow in Spark:\n\n- \nThe Driver converts the application into stages and tasks.\n\n- \nThe Cluster Manager allocates resources on worker nodes.\n\n- \nExecutors are launched on worker nodes.\n\n- \nExecutors run the tasks in parallel using CPU cores.\n\nThus, the actual execution of tasks is performed by executors, making them the correct answer."
+ ],
+ "references": [
+  "https://spark.apache.org/docs/latest/cluster-overview.html"
+ ],
+ "images": [],
+ "revision": null,
+ "validation": "設問・全選択肢を静的確認。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "Apache Sparkのアーキテクチャで、タスクが割り当てられた後、そのタスクを実行する責任を持つコンポーネントはどれですか。",
+  "options": [
+   "CPUコア",
+   "ドライバーノード",
+   "ワーカーノード",
+   "エグゼキューター"
+  ],
+  "explanation": "役割は「driverが調整、executorが実行」です。workerはexecutorを置くマシン、CPUコアは同時実行能力であり、タスクを実行するSparkのプロセス名はexecutorです。",
+  "reasons": [
+   "計算資源ですが、Sparkの実行プロセスの名称ではありません。",
+   "driverは実行計画やスケジューリングを担当します。",
+   "workerはexecutorが動くホストです。",
+   "タスクを実行し、データを保持するプロセスです。"
+  ]
+ }
+}

@@ -1,0 +1,38 @@
+{
+ "stem": "A production Structured Streaming workload is generating unexpectedly high cloud-storage costs. Under normal conditions, each micro-batch completes in fewer than three seconds, and the query frequently executes empty micro-batches because it uses the default trigger.\n\nThe data must be processed within ten minutes. Jobs compute is available from an instance pool to reduce startup latency.\n\nWhich adjustment best reduces unnecessary processing and infrastructure costs while meeting the latency requirement?",
+ "options": [
+  "A. Set a three-second processing-time trigger to prevent disk spill.",
+  "B. Increase shuffle partitions because changing a trigger requires a new checkpoint.",
+  "C. Configure a ten-minute processing-time trigger while keeping the streaming compute continuously active.",
+  "D. Configure a 500-millisecond trigger so that the source is queried less frequently.",
+  "E. Use the `AvailableNow` trigger and schedule the Lakeflow Job at an interval safely below ten minutes, such as every five minutes."
+ ],
+ "stem_ja": "本番の構造化ストリーミング処理で、クラウドストレージの費用が予想以上に増えています。通常、各マイクロバッチは3秒未満で完了し、既定のトリガーを使っているため、空のマイクロバッチを頻繁に実行しています。\n\nデータは10分以内に処理する必要があります。起動待ち時間を短くするため、インスタンスプールからジョブコンピュートを利用できます。\n\n遅延要件を守りつつ、不要な処理とインフラ費用を最もよく削減する変更はどれですか。",
+ "options_ja": [
+  "ディスクへのスピルを防ぐため、3秒のprocessing-timeトリガーを設定する。",
+  "トリガーの変更には新しいチェックポイントが必要なので、シャッフルパーティション数を増やす。",
+  "ストリーミングコンピュートを常時稼働させたまま、10分のprocessing-timeトリガーを設定する。",
+  "ソースを確認する頻度を減らすため、500ミリ秒のトリガーを設定する。",
+  "AvailableNowトリガーを使い、Lakeflow Jobを5分ごとなど、10分より十分短い間隔でスケジュールする。"
+ ],
+ "explanation_ja": "10分以内でよいなら、常時動かして空振りを繰り返す必要はありません。AvailableNowで未処理分を読み切って停止し、起動と処理の時間を見込んだ間隔で実行します。ちょうど10分間隔では起動・処理時間の余裕がないため、5分など安全側の間隔を選びます。",
+ "distractors_ja": [
+  "短い周期のままでは空振りを減らしにくく、スピル対策にも直結しません。",
+  "トリガー間隔の変更で常に新チェックポイントが必要になるわけではありません。",
+  "空振りは減っても、常時稼働の費用が残り、10分の余裕もありません。",
+  "500ミリ秒は確認の頻度を増やす方向であり、説明が逆です。",
+  "処理が必要なときだけ起動し、完了後に停止する設計です。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/structured-streaming/checkpoints",
+ "references": [
+  "https://docs.databricks.com/aws/en/structured-streaming/checkpoints",
+  "https://docs.databricks.com/aws/en/structured-streaming/triggers",
+  "https://docs.databricks.com/aws/en/jobs/run-serverless-jobs",
+  "https://docs.databricks.com/aws/en/jobs/compute",
+  "https://docs.databricks.com/aws/en/structured-streaming/concepts",
+  "https://docs.databricks.com/aws/en/jobs/scheduled",
+  "https://spark.apache.org/docs/latest/streaming/apis-on-dataframes-and-datasets.html"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

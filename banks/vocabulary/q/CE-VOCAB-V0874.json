@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\ndepth",
+ "stem_ja": "「depth」の意味として最も適切なものを選んでください。",
+ "options": [
+  "回答の長さ",
+  "既定の・デフォルト",
+  "深さ・詳しさ",
+  "〜かどうか"
+ ],
+ "options_ja": [
+  "回答の長さ",
+  "既定の・デフォルト",
+  "深さ・詳しさ",
+  "〜かどうか"
+ ],
+ "explanation_ja": "depth ＝ 深さ・詳しさ。",
+ "distractors_ja": [
+  "これは response-length の意味です。depth は「深さ・詳しさ」です。",
+  "これは default の意味です。depth は「深さ・詳しさ」です。",
+  "正解。depth は「深さ・詳しさ」です。",
+  "これは whether の意味です。depth は「深さ・詳しさ」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

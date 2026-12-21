@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nexpression",
+ "stem_ja": "「expression」の意味として最も適切なものを選んでください。",
+ "options": [
+  "データ処理",
+  "文書の処理",
+  "解析する・構造を読み取る",
+  "式・表現"
+ ],
+ "options_ja": [
+  "データ処理",
+  "文書の処理",
+  "解析する・構造を読み取る",
+  "式・表現"
+ ],
+ "explanation_ja": "expression ＝ 式・表現。",
+ "distractors_ja": [
+  "これは data-processing の意味です。expression は「式・表現」です。",
+  "これは document-processing の意味です。expression は「式・表現」です。",
+  "これは parsing の意味です。expression は「式・表現」です。",
+  "正解。expression は「式・表現」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

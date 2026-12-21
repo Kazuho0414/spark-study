@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nbetween",
+ "stem_ja": "「between」の意味として最も適切なものを選んでください。",
+ "options": [
+  "〜当たり・〜ごとに",
+  "〜の間で",
+  "〜全体で・〜をまたいで",
+  "〜以内で・〜の範囲内で"
+ ],
+ "options_ja": [
+  "〜当たり・〜ごとに",
+  "〜の間で",
+  "〜全体で・〜をまたいで",
+  "〜以内で・〜の範囲内で"
+ ],
+ "explanation_ja": "between ＝ 〜の間で。\n前後関係、期間、またぐ範囲、対象内に収まるかを確認する。",
+ "distractors_ja": [
+  "これは per の意味です。between は「〜の間で」です。",
+  "正解。between は「〜の間で」です。",
+  "これは across の意味です。between は「〜の間で」です。",
+  "これは within の意味です。between は「〜の間で」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

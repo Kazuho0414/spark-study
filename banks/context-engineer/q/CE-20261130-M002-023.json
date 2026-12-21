@@ -1,0 +1,29 @@
+{
+ "stem": "An online gaming company's analytics agent writes SQL for product managers. One manager states the requirements over several turns, as this excerpt from the session shows:\n\n```\nTurn 1 user:  \"Build me a churn query for our players.\"\nTurn 1 agent: SQL over all regions, all tiers, last 12 months\nTurn 2 user:  \"Only paying players.\"\nTurn 3 user:  \"And only the EMEA region, last 90 days.\"\nTurn 4 agent: SQL filters paying players, keeps the 12-month\n              window, has no region filter\n```\n\nEvery requirement is present in the context at turn 4, the session is under 6,000 tokens, the agent has three tools, and no tool returned wrong data.\n\nWhen the same requirements are sent together in a single first message, the agent writes the correct query. The team must name the failure before choosing a fix.\n\nWhich failure mode explains turn 4?",
+ "options": [
+  "Context poisoning, because the agent made up a requirement for all regions at turn 1, and that invented fact was then cited again as ground truth when it wrote the query at turn 4.",
+  "Context distraction, because the accumulated turns made the history long enough that the model repeated its earlier query instead of planning a new one from the latest request.",
+  "Context confusion, because the three tool definitions added superfluous content that the model folded into the query, which dropped both the region and the date filters.",
+  "Context clash, because the early attempt at turn 1, made before all of the requirements had arrived, stays in the context and conflicts with the later turns, biasing the final query."
+ ],
+ "source_explanation": "Context clash is when new information added to the context conflicts with what is already there.\n\nWhen requirements arrive in pieces, the agent's early answer stays in the history and pulls the final answer back toward it, which is why the same request works when sent in one message.\n\nA short session rules out distraction, and nothing was invented, which rules out poisoning.\n\nIn practice: when a sharded request fails but the combined one works, restate the full requirements in one message or drop the early attempt from the context.\n\nResources:\n• [Drew Breunig — How Long Contexts Fail](https://www.dbreunig.com/2025/06/22/how-contexts-fail-and-how-to-fix-them.html)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf"
+ ],
+ "stem_ja": "オンラインゲーム企業の分析エージェントは、プロダクトマネージャー向けのSQLを作成します。あるマネージャーが、次のように複数ターンで要件を伝えました。\n\n```\nターン1 ユーザー: 「プレイヤーの離脱を調べるクエリを作って」\nターン1 エージェント: 全地域、全プラン、過去12か月を対象にしたSQL\nターン2 ユーザー: 「有料プレイヤーだけで」\nターン3 ユーザー: 「EMEA地域だけ、過去90日間で」\nターン4 エージェント: 有料プレイヤーで絞るが、過去12か月のままで地域条件なし\n```\n\nターン4の入力にはすべての要件があり、セッションは6,000トークン未満、ツールは3つで、誤ったデータを返したツールもありません。\n\n同じ要件を最初のメッセージで一度に送ると、正しいSQLを作成します。チームは修正前に失敗の種類を特定する必要があります。\n\nターン4を説明する失敗モードはどれですか？",
+ "options_ja": [
+  "コンテキスト汚染です。ターン1で全地域という要件を作り出し、ターン4でその作った事実を正しい根拠として再引用したためです。",
+  "コンテキストによる注意の分散です。履歴が十分長くなり、最新の依頼で計画し直す代わりに以前のSQLを繰り返したためです。",
+  "コンテキストの混乱です。3つのツール定義の余計な内容がSQLに混ざり、地域条件と日付条件の両方が抜けたためです。",
+  "コンテキスト衝突です。要件がそろう前に作ったターン1の初期案が残り、後の要件と矛盾して最終SQLを偏らせたためです。"
+ ],
+ "explanation_ja": "後から確定した条件と、条件がそろう前の案が競合しています。一括で渡すと正しく、必要な情報も消えていないため、ここでは古い案への引きずられが最も合います。「情報不足」ではなく「新旧の条件の衝突」です。現在有効な要件を整理し、初期案を最新条件で置き換える設計が重要になります。",
+ "distractors_ja": [
+  "作り出した事実が外部の確定情報として再引用されたというより、初期案と後の条件の競合が中心です。",
+  "長い履歴による散漫さより、具体的な新旧要件の矛盾が強く示されています。",
+  "ツール定義が混ざった証拠はなく、同じツールでも一括依頼なら成功しています。",
+  "正解です。初期のSQL案が最新要件と衝突し、修正を妨げています。"
+ ],
+ "validation": "提供されたMock Exam 2 問23。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

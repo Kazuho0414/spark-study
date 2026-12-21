@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\ndeclaration",
+ "stem_ja": "「declaration」の意味として最も適切なものを選んでください。",
+ "options": [
+  "実例で示す・実演する",
+  "宣言する・定義を示す",
+  "分類する・分類",
+  "補償・損害を補填する義務"
+ ],
+ "options_ja": [
+  "実例で示す・実演する",
+  "宣言する・定義を示す",
+  "分類する・分類",
+  "補償・損害を補填する義務"
+ ],
+ "explanation_ja": "declaration ＝ 宣言する・定義を示す。",
+ "distractors_ja": [
+  "これは demonstrate の意味です。declaration は「宣言する・定義を示す」です。",
+  "正解。declaration は「宣言する・定義を示す」です。",
+  "これは classify の意味です。declaration は「宣言する・定義を示す」です。",
+  "これは indemnification の意味です。declaration は「宣言する・定義を示す」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

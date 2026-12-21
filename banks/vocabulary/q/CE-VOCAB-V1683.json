@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nlow-stock",
+ "stem_ja": "「low-stock」の意味として最も適切なものを選んでください。",
+ "options": [
+  "在庫が少ない",
+  "低い・より低い・下げる",
+  "失敗の影響が比較的小さい",
+  "量が少ない・利用が少ない"
+ ],
+ "options_ja": [
+  "在庫が少ない",
+  "低い・より低い・下げる",
+  "失敗の影響が比較的小さい",
+  "量が少ない・利用が少ない"
+ ],
+ "explanation_ja": "low-stock ＝ 在庫が少ない。\n比較・代替・対照のどちらを選ぶ記述か確認する。",
+ "distractors_ja": [
+  "正解。low-stock は「在庫が少ない」です。",
+  "これは low の意味です。low-stock は「在庫が少ない」です。",
+  "これは low-stakes の意味です。low-stock は「在庫が少ない」です。",
+  "これは low-volume の意味です。low-stock は「在庫が少ない」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

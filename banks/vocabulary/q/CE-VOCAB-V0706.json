@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nframework",
+ "stem_ja": "「framework」の意味として最も適切なものを選んでください。",
+ "options": [
+  "フレームワーク・開発の枠組み",
+  "記録・レコード・記録する",
+  "サーバー側で行う",
+  "引き金・起動条件・発動する"
+ ],
+ "options_ja": [
+  "フレームワーク・開発の枠組み",
+  "記録・レコード・記録する",
+  "サーバー側で行う",
+  "引き金・起動条件・発動する"
+ ],
+ "explanation_ja": "framework ＝ フレームワーク・開発の枠組み。",
+ "distractors_ja": [
+  "正解。framework は「フレームワーク・開発の枠組み」です。",
+  "これは record の意味です。framework は「フレームワーク・開発の枠組み」です。",
+  "これは server-side の意味です。framework は「フレームワーク・開発の枠組み」です。",
+  "これは trigger の意味です。framework は「フレームワーク・開発の枠組み」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

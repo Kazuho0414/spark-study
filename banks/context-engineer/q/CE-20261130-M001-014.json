@@ -1,0 +1,31 @@
+{
+ "stem": "A pharmacy chain stores dispensing guidelines as PDFs in a Unity Catalog volume. A nightly job parses them into a Delta chunk table, and a Delta Sync index in Databricks AI Search is built on that table.\n\nPharmacists must be able to open the exact guideline page behind each answer, and the agent's context should hold only the passages it needs.\n\nWhich pipeline design meets these requirements?",
+ "options": [
+  "Index only the chunk text, and after each answer have the agent search the volume for file names that match the topic so it can add a citation.",
+  "Retrieve the top chunks, then load the full text of each matching PDF into the context, so the agent can quote and cite the whole document.",
+  "Embed each whole PDF as one vector keyed by its file path, so that every search result already points to the document a pharmacist should open.",
+  "Keep the volume file path and page number in each chunk row, and return those columns with the chunk text from each index query, so the agent cites them."
+ ],
+ "source_explanation": "A RAG pipeline over a governed corpus parses the files from the volume, writes one row per chunk into a Delta table, and points a Delta Sync index at that table so AI Search keeps the vectors in step with the rows.\n\nAny column in the chunk table, such as the file path and page number, is synced to the index and can be returned with each result, so the agent injects only the matching passages and still knows exactly where each one came from.\n\nIn practice: carry the source reference in every chunk row from the start, instead of trying to work out the source after retrieval.\n\nResources:\n• [Databricks Docs — Create AI Search endpoints and indexes](https://docs.databricks.com/aws/en/vector-search/create-vector-search)\n• [Databricks Docs — Databricks AI Search](https://docs.databricks.com/aws/en/vector-search/vector-search)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://docs.databricks.com/aws/en/vector-search/create-vector-search",
+  "https://docs.databricks.com/aws/en/vector-search/vector-search"
+ ],
+ "stem_ja": "ある薬局チェーンは、調剤ガイドラインのPDFをUnity Catalogボリュームへ保存している。夜間ジョブがPDFを解析してDeltaのチャンクテーブルへ書き、その表上にDatabricks AI SearchのDelta Syncインデックスを構築する。\n\n薬剤師は各回答の根拠となったガイドラインの正確なページを開けなければならず、エージェントのコンテキストには必要な文章だけを保持したい。\n\n両要件を満たすパイプライン設計はどれか？",
+ "options_ja": [
+  "チャンク本文だけを索引化し、各回答後に話題と一致するファイル名をボリュームから検索して引用を加える。",
+  "上位チャンクを取得後、一致した各PDFの全文をコンテキストへロードし、文書全体を引用できるようにする。",
+  "PDF全体をファイルパスをキーに一つのベクトルへ埋め込み、各検索結果が薬剤師の開くべき文書を既に指すようにする。",
+  "各チャンク行にボリュームのファイルパスとページ番号を保持し、索引クエリで本文と一緒にその列も返して引用する。"
+ ],
+ "explanation_ja": "出典は回答後に推測するのではなく、解析時から各チャンクへ持たせる。本文と同時にファイルパス・ページ番号を返せば、必要な文章だけを入力しながら元ページへ案内できる。文書全文のロードや文書単位の埋め込みは、この粒度と負荷の両立に不向き。索引にも返却するメタデータ列を含めて構成する。",
+ "distractors_ja": [
+  "話題から後で探す方法では、実際に使った文章の正確な出典を確保しにくい。",
+  "ページを引用するために全文を入力する必要はなく、コンテキストを増やす。",
+  "文書へのリンクは得られても、正確なページと必要な文章だけの取得を満たしにくい。",
+  "正解。チャンクと出典の対応を最初から保存し、検索結果と一緒に渡す。"
+ ],
+ "validation": "提供されたMock Exam 1 問14。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

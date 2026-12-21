@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nword",
+ "stem_ja": "「word」の意味として最も適切なものを選んでください。",
+ "options": [
+  "単語・言葉・表現",
+  "構造や書式が正しい",
+  "情報源・元データ・ソース",
+  "元データのテーブル"
+ ],
+ "options_ja": [
+  "単語・言葉・表現",
+  "構造や書式が正しい",
+  "情報源・元データ・ソース",
+  "元データのテーブル"
+ ],
+ "explanation_ja": "word ＝ 単語・言葉・表現。",
+ "distractors_ja": [
+  "正解。word は「単語・言葉・表現」です。",
+  "これは well-formed の意味です。word は「単語・言葉・表現」です。",
+  "これは source の意味です。word は「単語・言葉・表現」です。",
+  "これは source-table の意味です。word は「単語・言葉・表現」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

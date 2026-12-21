@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nmemory-augmented",
+ "stem_ja": "「memory-augmented」の意味として最も適切なものを選んでください。",
+ "options": [
+  "記憶・メモリー",
+  "記憶情報を加えて補強した",
+  "チェックポイント・再開用の状態保存点",
+  "記憶を呼び出す・再現率"
+ ],
+ "options_ja": [
+  "記憶・メモリー",
+  "記憶情報を加えて補強した",
+  "チェックポイント・再開用の状態保存点",
+  "記憶を呼び出す・再現率"
+ ],
+ "explanation_ja": "memory-augmented ＝ 記憶情報を加えて補強した。\ncheckpointは実行・スレッド状態、長期memoryは次の対話でも使う事実。",
+ "distractors_ja": [
+  "これは memory の意味です。memory-augmented は「記憶情報を加えて補強した」です。",
+  "正解。memory-augmented は「記憶情報を加えて補強した」です。",
+  "これは checkpoint の意味です。memory-augmented は「記憶情報を加えて補強した」です。",
+  "これは recall の意味です。memory-augmented は「記憶情報を加えて補強した」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

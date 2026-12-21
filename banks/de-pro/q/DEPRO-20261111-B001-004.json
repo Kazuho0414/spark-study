@@ -1,0 +1,32 @@
+{
+ "stem": "A Structured Streaming workload maintains cumulative sales statistics for each item and writes the complete aggregation result to a Delta table consumed by a marketing dashboard.\n\nThe existing query is:\n\n```\nfrom pyspark.sql import functions as F\n \n(\n    df.groupBy(\"item\")\n    .agg(\n        F.count(\"item\").alias(\"total_count\"),\n        F.mean(\"sale_price\").alias(\"avg_price\")\n    )\n    .writeStream\n    .outputMode(\"complete\")\n    .option(\"checkpointLocation\", \"/item_agg/_checkpoint\")\n    .start(\"/item_agg\")\n)\n```\n\nThe team must add a cumulative count of transactions that used the `NEW_MEMBER` promotion. The valid conditional aggregation and Delta schema-evolution setting are added:\n\n```\n(\n    df.groupBy(\"item\")\n    .agg(\n        F.count(\"item\").alias(\"total_count\"),\n        F.mean(\"sale_price\").alias(\"avg_price\"),\n        F.count_if(\n            F.col(\"promo_code\") == \"NEW_MEMBER\"\n        ).alias(\"new_member_promo\")\n    )\n    .writeStream\n    .outputMode(\"complete\")\n    .option(\"mergeSchema\", \"true\")\n    .option(\"checkpointLocation\", \"/item_agg/_checkpoint\")\n    .start(\"/item_agg\")\n)\n```\n\nBefore deploying the modified query, what additional action is required?",
+ "options": [
+  "A. Start the modified query with a new checkpoint directory.",
+  "B. Remove `mergeSchema` from the streaming writer.",
+  "C. Increase `spark.sql.shuffle.partitions` because every additional aggregation requires more partitions.",
+  "D. Run `REFRESH TABLE delta.\\`/item_agg`` to update the streaming state."
+ ],
+ "stem_ja": "構造化ストリーミングのワークロードが、商品ごとの累積売上統計を保持し、集計結果の全体をマーケティングダッシュボード用のDeltaテーブルへ書き込んでいます。\n\n現在のクエリは次のとおりです。\n\n```\nfrom pyspark.sql import functions as F\n \n(\n    df.groupBy(\"item\")\n    .agg(\n        F.count(\"item\").alias(\"total_count\"),\n        F.mean(\"sale_price\").alias(\"avg_price\")\n    )\n    .writeStream\n    .outputMode(\"complete\")\n    .option(\"checkpointLocation\", \"/item_agg/_checkpoint\")\n    .start(\"/item_agg\")\n)\n```\n\nチームは、`NEW_MEMBER`プロモーションを使用した取引の累積件数を追加する必要があります。有効な条件付き集計と、Deltaのスキーマ進化設定を追加しました。\n\n```\n(\n    df.groupBy(\"item\")\n    .agg(\n        F.count(\"item\").alias(\"total_count\"),\n        F.mean(\"sale_price\").alias(\"avg_price\"),\n        F.count_if(\n            F.col(\"promo_code\") == \"NEW_MEMBER\"\n        ).alias(\"new_member_promo\")\n    )\n    .writeStream\n    .outputMode(\"complete\")\n    .option(\"mergeSchema\", \"true\")\n    .option(\"checkpointLocation\", \"/item_agg/_checkpoint\")\n    .start(\"/item_agg\")\n)\n```\n\n変更したクエリをデプロイする前に、さらに必要な操作はどれですか。",
+ "options_ja": [
+  "新しいチェックポイントディレクトリを指定して、変更したクエリを開始する。",
+  "ストリーミングライターから`mergeSchema`を削除する。",
+  "集計を追加するたびにパーティション数を増やす必要があるため、`spark.sql.shuffle.partitions`を増やす。",
+  "`REFRESH TABLE delta.\\`/item_agg``を実行してストリーミングの状態を更新する。"
+ ],
+ "explanation_ja": "集計の数を増やすと、チェックポイントに保存された状態のスキーマが変わります。既存の状態をそのまま引き継げないため、新しいチェックポイントが必要です。`mergeSchema`が調整するのは出力先の列であり、集計状態の移行ではありません。新規開始時には履歴の再処理も考慮します。",
+ "distractors_ja": [
+  "集計状態の構造が変わるため、別のチェックポイントで開始します。",
+  "新しい出力列への対応を外しても、状態スキーマの不一致は解決しません。",
+  "パーティション数は、集計項目を増やした回数で決めるものではありません。",
+  "テーブルのメタデータ更新では、チェックポイント内の集計状態を移行できません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/structured-streaming/checkpoints",
+ "references": [
+  "https://docs.databricks.com/aws/en/structured-streaming/checkpoints",
+  "https://docs.databricks.com/aws/en/tables/schema-enforcement",
+  "https://docs.databricks.com/aws/en/pyspark/reference/functions/count_if",
+  "https://www.databricks.com/sites/default/files/2026-07/databricks-certified-data-engineer-professional-exa"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nbenchmark",
+ "stem_ja": "「benchmark」の意味として最も適切なものを選んでください。",
+ "options": [
+  "指標・計測値",
+  "評価基準・採点基準",
+  "得点・評価値・評価する",
+  "比較評価・ベンチマーク"
+ ],
+ "options_ja": [
+  "指標・計測値",
+  "評価基準・採点基準",
+  "得点・評価値・評価する",
+  "比較評価・ベンチマーク"
+ ],
+ "explanation_ja": "benchmark ＝ 比較評価・ベンチマーク。\nscoreは計算値、metricは測る尺度、evaluationは評価全体。",
+ "distractors_ja": [
+  "これは metric の意味です。benchmark は「比較評価・ベンチマーク」です。",
+  "これは rubrics の意味です。benchmark は「比較評価・ベンチマーク」です。",
+  "これは score の意味です。benchmark は「比較評価・ベンチマーク」です。",
+  "正解。benchmark は「比較評価・ベンチマーク」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

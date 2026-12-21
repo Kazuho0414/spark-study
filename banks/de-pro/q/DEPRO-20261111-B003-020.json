@@ -1,0 +1,32 @@
+{
+ "stem": "A United States company stores its datasets in regional US cloud object storage. A consulting team located in India will develop Databricks data pipelines against those datasets. Assume that regulatory, residency, and governance requirements have already been addressed.\n\nWhich consideration should primarily influence the workspace region?",
+ "options": [
+  "A. Databricks stores durable data in HDFS, so the compute virtual machines must be deployed in the storage region.",
+  "B. Databricks workspaces have no regional infrastructure, so the administrator’s location should determine the region.",
+  "C. Cross-region access can increase network latency and cloud data-transfer charges, so the workspace and compute should normally be deployed near the data.",
+  "D. Notebook code travels directly from the browser to compute over the open internet, so deploying near the developers is the most secure option."
+ ],
+ "stem_ja": "米国企業が、データセットを米国リージョンのクラウドオブジェクトストレージへ保存しています。インドにいるコンサルティングチームが、そのデータを使うDatabricksデータパイプラインを開発します。規制・データ所在地・ガバナンスの要件は既に対処済みとします。\n\nワークスペースのリージョン選択に主に影響する考慮事項はどれですか。",
+ "options_ja": [
+  "Databricksは永続データをHDFSに保存するため、コンピュートVMをストレージと同じリージョンに配置する必要がある。",
+  "Databricksワークスペースにはリージョン依存の基盤がないため、管理者の所在地でリージョンを決めるべきである。",
+  "リージョンをまたぐアクセスはネットワーク遅延やクラウドのデータ転送料金を増やすため、通常はワークスペースとコンピュートをデータの近くに配置する。",
+  "ノートブックのコードは公開インターネット経由でブラウザーからコンピュートへ直接送られるため、開発者の近くに配置することが最も安全である。"
+ ],
+ "explanation_ja": "データ処理ではコンピュートとストレージの間で大量の読み書きが発生します。データが米国にあるなら、通常はその近くで処理した方が遅延とリージョン間転送費を抑えられます。開発者の所在地だけで決めると、日々の処理で遠距離転送が続きます。今回は法令等の条件が解決済みなので、「人よりデータの場所」を重視します。",
+ "distractors_ja": [
+  "主な永続保存先はクラウドオブジェクトストレージです。HDFSを必須とする根拠が誤りです。",
+  "ワークスペースやコンピュートにはリージョンがあります。管理者の所在地だけでは費用・性能を最適化できません。",
+  "データと処理の距離を短くして、繰り返し発生する読み書きの遅延と転送費を抑えられます。",
+  "コードが公開インターネットを直接流れるという前提から、開発者に近いほど安全とは判断できません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/lakehouse-architecture/deployment-guide/storage",
+ "references": [
+  "https://docs.databricks.com/aws/en/lakehouse-architecture/deployment-guide/storage",
+  "https://docs.databricks.com/aws/en/lakehouse-architecture/deployment-guide/workspace-strategy",
+  "https://docs.databricks.com/aws/en/lakehouse-architecture/deployment-guide/network",
+  "https://docs.databricks.com/aws/en/ingestion/zerobus-networking"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

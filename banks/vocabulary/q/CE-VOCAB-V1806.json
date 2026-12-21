@@ -1,0 +1,26 @@
+{
+ "stem": "この語彙は何か？\nwithout compromising",
+ "stem_ja": "「without compromising」の意味として最も適切なものを選んでください。",
+ "options": [
+  "〜の品質を犠牲にして",
+  "〜を変更しない場合だけ",
+  "〜を損なわずに",
+  "〜の品質が落ちた後で"
+ ],
+ "options_ja": [
+  "〜の品質を犠牲にして",
+  "〜を変更しない場合だけ",
+  "〜を損なわずに",
+  "〜の品質が落ちた後で"
+ ],
+ "explanation_ja": "without compromising ＝ 〜を損なわずに。\n否定・限定・比較の境界や適用時点が答えを左右する。表現をひとまとまりで読む。",
+ "distractors_ja": [
+  "この説明ではありません。「〜を損なわずに」という意味を押さえます。",
+  "この説明ではありません。「〜を損なわずに」という意味を押さえます。",
+  "正解。without compromising は「〜を損なわずに」です。",
+  "この説明ではありません。「〜を損なわずに」という意味を押さえます。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "retired": true
+}

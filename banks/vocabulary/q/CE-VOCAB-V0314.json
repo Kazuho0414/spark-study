@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nwhether",
+ "stem_ja": "「whether」の意味として最も適切なものを選んでください。",
+ "options": [
+  "〜かどうか",
+  "どの・どれが",
+  "深さ・詳しさ",
+  "制限のない"
+ ],
+ "options_ja": [
+  "〜かどうか",
+  "どの・どれが",
+  "深さ・詳しさ",
+  "制限のない"
+ ],
+ "explanation_ja": "whether ＝ 〜かどうか。\n条件・譲歩・例外・可能性と必須性の違いを確認する。",
+ "distractors_ja": [
+  "正解。whether は「〜かどうか」です。",
+  "これは which の意味です。whether は「〜かどうか」です。",
+  "これは depth の意味です。whether は「〜かどうか」です。",
+  "これは unrestricted の意味です。whether は「〜かどうか」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

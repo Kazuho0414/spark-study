@@ -1,0 +1,47 @@
+{
+ "stem": "Which of the following is an accurate feature of Spark Connect?",
+ "options": [
+  "A. It supports the streaming APIs `DataStreamReader`, `DataStreamWriter`, and `StreamingQuery`.",
+  "B. It supports the PySpark APIs `DataFrame`, `Functions`, `Column`, and `SparkContext`.",
+  "C. It only supports applications written in PySpark.",
+  "D. It provides built-in authentication out of the box."
+ ],
+ "explanation_ja": "Spark Connect 3.5はStructured Streaming APIに対応するがSparkContext/RDDには対応しない。",
+ "distractors_ja": [
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/spark-connect-overview.html",
+ "source_explanation": "Answer: A\n\n\"It supports the streaming APIs `DataStreamReader`, `DataStreamWriter`, and `StreamingQuery`.\"\n\nWhy A is correct\n\nAccording to the official Spark Connect documentation, the majority of the Streaming API is supported, including DataStreamReader, DataStreamWriter, StreamingQuery and StreamingQueryListener. This confirms that Structured Streaming works through Spark Connect, letting client applications build and run streaming queries remotely against a Spark cluster over the gRPC-based Connect protocol. [Apache Spark](https://spark.apache.org/docs/latest/spark-connect-overview.html)\n\nWhy the other options are wrong\n\nB — \"It supports the PySpark APIs `DataFrame`, `Functions`, `Column`, and `SparkContext`.\"\nThis is almost right but includes one critical error: since Spark 3.4, Spark Connect supports most PySpark APIs, including DataFrame, Functions, and Column. However, some APIs such as SparkContext and RDD are not supported. `SparkContext` and `RDD` are explicitly excluded from Spark Connect — this is because Spark Connect's client-server architecture means that the client does not have access to properties of the cluster that manipulate the environment for all connected clients; most importantly, the client does not have access to the static Spark configuration or the SparkContext. This option is a classic \"3 out of 4 correct\" trap — swapping in the one unsupported API among several supported ones. [Apache SparkApache Spark](https://spark.apache.org/docs/latest/spark-connect-overview.html)\n\nC — \"It only supports applications written in PySpark.\"\nFalse. Spark Connect is multi-language: starting with Spark 3.4, Spark Connect is available and supports PySpark and Scala applications. The docs further confirm since Spark 3.5, Spark Connect supports most Scala APIs, including Dataset, functions, Column, Catalog and KeyValueGroupedDataset. So Spark Connect is not PySpark-exclusive. [Databricks](https://www.databricks.com/blog/2023/04/18/spark-connect-available-apache-spark.html)[Apache Spark](https://spark.apache.org/docs/latest/spark-connect-overview.html)\n\nD — \"It provides built-in authentication out of the box.\"\nThis is not an accurate characterization from the official documentation — Spark Connect's core design focus is on remote connectivity via a thin client/gRPC protocol, decoupling the client from the driver JVM, not on providing built-in authentication as a headline feature. No official source describes \"built-in authentication out of the box\" as a defining Spark Connect capability; this is a fabricated-sounding distractor designed to sound plausible without documentation support.\n\nExam trap summary\n\n- \nNear-complete-but-wrong lists (B): watch closely when an option lists several genuinely correct items alongside one incorrect one (`SparkContext`) — always verify every item in a compound answer, not just most of them.\n\n- \nOvergeneralizing language support (C): Spark Connect is explicitly cross-language (PySpark and Scala) — don't assume PySpark-only just because most exam material and tutorials emphasize Python.\n\n- \nPlausible-sounding but undocumented claims (D): options can sound reasonable (\"of course a client-server system would need auth\") but aren't part of the documented feature set — always anchor to what's actually stated in official docs, not intuition about what \"should\" be true.\n\nFoundational point:\n\nSpark Connect's core architectural principle is decoupling the client from the driver JVM: this means that the client cannot directly access and interact with the driver JVM to manipulate the execution environment, and by design, it uses Spark's logical plans as the abstraction to be able to declaratively describe the operations to be executed on the server. This is why SparkContext/RDD access is fundamentally incompatible with the architecture — those APIs require direct low-level JVM access that the Connect protocol intentionally abstracts away. [Apache SparkApache Spark](https://spark.apache.org/docs/latest/spark-connect-overview.html)\n\nReal-time connect\n\nSpark Connect is especially valuable for building lightweight client applications (e.g., notebooks, IDEs, or microservices) that need to submit Spark jobs to a remote cluster without embedding a full Spark driver locally — useful for multi-tenant environments where clients shouldn't have direct access to shared cluster configuration or resources.\n\nReference\n\n- \n[Spark Connect Overview — Apache Spark official docs](https://spark.apache.org/docs/latest/spark-connect-overview.html)\n\n- \n[Spark Connect Available in Apache Spark 3.4 — Databricks Blog](https://www.databricks.com/blog/2023/04/18/spark-connect-available-apache-spark.html)",
+ "source_option_explanations": [
+  "Answer: A\n\n\"It supports the streaming APIs `DataStreamReader`, `DataStreamWriter`, and `StreamingQuery`.\"\n\nWhy A is correct\n\nAccording to the official Spark Connect documentation, the majority of the Streaming API is supported, including DataStreamReader, DataStreamWriter, StreamingQuery and StreamingQueryListener. This confirms that Structured Streaming works through Spark Connect, letting client applications build and run streaming queries remotely against a Spark cluster over the gRPC-based Connect protocol. [Apache Spark](https://spark.apache.org/docs/latest/spark-connect-overview.html)",
+  "B — \"It supports the PySpark APIs `DataFrame`, `Functions`, `Column`, and `SparkContext`.\"\nThis is almost right but includes one critical error: since Spark 3.4, Spark Connect supports most PySpark APIs, including DataFrame, Functions, and Column. However, some APIs such as SparkContext and RDD are not supported. `SparkContext` and `RDD` are explicitly excluded from Spark Connect — this is because Spark Connect's client-server architecture means that the client does not have access to properties of the cluster that manipulate the environment for all connected clients; most importantly, the client does not have access to the static Spark configuration or the SparkContext. This option is a classic \"3 out of 4 correct\" trap — swapping in the one unsupported API among several supported ones. [Apache SparkApache Spark](https://spark.apache.org/docs/latest/spark-connect-overview.html)",
+  "C — \"It only supports applications written in PySpark.\"\nFalse. Spark Connect is multi-language: starting with Spark 3.4, Spark Connect is available and supports PySpark and Scala applications. The docs further confirm since Spark 3.5, Spark Connect supports most Scala APIs, including Dataset, functions, Column, Catalog and KeyValueGroupedDataset. So Spark Connect is not PySpark-exclusive. [Databricks](https://www.databricks.com/blog/2023/04/18/spark-connect-available-apache-spark.html)[Apache Spark](https://spark.apache.org/docs/latest/spark-connect-overview.html)",
+  "D — \"It provides built-in authentication out of the box.\"\nThis is not an accurate characterization from the official documentation — Spark Connect's core design focus is on remote connectivity via a thin client/gRPC protocol, decoupling the client from the driver JVM, not on providing built-in authentication as a headline feature. No official source describes \"built-in authentication out of the box\" as a defining Spark Connect capability; this is a fabricated-sounding distractor designed to sound plausible without documentation support."
+ ],
+ "references": [
+  "https://spark.apache.org/docs/latest/spark-connect-overview.html",
+  "https://www.databricks.com/blog/2023/04/18/spark-connect-available-apache-spark.html"
+ ],
+ "images": [],
+ "revision": null,
+ "validation": "設問・全選択肢を静的確認。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "Spark Connectの機能について、正しい説明はどれですか？",
+  "options": [
+   "ストリーミングAPIの`DataStreamReader`、`DataStreamWriter`、`StreamingQuery`をサポートする。",
+   "PySpark APIの`DataFrame`、`Functions`、`Column`、`SparkContext`をサポートする。",
+   "PySparkで書かれたアプリケーションのみをサポートする。",
+   "追加設定なしで利用できる組み込みの認証機能を提供する。"
+  ],
+  "explanation": "Spark ConnectはDataFrameベースのリモート実行を提供し、Structured Streamingにも対応します。SparkContextやRDDを直接操作する従来の低水準APIとは分けて覚えます。",
+  "reasons": [
+   "対象となるストリーミングAPIはConnectで利用できます。",
+   "SparkContextを直接扱うAPIは対応対象ではありません。",
+   "クライアントはPySparkだけに限定されません。",
+   "認証は配置先の基盤などと組み合わせて構成します。"
+  ]
+ }
+}

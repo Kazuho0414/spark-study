@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\ngraph",
+ "stem_ja": "「graph」の意味として最も適切なものを選んでください。",
+ "options": [
+  "オープンソースのリレーショナルデータベース製品",
+  "データ処理",
+  "階層・階層構造の",
+  "グラフ・処理の接続構造"
+ ],
+ "options_ja": [
+  "オープンソースのリレーショナルデータベース製品",
+  "データ処理",
+  "階層・階層構造の",
+  "グラフ・処理の接続構造"
+ ],
+ "explanation_ja": "graph ＝ グラフ・処理の接続構造。",
+ "distractors_ja": [
+  "これは postgresql の意味です。graph は「グラフ・処理の接続構造」です。",
+  "これは data-processing の意味です。graph は「グラフ・処理の接続構造」です。",
+  "これは hierarchy の意味です。graph は「グラフ・処理の接続構造」です。",
+  "正解。graph は「グラフ・処理の接続構造」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

@@ -1,0 +1,26 @@
+{
+ "stem": "この語彙は何か？\ncontent-aware",
+ "stem_ja": "「content-aware」の意味として最も適切なものを選んでください。",
+ "options": [
+  "利用者の意図を考慮する",
+  "コードに固定で組み込まれた",
+  "情報の内容や重要性を考慮する",
+  "制約する・制約条件"
+ ],
+ "options_ja": [
+  "利用者の意図を考慮する",
+  "コードに固定で組み込まれた",
+  "情報の内容や重要性を考慮する",
+  "制約する・制約条件"
+ ],
+ "explanation_ja": "content-aware ＝ 情報の内容や重要性を考慮する。\nschemaは構造仕様、metadataは意味・属性情報、contentは実際の内容。",
+ "distractors_ja": [
+  "これは intent-aware の意味です。content-aware は「情報の内容や重要性を考慮する」です。",
+  "これは hard-coded の意味です。content-aware は「情報の内容や重要性を考慮する」です。",
+  "正解。content-aware は「情報の内容や重要性を考慮する」です。",
+  "これは constrain の意味です。content-aware は「情報の内容や重要性を考慮する」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "retired": true
+}

@@ -1,0 +1,35 @@
+{
+ "stem": "When a Databricks Python notebook is exported or stored in Databricks source format as a `.py` file, which line appears first when the file is opened in a text editor?",
+ "options": [
+  "A. `%python`",
+  "B. `// Databricks notebook source`",
+  "C. `# Databricks notebook source`",
+  "D. `-- Databricks notebook source`",
+  "E. `# MAGIC %python`"
+ ],
+ "stem_ja": "Databricks Pythonノートブックを、Databricksのソース形式の`.py`ファイルとしてエクスポートまたは保存しました。テキストエディターで開いたとき、最初の行に現れるものはどれですか。",
+ "options_ja": [
+  "`%python`",
+  "`// Databricks notebook source`",
+  "`# Databricks notebook source`",
+  "`-- Databricks notebook source`",
+  "`# MAGIC %python`"
+ ],
+ "explanation_ja": "Databricksのソース形式ノートブックは、先頭行のコメントで通常のソースファイルと区別されます。Pythonのコメント記号は`#`なので、`# Databricks notebook source`が先頭です。セル内の言語マジックと、ファイル全体のヘッダーを混同しないようにします。",
+ "distractors_ja": [
+  "%pythonはセルの言語指定であり、ソース形式の先頭ヘッダーではありません。",
+  "//はScalaなどのコメントで、Pythonのヘッダーには使いません。",
+  "Python用のコメント記号と、ノートブック識別ヘッダーの組合せです。",
+  "--はSQLのコメントで、Python用のヘッダーではありません。",
+  "# MAGICはマジックセルを表す書式で、先頭の識別ヘッダーとは別です。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/notebooks/notebook-export-import",
+ "references": [
+  "https://docs.databricks.com/aws/en/notebooks/notebook-export-import",
+  "https://docs.databricks.com/aws/en/notebooks/notebook-format",
+  "https://docs.databricks.com/aws/en/repos/supported-artifact-types",
+  "https://docs.databricks.com/aws/en/notebooks/notebooks-code"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

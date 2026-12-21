@@ -1,0 +1,32 @@
+{
+ "stem": "The procurement team at a car-parts manufacturer asks its contracts agent questions like \"Which supplier agreements still reference the penalty clause that was amended in last month's master agreement?\"\n\nThe app runs one embedding search per question against a Databricks AI Search index of contract chunks and passes the top 10 chunks to the model.\n\nMLflow evaluation shows RetrievalSufficiency \"no\" on most of these questions. The retrieved chunks describe the master agreement amendment, but the supplier agreements that cite the amended clause number are rarely retrieved, because the user's wording never mentions them. The corpus is stable and the index is fully synced.\n\nWhich strategy should the team adopt for these questions?",
+ "options": [
+  "Let the agent search iteratively with a retriever tool, using the clause number found in the first results as its next query.",
+  "Raise num_results from 10 to 50 so that the single up-front search is more likely to include the supplier agreements citing the clause.",
+  "Switch the index from triggered to continuous sync so that newly amended contract text is embedded and becomes retrievable within seconds.",
+  "Switch the up-front search to hybrid mode so that exact clause numbers in the question match keyword hits in the supplier agreements."
+ ],
+ "source_explanation": "Pre-inference retrieval runs one search built from the user's words, so it fails on multi-hop questions where the next thing to look up is only known after reading the first results.\n\nGiving the agent a retriever tool lets it read the amendment, take the clause number from it and search again for the agreements that cite it. On Databricks, the VectorSearchRetrieverTool exposes an AI Search index to the agent with the index and filters fixed in code.\n\nIn practice: when a question's dependencies unfold step by step, move from one up-front search to agentic, just-in-time retrieval.\n\nResources:\n• [Databricks Docs — Connect agents to unstructured data](https://docs.databricks.com/aws/en/agents/custom-agents/unstructured-retrieval-tools)\n• [MLflow Docs — RetrievalSufficiency judge](https://mlflow.org/docs/latest/genai/eval-monitor/scorers/llm-judge/rag/context-sufficiency/)\n• [Anthropic Engineering — Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://docs.databricks.com/aws/en/agents/custom-agents/unstructured-retrieval-tools",
+  "https://mlflow.org/docs/latest/genai/eval-monitor/scorers/llm-judge/rag/context-sufficiency/",
+  "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
+ ],
+ "stem_ja": "ある自動車部品メーカーの調達部門は、契約エージェントに「先月の基本契約で改訂された違約金条項を、いまも参照している仕入先契約はどれか？」といった質問をする。\n\nアプリは契約チャンクのDatabricks AI Searchインデックスに対して質問ごとに一度だけ埋め込み検索し、上位10チャンクをモデルへ渡す。\n\nMLflow評価では、こうした質問の大半でRetrievalSufficiencyが「no」になる。取得チャンクは基本契約の改訂について説明しているが、改訂条項の番号を引用する仕入先契約はほとんど取得されない。ユーザーの質問文にその番号が含まれないためである。文書集合は安定しており、インデックスも完全に同期済みである。\n\nこの種の質問にどの戦略を採用すべきか？",
+ "options_ja": [
+  "検索ツールで反復的に検索させ、最初の結果で見つけた条項番号を次のクエリに使う。",
+  "num_results を10から50へ増やし、事前の一回の検索に、その条項を引用する仕入先契約が含まれる可能性を高める。",
+  "インデックスをTriggered同期からContinuous同期へ切り替え、改訂された契約文を数秒以内に埋め込んで検索可能にする。",
+  "事前検索をハイブリッド方式へ切り替え、質問に含まれる正確な条項番号を仕入先契約内のキーワードと一致させる。"
+ ],
+ "explanation_ja": "最初の質問には検索に必要な条項番号がなく、一回で関連契約まで集めようとする点が問題である。まず改訂内容から番号を発見し、その番号を使って参照先の契約を再検索する。これは検索結果を次の問い合わせに利用する多段検索。同期頻度や件数だけでなく、検索を進めて初めて分かる情報に注目する。",
+ "distractors_ja": [
+  "正解。最初の取得で得た識別子を使い、次の検索を具体化できる。",
+  "候補を増やすだけでは、質問に欠けている条項番号を検索に使えない。",
+  "コーパスは安定し同期済みなので、鮮度が原因ではない。",
+  "元の質問に正確な条項番号がないため、この説明の前提を満たさない。"
+ ],
+ "validation": "提供されたMock Exam 4 問18。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

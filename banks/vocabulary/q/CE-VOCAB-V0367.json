@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\npassage",
+ "stem_ja": "「passage」の意味として最も適切なものを選んでください。",
+ "options": [
+  "検索候補を再順位付けする・リランカー",
+  "検索・分析対象の文書集合",
+  "文章の一節・検索で取り出す箇所",
+  "ベクトルなどの類似度を使う検索"
+ ],
+ "options_ja": [
+  "検索候補を再順位付けする・リランカー",
+  "検索・分析対象の文書集合",
+  "文章の一節・検索で取り出す箇所",
+  "ベクトルなどの類似度を使う検索"
+ ],
+ "explanation_ja": "passage ＝ 文章の一節・検索で取り出す箇所。",
+ "distractors_ja": [
+  "これは reranker の意味です。passage は「文章の一節・検索で取り出す箇所」です。",
+  "これは corpus の意味です。passage は「文章の一節・検索で取り出す箇所」です。",
+  "正解。passage は「文章の一節・検索で取り出す箇所」です。",
+  "これは similarity search の意味です。passage は「文章の一節・検索で取り出す箇所」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

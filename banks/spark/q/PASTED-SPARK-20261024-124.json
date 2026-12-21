@@ -1,0 +1,52 @@
+{
+ "stem": "Which of the following code snippets efficiently performs a broadcast join between the DataFrame storesDF and the much larger DataFrame employeesDF using the join key storeId?",
+ "options": [
+  "A.\nstoresDF.join(broadcast(employeesDF), \"storeId\")",
+  "B.\nbroadcast(storesDF.join(employeesDF, \"storeId\"))",
+  "C.\nbroadcast(employeesDF.join(storesDF, \"storeId\"))",
+  "D.\nemployeesDF.join(broadcast(storesDF), \"storeId\")",
+  "E.\nstoresDF.broadcastJoin(employeesDF, \"storeId\")"
+ ],
+ "explanation_ja": "十分小さいstoresDFをbroadcastして大きいemployeesDFへjoinする。",
+ "distractors_ja": [
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/sql-performance-tuning.html#broadcast-hint-for-sql-queries",
+ "source_explanation": "Correct Answer: D\n\n`employeesDF.join(broadcast(storesDF), \"storeId\")`\n\nWhy this option is correct\n\nA broadcast join is used when one DataFrame is much smaller than the other. Instead of shuffling both datasets across the cluster, Spark broadcasts the smaller DataFrame to all executor nodes, allowing each executor to join locally with partitions of the larger DataFrame. This significantly reduces shuffle cost and improves performance.\n\nIn this scenario:\n\n- \n`storesDF` = small DataFrame\n\n- \n`employeesDF` = much larger DataFrame\n\nTherefore, Spark should broadcast `storesDF`, not the larger dataset.\n\nThe correct implementation is:\n\n```\nemployeesDF.join(broadcast(storesDF), \"storeId\")\n```\n\nThis explicitly instructs Spark to broadcast `storesDF` to all workers and perform the join against partitions of `employeesDF`.\n\nDocumentation reference:\n[https://spark.apache.org/docs/latest/sql-performance-tuning.html#broadcast-hint-for-sql-queries](https://spark.apache.org/docs/latest/sql-performance-tuning.html#broadcast-hint-for-sql-queries)\n\nFoundational concept\n\nSpark normally performs joins using shuffle joins, where both DataFrames are repartitioned across the cluster based on the join key. This can be expensive.\n\nA broadcast hash join works differently:\n\n- \nThe small dataset is copied to every executor.\n\n- \nEach executor performs a local hash join with its partition of the large dataset.\n\n- \nNo shuffle is required for the large dataset, making the join far more efficient.\n\nSpark can automatically broadcast small tables if they fall under `spark.sql.autoBroadcastJoinThreshold`, but using `broadcast()` forces the optimization explicitly.\n\nWhy the other options are not suitable\n\nA. `storesDF.join(broadcast(employeesDF), \"storeId\")`\n\nThis attempts to broadcast `employeesDF`, which is the much larger DataFrame. Broadcasting large datasets is inefficient and may exceed memory limits. Broadcast joins should only broadcast the smaller dataset.\n\nB. `broadcast(storesDF.join(employeesDF, \"storeId\"))`\n\nThis broadcasts the result of the join, not one of the join inputs. The broadcast hint must be applied before the join to influence the join strategy.\n\nC. `broadcast(employeesDF.join(storesDF, \"storeId\"))`\n\nLike option B, this broadcasts the final joined DataFrame, which does not change the join execution plan and therefore does not create a broadcast join.\n\nE. `storesDF.broadcastJoin(employeesDF, \"storeId\")`\n\nThere is no `broadcastJoin()` method in the Spark DataFrame API. Broadcast joins are implemented using the `broadcast()` function from `pyspark.sql.functions`.\n\nDocumentation reference:\n[https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.functions.broadcast.html](https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.functions.broadcast.html)\n\nKey takeaway for the exam\n\nFor a broadcast join in Spark:\n\n- \nBroadcast the smaller DataFrame\n\n- \nJoin it with the larger one\n\nTypical pattern:\n\n```\nlargeDF.join(broadcast(smallDF), \"key\")\n```\n\nThis pattern is frequently tested in the Databricks Certified Associate Developer for Apache Spark exam because it reflects an important Spark performance optimization technique.",
+ "source_option_explanations": [
+  "A. `storesDF.join(broadcast(employeesDF), \"storeId\")`\n\nThis attempts to broadcast `employeesDF`, which is the much larger DataFrame. Broadcasting large datasets is inefficient and may exceed memory limits. Broadcast joins should only broadcast the smaller dataset.",
+  "B. `broadcast(storesDF.join(employeesDF, \"storeId\"))`\n\nThis broadcasts the result of the join, not one of the join inputs. The broadcast hint must be applied before the join to influence the join strategy.",
+  "C. `broadcast(employeesDF.join(storesDF, \"storeId\"))`\n\nLike option B, this broadcasts the final joined DataFrame, which does not change the join execution plan and therefore does not create a broadcast join.",
+  "Correct Answer: D\n\n`employeesDF.join(broadcast(storesDF), \"storeId\")`\n\nWhy this option is correct\n\nA broadcast join is used when one DataFrame is much smaller than the other. Instead of shuffling both datasets across the cluster, Spark broadcasts the smaller DataFrame to all executor nodes, allowing each executor to join locally with partitions of the larger DataFrame. This significantly reduces shuffle cost and improves performance.\n\nIn this scenario:\n\n- \n`storesDF` = small DataFrame\n\n- \n`employeesDF` = much larger DataFrame\n\nTherefore, Spark should broadcast `storesDF`, not the larger dataset.\n\nThe correct implementation is:\n\n```\nemployeesDF.join(broadcast(storesDF), \"storeId\")\n```\n\nThis explicitly instructs Spark to broadcast `storesDF` to all workers and perform the join against partitions of `employeesDF`.",
+  "E. `storesDF.broadcastJoin(employeesDF, \"storeId\")`\n\nThere is no `broadcastJoin()` method in the Spark DataFrame API. Broadcast joins are implemented using the `broadcast()` function from `pyspark.sql.functions`."
+ ],
+ "references": [
+  "https://spark.apache.org/docs/latest/sql-performance-tuning.html#broadcast-hint-for-sql-queries",
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.functions.broadcast.html"
+ ],
+ "images": [],
+ "revision": null,
+ "validation": "設問・全選択肢を静的確認。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "DataFrame storesDFと、それよりもはるかに大きいDataFrame employeesDFを、storeIdを結合キーとして効率よくブロードキャスト結合するコードはどれですか？",
+  "options": [
+   "storesDF.join(broadcast(employeesDF), \"storeId\")",
+   "broadcast(storesDF.join(employeesDF, \"storeId\"))",
+   "broadcast(employeesDF.join(storesDF, \"storeId\"))",
+   "employeesDF.join(broadcast(storesDF), \"storeId\")",
+   "storesDF.broadcastJoin(employeesDF, \"storeId\")"
+  ],
+  "explanation": "ブロードキャストするのは十分小さい入力側です。各エグゼキューターへ配布して、大きい側を結合キーでシャッフルする負担を抑えます。",
+  "reasons": [
+   "大きい側を複製するため、メモリや転送量の面で不利です。",
+   "結合の入力にヒントを付ける必要があり、結果を包んでも意図の指定になりません。",
+   "同様に、入力側ではなく結果にヒントを付けています。",
+   "小さい側を明示的に配布する正しい指定です。",
+   "この名前のDataFrameメソッドはありません。"
+  ]
+ }
+}

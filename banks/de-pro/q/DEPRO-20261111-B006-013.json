@@ -1,0 +1,32 @@
+{
+ "stem": "A data engineer is loading batch healthcare encounter data from Amazon S3 into a Delta table named `patient_encounters`. The table contains:\n\n- \n`encounter_id`\n\n- \n`patient_id`\n\n- \n`encounter_date`\n\n- \n`diagnosis_code`\n\n- \n`treatment_cost`\n\nQueries frequently filter by `patient_id` and `encounter_date`. The table requires fine-grained access control, strong query performance, and minimal manual maintenance.\n\nWhich table design best satisfies these requirements?",
+ "options": [
+  "A.\n\nCreate a Unity Catalog external table at a specified S3 path, configure Unity Catalog privileges, and attempt to enable predictive optimization on the table.",
+  "B.\n\nCreate a Unity Catalog managed table, configure Unity Catalog privileges, and schedule daily jobs that run `OPTIMIZE` and `VACUUM`.",
+  "C.\n\nCreate a managed Delta table in the Hive metastore, configure legacy table permissions, and rely on predictive optimization for maintenance.",
+  "D.\n\nCreate a Unity Catalog managed table, configure the required Unity Catalog privileges, and ensure predictive optimization is enabled or inherited for automated maintenance."
+ ],
+ "stem_ja": "データエンジニアは、Amazon S3の医療受診バッチデータをpatient_encountersというDeltaテーブルへロードしています。列はencounter_id、patient_id、encounter_date、diagnosis_code、treatment_costです。\n\nクエリはpatient_idとencounter_dateで頻繁に絞り込みます。細かなアクセス制御、高いクエリ性能、手動保守の最小化が必要です。\n\n最もよく満たすテーブル設計はどれですか。",
+ "options_ja": [
+  "指定S3パスにUnity Catalog外部テーブルを作り、UC権限を設定して、そのテーブルでPredictive Optimizationの有効化を試みる。",
+  "Unity Catalogマネージドテーブルを作り、UC権限を設定して、OPTIMIZEとVACUUMの日次ジョブを組む。",
+  "HiveメタストアにマネージドDeltaテーブルを作り、旧来のテーブル権限を設定し、保守はPredictive Optimizationに任せる。",
+  "Unity Catalogマネージドテーブルを作り、必要なUC権限を設定して、Predictive Optimizationが有効または継承されることを確認する。"
+ ],
+ "explanation_ja": "Unity Catalogの統制と、自動保守を使えるマネージドテーブルを組み合わせます。Predictive Optimizationは対象のUnity CatalogマネージドテーブルでOPTIMIZE・VACUUM・ANALYZEなどを管理します。外部テーブルやHiveメタストアでも同じように使えると考えないことがポイントです。",
+ "distractors_ja": [
+  "外部テーブルはPredictive Optimizationの対象ではなく、指定の自動保守を使えません。",
+  "UC統制は使えますが、手動で日次保守を設計するより自動最適化の方が保守を減らせます。",
+  "Hiveメタストアのテーブルは、UCマネージド向けのPredictive Optimizationの対象ではありません。",
+  "UCで統制し、対象マネージドテーブルの自動保守を有効にするため、要件に最も合います。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/optimizations/predictive-optimization",
+ "references": [
+  "https://docs.databricks.com/aws/en/optimizations/predictive-optimization",
+  "https://docs.databricks.com/aws/en/tables/managed",
+  "https://docs.databricks.com/aws/en/data-governance/unity-catalog/managed-versus-external",
+  "https://docs.databricks.com/aws/en/data-governance/unity-catalog/access-control"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

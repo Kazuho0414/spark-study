@@ -1,0 +1,26 @@
+{
+ "stem": "この語彙は何か？\nefficiency",
+ "stem_ja": "「efficiency」の意味として最も適切なものを選んでください。",
+ "options": [
+  "トークン量に応じたコスト",
+  "精密な・厳密な・適合率",
+  "効率的な・効率",
+  "基準となるレート"
+ ],
+ "options_ja": [
+  "トークン量に応じたコスト",
+  "精密な・厳密な・適合率",
+  "効率的な・効率",
+  "基準となるレート"
+ ],
+ "explanation_ja": "efficiency ＝ 効率的な・効率。",
+ "distractors_ja": [
+  "これは token-cost の意味です。efficiency は「効率的な・効率」です。",
+  "これは precise の意味です。efficiency は「効率的な・効率」です。",
+  "正解。efficiency は「効率的な・効率」です。",
+  "これは reference-rate の意味です。efficiency は「効率的な・効率」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "retired": true
+}

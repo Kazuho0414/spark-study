@@ -1,0 +1,32 @@
+{
+ "stem": "A junior data engineer manually creates several Lakeflow Jobs through the Databricks UI and is assigned `IS OWNER` on each job. The engineer attempts to transfer job ownership to the `DevOps` group, but the operation cannot be completed.\n\nWhich rule prevents the `DevOps` group from becoming the job owner?",
+ "options": [
+  "A. A job must have exactly one owner, and `IS OWNER` cannot be assigned to a group.",
+  "B. The job creator permanently remains the owner, and ownership cannot be changed.",
+  "C. Only a workspace administrator can assign `IS OWNER` to a group.",
+  "D. Ownership can be transferred to a group only when the current owner belongs to that group."
+ ],
+ "stem_ja": "若手データエンジニアがDatabricks UIから複数のLakeflow Jobsを手動で作成し、各ジョブのIS OWNERになりました。ジョブの所有権をDevOpsグループへ移そうとしましたが、完了できません。\n\nDevOpsグループをジョブ所有者にできないのは、どの規則によりますか。",
+ "options_ja": [
+  "ジョブの所有者は必ず1つで、グループにはIS OWNERを付与できない。",
+  "ジョブの作成者が永久に所有者となり、所有権は変更できない。",
+  "グループにIS OWNERを付与できるのはワークスペース管理者だけである。",
+  "現在の所有者がそのグループに所属している場合に限り、所有権をグループへ移せる。"
+ ],
+ "explanation_ja": "Lakeflow Jobの所有者は1人のユーザーまたは1つのサービスプリンシパルで、グループは指定できません。作成者は初期所有者ですが、所有権そのものが変更不能という意味ではありません。複数人で管理したい場合も「グループを所有者にする」とは分けます。「作成者は初期値、所有者は単一の有効なID」と整理します。",
+ "distractors_ja": [
+  "所有者の数と、グループを対象にできない制約を正しく説明しています。",
+  "作成者が初期所有者になるだけで、別のユーザーやサービスプリンシパルへの変更は可能です。",
+  "管理者でも、ジョブ所有者として無効なグループを指定できるわけではありません。",
+  "現在の所有者のグループ所属によって、グループへの所有権付与が可能になることはありません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/jobs/privileges",
+ "references": [
+  "https://docs.databricks.com/aws/en/jobs/privileges",
+  "https://docs.databricks.com/aws/en/security/auth/access-control",
+  "https://docs.databricks.com/aws/en/admin/workspace-settings/restrict-workspace-admins",
+  "https://www.databricks.com/sites/default/files/2026-07/databricks-certified-data-engineer-professional-exam-guide-july-3-2026.pdf"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

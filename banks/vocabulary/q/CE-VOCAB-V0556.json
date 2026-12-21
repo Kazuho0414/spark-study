@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nsplit",
+ "stem_ja": "「split」の意味として最も適切なものを選んでください。",
+ "options": [
+  "分離する・別々の・別々に",
+  "組み合わせる・統合したもの",
+  "分割する・分ける",
+  "一覧・列挙する"
+ ],
+ "options_ja": [
+  "分離する・別々の・別々に",
+  "組み合わせる・統合したもの",
+  "分割する・分ける",
+  "一覧・列挙する"
+ ],
+ "explanation_ja": "split ＝ 分割する・分ける。\ncompose/decompose、combine/separateなど、統合と分解の向きを分ける。",
+ "distractors_ja": [
+  "これは separate の意味です。split は「分割する・分ける」です。",
+  "これは combine の意味です。split は「分割する・分ける」です。",
+  "正解。split は「分割する・分ける」です。",
+  "これは list の意味です。split は「分割する・分ける」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

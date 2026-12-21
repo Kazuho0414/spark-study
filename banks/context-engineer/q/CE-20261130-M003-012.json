@@ -1,0 +1,33 @@
+{
+ "stem": "A telecom network-operations agent is troubleshooting a regional outage. After 26 steps its context is at 88% of the window, and the team turns on tool-result clearing but cannot accept any drop in task success. A summary of the trace:\n\n```\nstep 05  list_alarms(region='north')     -> 310 alarms (raw)\nstep 08  ai_search('fiber cut runbook')  -> 6 chunks for another vendor's kit\nstep 09  reasoning: wrong vendor, abandon this path\nstep 14  open_ticket(site='N-117')       -> ticket TKT-55102 created\nstep 19  list_alarms(region='north')     -> 296 alarms (raw, newer)\nstep 26  get_site_metrics(site='N-117')  -> latest metrics (raw)\n```\n\nThe agent's next step parses the step 26 metrics. Its final report must quote the ticket number, which appears nowhere else in the history, and opening a second ticket would page the field team twice.\n\nWhich TWO raw tool outputs are candidates for clearing? Select TWO.",
+ "options": [
+  "The step 05 alarm list, because the step 19 call returned a newer listing of the same region's alarms",
+  "The step 26 site metrics, because they are the largest raw output and the most recent result in context",
+  "The step 08 search chunks, because the agent's step 09 reasoning already ruled them out as irrelevant",
+  "The step 14 ticket result, because the ticket is created and the agent does not need to repeat that call",
+  "The step 19 alarm list, because the step 05 call already captured the same alarms earlier in the run"
+ ],
+ "source_explanation": "Good clearing candidates are raw results whose value is used up or replaced, such as an older listing superseded by a newer call and search results the agent has already judged irrelevant.\n\nResults the agent is about to read, and results from calls that cannot be safely repeated, such as one that created a ticket, must stay unless their key values are recorded elsewhere first. Irrelevant chunks left in the history can also distract the model later in the run.\n\nIn practice: before clearing a raw output, check two things: whether it is superseded or consumed, and whether it can be recovered without side effects.\n\nResources:\n• [Anthropic Engineering — Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
+ ],
+ "stem_ja": "通信会社の障害対応エージェントは26ステップを実行し、コンテキスト使用率が88%に達しました。成功率を下げずにツール結果を削除したいと考えています。\n\n```\nstep 05  list_alarms(region='north')     -> 310 alarms (raw)\nstep 08  ai_search('fiber cut runbook')  -> 6 chunks for another vendor's kit\nstep 09  reasoning: wrong vendor, abandon this path\nstep 14  open_ticket(site='N-117')       -> ticket TKT-55102 created\nstep 19  list_alarms(region='north')     -> 296 alarms (raw, newer)\nstep 26  get_site_metrics(site='N-117')  -> latest metrics (raw)\n```\n\n次のステップではステップ26の結果を解析します。最終報告書には、ステップ14の結果にしかないチケット番号を引用する必要があります。同じチケットをもう1つ作ると、現場チームに二重に出動要請が届きます。\n\n安全に削除できる結果はどれですか。2つ選択してください。",
+ "options_ja": [
+  "ステップ05の結果。ステップ19に、同じ地域のより新しいアラーム一覧があるためです。",
+  "ステップ26の結果。最も新しく、最も大きい結果なので、削除による節約が最大になるためです。",
+  "ステップ08の結果。ステップ09で、別ベンダー向けで不要だと判断済みだからです。",
+  "ステップ14の結果。チケットはすでに作成されているため、結果を再度見る必要はないからです。",
+  "ステップ19の結果。以前のステップですでにアラームを取得しているためです。"
+ ],
+ "explanation_ja": "古い一覧は新しい一覧で置き換えられ、誤ったベンダーの検索結果も不要と判断されています。一方、次に処理する最新メトリクスと、唯一のチケット番号は必要です。削除の基準は大きさや古さだけではなく、後続の依存・代替情報・再取得時の副作用があるかどうかです。",
+ "distractors_ja": [
+  "同じ地域の新しい結果で置き換えられており、この設問の後続処理では古い生データを残す必要がありません。",
+  "次のステップが直接利用する結果です。大きくても削除すると処理を続けられません。",
+  "別ベンダー向けで使わないと判断済みなので、生の検索チャンクは不要です。却下した理由は短く残せます。",
+  "報告に必要な番号がここにしかありません。再作成には二重出動という副作用もあります。",
+  "古い結果では最新の状態を代替できません。削除すべきなのは更新前のステップ05です。"
+ ],
+ "validation": "提供されたMock Exam 3 問12。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

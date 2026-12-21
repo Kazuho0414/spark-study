@@ -1,0 +1,46 @@
+{
+ "stem": "The data engineering team created a pipeline that extracts data from a transaction system. The transaction system has timestamps stored in UTC so the data engineers ingested the timestamps in the raw DataFrame in UTC. The data engineers must now transform the transaction_datetime to the “America/New_York” timezone to create reports accurately.\n\nWhich code should be used to convert the transaction_datetime?",
+ "options": [
+  "A. raw.withColumn( \"transaction_datetime\", from_utc_timestamp (col (\"transaction_datetime\"), \"America/New_York\"), )",
+  "B. raw.withColumn( \"transaction_datetime\", date_format (col (\"transaction_datetime\"), \"America/New_York\") )",
+  "C. raw.withColumn( \"transaction_datetime\", to_utc_timestamp (col (\"transaction_datetime\"), \"America/New_York\"), )",
+  "D. raw.withColumn( \"transaction_datetime\", from_utc_timestamp (col (\"transaction_datetime\")), )"
+ ],
+ "explanation_ja": "UTCから別timezoneへの時刻表現変換はfrom_utc_timestamp。session timezoneや入力型も確認する。",
+ "distractors_ja": [
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/api/sql/index.html#from_utc_timestamp",
+ "source_explanation": "Correct Answer: A.\n\nExplanation:\n\nThe timestamps in the dataset are stored in UTC, and the requirement is to convert them to the America/New_York timezone. In Apache Spark, the correct function for converting a timestamp from UTC to another timezone is:\n\n`from_utc_timestamp()`\n\nThis function interprets the input timestamp as UTC and converts it to the specified timezone.\n\nCorrect implementation:\n\n```\nraw.withColumn(\n    \"transaction_datetime\",\n    from_utc_timestamp(col(\"transaction_datetime\"), \"America/New_York\")\n)\n```\n\nExecution behavior:\n\n- \nThe column `transaction_datetime` is assumed to be in UTC.\n\n- \n`from_utc_timestamp()` converts it to the target timezone.\n\n- \nThe result reflects the correct local time in America/New_York.\n\nThis function is commonly used in ETL pipelines when data is stored in UTC but reporting requires regional time zones.\n\nOfficial documentation:\n[https://spark.apache.org/docs/latest/api/sql/index.html#from_utc_timestamp](https://spark.apache.org/docs/latest/api/sql/index.html#from_utc_timestamp)\n\nWhy the other options are not the best choice:\n\nB.\n`date_format(col(\"transaction_datetime\"), \"America/New_York\")`\n\n`date_format()` formats timestamps into string representations based on a date pattern, not time zones. The second argument should be a format pattern like `\"yyyy-MM-dd HH:mm:ss\"`, not a timezone.\n\nC.\n`to_utc_timestamp(col(\"transaction_datetime\"), \"America/New_York\")`\n\n`to_utc_timestamp()` performs the opposite operation. It converts a timestamp from a specified timezone into UTC, whereas the requirement is to convert from UTC to New York time.\n\nD.\n`from_utc_timestamp(col(\"transaction_datetime\"))`\n\nThis is incorrect because `from_utc_timestamp()` requires two arguments: the timestamp column and the target timezone. Without specifying the timezone, the function call is invalid.\n\nNeed-to-know foundational concept:\n\nSpark provides two complementary timezone conversion functions:\n\n- \nfrom_utc_timestamp(timestamp, timezone)\nConverts a UTC timestamp to the specified timezone.\n\n- \nto_utc_timestamp(timestamp, timezone)\nConverts a timestamp in a specified timezone into UTC.\n\nBest practice in distributed data systems is to store timestamps in UTC and convert to local time only when required for reporting or analytics.",
+ "source_option_explanations": [
+  "Correct Answer: A.\n\nExplanation:\n\nThe timestamps in the dataset are stored in UTC, and the requirement is to convert them to the America/New_York timezone. In Apache Spark, the correct function for converting a timestamp from UTC to another timezone is:\n\n`from_utc_timestamp()`\n\nThis function interprets the input timestamp as UTC and converts it to the specified timezone.\n\nCorrect implementation:\n\n```\nraw.withColumn(\n    \"transaction_datetime\",\n    from_utc_timestamp(col(\"transaction_datetime\"), \"America/New_York\")\n)\n```\n\nExecution behavior:\n\n- \nThe column `transaction_datetime` is assumed to be in UTC.\n\n- \n`from_utc_timestamp()` converts it to the target timezone.\n\n- \nThe result reflects the correct local time in America/New_York.",
+  "B.\n`date_format(col(\"transaction_datetime\"), \"America/New_York\")`\n\n`date_format()` formats timestamps into string representations based on a date pattern, not time zones. The second argument should be a format pattern like `\"yyyy-MM-dd HH:mm:ss\"`, not a timezone.",
+  "C.\n`to_utc_timestamp(col(\"transaction_datetime\"), \"America/New_York\")`\n\n`to_utc_timestamp()` performs the opposite operation. It converts a timestamp from a specified timezone into UTC, whereas the requirement is to convert from UTC to New York time.",
+  "D.\n`from_utc_timestamp(col(\"transaction_datetime\"))`\n\nThis is incorrect because `from_utc_timestamp()` requires two arguments: the timestamp column and the target timezone. Without specifying the timezone, the function call is invalid."
+ ],
+ "references": [
+  "https://spark.apache.org/docs/latest/api/sql/index.html#from_utc_timestamp"
+ ],
+ "images": [],
+ "revision": null,
+ "validation": "設問・全選択肢を静的確認。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "データエンジニアリングチームが、取引システムからデータを抽出するパイプラインを作成しました。取引システムのタイムスタンプはUTCで保存されているため、rawというDataFrameにもUTCのまま取り込んでいます。正確なレポートを作成するため、transaction_datetimeをAmerica/New_Yorkタイムゾーンへ変換する必要があります。\n\ntransaction_datetimeの変換には、どのコードを使用しますか。",
+  "options": [
+   "raw.withColumn( \"transaction_datetime\", from_utc_timestamp (col (\"transaction_datetime\"), \"America/New_York\"), )",
+   "raw.withColumn( \"transaction_datetime\", date_format (col (\"transaction_datetime\"), \"America/New_York\") )",
+   "raw.withColumn( \"transaction_datetime\", to_utc_timestamp (col (\"transaction_datetime\"), \"America/New_York\"), )",
+   "raw.withColumn( \"transaction_datetime\", from_utc_timestamp (col (\"transaction_datetime\")), )"
+  ],
+  "explanation": "方向がポイントです。UTCから指定地域へはfrom_utc_timestamp、指定地域からUTCへはto_utc_timestampを使います。表示書式の変更とタイムゾーン変換も区別します。",
+  "reasons": [
+   "UTCを起点として指定したタイムゾーンへ変換します。",
+   "date_formatは日時の書式を整える関数で、地域名を渡して時差を変換するものではありません。",
+   "指定地域からUTCへ向かう、逆方向の変換です。",
+   "変換先のタイムゾーン引数が不足しています。"
+  ]
+ }
+}

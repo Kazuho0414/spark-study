@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nambiguous-request",
+ "stem_ja": "「ambiguous-request」の意味として最も適切なものを選んでください。",
+ "options": [
+  "解釈が複数あり得る曖昧な依頼",
+  "必要な情報がその中だけで完結している",
+  "ひな型・テンプレート",
+  "分割の境界を置く位置の決め方"
+ ],
+ "options_ja": [
+  "解釈が複数あり得る曖昧な依頼",
+  "必要な情報がその中だけで完結している",
+  "ひな型・テンプレート",
+  "分割の境界を置く位置の決め方"
+ ],
+ "explanation_ja": "ambiguous-request ＝ 解釈が複数あり得る曖昧な依頼。\nrequire＝必須条件、request＝依頼。要求の意味の違いを区別する。",
+ "distractors_ja": [
+  "正解。ambiguous-request は「解釈が複数あり得る曖昧な依頼」です。",
+  "これは self-contained の意味です。ambiguous-request は「解釈が複数あり得る曖昧な依頼」です。",
+  "これは template の意味です。ambiguous-request は「解釈が複数あり得る曖昧な依頼」です。",
+  "これは boundary-placement の意味です。ambiguous-request は「解釈が複数あり得る曖昧な依頼」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

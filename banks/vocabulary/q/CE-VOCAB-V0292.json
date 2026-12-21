@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nfinance",
+ "stem_ja": "「finance」の意味として最も適切なものを選んでください。",
+ "options": [
+  "より細かな粒度の",
+  "財務・金融・財務上の",
+  "権威・信頼できる正式な情報源",
+  "関数・機能・機能面の"
+ ],
+ "options_ja": [
+  "より細かな粒度の",
+  "財務・金融・財務上の",
+  "権威・信頼できる正式な情報源",
+  "関数・機能・機能面の"
+ ],
+ "explanation_ja": "finance ＝ 財務・金融・財務上の。",
+ "distractors_ja": [
+  "これは finer-grained の意味です。finance は「財務・金融・財務上の」です。",
+  "正解。finance は「財務・金融・財務上の」です。",
+  "これは authoritative の意味です。finance は「財務・金融・財務上の」です。",
+  "これは function の意味です。finance は「財務・金融・財務上の」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

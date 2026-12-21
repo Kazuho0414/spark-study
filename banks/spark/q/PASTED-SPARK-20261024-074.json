@@ -1,0 +1,46 @@
+{
+ "stem": "Which feature of Spark Connect should be considered when designing an application that intends to use Spark Connect to enable remote interaction with a Spark cluster?",
+ "options": [
+  "A.\nIt provides a mechanism to run Spark applications remotely using any programming language.",
+  "B.\nIt enables interaction with any remote cluster through a REST API.",
+  "C.\nIt allows Spark jobs to be executed remotely through a client–server architecture.",
+  "D.\nIt is mainly designed for ingesting data from external sources into Spark."
+ ],
+ "explanation_ja": "Spark Connectはclient–server構成でremoteにSpark処理を要求する。REST APIではなくgRPCを使う。",
+ "distractors_ja": [
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/spark-connect-overview.html",
+ "source_explanation": "Correct Answer: C\n\nWhy the correct option is correct\n\nSpark Connect introduces a client–server architecture that allows applications to interact with a remote Spark cluster without embedding the Spark driver inside the client process. Instead of running the driver locally, the client builds queries using Spark APIs and sends them as logical plans to a remote Spark server, which then executes them on the cluster.\n\nThis design enables remote execution of Spark workloads, where the client acts as a lightweight interface while the actual computation happens on the Spark cluster.\n\nOfficial documentation:\n[https://spark.apache.org/docs/latest/spark-connect-overview.html](https://spark.apache.org/docs/latest/spark-connect-overview.html)\n\nNeed-to-know foundational concept\n\nTraditional Spark applications run with the driver program embedded in the client application, which means the client must have the full Spark runtime and dependencies installed.\n\nSpark Connect changes this model by:\n\n- \nseparating the client environment from the Spark driver\n\n- \nsending unresolved logical query plans over gRPC\n\n- \nallowing the Spark server to resolve and execute those plans on the cluster\n\nThis architecture enables better remote development, IDE integration, and lightweight clients interacting with large Spark clusters.\n\nWhy the other options are not the best choice\n\nA.\nSpark Connect is not a mechanism to run Spark applications in any programming language. While it is designed to support multiple languages, the supported APIs are still tied to Spark client libraries. It does not allow arbitrary programming languages to execute Spark applications directly.\n\nB.\nSpark Connect does not use a REST API. Instead, it communicates using gRPC and protocol buffers to send logical plans from the client to the Spark server. Therefore, interaction with Spark clusters is not performed through REST endpoints.\n\nD.\nSpark Connect is not designed specifically for data ingestion. Data ingestion in Spark is handled through APIs such as `DataFrameReader`, streaming sources, and connectors. Spark Connect focuses on remote interaction with Spark through a client-server model, not on ingesting data from external sources.",
+ "source_option_explanations": [
+  "A.\nSpark Connect is not a mechanism to run Spark applications in any programming language. While it is designed to support multiple languages, the supported APIs are still tied to Spark client libraries. It does not allow arbitrary programming languages to execute Spark applications directly.",
+  "B.\nSpark Connect does not use a REST API. Instead, it communicates using gRPC and protocol buffers to send logical plans from the client to the Spark server. Therefore, interaction with Spark clusters is not performed through REST endpoints.",
+  "Correct Answer: C\n\nWhy the correct option is correct\n\nSpark Connect introduces a client–server architecture that allows applications to interact with a remote Spark cluster without embedding the Spark driver inside the client process. Instead of running the driver locally, the client builds queries using Spark APIs and sends them as logical plans to a remote Spark server, which then executes them on the cluster.\n\nThis design enables remote execution of Spark workloads, where the client acts as a lightweight interface while the actual computation happens on the Spark cluster.",
+  "D.\nSpark Connect is not designed specifically for data ingestion. Data ingestion in Spark is handled through APIs such as `DataFrameReader`, streaming sources, and connectors. Spark Connect focuses on remote interaction with Spark through a client-server model, not on ingesting data from external sources."
+ ],
+ "references": [
+  "https://spark.apache.org/docs/latest/spark-connect-overview.html"
+ ],
+ "images": [],
+ "revision": null,
+ "validation": "設問・全選択肢を静的確認。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "Spark Connectを使ってSparkクラスターとリモートでやり取りするアプリケーションを設計する際、Spark Connectのどの特徴を考慮すべきですか？",
+  "options": [
+   "任意のプログラミング言語を使ってSparkアプリケーションをリモート実行する仕組みを提供する。",
+   "REST APIを通じて、任意のリモートクラスターとやり取りできる。",
+   "クライアント・サーバー構成を通じてSparkジョブをリモート実行できる。",
+   "主に、外部データソースからSparkにデータを取り込むために設計されている。"
+  ],
+  "explanation": "Spark Connectではクライアントが処理計画を送り、サーバー側のSparkが実行します。通信にはgRPCを用い、クライアントとSparkの実行環境を分離します。",
+  "reasons": [
+   "対応クライアントやプロトコルの実装が必要です。",
+   "一般的なREST APIという説明は正確ではありません。",
+   "クライアントと実行側の分離が中心となる設計です。",
+   "取り込み専用ではなく、DataFrame処理などを実行できます。"
+  ]
+ }
+}

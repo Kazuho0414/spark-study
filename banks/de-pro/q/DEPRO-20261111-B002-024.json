@@ -1,0 +1,38 @@
+{
+ "stem": "A shared aggregate Delta table supports BI dashboards, customer applications, machine learning models, and ad hoc analytics. A customer-facing application now requires renamed columns and several additional fields. The data engineering team owns this application but does not control the other downstream consumers.\n\nWhich solution introduces the new schema with minimal disruption while avoiding the long-term management of an additional physical table?",
+ "options": [
+  "A. Modify the existing table and send every consumer instructions for converting the new schema back to the previous schema.",
+  "B. Create a physical table with the new schema for the application, and preserve the original object name as a compatibility view that aliases the renamed columns back to their previous names.",
+  "C. Create a second table using a Delta deep clone and rely on cloning to synchronize changes between the two tables.",
+  "D. Replace the current aggregate table with a view that recomputes the original aggregation and create a separate physical table for the application.",
+  "E. Add a comment announcing the schema-change date and then overwrite the existing table with the application’s required schema."
+ ],
+ "stem_ja": "共有の集計Deltaテーブルを、BIダッシュボード、顧客向けアプリケーション、機械学習モデル、アドホック分析が利用しています。顧客向けアプリケーションで、列名変更と複数の追加項目が必要になりました。データエンジニアリングチームはこのアプリケーションを所有していますが、他の下流の利用先は管理していません。\n\n追加の物理テーブルを長期管理せず、影響を最小限にして新スキーマを導入する方法はどれですか。",
+ "options_ja": [
+  "既存テーブルを変更し、すべての利用者へ新スキーマを旧スキーマへ変換する手順を送る。",
+  "アプリケーション用に新スキーマの物理テーブルを作り、元のオブジェクト名は、変更した列を以前の名前へ戻す別名を付けた互換ビューとして維持する。",
+  "Deltaのディープクローンで2つ目のテーブルを作り、クローンによる自動同期に依存する。",
+  "現在の集計テーブルを元の集計を再計算するビューへ置き換え、アプリケーション用には別の物理テーブルを作る。",
+  "スキーマの変更日をコメントで告知した後、既存テーブルをアプリケーションの必要スキーマで上書きする。"
+ ],
+ "explanation_ja": "物理データは新スキーマの1つに集約し、旧名のビューで従来の列名・列構成を提供します。アプリケーションは新テーブルを使い、既存利用者は互換ビューを使えます。移行時に権限や依存関係も確認し、「1つのデータに2つの見せ方」を作ります。",
+ "distractors_ja": [
+  "管理できない下流利用者へ変更を強制し、互換性の問題を残します。",
+  "新アプリの要件と従来利用者の互換性を、1つの物理データで両立します。",
+  "クローンは、その後のソース変更を自動同期しません。",
+  "元の集計を毎回再計算する負担が増え、保持済み新テーブルを再利用していません。",
+  "告知だけでは、既存の列名に依存する処理を保護できません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/tables/update-schema",
+ "references": [
+  "https://docs.databricks.com/aws/en/tables/update-schema",
+  "https://docs.databricks.com/aws/en/views/create-views",
+  "https://docs.databricks.com/aws/en/tables/operations/clone",
+  "https://docs.databricks.com/aws/en/ldp/concepts/materialized-views",
+  "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-ddl-comment",
+  "https://docs.databricks.com/aws/en/data-engineering/tables-views",
+  "https://docs.databricks.com/aws/en/tables/features/column-mapping"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

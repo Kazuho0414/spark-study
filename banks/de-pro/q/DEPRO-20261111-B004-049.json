@@ -1,0 +1,31 @@
+{
+ "stem": "A Databricks notebook successfully extracts and loads approximately 1 GB of data using commands executed through the `%sh` magic. Although the results are correct, the operation takes more than 20 minutes.\n\nWhich statement provides the most plausible explanation?",
+ "options": [
+  "A. `%sh` restarts the cluster to download and install Git, so cluster initialization consumes most of the execution time.",
+  "B. `%sh pip install` should replace repository cloning because it automatically distributes Python processing across every cluster node.",
+  "C. `%sh` file operations are not distributed, but changing the command to `%fs` automatically distributes them and improves performance.",
+  "D. `%sh` executes shell commands only on the driver node, preventing those commands from using worker nodes or Databricks’ distributed Spark engine."
+ ],
+ "stem_ja": "Databricksノートブックが、%shマジックで実行するコマンドを使って約1 GBのデータを正常に抽出・ロードしています。結果は正しいものの、20分以上かかります。\n\n最ももっともらしい説明はどれですか。",
+ "options_ja": [
+  "%shがGitをダウンロード・インストールするためにクラスターを再起動するので、初期化が大半を占める。",
+  "%sh pip installはPython処理を全ノードへ自動分散するため、リポジトリーのクローンをそれに置き換えるべきである。",
+  "%shのファイル操作は非分散だが、%fsへ変えるだけで自動分散して性能が上がる。",
+  "%shはドライバーノードだけでシェルコマンドを実行し、ワーカーやSparkの分散エンジンを利用しない。"
+ ],
+ "explanation_ja": "%sh内の処理はドライバー上のOSプロセスです。自動的にSparkタスクへ変換されないため、ワーカーを増やしてもその抽出処理が速くなるわけではありません。ドライバーのCPU・ディスク・ネットワークが律速になる可能性があります。",
+ "distractors_ja": [
+  "%shの実行で常にGit導入とクラスター再起動が発生するわけではありません。",
+  "pipは依存関係を導入する操作で、任意のPythonデータ処理を自動並列化しません。",
+  "%fsへ置き換えるだけで、任意のファイル操作が自動的に全ワーカーへ分散する保証はありません。",
+  "シェル処理はドライバーだけで動くため、分散Sparkの能力を利用していません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/notebooks/notebooks-code",
+ "references": [
+  "https://docs.databricks.com/aws/en/notebooks/notebooks-code",
+  "https://docs.databricks.com/aws/en/files",
+  "https://docs.databricks.com/aws/en/dev-tools/databricks-utils"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

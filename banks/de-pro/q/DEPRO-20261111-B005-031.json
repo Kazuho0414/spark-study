@@ -1,0 +1,32 @@
+{
+ "stem": "A production Lakeflow Spark Declarative Pipeline validates customer transactions using SQL expectations such as `transaction_amount > 0` and `customer_id IS NOT NULL`.\n\nThe pipeline event log is available as a Delta table named `event_log_table`. For the latest pipeline update, a data engineer must programmatically retrieve each expectation’s name, associated dataset, passing-record count, and failing-record count.\n\nWhich method provides these metrics?",
+ "options": [
+  "A. Query `event_log_table` for `flow_progress` events, parse `details:flow_progress:data_quality:expectations`, and aggregate the expectation metrics for the latest update.",
+  "B. Open the pipeline’s Data Quality tab and manually copy the metrics for each dataset.",
+  "C. Filter `event_log_table` for `data_quality` events and directly select `passed_records` and `failed_records` as top-level columns.",
+  "D. Filter `event_log_table` for `expectation_result` events and extract the metrics from the associated `details` object."
+ ],
+ "stem_ja": "本番のLakeflow Spark Declarative Pipelineは、transaction_amount > 0やcustomer_id IS NOT NULLなどのSQL期待値で顧客取引を検証しています。\n\nパイプラインのイベントログは`event_log_table`というDeltaテーブルとして利用できます。最新の更新について、各期待値の名前、対象データセット、合格レコード数、不合格レコード数をプログラムで取得する必要があります。\n\nこれらの指標を得る方法はどれですか。",
+ "options_ja": [
+  "event_log_tableのflow_progressイベントをクエリし、details:flow_progress:data_quality:expectationsを解析して、最新の更新の期待値指標を集計する。",
+  "パイプラインのData Qualityタブを開き、各データセットの指標を手動でコピーする。",
+  "data_qualityイベントで絞り、passed_recordsとfailed_recordsを最上位の列として直接取得する。",
+  "expectation_resultイベントで絞り、そのdetailsオブジェクトから指標を取り出す。"
+ ],
+ "explanation_ja": "期待値の指標はflow_progressイベントのdetails配下にあるdata_quality.expectationsへ格納されます。最新の更新IDを特定し、その更新の各フロー・期待値の指標を解析します。ログの表示をコピーするのではなく、イベント種別とネストしたパスを指定してクエリする点がポイントです。",
+ "distractors_ja": [
+  "実際のイベント種別と格納パスを指定し、期待値ごとの通過・失敗レコード数を取得できます。",
+  "画面で確認はできますが、プログラムによる取得という条件を満たしません。",
+  "data_qualityは指定の最上位イベント種別ではなく、レコード数もそのまま最上位列ではありません。",
+  "期待値指標を取得するイベント種別はflow_progressであり、提示された種別ではありません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/ldp/monitor-event-logs",
+ "references": [
+  "https://docs.databricks.com/aws/en/ldp/monitor-event-logs",
+  "https://docs.databricks.com/aws/en/ldp/monitor-event-log-schema",
+  "https://docs.databricks.com/aws/en/sql/language-manual/functions/event_log",
+  "https://docs.databricks.com/aws/en/ldp/expectations"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

@@ -1,0 +1,32 @@
+{
+ "stem": "A pharmacy chain's formulary agent answers drug-coverage questions from a Databricks AI Search index whose source table is main.pharma.formulary_v1.\n\nSince a re-platforming in August, MLflow evaluation shows RetrievalRelevance \"yes\" on nearly all traces, but RetrievalSufficiency \"no\" on questions about drugs added after August, and the agent says those drugs are not covered.\n\nUnity Catalog lineage shows the ingestion job stopped writing to formulary_v1 in August and now writes to main.pharma.formulary_v2, which the data stewards tagged system.certification_status = certified. formulary_v1 has no certification tag, and analysts still query it for history.\n\nWhich diagnosis and governance action fit?",
+ "options": [
+  "Retrieval is off-topic for these questions; grant the agent's identity SELECT on formulary_v2 and keep the index on formulary_v1.",
+  "The index is built on a superseded table; create a new index on the certified formulary_v2 and tag formulary_v1 as deprecated.",
+  "Retrieved chunks contradict each other; revoke the analysts' SELECT on formulary_v1 and keep the index reading formulary_v1.",
+  "The index is behind its source table; run a sync on the formulary_v1 index and tag that table as certified for the agent."
+ ],
+ "source_explanation": "The scorers separate two problems: relevance is fine, sufficiency is not, so the index returns on-topic but incomplete context. Unity Catalog lineage explains why: the pipeline moved to formulary_v2, which stewards certified, and the index still reads the table that stopped receiving data.\n\nA Delta Sync index follows one source table, so the fix is a new index on the certified table, and the deprecated tag on v1 tells analysts and builders it is history only.\n\nIn practice: check lineage and certification status of an index's source table whenever sufficiency drops for recent data only.\n\nResources:\n• [Databricks Docs — Lineage in Unity Catalog](https://docs.databricks.com/aws/en/data-governance/unity-catalog/data-lineage)\n• [Databricks Docs — Flag data as certified or deprecated](https://docs.databricks.com/aws/en/data-governance/unity-catalog/certify-deprecate-data)\n• [MLflow Docs — RetrievalSufficiency judge](https://mlflow.org/docs/latest/genai/eval-monitor/scorers/llm-judge/rag/context-sufficiency/)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://docs.databricks.com/aws/en/data-governance/unity-catalog/data-lineage",
+  "https://docs.databricks.com/aws/en/data-governance/unity-catalog/certify-deprecate-data",
+  "https://mlflow.org/docs/latest/genai/eval-monitor/scorers/llm-judge/rag/context-sufficiency/"
+ ],
+ "stem_ja": "薬局チェーンの医薬品適用範囲エージェントは、ソーステーブルがmain.pharma.formulary_v1であるDatabricks AI Searchインデックスから、薬の保険適用に関する質問へ回答します。\n\n8月の基盤移行以降、MLflow評価ではほぼすべてのトレースでRetrievalRelevanceが「yes」ですが、8月以降に追加された薬の質問ではRetrievalSufficiencyが「no」になり、エージェントはその薬は適用対象ではないと答えます。\n\nUnity Catalogのリネージでは、取り込みジョブは8月にformulary_v1への書き込みを停止し、現在はデータ管理者がsystem.certification_status = certifiedを付けたmain.pharma.formulary_v2へ書き込んでいます。formulary_v1に認証タグはなく、分析担当者は履歴参照のために引き続き照会しています。\n\n適した診断とガバナンス上の対応はどれですか。",
+ "options_ja": [
+  "これらの質問では検索結果が主題から外れています。エージェントのIDへformulary_v2のSELECTを付与し、インデックスはformulary_v1のままにします。",
+  "インデックスが置き換え済みのテーブルを参照しています。認証済みformulary_v2に新しいインデックスを作り、formulary_v1へdeprecatedタグを付けます。",
+  "取得したチャンク同士が矛盾しています。分析担当者のformulary_v1に対するSELECTを取り消し、インデックスはformulary_v1を参照し続けます。",
+  "インデックスがソーステーブルより遅れています。formulary_v1のインデックスを同期し、エージェント向けにそのテーブルへcertifiedタグを付けます。"
+ ],
+ "explanation_ja": "関連する古い薬の情報は取れても、新しい薬が存在しないソースからは十分な証拠を取得できません。問題は検索語ではなく、更新先がv2へ移ったのにインデックスがv1を参照している点です。認証済みの現行ソースへ切り替え、旧版は廃止予定と明示します。タグは状態を示すもので、自動的なアクセス禁止とは別です。",
+ "distractors_ja": [
+  "権限を付けるだけではインデックスの参照元は変わらず、新しい薬を検索できません。",
+  "リネージで判明した現行の認証済みテーブルへ検索元を変更するのが直接的な対策です。",
+  "履歴利用者の権限を取り消しても、古い検索元から回答する問題は解決しません。",
+  "更新されないv1を同期しても新しいデータは増えません。根拠なく認証することも不適切です。"
+ ],
+ "validation": "提供されたMock Exam 3 問24。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

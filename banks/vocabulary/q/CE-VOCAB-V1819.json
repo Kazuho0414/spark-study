@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nsingle source of truth",
+ "stem_ja": "「single source of truth」の意味として最も適切なものを選んでください。",
+ "options": [
+  "タスクを成功した割合",
+  "得点・評価値・評価する",
+  "パーセントポイント・割合同士の差",
+  "基準となる一元的な正しい情報源"
+ ],
+ "options_ja": [
+  "タスクを成功した割合",
+  "得点・評価値・評価する",
+  "パーセントポイント・割合同士の差",
+  "基準となる一元的な正しい情報源"
+ ],
+ "explanation_ja": "single source of truth ＝ 基準となる一元的な正しい情報源。\n対象が全部・片方・1つだけか、条件を満たす範囲を確認する。\nsourceは情報源、document/corpusは文書、indexは検索用構造。",
+ "distractors_ja": [
+  "これは task success rate の意味です。single source of truth は「基準となる一元的な正しい情報源」です。",
+  "これは score の意味です。single source of truth は「基準となる一元的な正しい情報源」です。",
+  "これは percentage-point の意味です。single source of truth は「基準となる一元的な正しい情報源」です。",
+  "正解。single source of truth は「基準となる一元的な正しい情報源」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

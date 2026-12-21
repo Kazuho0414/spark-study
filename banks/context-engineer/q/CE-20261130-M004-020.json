@@ -1,0 +1,34 @@
+{
+ "stem": "An online travel agency's reporting agent has seven MCP tools, including these two:\n\n```\nget_bookings     Returns bookings for a date range.\n                 input: { \"start\": string, \"end\": string }\nget_departures   Returns bookings in a date range.\n                 input: { \"from_date\": string, \"to_date\": string }\n```\n\nget_bookings filters on the date a booking was made; get_departures filters on the flight's departure date. For \"how many bookings do we have for 1 to 7 March?\" the agent picks either tool, and for \"who is flying next week?\" it often calls get_bookings. Every call succeeds with valid ISO dates, and the reports are correct for the tool chosen.\n\nWhich TWO statements identify the overlap in the descriptions that causes the ambiguous selection? Select TWO.",
+ "options": [
+  "Neither tool declares an output schema, so the model cannot see that both return the same booking fields before it decides which of the two tools to call.",
+  "Both tools take their dates as plain strings with no stated format, so the model sends dates that the tool reads differently and gets back the wrong rows.",
+  "Both descriptions say a date range without saying which date it filters on, the day the booking was made or the day the flight departs.",
+  "The agent has too many booking tools loaded at once, so the model is distracted by the definitions and picks between these two at random.",
+  "The parameters start and end and from_date and to_date name no date either, and have no descriptions, so the schemas repeat the same ambiguity."
+ ],
+ "source_explanation": "The two tools return the same kind of record and differ in one thing, the date they filter on, and neither the descriptions nor the parameter names say which date that is.\n\nTo the model, date range and from_date look like the same filter, so it picks either tool for booking questions and the wrong one for travel questions. The fix is to name the date in both places, for example \"bookings made between\" with booked_from and booked_to, and \"bookings departing between\" with departs_from and departs_to.\n\nIn practice: when two tools share a parameter like a date or an amount, say in the name and the description which one it is.\n\nResources:\n• [Anthropic Engineering — Writing effective tools for agents — with agents](https://www.anthropic.com/engineering/writing-tools-for-agents)\n• [Model Context Protocol — Tools](https://modelcontextprotocol.io/specification/2026-07-28/server/tools)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://www.anthropic.com/engineering/writing-tools-for-agents",
+  "https://modelcontextprotocol.io/specification/2026-07-28/server/tools"
+ ],
+ "stem_ja": "あるオンライン旅行会社のレポートエージェントは、次の二つを含む七つのMCPツールを持つ。\n\n```\nget_bookings     日付範囲内の予約を返す。\n                 input: { \"start\": string, \"end\": string }\nget_departures   日付範囲内の予約を返す。\n                 input: { \"from_date\": string, \"to_date\": string }\n```\n\nget_bookings は予約が作成された日で絞り、get_departures はフライトの出発日で絞る。「3月1日から7日までの予約は何件か？」に対して、エージェントはどちらのツールも選び、「来週飛行機に乗るのは誰か？」ではしばしば get_bookings を呼ぶ。すべての呼び出しは有効なISO形式の日付で成功し、選んだツールに対するレポート内容は正しい。\n\n曖昧な選択を招く説明の重複を特定する記述はどれか？二つ選べ。",
+ "options_ja": [
+  "両ツールとも出力スキーマを宣言しないため、呼び出す前に、両者が同じ予約フィールドを返すとモデルが判断できない。",
+  "両ツールとも形式の指定なしに日付を単なる文字列として受け取るため、モデルが送る日付をツールが異なって解釈し、誤った行を返す。",
+  "両方の説明が単に日付範囲と述べ、予約作成日なのかフライト出発日なのか、どの日付を絞るかを明示していない。",
+  "読み込まれた予約ツールが多すぎて定義がモデルの注意を散らすため、この二つを無作為に選んでいる。",
+  "引数名 start、end、from_date、to_date も対象の日付を特定せず、説明もないため、スキーマが同じ曖昧さを繰り返している。"
+ ],
+ "explanation_ja": "選択に必要なのは日付の形式よりも「何の日付か」である。予約作成日と出発日という業務上の違いが説明にも引数にもないため、正しい形式で呼んでも意図を取り違える。ツールの用途と引数名・説明に対象日付を明記する。正常実行と正しいツール選択は別に検証する。",
+ "distractors_ja": [
+  "同じフィールドを返しても、対象日付の違いを説明すれば区別できる。",
+  "有効なISO日付で呼び出しが成功しているという条件と合わない。",
+  "正解。対象となる日付の意味がどちらの説明にも欠けている。",
+  "ツール数だけでは、この二つの説明が具体的に重複する原因を説明できない。",
+  "正解。引数にも対象日付の意味がなく、説明の曖昧さを補えていない。"
+ ],
+ "validation": "提供されたMock Exam 4 問20。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

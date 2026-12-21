@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\ndeployment",
+ "stem_ja": "「deployment」の意味として最も適切なものを選んでください。",
+ "options": [
+  "実装する・実装",
+  "配備する・デプロイ",
+  "導出する・〜から得る",
+  "関連する・関連性が高い"
+ ],
+ "options_ja": [
+  "実装する・実装",
+  "配備する・デプロイ",
+  "導出する・〜から得る",
+  "関連する・関連性が高い"
+ ],
+ "explanation_ja": "deployment ＝ 配備する・デプロイ。\nruntimeは実行時、initializationは初期化、deploymentは配備。",
+ "distractors_ja": [
+  "これは implement の意味です。deployment は「配備する・デプロイ」です。",
+  "正解。deployment は「配備する・デプロイ」です。",
+  "これは derived の意味です。deployment は「配備する・デプロイ」です。",
+  "これは relevant の意味です。deployment は「配備する・デプロイ」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

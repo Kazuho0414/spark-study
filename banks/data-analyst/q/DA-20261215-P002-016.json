@@ -1,0 +1,30 @@
+{
+ "stem": "What is the primary purpose of Databricks Partner Connect?",
+ "options": [
+  "To provide free access to partner tools through a shared API",
+  "To make it easier to connect a Databricks workspace with supported partner solutions",
+  "To expose connection details to third-party tools through partners",
+  "To run partner software directly on a Databricks SQL warehouse"
+ ],
+ "source_explanation": "Correct Answer\n\nB. To make it easier to connect a Databricks workspace with supported partner solutions\n\nExam Reasoning Explanation\n\nPartner Connect is a Databricks interface for setting up integrations with select technology partners. It simplifies connection setup by provisioning required Databricks resources and passing their details to the partner. [Databricks on AWS](https://docs.databricks.com/aws/en/partner-connect)\n\nKey Exam Clues\n\nThe question asks what Partner Connect does overall: it makes partner integrations easier to set up.\n\nWhy This Is Correct\n\nUsers can select a supported partner from the Databricks UI and follow the connection flow. Depending on the partner, Partner Connect may provision a SQL warehouse, service principal, or access token. [Databricks on AWS](https://docs.databricks.com/aws/en/partner-connect)\n\nWhy the Other Options Are Not the Best Fit\n\n- A: Partner Connect can help create trial partner accounts; it does not promise free use of partner tools through a common API.\n\n- C: Passing resource details to a partner is a setup step, but this option describes only part of Partner Connect’s broader purpose.\n\n- D: A partner solution may connect to a SQL warehouse or cluster. Partner Connect does not mean the partner software runs on the warehouse. [Databricks on AWS](https://docs.databricks.com/aws/en/partner-connect)\n\nExam Trap\n\nOption C sounds plausible because Partner Connect does pass connection details. Choose the option that describes the feature’s full purpose: simplifying the integration.\n\nFoundation Concept\n\nPartner Connect reduces the manual configuration needed to connect a Databricks workspace to supported external tools. [Databricks on AWS](https://docs.databricks.com/aws/en/marketplace)\n\nReal-World Connection\n\nA team can use Partner Connect to start connecting a supported BI or ingestion tool to its Databricks workspace, subject to that partner’s setup requirements.\n\nMemory Hook\n\nPartner Connect → easier partner connections.\n\n30-Second Exam Takeaway\n\nChoose B. Partner Connect simplifies integration with supported partner solutions; sharing connection details is one part of that process.\n\nOfficial References\n\n[Databricks — What is Databricks Partner Connect?](https://docs.databricks.com/aws/en/partner-connect)\nSupports: Its purpose, trial-account scope, and resource provisioning.\n\n[Databricks — Databricks integrations overview](https://docs.databricks.com/aws/en/getting-started/connect)\nSupports: Partner Connect as an interface for easier integration with validated solutions.\n\n[Databricks — What is Databricks Marketplace?](https://docs.databricks.com/aws/en/marketplace)\nSupports: How Partner Connect integrations appear within Marketplace.\n\n[Databricks — Certified Data Analyst Associate Exam Guide](https://www.databricks.com/sites/default/files/2025-10/databricks-certified-data-analyst-associate-oct-2025.pdf)\nSupports: The assigned platform and Marketplace exam domain.",
+ "source_option_explanations": [
+  "A: Partner Connect can help create trial partner accounts; it does not promise free use of partner tools through a common API.",
+  "Correct Answer\n\nB. To make it easier to connect a Databricks workspace with supported partner solutions\n\nExam Reasoning Explanation\n\nPartner Connect is a Databricks interface for setting up integrations with select technology partners. It simplifies connection setup by provisioning required Databricks resources and passing their details to the partner. [Databricks on AWS](https://docs.databricks.com/aws/en/partner-connect)\n\nKey Exam Clues\n\nThe question asks what Partner Connect does overall: it makes partner integrations easier to set up.\n\nWhy This Is Correct\n\nUsers can select a supported partner from the Databricks UI and follow the connection flow. Depending on the partner, Partner Connect may provision a SQL warehouse, service principal, or access token. [Databricks on AWS](https://docs.databricks.com/aws/en/partner-connect)",
+  "C: Passing resource details to a partner is a setup step, but this option describes only part of Partner Connect’s broader purpose.",
+  "D: A partner solution may connect to a SQL warehouse or cluster. Partner Connect does not mean the partner software runs on the warehouse. [Databricks on AWS](https://docs.databricks.com/aws/en/partner-connect)"
+ ],
+ "references": [
+  "https://docs.databricks.com/aws/en/partner-connect",
+  "https://docs.databricks.com/aws/en/marketplace",
+  "https://docs.databricks.com/aws/en/getting-started/connect"
+ ],
+ "source_url": "https://www.udemy.com/course/databricks-certified-data-analyst-associate-practice-tests-z/",
+ "explanation_ja": "回答後の英語原文解説を参照してください。",
+ "distractors_ja": [
+  "原文解説を参照してください。",
+  "原文解説を参照してください。",
+  "原文解説を参照してください。",
+  "原文解説を参照してください。"
+ ],
+ "validation": "添付の英語原文と正答キーを保持。日本語の全文訳は未収録。原資料に由来する旧UI・用語を含みます。"
+}

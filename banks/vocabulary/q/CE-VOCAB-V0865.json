@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\ncompute",
+ "stem_ja": "「compute」の意味として最も適切なものを選んでください。",
+ "options": [
+  "計算する・計算資源",
+  "比較する・比較・比較可能な",
+  "実行する・実行処理",
+  "場所を特定する・所在・場所"
+ ],
+ "options_ja": [
+  "計算する・計算資源",
+  "比較する・比較・比較可能な",
+  "実行する・実行処理",
+  "場所を特定する・所在・場所"
+ ],
+ "explanation_ja": "compute ＝ 計算する・計算資源。",
+ "distractors_ja": [
+  "正解。compute は「計算する・計算資源」です。",
+  "これは compare の意味です。compute は「計算する・計算資源」です。",
+  "これは execute の意味です。compute は「計算する・計算資源」です。",
+  "これは locate の意味です。compute は「計算する・計算資源」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

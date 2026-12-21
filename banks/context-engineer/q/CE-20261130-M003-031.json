@@ -1,0 +1,30 @@
+{
+ "stem": "An engineer is choosing how aggressively a Databricks agent's compaction prompt should summarize long sessions. Which statement correctly describes the trade-off between aggressive and conservative compaction?",
+ "options": [
+  "Aggressive compaction raises fidelity because shorter summaries focus attention, while conservative compaction raises cost and lowers fidelity.",
+  "Aggressive compaction lowers token cost but can lose subtle details, while conservative compaction keeps more detail at higher cost.",
+  "Aggressive compaction lowers cost with no loss when the prompt is tuned, while conservative compaction only helps very short tasks.",
+  "Both approaches cost the same per summary, and they differ only in how often compaction runs during a long session."
+ ],
+ "source_explanation": "Compaction always trades tokens against detail.\n\nAn aggressive summary is short and cheap but may leave out something whose importance only shows up later, and a conservative one keeps more of the history at a higher token cost on every later turn.\n\nIn practice, start conservative on complex traces and cut back only where evaluation shows nothing is lost.\n\nResources:\n• [Anthropic Engineering — Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
+ ],
+ "stem_ja": "エンジニアは、Databricksエージェントのコンパクション用プロンプトが、長いセッションをどの程度積極的に要約すべきか検討しています。積極的な圧縮と保守的な圧縮のトレードオフを正しく説明している記述はどれですか。",
+ "options_ja": [
+  "積極的な圧縮は短い要約によって注意を集中させるため忠実度を高めます。一方、保守的な圧縮は費用を増やし、忠実度を下げます。",
+  "積極的な圧縮はトークン費用を下げますが、微妙な詳細を失うことがあります。一方、保守的な圧縮は費用が高い代わりに、より多くの詳細を残します。",
+  "プロンプトを調整すれば積極的な圧縮は情報を失わずに費用を下げられ、保守的な圧縮は非常に短いタスクでしか役に立ちません。",
+  "両者の要約1回あたりの費用は同じで、長いセッションでコンパクションを実行する頻度だけが異なります。"
+ ],
+ "explanation_ja": "短く圧縮するほど後続ターンの入力費用は減りますが、後で重要になる細かな条件を落とす危険が増えます。保守的な要約は詳細を残す代わりに入力が大きくなります。複雑な作業では情報を残す側から始め、実際の後続処理を評価しながら不要な部分を削るのが基本です。",
+ "distractors_ja": [
+  "短さは集中に役立つ場合もありますが、必要な情報の保持を自動的に改善するわけではありません。",
+  "入力費用と必要な情報の保持という、圧縮の基本的なトレードオフを示しています。",
+  "調整しても無損失は保証できず、保守的な圧縮は複雑な長期タスクにも有効です。",
+  "要約の長さが異なれば、後続の入力費用も変わります。頻度だけの違いではありません。"
+ ],
+ "validation": "提供されたMock Exam 3 問31。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

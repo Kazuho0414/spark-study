@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nforecasts",
+ "stem_ja": "「forecasts」の意味として最も適切なものを選んでください。",
+ "options": [
+  "接続する・接続",
+  "正しい・訂正する・正確性",
+  "予測・予測する",
+  "強制的に適用する・遵守させる"
+ ],
+ "options_ja": [
+  "接続する・接続",
+  "正しい・訂正する・正確性",
+  "予測・予測する",
+  "強制的に適用する・遵守させる"
+ ],
+ "explanation_ja": "forecasts ＝ 予測・予測する。",
+ "distractors_ja": [
+  "これは connect の意味です。forecasts は「予測・予測する」です。",
+  "これは correct の意味です。forecasts は「予測・予測する」です。",
+  "正解。forecasts は「予測・予測する」です。",
+  "これは enforce の意味です。forecasts は「予測・予測する」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

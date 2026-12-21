@@ -1,0 +1,46 @@
+{
+ "stem": "Most tasks in a stage have completed, but one task is much slower than its peers. Speculation is enabled, and the slow task satisfies all configured speculation criteria. No task failure has been reported. Which action can Spark take?",
+ "options": [
+  "Restart every completed task in the application.",
+  "Move the driver process to the slow executor.",
+  "Change the slow task input records to NULL and finish the stage.",
+  "Launch another attempt of the slow task on another available executor."
+ ],
+ "stem_ja": "Most tasks in a stage have completed, but one task is much slower than its peers. Speculation is enabled, and the slow task satisfies all configured speculation criteria. No task failure has been reported. Which action can Spark take?",
+ "options_ja": [
+  "Restart every completed task in the application.",
+  "Move the driver process to the slow executor.",
+  "Change the slow task input records to NULL and finish the stage.",
+  "Launch another attempt of the slow task on another available executor."
+ ],
+ "explanation_ja": "speculationは失敗が未報告でも遅いtaskの別attemptを起動し、stragglerの影響を減らす。全taskの一括再実行やdriver移動ではない。",
+ "distractors_ja": [
+  "完了済み全taskの再実行はspeculationの動作ではない。",
+  "driver移動の機能ではない。",
+  "入力のデータ内容をNULLへ変えて完了扱いにしない。",
+  "正答。条件を満たす遅いtaskのコピーを別attemptとして起動できる。"
+ ],
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/configuration.html#scheduling"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/configuration.html#scheduling",
+ "validation": "公式文書と選択肢の整合性を確認。実行未検証。",
+ "revision": null,
+ "images": [],
+ "feedback_ja": {
+  "stem": "あるステージでは大半のタスクが完了していますが、1つだけ他のタスクより大幅に遅れています。投機実行が有効で、その遅いタスクは設定された投機実行の条件をすべて満たしています。タスクの失敗は報告されていません。Sparkが行える対処はどれですか？",
+  "options": [
+   "アプリケーション内の完了済みタスクをすべて再実行する。",
+   "Driverプロセスを遅いExecutorに移動する。",
+   "遅いタスクの入力レコードをNULLに変更してステージを完了する。",
+   "別の利用可能なExecutor上で、遅いタスクの別の実行試行を開始する。"
+  ],
+  "explanation": "投機実行は、条件を満たす遅いタスクの別試行を開始して、遅延の影響を減らします。失敗報告がなくても動作し、完了済みの全タスクを再実行するものではありません。",
+  "reasons": [
+   "完了済み全タスクの再実行はspeculationの動作ではない。",
+   "ドライバー移動の機能ではない。",
+   "入力のデータ内容をNULLへ変えて完了扱いにしない。",
+   "条件を満たす遅いタスクのコピーを別attemptとして起動できる。"
+  ]
+ }
+}

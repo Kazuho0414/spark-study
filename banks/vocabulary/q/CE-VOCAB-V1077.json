@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nheaders",
+ "stem_ja": "「headers」の意味として最も適切なものを選んでください。",
+ "options": [
+  "〜を変更せずに",
+  "根拠・証拠",
+  "見出し・ヘッダー",
+  "処理を受け持つ関数・ハンドラー"
+ ],
+ "options_ja": [
+  "〜を変更せずに",
+  "根拠・証拠",
+  "見出し・ヘッダー",
+  "処理を受け持つ関数・ハンドラー"
+ ],
+ "explanation_ja": "headers ＝ 見出し・ヘッダー。",
+ "distractors_ja": [
+  "これは without changing の意味です。headers は「見出し・ヘッダー」です。",
+  "これは evidence の意味です。headers は「見出し・ヘッダー」です。",
+  "正解。headers は「見出し・ヘッダー」です。",
+  "これは handler の意味です。headers は「見出し・ヘッダー」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

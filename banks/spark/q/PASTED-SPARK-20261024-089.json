@@ -1,0 +1,67 @@
+{
+ "stem": "A Spark developer is building an application that monitors task execution performance across the cluster. One requirement is to compute the global maximum of already recorded task processing times for further analysis on the driver. The numeric durations are already available in an RDD; collecting live Spark UI metrics is outside the scope of this question.\n\nWhich approach should the developer use to accomplish this?",
+ "options": [
+  "A.\nUse an RDD action such as `reduce()` to calculate the maximum processing time.",
+  "B.\nUse an accumulator to capture and report the maximum time back to the driver.",
+  "C.\nBroadcast a variable so that workers can share the maximum processing time.",
+  "D.\nConfigure the Spark UI so it automatically gathers the maximum processing times."
+ ],
+ "explanation_ja": "記録済みの数値RDDに対してreduce(max)を使うと、分散した値から1つの最大値をdriverへ返せる。ここでは指標取得やworker別のgroupBy処理ではなく、既存RDDの全体最大を計算する条件を明示した。",
+ "distractors_ja": [
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/rdd-programming-guide.html#actions",
+ "source_explanation": "Correct answer: A\n\nWhy this option is correct\n\nTo determine the maximum processing time across tasks executed on worker nodes and aggregate the result on the driver, the developer should use an RDD action such as `reduce()`.\n\nIn Spark, actions trigger execution and return results to the driver program. The `reduce()` action aggregates values across partitions using an associative function. This makes it ideal for computing global statistics such as maximum, minimum, or sum.\n\nExample:\n\n```\nmax_time = task_times_rdd.reduce(lambda a, b: max(a, b))\n```\n\nHere:\n\n- \nEach partition contributes its task processing times.\n\n- \nThe `reduce()` operation combines results across partitions.\n\n- \nThe final maximum value is returned to the driver for analysis.\n\nThis approach is efficient because the aggregation happens in parallel across executors, and only the final result is sent to the driver.\n\nOfficial documentation:\n[https://spark.apache.org/docs/latest/rdd-programming-guide.html#actions](https://spark.apache.org/docs/latest/rdd-programming-guide.html#actions)\n\nThe documentation explains that actions like `reduce()` aggregate elements of an RDD using a function and return the result to the driver.\n\nWhy the other options are not the best choice\n\nOption B — Use an accumulator\n\nAccumulators are designed primarily for counters and sums, and they are intended for write-only updates from executors and read access on the driver.\n\nWhile accumulators can track metrics, they are not suitable for computing distributed maximum values, especially because task retries can lead to duplicate updates and incorrect results.\n\nDocumentation:\n[https://spark.apache.org/docs/latest/rdd-programming-guide.html#accumulators](https://spark.apache.org/docs/latest/rdd-programming-guide.html#accumulators)\n\nOption C — Broadcast a variable\n\nBroadcast variables are used to send read-only data from the driver to all worker nodes. They are not meant for collecting results back from executors to the driver.\n\nTherefore, broadcasting cannot be used to compute or aggregate maximum task processing times.\n\nDocumentation:\n[https://spark.apache.org/docs/latest/rdd-programming-guide.html#broadcast-variables](https://spark.apache.org/docs/latest/rdd-programming-guide.html#broadcast-variables)\n\nOption D — Configure the Spark UI\n\nThe Spark UI is a monitoring and debugging tool that displays runtime metrics such as task duration, stages, and executor statistics. However, it does not provide a programmatic mechanism for aggregating task processing times for application logic.\n\nThus, it cannot be used to compute the required metric inside the Spark application.\n\nDocumentation:\n[https://spark.apache.org/docs/latest/web-ui.html](https://spark.apache.org/docs/latest/web-ui.html)\n\nNeed-to-know foundational concept\n\nSpark aggregates distributed data using actions that operate across partitions.\n\nCommon aggregation actions include:\n\n- \n`reduce()` – combines elements using an associative function\n\n- \n`max()` / `min()` – compute extrema\n\n- \n`count()` – counts elements\n\nThe key principle is that executors perform partial computations locally, and Spark merges them to produce a final result returned to the driver. This distributed reduction model enables efficient computation on large datasets across the cluster.",
+ "source_option_explanations": [
+  "Correct answer: A\n\nWhy this option is correct\n\nTo determine the maximum processing time across tasks executed on worker nodes and aggregate the result on the driver, the developer should use an RDD action such as `reduce()`.\n\nIn Spark, actions trigger execution and return results to the driver program. The `reduce()` action aggregates values across partitions using an associative function. This makes it ideal for computing global statistics such as maximum, minimum, or sum.\n\nExample:\n\n```\nmax_time = task_times_rdd.reduce(lambda a, b: max(a, b))\n```\n\nHere:\n\n- \nEach partition contributes its task processing times.\n\n- \nThe `reduce()` operation combines results across partitions.\n\n- \nThe final maximum value is returned to the driver for analysis.\n\nThis approach is efficient because the aggregation happens in parallel across executors, and only the final result is sent to the driver.",
+  "Option B — Use an accumulator\n\nAccumulators are designed primarily for counters and sums, and they are intended for write-only updates from executors and read access on the driver.\n\nWhile accumulators can track metrics, they are not suitable for computing distributed maximum values, especially because task retries can lead to duplicate updates and incorrect results.",
+  "Option C — Broadcast a variable\n\nBroadcast variables are used to send read-only data from the driver to all worker nodes. They are not meant for collecting results back from executors to the driver.\n\nTherefore, broadcasting cannot be used to compute or aggregate maximum task processing times.",
+  "Option D — Configure the Spark UI\n\nThe Spark UI is a monitoring and debugging tool that displays runtime metrics such as task duration, stages, and executor statistics. However, it does not provide a programmatic mechanism for aggregating task processing times for application logic."
+ ],
+ "references": [
+  "https://spark.apache.org/docs/latest/rdd-programming-guide.html#actions",
+  "https://spark.apache.org/docs/latest/rdd-programming-guide.html#accumulators",
+  "https://spark.apache.org/docs/latest/rdd-programming-guide.html#broadcast-variables",
+  "https://spark.apache.org/docs/latest/web-ui.html",
+  "https://spark.apache.org/docs/3.5.6/rdd-programming-guide.html#actions"
+ ],
+ "images": [],
+ "revision": {
+  "id": "20261025-preserve147-r1",
+  "reason": "指標取得と集計、worker別最大と全体最大を混同していたため、収集済み数値RDDの全体最大を計算する前提を追加。選択肢は保持。",
+  "sources": [
+   "https://spark.apache.org/docs/3.5.6/rdd-programming-guide.html#actions"
+  ],
+  "original_stem": "A Spark developer is building an application that monitors task execution performance across the cluster. One requirement is to determine the maximum processing time for tasks executed on each worker node and then aggregate this information on the driver for further analysis.\n\nWhich approach should the developer use to accomplish this?",
+  "original_options": [
+   "A.\nUse an RDD action such as `reduce()` to calculate the maximum processing time.",
+   "B.\nUse an accumulator to capture and report the maximum time back to the driver.",
+   "C.\nBroadcast a variable so that workers can share the maximum processing time.",
+   "D.\nConfigure the Spark UI so it automatically gathers the maximum processing times."
+  ],
+  "original_correct": [
+   "A"
+  ],
+  "previous_revision": null
+ },
+ "validation": "設問・全選択肢を静的確認。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "Spark開発者は、クラスター全体のタスク実行性能を監視するアプリケーションを構築しています。要件の1つは、すでに記録されているタスク処理時間の全体での最大値を計算し、Driverでさらに分析することです。数値の処理時間はすでにRDDに格納されています。稼働中のSpark UIのメトリクスの収集は、この問題の対象外です。\n\nこれを実現するには、どの方法を使用すべきですか？",
+  "options": [
+   "`reduce()`などのRDDアクションを使って処理時間の最大値を計算する。",
+   "アキュムレーターを使用して最大時間を取得し、Driverに報告する。",
+   "変数をブロードキャストし、Workerが処理時間の最大値を共有できるようにする。",
+   "処理時間の最大値を自動収集するようにSpark UIを設定する。"
+  ],
+  "explanation": "reduceは各パーティションの結果を結合して、1つの値を返すアクションです。maxは結合順序に依存せず使えるため、RDD全体の最大値を求められます。",
+  "reasons": [
+   "分散して最大値を集約し、結果をドライバーへ返せます。",
+   "一般的な加算用アキュムレーターが自動で最大値を計算するわけではありません。",
+   "ブロードキャストは値の配布用で、集計を行いません。",
+   "UIは任意のRDDの内容を集約する代わりにはなりません。"
+  ]
+ }
+}

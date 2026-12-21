@@ -1,0 +1,34 @@
+{
+ "stem": "A production workflow consists of notebooks scheduled through Lakeflow Jobs. A newly hired data engineer needs to inspect one production notebook but must not be able to edit its cells, attach it to compute, run commands interactively, or change its permissions.\n\nWhat is the highest notebook permission that should be granted?",
+ "options": [
+  "A. Can Manage",
+  "B. Can Edit",
+  "C. No Permissions",
+  "D. Can Read",
+  "E. Can Run"
+ ],
+ "stem_ja": "本番ワークフローは、Lakeflow Jobsでスケジュール実行されるノートブックから構成されています。新入社員のデータエンジニアは、本番ノートブックを確認する必要がありますが、セルの編集、コンピュートへの接続、対話的なコマンド実行、権限変更は許可できません。\n\n付与すべき最も高いノートブック権限はどれですか。",
+ "options_ja": [
+  "Can Manage。",
+  "Can Edit。",
+  "権限なし。",
+  "Can Read。",
+  "Can Run。"
+ ],
+ "explanation_ja": "必要なのはコードの閲覧だけなので、CAN READを付与します。CAN RUNでは実行、CAN EDITでは編集まで可能になり、要件を超えます。「コードを見せるが動かさせない」場合の最小権限として、閲覧権限を選びます。",
+ "distractors_ja": [
+  "権限の変更など管理操作まで許し、要件を超えます。",
+  "セルの編集が可能になるため、許可できません。",
+  "閲覧もできず、コードを確認する要件を満たしません。",
+  "内容を閲覧しつつ、実行・編集・権限変更を許可しません。",
+  "対話実行が可能になり、要件を超えます。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/notebooks/notebooks-collaborate",
+ "references": [
+  "https://docs.databricks.com/aws/en/notebooks/notebooks-collaborate",
+  "https://docs.databricks.com/aws/en/security/auth/access-control/",
+  "https://docs.databricks.com/aws/en/jobs/privileges"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

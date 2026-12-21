@@ -1,0 +1,32 @@
+{
+ "stem": "A data engineer is configuring Databricks-to-Databricks Delta Sharing. The recipient must perform time-travel queries and use a shared sales table as a Spark Structured Streaming source. Read performance should be comparable to direct access to the provider’s table.\n\nWhich configuration best meets these requirements?",
+ "options": [
+  "A. Replace Databricks-to-Databricks sharing with Databricks-to-Open sharing because the open protocol provides faster table access.",
+  "B. Share the table `WITHOUT HISTORY` and add a shared-table partition filter.",
+  "C. Share the complete table `WITH HISTORY` and without a shared-table partition filter. Enable Change Data Feed before sharing only if the recipient must also query row-level changes.",
+  "D. Share the entire schema `WITHOUT HISTORY` and depend on recipient-side caching to support time travel and streaming."
+ ],
+ "stem_ja": "データエンジニアが、Databricks間のDelta Sharingを設定しています。受信者はタイムトラベルクエリを行い、共有されたsalesテーブルをSpark構造化ストリーミングのソースとして使う必要があります。読取り性能は、提供者のテーブルへ直接アクセスする場合と同程度が求められます。\n\n最も適切な設定はどれですか。",
+ "options_ja": [
+  "オープンプロトコルの方がテーブルアクセスが速いため、Databricks間共有をDatabricksから外部へのオープン共有へ置き換える。",
+  "テーブルをWITHOUT HISTORYで共有し、共有テーブルへパーティションフィルターを追加する。",
+  "テーブル全体をWITH HISTORYで、共有テーブルのパーティションフィルターなしで共有する。受信者が行レベルの変更も照会する場合に限り、共有前にCDFを有効にする。",
+  "スキーマ全体をWITHOUT HISTORYで共有し、受信者側キャッシュによってタイムトラベルとストリーミングを実現する。"
+ ],
+ "explanation_ja": "タイムトラベルとDeltaを使うストリーミング読取りには、履歴を含めた共有が必要です。Databricks間で全テーブルをWITH HISTORYかつ共有時のパーティションフィルターなしで提供すると、Deltaログを利用した直接読取りに近い性能を得られます。CDFは行レベル変更を読む場合の追加条件です。「履歴共有」と「変更データフィード」を同一視しないことが要点です。",
+ "distractors_ja": [
+  "オープン共有への変更だけで速くなるという一般保証はなく、必要な履歴設定への対処にもなりません。",
+  "WITHOUT HISTORYは要求された過去版参照とストリーミング用途に合いません。フィルターも直接読取り型の性能条件と異なります。",
+  "必要な履歴、全体共有、追加でCDFが必要になる条件を正しく組み合わせています。",
+  "受信者のキャッシュは、提供されていない履歴を作れません。WITHOUT HISTORYの不足を補えません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/opensharing/share-data-databricks",
+ "references": [
+  "https://docs.databricks.com/aws/en/opensharing/share-data-databricks",
+  "https://docs.databricks.com/aws/en/opensharing/create-share",
+  "https://docs.databricks.com/aws/en/opensharing/read-data-databricks",
+  "https://docs.databricks.com/aws/en/tables/features/change-data-feed"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

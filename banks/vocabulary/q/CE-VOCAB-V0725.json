@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\npublish",
+ "stem_ja": "「publish」の意味として最も適切なものを選んでください。",
+ "options": [
+  "発見する・機能の探索",
+  "一覧・列挙する",
+  "公開する・出版物",
+  "提供する・与える"
+ ],
+ "options_ja": [
+  "発見する・機能の探索",
+  "一覧・列挙する",
+  "公開する・出版物",
+  "提供する・与える"
+ ],
+ "explanation_ja": "publish ＝ 公開する・出版物。",
+ "distractors_ja": [
+  "これは discover の意味です。publish は「公開する・出版物」です。",
+  "これは list の意味です。publish は「公開する・出版物」です。",
+  "正解。publish は「公開する・出版物」です。",
+  "これは provide の意味です。publish は「公開する・出版物」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

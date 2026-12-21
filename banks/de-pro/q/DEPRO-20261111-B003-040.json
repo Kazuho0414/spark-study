@@ -1,0 +1,33 @@
+{
+ "stem": "Which statement about a Structured Streaming stream-static join using a static Delta table is correct?",
+ "options": [
+  "A. The streaming checkpoint tracks updates committed to the static Delta table.",
+  "B. Each micro-batch joins its streaming records against the latest valid version of the static Delta table available when that micro-batch is processed.",
+  "C. The checkpoint maintains join state for every unique key from both inputs.",
+  "D. Static Delta tables cannot participate in stream-static joins because their versions can change."
+ ],
+ "stem_ja": "静的なDeltaテーブルを使う、構造化ストリーミングのストリームと静的データの結合について、正しい記述はどれですか。",
+ "options_ja": [
+  "ストリーミングのチェックポイントが、静的Deltaテーブルへコミットされた更新を追跡する。",
+  "各マイクロバッチの処理時に利用できる静的Deltaテーブルの最新の有効なバージョンと、そのバッチのストリームレコードを結合する。",
+  "チェックポイントは、両入力の全一意キーについて結合状態を保持する。",
+  "静的Deltaテーブルはバージョンが変わる可能性があるため、ストリームと静的データの結合には使えない。"
+ ],
+ "explanation_ja": "静的側がDeltaの場合、各マイクロバッチはその処理時の最新の有効な静的テーブルと結合します。ジョブ開始時の版へ永遠に固定されるわけではありません。この結合はステートレスで、静的側の全キーをストリーム状態として保持しません。静的表が変われば、同じ入力を再処理しても以前と異なる結果になり得る点が試験の区別ポイントです。",
+ "distractors_ja": [
+  "チェックポイントが追うのはストリームの進捗などです。静的側の変更イベントをストリーミング入力として追うわけではありません。",
+  "静的Delta側の最新版をマイクロバッチごとに使うというDatabricksの動作に合います。",
+  "両側の行を保持して将来の一致を待つステートフルなストリーム間結合とは異なります。",
+  "Deltaテーブルは静的側として利用できます。版が変わること自体は禁止理由ではありません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/transform/join",
+ "references": [
+  "https://docs.databricks.com/aws/en/transform/join",
+  "https://docs.databricks.com/aws/en/transform/join#stream-static-joins",
+  "https://spark.apache.org/docs/latest/streaming/apis-on-dataframes-and-datasets.html#join-operations",
+  "https://docs.databricks.com/aws/en/structured-streaming/checkpoints",
+  "https://docs.databricks.com/aws/en/structured-streaming/stateless-streaming"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

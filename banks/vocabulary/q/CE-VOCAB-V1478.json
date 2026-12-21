@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nungranted",
+ "stem_ja": "「ungranted」の意味として最も適切なものを選んでください。",
+ "options": [
+  "関連のない",
+  "権限が付与されていない",
+  "制限のない",
+  "未処理の"
+ ],
+ "options_ja": [
+  "関連のない",
+  "権限が付与されていない",
+  "制限のない",
+  "未処理の"
+ ],
+ "explanation_ja": "ungranted ＝ 権限が付与されていない。\n否定・限定・例外・必須条件を読み落とすと選択の向きが逆になる。",
+ "distractors_ja": [
+  "これは unrelated の意味です。ungranted は「権限が付与されていない」です。",
+  "正解。ungranted は「権限が付与されていない」です。",
+  "これは unrestricted の意味です。ungranted は「権限が付与されていない」です。",
+  "これは unprocessed の意味です。ungranted は「権限が付与されていない」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

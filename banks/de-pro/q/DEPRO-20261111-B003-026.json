@@ -1,0 +1,31 @@
+{
+ "stem": "A nightly batch process appends new Parquet records to the `bronze` Delta table. A downstream process must incrementally consume records that have not yet been processed.\n\nWhich function correctly defines the incremental source?",
+ "options": [
+  "A.\n\n```\ndef new_records():\n    return spark.readStream.table(\"bronze\")\n```",
+  "B.\n\n```\ndef new_records():\n    return (\n        spark.read\n            .option(\"readChangeFeed\", \"true\")\n            .table(\"bronze\")\n    )\n```",
+  "C.\n\n```\ndef new_records():\n    return (\n        spark.read\n            .table(\"bronze\")\n            .filter(col(\"ingest_time\") == current_timestamp())\n    )\n```",
+  "D.\n\n```\ndef new_records():\n    return (\n        spark.read\n            .table(\"bronze\")\n            .filter(\n                col(\"source_file\") ==\n                f\"/mnt/daily_batch/{year}/{month}/{day}\"\n            )\n    )\n```"
+ ],
+ "stem_ja": "夜間バッチ処理が、新しいParquetレコードをbronzeというDeltaテーブルへ追記します。下流処理は、まだ処理していないレコードを増分で取り込む必要があります。\n\n増分ソースを正しく定義する関数はどれですか。",
+ "options_ja": [
+  "```\ndef new_records():\n    return spark.readStream.table(\"bronze\")\n```",
+  "```\ndef new_records():\n    return (\n        spark.read\n            .option(\"readChangeFeed\", \"true\")\n            .table(\"bronze\")\n    )\n```",
+  "```\ndef new_records():\n    return (\n        spark.read\n            .table(\"bronze\")\n            .filter(col(\"ingest_time\") == current_timestamp())\n    )\n```",
+  "```\ndef new_records():\n    return (\n        spark.read\n            .table(\"bronze\")\n            .filter(\n                col(\"source_file\") ==\n                f\"/mnt/daily_batch/{year}/{month}/{day}\"\n            )\n    )\n```"
+ ],
+ "explanation_ja": "追記されるDeltaテーブルを増分ソースとして定義するのはspark.readStream.tableです。実行時に永続的なチェックポイントを使えば、処理済みの進捗を追跡して新しい追記を処理できます。関数を定義するだけでは開始されない点も重要です。spark.readによるCDFのバッチ読取りや日時フィルターは、自動的な進捗管理とは異なります。",
+ "distractors_ja": [
+  "readStreamで追記を増分読取りするソースを定義できます。進捗の保持には後続の実行でチェックポイントを使います。",
+  "これはCDFのバッチ読取りです。定期実行するだけでは前回の読取り位置が自動的に保存・更新されません。",
+  "current_timestampとの完全一致は、未処理レコードを表す条件ではありません。",
+  "特定日のファイル名で絞る方法は、処理済み進捗を追う一般的な増分ソースの定義ではありません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/structured-streaming/delta-lake",
+ "references": [
+  "https://docs.databricks.com/aws/en/structured-streaming/delta-lake",
+  "https://docs.databricks.com/aws/en/structured-streaming/checkpoints",
+  "https://docs.databricks.com/aws/en/tables/features/change-data-feed"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

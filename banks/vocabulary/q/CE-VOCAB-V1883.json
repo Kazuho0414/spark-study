@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nside effect",
+ "stem_ja": "「side effect」の意味として最も適切なものを選んでください。",
+ "options": [
+  "修正する・変更",
+  "非推奨にする・非推奨となった",
+  "反映する・示す",
+  "読み取り以外に起こる変更や外部動作"
+ ],
+ "options_ja": [
+  "修正する・変更",
+  "非推奨にする・非推奨となった",
+  "反映する・示す",
+  "読み取り以外に起こる変更や外部動作"
+ ],
+ "explanation_ja": "side effect ＝ 読み取り以外に起こる変更や外部動作。\naffect＝影響する、effect＝影響・効果。綴りと品詞を区別する。",
+ "distractors_ja": [
+  "これは modify の意味です。side effect は「読み取り以外に起こる変更や外部動作」です。",
+  "これは deprecated の意味です。side effect は「読み取り以外に起こる変更や外部動作」です。",
+  "これは reflect の意味です。side effect は「読み取り以外に起こる変更や外部動作」です。",
+  "正解。side effect は「読み取り以外に起こる変更や外部動作」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

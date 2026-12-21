@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nmulti-day",
+ "stem_ja": "「multi-day」の意味として最も適切なものを選んでください。",
+ "options": [
+  "早い段階の・早めに",
+  "複数の部分・要件から成る",
+  "複数日にまたがる",
+  "対象範囲を定める"
+ ],
+ "options_ja": [
+  "早い段階の・早めに",
+  "複数の部分・要件から成る",
+  "複数日にまたがる",
+  "対象範囲を定める"
+ ],
+ "explanation_ja": "multi-day ＝ 複数日にまたがる。",
+ "distractors_ja": [
+  "これは early の意味です。multi-day は「複数日にまたがる」です。",
+  "これは multi-part の意味です。multi-day は「複数日にまたがる」です。",
+  "正解。multi-day は「複数日にまたがる」です。",
+  "これは scope-defining の意味です。multi-day は「複数日にまたがる」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

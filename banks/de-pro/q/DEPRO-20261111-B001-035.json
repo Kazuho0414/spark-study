@@ -1,0 +1,38 @@
+{
+ "stem": "A data architect uses Unity Catalog to govern access to production data. The following privileges are granted to the `eng` group:\n\n```\nGRANT USE CATALOG ON CATALOG production TO `eng`;\n \nGRANT USE SCHEMA ON SCHEMA production.prod TO `eng`;\n \nGRANT SELECT ON SCHEMA production.prod TO `eng`;\n```\n\nAssume these are the group’s only privileges and its members do not own the catalog, schema, tables, or views.\n\nWhat can members of `eng` do?",
+ "options": [
+  "A. Manage the schema, modify its objects, and grant privileges to other principals.",
+  "B. Discover the tables and views but cannot retrieve their data.",
+  "C. Query and modify all tables and views but cannot create new objects.",
+  "D. Query all current and future tables and views in the schema but cannot create, modify, or manage its objects.",
+  "E. Create, query, and modify tables and views but cannot create functions."
+ ],
+ "stem_ja": "データアーキテクトがUnity Catalogで本番データへのアクセスを管理しています。`eng`グループへ次の権限を付与しました。\n\n```\nGRANT USE CATALOG ON CATALOG production TO `eng`;\n \nGRANT USE SCHEMA ON SCHEMA production.prod TO `eng`;\n \nGRANT SELECT ON SCHEMA production.prod TO `eng`;\n```\n\nこれらがグループの唯一の権限であり、メンバーはカタログ・スキーマ・テーブル・ビューのいずれも所有していないものとします。\n\nengのメンバーが実行できることはどれですか。",
+ "options_ja": [
+  "スキーマを管理し、その中のオブジェクトを変更して、他のプリンシパルへ権限を付与できる。",
+  "テーブルとビューを見つけられるが、データを取得できない。",
+  "すべてのテーブルとビューをクエリ・変更できるが、新しいオブジェクトは作成できない。",
+  "スキーマ内の現在および将来のすべてのテーブルとビューをクエリできるが、オブジェクトの作成・変更・管理はできない。",
+  "テーブルとビューを作成・クエリ・変更できるが、関数は作成できない。"
+ ],
+ "explanation_ja": "USE CATALOGとUSE SCHEMAで対象へ到達でき、SELECT ON SCHEMAがその中の現在・将来のテーブルとビューへ継承されます。読み取りの権限だけなので、CREATEやMODIFY、権限の管理は許可されません。「USEで到達、SELECTで読む、書く権限は別」と整理します。",
+ "distractors_ja": [
+  "管理や変更、他者への権限付与は、この3つのGRANTには含まれません。",
+  "SELECTが付与されているため、データの取得も可能です。",
+  "読み取りは可能ですが、変更に必要なMODIFYなどは付与されていません。",
+  "SELECTの継承範囲と、書き込み・管理権限の不足を正しく説明しています。",
+  "CREATEやMODIFYがないため、作成・変更はできません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/data-governance/unity-catalog/manage-privileges/",
+ "references": [
+  "https://docs.databricks.com/aws/en/data-governance/unity-catalog/manage-privileges/",
+  "https://docs.databricks.com/aws/en/discover/database-objects",
+  "https://docs.databricks.com/aws/en/data-governance/unity-catalog/access-control/privileges-reference",
+  "https://docs.databricks.com/aws/en/schemas/manage-schema",
+  "https://docs.databricks.com/aws/en/data-governance/unity-catalog/access-control/permissions-concepts",
+  "https://docs.databricks.com/aws/en/data-governance/unity-catalog/securable-objects",
+  "https://docs.databricks.com/aws/en/sql/language-manual/security-grant"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

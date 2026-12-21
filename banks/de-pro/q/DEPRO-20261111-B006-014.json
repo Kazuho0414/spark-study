@@ -1,0 +1,35 @@
+{
+ "stem": "A data engineering team is automating a daily ETL workflow with three Lakeflow Jobs tasks:\n\n- \nA notebook task that ingests source data.\n\n- \nA Python wheel task that transforms the data.\n\n- \nA SQL task that updates aggregate results.\n\nThe workflow must be stored as a persistent multi-task job so its run history is visible in the Jobs UI. It must support programmatic execution, automatic task retries, and email notifications when failures occur.\n\nWhich two actions, used together, satisfy these requirements? Choose two.",
+ "options": [
+  "A.\n\nTrigger the saved job using `POST /api/2.2/jobs/run-now`, `databricks jobs run-now`, or the equivalent Databricks SDK method.",
+  "B.\n\nDeploy the workflow with a Declarative Automation Bundle, and then execute each task independently by passing its notebook, SQL, or Python source path to the bundle.",
+  "C.\n\nCreate a persistent multi-task job through the Jobs UI, Declarative Automation Bundles, or `POST /api/2.2/jobs/create`. Add the notebook, Python wheel, and SQL tasks, and configure retry policies and failure email notifications.",
+  "D.\n\nSubmit each task independently through `POST /api/2.2/jobs/runs/submit` and implement retry handling in the external orchestrator.",
+  "E.\n\nCombine all processing steps into one notebook using `dbutils.notebook.run()`, configure one notebook-level retry policy, and use that notebook as the job’s only task."
+ ],
+ "stem_ja": "データエンジニアリングチームは、日次ETLを3つのLakeflow Jobsタスクで自動化します。ノートブックが取込み、Python wheelが変換、SQLが集計結果の更新を担当します。\n\nJobs UIで実行履歴を見られる永続的な複数タスクジョブとして保存し、プログラムからの実行、タスクの自動再試行、失敗時のメール通知に対応する必要があります。\n\n組み合わせて要件を満たす対応を2つ選んでください。",
+ "options_ja": [
+  "POST /api/2.2/jobs/run-now、databricks jobs run-now、または同等のSDKメソッドで保存済みジョブを起動する。",
+  "Declarative Automation Bundleでデプロイ後、各ノートブック・SQL・Pythonのパスをバンドルへ渡して、各タスクを独立に実行する。",
+  "Jobs UI、Declarative Automation Bundles、またはPOST /api/2.2/jobs/createで永続的な複数タスクジョブを作り、3種類のタスク、再試行ポリシー、失敗メールを設定する。",
+  "POST /api/2.2/jobs/runs/submitで各タスクを独立送信し、再試行は外部オーケストレーターへ実装する。",
+  "dbutils.notebook.run()で全処理を1ノートブックへまとめ、ノートブック単位の再試行を設定し、それを唯一のタスクにする。"
+ ],
+ "explanation_ja": "まずcreateやバンドルで「保存済みジョブ」を定義し、run-nowやSDKでそのジョブを起動します。再試行・通知はジョブとタスクの設定へ置きます。runs/submitによる一時実行や、各パスを独立に動かす方式は、同じ永続的な複数タスクジョブを管理する要件とは異なります。",
+ "distractors_ja": [
+  "保存済みジョブをプログラムから起動する操作であり、Cで作った定義と組み合わせます。",
+  "バンドルへ個々のソースパスを渡して実行する方式では、指定の複数タスクジョブを起動しません。",
+  "永続定義に依存関係・再試行・通知を持たせ、Jobs UIで履歴を管理できる構成を作ります。",
+  "一時実行を外部で管理する方式で、必要な永続的マルチタスクジョブになりません。",
+  "1タスクへまとめると、3種類の独立タスクとしての再試行・履歴管理が失われます。"
+ ],
+ "source_url": "https://docs.databricks.com/api/jobs/v2/job",
+ "references": [
+  "https://docs.databricks.com/api/jobs/v2/job",
+  "https://docs.databricks.com/aws/en/jobs/configure-task",
+  "https://docs.databricks.com/aws/en/jobs/notifications",
+  "https://docs.databricks.com/aws/en/dev-tools/bundles/job-task-types"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

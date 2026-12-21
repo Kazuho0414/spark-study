@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\ndynamic",
+ "stem_ja": "「dynamic」の意味として最も適切なものを選んでください。",
+ "options": [
+  "事前に固定され、状況に応じて変わらない",
+  "動的な・状況に応じて変わる",
+  "外部に保存され、実行終了後も残る",
+  "直前の会話をすべて逐語的に保存する"
+ ],
+ "options_ja": [
+  "事前に固定され、状況に応じて変わらない",
+  "動的な・状況に応じて変わる",
+  "外部に保存され、実行終了後も残る",
+  "直前の会話をすべて逐語的に保存する"
+ ],
+ "explanation_ja": "dynamic ＝ 動的な・状況に応じて変わる。\n情報の時点・更新頻度・保持期間が要件に合うか確認する。\ndurable/persistentは永続性、static/dynamicは読込・判断の方式。別の軸として区別する。",
+ "distractors_ja": [
+  "これはstatic（静的な）です。dynamicは状況に応じて変わります。",
+  "正解。dynamic は「動的な・状況に応じて変わる」です。",
+  "これはpersistent（永続的な）です。内容が動的かどうかとは別です。",
+  "これはconversation transcript（会話の全文記録）の保持です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

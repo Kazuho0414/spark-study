@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\npost-filtering",
+ "stem_ja": "「post-filtering」の意味として最も適切なものを選んでください。",
+ "options": [
+  "取得した後で条件に合うものへ絞ること",
+  "検索する前に対象候補を絞り込むこと",
+  "取得候補を関連性で並べ替えること",
+  "取得候補をすべてそのまま残すこと"
+ ],
+ "options_ja": [
+  "取得した後で条件に合うものへ絞ること",
+  "検索する前に対象候補を絞り込むこと",
+  "取得候補を関連性で並べ替えること",
+  "取得候補をすべてそのまま残すこと"
+ ],
+ "explanation_ja": "post-filtering ＝ 取得した後で条件に合うものへ絞ること。\n否定・限定・比較の境界や適用時点が答えを左右する。表現をひとまとまりで読む。\nfilterは候補の除外、rankは順序、rerankは取得候補の再順位付け。",
+ "distractors_ja": [
+  "正解。post-filtering は「取得した後で条件に合うものへ絞ること」です。",
+  "こちらはpre-filteringです。postは取得の後、preは取得の前です。",
+  "こちらはranking/rerankingです。絞り込みは候補の採否、順位付けは並び順です。",
+  "絞り込みをしていない状態です。filteringでは条件で候補を除きます。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

@@ -1,0 +1,34 @@
+{
+ "stem": "A streaming DataFrame named `streamingDF` must be enriched with values from a static DataFrame named `userLookup`. Both DataFrames contain a `user_id` column.\n\nWhich code attempts an unsupported stream–static join?",
+ "options": [
+  "A. `userLookup.join(streamingDF, [\"user_id\"], how=\"inner\")`",
+  "B. `streamingDF.join(userLookup, [\"user_id\"], how=\"outer\")`",
+  "C. `streamingDF.join(userLookup, [\"user_id\"], how=\"left\")`",
+  "D. `streamingDF.join(userLookup, [\"user_id\"], how=\"inner\")`",
+  "E. `userLookup.join(streamingDF, [\"user_id\"], how=\"right\")`"
+ ],
+ "stem_ja": "`streamingDF`というストリーミングDataFrameに、静的DataFrameの`userLookup`から値を付加する必要があります。両方に`user_id`列があります。\n\nサポートされないストリームと静的データの結合を試みるコードはどれですか。",
+ "options_ja": [
+  "`userLookup.join(streamingDF, [\"user_id\"], how=\"inner\")`",
+  "`streamingDF.join(userLookup, [\"user_id\"], how=\"outer\")`",
+  "`streamingDF.join(userLookup, [\"user_id\"], how=\"left\")`",
+  "`streamingDF.join(userLookup, [\"user_id\"], how=\"inner\")`",
+  "`userLookup.join(streamingDF, [\"user_id\"], how=\"right\")`"
+ ],
+ "explanation_ja": "`how=\"outer\"`は完全外部結合です。ストリームと静的データの完全外部結合はサポートされません。ストリーム側の未一致行を残す外部結合は可能なので、左右の書き方が逆でも「どちらのデータを保持するか」を見ます。Eは静的データが左、ストリームが右なので実質Cと同じです。",
+ "distractors_ja": [
+  "ストリームと静的データの内部結合は、左右を入れ替えても利用できます。",
+  "outerは完全外部結合なので、このストリーム・静的データの組合せでは未対応です。",
+  "左のストリーム側を保持する外部結合なので利用できます。",
+  "ストリーム側に静的な参照データを内部結合する、有効な形です。",
+  "右側のストリームを保持するため、Cと同じ向きの外部結合です。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/transform/join",
+ "references": [
+  "https://docs.databricks.com/aws/en/transform/join",
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.join.html",
+  "https://docs.databricks.com/aws/en/structured-streaming/concepts"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

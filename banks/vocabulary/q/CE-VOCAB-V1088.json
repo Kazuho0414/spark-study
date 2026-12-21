@@ -1,0 +1,26 @@
+{
+ "stem": "この語彙は何か？\nonboarding",
+ "stem_ja": "「onboarding」の意味として最も適切なものを選んでください。",
+ "options": [
+  "対象範囲が広く設定された",
+  "利用開始・導入時の手続き",
+  "分割の境界を置く位置の決め方",
+  "狭い・対象を絞った・狭く"
+ ],
+ "options_ja": [
+  "対象範囲が広く設定された",
+  "利用開始・導入時の手続き",
+  "分割の境界を置く位置の決め方",
+  "狭い・対象を絞った・狭く"
+ ],
+ "explanation_ja": "onboarding ＝ 利用開始・導入時の手続き。",
+ "distractors_ja": [
+  "これは broadly-scoped の意味です。onboarding は「利用開始・導入時の手続き」です。",
+  "正解。onboarding は「利用開始・導入時の手続き」です。",
+  "これは boundary-placement の意味です。onboarding は「利用開始・導入時の手続き」です。",
+  "これは narrow の意味です。onboarding は「利用開始・導入時の手続き」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "retired": true
+}

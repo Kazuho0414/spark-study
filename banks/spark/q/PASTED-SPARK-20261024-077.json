@@ -1,0 +1,58 @@
+{
+ "stem": "A data engineer is building a Structured Streaming pipeline that reads data from a Kafka topic. The engineer wants the pipeline to operate with very low latency, while still maintaining an Exactly-Once processing guarantee.\n\nAssume checkpointing and a sink that supports exactly-once recovery are configured. Which trigger mode should be used in the `writeStream` configuration?",
+ "options": [
+  "A.\n.trigger(processingTime='1 second')",
+  "B.\n.trigger(continuous=True)",
+  "C.\n.trigger(continuous='1 second')",
+  "D.\n.trigger(availableNow=True)"
+ ],
+ "explanation_ja": "低遅延micro-batchはprocessingTime。continuous processingはat-least-onceなので同じ保証ではない。",
+ "distractors_ja": [
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/structured-streaming-programming-guide.html#fault-tolerance-semantics",
+ "source_explanation": null,
+ "source_option_explanations": null,
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/structured-streaming-programming-guide.html#fault-tolerance-semantics",
+  "https://spark.apache.org/docs/latest/structured-streaming-programming-guide.html#triggers"
+ ],
+ "images": [],
+ "revision": {
+  "id": "20261025-r1",
+  "reason": "exactly-onceの成立はtriggerだけでは決まらず、再生可能ソース・対応sink・checkpointを前提とする。",
+  "sources": [
+   "https://spark.apache.org/docs/3.5.6/structured-streaming-programming-guide.html#fault-tolerance-semantics"
+  ],
+  "original_stem": "A data engineer is building a Structured Streaming pipeline that reads data from a Kafka topic. The engineer wants the pipeline to operate with very low latency, while still maintaining an Exactly-Once processing guarantee.\n\nWhich trigger mode should be used in the `writeStream` configuration?",
+  "original_options": [
+   "A.\n.trigger(processingTime='1 second')",
+   "B.\n.trigger(continuous=True)",
+   "C.\n.trigger(continuous='1 second')",
+   "D.\n.trigger(availableNow=True)"
+  ],
+  "original_correct": [
+   "A"
+  ]
+ },
+ "validation": "公式仕様に基づき訂正。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "データエンジニアは、Kafkaトピックからデータを読み込むStructured Streamingパイプラインを構築しています。非常に低いレイテンシで動作させながら、Exactly-Onceの処理保証も維持したいと考えています。\n\nチェックポイントと、Exactly-Onceの復旧をサポートする出力先が設定済みであるものとします。`writeStream`の設定では、どのトリガーモードを使用すべきですか？",
+  "options": [
+   ".trigger(processingTime='1 second')",
+   ".trigger(continuous=True)",
+   ".trigger(continuous='1 second')",
+   ".trigger(availableNow=True)"
+  ],
+  "explanation": "Structured Streamingのマイクロバッチ処理は、対応するソース・シンクとチェックポイントの条件のもとでexactly-onceを実現します。continuous処理の保証はat-least-onceです。",
+  "reasons": [
+   "1秒間隔のマイクロバッチで継続処理します。",
+   "continuousには時間間隔を文字列で指定します。",
+   "低遅延でもat-least-onceのため、要件の保証と一致しません。",
+   "利用可能なデータを処理したら終了し、継続監視にはなりません。"
+  ]
+ }
+}

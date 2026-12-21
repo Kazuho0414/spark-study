@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\ncluster",
+ "stem_ja": "「cluster」の意味として最も適切なものを選んでください。",
+ "options": [
+  "クラスター・計算資源のまとまり",
+  "そうでなければ・それ以外は",
+  "独自の・カスタマイズした",
+  "利用者・ユーザー"
+ ],
+ "options_ja": [
+  "クラスター・計算資源のまとまり",
+  "そうでなければ・それ以外は",
+  "独自の・カスタマイズした",
+  "利用者・ユーザー"
+ ],
+ "explanation_ja": "cluster ＝ クラスター・計算資源のまとまり。",
+ "distractors_ja": [
+  "正解。cluster は「クラスター・計算資源のまとまり」です。",
+  "これは otherwise の意味です。cluster は「クラスター・計算資源のまとまり」です。",
+  "これは custom の意味です。cluster は「クラスター・計算資源のまとまり」です。",
+  "これは user の意味です。cluster は「クラスター・計算資源のまとまり」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nchange data feed",
+ "stem_ja": "「change data feed」の意味として最も適切なものを選んでください。",
+ "options": [
+  "ベクトル検索のためのインデックス",
+  "ベクトル・数値表現",
+  "テーブルの変更情報を取得する仕組み",
+  "索引・インデックス・索引化する"
+ ],
+ "options_ja": [
+  "ベクトル検索のためのインデックス",
+  "ベクトル・数値表現",
+  "テーブルの変更情報を取得する仕組み",
+  "索引・インデックス・索引化する"
+ ],
+ "explanation_ja": "change data feed ＝ テーブルの変更情報を取得する仕組み。",
+ "distractors_ja": [
+  "これは vector index の意味です。change data feed は「テーブルの変更情報を取得する仕組み」です。",
+  "これは vector の意味です。change data feed は「テーブルの変更情報を取得する仕組み」です。",
+  "正解。change data feed は「テーブルの変更情報を取得する仕組み」です。",
+  "これは index の意味です。change data feed は「テーブルの変更情報を取得する仕組み」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

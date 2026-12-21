@@ -1,0 +1,47 @@
+{
+ "stem": "A developer is troubleshooting a Spark application where data from a CSV file is being incorrectly loaded into a DataFrame.\n\nThe CSV file was read using the following Spark SQL statement:\n\n```\nCREATE TABLE default.air_ref\n(\n  iata STRING,\n  iso_country STRING,\n  city STRING,\n  lat DOUBLE,\n  long DOUBLE\n)\nUSING CSV\nOPTIONS ('path' = '/landing/air_ref_20241001.csv')\n```\n\nHowever, when running:\n\n```\nSELECT * FROM default.air_ref\n```\n\nthe output appears incorrectly parsed, for example:\n\n```\n+-------------------------+------------+------+-----+------+\n| iata                    | iso_country| city | lat | long |\n+-------------------------+------------+------+-----+------+\n| iata | iso_country | ...| NULL       | NULL | NULL| NULL |\n| SYD | AU | Sydney | -33 | ...        | NULL | NULL| NULL |\n+-------------------------+------------+------+-----+------+\n```\n\nThis indicates that multiple values are being read into a single column, causing the remaining columns to be NULL.\n\nWhich parameter should be added to the OPTIONS clause in the `CREATE TABLE` statement to correctly parse the CSV file?",
+ "options": [
+  "A.\n`quote = '|'`",
+  "B.\n`inferSchema = 'true'`",
+  "C.\n`header = 'true', sep = '|'`",
+  "D.\n`header = 'true'`"
+ ],
+ "explanation_ja": "列区切りsepと先頭行headerの両方を指定する。inferSchemaは区切り文字を直さない。",
+ "distractors_ja": [
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/sql-data-sources-csv.html",
+ "source_explanation": "Correct Answer: C\n\nheader = 'true', sep = '|'\n\nWhy this option is correct\n\nThe incorrect output indicates that multiple values are being loaded into a single column, which typically happens when Spark uses the wrong delimiter to parse the CSV file.\n\nBy default, Spark expects CSV files to be comma-separated. However, the sample rows clearly show that the file uses the pipe character (`|`) as the delimiter:\n\nExample row:\n\n```\nSYD | AU | Sydney | -33 | ...\n```\n\nTo correctly parse such a file, Spark must be told:\n\n• the separator character (`|`)\n• that the file contains a header row\n\nCorrect configuration:\n\n```\nOPTIONS (\n  path '/landing/air_ref_20241001.csv',\n  header 'true',\n  sep '|'\n)\n```\n\nExplanation:\n\n• `sep='|'` tells Spark to split fields using the pipe delimiter\n• `header='true'` instructs Spark to treat the first row as column names\n\nWithout the correct separator, Spark reads the entire line as a single column, leaving the remaining columns as `NULL`.\n\nSpark documentation:\n[https://spark.apache.org/docs/latest/sql-data-sources-csv.html](https://spark.apache.org/docs/latest/sql-data-sources-csv.html)\n\nNeed-to-know foundational concept\n\nSpark CSV reader parameters commonly used in ingestion pipelines:\n\ndelimiter / sep\nSpecifies the character used to separate fields.\n\nheader\nIndicates whether the first row contains column names.\n\ninferSchema\nAllows Spark to automatically determine column data types.\n\nExample pattern:\n\n```\nCREATE TABLE table_name\nUSING CSV\nOPTIONS (\n  path '/data/file.csv',\n  header 'true',\n  sep '|'\n)\n```\n\nCorrect delimiter configuration is critical for correct parsing.\n\nWhy the other options are not the best choice\n\nA. `quote = '|'`\n\nThe `quote` option specifies the character used to enclose fields that may contain delimiters, not the delimiter itself. Using `|` as a quote character would not fix the parsing issue.\n\nDocumentation:\n[https://spark.apache.org/docs/latest/sql-data-sources-csv.html#data-source-option](https://spark.apache.org/docs/latest/sql-data-sources-csv.html#data-source-option)\n\nB. `inferSchema = 'true'`\n\nThis only tells Spark to detect column data types automatically. It does not affect how columns are split.\n\nD. `header = 'true'`\n\nWhile this ensures the first row is treated as column names, it does not fix the delimiter issue, so the file would still be parsed incorrectly.\n\nKey takeaway for the exam\n\nWhen Spark loads CSV data incorrectly with multiple fields appearing in a single column, the most common cause is an incorrect delimiter configuration.\n\nAlways specify the correct delimiter:\n\n```\nsep '|'\n```\n\nThis is a frequently tested ingestion configuration concept in Spark and Databricks exams.",
+ "source_option_explanations": [
+  "A. `quote = '|'`\n\nThe `quote` option specifies the character used to enclose fields that may contain delimiters, not the delimiter itself. Using `|` as a quote character would not fix the parsing issue.",
+  "B. `inferSchema = 'true'`\n\nThis only tells Spark to detect column data types automatically. It does not affect how columns are split.",
+  "Correct Answer: C\n\nheader = 'true', sep = '|'\n\nWhy this option is correct\n\nThe incorrect output indicates that multiple values are being loaded into a single column, which typically happens when Spark uses the wrong delimiter to parse the CSV file.\n\nBy default, Spark expects CSV files to be comma-separated. However, the sample rows clearly show that the file uses the pipe character (`|`) as the delimiter:\n\nExample row:\n\n```\nSYD | AU | Sydney | -33 | ...\n```\n\nTo correctly parse such a file, Spark must be told:\n\n• the separator character (`|`)\n• that the file contains a header row\n\nCorrect configuration:\n\n```\nOPTIONS (\n  path '/landing/air_ref_20241001.csv',\n  header 'true',\n  sep '|'\n)\n```\n\nExplanation:\n\n• `sep='|'` tells Spark to split fields using the pipe delimiter\n• `header='true'` instructs Spark to treat the first row as column names\n\nWithout the correct separator, Spark reads the entire line as a single column, leaving the remaining columns as `NULL`.",
+  "D. `header = 'true'`\n\nWhile this ensures the first row is treated as column names, it does not fix the delimiter issue, so the file would still be parsed incorrectly."
+ ],
+ "references": [
+  "https://spark.apache.org/docs/latest/sql-data-sources-csv.html",
+  "https://spark.apache.org/docs/latest/sql-data-sources-csv.html#data-source-option"
+ ],
+ "images": [],
+ "revision": null,
+ "validation": "設問・全選択肢を静的確認。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "開発者は、CSVファイルのデータがDataFrameに正しく読み込まれないSparkアプリケーションを調査しています。\n\nCSVファイルは次のSpark SQL文で読み込まれました。\n\n```\nCREATE TABLE default.air_ref\n(\n  iata STRING,\n  iso_country STRING,\n  city STRING,\n  lat DOUBLE,\n  long DOUBLE\n)\nUSING CSV\nOPTIONS ('path' = '/landing/air_ref_20241001.csv')\n```\n\nしかし、次のクエリを実行すると、\n\n```\nSELECT * FROM default.air_ref\n```\n\n例えば次のように、正しく解析されていない結果が表示されます。\n\n```\n+-------------------------+------------+------+-----+------+\n| iata                    | iso_country| city | lat | long |\n+-------------------------+------------+------+-----+------+\n| iata | iso_country | ...| NULL       | NULL | NULL| NULL |\n| SYD | AU | Sydney | -33 | ...        | NULL | NULL| NULL |\n+-------------------------+------------+------+-----+------+\n```\n\nこれは、複数の値が1つの列に読み込まれ、残りの列がNULLになっていることを示しています。\n\nCSVファイルを正しく解析するには、`CREATE TABLE`文のOPTIONS句にどのパラメーターを追加すべきですか？",
+  "options": [
+   "`quote = '|'`",
+   "`inferSchema = 'true'`",
+   "`header = 'true', sep = '|'`",
+   "`header = 'true'`"
+  ],
+  "explanation": "区切り文字はsep、先頭行を列名として扱う設定はheaderです。型の推論や引用符の変更では、縦棒区切りの読み誤りは直りません。",
+  "reasons": [
+   "quoteは引用符の指定で、列の区切りを指定するものではありません。",
+   "型推論では区切り文字の問題は解消しません。",
+   "列の分割とヘッダー行の扱いを両方修正します。",
+   "先頭行は除けますが、縦棒での列分割は直りません。"
+  ]
+ }
+}

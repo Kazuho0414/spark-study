@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nisolation",
+ "stem_ja": "「isolation」の意味として最も適切なものを選んでください。",
+ "options": [
+  "分離する・隔離・独立した",
+  "移行する・移行",
+  "規定・条項・リソースを用意する",
+  "会話・対話・会話に関する"
+ ],
+ "options_ja": [
+  "分離する・隔離・独立した",
+  "移行する・移行",
+  "規定・条項・リソースを用意する",
+  "会話・対話・会話に関する"
+ ],
+ "explanation_ja": "isolation ＝ 分離する・隔離・独立した。",
+ "distractors_ja": [
+  "正解。isolation は「分離する・隔離・独立した」です。",
+  "これは migration の意味です。isolation は「分離する・隔離・独立した」です。",
+  "これは provisions の意味です。isolation は「分離する・隔離・独立した」です。",
+  "これは conversation の意味です。isolation は「分離する・隔離・独立した」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

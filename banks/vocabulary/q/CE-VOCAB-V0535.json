@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nparameterized",
+ "stem_ja": "「parameterized」の意味として最も適切なものを選んでください。",
+ "options": [
+  "分離する・別々の・別々に",
+  "パラメーター化する・引数を指定可能にする",
+  "運用する・操作・動作・運用上の",
+  "目的に合わせて選別・整備する"
+ ],
+ "options_ja": [
+  "分離する・別々の・別々に",
+  "パラメーター化する・引数を指定可能にする",
+  "運用する・操作・動作・運用上の",
+  "目的に合わせて選別・整備する"
+ ],
+ "explanation_ja": "parameterized ＝ パラメーター化する・引数を指定可能にする。",
+ "distractors_ja": [
+  "これは separate の意味です。parameterized は「パラメーター化する・引数を指定可能にする」です。",
+  "正解。parameterized は「パラメーター化する・引数を指定可能にする」です。",
+  "これは operate の意味です。parameterized は「パラメーター化する・引数を指定可能にする」です。",
+  "これは curate の意味です。parameterized は「パラメーター化する・引数を指定可能にする」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

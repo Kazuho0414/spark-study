@@ -1,0 +1,31 @@
+{
+ "stem": "An online retailer's Genie Agent (formerly Genie space) now reports revenue 100 times too high. Last month a pipeline change made the order_amount column store cents, but its Unity Catalog comment still reads \"order value in US dollars\".\n\nThe generated SQL picks the right column and joins, and only the unit is wrong.\n\nWhich change most directly closes the accuracy gap?",
+ "options": [
+  "Update the order_amount comment in Unity Catalog to say the value is in cents, and review comments with each pipeline change.",
+  "Remove the order_amount comment from Unity Catalog, so Genie stops trusting the wrong unit and works the unit out from the values.",
+  "Add a general text instruction in this Genie Agent saying that every amount column is in cents and must be divided by 100 in each report.",
+  "Add synonyms such as revenue, sales value and order total to order_amount in each Genie Agent, so Genie picks the right column for revenue."
+ ],
+ "source_explanation": "Genie trusts column comments, so a stale comment is worse than none: it states the wrong unit with confidence, and Genie never divides by 100. Removing it leaves the unit unknown, and instructions that contradict it create a clash.\n\nThe fix is to correct the comment itself.\n\nIn practice: treat comments as part of the schema and update them in the same change that alters a column's meaning or unit.\n\nResources:\n• [Databricks Docs — Genie Agents concepts](https://docs.databricks.com/aws/en/genie-agents/concepts)\n• [Databricks Docs — Tune Genie Agent quality](https://docs.databricks.com/aws/en/genie-agents/tune-quality)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://docs.databricks.com/aws/en/genie-agents/concepts",
+  "https://docs.databricks.com/aws/en/genie-agents/tune-quality"
+ ],
+ "stem_ja": "オンライン小売業者のGenie Agent（旧Genie space）が、売上を本来の100倍で報告するようになりました。先月のパイプライン変更でorder_amount列はセント単位の値を保存するようになりましたが、Unity Catalogのコメントは依然として「米ドル単位の注文金額」です。\n\n生成されたSQLは正しい列と結合を使い、誤っているのは単位だけです。\n\n正確性の差を最も直接的に解消する変更はどれですか。",
+ "options_ja": [
+  "Unity Catalogのorder_amountのコメントをセント単位であると更新し、パイプライン変更ごとにコメントを見直します。",
+  "誤った単位を信じず値から単位を推定するように、Unity Catalogからorder_amountのコメントを削除します。",
+  "すべての金額列はセント単位で、各報告では100で割る必要があるという一般的なテキスト指示を、このGenie Agentへ追加します。",
+  "売上に正しい列を選ぶように、各Genie Agentのorder_amountへrevenue、sales value、order totalなどの同義語を追加します。"
+ ],
+ "explanation_ja": "列選択や結合は正しいため、必要なのは業務上の意味である単位の修正です。古いコメントがドルと断定しているため、セントへの変更を列のメタデータへ反映します。同義語の追加や全金額列への一律指示では原因を直せません。列の意味・単位が変わる変更では、コメントも同時に更新します。",
+ "distractors_ja": [
+  "誤った情報の発生元を修正し、次回以降も意味の変更とメタデータをそろえられます。",
+  "誤情報はなくなりますが、正しい単位の情報もないため、推測に依存してしまいます。",
+  "他の金額列までセントと決め付けるため、新しい誤りを生むおそれがあります。元のコメントも誤ったままです。",
+  "すでに正しい列を選べています。列の同義語では単位の誤りを直せません。"
+ ],
+ "validation": "提供されたMock Exam 3 問45。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

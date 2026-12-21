@@ -1,0 +1,26 @@
+{
+ "stem": "この語彙は何か？\nrole-based",
+ "stem_ja": "「role-based」の意味として最も適切なものを選んでください。",
+ "options": [
+  "口座・アカウント・取引先",
+  "呼び出し元",
+  "役割・ロールに基づく",
+  "利用者の意図に基づく"
+ ],
+ "options_ja": [
+  "口座・アカウント・取引先",
+  "呼び出し元",
+  "役割・ロールに基づく",
+  "利用者の意図に基づく"
+ ],
+ "explanation_ja": "role-based ＝ 役割・ロールに基づく。\nrole＝役割または権限ロール、account＝口座またはアカウント。",
+ "distractors_ja": [
+  "これは account の意味です。role-based は「役割・ロールに基づく」です。",
+  "これは caller の意味です。role-based は「役割・ロールに基づく」です。",
+  "正解。role-based は「役割・ロールに基づく」です。",
+  "これは intent-based の意味です。role-based は「役割・ロールに基づく」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "retired": true
+}

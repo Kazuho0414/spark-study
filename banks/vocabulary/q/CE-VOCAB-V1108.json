@@ -1,0 +1,26 @@
+{
+ "stem": "この語彙は何か？\nunmanageable",
+ "stem_ja": "「unmanageable」の意味として最も適切なものを選んでください。",
+ "options": [
+  "権限が付与されていない",
+  "管理しきれない・扱うには大きすぎる",
+  "統制されていない・権限制御のない",
+  "準拠する・法令や規則への適合"
+ ],
+ "options_ja": [
+  "権限が付与されていない",
+  "管理しきれない・扱うには大きすぎる",
+  "統制されていない・権限制御のない",
+  "準拠する・法令や規則への適合"
+ ],
+ "explanation_ja": "unmanageable ＝ 管理しきれない・扱うには大きすぎる。",
+ "distractors_ja": [
+  "これは ungranted の意味です。unmanageable は「管理しきれない・扱うには大きすぎる」です。",
+  "正解。unmanageable は「管理しきれない・扱うには大きすぎる」です。",
+  "これは ungoverned の意味です。unmanageable は「管理しきれない・扱うには大きすぎる」です。",
+  "これは compliance の意味です。unmanageable は「管理しきれない・扱うには大きすぎる」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "retired": true
+}

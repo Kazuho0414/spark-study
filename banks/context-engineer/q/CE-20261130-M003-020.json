@@ -1,0 +1,30 @@
+{
+ "stem": "Three agent teams ask whether to switch from loading all tool schemas upfront to staged tool discovery with a search step.\n\nTeam A has 140 tools across six MCP servers. Team B has 25 tools, most of them rarely called. Team C has six compact tools, and nearly every session calls all six.\n\nWhich statement about the expected token savings is accurate?",
+ "options": [
+  "Team A gains least, since with so many servers each search returns enough matches that the index grows larger than the full schemas.",
+  "All three gain about equally, since staged discovery removes the same share of definition tokens however many tools a session uses.",
+  "Team B gains least, since rarely called tools tend to have short schemas that cost little to load upfront next to a search round trip.",
+  "Team C gains least, since nearly every schema gets loaded anyway and the search step adds calls without saving much."
+ ],
+ "source_explanation": "Staged discovery saves the tokens of definitions that a session never needs, so its value grows with the number of tools that stay unused.\n\nA large catalog, or many rarely used tools, gains a lot; a small set of compact tools that every session calls gains almost nothing and pays for the extra search steps.\n\nIn practice: use staged discovery when tool definitions are large or many tools go unused, and load a small, always-used set upfront.\n\nResources:\n• [Anthropic Engineering — Introducing advanced tool use on the Claude Developer Platform](https://www.anthropic.com/engineering/advanced-tool-use)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://www.anthropic.com/engineering/advanced-tool-use"
+ ],
+ "stem_ja": "3つのエージェントチームが、すべてのツールスキーマを事前に読み込む方式から、検索段階を持つ段階的なツール探索へ変更すべきか検討しています。\n\nチームAは6つのMCPサーバーに140個のツールを持ちます。チームBは25個のツールを持ち、そのほとんどはめったに使いません。チームCは6個の簡潔なツールを持ち、ほぼすべてのセッションですべてのツールを使います。\n\n予想されるトークン削減について正しい記述はどれですか。",
+ "options_ja": [
+  "チームAの効果が最も小さくなります。サーバーが非常に多く、各検索で十分な候補が返るため、インデックスが完全なスキーマより大きくなるからです。",
+  "段階的な探索では、セッションで使うツールの数にかかわらず同じ割合の定義トークンを削除するため、3チームはほぼ同じ効果を得ます。",
+  "チームBの効果が最も小さくなります。めったに使わないツールは一般にスキーマが短く、検索の往復と比べて事前読み込みの費用が小さいためです。",
+  "チームCの効果が最も小さくなります。結局ほぼすべてのスキーマを読み込み、検索段階による呼び出しが増える割に節約が少ないためです。"
+ ],
+ "explanation_ja": "段階的な探索は、使わない多数のツール定義をコンテキストに入れずに済むときに有効です。少数の簡潔なツールを毎回ほぼ全部使うチームCでは、最終的に同じ定義を読むため、検索の追加負担が目立ちます。ツールの総数だけでなく、定義の大きさと実際の利用割合で効果を判断します。",
+ "distractors_ja": [
+  "多数のツールの一部だけを利用するなら、大きな節約を期待できます。サーバー数だけでは効果の小ささは決まりません。",
+  "最終的に必要になる定義量が異なるため、削減効果は同じではありません。",
+  "めったに使わないことからスキーマが短いとはいえません。未使用の定義を省ける余地があります。",
+  "ほぼ全部を読むなら事前読み込みとの差が小さく、探索の追加コストが生じます。"
+ ],
+ "validation": "提供されたMock Exam 3 問20。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

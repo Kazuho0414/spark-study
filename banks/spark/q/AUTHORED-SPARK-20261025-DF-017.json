@@ -1,0 +1,46 @@
+{
+ "stem": "A StringType column raw_time contains valid timestamps formatted exactly as \"25/10/2026 14:05:09\". The result must be a TimestampType column, preserving both the date and time. The session uses UTC, and no time-zone conversion is needed. Assume pyspark.sql.functions is imported as F. Which expression specifies the correct input format?",
+ "options": [
+  "F.date_format(\"raw_time\", \"dd/MM/yyyy HH:mm:ss\")",
+  "F.to_date(\"raw_time\", \"dd/MM/yyyy\")",
+  "F.to_timestamp(\"raw_time\", \"MM/dd/yyyy HH:mm:ss\")",
+  "F.to_timestamp(\"raw_time\", \"dd/MM/yyyy HH:mm:ss\")"
+ ],
+ "stem_ja": "A StringType column raw_time contains valid timestamps formatted exactly as \"25/10/2026 14:05:09\". The result must be a TimestampType column, preserving both the date and time. The session uses UTC, and no time-zone conversion is needed. Assume pyspark.sql.functions is imported as F. Which expression specifies the correct input format?",
+ "options_ja": [
+  "F.date_format(\"raw_time\", \"dd/MM/yyyy HH:mm:ss\")",
+  "F.to_date(\"raw_time\", \"dd/MM/yyyy\")",
+  "F.to_timestamp(\"raw_time\", \"MM/dd/yyyy HH:mm:ss\")",
+  "F.to_timestamp(\"raw_time\", \"dd/MM/yyyy HH:mm:ss\")"
+ ],
+ "explanation_ja": "to_timestampに入力文字列と一致するformatを渡して日時をTimestampTypeへparseする。date_formatは文字列のformat、to_dateはDateTypeで時刻を落とす。",
+ "distractors_ja": [
+  "date_formatはTimestampTypeへparseするAPIではない。",
+  "DateTypeとなり時刻を保持しない。",
+  "月と日のpatternが逆で25を月として解釈しようとする。",
+  "正答。日/月/年と時分秒が入力書式に一致する。"
+ ],
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.functions.to_timestamp.html"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.functions.to_timestamp.html",
+ "validation": "公式文書と選択肢の整合性を確認。実行未検証。",
+ "revision": null,
+ "images": [],
+ "feedback_ja": {
+  "stem": "StringType列raw_timeには、\"25/10/2026 14:05:09\"という形式に厳密に従う有効なタイムスタンプが含まれています。結果は日付と時刻の両方を維持したTimestampType列にする必要があります。セッションはUTCを使用し、タイムゾーンの変換は不要です。pyspark.sql.functionsはFとしてインポート済みとします。正しい入力形式を指定する式はどれですか？",
+  "options": [
+   "F.date_format(\"raw_time\", \"dd/MM/yyyy HH:mm:ss\")",
+   "F.to_date(\"raw_time\", \"dd/MM/yyyy\")",
+   "F.to_timestamp(\"raw_time\", \"MM/dd/yyyy HH:mm:ss\")",
+   "F.to_timestamp(\"raw_time\", \"dd/MM/yyyy HH:mm:ss\")"
+  ],
+  "explanation": "入力と同じ形式をto_timestampへ渡します。ddは日、MMは月、HHは24時間、mmは分です。date_formatは文字列の整形、to_dateは日付型なので、戻り値型も確認します。",
+  "reasons": [
+   "date_formatはTimestampTypeへparseするAPIではない。",
+   "DateTypeとなり時刻を保持しない。",
+   "月と日のpatternが逆で25を月として解釈しようとする。",
+   "日/月/年と時分秒が入力書式に一致する。"
+  ]
+ }
+}

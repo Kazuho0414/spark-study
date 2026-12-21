@@ -1,0 +1,46 @@
+{
+ "stem": "A PostgreSQL JDBC reader already has URL, credentials, numPartitions, lowerBound, and upperBound configured. It also sets query to SELECT order_id, amount FROM source_orders WHERE status = 'paid' and partitionColumn to order_id. Spark rejects this combination. The engineer must keep both source-side filtering and partitioned reading. Which change is supported by Spark 3.5.6?",
+ "options": [
+  "Keep query and add dbtable='source_orders'; retain partitionColumn='order_id'.",
+  "Keep query; replace partitionColumn with 'p.order_id' without adding a dbtable subquery.",
+  "Remove query; set dbtable to (SELECT order_id, amount FROM source_orders WHERE status = 'paid') p and partitionColumn to p.order_id.",
+  "Remove partitionColumn, lowerBound, and upperBound; retain only query."
+ ],
+ "stem_ja": "A PostgreSQL JDBC reader already has URL, credentials, numPartitions, lowerBound, and upperBound configured. It also sets query to SELECT order_id, amount FROM source_orders WHERE status = 'paid' and partitionColumn to order_id. Spark rejects this combination. The engineer must keep both source-side filtering and partitioned reading. Which change is supported by Spark 3.5.6?",
+ "options_ja": [
+  "Keep query and add dbtable='source_orders'; retain partitionColumn='order_id'.",
+  "Keep query; replace partitionColumn with 'p.order_id' without adding a dbtable subquery.",
+  "Remove query; set dbtable to (SELECT order_id, amount FROM source_orders WHERE status = 'paid') p and partitionColumn to p.order_id.",
+  "Remove partitionColumn, lowerBound, and upperBound; retain only query."
+ ],
+ "explanation_ja": "queryとpartitionColumnは同時に指定できない。括弧付きsubqueryとaliasをdbtableへ指定すればsource-side filterを保ち、aliasで修飾したpartitionColumnで並列読取を構成できる。",
+ "distractors_ja": [
+  "queryとdbtableの同時指定も禁止されている。",
+  "列名の修飾だけではqueryとpartitionColumnの併用禁止を解決しない。",
+  "正解。query optionを使わずdbtable subqueryへ移す。",
+  "query単独は有効だが、要求されたpartitioned readingを維持しない。"
+ ],
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/sql-data-sources-jdbc.html"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/sql-data-sources-jdbc.html",
+ "validation": "公式文書と選択肢の整合性を確認。実行未検証。",
+ "revision": null,
+ "images": [],
+ "feedback_ja": {
+  "stem": "PostgreSQLのJDBC読み込みでは、URL、認証情報、numPartitions、lowerBound、upperBoundがすでに設定されています。さらに、queryをSELECT order_id, amount FROM source_orders WHERE status = 'paid'、partitionColumnをorder_idに設定すると、Sparkはこの組み合わせを拒否します。データ元でのフィルタリングとパーティション分割した読み込みの両方を維持する必要があります。Spark 3.5.6でサポートされる変更はどれですか？",
+  "options": [
+   "queryを残し、dbtable='source_orders'を追加する。partitionColumn='order_id'も維持する。",
+   "queryを残し、dbtableのサブクエリを追加せず、partitionColumnだけを'p.order_id'に置き換える。",
+   "queryを削除し、dbtableを(SELECT order_id, amount FROM source_orders WHERE status = 'paid') p、partitionColumnをp.order_idに設定する。",
+   "partitionColumn、lowerBound、upperBoundを削除し、queryだけを残す。"
+  ],
+  "explanation": "JDBCのqueryとpartitionColumnは同時指定できません。別名付き副問い合わせをdbtableへ入れれば、DB側での絞り込みを保ち、取得する列で分割して読めます。",
+  "reasons": [
+   "queryとdbtableの同時指定も禁止されている。",
+   "列名の修飾だけではqueryとpartitionColumnの併用禁止を解決しない。",
+   "query optionを使わずdbtable subqueryへ移す。",
+   "query単独は有効だが、要求されたpartitioned readingを維持しない。"
+  ]
+ }
+}

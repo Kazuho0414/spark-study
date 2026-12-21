@@ -1,0 +1,36 @@
+{
+ "stem": "A distributed team shares classic all-purpose compute with autoscaling enabled. The workspace administrator wants to review when Databricks added or removed worker nodes before correlating those events with concurrent workloads and resource utilization.\n\nWhere should the administrator review the compute-resizing event timeline?",
+ "options": [
+  "A. Workspace audit logs",
+  "B. Spark driver logs",
+  "C. Ganglia",
+  "D. Compute Event loG",
+  "E. Spark executor logs"
+ ],
+ "stem_ja": "分散したチームが、自動スケーリングを有効にしたクラシック汎用コンピュートを共有しています。ワークスペース管理者は、同時実行のワークロードや資源使用率と関連付ける前に、Databricksがいつワーカーノードを追加・削除したかを確認したいと考えています。\n\nコンピュートのサイズ変更イベントの時系列は、どこで確認しますか。",
+ "options_ja": [
+  "ワークスペース監査ログ。",
+  "Sparkドライバーログ。",
+  "Ganglia。",
+  "コンピュートのEvent log。",
+  "Sparkエグゼキューターログ。"
+ ],
+ "explanation_ja": "コンピュートの起動・終了・サイズ変更など、ライフサイクルのイベントはEvent logで確認します。CPUやメモリの利用率はメトリクス、個々の処理メッセージは実行ログと役割を分けます。自動スケーリングによるノード増減を確認する入口はEvent logです。",
+ "distractors_ja": [
+  "ユーザーやAPI操作の監査には有用ですが、サイズ変更の時系列を直接見る入口はEvent logです。",
+  "アプリケーション側のメッセージであり、コンピュート全体のイベント一覧ではありません。",
+  "利用率の監視と、サイズ変更イベントの履歴を混同しています。",
+  "コンピュート全体のサイズ変更やライフサイクルイベントを確認できます。",
+  "各エグゼキューターの処理ログであり、全体の増減履歴を見る標準の場所ではありません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/admin/account-settings/audit-logs",
+ "references": [
+  "https://docs.databricks.com/aws/en/admin/account-settings/audit-logs",
+  "https://docs.databricks.com/aws/en/compute/cluster-metrics",
+  "https://docs.databricks.com/aws/en/compute/clusters-manage",
+  "https://docs.databricks.com/aws/en/admin/system-tables/compute",
+  "https://docs.databricks.com/aws/en/compute/troubleshooting/debugging-spark-ui"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

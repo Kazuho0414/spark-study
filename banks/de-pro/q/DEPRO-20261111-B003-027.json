@@ -1,0 +1,32 @@
+{
+ "stem": "A Structured Streaming pipeline ingests Kafka records into a bronze Delta table. Initially, the table stores only the Kafka timestamp, key, and value.\n\nAfter three months, the team adds the Spark processing timestamp, Kafka topic, and Kafka partition to help investigate intermittent ingestion latency.\n\nWhich limitation applies to this diagnostic approach?",
+ "options": [
+  "A. The new metadata columns will not be automatically populated for historical records.",
+  "B. Spark’s Kafka connector cannot retrieve topic and partition metadata.",
+  "C. Every new Delta table column must have a default value.",
+  "D. Changing the table schema invalidates the Delta transaction log."
+ ],
+ "stem_ja": "構造化ストリーミングのパイプラインがKafkaレコードをbronzeのDeltaテーブルへ取り込みます。最初はKafkaのタイムスタンプ、キー、値だけを保存していました。\n\n3か月後、断続的な取り込み遅延を調べるため、Sparkの処理タイムスタンプ、Kafkaトピック、Kafkaパーティションを追加します。\n\nこの診断方法にはどの制限がありますか。",
+ "options_ja": [
+  "過去のレコードには、新しいメタデータ列が自動では埋まらない。",
+  "SparkのKafkaコネクターはトピックとパーティションのメタデータを取得できない。",
+  "Deltaテーブルに新しく追加するすべての列には、既定値が必要である。",
+  "テーブルのスキーマを変更すると、Deltaトランザクションログが無効になる。"
+ ],
+ "explanation_ja": "スキーマへ列を追加しても、以前のレコードのメタデータを過去にさかのぼって自動復元することはできません。バックフィルしない古い行は、新列がNULLになります。特に後からcurrent_timestampを計算しても、得られるのは再処理時刻であり元の処理時刻ではありません。「列追加は将来の収集を改善するが、失われた過去情報は復元しない」と覚えます。",
+ "distractors_ja": [
+  "スキーマの拡張と過去行へのバックフィルは別の操作です。過去の情報は自動で生成されません。",
+  "Kafkaソースはtopicやpartitionを提供します。今回の制限は、それらを以前に保存していなかったことです。",
+  "列追加に必ず既定値が必要なわけではありません。過去行の追加列はNULLになる場合があります。",
+  "対応するスキーマ変更はDeltaログで管理されます。変更しただけでログが無効になるわけではありません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/connect/streaming/kafka",
+ "references": [
+  "https://docs.databricks.com/aws/en/connect/streaming/kafka",
+  "https://docs.databricks.com/aws/en/tables/update-schema",
+  "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-ddl-alter-table",
+  "https://docs.databricks.com/aws/en/pyspark/reference/functions/current_timestamp"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

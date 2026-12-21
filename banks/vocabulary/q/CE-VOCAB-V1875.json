@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\ntask decomposition",
+ "stem_ja": "「task decomposition」の意味として最も適切なものを選んでください。",
+ "options": [
+  "タスクを依存関係などに応じて分割すること",
+  "分解する・タスクを小さく分ける",
+  "出力のランダム性を調整する設定",
+  "訓練する・学習させる・学習"
+ ],
+ "options_ja": [
+  "タスクを依存関係などに応じて分割すること",
+  "分解する・タスクを小さく分ける",
+  "出力のランダム性を調整する設定",
+  "訓練する・学習させる・学習"
+ ],
+ "explanation_ja": "task decomposition ＝ タスクを依存関係などに応じて分割すること。\ntaskは目的の仕事、workflow/pipelineは工程、jobは実行単位。",
+ "distractors_ja": [
+  "正解。task decomposition は「タスクを依存関係などに応じて分割すること」です。",
+  "これは decomposition の意味です。task decomposition は「タスクを依存関係などに応じて分割すること」です。",
+  "これは temperature の意味です。task decomposition は「タスクを依存関係などに応じて分割すること」です。",
+  "これは training の意味です。task decomposition は「タスクを依存関係などに応じて分割すること」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

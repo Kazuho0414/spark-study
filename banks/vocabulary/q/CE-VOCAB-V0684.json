@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\ntrigger",
+ "stem_ja": "「trigger」の意味として最も適切なものを選んでください。",
+ "options": [
+  "再発注する・順序を並べ直す",
+  "書き直す・再生成する",
+  "引き金・起動条件・発動する",
+  "対象・対象とする・狙った"
+ ],
+ "options_ja": [
+  "再発注する・順序を並べ直す",
+  "書き直す・再生成する",
+  "引き金・起動条件・発動する",
+  "対象・対象とする・狙った"
+ ],
+ "explanation_ja": "trigger ＝ 引き金・起動条件・発動する。",
+ "distractors_ja": [
+  "これは reorder の意味です。trigger は「引き金・起動条件・発動する」です。",
+  "これは rewrite の意味です。trigger は「引き金・起動条件・発動する」です。",
+  "正解。trigger は「引き金・起動条件・発動する」です。",
+  "これは target の意味です。trigger は「引き金・起動条件・発動する」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

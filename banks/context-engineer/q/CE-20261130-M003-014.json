@@ -1,0 +1,31 @@
+{
+ "stem": "A car-rental company's Genie Agent (formerly Genie space) answers fleet questions from one view, v_fleet_utilization, that joins six large tables and computes daily utilization with window functions.\n\nMost questions now take several minutes and many time out on the SQL warehouse. The source tables load once a night, and managers accept figures as of that load.\n\nWhich object should the engineer curate into the Genie Agent?",
+ "options": [
+  "The same view plus an example SQL query that copies its logic, so Genie writes the joins and windows the same way each time.",
+  "The same view plus a text instruction that tells Genie to filter on the last 30 days, so each query scans fewer rows.",
+  "A materialized view of the same query, refreshed after the nightly load, so Genie reads precomputed results.",
+  "The six base tables with declared keys, so Genie writes its own joins from the join relationships it mines."
+ ],
+ "source_explanation": "A standard view computes its result each time it is queried, so every Genie question pays for the six-table join and the window functions.\n\nA materialized view stores the precomputed output and refreshes on a schedule or when sources change, which fits data that only changes nightly. Genie then queries a ready table of results with the same logic.\n\nIn practice: when a curated view is slow and the data has a known refresh cadence, give Genie a materialized view instead.\n\nResources:\n• [Databricks Docs — Use standalone materialized views](https://docs.databricks.com/aws/en/views/materialized)\n• [Databricks Docs — Curate an effective Genie Agent](https://docs.databricks.com/aws/en/genie-agents/best-practices)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://docs.databricks.com/aws/en/views/materialized",
+  "https://docs.databricks.com/aws/en/genie-agents/best-practices"
+ ],
+ "stem_ja": "レンタル会社のGenie Agent（旧Genie space）は、v_fleet_utilizationという1つのビューを使っています。このビューは6つの大きなテーブルを結合し、ウィンドウ処理で日別の稼働率を計算します。SQLウェアハウスで実行に数分かかり、タイムアウトすることもあります。\n\n元のテーブルは夜間に読み込まれ、管理者はその読み込み時点の数値で構いません。\n\nどの変更が最も適していますか。",
+ "options_ja": [
+  "同じビューを維持し、同じ結合とウィンドウ処理を含むSQLの使用例を追加します。",
+  "一般的なテキスト指示を追加し、Genieに直近30日分だけを検索するよう求めます。",
+  "同じクエリからマテリアライズドビューを作成し、夜間の読み込み後に更新します。",
+  "6つのベーステーブルとキーをGenieへ渡し、質問ごとに結合を生成させます。"
+ ],
+ "explanation_ja": "質問のたびに重い結合とウィンドウ処理を実行する必要はなく、利用者が夜間更新時点の値を許容しています。マテリアライズドビューに計算結果を保持し、読み込み後に更新すれば、必要な鮮度を守りながら照会時の負荷を減らせます。「重い繰り返し集計」と「許容される更新間隔」がそろうかを確認します。",
+ "distractors_ja": [
+  "SQLの選択は安定させられても、重い計算を毎回実行する構造は変わりません。",
+  "利用者の要求範囲を変えてしまい、30日分でも重い処理が残る可能性があります。",
+  "許容される更新周期に合わせて事前計算し、照会時は保存済みの結果を利用できます。",
+  "質問ごとに重い結合を作らせるため、性能とクエリの安定性の問題を増やしかねません。"
+ ],
+ "validation": "提供されたMock Exam 3 問14。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

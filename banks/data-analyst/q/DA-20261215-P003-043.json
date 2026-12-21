@@ -1,0 +1,29 @@
+{
+ "stem": "An analyst needs to compare today’s sales records in a Delta table with the table’s contents from last week. Assuming the earlier version is still available, which Delta Lake feature lets the analyst query it without changing the current table?",
+ "options": [
+  "Restore the table with the `RESTORE` command.",
+  "Change the table’s `VACUUM` retention settings.",
+  "Query the table using time travel.",
+  "Create a clone of the earlier version using `VERSION AS OF`."
+ ],
+ "source_explanation": "Correct Answer\n\nC. Query the table using time travel.\n\nExam Reasoning Explanation\n\nThe analyst needs to read two states of the same table. Time travel selects an earlier state by timestamp or version, while an ordinary query reads the current state. The analyst can then compare the results without replacing or copying the table.\n\nKey Exam Clues\n\n- “Contents from last week” — technical signal: A historical table version is needed.\n\n- “Compare” — hard constraint: Both historical and current contents must remain available.\n\n- “Without changing the current table” — exclusion: Rolling the table back does not fit.\n\nWhy This Is Correct\n\nDelta Lake time travel supports `TIMESTAMP AS OF` and `VERSION AS OF` in queries. These clauses read a historical version directly, provided its transaction log and required data files are retained.\n\nWhy the Other Options Are Not the Best Fit\n\n- Option A — Violates Requirement: `RESTORE` moves the table to an earlier state. It is useful for rollback, but changes the current table the analyst wants to compare.\n\n- Option B — Different Use Case: Retention settings affect how long historical versions remain queryable; changing them does not perform the comparison or recover files already removed.\n\n- Option D — Technically Possible but Not Best: A versioned clone can preserve an earlier snapshot as a separate table. It adds a table when a direct historical query meets the stated need.\n\nExam Trap\n\n`VERSION AS OF` can appear in both a time travel query and a clone operation. If the analyst needed a separate, persistent snapshot for repeated independent use, a clone could be appropriate.\n\nFoundation Concept\n\nDelta Lake records successive table versions. Time travel reads an available version; `RESTORE` rolls the table back, and `CLONE` creates another table from a selected state.\n\nReal-World Connection\n\nAn analyst can query last week’s retained version and today’s table, then compare sales records by transaction ID. For comparisons beyond the default retention window, the team must retain both the historical log and data files, which increases storage use.\n\nMemory Hook\n\nCompare past with present: query the past with time travel.\n\n30-Second Exam Takeaway\n\nChoose time travel when the task is to inspect a historical Delta table state without changing the live table. Check retention before assuming an older version can still be queried.\n\nOfficial References\n\n[Databricks — Work with table history:](https://docs.databricks.com/aws/en/tables/history)\n\nSupports: Time travel syntax, historical comparisons, retention requirements, and the distinction from\n\n`RESTORE`.\n\n[Databricks — CREATE TABLE CLONE:](https://docs.databricks.com/aws/en/sql/language-manual/delta-clone)\n\nSupports: The separate-table behavior of a deep or shallow clone.\n\n[Databricks — Databricks Certified Data Analyst Associate Exam Guide:](https://www.databricks.com/sites/default/files/2025-10/databricks-certified-data-analyst-associate-oct-2025.pdf)\n\nSupports: The objective on using Delta Lake time travel to query historical versions.",
+ "source_option_explanations": [
+  "Option A — Violates Requirement: `RESTORE` moves the table to an earlier state. It is useful for rollback, but changes the current table the analyst wants to compare.",
+  "Option B — Different Use Case: Retention settings affect how long historical versions remain queryable; changing them does not perform the comparison or recover files already removed.",
+  "Correct Answer\n\nC. Query the table using time travel.\n\nExam Reasoning Explanation\n\nThe analyst needs to read two states of the same table. Time travel selects an earlier state by timestamp or version, while an ordinary query reads the current state. The analyst can then compare the results without replacing or copying the table.\n\nKey Exam Clues\n\n- “Contents from last week” — technical signal: A historical table version is needed.\n\n- “Compare” — hard constraint: Both historical and current contents must remain available.\n\n- “Without changing the current table” — exclusion: Rolling the table back does not fit.\n\nWhy This Is Correct\n\nDelta Lake time travel supports `TIMESTAMP AS OF` and `VERSION AS OF` in queries. These clauses read a historical version directly, provided its transaction log and required data files are retained.",
+  "Option D — Technically Possible but Not Best: A versioned clone can preserve an earlier snapshot as a separate table. It adds a table when a direct historical query meets the stated need."
+ ],
+ "references": [
+  "https://docs.databricks.com/aws/en/tables/history",
+  "https://docs.databricks.com/aws/en/sql/language-manual/delta-clone"
+ ],
+ "source_url": "https://www.udemy.com/course/databricks-certified-data-analyst-associate-practice-tests-z/",
+ "explanation_ja": "回答後の英語原文解説を参照してください。",
+ "distractors_ja": [
+  "原文解説を参照してください。",
+  "原文解説を参照してください。",
+  "原文解説を参照してください。",
+  "原文解説を参照してください。"
+ ],
+ "validation": "添付の英語原文と正答キーを保持。日本語の全文訳は未収録。原資料に由来する旧UI・用語を含みます。"
+}

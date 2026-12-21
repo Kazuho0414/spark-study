@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nwhenever",
+ "stem_ja": "「whenever」の意味として最も適切なものを選んでください。",
+ "options": [
+  "もし〜なら・〜の場合",
+  "〜するときはいつでも",
+  "〜だけれども・〜にもかかわらず",
+  "そうでなければ・それ以外は"
+ ],
+ "options_ja": [
+  "もし〜なら・〜の場合",
+  "〜するときはいつでも",
+  "〜だけれども・〜にもかかわらず",
+  "そうでなければ・それ以外は"
+ ],
+ "explanation_ja": "whenever ＝ 〜するときはいつでも。\n前後関係、期間、またぐ範囲、対象内に収まるかを確認する。",
+ "distractors_ja": [
+  "これは if の意味です。whenever は「〜するときはいつでも」です。",
+  "正解。whenever は「〜するときはいつでも」です。",
+  "これは although の意味です。whenever は「〜するときはいつでも」です。",
+  "これは otherwise の意味です。whenever は「〜するときはいつでも」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

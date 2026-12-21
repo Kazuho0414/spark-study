@@ -1,0 +1,46 @@
+{
+ "stem": "A DataFrame is repeatedly reused, so the team wants to retain SQL columnar caching. An executor runs out of memory while constructing a single in-memory columnar cache batch. The logical data and cluster size must remain unchanged. Which configuration change directly reduces the number of rows assembled in each cache batch?",
+ "options": [
+  "Increase spark.sql.files.maxRecordsPerFile.",
+  "Decrease spark.sql.inMemoryColumnarStorage.batchSize.",
+  "Increase spark.sql.autoBroadcastJoinThreshold.",
+  "Increase spark.sql.inMemoryColumnarStorage.batchSize."
+ ],
+ "stem_ja": "A DataFrame is repeatedly reused, so the team wants to retain SQL columnar caching. An executor runs out of memory while constructing a single in-memory columnar cache batch. The logical data and cluster size must remain unchanged. Which configuration change directly reduces the number of rows assembled in each cache batch?",
+ "options_ja": [
+  "Increase spark.sql.files.maxRecordsPerFile.",
+  "Decrease spark.sql.inMemoryColumnarStorage.batchSize.",
+  "Increase spark.sql.autoBroadcastJoinThreshold.",
+  "Increase spark.sql.inMemoryColumnarStorage.batchSize."
+ ],
+ "explanation_ja": "inMemoryColumnarStorage.batchSizeはSQL columnar cacheのbatchサイズを制御する。大きいbatchは圧縮等に有利な場合があるがOOMのリスクも上がる。ここでは行数を直接減らす設定を問う。",
+ "distractors_ja": [
+  "出力fileの行数上限でありin-memory cacheに効かない。",
+  "正解。1つのcolumnar cache batchへまとめる行数を減らす。",
+  "broadcast join判断でありcache batchの行数ではない。",
+  "1 batchの行数を増やすため、求める変更と逆。"
+ ],
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/sql-performance-tuning.html"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/sql-performance-tuning.html",
+ "validation": "公式文書と選択肢の整合性を確認。実行未検証。",
+ "revision": null,
+ "images": [],
+ "feedback_ja": {
+  "stem": "DataFrameを繰り返し再利用するため、チームはSQLの列指向キャッシュを維持したいと考えています。Executorが、メモリ内の1つの列指向キャッシュバッチを構築中にメモリ不足になります。論理的なデータとクラスターの規模は変えられません。各キャッシュバッチにまとめる行数を直接減らす設定変更はどれですか？",
+  "options": [
+   "spark.sql.files.maxRecordsPerFileを増やす。",
+   "spark.sql.inMemoryColumnarStorage.batchSizeを減らす。",
+   "spark.sql.autoBroadcastJoinThresholdを増やす。",
+   "spark.sql.inMemoryColumnarStorage.batchSizeを増やす。"
+  ],
+  "explanation": "inMemoryColumnarStorage.batchSizeは、列指向キャッシュの1バッチに入れる行数を制御します。小さくすると構築時のメモリ負担を抑えられますが、圧縮率などとの兼ね合いもあります。",
+  "reasons": [
+   "出力fileの行数上限でありin-memory cacheに効かない。",
+   "1つのcolumnar cache バッチへまとめる行数を減らす。",
+   "broadcast join判断でありcache バッチの行数ではない。",
+   "1 バッチの行数を増やすため、求める変更と逆。"
+  ]
+ }
+}

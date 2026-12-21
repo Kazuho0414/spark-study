@@ -1,0 +1,32 @@
+{
+ "stem": "A data engineer is creating a daily reporting job with separate notebook tasks for weekday and weekend reports. An If/else condition task uses the following expression:\n\n```\n{{job.start_time.is_weekday}} == true\n```\n\nThe same job configuration will be deployed across multiple time zones.\n\nWhat should a senior data engineer do when reviewing the pull request?",
+ "options": [
+  "A. Reject it because `{{job.trigger_time.is_weekday}}` should be used instead.",
+  "B. Reject it because `{{job.start_time.is_weekday}}` is not a valid dynamic value reference.",
+  "C. Reject it because `{{job.start_time.is_weekday}}` determines the weekday from the job’s UTC start time rather than the applicable local time zone.",
+  "D. Merge it because the condition automatically uses the time zone configured for the job schedule."
+ ],
+ "stem_ja": "データエンジニアは、平日用・週末用の別ノートブックタスクを持つ日次報告ジョブを作成しています。If/else条件タスクは次の式を使います。\n\n```\n{{job.start_time.is_weekday}} == true\n```\n\n同じジョブ設定を複数のタイムゾーンへデプロイします。\n\nプルリクエストを確認するシニアエンジニアはどう判断すべきですか。",
+ "options_ja": [
+  "job.trigger_time.is_weekdayを使うべきなので却下する。",
+  "job.start_time.is_weekdayは無効な動的値参照なので却下する。",
+  "job.start_time.is_weekdayは各地域の時刻ではなくUTC開始時刻で曜日判定するため却下する。",
+  "ジョブスケジュールのタイムゾーンが自動適用されるのでマージする。"
+ ],
+ "explanation_ja": "job.start_time.is_weekdayは有効な参照ですが、基準はUTCです。スケジュールに地域のタイムゾーンを設定していても、この動的参照の曜日判定が同じ地域へ切り替わるわけではありません。地域別の平日・週末が必要なら、タイムゾーンを明示して計算した値を条件へ渡します。",
+ "distractors_ja": [
+  "trigger_timeへ変えるだけでは地域の曜日問題は解決せず、UTC基準を確認する必要があります。",
+  "この動的値参照自体は有効です。問題は無効なキーではなくタイムゾーンです。",
+  "UTCと地域の曜日がずれる可能性を正しく指摘しており、地域別処理では修正が必要です。",
+  "スケジュールのタイムゾーンと、動的参照のUTC基準は別であり、自動的には一致しません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/jobs/dynamic-value-references",
+ "references": [
+  "https://docs.databricks.com/aws/en/jobs/dynamic-value-references",
+  "https://docs.databricks.com/aws/en/jobs/tasks/if-else",
+  "https://docs.databricks.com/aws/en/jobs/scheduled",
+  "https://docs.databricks.com/aws/en/jobs/task-values"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

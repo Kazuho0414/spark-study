@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nconsistent",
+ "stem_ja": "「consistent」の意味として最も適切なものを選んでください。",
+ "options": [
+  "内容・コンテンツ",
+  "インシデント・障害案件",
+  "一貫した・整合性のある",
+  "不完全な・一部が欠けた"
+ ],
+ "options_ja": [
+  "内容・コンテンツ",
+  "インシデント・障害案件",
+  "一貫した・整合性のある",
+  "不完全な・一部が欠けた"
+ ],
+ "explanation_ja": "consistent ＝ 一貫した・整合性のある。",
+ "distractors_ja": [
+  "これは content の意味です。consistent は「一貫した・整合性のある」です。",
+  "これは incident の意味です。consistent は「一貫した・整合性のある」です。",
+  "正解。consistent は「一貫した・整合性のある」です。",
+  "これは incomplete の意味です。consistent は「一貫した・整合性のある」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

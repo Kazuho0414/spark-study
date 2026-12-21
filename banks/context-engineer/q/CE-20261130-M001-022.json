@@ -1,0 +1,31 @@
+{
+ "stem": "A telecom operator runs a Databricks agent that reconciles roaming charges across partner networks, a task of about 80 tool calls. Early in each session the agent learns that a Unity Catalog function for one partner times out on full-month ranges and that a second schema is read-protected for its service principal.\n\nMLflow traces show that after compaction the agent calls the same function with a full-month range again and retries the protected schema, wasting several turns before recovering. The compacted summary is accurate and lists every confirmed finding.\n\nThe current compaction prompt is shown below. The team wants to fix the coherence failure while keeping the summary short.\n\n```\nSummarize the confirmed findings and results so far.\nKeep the summary under 600 tokens.\n```\n\nWhich diagnosis and compaction prompt revision should the team apply?",
+ "options": [
+  "The summary limit is too tight for an 80-call task, so raise it to 1,200 tokens and let the model keep more of the earlier session in its own words.",
+  "The summary dropped the work plan, so add an instruction to list every partner network still to reconcile and the schema that holds its roaming charges.",
+  "The summary dropped the timeline, so add an instruction to stamp each confirmed finding with the turn number and the tool call that produced it.",
+  "The summary dropped failed attempts, so add an instruction to keep a short list of every failed approach, with the error and the condition behind it."
+ ],
+ "source_explanation": "A prompt that asks only for confirmed findings keeps the successes and silently drops what did not work, so after compaction the agent has no record that a call timed out or was denied and tries it again.\n\nAnthropic's guidance on compaction is to keep the details later steps depend on, such as unresolved problems, and to discard redundant tool output. A short list of failed approaches, each with its error and cause, costs a few dozen tokens and closes the gap.\n\nIn practice: when traces show repeated failing calls after compaction, look for missing dead ends in the summary before adding raw history back.\n\nResources:\n• [Anthropic Engineering — Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)\n• [Databricks Docs — Tracing overview](https://docs.databricks.com/aws/en/mlflow3/genai/tracing/)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+  "https://docs.databricks.com/aws/en/mlflow3/genai/tracing/"
+ ],
+ "stem_ja": "通信事業者のDatabricksエージェントは、約80回のツール呼び出しで提携ネットワーク間のローミング料金を照合します。各セッションの初期に、ある提携先のUnity Catalog関数は1か月全体の期間でタイムアウトし、別のスキーマはサービスプリンシパルに読取権限がないと判明します。\n\nMLflowトレースでは、圧縮後に再び同じ関数を1か月の期間で呼び、保護されたスキーマを再試行して、復旧まで数ターンを無駄にしています。圧縮後の要約は正確で、確認済みの発見はすべて記載されています。\n\n現在の圧縮プロンプトは次のとおりです。短さを保ちながら、一貫性の失敗を直したいと考えています。\n\n```\nここまでの確認済みの発見と結果を要約する。\n要約は600トークン未満にする。\n```\n\n適した診断と修正はどれですか？",
+ "options_ja": [
+  "80回の呼び出しに対して上限が小さすぎるため、1,200トークンへ増やし、以前の会話をより多くモデル自身の言葉で残す。",
+  "作業計画が失われたため、未照合の提携先すべてと、それぞれのローミング料金のスキーマを列挙するよう指示する。",
+  "時系列が失われたため、確認済みの各発見にターン番号と、その発見を得たツール呼び出しを付けるよう指示する。",
+  "失敗した試行が失われたため、失敗した各方法、エラー、その条件を短い一覧に残すよう指示する。"
+ ],
+ "explanation_ja": "成功した結果だけを要約すると、何がうまくいかなかったかを忘れ、同じ失敗を繰り返します。タイムアウトする期間や権限不足など、後の行動を制約する失敗を短く残します。「成果に加え、行き止まりと理由も保存」がポイントです。上限の増加や時系列の追加より、欠けている情報の種類を直します。",
+ "distractors_ja": [
+  "長くしても、確認済みの成功だけを残す指示なら失敗は落ち得ます。",
+  "未完了の計画は有用でも、失敗条件の記録がない問題は解決しません。",
+  "成功の時刻を付けても、失敗した呼び出しと理由は残りません。",
+  "正解です。後続の行動に必要な失敗の教訓を、小さな一覧で保持します。"
+ ],
+ "validation": "提供されたMock Exam 1 問22。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

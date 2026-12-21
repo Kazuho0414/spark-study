@@ -1,0 +1,30 @@
+{
+ "stem": "A mobile network's support agent sends every question to one AI Search index that blends plan terms and device manuals, while each customer's bill amounts sit in a Lakebase table. Asked \"Why is my May bill higher?\", it returns accurate plan-terms text but no amounts.\n\nWhich change fixes this?",
+ "options": [
+  "Switch the index query to hybrid search so the word bill matches billing passages by keyword",
+  "Classify the question's intent and route it to the bill-table lookup tool",
+  "Raise num_results so the index returns more billing chunks per question",
+  "Add a system prompt rule telling the agent to quote the bill amount in every billing answer"
+ ],
+ "source_explanation": "Query understanding at the start of the chain can classify a question's intent before anything is retrieved, and that intent decides which source to query: a policy index for how plans work, a Lakebase table lookup for one customer's amounts.\n\nSending everything to one blended index gives accurate text for the wrong need, and no search setting or prompt rule can surface data the index does not hold.\n\nIn practice: route by intent first, then retrieve from the source that holds the answer.\n\nResources:\n• [Databricks Docs — Improve RAG chain quality](https://docs.databricks.com/aws/en/agents/tutorials/ai-cookbook/quality-rag-chain)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://docs.databricks.com/aws/en/agents/tutorials/ai-cookbook/quality-rag-chain"
+ ],
+ "stem_ja": "携帯通信会社のサポートエージェントは、プランの条件と端末マニュアルを混ぜた1つのAI Searchインデックスに、すべての質問を送ります。一方、顧客ごとの請求金額はLakebaseテーブルにあります。「5月の請求が高くなった理由は？」と聞くと、正確なプランの条件文を返しますが、金額はありません。\n\n修正する変更はどれですか？",
+ "options_ja": [
+  "billという語が請求に関する文章にキーワード一致するよう、インデックスのクエリをハイブリッド検索にする。",
+  "質問の意図を分類し、請求テーブルを照会するツールに振り分ける。",
+  "請求関連のチャンクが多く返るよう、num_resultsを増やす。",
+  "請求の回答では毎回金額を引用するよう、システムプロンプトにルールを追加する。"
+ ],
+ "explanation_ja": "一般的な契約条件と、その顧客の請求金額は別の情報源です。質問の意図を先に解決し、金額を持つLakebaseへ照会します。「検索方法を変える前に、答えがあるソースへ向ける」が基本です。インデックスにない金額は、上位件数やキーワード検索を工夫しても取得できません。",
+ "distractors_ja": [
+  "インデックスにない顧客別の金額は、検索方式を変えても見つかりません。",
+  "正解です。必要な情報がある請求テーブルへ問い合わせます。",
+  "返す件数を増やしても、ソースにないデータは得られません。",
+  "金額を要求するだけでは、実際の金額を取得する手段になりません。"
+ ],
+ "validation": "提供されたMock Exam 1 問21。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

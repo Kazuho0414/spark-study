@@ -1,0 +1,26 @@
+{
+ "stem": "この語彙は何か？\nexample-heavy",
+ "stem_ja": "「example-heavy」の意味として最も適切なものを選んでください。",
+ "options": [
+  "めったに起きない例外的な状況",
+  "実例の記述が多い",
+  "手順間の依存関係が多い",
+  "明示的な・はっきり示された"
+ ],
+ "options_ja": [
+  "めったに起きない例外的な状況",
+  "実例の記述が多い",
+  "手順間の依存関係が多い",
+  "明示的な・はっきり示された"
+ ],
+ "explanation_ja": "example-heavy ＝ 実例の記述が多い。",
+ "distractors_ja": [
+  "これは rare-edge-case の意味です。example-heavy は「実例の記述が多い」です。",
+  "正解。example-heavy は「実例の記述が多い」です。",
+  "これは dependency-heavy の意味です。example-heavy は「実例の記述が多い」です。",
+  "これは explicit の意味です。example-heavy は「実例の記述が多い」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "retired": true
+}

@@ -1,0 +1,30 @@
+{
+ "stem": "An engineer at a car insurer must find which step of an agent request is slow and which retriever call returned off-topic passages.\n\nThey need the inputs, outputs, latency and token use of every LLM, retriever and tool step.\n\nWhich Databricks capability should they use?",
+ "options": [
+  "Unity Catalog lineage for the tables the agent reads",
+  "A Lakebase session store holding conversation state",
+  "MLflow 3 tracing on each of the agent's requests",
+  "Model Serving metrics for the agent's endpoint"
+ ],
+ "source_explanation": "MLflow 3 tracing records each step of an agent request, with the inputs, outputs, latency, token use and cost of every LLM call, retriever, tool and sub-agent.\n\nThat makes it the place to find a slow step and to see exactly which passages a retriever returned. The same traces then feed evaluation and production monitoring.\n\nIn practice: turn on tracing before you debug an agent, because it is the evidence every later fix rests on.\n\nResources:\n• [Databricks Docs — Tracing overview](https://docs.databricks.com/aws/en/mlflow3/genai/tracing/overview)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://docs.databricks.com/aws/en/mlflow3/genai/tracing/overview"
+ ],
+ "stem_ja": "ある自動車保険会社のエンジニアは、エージェントへの依頼でどのステップが遅く、どの検索呼び出しが話題とずれた文章を返したのかを特定しなければならない。\n\nLLM、検索、ツールの各ステップについて、入力、出力、レイテンシ、トークン使用量が必要である。\n\nどのDatabricks機能を使うべきか？",
+ "options_ja": [
+  "エージェントが読むテーブルのUnity Catalogリネージュ。",
+  "会話状態を保持するLakebaseのsession store。",
+  "エージェントへの各依頼に対するMLflow 3トレーシング。",
+  "エージェントのエンドポイントに対するModel Servingのメトリクス。"
+ ],
+ "explanation_ja": "原因をステップ単位で追うには、依頼全体をスパンへ分解するMLflowトレーシングを使う。LLM入力や出力、検索結果、ツールの処理時間、トークン使用量を対応付けて確認できる。エンドポイント全体のメトリクスでは遅い内部処理や不適切な検索結果を特定しにくく、保存された会話状態だけでも不足する。",
+ "distractors_ja": [
+  "データの由来や依存関係を扱う機能で、LLM呼び出しごとの入出力を示すものではない。",
+  "状態保持のためのストアであり、全処理の観測情報を自動でそろえる機能ではない。",
+  "正解。処理ごとのスパンを通じて品質と性能の原因を追跡する。",
+  "エンドポイントの状態把握には役立つが、内部の各検索やツールの内容を追うには不足する。"
+ ],
+ "validation": "提供されたMock Exam 4 問23。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

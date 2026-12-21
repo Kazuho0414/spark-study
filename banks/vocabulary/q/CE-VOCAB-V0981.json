@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\ntimeout",
+ "stem_ja": "「timeout」の意味として最も適切なものを選んでください。",
+ "options": [
+  "実行時・実行環境",
+  "タイムアウト・時間切れ",
+  "最後の・直近の・続く",
+  "一時的な・永続しない"
+ ],
+ "options_ja": [
+  "実行時・実行環境",
+  "タイムアウト・時間切れ",
+  "最後の・直近の・続く",
+  "一時的な・永続しない"
+ ],
+ "explanation_ja": "timeout ＝ タイムアウト・時間切れ。",
+ "distractors_ja": [
+  "これは runtime の意味です。timeout は「タイムアウト・時間切れ」です。",
+  "正解。timeout は「タイムアウト・時間切れ」です。",
+  "これは last の意味です。timeout は「タイムアウト・時間切れ」です。",
+  "これは transient の意味です。timeout は「タイムアウト・時間切れ」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

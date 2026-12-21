@@ -1,0 +1,36 @@
+{
+ "stem": "Which statement correctly describes the purpose of `pyspark.sql.functions.broadcast()`?",
+ "options": [
+  "A. It marks a low-cardinality column for distribution across available partitions.",
+  "B. It marks a column as small enough to be copied to every executor.",
+  "C. It caches a table on attached storage so that every cluster in the workspace can reuse it.",
+  "D. It marks a DataFrame as small enough to be distributed to executors for use in a broadcast join.",
+  "E. It permanently caches a table on every cluster node for all future queries."
+ ],
+ "stem_ja": "`pyspark.sql.functions.broadcast()`の目的を正しく説明しているものはどれですか。",
+ "options_ja": [
+  "カーディナリティの低い列を、利用可能なパーティションへ分配する対象として指定する。",
+  "ある列を、すべてのエグゼキューターへコピーできるほど小さいものとして指定する。",
+  "テーブルを接続ストレージへキャッシュし、ワークスペース内の全クラスターで再利用できるようにする。",
+  "DataFrameを、ブロードキャスト結合用にエグゼキューターへ配布できるほど小さいものとして指定する。",
+  "すべての将来のクエリ向けに、テーブルを全クラスターノードへ永久にキャッシュする。"
+ ],
+ "explanation_ja": "broadcast(df)はDataFrameへ結合ヒントを付けます。小さい側のデータを各エグゼキューターへ配り、大きい側のパーティションとローカルに結合できるようにする方法です。列だけを配布する機能でも、永続キャッシュでもありません。配れる大きさかの確認は必要です。",
+ "distractors_ja": [
+  "列をパーティションへ分散させるrepartitionのような機能ではありません。",
+  "引数は単独の列ではなく、結合に使うDataFrameです。",
+  "全クラスターが共有するストレージキャッシュを作る関数ではありません。",
+  "DataFrameへブロードキャスト結合のヒントを付与します。",
+  "将来の全クエリに永続的なキャッシュを保証する機能ではありません。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.functions.broadcast.html",
+ "references": [
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.functions.broadcast.html",
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.cache.html",
+  "https://spark.apache.org/docs/latest/sql-performance-tuning",
+  "https://docs.databricks.com/aws/en/pyspark/reference/classes/dataframe/hint",
+  "https://docs.databricks.com/aws/en/transform/join"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

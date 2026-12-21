@@ -1,0 +1,28 @@
+{
+ "stem": "An analyst has `SELECT` on the required Unity Catalog tables and `USE SCHEMA` on their parent schemas, but still cannot query the tables. Which additional privilege is required on the containing catalog?",
+ "options": [
+  "Transfer ownership of the tables to the analyst.",
+  "Grant `MANAGE DATABASE` on the catalog.",
+  "Grant `MANAGE TABLE` access to the tables.",
+  "Grant `USE CATALOG` on the catalog."
+ ],
+ "source_explanation": "Correct Answer\n\nD. Grant `USE CATALOG` on the catalog.\n\nExam Reasoning Explanation\n\nReading a Unity Catalog table requires privileges at all three levels: `USE CATALOG` on its catalog, `USE SCHEMA` on its schema, and `SELECT` on the table. The analyst already has the latter two, so the missing grant is `USE CATALOG`.\n\nKey Exam Clues\n\n- “`SELECT` on the tables” — technical signal: Table read permission is present.\n\n- “`USE SCHEMA`” — technical signal: Schema access is present.\n\n- “Still cannot query” — hard constraint: Check the remaining parent catalog privilege.\n\nWhy This Is Correct\n\n`USE CATALOG` permits interaction with objects inside a catalog. Together with the existing schema and table privileges, it completes the permissions needed to query these tables.\n\nWhy the Other Options Are Not the Best Fit\n\n- Option A — Technically Possible but Not Best: Ownership grants broad control over a table and does not replace the need for access to its parent catalog.\n\n- Option B — Incorrect: `MANAGE DATABASE` is not the Unity Catalog privilege needed to read objects in a catalog.\n\n- Option C — Incorrect: Table management access does not supply the missing `USE CATALOG` privilege.\n\nExam Trap\n\nHaving `SELECT` on a table does not bypass its parent containers. If `USE CATALOG` were already present but `USE SCHEMA` were missing, the required grant would instead be `USE SCHEMA`.\n\nFoundation Concept\n\nUnity Catalog checks the access path from catalog to schema to table. Permission on the table alone is insufficient when a required usage privilege on a parent is missing.\n\nReal-World Connection\n\nAn administrator can grant the analyst’s group `USE CATALOG` on the relevant catalog. The group can then query tables for which it already has `USE SCHEMA` and `SELECT`, without receiving ownership or management rights.\n\nMemory Hook\n\nTo read a Unity Catalog table: `USE CATALOG` + `USE SCHEMA` + `SELECT`.\n\n30-Second Exam Takeaway\n\nWhen table and schema permissions are present but a Unity Catalog query is denied, check `USE CATALOG` on the parent catalog.\n\nOfficial References\n\n[Databricks — Unity Catalog privileges reference:](https://docs.databricks.com/aws/en/data-governance/unity-catalog/access-control/privileges-reference)\n\nSupports: The three required privileges for table reads and why table permission does not bypass catalog usage.\n\n[Databricks — Databricks Certified Data Analyst Associate Exam Guide:](https://www.databricks.com/sites/default/files/2025-10/databricks-certified-data-analyst-associate-oct-2025.pdf)\n\nSupports: The Securing Data objective covering Unity Catalog roles and its three-level namespace.",
+ "source_option_explanations": [
+  "Option A — Technically Possible but Not Best: Ownership grants broad control over a table and does not replace the need for access to its parent catalog.",
+  "Option B — Incorrect: `MANAGE DATABASE` is not the Unity Catalog privilege needed to read objects in a catalog.",
+  "Option C — Incorrect: Table management access does not supply the missing `USE CATALOG` privilege.",
+  "Correct Answer\n\nD. Grant `USE CATALOG` on the catalog.\n\nExam Reasoning Explanation\n\nReading a Unity Catalog table requires privileges at all three levels: `USE CATALOG` on its catalog, `USE SCHEMA` on its schema, and `SELECT` on the table. The analyst already has the latter two, so the missing grant is `USE CATALOG`.\n\nKey Exam Clues\n\n- “`SELECT` on the tables” — technical signal: Table read permission is present.\n\n- “`USE SCHEMA`” — technical signal: Schema access is present.\n\n- “Still cannot query” — hard constraint: Check the remaining parent catalog privilege.\n\nWhy This Is Correct\n\n`USE CATALOG` permits interaction with objects inside a catalog. Together with the existing schema and table privileges, it completes the permissions needed to query these tables."
+ ],
+ "references": [
+  "https://docs.databricks.com/aws/en/data-governance/unity-catalog/access-control/privileges-reference"
+ ],
+ "source_url": "https://www.udemy.com/course/databricks-certified-data-analyst-associate-practice-tests-z/",
+ "explanation_ja": "回答後の英語原文解説を参照してください。",
+ "distractors_ja": [
+  "原文解説を参照してください。",
+  "原文解説を参照してください。",
+  "原文解説を参照してください。",
+  "原文解説を参照してください。"
+ ],
+ "validation": "添付の英語原文と正答キーを保持。日本語の全文訳は未収録。原資料に由来する旧UI・用語を含みます。"
+}

@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\npredefined schema",
+ "stem_ja": "「predefined schema」の意味として最も適切なものを選んでください。",
+ "options": [
+  "事後に定めた出力やデータの構造",
+  "項目や構造を決めて整理した要約",
+  "会話の逐語記録・全文記録",
+  "事前に定めた出力やデータの構造"
+ ],
+ "options_ja": [
+  "事後に定めた出力やデータの構造",
+  "項目や構造を決めて整理した要約",
+  "会話の逐語記録・全文記録",
+  "事前に定めた出力やデータの構造"
+ ],
+ "explanation_ja": "predefined schema ＝ 事前に定めた出力やデータの構造。\nschemaは構造仕様、metadataは意味・属性情報、contentは実際の内容。",
+ "distractors_ja": [
+  "元の「事前に定めた出力やデータの構造」から対象・前後関係・条件などを変えた説明です。",
+  "これは structured summary の意味です。predefined schema は「事前に定めた出力やデータの構造」です。",
+  "これは conversation transcript の意味です。predefined schema は「事前に定めた出力やデータの構造」です。",
+  "正解。predefined schema は「事前に定めた出力やデータの構造」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

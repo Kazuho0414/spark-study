@@ -1,0 +1,44 @@
+{
+ "stem": "A data engineer upgraded their Spark applications from Spark 3.0 to Spark 3.5 and noticed that several scheduled jobs now run faster. Upon further investigation, the engineer discovers that Adaptive Query Execution (AQE) is now enabled.\n\nWhich operation does AQE automatically perform to improve Spark application performance?",
+ "options": [
+  "A.\nDynamically switching join strategies during query execution.",
+  "B.\nCollecting persistent table statistics and storing them in the metastore for later use.",
+  "C.\nImproving the execution performance of single-stage Spark jobs.",
+  "D.\nOptimizing the physical layout of Delta files stored on disk."
+ ],
+ "explanation_ja": "AQEは実行中にjoin戦略等を変える。Deltaファイルの物理最適化とは別。",
+ "distractors_ja": [
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/",
+ "source_explanation": "Correct Answer: A\n\nWhy the correct option is correct\n\nAdaptive Query Execution (AQE) is a Spark SQL optimization framework that modifies the physical execution plan during runtime based on actual data statistics collected during execution. This allows Spark to make better decisions than those made during the initial query planning phase.\n\nOne of the most important optimizations AQE performs is dynamically switching join strategies during query execution. For example, Spark may initially plan a sort-merge join, but after seeing the actual size of the data during runtime, it may switch to a broadcast hash join if one side of the join turns out to be small enough.\n\nThis dynamic adjustment improves performance because Spark can adapt to real data characteristics rather than relying solely on estimated statistics.\n\nRelevant documentation:\nhttps://spark.apache.org/docs/latest/sql-performance-tuning.html#adaptive-query-execution\n\nNeed-to-know foundational concept\n\nBefore AQE, Spark determined the entire physical execution plan at compile time using static statistics. If those statistics were inaccurate or outdated, Spark could choose inefficient strategies.\n\nAQE improves this by enabling runtime optimizations such as:\n\n- \nDynamic join strategy selection\n\n- \nCoalescing shuffle partitions\n\n- \nHandling skewed joins\n\nThese runtime adjustments significantly improve performance, especially for large distributed joins and shuffle-heavy workloads.\n\nWhy the other options are not the best choice\n\nB.\nAQE does not collect and store table statistics in the metastore. Table statistics are generated using commands like `ANALYZE TABLE`. AQE instead uses runtime statistics gathered during query execution, not persistent metadata stored for later use.\n\nC.\nAQE primarily improves performance in multi-stage queries that involve shuffles, such as joins and aggregations. Single-stage jobs typically do not benefit from AQE because they lack the shuffle boundaries where AQE optimizations occur.\n\nD.\nAQE does not optimize the physical layout of Delta files on disk. File layout optimization (such as compaction or `OPTIMIZE` in Delta Lake) is a storage-level optimization, not a query execution optimization performed by AQE.",
+ "source_option_explanations": [
+  "Correct Answer: A\n\nWhy the correct option is correct\n\nAdaptive Query Execution (AQE) is a Spark SQL optimization framework that modifies the physical execution plan during runtime based on actual data statistics collected during execution. This allows Spark to make better decisions than those made during the initial query planning phase.\n\nOne of the most important optimizations AQE performs is dynamically switching join strategies during query execution. For example, Spark may initially plan a sort-merge join, but after seeing the actual size of the data during runtime, it may switch to a broadcast hash join if one side of the join turns out to be small enough.\n\nThis dynamic adjustment improves performance because Spark can adapt to real data characteristics rather than relying solely on estimated statistics.",
+  "B.\nAQE does not collect and store table statistics in the metastore. Table statistics are generated using commands like `ANALYZE TABLE`. AQE instead uses runtime statistics gathered during query execution, not persistent metadata stored for later use.",
+  "C.\nAQE primarily improves performance in multi-stage queries that involve shuffles, such as joins and aggregations. Single-stage jobs typically do not benefit from AQE because they lack the shuffle boundaries where AQE optimizations occur.",
+  "D.\nAQE does not optimize the physical layout of Delta files on disk. File layout optimization (such as compaction or `OPTIMIZE` in Delta Lake) is a storage-level optimization, not a query execution optimization performed by AQE."
+ ],
+ "references": [],
+ "images": [],
+ "revision": null,
+ "validation": "設問・全選択肢を静的確認。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "データエンジニアはSparkアプリケーションをSpark 3.0からSpark 3.5に更新し、いくつかの定期実行ジョブが速くなったことに気付きました。さらに調べると、Adaptive Query Execution（AQE）が有効になっていることが分かりました。\n\nSparkアプリケーションの性能を改善するため、AQEが自動的に実行する操作はどれですか？",
+  "options": [
+   "クエリの実行中に結合戦略を動的に切り替える。",
+   "永続的なテーブル統計を収集し、後で使えるようメタストアに保存する。",
+   "単一ステージのSparkジョブの実行性能を改善する。",
+   "ディスク上に保存されたDeltaファイルの物理配置を最適化する。"
+  ],
+  "explanation": "AQEは実行中に得た統計を使って物理計画を調整します。代表例は結合方式の変更、シャッフルパーティションの結合、偏りのある結合への対処です。",
+  "reasons": [
+   "実行中のサイズ情報に応じた結合戦略の変更はAQEの機能です。",
+   "メタストア統計の更新とは別の機能です。",
+   "どんな処理も必ず速くなるという保証はありません。",
+   "ファイルの最適化はAQEによるクエリ計画の調整とは異なります。"
+  ]
+ }
+}

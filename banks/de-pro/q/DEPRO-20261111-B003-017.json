@@ -1,0 +1,32 @@
+{
+ "stem": "A data engineer is migrating a relational star-schema workload to Databricks. The source database enforces referential integrity through foreign keys and performs atomic writes across multiple tables.\n\nWhich Databricks capability must be considered during the migration?",
+ "options": [
+  "A. Databricks permits foreign keys only on hashed identifiers to avoid collisions during parallel writes.",
+  "B. Foreign keys must reference primary or unique keys, and every multi-table write must be implemented with Delta `MERGE`.",
+  "C. Multi-table transactions acquire locks on every participating table and can produce deadlocks.",
+  "D. Primary and foreign keys are informational rather than enforced, while atomic multi-table transactions require Unity Catalog managed tables with catalog commits and supported compute."
+ ],
+ "stem_ja": "データエンジニアは、リレーショナルなスタースキーマのワークロードをDatabricksへ移行しています。移行元のデータベースは外部キーで参照整合性を強制し、複数テーブルへの書込みを原子的に行います。\n\n移行時に考慮すべきDatabricksの機能・特性はどれですか。",
+ "options_ja": [
+  "並列書込みでの衝突を避けるため、Databricksはハッシュ化した識別子に限って外部キーを許可する。",
+  "外部キーは主キーまたは一意キーを参照する必要があり、複数テーブルへの書込みはすべてDelta MERGEで実装しなければならない。",
+  "複数テーブルトランザクションは参加するすべてのテーブルをロックし、デッドロックが発生し得る。",
+  "主キーと外部キーは情報用で強制されない。一方、原子的な複数テーブルトランザクションには、catalog commitsを有効にしたUnity Catalogのマネージドテーブルと、対応するコンピュートが必要である。"
+ ],
+ "explanation_ja": "主キー・外部キーを宣言しても、不正な参照を自動的に拒否するわけではありません。参照整合性は取り込み側で検証します。一方、現在のDatabricksには条件付きで複数テーブルの原子的トランザクションがあります。対象はcatalog commits付きUCマネージドテーブルなどに限定されます。「参照制約の強制」と「複数書込みの原子性」を別々に確認します。",
+ "distractors_ja": [
+  "外部キーをハッシュ化した識別子だけに限定する規則はありません。",
+  "MERGEは通常1つの対象テーブルを更新する文であり、複数テーブルの原子性を単独で保証する手段ではありません。",
+  "Databricksのトランザクション要件を、全テーブルのロック取得とデッドロックとして説明するのは不適切です。",
+  "非強制のキー制約と、条件付きで利用できる複数テーブルトランザクションを正しく区別しています。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/transactions/",
+ "references": [
+  "https://docs.databricks.com/aws/en/transactions/",
+  "https://docs.databricks.com/aws/en/tables/constraints",
+  "https://docs.databricks.com/aws/en/lakehouse/acid",
+  "https://docs.databricks.com/aws/en/transform/data-modeling"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

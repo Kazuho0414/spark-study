@@ -1,0 +1,46 @@
+{
+ "stem": "A long-running application keeps one SparkContext alive and submits several independent actions over an hour. Dynamic allocation is disabled, and no executor failures occur. Must Spark create a new application and a new set of executors after every action completes?",
+ "options": [
+  "No. The same application and its executor processes can execute tasks for multiple actions while SparkContext remains alive.",
+  "No. Spark executes all future actions entirely inside the cluster manager process.",
+  "Yes. Every action requires a different SparkContext.",
+  "Yes. Executors exist only for a single task and are always destroyed after it."
+ ],
+ "stem_ja": "A long-running application keeps one SparkContext alive and submits several independent actions over an hour. Dynamic allocation is disabled, and no executor failures occur. Must Spark create a new application and a new set of executors after every action completes?",
+ "options_ja": [
+  "No. The same application and its executor processes can execute tasks for multiple actions while SparkContext remains alive.",
+  "No. Spark executes all future actions entirely inside the cluster manager process.",
+  "Yes. Every action requires a different SparkContext.",
+  "Yes. Executors exist only for a single task and are always destroyed after it."
+ ],
+ "explanation_ja": "applicationはdriverとexecutorからなり、同じapplicationのexecutorが複数actionに由来するtaskを処理できる。action、job、applicationを同一視しない。",
+ "distractors_ja": [
+  "正答。条件を満たす限り同じexecutorを複数actionで使える。",
+  "cluster manager内でデータ計算全体を実行する構成ではない。",
+  "actionごとにSparkContextを作成する要件はない。",
+  "executorはtask1個ごとの使い捨てprocessではない。"
+ ],
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/cluster-overview.html#components"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/cluster-overview.html#components",
+ "validation": "公式文書と選択肢の整合性を確認。実行未検証。",
+ "revision": null,
+ "images": [],
+ "feedback_ja": {
+  "stem": "長時間動作するアプリケーションが、1つのSparkContextを維持し、1時間にわたって複数の独立したアクションを投入します。動的割り当ては無効で、Executorの故障も発生していません。アクションが終わるたびに、新しいアプリケーションと新しいExecutor一式を作成する必要がありますか？",
+  "options": [
+   "不要。同じアプリケーションとExecutorプロセスで、SparkContextが動作している間、複数のアクションのタスクを実行できる。",
+   "不要。それ以降のすべてのアクションは、クラスターマネージャーのプロセス内だけで実行される。",
+   "必要。アクションごとに異なるSparkContextが必要である。",
+   "必要。Executorは1つのタスクのためだけに存在し、その終了後には必ず破棄される。"
+  ],
+  "explanation": "アクションが終わっても、アプリケーション全体が終わるとは限りません。同じSparkContextとエグゼキューターを使い、複数アクションのタスクを処理できます。",
+  "reasons": [
+   "条件を満たす限り同じエグゼキューターを複数actionで使える。",
+   "クラスターマネージャー内でデータ計算全体を実行する構成ではない。",
+   "actionごとにSparkContextを作成する要件はない。",
+   "エグゼキューターはtask1個ごとの使い捨てプロセスではない。"
+  ]
+ }
+}

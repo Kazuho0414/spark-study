@@ -1,0 +1,47 @@
+{
+ "stem": "Several stages of a PySpark application need the same Python dictionary as a lookup. The dictionary fits comfortably in each worker process and must remain read-only during the application. The engineer wants to distribute it efficiently rather than capture its full value repeatedly in task closures. Which approach is appropriate?",
+ "options": [
+  "Put the dictionary in an accumulator and read the accumulated value from every task.",
+  "Create a SparkContext broadcast variable and read its value inside the task function.",
+  "Use the DataFrame broadcast join hint directly on the Python dictionary.",
+  "Create a separate SparkSession for every dictionary key."
+ ],
+ "stem_ja": "Several stages of a PySpark application need the same Python dictionary as a lookup. The dictionary fits comfortably in each worker process and must remain read-only during the application. The engineer wants to distribute it efficiently rather than capture its full value repeatedly in task closures. Which approach is appropriate?",
+ "options_ja": [
+  "Put the dictionary in an accumulator and read the accumulated value from every task.",
+  "Create a SparkContext broadcast variable and read its value inside the task function.",
+  "Use the DataFrame broadcast join hint directly on the Python dictionary.",
+  "Create a separate SparkSession for every dictionary key."
+ ],
+ "explanation_ja": "read-onlyなPython lookupの共有にはSparkContext.broadcastを使い、task内でbroadcast変数のvalueを読む。DataFrame join用のbroadcast hintとはAPIが異なる。",
+ "distractors_ja": [
+  "accumulatorの値を読めるのはdriverでありlookup共有用ではない。",
+  "正答。Pythonの値をbroadcast変数として配布する。",
+  "DataFrame join hintはPython辞書をbroadcast変数に変換しない。",
+  "sessionをkeyごとに作ってもlookup配布の効率化にならない。"
+ ],
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/api/python/reference/api/pyspark.Broadcast.html",
+  "https://spark.apache.org/docs/3.5.6/rdd-programming-guide.html#broadcast-variables"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/api/python/reference/api/pyspark.Broadcast.html",
+ "validation": "公式文書と選択肢の整合性を確認。実行未検証。",
+ "revision": null,
+ "images": [],
+ "feedback_ja": {
+  "stem": "PySparkアプリケーションの複数のステージで、同じPython辞書をルックアップに使います。辞書は各Workerプロセスのメモリに余裕を持って収まり、アプリケーションの実行中は読み取り専用である必要があります。エンジニアは、タスクのクロージャに辞書全体を繰り返し含める代わりに、効率よく配布したいと考えています。適切な方法はどれですか？",
+  "options": [
+   "辞書をアキュムレーターに入れ、各タスクから集計された値を読み取る。",
+   "SparkContextのブロードキャスト変数を作成し、タスク関数内でそのvalueを読み取る。",
+   "Python辞書にDataFrameのブロードキャスト結合ヒントを直接使用する。",
+   "辞書のキーごとに別のSparkSessionを作成する。"
+  ],
+  "explanation": "読み取り専用のPython辞書はSparkContext.broadcastで配布し、タスク内で.valueを参照します。Pythonの値を配るbroadcast変数と、DataFrameの結合ヒントは別のAPIです。",
+  "reasons": [
+   "accumulatorの値を読めるのはドライバーでありlookup共有用ではない。",
+   "Pythonの値をbroadcast変数として配布する。",
+   "DataFrame join hintはPython辞書をbroadcast変数に変換しない。",
+   "sessionをkeyごとに作ってもlookup配布の効率化にならない。"
+  ]
+ }
+}

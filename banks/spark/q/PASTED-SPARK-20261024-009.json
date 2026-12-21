@@ -1,0 +1,46 @@
+{
+ "stem": "An application architect is evaluating Spark Connect as a potential solution to modernize the Spark applications currently used within their organization.\n\nWhich requirement would prevent the organization from adopting Spark Connect?",
+ "options": [
+  "A.Debuggability: The capability to perform interactive debugging directly within the application code.",
+  "B.Stability: The ability to isolate application code and its dependencies from other applications and from the Spark driver.",
+  "C.Complete Spark API support: The requirement to migrate all existing code to Spark Connect without any modifications, including support for the RDD APIs.",
+  "D.Upgradability: The ability to upgrade Spark applications independently of the Spark driver."
+ ],
+ "explanation_ja": "Spark ConnectではRDDやSparkContextへそのまま依存するコードを移行できない。",
+ "distractors_ja": [
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/spark-connect-overview.html",
+ "source_explanation": "Correct Answer: C. Complete Spark API support: The requirement to migrate all existing code to Spark Connect without any modifications, including support for the RDD APIs.\n\nExplanation:\n\nSpark Connect is a client-server architecture introduced in Apache Spark that allows applications to connect remotely to a Spark cluster using a decoupled client interface. The client builds logical plans and sends them to the Spark server for execution.\n\nHowever, Spark Connect currently focuses on DataFrame and SQL APIs and does not support the low-level RDD API. Because of this limitation, applications that rely heavily on RDD-based operations cannot be migrated without code changes.\n\nIf an organization requires complete Spark API compatibility, including RDD APIs, Spark Connect would not meet that requirement and would therefore block adoption.\n\nOfficial documentation:\n[https://spark.apache.org/docs/latest/spark-connect-overview.html](https://spark.apache.org/docs/latest/spark-connect-overview.html)\n\nWhy the other options are not the best choice:\n\nA. Debuggability: The capability to perform interactive debugging directly within the application code.\nSpark Connect actually improves debugging capabilities because application code runs in the client environment rather than inside the Spark driver. Developers can use standard debugging tools in their development environment.\n\nB. Stability: The ability to isolate application code and its dependencies from other applications and from the Spark driver.\nThis is one of the primary benefits of Spark Connect. By separating client code from the driver, dependency conflicts are reduced and applications are better isolated.\n\nD. Upgradability: The ability to upgrade Spark applications independently of the Spark driver.\nSpark Connect is specifically designed to decouple the client and server, which enables applications to be upgraded independently of the Spark runtime, improving maintainability.\n\nNeed-to-know foundational concept\n\nSpark Connect introduces a client-server model where:\n\n- \nThe client builds logical query plans using the DataFrame API.\n\n- \nThe Spark server executes those plans.\n\n- \nClient applications run independently of the driver process.\n\nThis architecture improves isolation, debugging, and upgrade flexibility, but currently supports DataFrame and SQL APIs only, not RDD APIs.",
+ "source_option_explanations": [
+  "A. Debuggability: The capability to perform interactive debugging directly within the application code.\nSpark Connect actually improves debugging capabilities because application code runs in the client environment rather than inside the Spark driver. Developers can use standard debugging tools in their development environment.",
+  "B. Stability: The ability to isolate application code and its dependencies from other applications and from the Spark driver.\nThis is one of the primary benefits of Spark Connect. By separating client code from the driver, dependency conflicts are reduced and applications are better isolated.",
+  "Correct Answer: C. Complete Spark API support: The requirement to migrate all existing code to Spark Connect without any modifications, including support for the RDD APIs.\n\nExplanation:\n\nSpark Connect is a client-server architecture introduced in Apache Spark that allows applications to connect remotely to a Spark cluster using a decoupled client interface. The client builds logical plans and sends them to the Spark server for execution.\n\nHowever, Spark Connect currently focuses on DataFrame and SQL APIs and does not support the low-level RDD API. Because of this limitation, applications that rely heavily on RDD-based operations cannot be migrated without code changes.\n\nIf an organization requires complete Spark API compatibility, including RDD APIs, Spark Connect would not meet that requirement and would therefore block adoption.",
+  "D. Upgradability: The ability to upgrade Spark applications independently of the Spark driver.\nSpark Connect is specifically designed to decouple the client and server, which enables applications to be upgraded independently of the Spark runtime, improving maintainability."
+ ],
+ "references": [
+  "https://spark.apache.org/docs/latest/spark-connect-overview.html"
+ ],
+ "images": [],
+ "revision": null,
+ "validation": "設問・全選択肢を静的確認。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "アプリケーションアーキテクトが、組織内で現在使っているSparkアプリケーションを刷新するため、Spark Connectの採用を検討しています。\n\n次の要件のうち、Spark Connectの採用を妨げるものはどれですか。",
+  "options": [
+   "デバッグのしやすさ：アプリケーションコード内で直接、対話的にデバッグできること。",
+   "安定性：アプリケーションコードとその依存関係を、他のアプリケーションやSparkドライバーから分離できること。",
+   "Spark APIへの完全対応：RDD APIを含む既存のコードを、いっさい変更せずSpark Connectへ移行できること。",
+   "更新のしやすさ：Sparkドライバーとは独立してSparkアプリケーションを更新できること。"
+  ],
+  "explanation": "Spark Connectはクライアントとサーバーを分離しますが、従来の全APIをそのまま使える仕組みではありません。RDDやSparkContextへの直接依存は移行時の確認ポイントです。",
+  "reasons": [
+   "クライアント側の開発・デバッグはConnectの利点です。",
+   "クライアント環境の分離はConnectの設計に合います。",
+   "RDD APIなどは非対応のため、無変更で全コードを移せる要件は満たせません。",
+   "クライアントとサーバーの分離は更新の独立性に役立ちます。"
+  ]
+ }
+}

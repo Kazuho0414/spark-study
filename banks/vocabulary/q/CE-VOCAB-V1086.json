@@ -1,0 +1,26 @@
+{
+ "stem": "この語彙は何か？\nnuance",
+ "stem_ja": "「nuance」の意味として最も適切なものを選んでください。",
+ "options": [
+  "規模・尺度・スケーリング",
+  "微妙な意味の違い・細かな条件",
+  "〜以来・〜なので",
+  "1つもない・いずれでもない"
+ ],
+ "options_ja": [
+  "規模・尺度・スケーリング",
+  "微妙な意味の違い・細かな条件",
+  "〜以来・〜なので",
+  "1つもない・いずれでもない"
+ ],
+ "explanation_ja": "nuance ＝ 微妙な意味の違い・細かな条件。",
+ "distractors_ja": [
+  "これは scale の意味です。nuance は「微妙な意味の違い・細かな条件」です。",
+  "正解。nuance は「微妙な意味の違い・細かな条件」です。",
+  "これは since の意味です。nuance は「微妙な意味の違い・細かな条件」です。",
+  "これは none の意味です。nuance は「微妙な意味の違い・細かな条件」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "retired": true
+}

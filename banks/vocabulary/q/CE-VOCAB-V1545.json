@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nsymptom-to-procedure",
+ "stem_ja": "「symptom-to-procedure」の意味として最も適切なものを選んでください。",
+ "options": [
+  "運用条件や動作特性の記述",
+  "手順・処理手続き",
+  "症状から対応手順への対応付け",
+  "標準作業手順書"
+ ],
+ "options_ja": [
+  "運用条件や動作特性の記述",
+  "手順・処理手続き",
+  "症状から対応手順への対応付け",
+  "標準作業手順書"
+ ],
+ "explanation_ja": "symptom-to-procedure ＝ 症状から対応手順への対応付け。",
+ "distractors_ja": [
+  "これは operating-profile の意味です。symptom-to-procedure は「症状から対応手順への対応付け」です。",
+  "これは procedure の意味です。symptom-to-procedure は「症状から対応手順への対応付け」です。",
+  "正解。symptom-to-procedure は「症状から対応手順への対応付け」です。",
+  "これは sop の意味です。symptom-to-procedure は「症状から対応手順への対応付け」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

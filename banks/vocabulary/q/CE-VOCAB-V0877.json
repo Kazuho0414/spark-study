@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\ndisjoint",
+ "stem_ja": "「disjoint」の意味として最も適切なものを選んでください。",
+ "options": [
+  "互いに重ならない・独立した",
+  "不完全な・一部が欠けた",
+  "決める・判断・意思決定",
+  "すでに長くなっている"
+ ],
+ "options_ja": [
+  "互いに重ならない・独立した",
+  "不完全な・一部が欠けた",
+  "決める・判断・意思決定",
+  "すでに長くなっている"
+ ],
+ "explanation_ja": "disjoint ＝ 互いに重ならない・独立した。",
+ "distractors_ja": [
+  "正解。disjoint は「互いに重ならない・独立した」です。",
+  "これは incomplete の意味です。disjoint は「互いに重ならない・独立した」です。",
+  "これは decision の意味です。disjoint は「互いに重ならない・独立した」です。",
+  "これは already-long の意味です。disjoint は「互いに重ならない・独立した」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

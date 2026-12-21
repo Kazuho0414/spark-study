@@ -1,0 +1,31 @@
+{
+ "stem": "A grocery chain's replenishment agent answers store managers' questions such as \"How many cases of bananas will the Riverside store need over the next 10 days?\"\n\nManagers always name the store and never know its numeric ID. The answer must be a per-store figure that covers exactly the number of days asked for, because orders are placed for that window only.\n\nEach function's COMMENT matches its name, and the registered Unity Catalog functions are:\n\n```\nretail.ops.lookup_store_id(store_name STRING) RETURNS BIGINT\nretail.ops.forecast_store_daily(store_id BIGINT, sku STRING, days INT) RETURNS DOUBLE\nretail.ops.forecast_store_weekly(store_name STRING, sku STRING, weeks INT) RETURNS DOUBLE\nretail.ops.forecast_region_daily(region STRING, sku STRING, days INT) RETURNS DOUBLE\n```\n\nWhich tool plan fits the task and the inputs the agent has?",
+ "options": [
+  "Call forecast_store_weekly with the store name and weeks set to 2, since it accepts the name the manager gives",
+  "Call forecast_region_daily for the store's region with days set to 10, since it works at the daily grain needed",
+  "Call lookup_store_id with the store name, then pass the ID it returns to forecast_store_daily with days set to 10",
+  "Call forecast_store_daily directly, passing the store name as store_id with days set to 10, to keep it to a single call"
+ ],
+ "source_explanation": "A tool can do the right job and still not fit, because its inputs or its output grain do not match what the agent has and what the task asks for.\n\nHere only the daily store forecast gives a per-store figure for exactly 10 days, but it needs a numeric ID, so the agent first calls the lookup function to turn the name into that ID. The weekly and regional functions each match part of the request and miss one requirement.\n\nIn practice: read each function's parameter types and return value along with its description, and chain a lookup tool when the agent holds a name but the best tool needs an ID.\n\nResources:\n• [Databricks Docs — Create agent tools using Unity Catalog functions](https://docs.databricks.com/aws/en/agents/custom-agents/create-custom-tool)\n• [Anthropic Engineering — Writing effective tools for AI agents—using AI agents](https://www.anthropic.com/engineering/writing-tools-for-agents)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://docs.databricks.com/aws/en/agents/custom-agents/create-custom-tool",
+  "https://www.anthropic.com/engineering/writing-tools-for-agents"
+ ],
+ "stem_ja": "食料品チェーンの補充エージェントは、「Riverside店は今後10日間で何ケースのバナナを必要としますか？」など、店長の質問に回答します。\n\n店長は常に店舗名を伝え、数値の店舗IDは知りません。発注は質問で指定された期間だけを対象にするため、回答は店舗単位で、指定した日数を正確にカバーする必要があります。\n\n各関数のCOMMENTは名前と一致し、Unity Catalogには次の関数が登録されています。\n\n```\nretail.ops.lookup_store_id(store_name STRING) RETURNS BIGINT\nretail.ops.forecast_store_daily(store_id BIGINT, sku STRING, days INT) RETURNS DOUBLE\nretail.ops.forecast_store_weekly(store_name STRING, sku STRING, weeks INT) RETURNS DOUBLE\nretail.ops.forecast_region_daily(region STRING, sku STRING, days INT) RETURNS DOUBLE\n```\n\n作業と与えられた入力に適したツールの計画はどれですか？",
+ "options_ja": [
+  "店長が伝える店舗名をそのまま受け取れるため、店舗名とweeks=2でforecast_store_weeklyを呼び出す。",
+  "必要な日単位の粒度で処理できるため、店舗の地域とdays=10でforecast_region_dailyを呼び出す。",
+  "店舗名でlookup_store_idを呼び出し、返されたIDとdays=10をforecast_store_dailyに渡す。",
+  "呼び出しを1回で済ませるため、店舗名をstore_idに渡し、days=10でforecast_store_dailyを直接呼び出す。"
+ ],
+ "explanation_ja": "ツールは名前の類似ではなく、入力型・対象の粒度・期間で選びます。必要なのは地域合計でも2週間でもなく、特定店舗の正確な10日分です。まず店舗名をIDに変換し、そのIDで日単位の店舗予測を実行します。「IDを解決してから、要件に合う集計を呼ぶ」という2段階が必要です。",
+ "distractors_ja": [
+  "2週間は14日分であり、指定された10日間と一致しません。",
+  "地域単位の予測では、特定店舗の必要量になりません。",
+  "正解です。入力型、店舗単位、10日という条件をすべて満たします。",
+  "store_idはBIGINTです。店舗名を渡すと入力契約に違反します。"
+ ],
+ "validation": "提供されたMock Exam 2 問7。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

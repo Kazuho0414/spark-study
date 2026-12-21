@@ -1,0 +1,34 @@
+{
+ "stem": "A SaaS company's security team runs an orchestrator agent that investigates a suspicious login campaign in rounds. In each round it sends follow-up questions to three sub-agents covering identity logs, network flows and endpoint alerts, reads their replies and decides the next questions.\n\nEach reply restates every finding the sub-agent has reported since round 1 before adding the new ones, so by round 6 MLflow traces show the orchestrator holding six growing copies of the same findings and nearing its context limit.\n\nSome findings change between rounds, such as an IP address first marked benign and later linked to the campaign, and the orchestrator must see each change to choose the next questions.\n\nWhich changes to the sub-agent replies reduce the orchestrator's load without hiding those changes? Select TWO.",
+ "options": [
+  "Return only the findings that are new since the previous round, instead of restating every finding already reported in earlier rounds.",
+  "Cap each reply at a fixed token count per round, and let each sub-agent choose which of its findings matter most for that round.",
+  "Give every finding a stable ID, and when an earlier finding changes, return its ID with the new status and reason instead of the whole finding.",
+  "Hold all findings until the last round and return one full report then, so the orchestrator reads each finding only a single time.",
+  "Have the sub-agents share their cumulative findings with each other each round, so the orchestrator receives one merged list in place of three."
+ ],
+ "source_explanation": "In an iterative investigation the orchestrator already keeps each sub-agent's earlier replies in its history, so a reply that restates everything adds a new copy every round.\n\nSub-agents should report the change since the last round: new findings in full, and changed findings as a short update that points to the earlier one by a stable ID. The orchestrator keeps a complete, current picture at a fraction of the tokens.\n\nIn practice: for multi-round delegation, define the reply as a delta, with IDs that later rounds can refer to.\n\nResources:\n• [Anthropic Engineering — Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)\n• [Anthropic Engineering — How we built our multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+  "https://www.anthropic.com/engineering/multi-agent-research-system"
+ ],
+ "stem_ja": "SaaS企業のセキュリティチームは、調整役エージェントで不審なログイン攻撃をラウンドごとに調査します。各ラウンドで、IDログ、ネットワーク通信、端末アラートを担当する3つのサブエージェントへ追加質問を送り、回答を読んで次の質問を決めます。\n\n各回答は第1ラウンドからの全発見を再掲してから新しい発見を加えるため、第6ラウンドには、調整役のMLflowトレースに同じ発見の大きくなるコピーが6つあり、入力上限に近づいています。\n\n当初は無害としたIPが後で攻撃と関連付くなど、発見は途中で変わることがあり、調整役は次の質問を選ぶため各変更を把握する必要があります。\n\n変更を隠さず負荷を減らす回答方法はどれですか？2つ選んでください。",
+ "options_ja": [
+  "以前のラウンドの全発見を再掲せず、前のラウンド以降の新しい発見だけを返す。",
+  "各回答に一定のトークン上限を設け、どの発見を重要とするか各サブエージェントに選ばせる。",
+  "各発見に固定IDを付け、以前の発見が変わったら、全文ではなくID、新しい状態、理由を返す。",
+  "最終ラウンドまで発見を返さず、最後に完全な報告を1回返す。",
+  "サブエージェント同士で毎回累積の発見を共有し、調整役には3一覧でなく統合した1一覧を渡す。"
+ ],
+ "explanation_ja": "新規発見と既存発見の更新を差分として返します。新規情報だけでは、過去の判定が変わったことを伝えられないため、固定IDによる状態更新も必要です。「新しいものは追加、変わったものはIDで更新」と覚えましょう。累積全文の繰り返しをなくしつつ、次の調査判断に必要な変化を保てます。",
+ "distractors_ja": [
+  "正解です。新規発見の再掲を減らします。既存発見の変更はCで補います。",
+  "固定長の選別では、調整役に必要な発見や変更が落ちるおそれがあります。",
+  "正解です。同じ発見の状態変更を、少ない入力で明確に伝えられます。",
+  "途中の発見を見て次の質問を選ぶ要件を満たしません。",
+  "一覧を統合しても、累積情報を毎回繰り返す構造は残ります。"
+ ],
+ "validation": "提供されたMock Exam 2 問41。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

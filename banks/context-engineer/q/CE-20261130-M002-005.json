@@ -1,0 +1,31 @@
+{
+ "stem": "A commodity trading firm's compliance team runs a Databricks agent that reviews 300 supplier sanctions filings, each a PDF in a Unity Catalog volume, and flags any supplier with an ownership change. One agent reads the filings in order and compacts its history whenever the context nears its limit.\n\nThe final report misses flags found in the first hundred filings, and each run takes nine hours, while the team needs results within two hours.\n\nNo filing's review depends on any other filing, and the report only lists the flagged suppliers.\n\nWhich strategy mismatch is causing the failure, and what should replace it?",
+ "options": [
+  "Compaction suits one continuous thread; these reviews are independent, so run parallel sub-agents that each return a short list of flags.",
+  "Compaction suits this task, but its prompt drops early flags; rewrite the compaction prompt to keep every flag and rerun the same single agent.",
+  "Compaction is too lossy for this task; switch to structured note-taking, appending each flag to a notes table while reading the filings in order.",
+  "The task needs more context, not less; load all 300 filings up front with pre-inference retrieval so the agent sees every filing before writing the report."
+ ],
+ "source_explanation": "Compaction fits a single continuous thread of work, where later steps depend on what came before.\n\nThis review is breadth-first: each filing is checked on its own and only the flags matter at the end, so the right shape is parallel sub-agents that each read a share of the filings in a clean context and return a short list. That removes repeated summarizing and lets the work run at the same time.\n\nIn practice: when subtasks are independent and the volume exceeds one context window, fan out rather than compress.\n\nResources:\n• [Anthropic Engineering — How we built our multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system)\n• [Anthropic Engineering — Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://www.anthropic.com/engineering/multi-agent-research-system",
+  "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
+ ],
+ "stem_ja": "商品取引会社のコンプライアンスチームは、Databricksエージェントで300社の仕入先の制裁関連書類を確認し、所有関係が変わった仕入先を検出します。各書類はUnity Catalogボリューム内のPDFです。1つのエージェントが順番に書類を読み、コンテキストが上限に近づくたびに履歴を圧縮しています。\n\n最終レポートには最初の100件で見つけた指摘が抜け落ち、実行には9時間かかりますが、チームは2時間以内の結果を必要としています。\n\nどの書類の確認も他の書類に依存せず、レポートに必要なのは指摘された仕入先の一覧だけです。\n\nどの戦略上の不一致が原因で、何に置き換えるべきですか？",
+ "options_ja": [
+  "圧縮は1本の継続する作業に適しますが、今回は独立した確認なので、指摘事項の短い一覧をそれぞれ返すサブエージェントを並列実行する。",
+  "圧縮自体は適していますが、指示が初期の指摘を落としているため、すべての指摘を残すよう圧縮プロンプトを修正し、同じ単一エージェントを再実行する。",
+  "圧縮では情報が失われすぎるため、順番に書類を読みながら各指摘をノート用テーブルに追記する、構造化した記録方式へ切り替える。",
+  "この作業には情報削減より容量が必要なため、推論前の取得で300件すべてを先に読み込み、レポートを書く前に全書類を見せる。"
+ ],
+ "explanation_ja": "書類同士に依存関係がないため、確認を分割して並列に進められます。各担当から短い指摘一覧だけを集めれば、長い単一履歴の圧縮で初期の発見が消える問題と、逐次処理の遅さを同時に改善できます。「独立した大量処理は並列化、集約時は必要な結果だけ」が判断の軸です。",
+ "distractors_ja": [
+  "正解です。独立性を利用し、処理時間と長い履歴への依存を減らせます。",
+  "指摘の欠落には効いても、9時間かかる逐次処理を改善できません。",
+  "構造化記録は保持に役立ちますが、順番に読む限り速度要件への対策が不足します。",
+  "すべてのPDFを一度に入れると、入力容量をさらに圧迫します。"
+ ],
+ "validation": "提供されたMock Exam 2 問5。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

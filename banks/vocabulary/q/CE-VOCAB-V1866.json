@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nprogressive disclosure",
+ "stem_ja": "「progressive disclosure」の意味として最も適切なものを選んでください。",
+ "options": [
+  "最初は概要だけを示し、必要時に詳細を読み込むこと",
+  "開示する・開示",
+  "公開する・利用可能な形で提供する",
+  "段階的な・少しずつ開示する"
+ ],
+ "options_ja": [
+  "最初は概要だけを示し、必要時に詳細を読み込むこと",
+  "開示する・開示",
+  "公開する・利用可能な形で提供する",
+  "段階的な・少しずつ開示する"
+ ],
+ "explanation_ja": "progressive disclosure ＝ 最初は概要だけを示し、必要時に詳細を読み込むこと。\nexposeは機能を公開、discloseは情報を開示。権限の範囲を確認する。",
+ "distractors_ja": [
+  "正解。progressive disclosure は「最初は概要だけを示し、必要時に詳細を読み込むこと」です。",
+  "これは disclose の意味です。progressive disclosure は「最初は概要だけを示し、必要時に詳細を読み込むこと」です。",
+  "これは expose の意味です。progressive disclosure は「最初は概要だけを示し、必要時に詳細を読み込むこと」です。",
+  "これは progressive の意味です。progressive disclosure は「最初は概要だけを示し、必要時に詳細を読み込むこと」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

@@ -1,0 +1,31 @@
+{
+ "stem": "A data engineer is designing an append-only Delta Lake pipeline that supports batch and Structured Streaming workloads. The streaming query must record its processing progress so that, after a restart or failure, it can resume without reprocessing previously committed micro-batches.\n\nWhich streaming write option should the engineer configure?",
+ "options": [
+  "A. `checkpointLocation`",
+  "B. `overwriteSchema`",
+  "C. `mergeSchema`",
+  "D. `partitionBy`"
+ ],
+ "stem_ja": "データエンジニアは、バッチとStructured Streamingに対応する追記専用Delta Lakeパイプラインを設計しています。再起動や障害後、既にコミット済みのマイクロバッチを再処理せず再開できるよう、処理の進捗を記録する必要があります。\n\n設定すべきストリーミング書込みオプションはどれですか。",
+ "options_ja": [
+  "`checkpointLocation`",
+  "`overwriteSchema`",
+  "`mergeSchema`",
+  "`partitionBy`"
+ ],
+ "explanation_ja": "checkpointLocationは、ソースのオフセットや処理進捗・状態を永続化する場所です。同じクエリを適切なチェックポイントから再開し、Deltaシンクのトランザクション管理と組み合わせて再実行時の整合性を保ちます。スキーマや出力パーティションの設定では進捗を保存できません。",
+ "distractors_ja": [
+  "クエリの進捗・状態を永続化し、障害や再起動後の再開に使う設定です。",
+  "書込み時のスキーマ置換に関する設定で、処理オフセットを記録しません。",
+  "スキーマの追加・統合を許す設定で、処理進捗の保存先ではありません。",
+  "出力データの配置を決める設定であり、処理済みバッチの管理を担いません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/structured-streaming/checkpoints",
+ "references": [
+  "https://docs.databricks.com/aws/en/structured-streaming/checkpoints",
+  "https://docs.databricks.com/aws/en/structured-streaming/delta-lake",
+  "https://docs.databricks.com/aws/en/structured-streaming/tutorial"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nprogrammatic",
+ "stem_ja": "「programmatic」の意味として最も適切なものを選んでください。",
+ "options": [
+  "自動の・自動的に・自動化された",
+  "取引・トランザクション・取引上の",
+  "プログラムによる・コードからの",
+  "契約・契約書・契約上の"
+ ],
+ "options_ja": [
+  "自動の・自動的に・自動化された",
+  "取引・トランザクション・取引上の",
+  "プログラムによる・コードからの",
+  "契約・契約書・契約上の"
+ ],
+ "explanation_ja": "programmatic ＝ プログラムによる・コードからの。",
+ "distractors_ja": [
+  "これは automatic の意味です。programmatic は「プログラムによる・コードからの」です。",
+  "これは transaction の意味です。programmatic は「プログラムによる・コードからの」です。",
+  "正解。programmatic は「プログラムによる・コードからの」です。",
+  "これは contract の意味です。programmatic は「プログラムによる・コードからの」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

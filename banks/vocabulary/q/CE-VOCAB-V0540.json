@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\ntarget",
+ "stem_ja": "「target」の意味として最も適切なものを選んでください。",
+ "options": [
+  "対象・対象とする・狙った",
+  "再試行する・再試行",
+  "問題に最も適切に対処する",
+  "独自に実装するエージェント"
+ ],
+ "options_ja": [
+  "対象・対象とする・狙った",
+  "再試行する・再試行",
+  "問題に最も適切に対処する",
+  "独自に実装するエージェント"
+ ],
+ "explanation_ja": "target ＝ 対象・対象とする・狙った。",
+ "distractors_ja": [
+  "正解。target は「対象・対象とする・狙った」です。",
+  "これは retry の意味です。target は「対象・対象とする・狙った」です。",
+  "これは best addresses の意味です。target は「対象・対象とする・狙った」です。",
+  "これは Custom Agents の意味です。target は「対象・対象とする・狙った」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

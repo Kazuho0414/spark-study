@@ -1,0 +1,32 @@
+{
+ "stem": "A pipeline reads delete events from the Change Data Feed of `user_lookup` and uses those events to delete corresponding records from the downstream `user_aggregates` Delta table.\n\nDoes successful execution guarantee that the deleted records can no longer be accessed?",
+ "options": [
+  "A. No. Delta Lake `DELETE` operations are ACID-compliant only when included in a `MERGE INTO` statement.",
+  "B. No. The records are removed from the current table version, but obsolete data files can remain accessible through time travel until they are permanently removed using `VACUUM`.",
+  "C. No. Change Data Feed captures inserts and updates but does not capture delete events.",
+  "D. Yes. Delta Lake ACID guarantees immediately and permanently remove all physical copies of deleted records."
+ ],
+ "stem_ja": "パイプラインがuser_lookupの変更データフィードから削除イベントを読み、そのイベントに基づき下流のDeltaテーブルuser_aggregatesから対応するレコードを削除します。\n\n正常に実行されれば、削除したレコードに二度とアクセスできないことが保証されますか。",
+ "options_ja": [
+  "いいえ。Delta LakeのDELETEはMERGE INTO文に含めた場合だけACIDに準拠する。",
+  "いいえ。現在のテーブルバージョンからは除かれるが、古いデータファイルはVACUUMで永久削除するまでタイムトラベルで参照できる場合がある。",
+  "いいえ。変更データフィードは挿入と更新を記録するが、削除イベントは記録しない。",
+  "はい。Delta LakeのACID保証により、削除レコードのすべての物理コピーが直ちに永久削除される。"
+ ],
+ "explanation_ja": "DELETEの成功が示すのは、最新状態からの論理削除です。過去のファイルや履歴が保持されていれば、古いバージョンから参照できる場合があります。完全消去には保持期間を考慮したVACUUMが必要です。削除ベクトルを使う場合は、現在のファイルから削除対象を除くREORGなども考慮します。「DELETEは非表示、物理削除は別処理」と区別します。",
+ "distractors_ja": [
+  "独立したDELETEにもACID保証があります。MERGEへ含める必要はありません。",
+  "現在の状態からの削除と、保持されている履歴ファイルの物理削除を正しく区別しています。",
+  "変更データフィードは削除イベントも扱うため、今回の下流への削除伝播に利用できます。",
+  "ACIDの原子性や一貫性は、過去ファイルの即時物理消去を保証するものではありません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/ldp/gdpr",
+ "references": [
+  "https://docs.databricks.com/aws/en/ldp/gdpr",
+  "https://docs.databricks.com/aws/en/tables/features/change-data-feed",
+  "https://docs.databricks.com/aws/en/delta/vacuum",
+  "https://docs.databricks.com/aws/en/tables/history"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

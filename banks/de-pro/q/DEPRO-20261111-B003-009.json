@@ -1,0 +1,32 @@
+{
+ "stem": "Several teams need credentials for an external database. Each team already maps to a Databricks workspace group, and each group has a separate database login. The credentials will be stored in Databricks workspace secret scopes and retrieved through `dbutils.secrets`.\n\nUnder the workspace secret-scope ACL model, how should each team receive least-privilege access?",
+ "options": [
+  "A. Make every team member a workspace administrator; no additional secret permissions are necessary.",
+  "B. Grant `READ` on each individual secret key required by the team.",
+  "C. Place only the team’s required credentials in a dedicated secret scope and grant the team’s group `READ` on that scope.",
+  "D. Place only the team’s required credentials in a dedicated secret scope and grant the team’s group `MANAGE` on that scope."
+ ],
+ "stem_ja": "複数のチームが外部データベースの認証情報を必要としています。各チームは既にDatabricksワークスペースのグループに対応しており、グループごとに別のデータベースログインがあります。認証情報はDatabricksワークスペースのシークレットスコープに保存し、`dbutils.secrets`で取得します。\n\nワークスペースのシークレットスコープACLモデルでは、各チームに最小権限でアクセスを与える方法はどれですか。",
+ "options_ja": [
+  "全チームメンバーをワークスペース管理者にする。追加のシークレット権限は不要である。",
+  "チームに必要な個々のシークレットキーにREADを付与する。",
+  "チームに必要な認証情報だけを専用スコープへ保存し、そのチームのグループにスコープのREADを付与する。",
+  "チームに必要な認証情報だけを専用スコープへ保存し、そのチームのグループにスコープのMANAGEを付与する。"
+ ],
+ "explanation_ja": "この問題はワークスペースのシークレットスコープACLが対象です。権限の境界は個々のキーではなくスコープなので、チーム別に必要な認証情報だけを分け、グループへREADを付与します。利用するだけなら書込みや権限管理は不要です。「スコープを分離し、利用者にはREAD」と覚えます。Unity Catalogの別のシークレット権限モデルとは混同しません。",
+ "distractors_ja": [
+  "管理者権限は認証情報の利用に必要な範囲を大きく超え、最小権限に反します。",
+  "この設問のワークスペースACLでは、個々のキー単位ではなくスコープ単位で権限を付与します。",
+  "必要な情報だけをスコープへ分離し、既存グループに読取り権限だけを与えるため要件を満たします。",
+  "MANAGEにはシークレットの変更や権限管理も含まれます。読取りだけの利用者には過剰です。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/security/secrets/",
+ "references": [
+  "https://docs.databricks.com/aws/en/security/secrets/",
+  "https://docs.databricks.com/aws/en/security/auth/access-control",
+  "https://docs.databricks.com/aws/en/security/secrets/example-secret-workflow",
+  "https://docs.databricks.com/aws/en/security/secrets/unity-catalog-secrets"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

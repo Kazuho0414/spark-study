@@ -1,0 +1,55 @@
+{
+ "stem": "A data engineer is implementing a Structured Streaming pipeline for sensor events. The pipeline must calculate average temperature and humidity for every device using fixed, non-overlapping five-minute windows.\n\nEvents can arrive out of order, so the pipeline must tolerate events that are up to 10 minutes behind the latest observed event time.\n\nThe streaming DataFrame `df` has this schema:\n\n```\ndevice_id INT, event_time TIMESTAMP, temp FLOAT, humidity FLOAT\n```\n\nWhich method correctly completes the following query?\n\n```\n(\n    df._____\n      .groupBy(\n          window(\"event_time\", \"5 minutes\").alias(\"time\"),\n          \"device_id\"\n      )\n      .agg(\n          avg(\"temp\").alias(\"avg_temp\"),\n          avg(\"humidity\").alias(\"avg_humidity\")\n      )\n      .writeStream\n      .format(\"delta\")\n      .option(\"checkpointLocation\", \"/checkpoints/sensor_avg\")\n      .toTable(\"sensor_avg\")\n)\n```",
+ "options": [
+  "A. `withWatermark(\"event_time\", \"10 minutes\")`",
+  "B. `awaitArrival(\"event_time\", \"10 minutes\")`",
+  "C. `await(\"event_time + '10 minutes'\")`",
+  "D. `slidingWindow(\"event_time\", \"10 minutes\")`",
+  "E. `delayWrite(\"event_time\", \"10 minutes\")`"
+ ],
+ "stem_ja": "データエンジニアが、センサーイベント用の構造化ストリーミングパイプラインを実装しています。デバイスごとに、固定の重ならない5分間のウィンドウで、平均温度と平均湿度を計算する必要があります。\n\nイベントは順不同で到着するため、観測済みの最新イベント時刻から最大10分遅れたイベントを許容する必要があります。\n\nストリーミングDataFrameの`df`は、次のスキーマを持ちます。\n\n```\ndevice_id INT, event_time TIMESTAMP, temp FLOAT, humidity FLOAT\n```\n\n次のクエリを正しく完成させるメソッドはどれですか。\n\n```\n(\n    df._____\n      .groupBy(\n          window(\"event_time\", \"5 minutes\").alias(\"time\"),\n          \"device_id\"\n      )\n      .agg(\n          avg(\"temp\").alias(\"avg_temp\"),\n          avg(\"humidity\").alias(\"avg_humidity\")\n      )\n      .writeStream\n      .format(\"delta\")\n      .option(\"checkpointLocation\", \"/checkpoints/sensor_avg\")\n      .toTable(\"sensor_avg\")\n)\n```",
+ "options_ja": [
+  "`withWatermark(\"event_time\", \"10 minutes\")`",
+  "`awaitArrival(\"event_time\", \"10 minutes\")`",
+  "`await(\"event_time + '10 minutes'\")`",
+  "`slidingWindow(\"event_time\", \"10 minutes\")`",
+  "`delayWrite(\"event_time\", \"10 minutes\")`"
+ ],
+ "explanation_ja": "5分は集計する窓の幅、10分は許容するイベント時刻の遅れです。windowで5分のタンブリングウィンドウを作り、集計前に同じevent_timeへwithWatermarkを設定します。ウォーターマークを「書き込みを10分待つ命令」と解釈しないことがポイントです。",
+ "distractors_ja": [
+  "集計に使うevent_timeに、10分の遅延許容を正しく設定します。",
+  "awaitArrivalというDataFrameメソッドはありません。",
+  "awaitという式で、イベントの遅延許容は設定できません。",
+  "ウィンドウの形と、ウォーターマークによる遅延許容は別です。",
+  "delayWriteというメソッドで遅延を処理する仕組みではありません。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.streaming.DataStreamWriter.toTable.html",
+ "references": [
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.streaming.DataStreamWriter.toTable.html",
+  "https://docs.databricks.com/aws/en/structured-streaming/watermarks",
+  "https://docs.databricks.com/aws/en/structured-streaming/concepts",
+  "https://spark.apache.org/docs/latest/streaming/apis-on-dataframes-and-datasets.html",
+  "https://www.databricks.com/sites/default/files/2026-07/databricks-certified-data-engineer-professional-e"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。",
+ "revision": {
+  "id": "DEPRO-JA-20261111",
+  "reason": "原本のwriteStream.saveAsTableはDataStreamWriterのAPIではないため、checkpointLocationを付けたtoTableへ最小修正。問うwithWatermarkと正解Aは維持。",
+  "original_correct": [
+   "A"
+  ],
+  "original_stem": "A data engineer is implementing a Structured Streaming pipeline for sensor events. The pipeline must calculate average temperature and humidity for every device using fixed, non-overlapping five-minute windows.\n\nEvents can arrive out of order, so the pipeline must tolerate events that are up to 10 minutes behind the latest observed event time.\n\nThe streaming DataFrame `df` has this schema:\n\n```\ndevice_id INT, event_time TIMESTAMP, temp FLOAT, humidity FLOAT\n```\n\nWhich method correctly completes the following query?\n\n```\n(\n    df._____\n      .groupBy(\n          window(\"event_time\", \"5 minutes\").alias(\"time\"),\n          \"device_id\"\n      )\n      .agg(\n          avg(\"temp\").alias(\"avg_temp\"),\n          avg(\"humidity\").alias(\"avg_humidity\")\n      )\n      .writeStream\n      .format(\"delta\")\n      .saveAsTable(\"sensor_avg\")\n)\n```",
+  "original_options": [
+   "A. `withWatermark(\"event_time\", \"10 minutes\")`",
+   "B. `awaitArrival(\"event_time\", \"10 minutes\")`",
+   "C. `await(\"event_time + '10 minutes'\")`",
+   "D. `slidingWindow(\"event_time\", \"10 minutes\")`",
+   "E. `delayWrite(\"event_time\", \"10 minutes\")`"
+  ],
+  "sources": [
+   "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.streaming.DataStreamWriter.toTable.html",
+   "https://docs.databricks.com/aws/en/structured-streaming/watermarks"
+  ]
+ }
+}

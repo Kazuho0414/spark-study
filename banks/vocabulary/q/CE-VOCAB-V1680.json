@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nretrieval-infrastructure",
+ "stem_ja": "「retrieval-infrastructure」の意味として最も適切なものを選んでください。",
+ "options": [
+  "取得する・検索して取り出す",
+  "情報取得・検索の基盤",
+  "検索に使うインデックス",
+  "検索で取得した情報を加えて補強した"
+ ],
+ "options_ja": [
+  "取得する・検索して取り出す",
+  "情報取得・検索の基盤",
+  "検索に使うインデックス",
+  "検索で取得した情報を加えて補強した"
+ ],
+ "explanation_ja": "retrieval-infrastructure ＝ 情報取得・検索の基盤。\nretrieve＝取り出す、retain＝保持する。取得と保持を混同しない。",
+ "distractors_ja": [
+  "これは retrieve の意味です。retrieval-infrastructure は「情報取得・検索の基盤」です。",
+  "正解。retrieval-infrastructure は「情報取得・検索の基盤」です。",
+  "これは retrieval-index の意味です。retrieval-infrastructure は「情報取得・検索の基盤」です。",
+  "これは retrieval-augmented の意味です。retrieval-infrastructure は「情報取得・検索の基盤」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

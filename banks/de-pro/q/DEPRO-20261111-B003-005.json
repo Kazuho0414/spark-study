@@ -1,0 +1,32 @@
+{
+ "stem": "A data engineer reviews the native Databricks compute metrics for a cluster containing three worker nodes. Based on the available indicators, which observation provides the strongest positive signal that the VMs are being meaningfully utilized during the workload?",
+ "options": [
+  "A. The five-minute load average remains unchanged throughout the observation period.",
+  "B. CPU utilization remains near 75% across the worker nodes during execution.",
+  "C. Network receive and transmit rates never produce a temporary spike.",
+  "D. Total filesystem capacity remains unchanged throughout execution."
+ ],
+ "stem_ja": "データエンジニアは、3台のワーカーノードを持つクラスターについて、Databricks標準のコンピュートメトリクスを確認しています。利用可能な指標のうち、ワークロード中にVMが実質的に活用されていることを最も強く示す観察結果はどれですか。",
+ "options_ja": [
+  "観察期間を通じて5分間のロードアベレージが変化しない。",
+  "実行中、各ワーカーノードのCPU使用率が約75%で維持されている。",
+  "ネットワークの受信・送信レートに一時的な急増が一度もない。",
+  "実行中、ファイルシステムの総容量が変化しない。"
+ ],
+ "explanation_ja": "提示された候補では、各ワーカーのCPUが継続して使われていることが、計算資源の活用を最も直接的に示します。ただし75%は万能な目標値ではありません。実際の適正サイズはメモリ、I/O待ち、処理時間、費用も合わせて判断します。この問題では「グラフが一定」ではなく「処理資源が動いている指標」を選びます。",
+ "distractors_ja": [
+  "一定というだけでは、低負荷のままか過負荷のままか分かりません。CPUコア数との比較も必要です。",
+  "CPU能力が実際に使われている直接的な指標です。全ワーカーで見ている点も判断に有効です。",
+  "正常な読み書きやシャッフルでも通信は一時的に増えます。急増がないこと自体は活用の証拠になりません。",
+  "総容量はディスクの大きさであり、CPUやメモリをどれほど使ったかを表す指標ではありません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/compute/cluster-metrics",
+ "references": [
+  "https://docs.databricks.com/aws/en/compute/cluster-metrics",
+  "https://docs.databricks.com/aws/en/data-engineering/observability-best-practices",
+  "https://docs.databricks.com/aws/en/release-notes/product/2023/april",
+  "https://www.databricks.com/sites/default/files/2026-07/databricks-certified-data-engineer-professional-exam-guide-july-3-2026.pdf"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nretrieved-context",
+ "stem_ja": "「retrieved-context」の意味として最も適切なものを選んでください。",
+ "options": [
+  "検索に使うインデックス",
+  "検索候補を再順位付けする・リランカー",
+  "検索・取得して渡したコンテキスト",
+  "コサイン類似度に基づく"
+ ],
+ "options_ja": [
+  "検索に使うインデックス",
+  "検索候補を再順位付けする・リランカー",
+  "検索・取得して渡したコンテキスト",
+  "コサイン類似度に基づく"
+ ],
+ "explanation_ja": "retrieved-context ＝ 検索・取得して渡したコンテキスト。\nretrieve＝取り出す、retain＝保持する。取得と保持を混同しない。",
+ "distractors_ja": [
+  "これは retrieval-index の意味です。retrieved-context は「検索・取得して渡したコンテキスト」です。",
+  "これは reranker の意味です。retrieved-context は「検索・取得して渡したコンテキスト」です。",
+  "正解。retrieved-context は「検索・取得して渡したコンテキスト」です。",
+  "これは cosine-based の意味です。retrieved-context は「検索・取得して渡したコンテキスト」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

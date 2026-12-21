@@ -1,0 +1,31 @@
+{
+ "stem": "Two data engineers modify the same lines of a Databricks notebook on separate Git branches. When one engineer merges the other branch into the current branch through the Databricks Git folders UI, Git cannot reconcile the notebook changes automatically and reports a merge conflict.\n\nHow should the conflict be resolved?",
+ "options": [
+  "A. Open a compute web terminal and force-push the current branch, replacing the remote history and discarding the other engineer’s changes.",
+  "B. Open the conflicted notebook in the Git folders UI, preserve the required lines from both versions, remove the conflict markers, select Mark As Resolved, and continue the merge.",
+  "C. Abort the merge, discard all local changes, and repeat the merge without reviewing the conflicting code.",
+  "D. Delete the notebook, commit the deletion, and recreate it in a later commit to avoid resolving the conflict."
+ ],
+ "stem_ja": "2人のデータエンジニアが、別々のGitブランチで同じDatabricksノートブックの同じ行を変更しました。GitフォルダーのUIから他方のブランチを現在ブランチへマージすると、自動統合できず競合が報告されます。\n\nどのように解決すべきですか。",
+ "options_ja": [
+  "コンピュートのWebターミナルで現在ブランチをforce-pushし、リモート履歴と他方の変更を上書きする。",
+  "GitフォルダーUIで競合ノートブックを開き、両版から必要な行を残し、競合マーカーを消してMark As Resolvedを選び、マージを続ける。",
+  "マージを中止し、ローカル変更を全部捨て、競合コードを確認せず再マージする。",
+  "ノートブックを削除してcommitし、後のcommitで作り直して競合解決を避ける。"
+ ],
+ "explanation_ja": "競合は、どちらの変更をどう統合するか人が判断する必要がある状態です。必要なコードを残してマーカーを除き、解決済みとしてマージを続けます。force-pushや削除で他人の変更を消すことは、内容を正しく統合する解決ではありません。",
+ "distractors_ja": [
+  "他方の変更や履歴を失わせる可能性があり、競合内容を確認して統合する方法ではありません。",
+  "競合箇所をレビューして統合し、解決済みにしてマージを完了する正しい手順です。",
+  "自分の変更を無条件に捨てるため、必要な両者の修正を保てません。",
+  "削除・再作成は不要で、履歴を複雑にし、必要な変更の統合も保証しません。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/repos/git-operations-with-repos",
+ "references": [
+  "https://docs.databricks.com/aws/en/repos/git-operations-with-repos",
+  "https://docs.databricks.com/aws/en/repos/git-folders-concepts",
+  "https://docs.databricks.com/aws/en/repos/ci-cd"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

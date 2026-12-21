@@ -1,0 +1,26 @@
+{
+ "stem": "この語彙は何か？\nhigh-volume",
+ "stem_ja": "「high-volume」の意味として最も適切なものを選んでください。",
+ "options": [
+  "大量の・処理量が多い",
+  "応答遅延の影響を受けやすい",
+  "ボリューム単位の",
+  "応答までの遅延・レイテンシー"
+ ],
+ "options_ja": [
+  "大量の・処理量が多い",
+  "応答遅延の影響を受けやすい",
+  "ボリューム単位の",
+  "応答までの遅延・レイテンシー"
+ ],
+ "explanation_ja": "high-volume ＝ 大量の・処理量が多い。\n比較・代替・対照のどちらを選ぶ記述か確認する。\nvolumeは量またはUC Volumes、tableは表またはDBテーブル。",
+ "distractors_ja": [
+  "正解。high-volume は「大量の・処理量が多い」です。",
+  "これは latency-sensitive の意味です。high-volume は「大量の・処理量が多い」です。",
+  "これは volume-level の意味です。high-volume は「大量の・処理量が多い」です。",
+  "これは latency の意味です。high-volume は「大量の・処理量が多い」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "retired": true
+}

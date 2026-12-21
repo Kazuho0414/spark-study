@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nrevoke",
+ "stem_ja": "「revoke」の意味として最も適切なものを選んでください。",
+ "options": [
+  "規則・ルール",
+  "統制する・管理された・ガバナンス",
+  "与えた権限や許可を取り消す",
+  "認可・アクセスや操作を許可すること"
+ ],
+ "options_ja": [
+  "規則・ルール",
+  "統制する・管理された・ガバナンス",
+  "与えた権限や許可を取り消す",
+  "認可・アクセスや操作を許可すること"
+ ],
+ "explanation_ja": "revoke ＝ 与えた権限や許可を取り消す。",
+ "distractors_ja": [
+  "これは rule の意味です。revoke は「与えた権限や許可を取り消す」です。",
+  "これは govern の意味です。revoke は「与えた権限や許可を取り消す」です。",
+  "正解。revoke は「与えた権限や許可を取り消す」です。",
+  "これは authorization の意味です。revoke は「与えた権限や許可を取り消す」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

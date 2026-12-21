@@ -1,0 +1,34 @@
+{
+ "stem": "A table has been explicitly persisted with Spark’s MEMORY_ONLY storage level, and an action has materialized the complete table. Which Spark UI Storage-tab indicator shows that the table has not been cached completely and might be repeatedly recomputed?",
+ "options": [
+  "A. Size on Disk is less than Size in Memory.",
+  "B. The RDD block name contains an asterisk (*).",
+  "C. The number of cached partitions is less than the table’s total number of partitions.",
+  "D. The number of cached partitions is greater than the table’s total number of partitions.",
+  "E. On-heap memory usage is within 75% of off-heap memory usage."
+ ],
+ "stem_ja": "テーブルをSparkのMEMORY_ONLYストレージレベルで明示的に永続化し、アクションによってテーブル全体を実体化しました。テーブルが完全にはキャッシュされておらず、繰り返し再計算される可能性を示すSpark UIのStorageタブの指標はどれですか。",
+ "options_ja": [
+  "Size on DiskがSize in Memoryより小さい。",
+  "RDDブロック名にアスタリスク（*）が含まれる。",
+  "キャッシュ済みパーティション数が、テーブルの総パーティション数より少ない。",
+  "キャッシュ済みパーティション数が、テーブルの総パーティション数より多い。",
+  "オンヒープメモリ使用量が、オフヒープメモリ使用量の75%以内である。"
+ ],
+ "explanation_ja": "MEMORY_ONLYでは、メモリに入らないパーティションをディスクへ退避せず、必要なときに再計算します。全体に対するアクションの後でもキャッシュ済み数が総数に届かなければ、保持されていない部分があります。「キャッシュ率はパーティション数で確認」と覚えます。",
+ "distractors_ja": [
+  "MEMORY_ONLYではディスク保存を行わないため、この大小だけで不完全とは判断できません。",
+  "RDD名の記号は、キャッシュされた割合を示す指標ではありません。",
+  "総数との差が、キャッシュされず再計算され得る部分を示します。",
+  "総数を上回るという条件は、未キャッシュの部分を示しません。",
+  "ヒープ間の75%という比率で、キャッシュの完全性は判断できません。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/web-ui.html",
+ "references": [
+  "https://spark.apache.org/docs/latest/web-ui.html",
+  "https://spark.apache.org/docs/latest/tuning.html",
+  "https://docs.databricks.com/aws/en/lakehouse-architecture/performance-efficiency/best-practices"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

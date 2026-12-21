@@ -1,0 +1,58 @@
+{
+ "stem": "A data engineer is building a streaming pipeline using Apache Spark Structured Streaming and applies watermarking to handle late-arriving events. The following code is used:\n\n```\ninputStream\n.withWatermark(\"event_time\", \"10 minutes\")\n.groupBy(window(\"event_time\", \"15 minutes\"))\n.count()\n```\n\nWhich statement accurately describes the guarantee provided by this watermark?",
+ "options": [
+  "A.\nRecords that arrive later than the watermark threshold (10 minutes) are automatically included in the aggregation if they fall within the 15-minute window.",
+  "B.\nAny data that arrives more than 10 minutes later than the watermark threshold is ignored and excluded from the aggregation.",
+  "C.\nData arriving more than 10 minutes after the latest watermark will still be processed but will be assigned to the next window.",
+  "D.\nThe watermark guarantees that late records arriving within 10 minutes of the latest `event_time` will still be processed and included in the windowed aggregation."
+ ],
+ "explanation_ja": "遅延幅内のイベントは落とさない保証がある。しきい値を超えたデータが必ず落ちるとは限らない。",
+ "distractors_ja": [
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/3.5.6/structured-streaming-programming-guide.html#semantic-guarantees-of-aggregation-with-watermarking",
+ "source_explanation": null,
+ "source_option_explanations": null,
+ "references": [
+  "https://spark.apache.org/docs/3.5.6/structured-streaming-programming-guide.html#semantic-guarantees-of-aggregation-with-watermarking",
+  "https://spark.apache.org/docs/latest/structured-streaming-programming-guide.html#handling-late-data-and-watermarking"
+ ],
+ "images": [],
+ "revision": {
+  "id": "20261025-r1",
+  "reason": "watermarkの遅延保証は一方向。設定した遅延内のデータを落とさないDが正しい。基準から更に10分というBは誤り。",
+  "sources": [
+   "https://spark.apache.org/docs/3.5.6/structured-streaming-programming-guide.html#semantic-guarantees-of-aggregation-with-watermarking"
+  ],
+  "original_stem": "A data engineer is building a streaming pipeline using Apache Spark Structured Streaming and applies watermarking to handle late-arriving events. The following code is used:\n\n```\ninputStream\n.withWatermark(\"event_time\", \"10 minutes\")\n.groupBy(window(\"event_time\", \"15 minutes\"))\n.count()\n```\n\nWhat happens to records that arrive after the watermark threshold?",
+  "original_options": [
+   "A.\nRecords that arrive later than the watermark threshold (10 minutes) are automatically included in the aggregation if they fall within the 15-minute window.",
+   "B.\nAny data that arrives more than 10 minutes later than the watermark threshold is ignored and excluded from the aggregation.",
+   "C.\nData arriving more than 10 minutes after the latest watermark will still be processed but will be assigned to the next window.",
+   "D.\nThe watermark guarantees that late records arriving within 10 minutes of the latest `event_time` will still be processed and included in the windowed aggregation."
+  ],
+  "original_correct": [
+   "B"
+  ]
+ },
+ "validation": "公式仕様に基づき訂正。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "データエンジニアはApache Spark Structured Streamingでストリーミングパイプラインを構築し、遅れて到着するイベントを処理するためにウォーターマークを適用しています。使用しているコードは次のとおりです。\n\n```\ninputStream\n.withWatermark(\"event_time\", \"10 minutes\")\n.groupBy(window(\"event_time\", \"15 minutes\"))\n.count()\n```\n\nこのウォーターマークが提供する保証を正しく説明しているのはどれですか？",
+  "options": [
+   "ウォーターマークのしきい値（10分）を超えて遅れて到着したレコードでも、15分のウィンドウ内に入っていれば自動的に集計に含まれる。",
+   "ウォーターマークのしきい値より10分を超えて遅れて到着するデータは、すべて無視され、集計から除外される。",
+   "最新のウォーターマークより10分を超えて遅れて到着するデータも処理されるが、次のウィンドウに割り当てられる。",
+   "最新の`event_time`からの遅れが10分以内のレコードは、処理され、ウィンドウ集計に含まれることが保証される。"
+  ],
+  "explanation": "watermarkの保証は一方向です。許容遅延内のデータは落としませんが、それより古いデータは処理される場合も捨てられる場合もあります。window長と遅延許容幅も別です。",
+  "reasons": [
+   "windowに入ることだけでは、古いデータを処理する保証にはなりません。",
+   "許容幅を超えたものを常に必ず捨てる、とは保証していません。",
+   "イベントの時刻を変えて別windowへ移す仕組みではありません。",
+   "10分という許容幅内の遅延データについての保証です。"
+  ]
+ }
+}

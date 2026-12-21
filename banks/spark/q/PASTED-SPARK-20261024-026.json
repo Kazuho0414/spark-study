@@ -1,0 +1,46 @@
+{
+ "stem": "A data engineer is reviewing a scheduled Spark application that has recently started running slower than usual. After examining the query plan, the engineer observes that Adaptive Query Execution (AQE) is no longer converting a sort-merge join into a broadcast join, which is now causing additional shuffle operations in the Spark job.\n\nWhat is the most likely reason for this change in the application's behavior?",
+ "options": [
+  "A. The size of the smaller table has increased beyond the configured threshold at which AQE can convert the join into a broadcast join.",
+  "B. It has been too long since `ANALYZE TABLE` was executed, resulting in outdated table statistics.",
+  "C. A Spark version upgrade has disabled AQE.",
+  "D. The distribution of the join keys between the two tables has become increasingly skewed over time."
+ ],
+ "explanation_ja": "AQEのbroadcast変換はruntimeのサイズとしきい値に依存する。表がしきい値を超えると変換できなくなる。",
+ "distractors_ja": [
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/sql-performance-tuning.html#adaptive-query-execution",
+ "source_explanation": "Correct Answer: A. The size of the smaller table has increased beyond the configured threshold at which AQE can convert the join into a broadcast join.\n\nExplanation:\n\nAdaptive Query Execution (AQE) is a Spark optimization feature that dynamically adjusts query plans during execution based on runtime statistics. One of the optimizations AQE performs is converting a sort-merge join into a broadcast join when it detects that one side of the join is small enough to broadcast.\n\nSpark uses a configuration parameter called `spark.sql.autoBroadcastJoinThreshold` to determine the maximum size of a dataset that can be broadcast to executors. If the smaller table exceeds this threshold, Spark cannot broadcast it and will instead use a sort-merge join, which requires a shuffle.\n\nIf the dataset that was previously small enough to broadcast has grown beyond the broadcast threshold, AQE will stop converting the join to a broadcast join. As a result, Spark falls back to a shuffle-based join, causing the additional shuffle operations observed in the query plan.\n\nDocumentation:\n[https://spark.apache.org/docs/latest/sql-performance-tuning.html#adaptive-query-execution](https://spark.apache.org/docs/latest/sql-performance-tuning.html#adaptive-query-execution)\n\nWhy the other options are not the best choice:\n\nB. It has been too long since ANALYZE TABLE was executed, resulting in outdated table statistics.\nAQE relies primarily on runtime statistics, not just catalog statistics collected by `ANALYZE TABLE`. Even without refreshed statistics, AQE can determine dataset sizes during execution and make join strategy decisions.\n\nC. A Spark version upgrade has disabled AQE.\nAQE is enabled by default in modern Spark versions. A version upgrade would not normally disable it unless the configuration `spark.sql.adaptive.enabled` was explicitly turned off, which is not indicated in the scenario.\n\nD. The distribution of the join keys between the two tables has become increasingly skewed over time.\nData skew can affect join performance and trigger other AQE optimizations (such as skew join handling), but it does not prevent Spark from converting a join to a broadcast join if the table size is still within the broadcast threshold.\n\nNeed-to-know foundational concept\n\nSpark supports several join strategies:\n\n- \nBroadcast Hash Join\n\n- \nUsed when one table is small enough to broadcast\n\n- \nAvoids shuffle\n\n- \nFastest for large-small joins\n\n- \nSort-Merge Join\n\n- \nUsed when both tables are large\n\n- \nRequires shuffle and sorting\n\n- \nMore expensive\n\nAQE dynamically chooses between these strategies based on runtime data sizes, which is why increases in dataset size can change the selected join strategy.",
+ "source_option_explanations": [
+  "Correct Answer: A. The size of the smaller table has increased beyond the configured threshold at which AQE can convert the join into a broadcast join.\n\nExplanation:\n\nAdaptive Query Execution (AQE) is a Spark optimization feature that dynamically adjusts query plans during execution based on runtime statistics. One of the optimizations AQE performs is converting a sort-merge join into a broadcast join when it detects that one side of the join is small enough to broadcast.\n\nSpark uses a configuration parameter called `spark.sql.autoBroadcastJoinThreshold` to determine the maximum size of a dataset that can be broadcast to executors. If the smaller table exceeds this threshold, Spark cannot broadcast it and will instead use a sort-merge join, which requires a shuffle.\n\nIf the dataset that was previously small enough to broadcast has grown beyond the broadcast threshold, AQE will stop converting the join to a broadcast join. As a result, Spark falls back to a shuffle-based join, causing the additional shuffle operations observed in the query plan.",
+  "B. It has been too long since ANALYZE TABLE was executed, resulting in outdated table statistics.\nAQE relies primarily on runtime statistics, not just catalog statistics collected by `ANALYZE TABLE`. Even without refreshed statistics, AQE can determine dataset sizes during execution and make join strategy decisions.",
+  "C. A Spark version upgrade has disabled AQE.\nAQE is enabled by default in modern Spark versions. A version upgrade would not normally disable it unless the configuration `spark.sql.adaptive.enabled` was explicitly turned off, which is not indicated in the scenario.",
+  "D. The distribution of the join keys between the two tables has become increasingly skewed over time.\nData skew can affect join performance and trigger other AQE optimizations (such as skew join handling), but it does not prevent Spark from converting a join to a broadcast join if the table size is still within the broadcast threshold."
+ ],
+ "references": [
+  "https://spark.apache.org/docs/latest/sql-performance-tuning.html#adaptive-query-execution"
+ ],
+ "images": [],
+ "revision": null,
+ "validation": "設問・全選択肢を静的確認。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "データエンジニアが、最近になって通常より遅くなった定期実行のSparkアプリケーションを調査しています。クエリ計画を確認すると、Adaptive Query Execution（AQE）がソートマージ結合をブロードキャスト結合へ変換しなくなっており、そのためSparkジョブで追加のシャッフルが発生しています。\n\nこの動作の変化として最も考えられる原因はどれですか。",
+  "options": [
+   "小さい側のテーブルのサイズが増え、AQEがブロードキャスト結合へ変換できる設定上の閾値を超えた。",
+   "ANALYZE TABLEを実行してから長期間が経ち、テーブルの統計が古くなった。",
+   "Sparkのバージョン更新によってAQEが無効になった。",
+   "2つのテーブルの結合キーの分布が、時間とともにますます偏るようになった。"
+  ],
+  "explanation": "broadcastへ変えられるかは、小さい側の実行時サイズと閾値が重要です。データの増加で条件を超えると、AQEを有効にしたままでも変換しなくなります。",
+  "reasons": [
+   "broadcastに収まるという判断条件が失われたことを直接説明します。",
+   "計画時の統計には影響しますが、AQEの実行時サイズ判定の説明としては弱い選択肢です。",
+   "更新しただけで必ずAQEが無効になるとはいえません。",
+   "偏りは性能に影響しますが、変換停止のサイズ条件とは別です。"
+  ]
+ }
+}

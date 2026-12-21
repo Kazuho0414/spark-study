@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\npriority",
+ "stem_ja": "「priority」の意味として最も適切なものを選んでください。",
+ "options": [
+  "調整し直す・再チューニングする",
+  "再起動する・再開する",
+  "優先する・優先度を付ける",
+  "振り分ける・経路・ルーティング"
+ ],
+ "options_ja": [
+  "調整し直す・再チューニングする",
+  "再起動する・再開する",
+  "優先する・優先度を付ける",
+  "振り分ける・経路・ルーティング"
+ ],
+ "explanation_ja": "priority ＝ 優先する・優先度を付ける。",
+ "distractors_ja": [
+  "これは re-tune の意味です。priority は「優先する・優先度を付ける」です。",
+  "これは restart の意味です。priority は「優先する・優先度を付ける」です。",
+  "正解。priority は「優先する・優先度を付ける」です。",
+  "これは route の意味です。priority は「優先する・優先度を付ける」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

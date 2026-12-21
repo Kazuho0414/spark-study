@@ -1,0 +1,31 @@
+{
+ "stem": "A Delta table named `transactions` is actively used by analytics workloads in Databricks. An external analytics tool must access the same dataset through the Apache Iceberg table format.\n\nWhich approach meets the requirement without maintaining a separate copy of the data?",
+ "options": [
+  "A. Require the analytics team to replace the external tool with one that supports Delta Lake.",
+  "B. Create and continuously synchronize a separate Iceberg copy of the `transactions` table.",
+  "C. Convert the table permanently from Delta Lake to Iceberg and enable UniForm so Databricks can continue reading it as Delta.",
+  "D. Enable UniForm Iceberg reads on the existing `transactions` Delta table."
+ ],
+ "stem_ja": "Databricksの分析ワークロードがtransactionsというDeltaテーブルを利用しています。外部の分析ツールは、同じデータセットへApache Icebergのテーブル形式でアクセスする必要があります。\n\nデータの別コピーを維持せずに要件を満たす方法はどれですか。",
+ "options_ja": [
+  "Delta Lakeをサポートするツールへ置き換えるよう、分析チームへ求める。",
+  "transactionsのIcebergコピーを別に作り、継続的に同期する。",
+  "Delta LakeからIcebergへ永久変換し、DatabricksがDeltaとして読み続けられるようUniFormを有効にする。",
+  "既存のDeltaテーブルtransactionsで、UniFormのIceberg読取りを有効にする。"
+ ],
+ "explanation_ja": "UniFormはDeltaのデータファイルを複製せず、Iceberg互換のメタデータを生成して対応クライアントから読めるようにします。Databricks側では引き続きDeltaとして使えます。「データを二重化する」のではなく「同じデータを別形式のメタデータで読む」という違いを覚えます。",
+ "distractors_ja": [
+  "既存の外部ツールでIcebergとして読むという要件を変更してしまいます。",
+  "別コピーと同期が必要になり、複製しないという条件に反します。",
+  "UniFormはDeltaを永久にIcebergへ変換してDeltaへ逆変換する仕組みではありません。",
+  "既存データを共有したままIceberg互換読取りを提供できるため、要件に合います。"
+ ],
+ "source_url": "https://docs.databricks.com/aws/en/delta/iceberg-reads",
+ "references": [
+  "https://docs.databricks.com/aws/en/delta/iceberg-reads",
+  "https://docs.databricks.com/aws/en/tables/features/column-mapping",
+  "https://docs.databricks.com/aws/en/tables/table-properties"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。"
+}

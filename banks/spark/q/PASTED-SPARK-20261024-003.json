@@ -1,0 +1,46 @@
+{
+ "stem": "Which code snippet should be used to view the schema of a Parquet dataset stored at the location events_parquet?",
+ "options": [
+  "A. spark.sql(\"SELECT * FROM \" + events_parquet).printSchema()",
+  "B. spark.sql(\"SELECT * FROM parquet.`\" + events_parquet + \"`\").printSchema()",
+  "C. spark.sql(\"SELECT * FROM \" + events_parquet).show()",
+  "D. spark.sql(\"SELECT * FROM parquet.`\" + events_parquet + \"`\").show()"
+ ],
+ "explanation_ja": "SQLでファイルを直接読むときは、formatとバッククォートで囲んだパスを指定する。printSchemaはスキーマ表示。",
+ "distractors_ja": [
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "正答に含まれます。上の要点と公式参照で根拠を確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。",
+  "この選択肢は要件を満たしません。上の要点と公式参照で違いを確認してください。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/sql-data-sources-parquet.html",
+ "source_explanation": "Correct Answer: B.\n\nExplanation:\n\nApache Spark allows querying files directly using data source tables in SQL syntax. For Parquet files, Spark supports the syntax:\n\n```\nSELECT * FROM parquet.`path`\n```\n\nThis tells Spark to treat the specified file path as a Parquet data source and read it directly.\n\nTo inspect the schema of the dataset, the result of the query can be converted into a DataFrame and the method `printSchema()` can be called.\n\nThe correct code is:\n\n```\nspark.sql(\"SELECT * FROM parquet.`events_parquet`\").printSchema()\n```\n\nThis query:\n\n- \nReads the Parquet dataset located at `events_parquet`.\n\n- \nReturns a DataFrame.\n\n- \nCalls `printSchema()` to display the schema.\n\nThis method is commonly used in Spark SQL when working with external files without registering them as tables.\n\nDocumentation reference:\n[https://spark.apache.org/docs/latest/sql-data-sources-parquet.html](https://spark.apache.org/docs/latest/sql-data-sources-parquet.html)\n\nWhy the other options are not the best choice\n\nA.\n`spark.sql(\"SELECT * FROM \" + events_parquet).printSchema()`\n\nThis assumes `events_parquet` is a registered table or view in the Spark catalog. If it is simply a file path, Spark SQL cannot resolve it as a table name and the query will fail.\n\nC.\n`spark.sql(\"SELECT * FROM \" + events_parquet).show()`\n\nThis has the same issue as option A: Spark expects a table name, not a file path. Additionally, `show()` displays data rows, not the schema.\n\nD.\n`spark.sql(\"SELECT * FROM parquet.\" + events_parquet + \"\").show()`\n\nAlthough it attempts to use the Parquet data source syntax, it calls `show()`, which displays the data contents rather than the schema. The question specifically asks how to view the schema, which requires `printSchema()`.\n\nNeed-to-know foundational concept\n\nSpark SQL allows querying files directly through data source syntax such as:\n\n- \n`parquet.\\`path``\n\n- \n`json.\\`path``\n\n- \n`csv.\\`path``\n\nThis feature enables Spark to treat external storage files as temporary queryable datasets without registering them as tables in the metastore.",
+ "source_option_explanations": [
+  "A.`spark.sql(\"SELECT * FROM \" + events_parquet).printSchema()`\n\nThis assumes `events_parquet` is a registered table or view in the Spark catalog. If it is simply a file path, Spark SQL cannot resolve it as a table name and the query will fail.",
+  "Correct Answer: B.\n\nExplanation:\n\nApache Spark allows querying files directly using data source tables in SQL syntax. For Parquet files, Spark supports the syntax:\n\n```\nSELECT * FROM parquet.`path`\n```\n\nThis tells Spark to treat the specified file path as a Parquet data source and read it directly.\n\nTo inspect the schema of the dataset, the result of the query can be converted into a DataFrame and the method `printSchema()` can be called.\n\nThe correct code is:\n\n```\nspark.sql(\"SELECT * FROM parquet.`events_parquet`\").printSchema()\n```\n\nThis query:\n\n- \nReads the Parquet dataset located at `events_parquet`.\n\n- \nReturns a DataFrame.\n\n- \nCalls `printSchema()` to display the schema.\n\nThis method is commonly used in Spark SQL when working with external files without registering them as tables.",
+  "C.`spark.sql(\"SELECT * FROM \" + events_parquet).show()`\n\nThis has the same issue as option A: Spark expects a table name, not a file path. Additionally, `show()` displays data rows, not the schema.",
+  "D.`spark.sql(\"SELECT * FROM parquet.\" + events_parquet + \"\").show()`\n\nAlthough it attempts to use the Parquet data source syntax, it calls `show()`, which displays the data contents rather than the schema. The question specifically asks how to view the schema, which requires `printSchema()`."
+ ],
+ "references": [
+  "https://spark.apache.org/docs/latest/sql-data-sources-parquet.html"
+ ],
+ "images": [],
+ "revision": null,
+ "validation": "設問・全選択肢を静的確認。Spark実行未検証。",
+ "feedback_ja": {
+  "stem": "events_parquetという場所に保存されたParquetデータセットのスキーマを表示するには、どのコードを使用しますか。",
+  "options": [
+   "spark.sql(\"SELECT * FROM \" + events_parquet).printSchema()",
+   "spark.sql(\"SELECT * FROM parquet.`\" + events_parquet + \"`\").printSchema()",
+   "spark.sql(\"SELECT * FROM \" + events_parquet).show()",
+   "spark.sql(\"SELECT * FROM parquet.`\" + events_parquet + \"`\").show()"
+  ],
+  "explanation": "ファイルをSQLで直接参照する構文は「形式.`パス`」です。列名・型を確認するならprintSchema、データ行を見るならshowを使います。",
+  "reasons": [
+   "通常のテーブル参照となり、Parquetのパスを直接指定する構文ではありません。",
+   "ファイル形式・パスの指定とスキーマ表示が両方正しいコードです。",
+   "ファイル指定が不適切で、showもスキーマ表示ではありません。",
+   "読込み方は正しくても、showはデータ行を表示します。"
+  ]
+ }
+}

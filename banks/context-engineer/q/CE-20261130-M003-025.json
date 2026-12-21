@@ -1,0 +1,31 @@
+{
+ "stem": "An online retailer's returns agent will approve refunds automatically, so a bad run is costly.\n\nBecause the agent's output varies between runs, the context engineer evaluated each of three context configurations three times in an MLflow 3 experiment on the same evaluation dataset with the Correctness judge:\n\n```\nconfig        run 1  run 2  run 3\nfull_history  0.95   0.72   0.92\ncompact_10k   0.86   0.84   0.87\njit_lookup    0.89   0.80   0.76\n```\n\nEach run used the same model, prompt and judge settings, so only the context configuration differs.\n\nThe team defines the most reliable configuration as the one whose quality holds up on every run, not the one with the best single result.\n\nWhich configuration should the engineer choose?",
+ "options": [
+  "full_history, because its first run reached 0.95, the highest Correctness score recorded across all nine evaluation runs.",
+  "full_history, because its mean Correctness of about 0.86 over the three runs is the highest of the three configurations.",
+  "jit_lookup, because its first run beat compact_10k and per-request lookups keep the context smaller than either alternative.",
+  "compact_10k, because its lowest run, at 0.84, is higher than the lowest run of either of the other two configurations."
+ ],
+ "source_explanation": "When an agent's output varies, one evaluation run per configuration is a sample, not a verdict, so repeating runs on the same dataset shows how much each configuration swings.\n\nReliability, as defined here, is about the floor: the configuration whose worst run is still good. full_history has the highest peak and mean but one weak run, while compact_10k stays between 0.84 and 0.87 on every run.\n\nIn practice: for agents that act without a human check, compare configurations by their worst repeated run, and use the Compare view to see which traces caused a drop.\n\nResources:\n• [Databricks Docs — Tutorial: Evaluate and improve an agent](https://docs.databricks.com/aws/en/mlflow3/genai/eval-monitor/evaluate-app)\n• [Databricks Docs — Building MLflow evaluation datasets](https://docs.databricks.com/aws/en/mlflow3/genai/eval-monitor/build-eval-dataset)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://docs.databricks.com/aws/en/mlflow3/genai/eval-monitor/evaluate-app",
+  "https://docs.databricks.com/aws/en/mlflow3/genai/eval-monitor/build-eval-dataset"
+ ],
+ "stem_ja": "オンライン小売業の返品エージェントは返金を自動承認するため、品質の悪い実行は高くつきます。\n\nエージェントの出力は実行ごとに変動するため、コンテキストエンジニアは、同じ評価データセットとCorrectnessジャッジを使うMLflow 3実験で、3種類のコンテキスト構成をそれぞれ3回評価しました。\n\n```\nconfig        run 1  run 2  run 3\nfull_history  0.95   0.72   0.92\ncompact_10k   0.86   0.84   0.87\njit_lookup    0.89   0.80   0.76\n```\n\n各実行のモデル、プロンプト、ジャッジ設定は同じで、異なるのはコンテキスト構成だけです。\n\nチームは最も信頼できる構成を、単一の最高結果ではなく、すべての実行で品質を保てる構成と定義しています。\n\nどの構成を選ぶべきですか。",
+ "options_ja": [
+  "full_history。最初の実行が0.95で、9回すべての評価実行の中で最高のCorrectnessスコアだからです。",
+  "full_history。3回の平均Correctnessが約0.86で、3構成中で最も高いからです。",
+  "jit_lookup。最初の実行がcompact_10kを上回り、リクエストごとの検索でほかの選択肢よりコンテキストを小さくできるからです。",
+  "compact_10k。最低の実行でも0.84で、ほかの2構成の最低値を上回るためです。"
+ ],
+ "explanation_ja": "この設問の基準は「どの実行でも品質が保たれること」なので、平均や最高値より最低値を比較します。compact_10kは最低0.84で、full_historyの0.72とjit_lookupの0.76を上回ります。ただし3回の評価だけで将来の下限が保証されるわけではなく、ここでは与えられた比較基準に従う選択です。",
+ "distractors_ja": [
+  "最高値は良い1回を示すだけで、0.72まで低下するリスクを反映しません。",
+  "平均が高くても最低品質が不安定で、設問が定義した信頼性に合いません。",
+  "初回の値や入力の小ささより、繰り返し実行時の品質の下限が評価対象です。",
+  "示された3回すべてで比較的高い品質を保ち、最低値が最も高い構成です。"
+ ],
+ "validation": "提供されたMock Exam 3 問25。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

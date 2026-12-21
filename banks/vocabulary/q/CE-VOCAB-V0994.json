@@ -1,0 +1,26 @@
+{
+ "stem": "この語彙は何か？\nheuristic",
+ "stem_ja": "「heuristic」の意味として最も適切なものを選んでください。",
+ "options": [
+  "経験則・単純な規則による判断",
+  "許可する・権限",
+  "維持する・保守・管理し続ける",
+  "版・バージョン・版管理"
+ ],
+ "options_ja": [
+  "経験則・単純な規則による判断",
+  "許可する・権限",
+  "維持する・保守・管理し続ける",
+  "版・バージョン・版管理"
+ ],
+ "explanation_ja": "heuristic ＝ 経験則・単純な規則による判断。",
+ "distractors_ja": [
+  "正解。heuristic は「経験則・単純な規則による判断」です。",
+  "これは permissions の意味です。heuristic は「経験則・単純な規則による判断」です。",
+  "これは maintain の意味です。heuristic は「経験則・単純な規則による判断」です。",
+  "これは version の意味です。heuristic は「経験則・単純な規則による判断」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "retired": true
+}

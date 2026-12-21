@@ -1,0 +1,31 @@
+{
+ "stem": "A low-cost airline is building a voice assistant for its call centre. Each spoken turn must be answered within about one second. Answers come from 30,000 baggage and fare-rule articles that are republished once a week.\n\nA prototype agent decides on its own when to search and often makes three or four search calls per turn.\n\nWhich retrieval strategy fits these requirements?",
+ "options": [
+  "Keep agentic search but cap it at two tool calls per turn, letting the agent pick its search terms from the caller's words.",
+  "Run one embedding search against an AI Search index before the model call and put the top chunks in the prompt.",
+  "Load every baggage and fare-rule article into the system prompt so that no search is needed while the call is live.",
+  "Turn on extended thinking so the agent plans one precise search query before each of its tool calls."
+ ],
+ "source_explanation": "Agentic, just-in-time retrieval is flexible but slower: each extra search is another model step and tool call.\n\nWhen the content is stable and the latency budget is tight, retrieving once with an embedding search before the model call gives the model relevant context in a single pass. The weekly republish fits a Delta Sync index that is synced after each release.\n\nIn practice: choose up-front retrieval when speed matters more than open-ended exploration and the corpus does not change between requests.\n\nResources:\n• [Anthropic Engineering — Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)\n• [Databricks Docs — Databricks AI Search](https://docs.databricks.com/aws/en/ai-search/ai-search)",
+ "source_url": "",
+ "references": [
+  "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Context-Engineer-Associate-Exam-Guide-August-2026.pdf",
+  "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+  "https://docs.databricks.com/aws/en/ai-search/ai-search"
+ ],
+ "stem_ja": "格安航空会社がコールセンター向けの音声アシスタントを構築しています。発話の各ターンには約1秒以内に応答する必要があります。回答には、週に1回再公開される3万件の手荷物と運賃規則の記事を使用します。\n\n試作エージェントは検索のタイミングを自ら判断し、1ターンで3〜4回検索することがよくあります。\n\nこの要件に合う検索戦略はどれですか。",
+ "options_ja": [
+  "エージェントによる検索を維持し、呼び出し回数を1ターン2回までに制限します。検索語は発信者の言葉からエージェントが選びます。",
+  "モデルを呼び出す前にAI Searchインデックスに対して埋め込み検索を1回実行し、上位のチャンクをプロンプトに含めます。",
+  "通話中の検索を不要にするため、手荷物と運賃規則のすべての記事をシステムプロンプトに読み込みます。",
+  "拡張思考を有効にし、各ツール呼び出しの前にエージェントが正確な検索クエリを1つ計画するようにします。"
+ ],
+ "explanation_ja": "安定したFAQに厳しい応答時間制限がある場合、モデル呼び出し前の1回の検索で必要な文書を渡す構成が適しています。エージェントに検索を繰り返し判断させると、モデルとツールの往復が増えて遅延します。週次更新は更新後にインデックスを同期し、検索経路は簡潔に保ちます。",
+ "distractors_ja": [
+  "回数を減らしても、検索判断を含む複数の往復が残ります。約1秒という制約には、検索を先に1回行う構成のほうが適します。",
+  "既知のコーパスから先に必要な情報を取得するため、複数回の探索を避けられます。",
+  "3万記事をすべて渡すと、入力サイズと費用が増え、必要な情報への集中も難しくなります。",
+  "思考と複数のツール呼び出しが追加されます。低遅延の定型照会という要件に合いません。"
+ ],
+ "validation": "提供されたMock Exam 3 問3。英語原文・選択肢と正答キーを維持。日本語訳・学習用解説を追加。"
+}

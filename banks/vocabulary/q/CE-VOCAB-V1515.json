@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nin-context",
+ "stem_ja": "「in-context」の意味として最も適切なものを選んでください。",
+ "options": [
+  "意図・ユーザーの目的",
+  "中間の・途中段階の",
+  "モデルへ渡すコンテキスト内の",
+  "契約・契約書・契約上の"
+ ],
+ "options_ja": [
+  "意図・ユーザーの目的",
+  "中間の・途中段階の",
+  "モデルへ渡すコンテキスト内の",
+  "契約・契約書・契約上の"
+ ],
+ "explanation_ja": "in-context ＝ モデルへ渡すコンテキスト内の。\ncontextは今回渡す文脈、historyは履歴、memoryは選び保存・再取得する記憶。",
+ "distractors_ja": [
+  "これは intent の意味です。in-context は「モデルへ渡すコンテキスト内の」です。",
+  "これは intermediate の意味です。in-context は「モデルへ渡すコンテキスト内の」です。",
+  "正解。in-context は「モデルへ渡すコンテキスト内の」です。",
+  "これは contract の意味です。in-context は「モデルへ渡すコンテキスト内の」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

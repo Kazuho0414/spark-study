@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nequipment",
+ "stem_ja": "「equipment」の意味として最も適切なものを選んでください。",
+ "options": [
+  "手順・処理手続き",
+  "現場での保守・作業支援",
+  "構成要素・コンポーネント",
+  "設備・機器"
+ ],
+ "options_ja": [
+  "手順・処理手続き",
+  "現場での保守・作業支援",
+  "構成要素・コンポーネント",
+  "設備・機器"
+ ],
+ "explanation_ja": "equipment ＝ 設備・機器。",
+ "distractors_ja": [
+  "これは procedure の意味です。equipment は「設備・機器」です。",
+  "これは field-service の意味です。equipment は「設備・機器」です。",
+  "これは component の意味です。equipment は「設備・機器」です。",
+  "正解。equipment は「設備・機器」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nretain",
+ "stem_ja": "「retain」の意味として最も適切なものを選んでください。",
+ "options": [
+  "検索して情報を取り出す",
+  "保持する・記憶して残す",
+  "文章を別の言語へ変換する",
+  "関連性の低い情報を削除する"
+ ],
+ "options_ja": [
+  "検索して情報を取り出す",
+  "保持する・記憶して残す",
+  "文章を別の言語へ変換する",
+  "関連性の低い情報を削除する"
+ ],
+ "explanation_ja": "retain ＝ 保持する・記憶して残す。\nretrieve＝取り出す、retain＝保持する。取得と保持を混同しない。",
+ "distractors_ja": [
+  "こちらはretrieve（検索して取り出す）です。retainは取り出した後も保持することです。",
+  "正解。retain は「保持する・記憶して残す」です。",
+  "こちらはtranslate（翻訳する）です。",
+  "こちらはdiscard/filter out（破棄・除外する）です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}

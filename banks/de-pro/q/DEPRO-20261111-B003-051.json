@@ -1,0 +1,49 @@
+{
+ "stem": "Assume columns = [\"account_age\", \"time_since_last_seen\", \"app_rating\"] and df.customer_id has type LONG.\n\nA production MLflow model has been loaded as a Spark UDF. It accepts the feature columns `account_age`, `time_since_last_seen`, and `app_rating`, and returns one `DOUBLE` prediction.\n\nWhich code produces a DataFrame with the schema `customer_id LONG, predictions DOUBLE`?",
+ "options": [
+  "A.\n\n```\ndf.map(lambda x: model(x[columns])).select(\"customer_id, predictions\")\n```",
+  "B.\n\n```\ndf.select(\n    \"customer_id\",\n    model(*columns).alias(\"predictions\")\n)\n```",
+  "C.\n\n```\nmodel.predict(df, columns)\n```",
+  "D.\n\n```\ndf.apply(model, columns).select(\"customer_id, predictions\")\n```"
+ ],
+ "stem_ja": "columns = [\"account_age\", \"time_since_last_seen\", \"app_rating\"]とし、df.customer_idの型はLONGとします。\n\n本番のMLflowモデルをSpark UDFとして読み込みました。このモデルはaccount_age、time_since_last_seen、app_ratingの特徴量列を受け取り、DOUBLE型の予測を1つ返します。\n\ncustomer_id LONG, predictions DOUBLEというスキーマのDataFrameを作るコードはどれですか。",
+ "options_ja": [
+  "```\ndf.map(lambda x: model(x[columns])).select(\"customer_id, predictions\")\n```",
+  "```\ndf.select(\n    \"customer_id\",\n    model(*columns).alias(\"predictions\")\n)\n```",
+  "```\nmodel.predict(df, columns)\n```",
+  "```\ndf.apply(model, columns).select(\"customer_id, predictions\")\n```"
+ ],
+ "explanation_ja": "Spark UDFはColumn式として呼び出せるため、selectの中でmodel(*columns)を評価します。*は特徴量名リストを個々の引数へ展開し、aliasで出力名をpredictionsにします。customer_idを併せて選べば要求された2列になります。pandasのapplyや通常モデルのpredictとは呼び方が異なります。",
+ "distractors_ja": [
+  "PySpark DataFrameにこの形のmapはなく、文字列1つの\"customer_id, predictions\"も2列の選択にはなりません。",
+  "Spark UDFを列式として使い、必要なIDと別名付き予測列だけを選択できます。",
+  "読み込んだものはSpark UDFであり、この形でDataFrameを受け取る通常のpredictメソッドではありません。",
+  "PySpark DataFrameはpandasのようなapply(model, columns)を提供しません。"
+ ],
+ "source_url": "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.select.html",
+ "references": [
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.select.html",
+  "https://mlflow.org/docs/latest/python_api/mlflow.pyfunc.html",
+  "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.Column.alias.html",
+  "https://docs.databricks.com/aws/en/mlflow/models"
+ ],
+ "images": [],
+ "validation": "提供された問題を日本語化し、正解・解説を点検。公式日英資料の用語を参考にした独自訳。",
+ "revision": {
+  "id": "DEPRO-JA-20261111",
+  "reason": "未定義だったcolumnsの内容とcustomer_idの型を前提に追記し、コード候補を実行可能・要求スキーマと整合する形に明確化。",
+  "original_correct": [
+   "B"
+  ],
+  "original_stem": "A production MLflow model has been loaded as a Spark UDF. It accepts the feature columns `account_age`, `time_since_last_seen`, and `app_rating`, and returns one `DOUBLE` prediction.\n\nWhich code produces a DataFrame with the schema `customer_id LONG, predictions DOUBLE`?",
+  "original_options": [
+   "A.\n\n```\ndf.map(lambda x: model(x[columns])).select(\"customer_id, predictions\")\n```",
+   "B.\n\n```\ndf.select(\n    \"customer_id\",\n    model(*columns).alias(\"predictions\")\n)\n```",
+   "C.\n\n```\nmodel.predict(df, columns)\n```",
+   "D.\n\n```\ndf.apply(model, columns).select(\"customer_id, predictions\")\n```"
+  ],
+  "sources": [
+   "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.select.html"
+  ]
+ }
+}

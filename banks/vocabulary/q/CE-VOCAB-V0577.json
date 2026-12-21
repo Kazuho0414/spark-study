@@ -1,0 +1,25 @@
+{
+ "stem": "この語彙は何か？\nexamining",
+ "stem_ja": "「examining」の意味として最も適切なものを選んでください。",
+ "options": [
+  "エンジン・実行する基盤",
+  "明確にする・確認質問・明確化",
+  "調査する・試験・検査",
+  "精緻化する・改善して絞る"
+ ],
+ "options_ja": [
+  "エンジン・実行する基盤",
+  "明確にする・確認質問・明確化",
+  "調査する・試験・検査",
+  "精緻化する・改善して絞る"
+ ],
+ "explanation_ja": "examining ＝ 調査する・試験・検査。",
+ "distractors_ja": [
+  "これは engine の意味です。examining は「調査する・試験・検査」です。",
+  "これは clarifying の意味です。examining は「調査する・試験・検査」です。",
+  "正解。examining は「調査する・試験・検査」です。",
+  "これは refining の意味です。examining は「調査する・試験・検査」です。"
+ ],
+ "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+}
