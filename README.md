@@ -10,13 +10,22 @@
 - 同期・インポートにも同じ再編処理を適用。教材本文は保存・同期ペイロードに重複して入れない。個人の履歴とバックアップは公開リポジトリへ含めない。
 - 複数選択は25問。既存の採点保留2問を保持し、期限・苦手復習と正答率から除外する。
 
-## 問題集一覧と教材の分割（第1段階）
+## 1ページ構成と問題文の後読み（第1〜3段階）
 
-- `index.html` は問題集一覧。各問題集の通常出題数と、端末内の記録から途中の演習・完了回数・回答済み問題数・最終学習日を表示する。記録は読み取るだけで変更しない。
-- Spark の演習は `spark.html` へ移動。各ページの上部に「一覧」リンクを追加。
-- `banks/` は `tools/split-banks.mjs` が生成する分割版の教材。`catalog.json`（一覧）、`{教材}/index.json`（正解・分野・出題計画など採点と復習に使う索引）、`{教材}/q/{問題ID}.json`（問題文・選択肢・訳・解説）。Spark の日本語解説は本文の `feedback_ja` に入る。
-- この段階では演習ページは従来どおり `*-bank.js` を読み込み、保存形式・同期は変更していない。`banks/` は次の段階で演習開始時に必要な問題だけを取得するために使う。
-- `banks/` は手で編集しない。教材を直したら `node tools/split-banks.mjs` で再生成し、`node tools/split-banks.mjs --check` で全問の本文・選択肢・正解・出題計画が元と一致することを確認する。
+- 入口は `index.html` だけ。ハッシュなしで問題集一覧、`index.html#spark`・`#de-pro`・`#context-engineer`・`#data-analyst`・`#vocabulary` でその問題集の演習を開く。見出し・メニュー・CSS・スクリプトの読み込み順は旧ページと同じ。問題集を切り替えるとページを読み直す。
+- 旧 `spark.html`・`de-pro.html`・`context-engineer.html`・`data-analyst.html`・`vocabulary.html` は `index.html#…` へ転送するだけのページ。ブックマークはそのまま使える。
+- 一覧は端末内の記録から途中の演習・完了回数・回答済み問題数・最終学習日を表示する。記録は読み取るだけで変更しない。
+- 演習は各教材の索引 `banks/{教材}/index.js`（正解・分野・出題計画・語彙の詳細の一部）だけで起動し、問題文・選択肢・訳・解説は `banks/{教材}/q/{問題ID}.json` から、問題・結果・解説の画面を開くときにその回の分だけ取得する（`study-bodies.js`、`study-guards.js`）。取得できないときは再試行ボタンを表示し、記録は変更しない。
+- 保存形式（`study-library-v1`）とクラウドの保存先・形式は変更していない。公開版の教材と同じ保存コピーは、検証後のJSONのハッシュ（`study-body-hash.js`、索引の `validated_hash`）で見分ける。Data Analyst の本文は古いタブのため保存データに引き続き残す（保存済みの本文をそのまま書き戻す）。記録のバックアップには公開教材の本文を含めない。
+- 5つの演習アプリで全く同じ関数は `study-app-core.js`（5つ共通）と `study-exam-core.js`（試験4つ共通）に置き、違う関数だけを各アプリ（`app.js`・`depro-app.js`・`ce-app.js`・`da-app.js`・`vocab-app.js`）に残す。表示設定と同期は `study-display.js`・`study-sync.js`。
+- `banks/` は手で編集しない。教材の原本は引き続き `*-bank.js`・`*-plan.js`・`feedback-ja.js`（演習ページはもう読み込まない）。直したら `node tools/split-banks.mjs` で再生成し、`node tools/split-banks.mjs --check` で一致を確認する。
+
+### 検証
+
+- `node tests/scenario.cjs <URL> <出力.json>`：5教材の主な画面（ホーム・復習・分析・履歴・記録、演習、提出、結果、復習、中断・再開など）を固定の時計と乱数で操作し、画面と保存データを記録する。`ROUTES` 環境変数でページの場所を変えられる。
+- `node tests/compare.cjs a.json b.json`：2つの記録を比べる。
+- `node tests/compat.cjs <origin>`：`<origin>/old/` に公開版、`<origin>/new/` にこの版を置き、同じブラウザー内で旧版と新版を行き来して、履歴の保持・Data Analyst本文の保持・クラウド送信内容と統合結果の一致・バックアップの読込を確認する。
+- どれも使い捨てのブラウザープロファイルだけを使い、本人の記録には触れない。
 
 公開先: https://kazuho0414.github.io/spark-study/
 

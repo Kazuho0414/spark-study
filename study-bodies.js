@@ -69,7 +69,7 @@ function guard(name,idsFor){
   if(app)app.innerHTML='<section class="card"><p class="muted">問題文を読み込んでいます…（'+ids.length+'問）</p></section>';
   load(ids).then(()=>{if(mine===ticket)original.apply(this,args);},error=>{
    if(mine!==ticket||!app)return;
-   app.innerHTML='<section class="card"><p class="notice">'+String(error.message).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';')+'</p><p>通信を確認して、もう一度お試しください。</p><button id="bodyRetry" class="primary">もう一度読み込む</button></section>';
+   app.innerHTML='<section class="card"><p class="notice">問題文を取得できませんでした（'+String(error.message).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';')+'）。</p><p>通信を確認して、もう一度お試しください。記録はそのまま残っています。</p><button id="bodyRetry" class="primary">もう一度読み込む</button></section>';
    document.getElementById('bodyRetry').onclick=()=>root[name].apply(this,args);
   });
  };
