@@ -21,5 +21,17 @@
   "これは catalog-search の意味です。hybrid search は「キーワードとベクトルの結果を組み合わせる検索」です。"
  ],
  "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
- "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "word_detail": {
+  "example": "Use hybrid search to execute ANN and full-text retrieval in one request and return a fused ranking.",
+  "source": "新模試2 問2・選択肢C",
+  "risk_note": "一般的な内容説明。明示的な否定・限定・比較条件のタグは付けていない。",
+  "confusion_note": "semantic/vector検索、keyword/full-text検索、hybrid検索の役割を区別する。",
+  "option_sources": [
+   "semantic search",
+   null,
+   "keyword search",
+   "catalog-search"
+  ]
+ }
 }

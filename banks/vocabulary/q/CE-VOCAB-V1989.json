@@ -21,5 +21,17 @@
   "正解。except は「〜を除いて・ただし〜の場合を除く」です。"
  ],
  "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
- "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "word_detail": {
+  "example": "…The orchestrator does nothing with the file except save it to a Unity Catalog volume, but it must check that every episode translates character and place names the same way as the season glossary.",
+  "source": "新模試3 問11・問題文",
+  "risk_note": "否定・限定・例外・必須条件を読み落とすと選択の向きが逆になる。",
+  "confusion_note": "大きな混同候補を個別指定していない。意味・語形は原文例で確認する。",
+  "option_sources": [
+   "exclusively",
+   "every",
+   "user-scoped",
+   null
+  ]
+ }
 }

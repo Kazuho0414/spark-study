@@ -21,5 +21,17 @@
   "これは executed-span の意味です。provenance は「出所・来歴・情報の由来」です。"
  ],
  "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
- "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "word_detail": {
+  "example": "Summarize span 2’s structured obligations because span 1 must remain verbatim for direct quotations and audit provenance, while span 3 already incorporates the obligation analysis into its validation outcomes.",
+  "source": "新模試1 問13・選択肢B",
+  "risk_note": "一般的な内容説明。明示的な否定・限定・比較条件のタグは付けていない。",
+  "confusion_note": "lineage/provenanceは来歴、citationは回答の出典、referenceは参照先。",
+  "option_sources": [
+   null,
+   "citation",
+   "memo-generation",
+   "executed-span"
+  ]
+ }
 }

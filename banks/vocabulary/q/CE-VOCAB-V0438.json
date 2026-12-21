@@ -21,5 +21,17 @@
   "これは otherwise の意味です。whenever は「〜するときはいつでも」です。"
  ],
  "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
- "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "word_detail": {
+  "example": "Restart the entire flat task list whenever any facility inspection fails, discarding partial execution state between attempts.",
+  "source": "新模試1 問20・選択肢B",
+  "risk_note": "前後関係、期間、またぐ範囲、対象内に収まるかを確認する。",
+  "confusion_note": "大きな混同候補を個別指定していない。意味・語形は原文例で確認する。",
+  "option_sources": [
+   "if",
+   null,
+   "although",
+   "otherwise"
+  ]
+ }
 }

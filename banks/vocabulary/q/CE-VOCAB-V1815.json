@@ -21,5 +21,17 @@
   "これは condenses の意味です。best addresses は「問題に最も適切に対処する」です。"
  ],
  "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
- "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "word_detail": {
+  "example": "Which change to the agent boundaries best addresses this pattern?",
+  "source": "新模試1 問10・問題文",
+  "risk_note": "対象範囲・期間・処理時機・比較の条件を取り違えない。",
+  "confusion_note": "大きな混同候補を個別指定していない。意味・語形は原文例で確認する。",
+  "option_sources": [
+   "Custom Agents",
+   null,
+   "Delta Lake",
+   "condenses"
+  ]
+ }
 }

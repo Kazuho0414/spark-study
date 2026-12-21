@@ -21,5 +21,17 @@
   "正解。regardless of は「〜に関係なく・〜にかかわらず」です。"
  ],
  "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
- "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "word_detail": {
+  "example": "The engineer reproduces this behavior across investigations: reasoning is effective within a session, but subsequent sessions lose the accumulated conclusions regardless of which analyst returns.",
+  "source": "新模試1 問36・問題文",
+  "risk_note": "否定・限定・比較の境界や適用時点が答えを左右する。表現をひとまとまりで読む。",
+  "confusion_note": "大きな混同候補を個別指定していない。意味・語形は原文例で確認する。",
+  "option_sources": [
+   null,
+   null,
+   null,
+   null
+  ]
+ }
 }

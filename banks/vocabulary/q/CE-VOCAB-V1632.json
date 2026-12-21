@@ -21,5 +21,17 @@
   "これは date-range の意味です。user-memory は「利用者に関する長期の記憶」です。"
  ],
  "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
- "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "word_detail": {
+  "example": "Query Lakebase using exact predicates on `user_id`, `session_id`, and `preference_category`, because combining these attributes provides the most precise user-memory lookup.",
+  "source": "新模試1 問28・選択肢D",
+  "risk_note": "一般的な内容説明。明示的な否定・限定・比較条件のタグは付けていない。",
+  "confusion_note": "checkpointは実行・スレッド状態、長期memoryは次の対話でも使う事実。",
+  "option_sources": [
+   null,
+   "post-filtering",
+   null,
+   "date-range"
+  ]
+ }
 }

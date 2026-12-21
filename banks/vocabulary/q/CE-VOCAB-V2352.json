@@ -21,5 +21,17 @@
   "これは source-specific の意味です。as of は「〜時点の」です。"
  ],
  "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
- "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "word_detail": {
+  "example": "Have the coordinator read the table's current version once and pass it in every brief, so each sub-agent queries with VERSION AS OF that value.",
+  "source": "新模試3 問7・選択肢C",
+  "risk_note": "否定・限定・比較の境界や適用時点が答えを左右する。表現をひとまとまりで読む。",
+  "confusion_note": "語ごとの直訳ではなく熟語全体の条件を確認。この作用は主に誤読リスク側で評価している。",
+  "option_sources": [
+   "contract",
+   "low-stock",
+   null,
+   "source-specific"
+  ]
+ }
 }

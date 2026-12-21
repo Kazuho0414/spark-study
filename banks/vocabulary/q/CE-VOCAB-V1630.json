@@ -21,5 +21,17 @@
   "絞り込みをしていない状態です。filteringでは条件で候補を除きます。"
  ],
  "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
- "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "word_detail": {
+  "example": "Combine AI Search similarity ranking with structured post-filtering, because hybrid retrieval improves recall for time-bounded Lakebase queries.",
+  "source": "新模試1 問28・選択肢A",
+  "risk_note": "否定・限定・比較の境界や適用時点が答えを左右する。表現をひとまとまりで読む。",
+  "confusion_note": "filterは候補の除外、rankは順序、rerankは取得候補の再順位付け。",
+  "option_sources": [
+   null,
+   null,
+   null,
+   null
+  ]
+ }
 }

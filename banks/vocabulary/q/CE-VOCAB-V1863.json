@@ -21,5 +21,17 @@
   "これは vector index の意味です。metadata filter は「メタデータの値による絞り込み」です。"
  ],
  "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
- "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "word_detail": {
+  "example": "Search the memory embeddings through AI Search with a date-range metadata filter, because prefiltered semantic search is the preferred mechanism for time-bounded memory retrieval.",
+  "source": "新模試1 問28・選択肢C",
+  "risk_note": "一般的な内容説明。明示的な否定・限定・比較条件のタグは付けていない。",
+  "confusion_note": "schemaは構造仕様、metadataは意味・属性情報、contentは実際の内容。",
+  "option_sources": [
+   "query-embedding",
+   "embedding model",
+   null,
+   "vector index"
+  ]
+ }
 }

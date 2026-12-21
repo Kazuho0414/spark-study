@@ -22,5 +22,17 @@
  ],
  "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
  "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
- "retired": true
+ "retired": true,
+ "word_detail": {
+  "example": "…Available Unity Catalog assets include: a wide raw ingestion table with 200 undocumented columns updated hourly; a curated, documented `store_daily_sales` view with business-friendly column names; a parameterized query `top_products_by_region(region, start_date, end_date)`; and a…",
+  "source": "再編前の新模試2 問26・問題文",
+  "risk_note": "否定・限定・例外・必須条件を読み落とすと選択の向きが逆になる。",
+  "confusion_note": "大きな混同候補を個別指定していない。意味・語形は原文例で確認する。",
+  "option_sources": [
+   "unaffected",
+   null,
+   "unchanged",
+   "uninterrupted"
+  ]
+ }
 }

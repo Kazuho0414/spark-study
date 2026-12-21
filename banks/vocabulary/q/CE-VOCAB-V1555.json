@@ -21,5 +21,17 @@
   "正解。full-text は「全文の・キーワードによる全文検索」です。"
  ],
  "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
- "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "word_detail": {
+  "example": "Run full-text search, then use the Databricks reranker with ANN to produce a hybrid result ranking.",
+  "source": "新模試2 問2・選択肢B",
+  "risk_note": "一般的な内容説明。明示的な否定・限定・比較条件のタグは付けていない。",
+  "confusion_note": "全文検索はキーワードによる照合。「全文をすべてモデルに渡す」とは異なる。",
+  "option_sources": [
+   "similarity search",
+   "recall-testing",
+   "hybrid search",
+   null
+  ]
+ }
 }

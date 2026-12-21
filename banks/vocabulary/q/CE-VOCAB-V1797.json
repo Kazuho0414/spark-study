@@ -21,5 +21,17 @@
   "この説明ではありません。「毎ターン・すべての対話ターンで」という意味を押さえます。"
  ],
  "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
- "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "word_detail": {
+  "example": "…On every turn, it uses semantic search over that index to reconstruct conversational context.",
+  "source": "新模試1 問31・問題文",
+  "risk_note": "否定・限定・例外・必須条件を読み落とすと選択の向きが逆になる。",
+  "confusion_note": "大きな混同候補を個別指定していない。意味・語形は原文例で確認する。",
+  "option_sources": [
+   null,
+   null,
+   null,
+   null
+  ]
+ }
 }

@@ -21,5 +21,17 @@
   "これは moderately-scoped の意味です。patient-scoped は「患者を指定して対象範囲を限定した」です。"
  ],
  "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
- "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "word_detail": {
+  "example": "Implement just-in-time agentic retrieval through a tool that executes a parameterized, patient-scoped query against the Delta table during inference.",
+  "source": "新模試1 問16・選択肢B",
+  "risk_note": "対象範囲・期間・処理時機・比較の条件を取り違えない。",
+  "confusion_note": "scope＝対象範囲、space＝領域やGenieの設定単位。綴りと用途を区別する。",
+  "option_sources": [
+   null,
+   null,
+   "broadly-scoped",
+   "moderately-scoped"
+  ]
+ }
 }

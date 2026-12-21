@@ -21,5 +21,17 @@
   "正解。asynccheckpointer は「非同期でチェックポイントを保存するものを指す原資料の表記」です。"
  ],
  "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
- "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "word_detail": {
+  "example": "Construct `AsyncCheckpointer` with the async pool, execute `await checkpointer.setup()`, set its `connection_string` parameter to the Lakebase PostgreSQL endpoint, and pass it to `graph.compile()`.",
+  "source": "新模試1 問40・選択肢B",
+  "risk_note": "プロセス終了・再起動・スレッドをまたぐ状態保持の条件を確認する。",
+  "confusion_note": "教材に出る識別名。名称だけでなく保存先・寿命・同期／非同期を区別する。名称の実在・推奨仕様を保証する採点ではない。",
+  "option_sources": [
+   null,
+   null,
+   null,
+   null
+  ]
+ }
 }

@@ -21,5 +21,17 @@
   "これは faithfulness の意味です。accurate は「正確な・正確に・正確性」です。"
  ],
  "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
- "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "word_detail": {
+  "example": "…When evaluated independently with the complete context supplied manually, each specialist produces accurate results.",
+  "source": "新模試1 問6・問題文",
+  "risk_note": "一般的な内容説明。明示的な否定・限定・比較条件のタグは付けていない。",
+  "confusion_note": "accurate/correctは正しさ、relevantは質問との関連性。もっともらしさとも分ける。",
+  "option_sources": [
+   null,
+   "relevant",
+   "plausible",
+   "faithfulness"
+  ]
+ }
 }

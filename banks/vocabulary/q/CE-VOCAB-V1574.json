@@ -22,5 +22,17 @@
  ],
  "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
  "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
- "retired": true
+ "retired": true,
+ "word_detail": {
+  "example": "…The team runs this classification step on a very high volume of tickets per hour and needs to minimize latency and token cost per call while keeping accuracy acceptable for a well-structured task.",
+  "source": "再編前の新模試2 問19・問題文",
+  "risk_note": "比較・代替・対照のどちらを選ぶ記述か確認する。",
+  "confusion_note": "volumeは量またはUC Volumes、tableは表またはDBテーブル。",
+  "option_sources": [
+   null,
+   "latency-sensitive",
+   "volume-level",
+   "latency"
+  ]
+ }
 }

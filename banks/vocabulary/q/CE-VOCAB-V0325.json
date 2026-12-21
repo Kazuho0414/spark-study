@@ -21,5 +21,17 @@
   "これは conclude の意味です。volume は「ボリューム・量・UC Volumes」です。"
  ],
  "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
- "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "word_detail": {
+  "example": "At production document volumes, this context reaches capacity before the orchestrator has processed all results.",
+  "source": "新模試1 問9・問題文",
+  "risk_note": "一般的な内容説明。明示的な否定・限定・比較条件のタグは付けていない。",
+  "confusion_note": "volumeは量またはUC Volumes、tableは表またはDBテーブル。",
+  "option_sources": [
+   "profile",
+   null,
+   "volatility",
+   "conclude"
+  ]
+ }
 }

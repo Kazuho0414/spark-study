@@ -21,5 +21,17 @@
   "この説明ではありません。「同時に」という意味を押さえます。"
  ],
  "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
- "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "word_detail": {
+  "example": "Execute every stage simultaneously through parallel decomposition to eliminate delays imposed by sequential execution.",
+  "source": "新模試1 問2・選択肢D",
+  "risk_note": "処理順序・継続・依存する入力を取り違えない。",
+  "confusion_note": "大きな混同候補を個別指定していない。意味・語形は原文例で確認する。",
+  "option_sources": [
+   null,
+   null,
+   null,
+   null
+  ]
+ }
 }

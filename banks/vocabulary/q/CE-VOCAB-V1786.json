@@ -21,5 +21,17 @@
   "この説明ではありません。「〜の代わりに」という意味を押さえます。"
  ],
  "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
- "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "word_detail": {
+  "example": "Introduce checkpointing that persists successful stage outputs and resumes execution from the last valid checkpoint instead of restarting the entire sequence.",
+  "source": "新模試1 問2・選択肢E",
+  "risk_note": "否定・限定・比較の境界や適用時点が答えを左右する。表現をひとまとまりで読む。",
+  "confusion_note": "語ごとの直訳ではなく熟語全体の条件を確認。この作用は主に誤読リスク側で評価している。",
+  "option_sources": [
+   null,
+   null,
+   null,
+   null
+  ]
+ }
 }

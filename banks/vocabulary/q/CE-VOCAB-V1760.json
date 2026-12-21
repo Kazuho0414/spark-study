@@ -22,5 +22,17 @@
  ],
  "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
  "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
- "retired": true
+ "retired": true,
+ "word_detail": {
+  "example": "No, the heuristic is insufficient — it assumes relevance correlates with recency, but this task has long-lived early constraints that stay relevant regardless of age; a content-aware compaction approach that identifies and preserves durable facts, not just recent ones, is needed…",
+  "source": "再編前の新模試2 問39・選択肢A",
+  "risk_note": "一般的な内容説明。明示的な否定・限定・比較条件のタグは付けていない。",
+  "confusion_note": "schemaは構造仕様、metadataは意味・属性情報、contentは実際の内容。",
+  "option_sources": [
+   "intent-aware",
+   "hard-coded",
+   null,
+   "constrain"
+  ]
+ }
 }

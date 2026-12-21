@@ -21,5 +21,17 @@
   "これは history の意味です。knowledge-store は「知識を保存する仕組み・保存先」です。"
  ],
  "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
- "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "word_detail": {
+  "example": "Define “rates desk,” “bps,” and “last fixing” through knowledge-store SQL filters and measures so Genie applies their associated logic when interpreting questions.",
+  "source": "新模試1 問39・選択肢B",
+  "risk_note": "一般的な内容説明。明示的な否定・限定・比較条件のタグは付けていない。",
+  "confusion_note": "storeは保存先・保存、cacheは再利用用の一時保持、archiveは参照用の保管。",
+  "option_sources": [
+   null,
+   "restore",
+   "fresh",
+   "history"
+  ]
+ }
 }

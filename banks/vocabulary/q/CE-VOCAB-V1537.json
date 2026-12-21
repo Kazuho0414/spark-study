@@ -22,5 +22,17 @@
  ],
  "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
  "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
- "retired": true
+ "retired": true,
+ "word_detail": {
+  "example": "…In session 2, a new chat on a later day, the user asks for recipe recommendations and the agent suggests a shrimp dish, because session 1's content is gone and the agent has no cross-session memory for this user — the allergy was only captured in that session's transient conversa…",
+  "source": "再編前の新模試2 問29・問題文",
+  "risk_note": "対象範囲・期間・処理時機・比較の条件を取り違えない。",
+  "confusion_note": "大きな混同候補を個別指定していない。意味・語形は原文例で確認する。",
+  "option_sources": [
+   null,
+   "pre-inference",
+   null,
+   "pre-retrieval"
+  ]
+ }
 }

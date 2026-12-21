@@ -22,5 +22,17 @@
  ],
  "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
  "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
- "retired": true
+ "retired": true,
+ "word_detail": {
+  "example": "Both configurations illustrate the same risk, under-retrieval, because in both cases the agent fails to use all of the user's available historical data to its full potential.",
+  "source": "再編前の新模試2 問32・選択肢A",
+  "risk_note": "前後関係、期間、またぐ範囲、対象内に収まるかを確認する。",
+  "confusion_note": "取得不足・過剰取得・取得の実行時機を区別する。retrievalは取得で、retentionの保持とは異なる。",
+  "option_sources": [
+   null,
+   null,
+   null,
+   null
+  ]
+ }
 }

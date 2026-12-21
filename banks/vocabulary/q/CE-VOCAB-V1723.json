@@ -21,5 +21,17 @@
   "これは legal-document の意味です。policy-document は「規程や方針を記した文書」です。"
  ],
  "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
- "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "word_detail": {
+  "example": "…The system prompt says nothing about earlier refunds, the agent has six tools, the retrieved policy documents do not mention this booking, and the session is only 9,000 tokens long.",
+  "source": "新模試2 問16・問題文",
+  "risk_note": "一般的な内容説明。明示的な否定・限定・比較条件のタグは付けていない。",
+  "confusion_note": "sourceは情報源、document/corpusは文書、indexは検索用構造。",
+  "option_sources": [
+   null,
+   "document",
+   "source",
+   "legal-document"
+  ]
+ }
 }

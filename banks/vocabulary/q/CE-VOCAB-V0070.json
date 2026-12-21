@@ -21,5 +21,17 @@
   "これは vector の意味です。search は「検索する・検索」です。"
  ],
  "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
- "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "word_detail": {
+  "example": "…All three agents access the same up-to-date Databricks AI Search index.",
+  "source": "新模試1 問1・問題文",
+  "risk_note": "一般的な内容説明。明示的な否定・限定・比較条件のタグは付けていない。",
+  "confusion_note": "semantic/vector検索、keyword/full-text検索、hybrid検索の役割を区別する。",
+  "option_sources": [
+   "store",
+   "serve",
+   null,
+   "vector"
+  ]
+ }
 }

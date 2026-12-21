@@ -21,5 +21,17 @@
   "これは retrieval-infrastructure の意味です。retrieval-augmented は「検索で取得した情報を加えて補強した」です。"
  ],
  "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
- "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "word_detail": {
+  "example": "Store the capability instructions in a retrieval-augmented index and insert the highest-ranked block into the user message at query time.",
+  "source": "新模試1 問26・選択肢D",
+  "risk_note": "一般的な内容説明。明示的な否定・限定・比較条件のタグは付けていない。",
+  "confusion_note": "取得不足・過剰取得・取得の実行時機を区別する。retrievalは取得で、retentionの保持とは異なる。",
+  "option_sources": [
+   "highest-ranked",
+   "retrieval-index",
+   null,
+   "retrieval-infrastructure"
+  ]
+ }
 }

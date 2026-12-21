@@ -21,5 +21,17 @@
   "これは sop の意味です。symptom-to-procedure は「症状から対応手順への対応付け」です。"
  ],
  "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
- "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "word_detail": {
+  "example": "Define the agent’s automotive service role in the system prompt; explicitly direct operating-profile lookups by VIN to `service_history` and symptom-to-procedure lookups to `symptom_sop_map`; use AI Search for narrative OEM instructions.",
+  "source": "新模試1 問21・選択肢A",
+  "risk_note": "一般的な内容説明。明示的な否定・限定・比較条件のタグは付けていない。",
+  "confusion_note": "大きな混同候補を個別指定していない。意味・語形は原文例で確認する。",
+  "option_sources": [
+   "operating-profile",
+   "procedure",
+   null,
+   "sop"
+  ]
+ }
 }

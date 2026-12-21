@@ -21,5 +21,17 @@
   "この説明ではありません。「記憶を呼び出す・再現率」という意味を押さえます。"
  ],
  "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
- "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "word_detail": {
+  "example": "Combine AI Search similarity ranking with structured post-filtering, because hybrid retrieval improves recall for time-bounded Lakebase queries.",
+  "source": "新模試1 問28・選択肢A",
+  "risk_note": "一般的な内容説明。明示的な否定・限定・比較条件のタグは付けていない。",
+  "confusion_note": "recallは記憶の取得と評価の再現率、precisionは適合率。文脈で意味を分ける。",
+  "option_sources": [
+   null,
+   null,
+   null,
+   null
+  ]
+ }
 }

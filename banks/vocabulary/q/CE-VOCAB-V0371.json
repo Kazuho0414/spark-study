@@ -21,5 +21,17 @@
   "これは consolidate の意味です。validate は「検証する・妥当性確認」です。"
  ],
  "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
- "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "word_detail": {
+  "example": "…Over dozens of steps, it evaluates validation rules, identifies violations, corrects records, and records the actions taken.",
+  "source": "新模試1 問3・問題文",
+  "risk_note": "一般的な内容説明。明示的な否定・限定・比較条件のタグは付けていない。",
+  "confusion_note": "validは形式・条件に適合、correctは答えが正しい。",
+  "option_sources": [
+   "correct",
+   null,
+   "interrupt",
+   "consolidate"
+  ]
+ }
 }

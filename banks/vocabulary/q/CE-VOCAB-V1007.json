@@ -21,5 +21,17 @@
   "これは permanent の意味です。ann は「距離が近い候補を近似的に探す最近傍探索」です。"
  ],
  "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
- "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "word_detail": {
+  "example": "Combine ANN search with a `LIKE` filter so the filtered vector ranking recovers passages containing the required compound and dosage terms.",
+  "source": "新模試2 問2・選択肢A",
+  "risk_note": "一般的な内容説明。明示的な否定・限定・比較条件のタグは付けていない。",
+  "confusion_note": "semantic/vector検索、keyword/full-text検索、hybrid検索の役割を区別する。",
+  "option_sources": [
+   "name",
+   "transient",
+   null,
+   "permanent"
+  ]
+ }
 }

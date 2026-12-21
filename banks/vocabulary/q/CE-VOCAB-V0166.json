@@ -21,5 +21,17 @@
   "これは package の意味です。separate は「分離する・別々の・別々に」です。"
  ],
  "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
- "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "word_detail": {
+  "example": "…Each agent keeps separate session state, and communication occurs through a shared message bus.",
+  "source": "新模試1 問1・問題文",
+  "risk_note": "処理順序・継続・依存する入力を取り違えない。",
+  "confusion_note": "compose/decompose、combine/separateなど、統合と分解の向きを分ける。",
+  "option_sources": [
+   "combine",
+   "operate",
+   null,
+   "package"
+  ]
+ }
 }

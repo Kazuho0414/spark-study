@@ -21,5 +21,17 @@
   "これは rerun の意味です。evaluation run は「評価を行った1回の実行」です。"
  ],
  "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
- "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "word_detail": {
+  "example": "full_history, because its first run reached 0.95, the highest Correctness score recorded across all nine evaluation runs.",
+  "source": "新模試2 問40・選択肢A",
+  "risk_note": "一般的な内容説明。明示的な否定・限定・比較条件のタグは付けていない。",
+  "confusion_note": "run・call・span・traceは実行の粒度が違う。1依頼に複数回のモデル呼出しがある。",
+  "option_sources": [
+   "evaluation dataset",
+   null,
+   "evaluate",
+   "rerun"
+  ]
+ }
 }

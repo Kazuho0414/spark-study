@@ -61,9 +61,26 @@ function data(id,entry){
  // Packaged material was already validated at startup. Reuse its immutable
  // content instead of rebuilding thousands of question objects on every answer.
  if(raw===current)return current;
+ // A copy taken from this page before every question text arrived is the published edition.
+ if(current&&indexHash(id)&&plain(raw)&&raw.edition===current.edition&&JSON.stringify(raw).includes(root.StudyBodies.HOLD))return current;
  const validated=validateBank(raw);
- return current&&equal(current,validated)?current:validated;
+ return current&&published(id,current,validated)?current:validated;
 }
+// Pages load only each bank's index and fetch question text when it is shown.
+// A saved copy is the published edition when its validated JSON has the
+// published hash; with the full bank loaded, compare the content directly.
+const indexHash=id=>{const dir=root.StudyBodies?.dirOfBank(id);return dir?root.STUDY_INDEX[dir].validated_hash:null;};
+function published(id,current,validated){const h=indexHash(id);return h?root.StudyBodyHash(JSON.stringify(validated))===h:equal(current,validated);}
+// Older tabs without the Data Analyst bank read its text from the saved library.
+// Keep the saved published copy so every write still carries it.
+const retained={};
+function retain(id,raw){
+ const h=indexHash(id);
+ if(!h||id!=='data-analyst-20261215'||!plain(raw)||retained[id]===raw||packaged.some(bank=>bank===raw))return;
+ if(root.StudyBodyHash(JSON.stringify(raw))===h){retained[id]=raw;return;}
+ try{const validated=validateBank(raw);if(root.StudyBodyHash(JSON.stringify(validated))===h)retained[id]=validated;}catch{}
+}
+const savedData=(id,entry)=>indexHash(id)?(id==='data-analyst-20261215'?retained[id]||null:entry.data===packaged.find(bank=>bank.id===id)?null:entry.data):entry.data;
 function normalize(raw){
  if(raw?.schema==='study-bank-record-v1'){const id=raw.bankId,known=id==='spark'?null:packaged.find(b=>b.id===id);if(id!=='spark'&&!known)throw Error('この問題集の教材がありません：'+id);raw={schema:'study-library-v1',banks:{[id]:{data:known,state:raw.state}}};}
  if(raw?.schema!=='study-library-v1')raw={schema:'study-library-v1',banks:{spark:{data:null,state:raw}}};
@@ -71,7 +88,7 @@ function normalize(raw){
  const out={schema:'study-library-v1',banks:{}};
  for(const [id,entry]of Object.entries(raw.banks)){
   if(!safe(id)||!plain(entry))throw Error('問題集の識別子が不正です');
-  const bank=data(id,entry);if(id!=='spark'&&bank.id!==id)throw Error('問題集IDが一致しません');
+  const bank=data(id,entry);if(entry.data)retain(id,entry.data);if(id!=='spark'&&bank.id!==id)throw Error('問題集IDが一致しません');
   out.banks[id]={data:id==='spark'?null:bank,state:LearningEngine.makeEngine(bank).normalizeState(entry.state)};
  }
  for(const bank of bundled)if(!out.banks[bank.id])out.banks[bank.id]={data:bank,state:LearningEngine.makeEngine(bank).emptyState()};
@@ -94,6 +111,7 @@ if(active==='spark')active=newDefault;if(active===LEGACY_M5&&mock5)active='spark
 function storageSnapshot(value){
  return {...value,banks:Object.fromEntries(Object.entries(value.banks).map(([id,entry])=>{
   const current=packaged.find(bank=>bank.id===id);
+  if(id!=='spark'&&indexHash(id))return [id,{...entry,data:savedData(id,entry)}];
   return [id,{...entry,data:id==='spark'||(current&&id!=='data-analyst-20261215'&&equal(current,entry.data))?null:entry.data}];
  }))};
 }
@@ -158,7 +176,7 @@ function merge(base,local,remote){
 }
 root.StudyLibrary={KEY,LEGACY_M5,get error(){return error;},get saveError(){return saveError;},validateBank,normalize,merge,equal,needsMigration,backupBeforeMigration,migrationBackups,
  get active(){return active;},get current(){return data(active,library.banks[active]);},get state(){return clone(library.banks[active].state);},
- cloudSnapshot:value=>storageSnapshot(normalize(value)),snapshot:()=>clone(library),list:()=>Object.entries(library.banks).map(([id,e])=>({id,title:data(id,e).title})),
+ cloudSnapshot:value=>storageSnapshot(normalize(value)),snapshot:()=>clone(library),packagedBank:id=>packaged.find(bank=>bank.id===id),list:()=>Object.entries(library.banks).map(([id,e])=>({id,title:data(id,e).title})),
  capture(s){
   const normalized=LearningEngine.makeEngine(data(active,library.banks[active])).normalizeState(s);
   if(equal(normalized,library.banks[active].state)&&!saveError)return false;

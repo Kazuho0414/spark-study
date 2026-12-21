@@ -22,5 +22,17 @@
  ],
  "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
  "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
- "retired": true
+ "retired": true,
+ "word_detail": {
+  "example": "…Over time, the team observes that important facts stated early in the research process, such as a scope-defining constraint set on day one, are being discarded once the conversation exceeds 20 messages, even though that early constraint remains relevant through the entire multi-d…",
+  "source": "再編前の新模試2 問39・問題文",
+  "risk_note": "一般的な内容説明。明示的な否定・限定・比較条件のタグは付けていない。",
+  "confusion_note": "scope＝対象範囲、space＝領域やGenieの設定単位。綴りと用途を区別する。",
+  "option_sources": [
+   "space",
+   "early",
+   null,
+   "recency"
+  ]
+ }
 }

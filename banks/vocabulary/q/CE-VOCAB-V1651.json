@@ -21,5 +21,17 @@
   "この説明ではありません。「条件に最もよく一致する」という意味を押さえます。"
  ],
  "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
- "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "word_detail": {
+  "example": "Add distinct capability descriptions to each tool’s registry metadata, then match those descriptions against user intent during discovery and expose only the best-matching tool schema.",
+  "source": "新模試1 問41・選択肢A",
+  "risk_note": "対象範囲・期間・処理時機・比較の条件を取り違えない。",
+  "confusion_note": "IDによる厳密な照会と、意味による類似検索を区別する。",
+  "option_sources": [
+   null,
+   null,
+   null,
+   null
+  ]
+ }
 }

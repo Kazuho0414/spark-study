@@ -21,5 +21,17 @@
   "これは available の意味です。necessary は「必要な・不可欠な」です。"
  ],
  "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
- "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "word_detail": {
+  "example": "Add system-prompt instructions directing the agent to retrieve the smallest necessary portion of each asset and limit what enters context.",
+  "source": "新模試1 問4・選択肢B",
+  "risk_note": "対象が全部・片方・1つだけか、条件を満たす範囲を確認する。",
+  "confusion_note": "大きな混同候補を個別指定していない。意味・語形は原文例で確認する。",
+  "option_sources": [
+   null,
+   "eligible",
+   "sufficient",
+   "available"
+  ]
+ }
 }

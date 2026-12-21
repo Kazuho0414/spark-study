@@ -21,5 +21,17 @@
   "cross-sessionの説明です。検索の前後とは別の区分です。"
  ],
  "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
- "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "word_detail": {
+  "example": "…The pipeline consists of input ingestion, pre-retrieval enrichment, context retrieval, prompt construction, and response synthesis.",
+  "source": "新模試2 問12・問題文",
+  "risk_note": "対象範囲・期間・処理時機・比較の条件を取り違えない。",
+  "confusion_note": "取得不足・過剰取得・取得の実行時機を区別する。retrievalは取得で、retentionの保持とは異なる。",
+  "option_sources": [
+   null,
+   null,
+   null,
+   null
+  ]
+ }
 }

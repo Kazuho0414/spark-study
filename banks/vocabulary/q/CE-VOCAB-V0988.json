@@ -21,5 +21,17 @@
   "正解。vetted は「精査する・妥当性を確認した」です。"
  ],
  "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
- "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "word_detail": {
+  "example": "Register trusted example SQL queries for frequently asked treasury questions, using the team’s terminology so matching requests reuse vetted queries.",
+  "source": "新模試1 問39・選択肢A",
+  "risk_note": "一般的な内容説明。明示的な否定・限定・比較条件のタグは付けていない。",
+  "confusion_note": "大きな混同候補を個別指定していない。意味・語形は原文例で確認する。",
+  "option_sources": [
+   "measure",
+   "intended",
+   "filter",
+   null
+  ]
+ }
 }

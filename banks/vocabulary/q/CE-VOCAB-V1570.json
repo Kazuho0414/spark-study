@@ -21,5 +21,17 @@
   "これは add の意味です。ad-hoc は「特定の目的のためにその場で行う・臨時の」です。"
  ],
  "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
- "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "word_detail": {
+  "example": "…For discharge and waiting-time questions not covered by a trusted asset, Genie must remain able to generate ad hoc SQL.",
+  "source": "新模試2 問4・問題文",
+  "risk_note": "一般的な内容説明。明示的な否定・限定・比較条件のタグは付けていない。",
+  "confusion_note": "大きな混同候補を個別指定していない。意味・語形は原文例で確認する。",
+  "option_sources": [
+   "trade-off",
+   "hard-coded",
+   null,
+   "add"
+  ]
+ }
 }

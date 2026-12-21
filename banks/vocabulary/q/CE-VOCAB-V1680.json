@@ -21,5 +21,17 @@
   "これは retrieval-augmented の意味です。retrieval-infrastructure は「情報取得・検索の基盤」です。"
  ],
  "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
- "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "word_detail": {
+  "example": "The team permits a targeted prompt edit, but no complete prompt rewrite or retrieval-infrastructure changes.",
+  "source": "新模試2 問8・問題文",
+  "risk_note": "一般的な内容説明。明示的な否定・限定・比較条件のタグは付けていない。",
+  "confusion_note": "retrieve＝取り出す、retain＝保持する。取得と保持を混同しない。",
+  "option_sources": [
+   "retrieve",
+   null,
+   "retrieval-index",
+   "retrieval-augmented"
+  ]
+ }
 }

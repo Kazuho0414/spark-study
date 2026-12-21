@@ -22,5 +22,17 @@
  ],
  "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
  "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
- "retired": true
+ "retired": true,
+ "word_detail": {
+  "example": "Excessive handoff-compression overhead — the boundaries were drawn too narrowly, creating many handoffs, and the cumulative cost of repeatedly compressing and re-summarizing context at each one now exceeds the cost of running the task with fewer, more broadly-scoped agents.",
+  "source": "再編前の新模試2 問42・選択肢B",
+  "risk_note": "一般的な内容説明。明示的な否定・限定・比較条件のタグは付けていない。",
+  "confusion_note": "compaction/compressionは短縮・整理。要約の読みやすさとタスク継続性を区別する。",
+  "option_sources": [
+   "re-summarizing",
+   "prompt version",
+   null,
+   "shared context"
+  ]
+ }
 }

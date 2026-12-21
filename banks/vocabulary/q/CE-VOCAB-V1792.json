@@ -22,5 +22,17 @@
  ],
  "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
  "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
- "retired": true
+ "retired": true,
+ "word_detail": {
+  "example": "Continue tuning for brevity, since the token-cost problem the engineer originally set out to solve should remain the top priority even if some facts are occasionally dropped.",
+  "source": "再編前の新模試2 問45・選択肢A",
+  "risk_note": "否定・限定・比較の境界や適用時点が答えを左右する。表現をひとまとまりで読む。",
+  "confusion_note": "only ifは必要条件。ifやonlyの位置を含めて限定範囲を確認する。 この条件解釈の影響は主に誤読リスクへ計上。",
+  "option_sources": [
+   null,
+   null,
+   null,
+   null
+  ]
+ }
 }

@@ -22,5 +22,17 @@
  ],
  "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
  "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
- "retired": true
+ "retired": true,
+ "word_detail": {
+  "example": "Tag the authoritative tables as certified in Unity Catalog, and scope the agent's retrieval index and data-access grants to include only those certified assets, excluding the ungoverned derived tables from the agent's retrieval surface.",
+  "source": "再編前の新模試2 問23・選択肢D",
+  "risk_note": "一般的な内容説明。明示的な否定・限定・比較条件のタグは付けていない。",
+  "confusion_note": "grantは許可する／権限の付与。accessはアクセス行為または権限。",
+  "option_sources": [
+   null,
+   "surface",
+   "asset",
+   "data-processing"
+  ]
+ }
 }

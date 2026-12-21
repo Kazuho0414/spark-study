@@ -21,5 +21,17 @@
   "正解。structure は「構造・構造化された」です。"
  ],
  "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
- "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "word_detail": {
+  "example": "Extend the synthesis agent’s input schema to accept a structured context object with separate named fields for citation results and methodology results.",
+  "source": "新模試1 問7・選択肢E",
+  "risk_note": "一般的な内容説明。明示的な否定・限定・比較条件のタグは付けていない。",
+  "confusion_note": "schemaは構造仕様、metadataは意味・属性情報、contentは実際の内容。",
+  "option_sources": [
+   "content",
+   "schema",
+   "metadata",
+   null
+  ]
+ }
 }

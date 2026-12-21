@@ -21,5 +21,17 @@
   "正解。persist は「永続化する・永続的な」です。"
  ],
  "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
- "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "word_detail": {
+  "example": "Introduce checkpointing that persists successful stage outputs and resumes execution from the last valid checkpoint instead of restarting the entire sequence.",
+  "source": "新模試1 問2・選択肢E",
+  "risk_note": "情報の時点・更新頻度・保持期間が要件に合うか確認する。",
+  "confusion_note": "durable/persistentは永続性、static/dynamicは読込・判断の方式。別の軸として区別する。",
+  "option_sources": [
+   null,
+   null,
+   null,
+   null
+  ]
+ }
 }

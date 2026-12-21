@@ -21,5 +21,17 @@
   "これは provide の意味です。remove は「取り除く・削除する」です。"
  ],
  "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
- "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "word_detail": {
+  "example": "Conservative compaction: preserve retrieved snippets verbatim while shortening reasoning traces and removing repetition, accepting a smaller token reduction to retain the exact evidence needed for citations.",
+  "source": "新模試1 問14・選択肢B",
+  "risk_note": "増減・追加・削除の動作がどの対象にかかるか確認する。",
+  "confusion_note": "大きな混同候補を個別指定していない。意味・語形は原文例で確認する。",
+  "option_sources": [
+   null,
+   "resolve",
+   "preserve",
+   "provide"
+  ]
+ }
 }

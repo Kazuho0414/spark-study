@@ -21,5 +21,17 @@
   "これは within の意味です。after は「〜より後で」です。"
  ],
  "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
- "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "word_detail": {
+  "example": "…Repeated restarts after partial failures have made overall runtime unacceptable.",
+  "source": "新模試1 問2・問題文",
+  "risk_note": "前後関係、期間、またぐ範囲、対象内に収まるかを確認する。",
+  "confusion_note": "before/after、prior/subsequentで順序が逆になる。 この条件解釈の影響は主に誤読リスクへ計上。",
+  "option_sources": [
+   null,
+   "before",
+   "during",
+   "within"
+  ]
+ }
 }

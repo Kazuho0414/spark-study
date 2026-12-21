@@ -21,5 +21,17 @@
   "正解。query は「問い合わせ・クエリ・照会可能な」です。"
  ],
  "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
- "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "word_detail": {
+  "example": "Implement just-in-time agentic retrieval through a tool that executes a parameterized, patient-scoped query against the Delta table during inference.",
+  "source": "新模試1 問16・選択肢B",
+  "risk_note": "一般的な内容説明。明示的な否定・限定・比較条件のタグは付けていない。",
+  "confusion_note": "semantic/vector検索、keyword/full-text検索、hybrid検索の役割を区別する。",
+  "option_sources": [
+   "infer",
+   "instruct",
+   "invoke",
+   null
+  ]
+ }
 }

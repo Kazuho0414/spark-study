@@ -21,5 +21,17 @@
   "これは subsequent の意味です。prior-session は「以前のセッション」です。"
  ],
  "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
- "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "word_detail": {
+  "example": "Context distraction, because the lengthy prior-session material causes the model to focus excessively on accumulated context while neglecting its training knowledge.",
+  "source": "新模試1 問32・選択肢A",
+  "risk_note": "対象範囲・期間・処理時機・比較の条件を取り違えない。",
+  "confusion_note": "before/after、prior/subsequentで順序が逆になる。 この条件解釈の影響は主に誤読リスクへ計上。",
+  "option_sources": [
+   null,
+   null,
+   "before",
+   "subsequent"
+  ]
+ }
 }

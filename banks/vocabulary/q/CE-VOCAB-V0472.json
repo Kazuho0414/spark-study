@@ -21,5 +21,17 @@
   "これは insufficient の意味です。incorrect は「誤った・誤って」です。"
  ],
  "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
- "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "word_detail": {
+  "example": "…For broader requests, however, the final memo omits competitor programs identified during the agent’s earlier analysis, associates quoted evidence with incorrect studies, and leaves some fields requiring cross-document reconciliation incomplete.",
+  "source": "新模試1 問10・問題文",
+  "risk_note": "否定・限定・例外・必須条件を読み落とすと選択の向きが逆になる。",
+  "confusion_note": "大きな混同候補を個別指定していない。意味・語形は原文例で確認する。",
+  "option_sources": [
+   null,
+   "unnecessary",
+   "unavailable",
+   "insufficient"
+  ]
+ }
 }

@@ -21,5 +21,17 @@
   "これは user preference の意味です。cross-referenced は「別の節や箇所が相互参照されている」です。"
  ],
  "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
- "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "word_detail": {
+  "example": "…The documents combine narrative background, nested dosage tables with qualifying footnotes, cross-referenced section identifiers, and captions explaining study-design figures.",
+  "source": "新模試2 問1・問題文",
+  "risk_note": "前後関係・頻度・保持期間・対象範囲を確認する。",
+  "confusion_note": "lineage/provenanceは来歴、citationは回答の出典、referenceは参照先。",
+  "option_sources": [
+   "provenance",
+   "citation",
+   null,
+   "user preference"
+  ]
+ }
 }

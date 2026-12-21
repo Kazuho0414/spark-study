@@ -21,5 +21,17 @@
   "これは job の意味です。workflow は「ワークフロー・業務の流れ」です。"
  ],
  "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
- "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "word_detail": {
+  "example": "Raise retry limits and timeout thresholds so the existing sequential workflow can wait longer for upstream data.",
+  "source": "新模試1 問2・選択肢B",
+  "risk_note": "一般的な内容説明。明示的な否定・限定・比較条件のタグは付けていない。",
+  "confusion_note": "taskは目的の仕事、workflow/pipelineは工程、jobは実行単位。",
+  "option_sources": [
+   "task",
+   "pipeline",
+   null,
+   "job"
+  ]
+ }
 }

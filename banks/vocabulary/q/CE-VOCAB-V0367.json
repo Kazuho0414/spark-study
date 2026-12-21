@@ -21,5 +21,17 @@
   "これは similarity search の意味です。passage は「文章の一節・検索で取り出す箇所」です。"
  ],
  "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
- "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "word_detail": {
+  "example": "The retrieval embedding model lacks training on the document domain, resulting in irrelevant retrieved passages and conflicting summaries.",
+  "source": "新模試1 問6・選択肢D",
+  "risk_note": "一般的な内容説明。明示的な否定・限定・比較条件のタグは付けていない。",
+  "confusion_note": "大きな混同候補を個別指定していない。意味・語形は原文例で確認する。",
+  "option_sources": [
+   "reranker",
+   "corpus",
+   null,
+   "similarity search"
+  ]
+ }
 }

@@ -21,5 +21,17 @@
   "これは differ の意味です。modify は「修正する・変更」です。"
  ],
  "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
- "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "word_detail": {
+  "example": "Modify retention and pruning instructions together so coverage and relevance are optimized within the same iteration",
+  "source": "新模試1 問5・選択肢D",
+  "risk_note": "増減・追加・削除の動作がどの対象にかかるか確認する。",
+  "confusion_note": "大きな混同候補を個別指定していない。意味・語形は原文例で確認する。",
+  "option_sources": [
+   "identify",
+   "audit",
+   null,
+   "differ"
+  ]
+ }
 }

@@ -22,5 +22,17 @@
  ],
  "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
  "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
- "retired": true
+ "retired": true,
+ "word_detail": {
+  "example": "Route each incoming conversation to a pre-filtered, intent-specific subset of tools (for example, shipping-only tools for shipping queries) instead of exposing the full 40-tool registry on every turn.",
+  "source": "再編前の新模試2 問14・選択肢B",
+  "risk_note": "限定または否定の作用範囲を確認し、肯定表現と逆に読まない。",
+  "confusion_note": "only ifは必要条件。ifやonlyの位置を含めて限定範囲を確認する。 この条件解釈の影響は主に誤読リスクへ計上。",
+  "option_sources": [
+   null,
+   null,
+   null,
+   null
+  ]
+ }
 }

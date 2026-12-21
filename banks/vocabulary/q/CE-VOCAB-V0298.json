@@ -21,5 +21,17 @@
   "正解。restrict は「制限する・制約・制限事項」です。"
  ],
  "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
- "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "word_detail": {
+  "example": "…The system’s privacy requirements restrict retrieval to the patient identified in that request, rather than a search across the patient population.",
+  "source": "新模試1 問16・問題文",
+  "risk_note": "対象が全部・片方・1つだけか、条件を満たす範囲を確認する。",
+  "confusion_note": "大きな混同候補を個別指定していない。意味・語形は原文例で確認する。",
+  "option_sources": [
+   "restart",
+   "correct",
+   "return",
+   null
+  ]
+ }
 }

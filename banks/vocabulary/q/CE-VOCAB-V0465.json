@@ -21,5 +21,17 @@
   "これはtransient（短命な・一時的な）です。"
  ],
  "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
- "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "word_detail": {
+  "example": "- A vector-search tool that retrieves product descriptions, specifications, and categories from a static catalog index.",
+  "source": "新模試1 問18・問題文",
+  "risk_note": "情報の時点・更新頻度・保持期間が要件に合うか確認する。",
+  "confusion_note": "durable/persistentは永続性、static/dynamicは読込・判断の方式。別の軸として区別する。",
+  "option_sources": [
+   null,
+   null,
+   null,
+   null
+  ]
+ }
 }

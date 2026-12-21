@@ -21,5 +21,17 @@
   "これは page-level の意味です。table-level は「テーブル単位の」です。"
  ],
  "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
- "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "word_detail": {
+  "example": "…Grant it `USE CATALOG` on every tenant catalog and table-level `SELECT` on ingestion-fed tables.",
+  "source": "新模試1 問17・選択肢A",
+  "risk_note": "一般的な内容説明。明示的な否定・限定・比較条件のタグは付けていない。",
+  "confusion_note": "sourceは情報源、document/corpusは文書、indexは検索用構造。",
+  "option_sources": [
+   "schema-level",
+   null,
+   "state-level",
+   "page-level"
+  ]
+ }
 }

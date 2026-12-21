@@ -21,5 +21,17 @@
   "これは schema の意味です。memory は「記憶・メモリー」です。"
  ],
  "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
- "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "word_detail": {
+  "example": "Persist structured progress notes to durable external memory when each session ends, then load those notes into the context at the beginning of the next session.",
+  "source": "新模試1 問27・選択肢C",
+  "risk_note": "一般的な内容説明。明示的な否定・限定・比較条件のタグは付けていない。",
+  "confusion_note": "checkpointは実行・スレッド状態、長期memoryは次の対話でも使う事実。",
+  "option_sources": [
+   "context",
+   "history",
+   null,
+   "schema"
+  ]
+ }
 }

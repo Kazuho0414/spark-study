@@ -21,5 +21,17 @@
   "これは evaluate の意味です。experiment は「実験・評価実行のまとまり」です。"
  ],
  "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
- "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "word_detail": {
+  "example": "An engineer is comparing four agent configurations in an MLflow 3 experiment to identify a reliable candidate for production question answering.",
+  "source": "新模試1 問30・問題文",
+  "risk_note": "一般的な内容説明。明示的な否定・限定・比較条件のタグは付けていない。",
+  "confusion_note": "大きな混同候補を個別指定していない。意味・語形は原文例で確認する。",
+  "option_sources": [
+   "percentage",
+   "percentage-point",
+   null,
+   "evaluate"
+  ]
+ }
 }

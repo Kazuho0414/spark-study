@@ -21,5 +21,17 @@
   "これは split の意味です。fit は「収まる・適合する」です。"
  ],
  "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
- "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "word_detail": {
+  "example": "Move the orchestrator to a foundation model with a larger context window so complete sub-agent outputs fit without truncation.",
+  "source": "新模試1 問9・選択肢C",
+  "risk_note": "一般的な内容説明。明示的な否定・限定・比較条件のタグは付けていない。",
+  "confusion_note": "fit＝収まる／適合、cover＝覆う／網羅、span＝期間や処理区間。",
+  "option_sources": [
+   "cover",
+   "filter",
+   null,
+   "split"
+  ]
+ }
 }

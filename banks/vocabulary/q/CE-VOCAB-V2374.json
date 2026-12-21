@@ -21,5 +21,17 @@
   "これは post-processing の意味です。up-front は「処理を始める前に・あらかじめ」です。"
  ],
  "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
- "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "word_detail": {
+  "example": "Raise num_results from 10 to 50 so that the single up-front search is more likely to include the supplier agreements citing the clause.",
+  "source": "新模試2 問31・選択肢B",
+  "risk_note": "一般的な内容説明。明示的な否定・限定・比較条件のタグは付けていない。",
+  "confusion_note": "大きな混同候補を個別指定していない。意味・語形は原文例で確認する。",
+  "option_sources": [
+   null,
+   "prejoin",
+   "propagate",
+   "post-processing"
+  ]
+ }
 }

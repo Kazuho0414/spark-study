@@ -21,5 +21,17 @@
   "正解。first は「最初の・まず」です。"
  ],
  "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
- "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "word_detail": {
+  "example": "…The first provides document ingestion and clause extraction tools; the second provides e-signature routing and redlining tools; and the third provides billing, HR lookup, and IT ticketing tools.",
+  "source": "新模試1 問23・問題文",
+  "risk_note": "処理順序・継続・依存する入力を取り違えない。",
+  "confusion_note": "大きな混同候補を個別指定していない。意味・語形は原文例で確認する。",
+  "option_sources": [
+   null,
+   null,
+   null,
+   null
+  ]
+ }
 }

@@ -21,5 +21,17 @@
   "これは escalation の意味です。citation は「出典を示す・引用・出典参照」です。"
  ],
  "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
- "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "word_detail": {
+  "example": "A scientific-literature research workflow on Databricks uses a coordinator to launch two specialists in parallel: one retrieves citations, and the other evaluates research methodologies.",
+  "source": "新模試1 問7・問題文",
+  "risk_note": "一般的な内容説明。明示的な否定・限定・比較条件のタグは付けていない。",
+  "confusion_note": "lineage/provenanceは来歴、citationは回答の出典、referenceは参照先。",
+  "option_sources": [
+   null,
+   "provenance",
+   "obligations",
+   "escalation"
+  ]
+ }
 }

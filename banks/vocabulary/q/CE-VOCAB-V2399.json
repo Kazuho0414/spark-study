@@ -21,5 +21,17 @@
   "これは depleted の意味です。recall-tuned は「関連情報を漏らさず残すことを優先して調整した」です。"
  ],
  "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
- "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "word_detail": {
+  "example": "Roll back to version 3 and keep it in production, because the recall-tuned prompt is the only one that has passed the evaluation dataset so far.",
+  "source": "新模試3 問39・選択肢B",
+  "risk_note": "一般的な内容説明。明示的な否定・限定・比較条件のタグは付けていない。",
+  "confusion_note": "recallは記憶の取得と評価の再現率、precisionは適合率。文脈で意味を分ける。",
+  "option_sources": [
+   "escalation",
+   "predicate",
+   null,
+   "depleted"
+  ]
+ }
 }

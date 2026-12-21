@@ -21,5 +21,17 @@
   "これは filter の意味です。differ は「異なる・違い・異なるもの」です。"
  ],
  "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
- "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "word_detail": {
+  "example": "Different similarity thresholds and freshness settings cause the routing and summarization agents to retrieve disjoint or outdated document chunks for the same claim.",
+  "source": "新模試1 問1・選択肢A",
+  "risk_note": "比較・代替・対照のどちらを選ぶ記述か確認する。",
+  "confusion_note": "大きな混同候補を個別指定していない。意味・語形は原文例で確認する。",
+  "option_sources": [
+   "discover",
+   null,
+   "identify",
+   "filter"
+  ]
+ }
 }

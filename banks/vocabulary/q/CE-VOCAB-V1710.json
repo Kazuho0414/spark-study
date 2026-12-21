@@ -22,5 +22,17 @@
  ],
  "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
  "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
- "retired": true
+ "retired": true,
+ "word_detail": {
+  "example": "…Four candidate examples are available: (1) a common case the agent already handles correctly without any examples; (2) a case demonstrating a previously-untested tool-call path the agent has never been observed using correctly; (3) a case with a highly unusual output format that…",
+  "source": "再編前の新模試2 問20・問題文",
+  "risk_note": "情報の時点・更新頻度・保持期間が要件に合うか確認する。",
+  "confusion_note": "大きな混同候補を個別指定していない。意味・語形は原文例で確認する。",
+  "option_sources": [
+   null,
+   null,
+   null,
+   null
+  ]
+ }
 }

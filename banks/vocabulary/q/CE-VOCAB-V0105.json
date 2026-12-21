@@ -21,5 +21,17 @@
   "この説明ではありません。「現在の・現行の」という意味を押さえます。"
  ],
  "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
- "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "word_detail": {
+  "example": "All three specialists can access the same retrieval index, and the embedding model has been confirmed to be current.",
+  "source": "新模試1 問6・問題文",
+  "risk_note": "情報の時点・更新頻度・保持期間が要件に合うか確認する。",
+  "confusion_note": "current/latestは現時点・最新、recentは最近。必ずしも最新とは限らない。",
+  "option_sources": [
+   null,
+   null,
+   null,
+   null
+  ]
+ }
 }

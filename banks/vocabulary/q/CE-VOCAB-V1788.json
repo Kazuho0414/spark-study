@@ -21,5 +21,17 @@
   "上限の範囲ではなく完全一致の説明です。上限未満も含む点を押さえます。"
  ],
  "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
- "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "word_detail": {
+  "example": "The embedding model accepts at most 512 tokens.",
+  "source": "新模試1 問37・問題文",
+  "risk_note": "否定・限定・比較の境界や適用時点が答えを左右する。表現をひとまとまりで読む。",
+  "confusion_note": "語ごとの直訳ではなく熟語全体の条件を確認。この作用は主に誤読リスク側で評価している。",
+  "option_sources": [
+   null,
+   null,
+   null,
+   null
+  ]
+ }
 }

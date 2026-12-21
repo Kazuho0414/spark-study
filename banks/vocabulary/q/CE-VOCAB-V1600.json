@@ -21,5 +21,17 @@
   "これは parsing の意味です。cross-document は「複数文書をまたぐ」です。"
  ],
  "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
- "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "word_detail": {
+  "example": "…For broader requests, however, the final memo omits competitor programs identified during the agent’s earlier analysis, associates quoted evidence with incorrect studies, and leaves some fields requiring cross-document reconciliation incomplete.",
+  "source": "新模試1 問10・問題文",
+  "risk_note": "前後関係・頻度・保持期間・対象範囲を確認する。",
+  "confusion_note": "sourceは情報源、document/corpusは文書、indexは検索用構造。",
+  "option_sources": [
+   null,
+   "document",
+   "source",
+   "parsing"
+  ]
+ }
 }

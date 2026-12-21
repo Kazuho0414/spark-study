@@ -21,5 +21,17 @@
   "これは hosted の意味です。server-side は「サーバー側で行う」です。"
  ],
  "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
- "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "word_detail": {
+  "example": "Cache the complete system prompt server-side so subsequent sessions can reuse the capability blocks at a reduced effective billing cost.",
+  "source": "新模試1 問26・選択肢B",
+  "risk_note": "一般的な内容説明。明示的な否定・限定・比較条件のタグは付けていない。",
+  "confusion_note": "MCPはツール接続の規約、toolは呼び出す機能、serverは機能を提供する側。",
+  "option_sources": [
+   null,
+   null,
+   "solve",
+   "hosted"
+  ]
+ }
 }

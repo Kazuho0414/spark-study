@@ -21,5 +21,17 @@
   "正解。single source of truth は「基準となる一元的な正しい情報源」です。"
  ],
  "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
- "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "word_detail": {
+  "example": "Agents independently assess claim severity using incomplete local context because authoritative shared context is insufficiently propagated, leaving the final decision without a consistent source of truth.",
+  "source": "新模試1 問1・選択肢B",
+  "risk_note": "対象が全部・片方・1つだけか、条件を満たす範囲を確認する。",
+  "confusion_note": "sourceは情報源、document/corpusは文書、indexは検索用構造。",
+  "option_sources": [
+   "task success rate",
+   "score",
+   "percentage-point",
+   null
+  ]
+ }
 }

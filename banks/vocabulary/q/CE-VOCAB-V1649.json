@@ -21,5 +21,17 @@
   "正解。reference-rate は「基準となるレート」です。"
  ],
  "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
- "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "word_detail": {
+  "example": "- “Last fixing” is not understood to mean the most recent ECB reference-rate date.",
+  "source": "新模試1 問39・問題文",
+  "risk_note": "一般的な内容説明。明示的な否定・限定・比較条件のタグは付けていない。",
+  "confusion_note": "netは控除後、grossは控除前。割合・差額・合計も区別する。",
+  "option_sources": [
+   "basis",
+   "metric",
+   "experiment",
+   null
+  ]
+ }
 }

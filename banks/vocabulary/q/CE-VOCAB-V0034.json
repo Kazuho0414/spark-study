@@ -21,5 +21,17 @@
   "正解。prompt は「プロンプト・モデルへの指示入力」です。"
  ],
  "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
- "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "word_detail": {
+  "example": "Context truncation during prompt assembly prevents the routing agent’s priority classification from reaching the summarization agent’s input.",
+  "source": "新模試1 問1・選択肢D",
+  "risk_note": "一般的な内容説明。明示的な否定・限定・比較条件のタグは付けていない。",
+  "confusion_note": "policy＝規程・方針、rule＝規則、instruction＝モデルへの指示。",
+  "option_sources": [
+   null,
+   null,
+   null,
+   null
+  ]
+ }
 }

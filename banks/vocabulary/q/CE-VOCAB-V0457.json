@@ -21,5 +21,17 @@
   "正解。guidance は「指針・案内する・ガイドライン」です。"
  ],
  "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
- "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "word_detail": {
+  "example": "…Documents range from brief 200-word FAQs to technical guides containing more than 3,000 words, and their headings do not follow a consistent structure.",
+  "source": "新模試1 問44・問題文",
+  "risk_note": "一般的な内容説明。明示的な否定・限定・比較条件のタグは付けていない。",
+  "confusion_note": "大きな混同候補を個別指定していない。意味・語形は原文例で確認する。",
+  "option_sources": [
+   "built-in",
+   "tune",
+   "eligible",
+   null
+  ]
+ }
 }

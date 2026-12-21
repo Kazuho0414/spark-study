@@ -21,5 +21,17 @@
   "この説明ではありません。「最終的な・最後の」という意味を押さえます。"
  ],
  "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
- "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "word_detail": {
+  "example": "The routing agent assigns a claim high priority, yet the final summary treats it as low priority.",
+  "source": "新模試1 問1・問題文",
+  "risk_note": "一般的な内容説明。明示的な否定・限定・比較条件のタグは付けていない。",
+  "confusion_note": "intermediateは途中の状態、finalは完成結果。部分結果を破棄しない条件に注意。",
+  "option_sources": [
+   null,
+   null,
+   null,
+   null
+  ]
+ }
 }

@@ -21,5 +21,17 @@
   "これは previous の意味です。initial は「初期の・初期化する・再初期化する」です。"
  ],
  "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
- "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "word_detail": {
+  "example": "Initial testing against a benchmark of escalated support cases shows that summaries repeatedly exclude earlier resolutions and important escalation events.",
+  "source": "新模試1 問5・問題文",
+  "risk_note": "処理順序・継続・依存する入力を取り違えない。",
+  "confusion_note": "runtimeは実行時、initializationは初期化、deploymentは配備。",
+  "option_sources": [
+   "subsequent",
+   null,
+   "current",
+   "previous"
+  ]
+ }
 }

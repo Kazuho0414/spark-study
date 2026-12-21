@@ -21,5 +21,17 @@
   "これは databricks の意味です。data-pipeline は「データを取り込み・変換する一連の処理」です。"
  ],
  "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
- "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "word_detail": {
+  "example": "A long-running Databricks orchestration agent manages multi-step data pipelines through registered tools named `run_job`, `query_catalog`, and `validate_schema`.",
+  "source": "新模試1 問8・問題文",
+  "risk_note": "一般的な内容説明。明示的な否定・限定・比較条件のタグは付けていない。",
+  "confusion_note": "taskは目的の仕事、workflow/pipelineは工程、jobは実行単位。",
+  "option_sources": [
+   "data-validation",
+   null,
+   "data-access",
+   "databricks"
+  ]
+ }
 }

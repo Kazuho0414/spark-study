@@ -21,5 +21,17 @@
   "これは tool description の意味です。system instruction は「モデルの基本方針や制約を与える指示」です。"
  ],
  "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
- "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "word_detail": {
+  "example": "Context clash, because the system instructions and retrieved clauses provide contradictory directions about which contractual obligations apply.",
+  "source": "新模試1 問32・選択肢D",
+  "risk_note": "一般的な内容説明。明示的な否定・限定・比較条件のタグは付けていない。",
+  "confusion_note": "policy＝規程・方針、rule＝規則、instruction＝モデルへの指示。",
+  "option_sources": [
+   "context distraction",
+   "poisoning",
+   null,
+   "tool description"
+  ]
+ }
 }

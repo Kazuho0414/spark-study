@@ -21,5 +21,17 @@
   "これは judge-prompt の意味です。conversation-summary は「会話の要約」です。"
  ],
  "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
- "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "word_detail": {
+  "example": "…An additional Databricks AI Search index contains conversation-summary embeddings derived from a Delta table synchronized from Lakebase.",
+  "source": "新模試1 問28・問題文",
+  "risk_note": "一般的な内容説明。明示的な否定・限定・比較条件のタグは付けていない。",
+  "confusion_note": "contextは今回渡す文脈、historyは履歴、memoryは選び保存・再取得する記憶。",
+  "option_sources": [
+   null,
+   "system-prompt",
+   null,
+   "judge-prompt"
+  ]
+ }
 }

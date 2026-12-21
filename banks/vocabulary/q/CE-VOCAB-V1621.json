@@ -21,5 +21,17 @@
   "これは tool use の意味です。tool selection は「適切なツールを選ぶこと」です。"
  ],
  "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
- "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "word_detail": {
+  "example": "Both descriptions refer to a customer identifier as the lookup input, making their parameter signatures indistinguishable during tool selection.",
+  "source": "新模試1 問19・選択肢D",
+  "risk_note": "一般的な内容説明。明示的な否定・限定・比較条件のタグは付けていない。",
+  "confusion_note": "MCPはツール接続の規約、toolは呼び出す機能、serverは機能を提供する側。",
+  "option_sources": [
+   "tool definition",
+   "tool result",
+   null,
+   "tool use"
+  ]
+ }
 }

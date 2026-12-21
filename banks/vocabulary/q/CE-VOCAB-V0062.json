@@ -21,5 +21,17 @@
   "こちらはshouldに近い推奨です。mustはより強い必須条件です。"
  ],
  "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
- "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "word_detail": {
+  "example": "…After an interruption, the agent must continue from saved progress without repeating corrections already committed to records.",
+  "source": "新模試1 問3・問題文",
+  "risk_note": "否定・限定・例外・必須条件を読み落とすと選択の向きが逆になる。",
+  "confusion_note": "may/mightは可能性、can/couldは能力・可能性、mustは必須、shouldは推奨。 この条件解釈の影響は主に誤読リスクへ計上。",
+  "option_sources": [
+   null,
+   null,
+   null,
+   null
+  ]
+ }
 }

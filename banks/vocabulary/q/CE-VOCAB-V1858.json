@@ -21,5 +21,17 @@
   "これは similar の意味です。similarity search は「ベクトルなどの類似度を使う検索」です。"
  ],
  "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
- "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "word_detail": {
+  "example": "…Vector similarity search retrieves conceptually relevant passages but misses some passages containing specific compound names and dosage identifiers that the embeddings represent poorly.",
+  "source": "新模試2 問2・問題文",
+  "risk_note": "一般的な内容説明。明示的な否定・限定・比較条件のタグは付けていない。",
+  "confusion_note": "IDによる厳密な照会と、意味による類似検索を区別する。",
+  "option_sources": [
+   "full text search",
+   null,
+   "keyword search",
+   "similar"
+  ]
+ }
 }

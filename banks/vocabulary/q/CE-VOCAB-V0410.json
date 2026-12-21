@@ -21,5 +21,17 @@
   "正解。intermediate は「中間の・途中段階の」です。"
  ],
  "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
- "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "word_detail": {
+  "example": "Persist intermediate state in a Delta table, using transaction history for traceability and checkpoints to resume from the last committed step.",
+  "source": "新模試1 問3・選択肢D",
+  "risk_note": "処理順序・継続・依存する入力を取り違えない。",
+  "confusion_note": "intermediateは途中の状態、finalは完成結果。部分結果を破棄しない条件に注意。",
+  "option_sources": [
+   "contract",
+   "entity",
+   "intent",
+   null
+  ]
+ }
 }

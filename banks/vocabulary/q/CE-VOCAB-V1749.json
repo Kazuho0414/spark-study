@@ -22,5 +22,17 @@
  ],
  "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
  "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
- "retired": true
+ "retired": true,
+ "word_detail": {
+  "example": "At the intent-interpretation stage, before retrieval begins — the agent needs to disambiguate what \"the plan\" refers to, for example using the user's role or department, so it selects the correct data source, since retrieval and summarization performed correctly on the wrong inpu…",
+  "source": "再編前の新模試2 問34・選択肢D",
+  "risk_note": "一般的な内容説明。明示的な否定・限定・比較条件のタグは付けていない。",
+  "confusion_note": "大きな混同候補を個別指定していない。意味・語形は原文例で確認する。",
+  "option_sources": [
+   "memo-generation",
+   "intent-specific",
+   "however",
+   null
+  ]
+ }
 }

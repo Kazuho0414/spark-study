@@ -21,5 +21,17 @@
   "これは state の意味です。save は「保存する・節約する・節約額」です。"
  ],
  "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
- "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "word_detail": {
+  "example": "…After an interruption, the agent must continue from saved progress without repeating corrections already committed to records.",
+  "source": "新模試1 問3・問題文",
+  "risk_note": "一般的な内容説明。明示的な否定・限定・比較条件のタグは付けていない。",
+  "confusion_note": "storeは保存先・保存、cacheは再利用用の一時保持、archiveは参照用の保管。",
+  "option_sources": [
+   null,
+   "retrieve",
+   "delete",
+   "state"
+  ]
+ }
 }

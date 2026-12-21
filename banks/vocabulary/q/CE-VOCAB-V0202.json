@@ -21,5 +21,17 @@
   "これは rewrite の意味です。reasoning は「理由・推論・推論する」です。"
  ],
  "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
- "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "word_detail": {
+  "example": "Replace “include only what is necessary” with an instruction to preserve the reasoning chain and internal deliberation preceding every tool call.",
+  "source": "新模試1 問8・選択肢A",
+  "risk_note": "一般的な内容説明。明示的な否定・限定・比較条件のタグは付けていない。",
+  "confusion_note": "query/lookupは照会、inferenceは推論実行、reasoningは判断過程。",
+  "option_sources": [
+   null,
+   "retrieve",
+   "retain",
+   "rewrite"
+  ]
+ }
 }

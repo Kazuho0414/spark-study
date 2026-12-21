@@ -22,5 +22,17 @@
  ],
  "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
  "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
- "retired": true
+ "retired": true,
+ "word_detail": {
+  "example": "…The agent will have a code-search tool that can return full file contents (sometimes 2,000+ lines) and a ticket-lookup tool that returns complete ticket histories.",
+  "source": "再編前の新模試2 問15・問題文",
+  "risk_note": "一般的な内容説明。明示的な否定・限定・比較条件のタグは付けていない。",
+  "confusion_note": "query/lookupは照会、inferenceは推論実行、reasoningは判断過程。",
+  "option_sources": [
+   "lookup",
+   "query",
+   null,
+   "code-search"
+  ]
+ }
 }

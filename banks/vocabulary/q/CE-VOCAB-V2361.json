@@ -21,5 +21,17 @@
   "これは context compression の意味です。row filter は「行単位で見せるデータを絞る規則」です。"
  ],
  "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
- "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "word_detail": {
+  "example": "A wealth manager is deploying an advisor-support agent as a Databricks App with user authorization, because client-level row filters must apply to each advisor.",
+  "source": "新模試3 問14・問題文",
+  "risk_note": "一般的な内容説明。明示的な否定・限定・比較条件のタグは付けていない。",
+  "confusion_note": "filterは候補の除外、rankは順序、rerankは取得候補の再順位付け。",
+  "option_sources": [
+   "client-level",
+   "latency",
+   null,
+   "context compression"
+  ]
+ }
 }

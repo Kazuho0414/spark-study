@@ -21,5 +21,17 @@
   "これは similar の意味です。identical は「同一の・完全に同じ」です。"
  ],
  "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
- "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "word_detail": {
+  "example": "…Requests to extract indemnification clauses consume excessive tool-selection tokens, and repeated identical requests produce inconsistent tool choices.",
+  "source": "新模試1 問23・問題文",
+  "risk_note": "否定・限定・例外・必須条件を読み落とすと選択の向きが逆になる。",
+  "confusion_note": "大きな混同候補を個別指定していない。意味・語形は原文例で確認する。",
+  "option_sources": [
+   "partial",
+   "complete",
+   null,
+   "similar"
+  ]
+ }
 }

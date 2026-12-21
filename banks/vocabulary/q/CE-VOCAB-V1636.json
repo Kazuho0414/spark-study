@@ -21,5 +21,17 @@
   "これは buffer の意味です。current-turn は「現在の対話ターン」です。"
  ],
  "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
- "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "word_detail": {
+  "example": "Maintain a session-specific buffer for current-turn context and write a complete conversation summary to the vector index after every turn so semantic retrieval remains current across active sessions.",
+  "source": "新模試1 問31・選択肢D",
+  "risk_note": "対象範囲・期間・処理時機・比較の条件を取り違えない。",
+  "confusion_note": "current/latestは現時点・最新、recentは最近。必ずしも最新とは限らない。",
+  "option_sources": [
+   "recent",
+   null,
+   "short-term",
+   "buffer"
+  ]
+ }
 }

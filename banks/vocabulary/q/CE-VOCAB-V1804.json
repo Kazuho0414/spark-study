@@ -21,5 +21,17 @@
   "正解。only when は「〜の場合だけ・〜したときに限り」です。"
  ],
  "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
- "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "word_detail": {
+  "example": "Replace the task planner with reactive, event-driven execution that starts each stage only when a new file arrives in the source directory.",
+  "source": "新模試1 問2・選択肢C",
+  "risk_note": "否定・限定・比較の境界や適用時点が答えを左右する。表現をひとまとまりで読む。",
+  "confusion_note": "語ごとの直訳ではなく熟語全体の条件を確認。この作用は主に誤読リスク側で評価している。",
+  "option_sources": [
+   null,
+   null,
+   null,
+   null
+  ]
+ }
 }

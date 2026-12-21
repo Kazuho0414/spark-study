@@ -21,5 +21,17 @@
   "これは case の意味です。coarsely は「粒度が粗い・複数の作業を大きくまとめた」です。"
  ],
  "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
- "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "word_detail": {
+  "example": "A boundary drawn too coarsely, since each agent keeps every query version in one context and grows until its window is used up.",
+  "source": "新模試3 問8・選択肢A",
+  "risk_note": "一般的な内容説明。明示的な否定・限定・比較条件のタグは付けていない。",
+  "confusion_note": "大きな混同候補を個別指定していない。意味・語形は原文例で確認する。",
+  "option_sources": [
+   "boundary-placement",
+   "write-run-fix",
+   null,
+   "case"
+  ]
+ }
 }

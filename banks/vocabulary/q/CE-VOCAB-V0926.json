@@ -21,5 +21,17 @@
   "これは onboarding の意味です。ongoing は「進行中の・継続している」です。"
  ],
  "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
- "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "word_detail": {
+  "example": "…An engineer wants to reclaim space by clearing selected raw `tool_result` blocks without summarizing the conversation, while minimizing disruption to ongoing work.",
+  "source": "新模試1 問15・問題文",
+  "risk_note": "情報の時点・更新頻度・保持期間が要件に合うか確認する。",
+  "confusion_note": "大きな混同候補を個別指定していない。意味・語形は原文例で確認する。",
+  "option_sources": [
+   "open-ended",
+   null,
+   "re-deriving",
+   "onboarding"
+  ]
+ }
 }

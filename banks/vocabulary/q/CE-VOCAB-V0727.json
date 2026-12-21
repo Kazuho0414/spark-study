@@ -21,5 +21,17 @@
   "これは retrieve の意味です。reranker は「検索候補を再順位付けする・リランカー」です。"
  ],
  "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
- "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "word_detail": {
+  "example": "Run full-text search, then use the Databricks reranker with ANN to produce a hybrid result ranking.",
+  "source": "新模試2 問2・選択肢B",
+  "risk_note": "一般的な内容説明。明示的な否定・限定・比較条件のタグは付けていない。",
+  "confusion_note": "filterは候補の除外、rankは順序、rerankは取得候補の再順位付け。",
+  "option_sources": [
+   null,
+   "compact",
+   "discard",
+   "retrieve"
+  ]
+ }
 }

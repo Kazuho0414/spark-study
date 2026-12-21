@@ -21,5 +21,17 @@
   "これは retrieval-index の意味です。citation-retrieval は「出典情報や引用箇所の取得」です。"
  ],
  "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
- "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "word_detail": {
+  "example": "Run methodology analysis before citation retrieval in a sequential workflow, while leaving the context forwarded to synthesis unchanged.",
+  "source": "新模試1 問7・選択肢B",
+  "risk_note": "一般的な内容説明。明示的な否定・限定・比較条件のタグは付けていない。",
+  "confusion_note": "retrieve＝取り出す、retain＝保持する。取得と保持を混同しない。",
+  "option_sources": [
+   null,
+   "retrieve",
+   "under-retrieval",
+   "retrieval-index"
+  ]
+ }
 }

@@ -21,5 +21,17 @@
   "これは compute の意味です。execute は「実行する・実行処理」です。"
  ],
  "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
- "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "word_detail": {
+  "example": "…The agent follows a rigid sequence of stages, executing them in the same order without accounting for work that has already completed successfully.",
+  "source": "新模試1 問2・問題文",
+  "risk_note": "一般的な内容説明。明示的な否定・限定・比較条件のタグは付けていない。",
+  "confusion_note": "executeとrunは実行、applyは規則の適用。入力・出力と実行対象を確認する。",
+  "option_sources": [
+   null,
+   "apply",
+   "generate",
+   "compute"
+  ]
+ }
 }

@@ -22,5 +22,17 @@
  ],
  "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
  "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
- "retired": true
+ "retired": true,
+ "word_detail": {
+  "example": "The agent relied on transient, session-only history for information that needs to persist across sessions; the fix is to write durable facts like the stated allergy into a cross-session memory store, such as a Lakebase-backed user profile, that every future session retrieves from…",
+  "source": "再編前の新模試2 問29・選択肢C",
+  "risk_note": "否定・限定・例外・必須条件を読み落とすと選択の向きが逆になる。",
+  "confusion_note": "only ifは必要条件。ifやonlyの位置を含めて限定範囲を確認する。 この条件解釈の影響は主に誤読リスクへ計上。",
+  "option_sources": [
+   null,
+   null,
+   null,
+   null
+  ]
+ }
 }

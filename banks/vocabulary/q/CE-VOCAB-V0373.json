@@ -21,5 +21,17 @@
   "これは record の意味です。clear は「明確な・消去する・明確に」です。"
  ],
  "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
- "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "word_detail": {
+  "example": "…An engineer wants to reclaim space by clearing selected raw `tool_result` blocks without summarizing the conversation, while minimizing disruption to ongoing work.",
+  "source": "新模試1 問15・問題文",
+  "risk_note": "増減・追加・削除の動作がどの対象にかかるか確認する。",
+  "confusion_note": "clear＝明確な／消去する。説明文か操作の指示かで意味が変わる。",
+  "option_sources": [
+   "behavior",
+   null,
+   "cover",
+   "record"
+  ]
+ }
 }

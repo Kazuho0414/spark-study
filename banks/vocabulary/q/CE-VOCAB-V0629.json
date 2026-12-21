@@ -21,5 +21,17 @@
   "これは progressive disclosure の意味です。expose は「公開する・利用可能な形で提供する」です。"
  ],
  "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
- "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "word_detail": {
+  "example": "A context engineer is developing an MCP server that exposes 30 tools to a Databricks agent.",
+  "source": "新模試1 問29・問題文",
+  "risk_note": "一般的な内容説明。明示的な否定・限定・比較条件のタグは付けていない。",
+  "confusion_note": "exposeは機能を公開、discloseは情報を開示。権限の範囲を確認する。",
+  "option_sources": [
+   null,
+   "disclose",
+   "progressive",
+   "progressive disclosure"
+  ]
+ }
 }

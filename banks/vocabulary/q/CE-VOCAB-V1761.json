@@ -22,5 +22,17 @@
  ],
  "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
  "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
- "retired": true
+ "retired": true,
+ "word_detail": {
+  "example": "Yes, the heuristic is sufficient, because keeping a fixed recent-message window is the simplest possible way to bound a growing context, and simplicity should always be preferred over more complex alternatives.",
+  "source": "再編前の新模試2 問39・選択肢B",
+  "risk_note": "前後関係・頻度・保持期間・対象範囲を確認する。",
+  "confusion_note": "current/latestは現時点・最新、recentは最近。必ずしも最新とは限らない。",
+  "option_sources": [
+   "current",
+   "over time",
+   null,
+   "assumes"
+  ]
+ }
 }

@@ -21,5 +21,17 @@
   "これは job の意味です。pipeline は「パイプライン・一連の処理経路」です。"
  ],
  "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
- "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "word_detail": {
+  "example": "A Databricks pipeline answers complex insurance-claims questions using three collaborating agents: routing, retrieval, and summarization.",
+  "source": "新模試1 問1・問題文",
+  "risk_note": "一般的な内容説明。明示的な否定・限定・比較条件のタグは付けていない。",
+  "confusion_note": "taskは目的の仕事、workflow/pipelineは工程、jobは実行単位。",
+  "option_sources": [
+   "workflow",
+   null,
+   "task",
+   "job"
+  ]
+ }
 }

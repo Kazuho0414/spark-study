@@ -21,5 +21,17 @@
   "これは regulatory の意味です。replayed は「記録した処理や会話を再生・再実行する」です。"
  ],
  "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
- "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "word_detail": {
+  "example": "Answers are now slow, and in one trace the agent added a dependant whom the employee had removed in a later session, because both statements were in the replayed transcripts.",
+  "source": "新模試2 問37・問題文",
+  "risk_note": "一般的な内容説明。明示的な否定・限定・比較条件のタグは付けていない。",
+  "confusion_note": "大きな混同候補を個別指定していない。意味・語形は原文例で確認する。",
+  "option_sources": [
+   null,
+   "replan",
+   "distill",
+   "regulatory"
+  ]
+ }
 }

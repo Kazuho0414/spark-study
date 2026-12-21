@@ -21,5 +21,17 @@
   "正解。footprint は「占有量・必要な容量」です。"
  ],
  "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
- "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "word_detail": {
+  "example": "…Its context includes a 120-token system prompt, 400 tokens of conversation history, and 10 tool definitions averaging 180 tokens each, for a combined tool footprint of 1,800 tokens.",
+  "source": "新模試1 問12・問題文",
+  "risk_note": "一般的な内容説明。明示的な否定・限定・比較条件のタグは付けていない。",
+  "confusion_note": "大きな混同候補を個別指定していない。意味・語形は原文例で確認する。",
+  "option_sources": [
+   "context compression",
+   "truncation",
+   "token",
+   null
+  ]
+ }
 }

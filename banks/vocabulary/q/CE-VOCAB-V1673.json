@@ -21,5 +21,17 @@
   "これは hybrid の意味です。built-in は「組み込みの・標準で備わっている」です。"
  ],
  "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
- "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "word_detail": {
+  "example": "Configure the built-in reranker with `columns_to_rerank` to place the most model-specific passages higher in the initial results.",
+  "source": "新模試2 問5・選択肢D",
+  "risk_note": "一般的な内容説明。明示的な否定・限定・比較条件のタグは付けていない。",
+  "confusion_note": "大きな混同候補を個別指定していない。意味・語形は原文例で確認する。",
+  "option_sources": [
+   null,
+   "troubleshooting",
+   "guidance",
+   "hybrid"
+  ]
+ }
 }

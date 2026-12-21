@@ -21,5 +21,17 @@
   "これは score の意味です。rubrics は「評価基準・採点基準」です。"
  ],
  "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
- "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "word_detail": {
+  "example": "- Each run used different LLM-judge prompts for `answer_correctness` and `faithfulness` as the evaluation rubrics evolved.",
+  "source": "新模試1 問30・問題文",
+  "risk_note": "一般的な内容説明。明示的な否定・限定・比較条件のタグは付けていない。",
+  "confusion_note": "scoreは計算値、metricは測る尺度、evaluationは評価全体。",
+  "option_sources": [
+   "metric",
+   null,
+   "benchmark",
+   "score"
+  ]
+ }
 }

@@ -21,5 +21,17 @@
   "正解。during は「〜の間に」です。"
  ],
  "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
- "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "word_detail": {
+  "example": "Context truncation during prompt assembly prevents the routing agent’s priority classification from reaching the summarization agent’s input.",
+  "source": "新模試1 問1・選択肢D",
+  "risk_note": "前後関係、期間、またぐ範囲、対象内に収まるかを確認する。",
+  "confusion_note": "大きな混同候補を個別指定していない。意味・語形は原文例で確認する。",
+  "option_sources": [
+   "before",
+   "after",
+   "within",
+   null
+  ]
+ }
 }

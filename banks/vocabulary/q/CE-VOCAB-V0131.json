@@ -22,5 +22,17 @@
  ],
  "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
  "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
- "retired": true
+ "retired": true,
+ "word_detail": {
+  "example": "Which two changes to context propagation would address this synthesis failure?",
+  "source": "再編前の新模試1 問7・問題文",
+  "risk_note": "一般的な内容説明。明示的な否定・限定・比較条件のタグは付けていない。",
+  "confusion_note": "may/mightは可能性、can/couldは能力・可能性、mustは必須、shouldは推奨。 この条件解釈の影響は主に誤読リスクへ計上。",
+  "option_sources": [
+   "fix",
+   null,
+   "include",
+   "file"
+  ]
+ }
 }

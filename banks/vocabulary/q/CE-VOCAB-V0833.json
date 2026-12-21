@@ -21,5 +21,17 @@
   "これは up-to-date の意味です。refresh は「更新して最新状態にする」です。"
  ],
  "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
- "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "word_detail": {
+  "example": "Retrieve the attributes during session initialization and refresh them from Lakebase every five minutes.",
+  "source": "新模試1 問24・選択肢D",
+  "risk_note": "一般的な内容説明。明示的な否定・限定・比較条件のタグは付けていない。",
+  "confusion_note": "大きな混同候補を個別指定していない。意味・語形は原文例で確認する。",
+  "option_sources": [
+   "fresh",
+   "snapshot",
+   null,
+   "up-to-date"
+  ]
+ }
 }

@@ -21,5 +21,17 @@
   "これは schema-level の意味です。state-level は「状態情報の単位での」です。"
  ],
  "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
- "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "word_detail": {
+  "example": "…Each includes a regional applicability tag explaining how state-level regulations modify the federal requirement, plus a citation to its originating clause.",
+  "source": "新模試1 問13・問題文",
+  "risk_note": "一般的な内容説明。明示的な否定・限定・比較条件のタグは付けていない。",
+  "confusion_note": "state＝状態／述べる。会話の状態と利用者が述べた内容を区別する。",
+  "option_sources": [
+   "table-level",
+   null,
+   "page-level",
+   "schema-level"
+  ]
+ }
 }

@@ -21,5 +21,17 @@
   "これは decomposition の意味です。certificate-generation は「証明書を生成する処理」です。"
  ],
  "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
- "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "word_detail": {
+  "example": "Run all facility inspections and certificate-generation tasks concurrently, using eventual consistency to combine partial results into the final compliance record.",
+  "source": "新模試1 問20・選択肢A",
+  "risk_note": "一般的な内容説明。明示的な否定・限定・比較条件のタグは付けていない。",
+  "confusion_note": "derive/inferは導く、extractは取り出す、generateは作る。",
+  "option_sources": [
+   "extract",
+   null,
+   "concurrency",
+   "decomposition"
+  ]
+ }
 }

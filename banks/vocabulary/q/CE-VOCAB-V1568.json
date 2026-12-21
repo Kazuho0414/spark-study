@@ -21,5 +21,17 @@
   "これは structure の意味です。output format は「回答の書式や構造」です。"
  ],
  "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
- "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "word_detail": {
+  "example": "Five worked examples of claims summaries from other territories, so the agent copies the expected output format and the flags.",
+  "source": "新模試3 問4・選択肢D",
+  "risk_note": "一般的な内容説明。明示的な否定・限定・比較条件のタグは付けていない。",
+  "confusion_note": "schemaは構造仕様、metadataは意味・属性情報、contentは実際の内容。",
+  "option_sources": [
+   null,
+   "metadata",
+   "schema",
+   "structure"
+  ]
+ }
 }

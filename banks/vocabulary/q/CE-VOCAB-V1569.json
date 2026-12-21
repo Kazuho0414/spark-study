@@ -22,5 +22,17 @@
  ],
  "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
  "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
- "retired": true
+ "retired": true,
+ "word_detail": {
+  "example": "…Version 2 (1,600 tokens, due to an added block of six detailed formatting examples) achieves an 84% task-success rate.",
+  "source": "再編前の新模試2 問22・問題文",
+  "risk_note": "一般的な内容説明。明示的な否定・限定・比較条件のタグは付けていない。",
+  "confusion_note": "schemaは構造仕様、metadataは意味・属性情報、contentは実際の内容。",
+  "option_sources": [
+   "content",
+   "as-is",
+   null,
+   "outcome"
+  ]
+ }
 }

@@ -21,5 +21,17 @@
   "正解。directive は「指示・従うべき命令」です。"
  ],
  "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
- "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "word_detail": {
+  "example": "Configuration Q retains the role declaration, replaces the detailed task instructions with a concise directive, removes the prose edge-case section, and adds three examples demonstrating different edge-case classifications.",
+  "source": "新模試2 問15・問題文",
+  "risk_note": "一般的な内容説明。明示的な否定・限定・比較条件のタグは付けていない。",
+  "confusion_note": "policy＝規程・方針、rule＝規則、instruction＝モデルへの指示。",
+  "option_sources": [
+   "digest",
+   "inference-log",
+   "reasoning",
+   null
+  ]
+ }
 }

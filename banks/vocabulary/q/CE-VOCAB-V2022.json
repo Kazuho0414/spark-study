@@ -21,5 +21,17 @@
   "これは reliable の意味です。visible は「見える・参照できる・可視性がある」です。"
  ],
  "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
- "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "word_detail": {
+  "example": "Missing cross-agent visibility, because each agent made a sound decision without seeing the other's, so their actions conflict; showing delisting decisions to the pricing agent before it plans fixes it.",
+  "source": "新模試3 問12・選択肢B",
+  "risk_note": "一般的な内容説明。明示的な否定・限定・比較条件のタグは付けていない。",
+  "confusion_note": "大きな混同候補を個別指定していない。意味・語形は原文例で確認する。",
+  "option_sources": [
+   "single",
+   "unavailable",
+   null,
+   "reliable"
+  ]
+ }
 }

@@ -21,5 +21,17 @@
   "これは add の意味です。forward は「先へ・転送する」です。"
  ],
  "validation": "英語読解の語彙確認用。総合40点以上の語彙を区分・総合点順に収録。",
- "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html"
+ "source_url": "https://kazuho0414.github.io/spark-study/context-engineer.html",
+ "word_detail": {
+  "example": "Run methodology analysis before citation retrieval in a sequential workflow, while leaving the context forwarded to synthesis unchanged.",
+  "source": "新模試1 問7・選択肢B",
+  "risk_note": "処理順序・継続・依存する入力を取り違えない。",
+  "confusion_note": "大きな混同候補を個別指定していない。意味・語形は原文例で確認する。",
+  "option_sources": [
+   "compare",
+   null,
+   "forecasts",
+   "add"
+  ]
+ }
 }
