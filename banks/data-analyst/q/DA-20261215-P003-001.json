@@ -18,12 +18,19 @@
   "https://docs.databricks.com/aws/en/connect/unity-catalog/cloud-storage"
  ],
  "source_url": "https://www.udemy.com/course/databricks-certified-data-analyst-associate-practice-tests-z/",
- "explanation_ja": "回答後の英語原文解説を参照してください。",
+ "explanation_ja": "「コピーしない」なら`LOCATION`で場所を指定する外部テーブル、「既存のファイルがParquet」なら`USING PARQUET`です。`AS SELECT`が付くと結果が新しく書き出され、コピーになります。LOCATIONを書けば、EXTERNALという語がなくても外部テーブルになります。前提として、S3のパスを外部ロケーションとして登録しておく必要があります。",
  "distractors_ja": [
-  "原文解説を参照してください。",
-  "原文解説を参照してください。",
-  "原文解説を参照してください。",
-  "原文解説を参照してください。"
+  "AS SELECTにより、読み込んだ結果が新しいテーブルに書き出されます。コピーしないという要件に反します。",
+  "この組み合わせは、Databricks SQLで外部テーブルを作る正しい書き方ではありません。",
+  "場所の指定は正しいものの、USING DELTAではDelta形式のデータが必要です。既存のファイルはParquetです。",
+  "正解です。形式と場所が正しく、ファイルをコピーせずに登録できます。"
  ],
- "validation": "添付の英語原文と正答キーを保持。日本語の全文訳は未収録。原資料に由来する旧UI・用語を含みます。"
+ "validation": "英語原文を保持し、日本語訳と日本語解説を追加（2026-12-22）。日本語解説は原文の直訳ではなく書き直したものです。正答キーは原資料どおりです。原資料に由来する旧UI・用語を含みます。",
+ "stem_ja": "データアナリストが、外部のAmazon S3バケットにある既存のParquetファイルを、Unity Catalogのテーブルとして登録する必要があります。Databricks SQLのユーザーは、ファイルをコピーせずにその場所のまま照会できなければなりません。また、Unity Catalogがテーブルへのアクセスを管理し、リネージでクエリを追跡できる必要があります。この要件を満たすSQL文はどれですか。",
+ "options_ja": [
+  "```sql\nCREATE TABLE catalog.schema.table_name USING PARQUET AS\nSELECT * FROM parquet.`s3://my-bucket/data/`;\n```",
+  "```sql\nCREATE TABLE catalog.schema.table_name\nOPTIONS ('path' 's3://my-bucket/data/') STORED AS PARQUET;\n```",
+  "```sql\nCREATE EXTERNAL TABLE catalog.schema.table_name\nUSING DELTA LOCATION 's3://my-bucket/data/';\n```",
+  "```sql\nCREATE TABLE catalog.schema.table_name\nUSING PARQUET LOCATION 's3://my-bucket/data/';\n```"
+ ]
 }

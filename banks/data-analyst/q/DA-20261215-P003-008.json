@@ -18,12 +18,19 @@
   "https://docs.databricks.com/aws/en/sql/language-manual/functions/count"
  ],
  "source_url": "https://www.udemy.com/course/databricks-certified-data-analyst-associate-practice-tests-z/",
- "explanation_ja": "回答後の英語原文解説を参照してください。",
+ "explanation_ja": "正確さを少し譲って、速さと省メモリを得る関数です。値をすべて覚える代わりに小さな要約だけを持つので、数十億行でも軽く動きます。精度は`approx_count_distinct(session_id, 0.01)`のように第2引数で調整できます。5%は誤差の上限ではなく、ばらつきの目安です。請求など正確さが必要な集計には使いません。",
  "distractors_ja": [
-  "原文解説を参照してください。",
-  "原文解説を参照してください。",
-  "原文解説を参照してください。",
-  "原文解説を参照してください。"
+  "説明が逆です。approxは「およそ」の意味で、推定値を返します。",
+  "文字列に限らず、数値なども使えます。",
+  "正解です。推定によって、大量データでも効率よく数えられます。",
+  "最初の1,000個だけを残す方式ではなく、全体の要約から推定します。"
  ],
- "validation": "添付の英語原文と正答キーを保持。日本語の全文訳は未収録。原資料に由来する旧UI・用語を含みます。"
+ "validation": "英語原文を保持し、日本語訳と日本語解説を追加（2026-12-22）。日本語解説は原文の直訳ではなく書き直したものです。正答キーは原資料どおりです。原資料に由来する旧UI・用語を含みます。",
+ "stem_ja": "アナリストが、Databricks SQLで数十億行にわたるユーザーセッションの一意な数を見積もる必要があります。結果はある程度正確であればよく、クエリは効率よく動く必要があります。正確な`COUNT(DISTINCT ...)`と比べた、`approx_count_distinct`の主な利点は何ですか。",
+ "options_ja": [
+  "`approx_count_distinct`は正確な数を返し、`COUNT(DISTINCT ...)`は推定値を返す。",
+  "`approx_count_distinct`は文字列だけを受け付け、`COUNT(DISTINCT ...)`は数値も受け付ける。",
+  "`approx_count_distinct`はHyperLogLog++を使って一意な数を効率よく推定する。精度は設定でき、既定の相対標準偏差は5%である。",
+  "`approx_count_distinct`は、最初の1,000個の一意な値だけを保持してメモリ使用量を減らす。"
+ ]
 }

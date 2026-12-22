@@ -19,13 +19,21 @@
   "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-qry-select-join"
  ],
  "source_url": "https://www.udemy.com/course/databricks-certified-data-analyst-associate-practice-tests-z/",
- "explanation_ja": "回答後の英語原文解説を参照してください。",
+ "explanation_ja": "SEMIとANTIは、右の表を「絞り込みの条件」としてだけ使います。SEMIは注文のある顧客、ANTIは注文のない顧客です。右の表の列は返らず、注文が何件あっても顧客の行は増えません。意味としては、SEMIはEXISTS、ANTIはNOT EXISTSに当たります。",
  "distractors_ja": [
-  "原文解説を参照してください。",
-  "原文解説を参照してください。",
-  "原文解説を参照してください。",
-  "原文解説を参照してください。",
-  "原文解説を参照してください。"
+  "これは外部結合の説明です。SEMIとANTIは右の表の列を返さず、NULLで埋めることもしません。",
+  "正解です。一致する顧客だけを残すのがSEMI、一致しない顧客だけを残すのがANTIです。",
+  "2つの結果は互いに重ならず、合わせると全顧客になります。",
+  "どちらもサポートされている結合です。",
+  "SEMIは右の表の列を1つも返しません。返る行も全件ではなく、一致した行だけです。"
  ],
- "validation": "添付の英語原文と正答キーを保持。日本語の全文訳は未収録。原資料に由来する旧UI・用語を含みます。"
+ "validation": "英語原文を保持し、日本語訳と日本語解説を追加（2026-12-22）。日本語解説は原文の直訳ではなく書き直したものです。正答キーは原資料どおりです。原資料に由来する旧UI・用語を含みます。",
+ "stem_ja": "Databricks SQLで実行する次の2つのSQL文があります。\n\n文1：\n\n```sql\nSELECT *\nFROM customers\nLEFT SEMI JOIN orders\nON customers.customer_id = orders.customer_id;\n```\n\n文2：\n\n```sql\nSELECT *\nFROM customers\nLEFT ANTI JOIN orders\nON customers.customer_id = orders.customer_id;\n```\n\n2つの結果セットの違いを正しく説明しているのはどれですか。",
+ "options_ja": [
+  "文1はcustomersの全行と一致するordersのデータを返し、文2はordersの全行と一致するcustomersのデータを返す。一致しない値はNULLで埋められる。",
+  "文1は、customer_idに基づきordersに一致する行が1件以上あるcustomersの行だけを返す。文2は、ordersに一致する行がないcustomersの行だけを返す。",
+  "どちらの文も同じ結果セットを返す。",
+  "Databricks SQLはこれらの結合の種類をサポートしないため、どちらも失敗する。",
+  "文1は、customersの全行とordersのcustomer_id列だけを返す。文2は、ordersに一致する行がないcustomersの行だけを返す。"
+ ]
 }

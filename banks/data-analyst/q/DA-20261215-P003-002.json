@@ -19,12 +19,19 @@
   "https://docs.databricks.com/aws/en/query-federation"
  ],
  "source_url": "https://www.udemy.com/course/databricks-certified-data-analyst-associate-practice-tests-z/",
- "explanation_ja": "回答後の英語原文解説を参照してください。",
+ "explanation_ja": "外部のデータベースを「コピーせずに」「Unity Catalogの管理下で」照会するのがLakehouse Federationです。MySQLが外部カタログ（foreign catalog）として見え、`カタログ.スキーマ.テーブル`の形で普通に結合できます。頻繁に大量に読むなら取り込みが有利なこともありますが、今回の条件は既存テーブルをそのまま結合することです。",
  "distractors_ja": [
-  "原文解説を参照してください。",
-  "原文解説を参照してください。",
-  "原文解説を参照してください。",
-  "原文解説を参照してください。"
+  "正解です。MySQLのテーブルもUnity Catalogで管理でき、リネージも追跡できます。",
+  "結合がDatabricksの外で行われ、Unity Catalogによる管理もリネージも及びません。",
+  "取り込めば結合できますが、データのコピーと、それを最新に保つ仕組みが余分に必要です。",
+  "読み込みはできますが、一時ビューでは、MySQLのテーブル自体がUnity Catalogの管理対象になりません。"
  ],
- "validation": "添付の英語原文と正答キーを保持。日本語の全文訳は未収録。原資料に由来する旧UI・用語を含みます。"
+ "validation": "英語原文を保持し、日本語訳と日本語解説を追加（2026-12-22）。日本語解説は原文の直訳ではなく書き直したものです。正答キーは原資料どおりです。原資料に由来する旧UI・用語を含みます。",
+ "stem_ja": "データアナリストが、Unity Catalogのマネージドテーブルと、MySQLにあるテーブルを組み合わせた売上レポートを準備しています。結合はDatabricksで実行し、両方のテーブルへのアクセスをUnity Catalogで管理して、その利用をリネージに反映させる必要があります。最も適した方法はどれですか。",
+ "options_ja": [
+  "Lakehouse FederationでMySQLの外部カタログを設定し、Databricks SQLのクエリでマネージドテーブルと外部テーブルを結合する。",
+  "Pythonスクリプトで両方のデータを取得し、Databricksの外でスクリプトのメモリ上で結合する。",
+  "MySQLのテーブル全体を新しいDeltaテーブルとしてDatabricksに取り込み、2つのテーブルを結合する。",
+  "Spark JDBCでMySQLを読み込み、結果を一時ビューとして登録して、Databricks SQLでマネージドテーブルと結合する。"
+ ]
 }

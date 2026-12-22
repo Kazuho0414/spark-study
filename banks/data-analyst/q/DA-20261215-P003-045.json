@@ -17,12 +17,19 @@
   "https://docs.databricks.com/aws/en/data-governance/unity-catalog/access-control/privileges-reference"
  ],
  "source_url": "https://www.udemy.com/course/databricks-certified-data-analyst-associate-practice-tests-z/",
- "explanation_ja": "回答後の英語原文解説を参照してください。",
+ "explanation_ja": "テーブルを読むには3つの権限がそろう必要があります。`USE CATALOG`（建物に入る）、`USE SCHEMA`（部屋に入る）、`SELECT`（棚の本を読む）です。USE系だけではデータは読めず、SELECTだけでは棚までたどり着けません。「SELECTがあるのに読めない」ときは、まず上の階層を確認します。",
  "distractors_ja": [
-  "原文解説を参照してください。",
-  "原文解説を参照してください。",
-  "原文解説を参照してください。",
-  "原文解説を参照してください。"
+  "過剰な権限です。所有者になっても、カタログのUSE CATALOGは別に必要です。",
+  "Unity Catalogでテーブルを読むために必要な権限ではありません。",
+  "テーブル側の権限を足しても、カタログの利用権限の不足は解決しません。",
+  "正解です。不足しているカタログの利用権限を補えば、照会できます。"
  ],
- "validation": "添付の英語原文と正答キーを保持。日本語の全文訳は未収録。原資料に由来する旧UI・用語を含みます。"
+ "validation": "英語原文を保持し、日本語訳と日本語解説を追加（2026-12-22）。日本語解説は原文の直訳ではなく書き直したものです。正答キーは原資料どおりです。原資料に由来する旧UI・用語を含みます。",
+ "stem_ja": "アナリストは、必要なUnity Catalogのテーブルに対する`SELECT`と、親スキーマに対する`USE SCHEMA`を持っていますが、まだテーブルを照会できません。それらを含むカタログに対して、追加で必要な権限はどれですか。",
+ "options_ja": [
+  "テーブルの所有権をアナリストに移す。",
+  "カタログに対する`MANAGE DATABASE`を付与する。",
+  "テーブルに対する`MANAGE TABLE`を付与する。",
+  "カタログに対する`USE CATALOG`を付与する。"
+ ]
 }

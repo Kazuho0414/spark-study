@@ -19,13 +19,21 @@
   "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-qry-select-where"
  ],
  "source_url": "https://www.udemy.com/course/databricks-certified-data-analyst-associate-practice-tests-z/",
- "explanation_ja": "回答後の英語原文解説を参照してください。",
+ "explanation_ja": "出力を3点で確認します。①列はSELECTに書いたageとcountryだけか。②すべてのageが75以上か（75も含む）。③すべてのcountryが'canada'か。NULLとの比較は真にならないため、条件に使った列がNULLの行は残りません。すべて満たすのは選択肢Eだけです。",
  "distractors_ja": [
-  "原文解説を参照してください。",
-  "原文解説を参照してください。",
-  "原文解説を参照してください。",
-  "原文解説を参照してください。",
-  "原文解説を参照してください。"
+  "ageやcountryがNULLの行は条件を満たさず、結果に含まれません。",
+  "countryがNULLの行は、country = 'canada'を満たしません。",
+  "SELECTに書いていないid列が含まれています。",
+  "ageが14の行は75以上という条件を満たしません。",
+  "正解です。列は2つだけで、全行が両方の条件を満たします。"
  ],
- "validation": "添付の英語原文と正答キーを保持。日本語の全文訳は未収録。原資料に由来する旧UI・用語を含みます。"
+ "validation": "英語原文を保持し、日本語訳と日本語解説を追加（2026-12-22）。日本語解説は原文の直訳ではなく書き直したものです。正答キーは原資料どおりです。原資料に由来する旧UI・用語を含みます。",
+ "stem_ja": "データアナリストが次のSQLクエリを実行しました。\n\n```sql\nSELECT age, country\nFROM my_table\nWHERE age >= 75 AND country = 'canada';\n```\n\nこのクエリの出力を正しく表しているのはどれですか。",
+ "options_ja": [
+  "```text\nage | country\n80 | canada\nNULL | canada\n90 | NULL\n```",
+  "```text\nage | country\n80 | NULL\n75 | NULL\n90 | NULL\n```",
+  "```text\nid | age | country\n900 | 80 | canada\n901 | 75 | canada\n902 | 90 | canada\n```",
+  "```text\nage | country\n80 | canada\n14 | canada\n90 | canada\n```",
+  "```text\nage | country\n80 | canada\n75 | canada\n90 | canada\n```"
+ ]
 }

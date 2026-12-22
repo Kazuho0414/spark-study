@@ -19,12 +19,19 @@
   "https://docs.databricks.com/aws/en/archive/unity-catalog/upgrade-privilege-model"
  ],
  "source_url": "https://www.udemy.com/course/databricks-certified-data-analyst-associate-practice-tests-z/",
- "explanation_ja": "回答後の英語原文解説を参照してください。",
+ "explanation_ja": "形は`REVOKE 権限 ON 対象 FROM 相手`です（付与は`GRANT … TO`）。カタログを使う権限の名前は`USE CATALOG`で、`USE CATALOG ON CATALOG 名前`とCATALOGが2回出てくるのが正しい形です。注意点として、ほかのグループを通じて同じ権限を持っている人は、引き続き使えます。",
  "distractors_ja": [
-  "原文解説を参照してください。",
-  "原文解説を参照してください。",
-  "原文解説を参照してください。",
-  "原文解説を参照してください。"
+  "financeへの付与で、developersの権限はなくなりません。",
+  "このような構文はありません。取り消しにはREVOKEを使います。",
+  "正解です。グループに直接付与されたカタログの利用権限を取り消します。",
+  "USEだけでは権限の名前になりません。正しくはUSE CATALOGです。"
  ],
- "validation": "添付の英語原文と正答キーを保持。日本語の全文訳は未収録。原資料に由来する旧UI・用語を含みます。"
+ "validation": "英語原文を保持し、日本語訳と日本語解説を追加（2026-12-22）。日本語解説は原文の直訳ではなく書き直したものです。正答キーは原資料どおりです。原資料に由来する旧UI・用語を含みます。",
+ "stem_ja": "`finance_catalog`は財務チーム専用のUnity Catalogのカタログで、`developers`グループは今後使えないようにする必要があります。このグループからカタログの利用権限を取り消すSQL文はどれですか。",
+ "options_ja": [
+  "`GRANT USAGE ON CATALOG finance_catalog TO finance;`",
+  "`ALTER CATALOG finance_catalog DROP PERMISSIONS FOR developers;`",
+  "`REVOKE USE CATALOG ON CATALOG finance_catalog FROM developers;`",
+  "`REVOKE USE ON CATALOG finance_catalog FROM developers;`"
+ ]
 }

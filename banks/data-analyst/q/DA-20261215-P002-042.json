@@ -19,12 +19,19 @@
   "https://docs.databricks.com/aws/en/ldp/concepts/how-to-use-pipelines"
  ],
  "source_url": "https://www.udemy.com/course/databricks-certified-data-analyst-associate-practice-tests-z/",
- "explanation_ja": "回答後の英語原文解説を参照してください。",
+ "explanation_ja": "要件ごとに担当を当てはめます。変換はLakeflow Spark Declarative Pipelines（SQLとPythonに対応、旧Delta Live Tables）、新しいファイルの取り込みと列の追加への対応はAuto Loader、定期実行はLakeflow Jobsです。「手動」「固定」という語がある選択肢は、新しい列への対応と矛盾します。",
  "distractors_ja": [
-  "原文解説を参照してください。",
-  "原文解説を参照してください。",
-  "原文解説を参照してください。",
-  "原文解説を参照してください。"
+  "定期実行はできますが、スキーマの変更を手動で管理するため要件に合いません。",
+  "Unity Catalogは権限などの管理が役割です。手作業のスクリプトでは列の追加への対応も自作になります。",
+  "固定スキーマでは、新しい列に対応できません。",
+  "正解です。SQLとPythonで変換を書け、Auto Loaderが新しい列にも対応します。"
  ],
- "validation": "添付の英語原文と正答キーを保持。日本語の全文訳は未収録。原資料に由来する旧UI・用語を含みます。"
+ "validation": "英語原文を保持し、日本語訳と日本語解説を追加（2026-12-22）。日本語解説は原文の直訳ではなく書き直したものです。正答キーは原資料どおりです。原資料に由来する旧UI・用語を含みます。",
+ "stem_ja": "アナリストが、複数のソースからデータを取り込んで変換する、スケジュール実行のETLパイプラインを必要としています。変換は複数の言語で書き、ソースファイルに新しい列が増えても対応できるようにしたいと考えています。最も適した方法はどれですか。",
+ "options_ja": [
+  "Databricks WorkflowsでApache Sparkのノートブックをスケジュールし、スキーマの変更は手動で管理する。",
+  "Unity Catalogと、手作業のETLスクリプト、cronによるスケジュールを使う。",
+  "各ソースを、固定スキーマの別々のDeltaテーブルに保存する。",
+  "Lakeflow Spark Declarative PipelinesとAuto Loaderを使う。"
+ ]
 }

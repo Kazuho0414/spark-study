@@ -20,12 +20,19 @@
   "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-null-semantics"
  ],
  "source_url": "https://www.udemy.com/course/databricks-certified-data-analyst-associate-practice-tests-z/",
- "explanation_ja": "回答後の英語原文解説を参照してください。",
+ "explanation_ja": "除くのは「-1だけ」です。余計な行まで消していないかを確認します。選択肢Aは0も、選択肢Bは正しい値の1も消してしまいます。行の絞り込みはWHERE、集計後の絞り込みはHAVINGです。補足として、`!= -1`ではNULLの行も残りません。NULLを残したいなら`OR order_quantity IS NULL`を加えます。",
  "distractors_ja": [
-  "原文解説を参照してください。",
-  "原文解説を参照してください。",
-  "原文解説を参照してください。",
-  "原文解説を参照してください。"
+  "-1は除けますが、0やほかの負の値まで消えます。求められているのは-1だけの除外です。",
+  "ABS(1)も1になるため、正しい数量1の注文まで消えます。",
+  "HAVINGは集計後の絞り込みに使います。行の条件はWHEREに書きます。",
+  "正解です。-1の行だけを条件で除き、元のテーブルは変更しません。"
  ],
- "validation": "添付の英語原文と正答キーを保持。日本語の全文訳は未収録。原資料に由来する旧UI・用語を含みます。"
+ "validation": "英語原文を保持し、日本語訳と日本語解説を追加（2026-12-22）。日本語解説は原文の直訳ではなく書き直したものです。正答キーは原資料どおりです。原資料に由来する旧UI・用語を含みます。",
+ "stem_ja": "アナリストが、Unity Catalogの`sales_data`テーブルから、レポート用の注文データを準備しています。整数列`order_quantity`には、既知の入力ミスである`-1`が入っていることがあります。この値を除外する`clean_sales_data`というビューを作る文はどれですか。",
+ "options_ja": [
+  "`CREATE VIEW clean_sales_data AS SELECT * FROM sales_data WHERE order_quantity IS NOT NULL AND order_quantity > 0;`",
+  "`CREATE VIEW clean_sales_data AS SELECT * FROM sales_data WHERE ABS(order_quantity) != 1;`",
+  "`CREATE VIEW clean_sales_data AS SELECT * FROM sales_data HAVING order_quantity != -1;`",
+  "`CREATE VIEW clean_sales_data AS SELECT * FROM sales_data WHERE order_quantity != -1;`"
+ ]
 }

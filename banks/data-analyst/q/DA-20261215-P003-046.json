@@ -18,12 +18,19 @@
   "https://docs.databricks.com/aws/en/tables/history"
  ],
  "source_url": "https://www.udemy.com/course/databricks-certified-data-analyst-associate-practice-tests-z/",
- "explanation_ja": "回答後の英語原文解説を参照してください。",
+ "explanation_ja": "`DESCRIBE HISTORY`は、誰が、いつ、何をしたか（WRITE、MERGE、DELETEなど）を新しい順に表示します。結果のversionの番号は、タイムトラベルの`VERSION AS OF`にそのまま使えます。履歴の保持は既定で30日なので、長期の監査にはシステムテーブルの監査ログなどを使います。",
  "distractors_ja": [
-  "原文解説を参照してください。",
-  "原文解説を参照してください。",
-  "原文解説を参照してください。",
-  "原文解説を参照してください。"
+  "logsという名前の列を読むだけで、操作の履歴は取得できません。",
+  "このようなコマンドはありません。",
+  "古いデータファイルを削除するコマンドです。監査の前に実行すると、過去の状態を読めなくなるおそれもあります。",
+  "正解です。操作の種類、日時、ユーザーを含む履歴を表示します。"
  ],
- "validation": "添付の英語原文と正答キーを保持。日本語の全文訳は未収録。原資料に由来する旧UI・用語を含みます。"
+ "validation": "英語原文を保持し、日本語訳と日本語解説を追加（2026-12-22）。日本語解説は原文の直訳ではなく書き直したものです。正答キーは原資料どおりです。原資料に由来する旧UI・用語を含みます。",
+ "stem_ja": "アナリストが、Deltaテーブルに記録された操作、日時、ユーザーを表示して、変更を監査する必要があります。この履歴を取得するDatabricks SQLのコマンドはどれですか。",
+ "options_ja": [
+  "`SELECT logs FROM table_name;`を実行する。",
+  "`SHOW TRANSACTIONS table_name;`を実行する。",
+  "`VACUUM table_name;`を実行する。",
+  "`DESCRIBE HISTORY table_name;`を実行する。"
+ ]
 }

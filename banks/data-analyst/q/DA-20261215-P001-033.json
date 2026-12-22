@@ -19,13 +19,21 @@
   "https://docs.databricks.com/aws/en/sql/user/sql-editor/"
  ],
  "source_url": "https://www.udemy.com/course/databricks-certified-data-analyst-associate-practice-tests-z/",
- "explanation_ja": "回答後の英語原文解説を参照してください。",
+ "explanation_ja": "動詞に注目します。クエリを「書いて実行する」のはSQL Editorです。紛らわしいQueriesは「保存したクエリを探す」一覧で、クエリを開くとSQL Editorに移ります。DataページはUI変更により、現在はCatalogとして表示されます。",
  "distractors_ja": [
-  "原文解説を参照してください。",
-  "原文解説を参照してください。",
-  "原文解説を参照してください。",
-  "原文解説を参照してください。",
-  "原文解説を参照してください。"
+  "カタログ、スキーマ、テーブルを閲覧するページです。",
+  "可視化をまとめて見るページで、クエリを書く場所ではありません。",
+  "保存済みクエリの一覧です。書いて実行する作業はSQL Editorで行います。",
+  "条件を満たしたときの通知を管理するページです。",
+  "正解です。SQLの作成と実行、結果の確認ができます。"
  ],
- "validation": "添付の英語原文と正答キーを保持。日本語の全文訳は未収録。原資料に由来する旧UI・用語を含みます。"
+ "validation": "英語原文を保持し、日本語訳と日本語解説を追加（2026-12-22）。日本語解説は原文の直訳ではなく書き直したものです。正答キーは原資料どおりです。原資料に由来する旧UI・用語を含みます。",
+ "stem_ja": "データアナリストが、Databricks SQLを使うチームに加わりました。Databricksを使うのは初めてです。SQLクエリを書いて実行できるページを探しています。\n\nどのページを使えばよいですか。",
+ "options_ja": [
+  "Dataページ",
+  "Dashboardsページ",
+  "Queriesページ",
+  "Alertsページ",
+  "SQL Editorページ"
+ ]
 }

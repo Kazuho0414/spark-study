@@ -17,12 +17,19 @@
   "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-qry-select-join"
  ],
  "source_url": "https://www.udemy.com/course/databricks-certified-data-analyst-associate-practice-tests-z/",
- "explanation_ja": "回答後の英語原文解説を参照してください。",
+ "explanation_ja": "正解は選択肢Bと選択肢Cです。条件は「両方のキーで照合する」と「一致しない行を除く（INNER JOIN）」の2つです。`USING (a, b)`は、同じ名前の列どうしを一致させる短い書き方で、ONにANDで並べるのと同じ照合になります。違いは`SELECT *`の結果で、USINGではキーの列が1つにまとまります。",
  "distractors_ja": [
-  "原文解説を参照してください。",
-  "原文解説を参照してください。",
-  "原文解説を参照してください。",
-  "原文解説を参照してください。"
+  "customer_idだけで照合しているため、地域が違う行も結合されます。",
+  "正解です。USINGで、両方のキーが一致する行だけを結合します。",
+  "正解です。ONとANDで、両方のキーの一致を明示しています。",
+  "照合の条件は正しいものの、LEFT JOINなので一致しない注文も残ります。"
  ],
- "validation": "添付の英語原文と正答キーを保持。日本語の全文訳は未収録。原資料に由来する旧UI・用語を含みます。"
+ "validation": "英語原文を保持し、日本語訳と日本語解説を追加（2026-12-22）。日本語解説は原文の直訳ではなく書き直したものです。正答キーは原資料どおりです。原資料に由来する旧UI・用語を含みます。",
+ "stem_ja": "アナリストが、`customer_id`と`region_id`を使って`orders`と`customers`を結合します。両方のキーの値が一致しない行は、結果から除く必要があります。この要件を満たすクエリはどれですか。2つ選んでください。",
+ "options_ja": [
+  "`SELECT * FROM orders INNER JOIN customers ON orders.customer_id = customers.customer_id;`",
+  "`SELECT * FROM orders INNER JOIN customers USING (customer_id, region_id);`",
+  "`SELECT * FROM orders INNER JOIN customers ON orders.customer_id = customers.customer_id AND orders.region_id = customers.region_id;`",
+  "`SELECT * FROM orders LEFT JOIN customers ON orders.customer_id = customers.customer_id AND orders.region_id = customers.region_id;`"
+ ]
 }

@@ -55,6 +55,11 @@
       if(!Array.isArray(q.options)||q.options.length<2||!Number.isInteger(q.correct)||q.correct<0||q.correct>=q.options.length||!correctIndexes(q).length||new Set(correctIndexes(q)).size!==correctIndexes(q).length||correctIndexes(q).some(i=>!Number.isInteger(i)||i<0||i>=q.options.length))fail('教材の選択肢が不正です: '+q.id);
       questionMap[q.id]=q;allQuestions.push(q);
     }
+    // A corrected answer key keeps its former one in correct_before. The count saved with
+    // an attempt stays on the former key, so records move freely between site versions;
+    // screens and statistics always grade the saved answers with the current key.
+    const formerKey=q=>Number.isInteger(q.correct_before)?{correct:q.correct_before}:q;
+    const countCorrect=(list,answers,key=q=>q)=>list.filter(id=>isCorrect(answers[id],key(questionMap[id]))).length;
     const drillIds=new Set((DATA.drills||[]).map(d=>d.id));
     const emptyState=()=>({version:2,attempts:[],sessions:{},sessionTrash:{},drills:{},exposures:{},settings:{}});
     function ids(raw,label) {
@@ -139,8 +144,8 @@
         obj(raw,'受験履歴');safeKey(raw.id);if(seenAttemptIds.has(raw.id))fail('受験IDの重複');seenAttemptIds.add(raw.id);
         const a=ids(raw.ids,'受験履歴'),common=cleanCommon(raw,a),date=dateMs(raw.date,'受験');
         if(typeof raw.auto!=='boolean')fail('自動提出の値');
-        const correct=a.filter(id=>isCorrect(common.answers[id],questionMap[id])).length;
-        if(raw.correct!==undefined&&raw.correct!==correct)fail('正答数が回答と一致しません');
+        const correct=countCorrect(a,common.answers,formerKey);
+        if(raw.correct!==undefined&&raw.correct!==correct&&raw.correct!==countCorrect(a,common.answers))fail('正答数が回答と一致しません');
         if(raw.total!==undefined&&raw.total!==a.length)fail('総問題数が一致しません');
         const r={...common,id:raw.id,key:typeof raw.key==='string'?safeKey(raw.key):raw.id,exam:typeof raw.exam==='string'?safeKey(raw.exam):undefined,
           mode:typeof raw.mode==='string'?raw.mode.slice(0,100):'exam',title:typeof raw.title==='string'?raw.title.slice(0,500):'演習',
@@ -263,7 +268,7 @@
       const s=state.sessions[key];if(!s)throw new Error('途中の演習がありません');
       if(s.review&&(s.review.queue.length||!s.review.pending))throw new Error('復習待ちの問題が残っています。中断して後から続けられます。');
       const common=cleanCommon(s,s.ids),a={...copy(common),id:uid('attempt',now),key:s.key,exam:own(examMap,s.key)?s.key:undefined,mode:s.mode,title:s.title,
-        started:s.started,date:new Date(now).toISOString(),correct:s.ids.filter(id=>isCorrect(s.answers[id],questionMap[id])).length,total:s.ids.length,
+        started:s.started,date:new Date(now).toISOString(),correct:countCorrect(s.ids,s.answers,formerKey),total:s.ids.length,
         auto:!!auto,elapsedSeconds:Math.max(0,Math.round((Math.min(now,s.deadline||now)-s.started)/1000)),recallFirst:s.recallFirst===true,legacy:false};
       state.attempts.push(a);delete state.sessions[key];return a;
     }

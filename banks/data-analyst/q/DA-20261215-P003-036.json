@@ -18,12 +18,19 @@
   "https://docs.databricks.com/aws/en/database-objects/tags"
  ],
  "source_url": "https://www.udemy.com/course/databricks-certified-data-analyst-associate-practice-tests-z/",
- "explanation_ja": "回答後の英語原文解説を参照してください。",
+ "explanation_ja": "タグの検索は`tag:キー名`です。値まで指定するときは`tag:キー名=値`の形にします。結果の画面でTablesに絞り込めます。検索に出るのは自分に見る権限があるものだけなので、「出てこない」は「存在しない」とは限りません。",
  "distractors_ja": [
-  "原文解説を参照してください。",
-  "原文解説を参照してください。",
-  "原文解説を参照してください。",
-  "原文解説を参照してください。"
+  "tag:がありません。設問にないtrueという値も指定しています。",
+  "区切りは等号ではなくコロンです。",
+  "正解です。confidentialというタグキーが付いたオブジェクトを検索できます。",
+  "ワークスペース検索の構文ではありません。"
  ],
- "validation": "添付の英語原文と正答キーを保持。日本語の全文訳は未収録。原資料に由来する旧UI・用語を含みます。"
+ "validation": "英語原文を保持し、日本語訳と日本語解説を追加（2026-12-22）。日本語解説は原文の直訳ではなく書き直したものです。正答キーは原資料どおりです。原資料に由来する旧UI・用語を含みます。",
+ "stem_ja": "アナリストが、権限を見直す前に、`confidential`というタグキーが付いたUnity Catalogのテーブルを探す必要があります。Databricksワークスペースの検索バーに何を入力すべきですか。",
+ "options_ja": [
+  "`confidential:true`",
+  "`tag=confidential`",
+  "`tag:confidential`",
+  "`search tag = ‘confidential’`"
+ ]
 }

@@ -19,13 +19,21 @@
   "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-ddl-create-view"
  ],
  "source_url": "https://www.udemy.com/course/databricks-certified-data-analyst-associate-practice-tests-z/",
- "explanation_ja": "回答後の英語原文解説を参照してください。",
+ "explanation_ja": "原資料の想定正答は選択肢Bです。一時ビュー（TEMP VIEW）は作成したセッションの中だけで有効で、セッションが終わると消えます。残したいなら、TEMPを付けない通常のビューを作ります。ただし、一時ビューの名前にスキーマは付けられず、設問のコマンド自体がエラーになるため、採点は保留しています。",
  "distractors_ja": [
-  "原文解説を参照してください。",
-  "原文解説を参照してください。",
-  "原文解説を参照してください。",
-  "原文解説を参照してください。",
-  "原文解説を参照してください。"
+  "別のセッションからは参照できません。2日後まで残るのは通常のビューです。",
+  "原資料の想定正答です。セッションの終了とともに一時ビューは削除されます。",
+  "ビューは独自のデータを持ちません。元のデータはcustomersテーブルにあります。",
+  "空になるのではなく、ビュー自体がなくなります。照会すると「見つからない」エラーになります。",
+  "セッションが終わってもテーブルには変換されません。"
  ],
- "validation": "添付の英語原文と正答キーを保持。日本語の全文訳は未収録。原資料に由来する旧UI・用語を含みます。"
+ "validation": "英語原文を保持し、日本語訳と日本語解説を追加（2026-12-22）。日本語解説は原文の直訳ではなく書き直したものです。正答キーは原資料どおりです。原資料に由来する旧UI・用語を含みます。",
+ "stem_ja": "stakeholders.customersテーブルには15列、3,000行あります。ユーザーが次のコマンドを実行しました。\n\n```sql\nCREATE TEMP VIEW stakeholders.eur_customers AS\nSELECT *\nFROM stakeholders.customers\nWHERE continent = 'eur';\n```\n\nその直後に`SELECT * FROM stakeholders.eur_customers`を実行すると15行が返りました。ユーザーはその後Databricksからログアウトし、2日後に再びログインしました。\n\nこの時点で、stakeholders.eur_customersビューはどうなっていますか。",
+ "options_ja": [
+  "ビューはまだ存在し、`SELECT * FROM stakeholders.eur_customers`は正常に実行される。",
+  "ビューは削除されている。",
+  "ビューはメタストアに登録されていないが、基になるデータは`SELECT * FROM delta.stakeholders.eur_customers`で引き続き照会できる。",
+  "ビューはまだ存在するが、ログアウト後にデータが自動で消去されるため、照会すると空の結果が返る。",
+  "ビューはテーブルに変換されている。"
+ ]
 }

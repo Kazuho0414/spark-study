@@ -19,13 +19,21 @@
   "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-ddl-create-view"
  ],
  "source_url": "https://www.udemy.com/course/databricks-certified-data-analyst-associate-practice-tests-z/",
- "explanation_ja": "回答後の英語原文解説を参照してください。",
+ "explanation_ja": "決め手は「新しいデータがすぐ反映される」です。ビューは定義だけを保存し、参照のたびに最新データで計算します。テーブルに保存する方法では、作成時点の結果で固定されます。構文は`CREATE VIEW 名前 AS SELECT …`です。補足：設問は「売上合計」を求めていますが、どの候補にも`SUM(sales)`と`GROUP BY`がなく、実務では選択肢Dに追加が必要です。",
  "distractors_ja": [
-  "原文解説を参照してください。",
-  "原文解説を参照してください。",
-  "原文解説を参照してください。",
-  "原文解説を参照してください。",
-  "原文解説を参照してください。"
+  "作成時点の結果を保存するため、後から増えた売上は反映されません。一時的なので継続利用にも向きません。",
+  "ビューの定義にはUSINGではなくASを使います。",
+  "句の順序が成り立っておらず、構文エラーになります。",
+  "正解です。参照のたびにSELECTが実行され、常に最新のデータが反映されます。",
+  "テーブルとして結果を保存するため、作り直すまで新しい売上は反映されません。"
  ],
- "validation": "添付の英語原文と正答キーを保持。日本語の全文訳は未収録。原資料に由来する旧UI・用語を含みます。"
+ "validation": "英語原文を保持し、日本語訳と日本語解説を追加（2026-12-22）。日本語解説は原文の直訳ではなく書き直したものです。正答キーは原資料どおりです。原資料に由来する旧UI・用語を含みます。",
+ "stem_ja": "ビジネスアナリストが、salesテーブルに新しいデータが追加されるとすぐに反映される、sales_by_employeeというデータオブジェクトを作る必要があります。列は2つで、sales_person（employeesテーブルの従業員名）とsales（その従業員の売上合計）です。salesテーブルとemployeesテーブルには、販売員を識別するemployee_id列が共通してあります。\n\nこれを実現するコードはどれですか。",
+ "options_ja": [
+  "sql\n\n```sql\nCREATE TEMPORARY TABLE sales_by_employee AS\nSELECT employees.employee_name AS sales_person,\n       sales.sales\nFROM sales\nJOIN employees\nON employees.employee_id = sales.employee_id;\n```",
+  "sql\n\n```sql\nCREATE OR REPLACE VIEW sales_by_employee USING\nSELECT employees.employee_name AS sales_person,\n       sales.sales\nFROM sales\nJOIN employees\nON employees.employee_id = sales.employee_id;\n```",
+  "sql\n\n```sql\nSELECT employees.employee_name AS sales_person,\n       sales.sales\nFROM sales\nJOIN employees\nON employees.employee_id = sales.employee_id USING\nCREATE OR REPLACE VIEW sales_by_employee;\n```",
+  "sql\n\n```sql\nCREATE OR REPLACE VIEW sales_by_employee AS\nSELECT employees.employee_name AS sales_person,\n       sales.sales\nFROM sales\nJOIN employees\nON employees.employee_id = sales.employee_id;\n```",
+  "sql\n\n```sql\nCREATE OR REPLACE TABLE sales_by_employee AS\nSELECT employees.employee_name AS sales_person,\n       sales.sales\nFROM sales\nJOIN employees\nON employees.employee_id = sales.employee_id;\n```"
+ ]
 }

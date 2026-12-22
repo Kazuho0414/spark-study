@@ -19,12 +19,19 @@
   "https://docs.databricks.com/aws/en/data-governance/unity-catalog"
  ],
  "source_url": "https://www.udemy.com/course/databricks-certified-data-analyst-associate-practice-tests-z/",
- "explanation_ja": "回答後の英語原文解説を参照してください。",
+ "explanation_ja": "役割で分けると、Delta Lakeは「保存する層」、Apache Sparkは「処理するエンジン」、MLflowは「機械学習の管理」、Databricks SQLは「SQL分析の製品」です。ストレージ層を問われているのでDelta Lakeです。アクセス権などのガバナンスは、別途Unity Catalogが担います。",
  "distractors_ja": [
-  "原文解説を参照してください。",
-  "原文解説を参照してください。",
-  "原文解説を参照してください。",
-  "原文解説を参照してください。"
+  "機械学習の実験やモデルを管理するプロジェクトです。",
+  "Deltaテーブルも処理できる計算エンジンですが、テーブルを保存する層ではありません。",
+  "正解です。トランザクションログにより、ファイルを信頼できるテーブルとして扱えます。",
+  "SQL分析のためのDatabricksの製品で、オープンソースのストレージ層ではありません。"
  ],
- "validation": "添付の英語原文と正答キーを保持。日本語の全文訳は未収録。原資料に由来する旧UI・用語を含みます。"
+ "validation": "英語原文を保持し、日本語訳と日本語解説を追加（2026-12-22）。日本語解説は原文の直訳ではなく書き直したものです。正答キーは原資料どおりです。原資料に由来する旧UI・用語を含みます。",
+ "stem_ja": "あるチームが、データレイクのファイルを信頼できるテーブルとして整理し、クエリ性能を高め、ガバナンスの効いたレイクハウスで使いたいと考えています。その基盤となるテーブルのストレージ層を提供するオープンソースプロジェクトはどれですか。",
+ "options_ja": [
+  "MLflow",
+  "Apache Spark",
+  "Delta Lake",
+  "Databricks SQL"
+ ]
 }

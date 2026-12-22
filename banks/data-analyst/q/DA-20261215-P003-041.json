@@ -19,12 +19,19 @@
   "https://docs.databricks.com/aws/en/sql/language-manual/functions/like"
  ],
  "source_url": "https://www.udemy.com/course/databricks-certified-data-analyst-associate-practice-tests-z/",
- "explanation_ja": "回答後の英語原文解説を参照してください。",
+ "explanation_ja": "配列に特定の要素があるかを調べるのは`array_contains(配列, 値)`です。引数の順序は「配列が先、値が後」です。完全一致で、大文字と小文字も区別されるため、'SQL'は一致しません。条件が複雑なら、`exists(tags, t -> lower(t) = 'sql')`のように高階関数を使います。",
  "distractors_ja": [
-  "原文解説を参照してください。",
-  "原文解説を参照してください。",
-  "原文解説を参照してください。",
-  "原文解説を参照してください。"
+  "配列全体と文字列を比べる形で、要素は調べられません。",
+  "LIKEは文字列のパターン照合で、配列には使えません。",
+  "INの右側には、括弧で囲んだ値の一覧かサブクエリが必要です。配列の列は置けません。",
+  "正解です。配列に'sql'という要素がある行だけを返します。"
  ],
- "validation": "添付の英語原文と正答キーを保持。日本語の全文訳は未収録。原資料に由来する旧UI・用語を含みます。"
+ "validation": "英語原文を保持し、日本語訳と日本語解説を追加（2026-12-22）。日本語解説は原文の直訳ではなく書き直したものです。正答キーは原資料どおりです。原資料に由来する旧UI・用語を含みます。",
+ "stem_ja": "`main.analytics.articles`の`tags`列は文字列の配列です。アナリストは、`tags`配列に`'sql'`という要素を含む記事を返したいと考えています。配列全体を`'sql'`と比較しても、要素の一致は調べられません。どのクエリを使うべきですか。",
+ "options_ja": [
+  "`SELECT * FROM main.analytics.articles WHERE tags IN ('sql');`",
+  "`SELECT * FROM main.analytics.articles WHERE tags LIKE '%sql%';`",
+  "`SELECT * FROM main.analytics.articles WHERE 'sql' IN tags;`",
+  "`SELECT * FROM main.analytics.articles WHERE array_contains(tags, 'sql');`"
+ ]
 }

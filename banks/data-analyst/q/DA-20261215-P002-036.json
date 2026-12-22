@@ -19,12 +19,19 @@
   "https://docs.databricks.com/aws/en/sql/user/queries/schedule-query"
  ],
  "source_url": "https://www.udemy.com/course/databricks-certified-data-analyst-associate-practice-tests-z/",
- "explanation_ja": "回答後の英語原文解説を参照してください。",
+ "explanation_ja": "誤りを選ぶ設問です。Query Historyは「過去の実行を見る」場所で、「これから実行する」機能はありません。所要時間や読み取り量、実行者を確認でき、そこからQuery Profileを開くと、どの処理に時間がかかったかも分かります。自動実行はスケジュールやジョブの役割です。",
  "distractors_ja": [
-  "原文解説を参照してください。",
-  "原文解説を参照してください。",
-  "原文解説を参照してください。",
-  "原文解説を参照してください。"
+  "正しい記述です。所要時間などから遅いクエリを見つけられます。",
+  "正しい記述です。Query Profileを開いて確認できます。",
+  "正しい記述です。エラーや実行の詳細を確認できます。",
+  "これが誤りで正解です。自動実行はスケジュールやジョブで設定します。"
  ],
- "validation": "添付の英語原文と正答キーを保持。日本語の全文訳は未収録。原資料に由来する旧UI・用語を含みます。"
+ "validation": "英語原文を保持し、日本語訳と日本語解説を追加（2026-12-22）。日本語解説は原文の直訳ではなく書き直したものです。正答キーは原資料どおりです。原資料に由来する旧UI・用語を含みます。",
+ "stem_ja": "アナリストが、DatabricksのQuery Historyについての研修資料を準備しています。誤っているため削除すべき記述はどれですか。",
+ "options_ja": [
+  "Query Historyは、遅いクエリの調査に役立つ。",
+  "Query Historyから、実行済みクエリの実行計画を確認できる。",
+  "Query Historyは、クエリの問題のデバッグに役立つ。",
+  "Query Historyは、複数のSQLウェアハウスにわたるクエリの実行を自動化する。"
+ ]
 }

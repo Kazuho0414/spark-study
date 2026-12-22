@@ -20,13 +20,21 @@
   "https://docs.databricks.com/aws/en/sql/user/queries/query-caching"
  ],
  "source_url": "https://www.udemy.com/course/databricks-certified-data-analyst-associate-practice-tests-z/",
- "explanation_ja": "回答後の英語原文解説を参照してください。",
+ "explanation_ja": "Databricks SQLで個々のクエリ実行の詳細を確認する場所はQuery Historyです。クエリをクリックすると詳細パネルが開き、結果キャッシュから返されたかどうかも表示されます。ほかの選択肢にある「Cache Status」や「Last Query」といった機能は存在しません。",
  "distractors_ja": [
-  "原文解説を参照してください。",
-  "原文解説を参照してください。",
-  "原文解説を参照してください。",
-  "原文解説を参照してください。",
-  "原文解説を参照してください。"
+  "正解です。Query Historyでクエリを開くと、結果がキャッシュから返されたかが表示されます。",
+  "「Cache Status」というアラートはありません。アラートは結果を条件と比べて通知する機能です。",
+  "Queriesタブは保存済みクエリの一覧で、キャッシュの有無を示す表示はありません。",
+  "SQLウェアハウスはクエリを実行するコンピュートで、キャッシュの中身を見るタブはありません。",
+  "Data（Catalog）は カタログ・スキーマ・テーブルを閲覧する場所で、「Last Query」という機能はありません。"
  ],
- "validation": "添付の英語原文と正答キーを保持。日本語の全文訳は未収録。原資料に由来する旧UI・用語を含みます。"
+ "validation": "英語原文を保持し、日本語訳と日本語解説を追加（2026-12-22）。日本語解説は原文の直訳ではなく書き直したものです。正答キーは原資料どおりです。原資料に由来する旧UI・用語を含みます。",
+ "stem_ja": "データアナリストは、クエリの結果がキャッシュから返されたかどうかをどうやって確認できますか。",
+ "options_ja": [
+  "Query Historyタブを開き、クエリのテキストをクリックする。表示されるスライドアウトパネルに、結果がキャッシュから返されたかが示される。",
+  "Alertsタブを開き、Cache Statusアラートを確認する。",
+  "Queriesタブを開いてCache Statusをクリックする。直近の実行がキャッシュからなら緑色になる。",
+  "SQL Warehouse（旧SQL Endpoints）タブを開いてCacheをクリックする。キャッシュファイルにキャッシュの内容が表示される。",
+  "Dataタブを開いてLast Queryをクリックする。クエリの詳細に、結果がキャッシュから返されたかが表示される。"
+ ]
 }

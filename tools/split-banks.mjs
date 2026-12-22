@@ -18,7 +18,7 @@ const out = path.join(root, 'banks');
 const check = process.argv.includes('--check');
 
 // Fields needed to grade, schedule reviews and analyse without the question text.
-const INDEX_FIELDS = ['id', 'number', 'mock', 'form', 'correct', 'correct_many', 'grading_hold',
+const INDEX_FIELDS = ['id', 'number', 'mock', 'form', 'correct', 'correct_many', 'correct_before', 'grading_hold',
   'domain', 'topic', 'concept', 'concept_label', 'family_id', 'decision_id', 'difficulty',
   'source_kind', 'source_form', 'source_number', 'evaluation', 'priority_score',
   'content_revision', 'source_hash'];
@@ -31,7 +31,7 @@ const BANKS = [
   {dir: 'context-engineer', global: 'CE_BANK', files: ['ce-bank.js'], plan: ['ce-plan.js', 'CE_PLAN'],
     page: 'index.html#context-engineer', language: 'en+ja'},
   {dir: 'data-analyst', global: 'DA_BANK', files: ['da-bank.js'], plan: ['da-plan.js', 'DA_PLAN'],
-    page: 'index.html#data-analyst', language: 'en'},
+    page: 'index.html#data-analyst', language: 'en+ja'},
   {dir: 'vocabulary', global: 'VOCAB_BANK', files: ['vocab-bank.js'], page: 'index.html#vocabulary', language: 'en+ja',
     details: ['vocab-bank.js', 'VOCAB_DETAILS'], summary: ['vocab-bank.js', 'VOCAB_SUMMARY']},
 ];

@@ -19,13 +19,21 @@
   "https://docs.databricks.com/sql/language-manual/functions/percent_rank.html"
  ],
  "source_url": "https://www.udemy.com/course/databricks-certified-data-analyst-associate-practice-tests-z/",
- "explanation_ja": "回答後の英語原文解説を参照してください。",
+ "explanation_ja": "結果から逆算します。順位が0と1なので、1から始まるRANKではなくPERCENT_RANKです。計算式は（順位−1）÷（区画の行数−1）で、2行なら0と1になります。地域ごとに0と1が繰り返されるので`PARTITION BY region`、売上の多い商品が0なので`ORDER BY sales DESC`です。",
  "distractors_ja": [
-  "原文解説を参照してください。",
-  "原文解説を参照してください。",
-  "原文解説を参照してください。",
-  "原文解説を参照してください。",
-  "原文解説を参照してください。"
+  "RANK()は1、2を返します。求める0、1とは一致しません。",
+  "正解です。地域ごとに売上の降順で並べ、0から1の相対順位を返します。",
+  "PARTITION BYがないため全4行で順位が付き、0、0.33、0.67、1になります。",
+  "商品ごとに区切っているため、同じ地域の中での順位になりません。",
+  "関数も区切り方も違います。順位付けに必要なORDER BYもありません。"
  ],
- "validation": "添付の英語原文と正答キーを保持。日本語の全文訳は未収録。原資料に由来する旧UI・用語を含みます。"
+ "validation": "英語原文を保持し、日本語訳と日本語解説を追加（2026-12-22）。日本語解説は原文の直訳ではなく書き直したものです。正答キーは原資料どおりです。原資料に由来する旧UI・用語を含みます。",
+ "stem_ja": "データアナリストが、次の売上テーブルを使い、地域ごとに売上に基づく商品のパーセントランクを計算するよう依頼されました。\n\n```text\nregion | product | sales\nWEST | A | 1880.59\nEAST | A | 2045.99\nEAST | B | 4583.23\nWEST | B | 3391.19\n```\n\n求める結果は次のとおりです。\n\n```text\nregion | product | rank\nEAST | B | 0\nEAST | A | 1\nWEST | B | 0\nWEST | A | 1\n```\n\nこの結果を返すクエリはどれですか。",
+ "options_ja": [
+  "sql\n\n```sql\nSELECT\n  region,\n  product,\n  RANK() OVER (\n    PARTITION BY region\n    ORDER BY sales DESC\n  ) AS rank\nFROM sales_table;\n```",
+  "sql\n\n```sql\nSELECT\n  region,\n  product,\n  PERCENT_RANK() OVER (\n    PARTITION BY region\n    ORDER BY sales DESC\n  ) AS rank\nFROM sales_table;\n```",
+  "sql\n\n```sql\nSELECT\n  region,\n  product,\n  PERCENT_RANK() OVER (\n    ORDER BY sales DESC\n  ) AS rank\nFROM sales_table;\n```",
+  "sql\n\n```sql\nSELECT\n  region,\n  product,\n  PERCENT_RANK() OVER (\n    PARTITION BY product\n    ORDER BY sales DESC\n  ) AS rank\nFROM sales_table;\n```",
+  "sql\n\n```sql\nSELECT\n  region,\n  product,\n  RANK() OVER (\n    PARTITION BY product\n  ) AS rank\nFROM sales_table;\n```"
+ ]
 }

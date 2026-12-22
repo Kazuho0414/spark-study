@@ -20,12 +20,19 @@
   "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-dml-insert-into"
  ],
  "source_url": "https://www.udemy.com/course/databricks-certified-data-analyst-associate-practice-tests-z/",
- "explanation_ja": "回答後の英語原文解説を参照してください。",
+ "explanation_ja": "「キーで照合し、なければ追加、あればそのまま」はMERGE INTOの典型例です。`WHEN NOT MATCHED THEN INSERT *`だけを書けば、一致した行には何も起きません。既存行も更新したいときは`WHEN MATCHED THEN UPDATE SET *`を加えます。4つの選択肢は先頭の動詞だけが違うので、句の組み合わせで判断します。",
  "distractors_ja": [
-  "原文解説を参照してください。",
-  "原文解説を参照してください。",
-  "原文解説を参照してください。",
-  "原文解説を参照してください。"
+  "正解です。IDを照合し、存在しない仕入先だけを追加します。",
+  "COPY INTOはファイルをテーブルに読み込む文です。行をキーで照合する機能はありません。",
+  "UPDATEは既存の行を変更する文で、行の追加はできません。",
+  "INSERT INTOに、ONやWHEN NOT MATCHEDを使う構文はありません。"
  ],
- "validation": "添付の英語原文と正答キーを保持。日本語の全文訳は未収録。原資料に由来する旧UI・用語を含みます。"
+ "validation": "英語原文を保持し、日本語訳と日本語解説を追加（2026-12-22）。日本語解説は原文の直訳ではなく書き直したものです。正答キーは原資料どおりです。原資料に由来する旧UI・用語を含みます。",
+ "stem_ja": "アナリストは、`new_suppliers`の行を`suppliers`に追加する必要があります。ただし、`supplier_id`がすでに`suppliers`に存在する行は変更してはいけません。IDがまだ存在しない仕入先だけを挿入する文はどれですか。",
+ "options_ja": [
+  "```sql\nMERGE INTO suppliers\nUSING new_suppliers\nON suppliers.supplier_id = new_suppliers.supplier_id\nWHEN NOT MATCHED THEN INSERT *\n```",
+  "```sql\nCOPY INTO suppliers\nUSING new_suppliers\nON suppliers.supplier_id = new_suppliers.supplier_id\nWHEN NOT MATCHED THEN INSERT *\n```",
+  "```sql\nUPDATE suppliers\nUSING new_suppliers\nON suppliers.supplier_id = new_suppliers.supplier_id\nWHEN NOT MATCHED THEN INSERT *\n```",
+  "```sql\nINSERT INTO suppliers\nUSING new_suppliers\nON suppliers.supplier_id = new_suppliers.supplier_id\nWHEN NOT MATCHED THEN INSERT *\n```"
+ ]
 }

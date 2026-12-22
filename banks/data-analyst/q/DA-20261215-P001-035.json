@@ -20,13 +20,21 @@
   "https://docs.databricks.com/aws/en/partner-connect/walkthrough-fivetran"
  ],
  "source_url": "https://www.udemy.com/course/databricks-certified-data-analyst-associate-practice-tests-z/",
- "explanation_ja": "回答後の英語原文解説を参照してください。",
+ "explanation_ja": "2段階で絞ります。パートナー製品との接続はPartner Connectなので、選択肢Cか選択肢Dです。次に接続先のコンピュートは、Fivetranの場合クラスターではなくSQLウェアハウスなので選択肢Dになります。Partner Connectは、接続に必要な資格情報などの準備もまとめて行います。",
  "distractors_ja": [
-  "原文解説を参照してください。",
-  "原文解説を参照してください。",
-  "原文解説を参照してください。",
-  "原文解説を参照してください。",
-  "原文解説を参照してください。"
+  "Workflowsはジョブの実行管理で、パートナー製品の接続設定には使いません。",
+  "Delta Live Tablesはデータパイプラインを作る仕組みで、外部製品との接続用ではありません。",
+  "Partner Connectは正しいものの、接続先はクラスターではなくSQLウェアハウスです。",
+  "正解です。Partner ConnectがSQLウェアハウスへの接続を準備します。",
+  "機能もコンピュートの種類も合っていません。"
  ],
- "validation": "添付の英語原文と正答キーを保持。日本語の全文訳は未収録。原資料に由来する旧UI・用語を含みます。"
+ "validation": "英語原文を保持し、日本語訳と日本語解説を追加（2026-12-22）。日本語解説は原文の直訳ではなく書き直したものです。正答キーは原資料どおりです。原資料に由来する旧UI・用語を含みます。",
+ "stem_ja": "データ取り込みのために、DatabricksワークスペースをFivetranに接続する方法はどれですか。",
+ "options_ja": [
+  "Workflowsを使い、Fivetranの接続先となるSQLウェアハウス（旧SQLエンドポイント）を設定する",
+  "Delta Live Tablesを使い、Fivetranの接続先となるクラスターを設定する",
+  "Partner Connectの自動ワークフローを使い、Fivetranの接続先となるクラスターを設定する",
+  "Partner Connectの自動ワークフローを使い、Fivetranの接続先となるSQLウェアハウス（旧SQLエンドポイント）を設定する",
+  "Workflowsを使い、Fivetranの接続先となるクラスターを設定する"
+ ]
 }

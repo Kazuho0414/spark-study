@@ -19,12 +19,19 @@
   "https://docs.databricks.com/aws/en/data-governance/unity-catalog/access-control/privileges-reference"
  ],
  "source_url": "https://www.udemy.com/course/databricks-certified-data-analyst-associate-practice-tests-z/",
- "explanation_ja": "回答後の英語原文解説を参照してください。",
+ "explanation_ja": "テーブル名だけを書くと、「現在のカタログ」と「現在のスキーマ」の中を探します。権限があっても、場所が違えば「見つからない」エラーになります。`USE CATALOG`の後に`USE SCHEMA`の順で切り替えます（カタログを変えるとスキーマは既定に戻るため）。SELECT文を変えてよいなら、3階層の完全名で書くのが最も確実です。",
  "distractors_ja": [
-  "原文解説を参照してください。",
-  "原文解説を参照してください。",
-  "原文解説を参照してください。",
-  "原文解説を参照してください。"
+  "汎用コンピュートなどの設定で、SQLウェアハウスのセッションを切り替える方法ではありません。",
+  "正解です。現在のカタログとスキーマを合わせれば、テーブル名だけで見つかります。",
+  "カタログだけではスキーマが決まりません。全員に影響する変更でもあり、過剰です。",
+  "この設定にテーブル名まで含む3階層の名前は指定できず、解決になりません。"
  ],
- "validation": "添付の英語原文と正答キーを保持。日本語の全文訳は未収録。原資料に由来する旧UI・用語を含みます。"
+ "validation": "英語原文を保持し、日本語訳と日本語解説を追加（2026-12-22）。日本語解説は原文の直訳ではなく書き直したものです。正答キーは原資料どおりです。原資料に由来する旧UI・用語を含みます。",
+ "stem_ja": "アナリストが、Databricks SQLウェアハウスで`SELECT * FROM sales_data;`を実行すると、`TABLE_OR_VIEW_NOT_FOUND`が返りました。テーブルは`corp_data.reporting.sales_data`として存在し、アナリストは、テーブルと親オブジェクトに必要な権限を持っています。同僚は、現在のカタログとスキーマが異なるノートブックで、この修飾なしのクエリを実行できます。`SELECT`文を変えずに、アナリストは何をすべきですか。",
+ "options_ja": [
+  "SQLウェアハウスの基盤となるクラスターで`spark.databricks.sql.initial.catalog.namespace`を設定する。",
+  "SQLウェアハウスのセッションで`USE CATALOG corp_data;`を実行し、続けて`USE SCHEMA reporting;`を実行する。",
+  "すべてのSQLウェアハウスが`corp_data.reporting`で名前を解決するよう、ワークスペースの既定カタログを変更する。",
+  "SQLウェアハウスの構成で、`spark.sql.default.database`を`corp_data.reporting.sales_data`に設定する。"
+ ]
 }

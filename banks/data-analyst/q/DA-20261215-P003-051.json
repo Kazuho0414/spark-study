@@ -21,13 +21,21 @@
   "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-dml-insert-into"
  ],
  "source_url": "https://www.udemy.com/course/databricks-certified-data-analyst-associate-practice-tests-z/",
- "explanation_ja": "回答後の英語原文解説を参照してください。",
+ "explanation_ja": "「新しいテーブルを作る」はCTAS（`CREATE TABLE … AS SELECT`）、「行全体の重複を除く」は`SELECT DISTINCT *`です。INSERT系の文は既存のテーブルが前提なので、この時点で候補から外れます。キーは同じで更新日時だけが違うような重複は、DISTINCTでは除けません。",
  "distractors_ja": [
-  "原文解説を参照してください。",
-  "原文解説を参照してください。",
-  "原文解説を参照してください。",
-  "原文解説を参照してください。",
-  "原文解説を参照してください。"
+  "正解です。重複を除いた結果から、新しいテーブルを作ります。",
+  "ASの後にはSELECTなどのクエリが必要で、INSERT * FROMは使えません。",
+  "MERGE DEDUPLICATEという構文はありません。",
+  "既存のテーブルへの追記で、重複もそのままコピーされます。",
+  "既存のテーブルの置き換えで、重複もそのまま残ります。"
  ],
- "validation": "添付の英語原文と正答キーを保持。日本語の全文訳は未収録。原資料に由来する旧UI・用語を含みます。"
+ "validation": "英語原文を保持し、日本語訳と日本語解説を追加（2026-12-22）。日本語解説は原文の直訳ではなく書き直したものです。正答キーは原資料どおりです。原資料に由来する旧UI・用語を含みます。",
+ "stem_ja": "複雑な分析プロジェクトの途中で、関係者が下流の結果に重複したレコードを見つけました。チームが調べたところ、原因は`table_bronze`にある同一の行でした。行全体が同じものを1件だけ残した、新しいテーブル`table_silver`を作りたいと考えています。これを実現するSQL文はどれですか。",
+ "options_ja": [
+  "`CREATE TABLE table_silver AS SELECT DISTINCT * FROM table_bronze;`",
+  "`CREATE TABLE table_silver AS INSERT * FROM table_bronze;`",
+  "`CREATE TABLE table_silver AS MERGE DEDUPLICATE * FROM table_bronze;`",
+  "`INSERT INTO TABLE table_silver SELECT * FROM table_bronze;`",
+  "`INSERT OVERWRITE TABLE table_silver SELECT * FROM table_bronze;`"
+ ]
 }

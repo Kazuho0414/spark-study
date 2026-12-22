@@ -20,12 +20,19 @@
   "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-qry-select-join"
  ],
  "source_url": "https://www.udemy.com/course/databricks-certified-data-analyst-associate-practice-tests-z/",
- "explanation_ja": "回答後の英語原文解説を参照してください。",
+ "explanation_ja": "確認点は3つです。①件数を数える`COUNT(order_id)`、②顧客ごとにまとめる`GROUP BY`、③列名を付ける`AS number_of_orders`。すべてそろうのは選択肢Dだけです。実務では、同姓同名の顧客がまとまらないよう、`GROUP BY customer_id, customer_name`とするのが安全です。",
  "distractors_ja": [
-  "原文解説を参照してください。",
-  "原文解説を参照してください。",
-  "原文解説を参照してください。",
-  "原文解説を参照してください。"
+  "COUNTもGROUP BYもなく、注文IDが1行ずつ並ぶだけです。",
+  "件数は正しく出ますが、列名がnumber_of_ordersになりません。",
+  "USEはグループ化の句ではありません。構文エラーになります。",
+  "正解です。集計、グループ化、列名のすべてが要件どおりです。"
  ],
- "validation": "添付の英語原文と正答キーを保持。日本語の全文訳は未収録。原資料に由来する旧UI・用語を含みます。"
+ "validation": "英語原文を保持し、日本語訳と日本語解説を追加（2026-12-22）。日本語解説は原文の直訳ではなく書き直したものです。正答キーは原資料どおりです。原資料に由来する旧UI・用語を含みます。",
+ "stem_ja": "アナリストは、顧客ごとに1行で、列名が`customer_name`と`number_of_orders`の結果を必要としています。期待する結果には、388件のJohn Doeと234件のZhang Sanが含まれます。この出力を返すクエリはどれですか。",
+ "options_ja": [
+  "```sql\nSELECT customer_name, (order_id) number_of_orders\nFROM customers\nJOIN orders\n  ON customers.customer_id = orders.customer_id;\n```",
+  "```sql\nSELECT customer_name, COUNT(order_id)\nFROM customers\nJOIN orders\n  ON customers.customer_id = orders.customer_id\nGROUP BY customer_name;\n```",
+  "```sql\nSELECT customer_name, COUNT(order_id) number_of_orders\nFROM customers\nJOIN orders\n  ON customers.customer_id = orders.customer_id\nUSE customer_name;\n```",
+  "```sql\nSELECT customer_name, COUNT(order_id) AS number_of_orders\nFROM customers\nJOIN orders\n  ON customers.customer_id = orders.customer_id\nGROUP BY customer_name;\n```"
+ ]
 }

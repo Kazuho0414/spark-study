@@ -20,13 +20,21 @@
   "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-dml-insert-into"
  ],
  "source_url": "https://www.udemy.com/course/databricks-certified-data-analyst-associate-practice-tests-z/",
- "explanation_ja": "回答後の英語原文解説を参照してください。",
+ "explanation_ja": "要件は「重複を除く」と「新しいテーブルを作る」の2つです。前者は`SELECT DISTINCT *`、後者は`CREATE TABLE … AS SELECT`（CTAS）が満たします。DISTINCTが除くのは全列の値が一致する行だけです。キーが同じで他の列が違う行を1件に絞るなら、`ROW_NUMBER()`などを使います。",
  "distractors_ja": [
-  "原文解説を参照してください。",
-  "原文解説を参照してください。",
-  "原文解説を参照してください。",
-  "原文解説を参照してください。",
-  "原文解説を参照してください。"
+  "正解です。CTASで新しいテーブルを作り、DISTINCTで完全に重複した行を除きます。",
+  "CREATE TABLE ASの後にはSELECTなどのクエリが必要です。INSERT * FROMという構文はありません。",
+  "MERGE DEDUPLICATEという構文はありません。MERGEはUSING、ON、WHEN MATCHEDなどで書きます。",
+  "INSERT INTOには既存のtable_silverが必要です。さらにDISTINCTがなく、重複もそのまま入ります。",
+  "INSERT OVERWRITEも既存のテーブルが前提です。中身を置き換えるだけで、重複は残ります。"
  ],
- "validation": "添付の英語原文と正答キーを保持。日本語の全文訳は未収録。原資料に由来する旧UI・用語を含みます。"
+ "validation": "英語原文を保持し、日本語訳と日本語解説を追加（2026-12-22）。日本語解説は原文の直訳ではなく書き直したものです。正答キーは原資料どおりです。原資料に由来する旧UI・用語を含みます。",
+ "stem_ja": "あるデータ分析チームは、複雑なプロジェクトの1つでtable_bronzeをソースとして使っています。関係者から下流のデータが重複しているようだと指摘があり、調べたところ、原因はtable_bronze自体の重複でした。\n\ntable_bronzeのデータから重複を取り除き、結果をtable_silverという新しいテーブルに書き込むクエリはどれですか。",
+ "options_ja": [
+  "sql\n\n```sql\nCREATE TABLE table_silver AS\nSELECT DISTINCT *\nFROM table_bronze;\n```",
+  "sql\n\n```sql\nCREATE TABLE table_silver AS\nINSERT *\nFROM table_bronze;\n```",
+  "sql\n\n```sql\nCREATE TABLE table_silver AS\nMERGE DEDUPLICATE *\nFROM table_bronze;\n```",
+  "sql\n\n```sql\nINSERT INTO TABLE table_silver\nSELECT * FROM table_bronze;\n```",
+  "sql\n\n```sql\nINSERT OVERWRITE TABLE table_silver\nSELECT * FROM table_bronze;\n```"
+ ]
 }

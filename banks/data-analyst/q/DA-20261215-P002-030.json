@@ -19,12 +19,19 @@
   "https://docs.databricks.com/aws/en/sql/language-manual/functions/cast"
  ],
  "source_url": "https://www.udemy.com/course/databricks-certified-data-analyst-associate-practice-tests-z/",
- "explanation_ja": "回答後の英語原文解説を参照してください。",
+ "explanation_ja": "サブクエリは、クエリの中に書くクエリです。例：`SELECT * FROM sales WHERE amount > (SELECT avg(amount) FROM sales)`。途中の結果をその場で使えるので、テーブルやビューを作る必要がありません。何度も使うならビュー、読みやすくしたいならWITH句（CTE）が候補です。",
  "distractors_ja": [
-  "原文解説を参照してください。",
-  "原文解説を参照してください。",
-  "原文解説を参照してください。",
-  "原文解説を参照してください。"
+  "サポートされています。",
+  "サブクエリは結果を返すクエリで、関数ではありません。",
+  "正解です。途中の結果を保存せずに、外側のクエリで使えます。",
+  "型の変換はCASTなどの関数で行います。サブクエリの役割ではありません。"
  ],
- "validation": "添付の英語原文と正答キーを保持。日本語の全文訳は未収録。原資料に由来する旧UI・用語を含みます。"
+ "validation": "英語原文を保持し、日本語訳と日本語解説を追加（2026-12-22）。日本語解説は原文の直訳ではなく書き直したものです。正答キーは原資料どおりです。原資料に由来する旧UI・用語を含みます。",
+ "stem_ja": "Databricks SQLのサブクエリについて、正しく説明しているのはどれですか。",
+ "options_ja": [
+  "Databricks SQLはサブクエリをサポートしていない。",
+  "サブクエリは、データ型を変換するユーザー定義関数として働く。",
+  "サブクエリを使うと、テーブルやビューを作らずに結果を取り出せる。",
+  "サブクエリは、データ型を変換する組み込み関数として働く。"
+ ]
 }

@@ -19,13 +19,21 @@
   "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-ddl-drop-table"
  ],
  "source_url": "https://www.udemy.com/course/databricks-certified-data-analyst-associate-practice-tests-z/",
- "explanation_ja": "回答後の英語原文解説を参照してください。",
+ "explanation_ja": "テーブルというオブジェクトを消すのは`DROP TABLE`、行を消すのは`DELETE FROM`です。所属先は`データベース名.テーブル名`とドットで書きます。マネージドテーブルなのでデータファイルも削除対象です。なおUnity Catalogではファイルは即座には消えず、一定期間は`UNDROP TABLE`で復元できます。",
  "distractors_ja": [
-  "原文解説を参照してください。",
-  "原文解説を参照してください。",
-  "原文解説を参照してください。",
-  "原文解説を参照してください。",
-  "原文解説を参照してください。"
+  "データベース全体が対象になり、「ほかのテーブルは残す」という条件に反します。",
+  "正解です。対象のテーブルだけを削除でき、マネージドテーブルなのでデータも削除対象になります。",
+  "DELETEは行を削除する文です。DELETE TABLEという構文はありません。",
+  "DELETE TABLEもFROMによる所属先の指定も、有効な構文ではありません。",
+  "DROP TABLEは正しい動詞ですが、所属先はFROMではなくドット区切りで書きます。"
  ],
- "validation": "添付の英語原文と正答キーを保持。日本語の全文訳は未収録。原資料に由来する旧UI・用語を含みます。"
+ "validation": "英語原文を保持し、日本語訳と日本語解説を追加（2026-12-22）。日本語解説は原文の直訳ではなく書き直したものです。正答キーは原資料どおりです。原資料に由来する旧UI・用語を含みます。",
+ "stem_ja": "データアナリストは、database_nameデータベース内のマネージドテーブルtable_nameを所有しています。このテーブルだけを、基になるデータファイルも含めて削除し、database_name内のほかのテーブルはすべて残したいと考えています。\n\nエラーを出さずにこれを実現するコマンドはどれですか。",
+ "options_ja": [
+  "sql\n\n```sql\nDROP DATABASE database_name;\n```",
+  "sql\n\n```sql\nDROP TABLE database_name.table_name;\n```",
+  "sql\n\n```sql\nDELETE TABLE database_name.table_name;\n```",
+  "sql\n\n```sql\nDELETE TABLE table_name FROM database_name;\n```",
+  "sql\n\n```sql\nDROP TABLE table_name FROM database_name;\n```"
+ ]
 }

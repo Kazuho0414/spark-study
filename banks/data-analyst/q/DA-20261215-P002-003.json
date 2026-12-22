@@ -17,12 +17,19 @@
   "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-ddl-create-table-using"
  ],
  "source_url": "https://www.udemy.com/course/databricks-certified-data-analyst-associate-practice-tests-z/",
- "explanation_ja": "回答後の英語原文解説を参照してください。",
+ "explanation_ja": "確認点は3つです。①既存でも置き換えるので`OR REPLACE`が必要。②列の定義はテーブル名の直後の括弧に書く。③所属先は`データベース名.テーブル名`で書く。`USING`は`USING DELTA`のように形式を指定する句で、列の定義には使いません。省略するとDelta形式になります。",
  "distractors_ja": [
-  "原文解説を参照してください。",
-  "原文解説を参照してください。",
-  "原文解説を参照してください。",
-  "原文解説を参照してください。"
+  "OR REPLACEがないため、既存のテーブルがあると失敗します。USINGの使い方も誤りです。",
+  "OR REPLACEはありますが、USINGの後に列の定義は書けません。",
+  "正解です。既存のテーブルを置き換え、指定した3列の空テーブルを作ります。",
+  "所属先をFROMで指定する構文はありません。USINGの使い方も誤りです。"
  ],
- "validation": "添付の英語原文と正答キーを保持。日本語の全文訳は未収録。原資料に由来する旧UI・用語を含みます。"
+ "validation": "英語原文を保持し、日本語訳と日本語解説を追加（2026-12-22）。日本語解説は原文の直訳ではなく書き直したものです。正答キーは原資料どおりです。原資料に由来する旧UI・用語を含みます。",
+ "stem_ja": "データアナリストが、`width`、`length`、`height`という3つの整数列を持つ、空のマネージドテーブル`database_name.table_name`を定義する必要があります。テーブルがすでに存在する場合は中身を置き換え、結果のテーブルが空になるようにしなければなりません。この要件を満たす文はどれですか。",
+ "options_ja": [
+  "`CREATE TABLE database_name.table_name USING (width INT, length INT, height INT);`",
+  "`CREATE OR REPLACE TABLE database_name.table_name USING (width INT, length INT, height INT);`",
+  "`CREATE OR REPLACE TABLE database_name.table_name (width INT, length INT, height INT);`",
+  "`CREATE OR REPLACE TABLE table_name FROM database_name USING (width INT, length INT, height INT);`"
+ ]
 }

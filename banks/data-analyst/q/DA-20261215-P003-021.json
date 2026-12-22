@@ -18,12 +18,19 @@
   "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-ddl-alter-table"
  ],
  "source_url": "https://www.udemy.com/course/databricks-certified-data-analyst-associate-practice-tests-z/",
- "explanation_ja": "回答後の英語原文解説を参照してください。",
+ "explanation_ja": "見る点は2つです。①タグなので`SET TAGS`を使う。②Databricksが認識するキーは`system.certification_status`で、値は`deprecated`か`certified`です。自分で決めた名前のタグでは、画面に公式のステータスとして表示されません。選択肢Cはキー名に余分な空白もあります。",
  "distractors_ja": [
-  "原文解説を参照してください。",
-  "原文解説を参照してください。",
-  "原文解説を参照してください。",
-  "原文解説を参照してください。"
+  "独自のタグが付くだけで、公式の非推奨ステータスにはなりません。",
+  "有効な構文ではありません。コメントを付けてもステータスにはなりません。",
+  "TBLPROPERTIESはテーブルのプロパティで、タグではありません。キー名にも空白が混ざっています。",
+  "正解です。システムタグにより、公式の非推奨ステータスが付きます。"
  ],
- "validation": "添付の英語原文と正答キーを保持。日本語の全文訳は未収録。原資料に由来する旧UI・用語を含みます。"
+ "validation": "英語原文を保持し、日本語訳と日本語解説を追加（2026-12-22）。日本語解説は原文の直訳ではなく書き直したものです。正答キーは原資料どおりです。原資料に由来する旧UI・用語を含みます。",
+ "stem_ja": "アナリストが、Unity Catalogの`sales_data`テーブルに非推奨の印を付け、新しい作業では使うべきでないことをユーザーに示す必要があります。適切なステータスを付けるSQL文はどれですか。",
+ "options_ja": [
+  "`ALTER TABLE sales_data SET TAGS ('deprecated' = 'true');`",
+  "`UPDATE TABLE sales_data ADD COMMENT 'Deprecated dataset';`",
+  "`ALTER TABLE sales_data SET TBLPROPERTIES ('system. certification_status' = 'deprecated');`",
+  "`ALTER TABLE sales_data SET TAGS ('system.certification_status' = 'deprecated');`"
+ ]
 }

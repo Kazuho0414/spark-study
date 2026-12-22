@@ -25,7 +25,7 @@ function validateBank(raw){
    const array=(v,fallback,name)=>{if(v===undefined)return fallback;if(!Array.isArray(v)||v.length!==options.length)throw Error(q.id+'：'+name+'の数が選択肢と一致しません');return v.map(x=>text(x,name));};
    const source=q.source_url||'';if(source&&!/^https:\/\//i.test(source))throw Error('source_urlはhttps://のURLにしてください');
    const stem=text(q.stem,'問題文'),domain=text(q.domain||'一般','分野',100),topic=text(q.topic||domain,'論点',200);
-   return {id:q.id,stem,options,correct:q.correct,...(q.correct_many?{correct_many:q.correct_many.slice()}:{}),number:q.number,source_explanation:q.source_explanation||null,source_option_explanations:q.source_option_explanations||null,references:q.references||[],images:q.images||[],source_hash:q.source_hash||null,source_kind:q.source_kind==='authored'?'authored':'provided',family_id:q.family_id||q.concept||topic,decision_id:q.decision_id||q.concept||topic,content_revision:q.content_revision||null,difficulty:q.difficulty||null,revision:q.revision||null,grading_hold:q.grading_hold||null,domain,topic,concept:text(q.concept||topic,'論点ID',200),concept_label:topic,
+   return {id:q.id,stem,options,correct:q.correct,...(q.correct_many?{correct_many:q.correct_many.slice()}:{}),...(Number.isInteger(q.correct_before)&&q.correct_before>=0&&q.correct_before<options.length?{correct_before:q.correct_before}:{}),number:q.number,source_explanation:q.source_explanation||null,source_option_explanations:q.source_option_explanations||null,references:q.references||[],images:q.images||[],source_hash:q.source_hash||null,source_kind:q.source_kind==='authored'?'authored':'provided',family_id:q.family_id||q.concept||topic,decision_id:q.decision_id||q.concept||topic,content_revision:q.content_revision||null,difficulty:q.difficulty||null,revision:q.revision||null,grading_hold:q.grading_hold||null,domain,topic,concept:text(q.concept||topic,'論点ID',200),concept_label:topic,
     stem_ja:q.stem_ja===undefined?stem:text(q.stem_ja,'日本語訳'),options_ja:array(q.options_ja,options,'選択肢訳'),
     explanation_ja:text(q.explanation_ja,'解説'),distractors_ja:array(q.distractors_ja,options.map((_,i)=>i===q.correct?'正解です。':'解説を参照してください。'),'選択肢ごとの理由'),source_url:source,validation:typeof q.validation==='string'?q.validation:'追加した教材'};
   })};
@@ -78,6 +78,8 @@ function retain(id,raw){
  const h=indexHash(id);
  if(!h||id!=='data-analyst-20261215'||!plain(raw)||retained[id]===raw||packaged.some(bank=>bank===raw))return;
  if(root.StudyBodyHash(JSON.stringify(raw))===h){retained[id]=raw;return;}
+ // A copy saved before this edition still serves tabs that have no Data Analyst text.
+ if(raw.edition<packaged.find(bank=>bank.id===id).edition&&!JSON.stringify(raw).includes(root.StudyBodies.HOLD)){try{if(validateBank(raw).id===id)retained[id]=raw;}catch{}return;}
  try{const validated=validateBank(raw);if(root.StudyBodyHash(JSON.stringify(validated))===h)retained[id]=validated;}catch{}
 }
 const savedData=(id,entry)=>indexHash(id)?(id==='data-analyst-20261215'?retained[id]||null:entry.data===packaged.find(bank=>bank.id===id)?null:entry.data):entry.data;

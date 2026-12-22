@@ -20,12 +20,19 @@
   "https://docs.databricks.com/aws/en/sql/language-manual/functions/row_number"
  ],
  "source_url": "https://www.udemy.com/course/databricks-certified-data-analyst-associate-practice-tests-z/",
- "explanation_ja": "回答後の英語原文解説を参照してください。",
+ "explanation_ja": "GROUP BYは行をまとめて減らし、ウィンドウ関数は元の行を残したまま計算結果の列を加えます。「組み合わせごとに1行」ならGROUP BYです。逆に、明細を残したまま合計や累計を横に並べたいときはウィンドウ関数を使います。",
  "distractors_ja": [
-  "原文解説を参照してください。",
-  "原文解説を参照してください。",
-  "原文解説を参照してください。",
-  "原文解説を参照してください。"
+  "元の行が残ります。さらにORDER BYがあるため、日別の合計ではなく商品ごとの累計になります。",
+  "元の行が残り、商品をまたいだ累計になります。",
+  "行に番号を付けるだけで、売上の合計は計算しません。",
+  "正解です。商品と日付ごとに1行にまとめ、売上を合計します。"
  ],
- "validation": "添付の英語原文と正答キーを保持。日本語の全文訳は未収録。原資料に由来する旧UI・用語を含みます。"
+ "validation": "英語原文を保持し、日本語訳と日本語解説を追加（2026-12-22）。日本語解説は原文の直訳ではなく書き直したものです。正答キーは原資料どおりです。原資料に由来する旧UI・用語を含みます。",
+ "stem_ja": "`sales`テーブルには`product_id`、`sale_date`、`sale_amount`があります。アナリストは、商品と日付ごとの売上合計を必要としており、結果は商品と日付の組み合わせごとに必ず1行でなければなりません。現在のウィンドウ関数のクエリでは行が重複します。必要な結果を返すクエリはどれですか。",
+ "options_ja": [
+  "```sql\nSELECT product_id, sale_date, sale_amount,\n       SUM(sale_amount) OVER (\n         PARTITION BY product_id ORDER BY sale_date\n       ) AS daily_total\nFROM sales\nORDER BY product_id, sale_date;\n```",
+  "```sql\nSELECT product_id, sale_date, sale_amount,\n       SUM(sale_amount) OVER (\n         ORDER BY product_id, sale_date\n       ) AS daily_total\nFROM sales\nORDER BY product_id, sale_date;\n```",
+  "```sql\nSELECT product_id, sale_date, sale_amount,\n       ROW_NUMBER() OVER (\n         PARTITION BY product_id ORDER BY sale_date\n       ) AS row_num\nFROM sales\nORDER BY product_id, sale_date;\n```",
+  "```sql\nSELECT product_id, sale_date,\n       SUM(sale_amount) AS daily_total\nFROM sales\nGROUP BY product_id, sale_date\nORDER BY product_id, sale_date;\n```"
+ ]
 }

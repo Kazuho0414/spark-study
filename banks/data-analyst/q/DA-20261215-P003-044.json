@@ -17,12 +17,19 @@
   "https://docs.databricks.com/aws/en/sql/user/alerts/manage"
  ],
  "source_url": "https://www.udemy.com/course/databricks-certified-data-analyst-associate-practice-tests-z/",
- "explanation_ja": "回答後の英語原文解説を参照してください。",
+ "explanation_ja": "状態の意味を整理します。`TRIGGERED`は条件を満たした（通知の対象）、`OK`は条件を満たしていない、`UNKNOWN`は判断に必要な結果がまだない状態です。`OK`は「クエリが成功した」という意味ではない点に注意します。クエリが成功しても、結果しだいでOKにもTRIGGEREDにもなります。",
  "distractors_ja": [
-  "原文解説を参照してください。",
-  "原文解説を参照してください。",
-  "原文解説を参照してください。",
-  "原文解説を参照してください。"
+  "このようなステータスはありません。",
+  "正解です。最新の結果が条件を満たしたことを示します。",
+  "条件を満たしていないときの表示です。",
+  "このようなステータスはありません。クエリの成功とアラートの状態は別です。"
  ],
- "validation": "添付の英語原文と正答キーを保持。日本語の全文訳は未収録。原資料に由来する旧UI・用語を含みます。"
+ "validation": "英語原文を保持し、日本語訳と日本語解説を追加（2026-12-22）。日本語解説は原文の直訳ではなく書き直したものです。正答キーは原資料どおりです。原資料に由来する旧UI・用語を含みます。",
+ "stem_ja": "アナリストが、アラートの最新の評価後に、Databricks SQLのAlertsの一覧を確認しています。監視している値はしきい値を超え、設定した条件を満たしました。アラートのStatusには何と表示されるはずですか。",
+ "options_ja": [
+  "`Status: YES`",
+  "`Status: TRIGGERED`",
+  "`Status: OK`",
+  "`Status: SUCCESS`"
+ ]
 }

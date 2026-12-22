@@ -19,13 +19,21 @@
   "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-ddl-create-sql-function"
  ],
  "source_url": "https://www.udemy.com/course/databricks-certified-data-analyst-associate-practice-tests-z/",
- "explanation_ja": "回答後の英語原文解説を参照してください。",
+ "explanation_ja": "SQLのUDFは、組み込み関数と同じく`関数名(引数1, 引数2)`で呼び出します。特別な囲みは不要です。引数の順序も重要で、定義の(spend, units)に合わせて(customer_spend, customer_units)と渡します。列名は`AS customer_price`で付けます。",
  "distractors_ja": [
-  "原文解説を参照してください。",
-  "原文解説を参照してください。",
-  "原文解説を参照してください。",
-  "原文解説を参照してください。",
-  "原文解説を参照してください。"
+  "引数を囲む括弧がなく、関数の呼び出しになっていません。",
+  "関数名だけで括弧も引数もないため、priceという列の参照とみなされます。",
+  "function(...)で囲む構文はありません。",
+  "動く可能性はありますが、priceはすでにDOUBLEを返すので変換は不要です。最も適切な書き方ではありません。",
+  "正解です。引数の数と順序が定義と一致し、結果に列名も付いています。"
  ],
- "validation": "添付の英語原文と正答キーを保持。日本語の全文訳は未収録。原資料に由来する旧UI・用語を含みます。"
+ "validation": "英語原文を保持し、日本語訳と日本語解説を追加（2026-12-22）。日本語解説は原文の直訳ではなく書き直したものです。正答キーは原資料どおりです。原資料に由来する旧UI・用語を含みます。",
+ "stem_ja": "データアナリストが、次のコードでユーザー定義関数を作成しました。\n\n```sql\nCREATE FUNCTION price(spend DOUBLE, units DOUBLE)\nRETURNS DOUBLE\nRETURN spend / units;\n```\n\nこの関数をcustomer_summaryテーブルのcustomer_spend列とcustomer_units列に適用し、customer_priceという新しい列を作るコードはどれですか。",
+ "options_ja": [
+  "sql\n\n```sql\nSELECT PRICE customer_spend, customer_units AS customer_price\nFROM customer_summary\n```",
+  "sql\n\n```sql\nSELECT price\nFROM customer_summary\n```",
+  "sql\n\n```sql\nSELECT function(price(customer_spend, customer_units)) AS customer_price\nFROM customer_summary\n```",
+  "sql\n\n```sql\nSELECT double(price(customer_spend, customer_units)) AS customer_price\nFROM customer_summary\n```",
+  "sql\n\n```sql\nSELECT price(customer_spend, customer_units) AS customer_price\nFROM customer_summary\n```"
+ ]
 }

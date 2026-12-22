@@ -19,12 +19,19 @@
   "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-qry-select-orderby"
  ],
  "source_url": "https://www.udemy.com/course/databricks-certified-data-analyst-associate-practice-tests-z/",
- "explanation_ja": "回答後の英語原文解説を参照してください。",
+ "explanation_ja": "日本語の要件をそのまま句に置き換えます。「地域ごとに」は`PARTITION BY region`、「売上の高い順」は`ORDER BY sales DESC`です。同じ値があるとき、RANKは1、1、3と番号を飛ばし、DENSE_RANKは1、1、2と詰め、ROW_NUMBERは1、2、3と必ず別の番号を付けます。",
  "distractors_ja": [
-  "原文解説を参照してください。",
-  "原文解説を参照してください。",
-  "原文解説を参照してください。",
-  "原文解説を参照してください。"
+  "PARTITION BYがなく、全4商品を通した順位になります。",
+  "商品ごとに区切るため、地域内の商品どうしを比較できません。",
+  "RANKにはORDER BYが必要です。何の順位かが決まらず、エラーになります。",
+  "正解です。地域ごとに区切り、売上の降順で順位を付けます。"
  ],
- "validation": "添付の英語原文と正答キーを保持。日本語の全文訳は未収録。原資料に由来する旧UI・用語を含みます。"
+ "validation": "英語原文を保持し、日本語訳と日本語解説を追加（2026-12-22）。日本語解説は原文の直訳ではなく書き直したものです。正答キーは原資料どおりです。原資料に由来する旧UI・用語を含みます。",
+ "stem_ja": "アナリストが、地域ごとに商品を売上で順位付けし、売上が最も高い商品を1位にする必要があります。`sales_table`の行は次のとおりです。\n\n- `(WEST, A, 1880.59)`\n\n- `(EAST, A, 2045.99)`\n\n- `(EAST, B, 4583.23)`\n\n- `(WEST, B, 3391.19)`\n\n必要な`(region, product, rank)`の値は、表示順にかかわらず`(EAST, B, 1)`、`(EAST, A, 2)`、`(WEST, B, 1)`、`(WEST, A, 2)`です。この順位を付けるクエリはどれですか。",
+ "options_ja": [
+  "```sql\nSELECT region, product,\n       RANK() OVER (ORDER BY sales DESC) AS rank\nFROM sales_table;\n```",
+  "```sql\nSELECT region, product,\n       RANK() OVER (PARTITION BY product ORDER BY sales DESC) AS rank\nFROM sales_table;\n```",
+  "```sql\nSELECT region, product,\n       RANK() OVER (PARTITION BY region) AS rank\nFROM sales_table;\n```",
+  "```sql\nSELECT region, product,\n       RANK() OVER (PARTITION BY region ORDER BY sales DESC) AS rank\nFROM sales_table;\n```"
+ ]
 }

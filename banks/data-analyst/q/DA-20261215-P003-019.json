@@ -18,12 +18,19 @@
   "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-qry-select-where"
  ],
  "source_url": "https://www.udemy.com/course/databricks-certified-data-analyst-associate-practice-tests-z/",
- "explanation_ja": "回答後の英語原文解説を参照してください。",
+ "explanation_ja": "件数や平均のような「集計結果」への条件はHAVING、集計前の「行」への条件はWHEREです。書く順序は`WHERE → GROUP BY → HAVING → ORDER BY`です。HAVINGに使う`AVG(price)`をSELECTに書く必要はありません。「在庫のある商品だけ」のような行の条件が加わるなら、それはWHEREに書きます。",
  "distractors_ja": [
-  "原文解説を参照してください。",
-  "原文解説を参照してください。",
-  "原文解説を参照してください。",
-  "原文解説を参照してください。"
+  "正解です。カテゴリごとに集計した後、件数と平均の両方の条件で絞り込みます。",
+  "WHEREの中でCOUNT(*)は使えません。WHEREは集計の前に評価されるためです。",
+  "句の順序が誤っており、WHEREで集計関数を使っている点も誤りです。",
+  "WHEREはGROUP BYの前に書く句です。集計結果の条件にはHAVINGを使います。"
  ],
- "validation": "添付の英語原文と正答キーを保持。日本語の全文訳は未収録。原資料に由来する旧UI・用語を含みます。"
+ "validation": "英語原文を保持し、日本語訳と日本語解説を追加（2026-12-22）。日本語解説は原文の直訳ではなく書き直したものです。正答キーは原資料どおりです。原資料に由来する旧UI・用語を含みます。",
+ "stem_ja": "プロダクトアナリストが、`products`テーブルからカテゴリごとに1つの結果を必要としています。商品が10個より多く、平均価格が50ドルを超えるカテゴリだけを含めます。条件を満たすカテゴリとその商品数を返すSQL文はどれですか。",
+ "options_ja": [
+  "`SELECT category, COUNT(*) FROM products GROUP BY category HAVING COUNT(*) > 10 AND AVG(price) > 50;`",
+  "`SELECT category, COUNT(*) FROM products WHERE COUNT(*) > 10 GROUP BY category HAVING AVG(price) > 50;`",
+  "`SELECT category, COUNT(*) FROM products HAVING COUNT(*) > 10 GROUP BY category WHERE AVG(price) > 50;`",
+  "`SELECT category, COUNT(*) FROM products GROUP BY category WHERE COUNT(*) > 10 AND AVG(price) > 50;`"
+ ]
 }

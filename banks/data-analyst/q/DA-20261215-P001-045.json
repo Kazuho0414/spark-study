@@ -20,13 +20,21 @@
   "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-ddl-drop-table"
  ],
  "source_url": "https://www.udemy.com/course/databricks-certified-data-analyst-associate-practice-tests-z/",
- "explanation_ja": "回答後の英語原文解説を参照してください。",
+ "explanation_ja": "原資料の想定正答は選択肢Eです。見る場所は`Type: EXTERNAL`です。外部テーブルを削除すると登録情報だけが消え、ファイルは残ります。`MANAGED`ならデータも削除対象になります。ただし、設問のコマンドには`TABLE`がなく（正しくは`DROP TABLE accounts.customers`）、このままでは構文エラーになるため、採点は保留しています。",
  "distractors_ja": [
-  "原文解説を参照してください。",
-  "原文解説を参照してください。",
-  "原文解説を参照してください。",
-  "原文解説を参照してください。",
-  "原文解説を参照してください。"
+  "パスをバッククォートで囲んでいないため、この書き方は実際にエラーになります。ただし、テーブル削除の結果を説明した選択肢ではありません。",
+  "登録が消えるため、テーブル名では照会できなくなります。",
+  "拡張子を基準にファイルを削除する動作はありません。",
+  "これはマネージドテーブルの動作です。このテーブルはEXTERNALです。",
+  "原資料の想定正答です。外部テーブルでは登録情報だけが消え、データファイルは残ります。"
  ],
- "validation": "添付の英語原文と正答キーを保持。日本語の全文訳は未収録。原資料に由来する旧UI・用語を含みます。"
+ "validation": "英語原文を保持し、日本語訳と日本語解説を追加（2026-12-22）。日本語解説は原文の直訳ではなく書き直したものです。正答キーは原資料どおりです。原資料に由来する旧UI・用語を含みます。",
+ "stem_ja": "`DESCRIBE EXTENDED accounts.customers;`を実行すると、次の詳細が返されました。\n\n```sql\nName: accounts.customers\nLocation: dbfs:/stakeholders/customers\nProvider: delta\nOwner: root\nType: EXTERNAL\n```\n\n続いて、データアナリストが次のコマンドを実行します。\n\n```sql\nDROP accounts.customers;\n```\n\nこのコマンドを実行した結果を正しく説明しているのはどれですか。",
+ "options_ja": [
+  "`SELECT * FROM delta.dbfs:/stakeholders/customers`を実行するとエラーになる。",
+  "`SELECT * FROM accounts.customers`を実行すると、テーブルの全行が返る。",
+  "拡張子が.customersのファイルがすべて削除される。",
+  "accounts.customersテーブルはメタストアから削除され、基になるデータファイルも削除される。",
+  "accounts.customersテーブルはメタストアから削除されるが、基になるデータファイルはそのまま残る。"
+ ]
 }

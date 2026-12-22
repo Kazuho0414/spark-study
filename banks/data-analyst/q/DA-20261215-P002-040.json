@@ -19,12 +19,19 @@
   "https://docs.databricks.com/aws/en/sql/language-manual/functions/and"
  ],
  "source_url": "https://www.udemy.com/course/databricks-certified-data-analyst-associate-practice-tests-z/",
- "explanation_ja": "回答後の英語原文解説を参照してください。",
+ "explanation_ja": "SELECTは「どの列を返すか」、WHEREは「どの行を残すか」です。分けて確認すると確実です。返す列はuser_idとemail_addressの2つ、条件は`age > 25`（25は含まない）と`country = 'Canada'`です。条件に使う列をSELECTに書く必要はありません。",
  "distractors_ja": [
-  "原文解説を参照してください。",
-  "原文解説を参照してください。",
-  "原文解説を参照してください。",
-  "原文解説を参照してください。"
+  "条件は正しいものの、SELECT *では全列が返ります。",
+  "正解です。返す列も条件も要件どおりです。",
+  "条件は正しいものの、返す列が違います。",
+  "列は正しいものの、比較演算子が両方とも要件と違います。"
  ],
- "validation": "添付の英語原文と正答キーを保持。日本語の全文訳は未収録。原資料に由来する旧UI・用語を含みます。"
+ "validation": "英語原文を保持し、日本語訳と日本語解説を追加（2026-12-22）。日本語解説は原文の直訳ではなく書き直したものです。正答キーは原資料どおりです。原資料に由来する旧UI・用語を含みます。",
+ "stem_ja": "アナリストは`my_table`を照会し、`age`が25より大きく`country`がCanadaのレコードについて、`user_id`と`email_address`だけを返す必要があります。この要件を満たすクエリはどれですか。",
+ "options_ja": [
+  "```sql\nSELECT *\nFROM my_table\nWHERE age > 25 AND country = 'Canada';\n```",
+  "```sql\nSELECT user_id, email_address\nFROM my_table\nWHERE age > 25 AND country = 'Canada';\n```",
+  "```sql\nSELECT age, country\nFROM my_table\nWHERE age > 25 AND country = 'Canada';\n```",
+  "```sql\nSELECT user_id, email_address\nFROM my_table\nWHERE age = 25 AND country > 'Canada';\n```"
+ ]
 }
